@@ -1,20 +1,64 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# ApolloMed Frontend
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+A healthcare management system frontend built with Angular 19, providing user interfaces for dashboard, appointment scheduling, medical record, patient management and practitioner management.
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+## Overview
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+ApolloMed frontend application consist of two modules:
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+- **Admin Portal**
+- **Web App**:
+
+## Prerequisites
+
+- [Angular 19]
+- [Visual Studio Code]
+- [Git]
+
+## Project Structure
+
+
+apollo-med-frontend/
+│── apps/
+│   ├── web-app/              # Angular Web Application
+│   │   ├── src/
+│   │   │   ├── app/
+│   │   │   │   ├── components/    # UI Components
+│   │   │   │   ├── pages/         # Page Components
+│   │   │   │   ├── services/      # API & Business Logic 
+│   │   │   │   ├── store/         # State Management (NgRx, 
+│   │   │   │   ├── guards/        # Route Guards
+│   │   │   │   ├── interceptors/  # HTTP Interceptors
+│   │   │   ├── assets/        # Static Assets (Images, Fonts)
+│   │   │   ├── environments/   # Environment Configurations
+│   │   ├── angular.json        # Angular Project Config
+│   │   ├── package.json        # Dependencies
+│   │   ├── tsconfig.json       # TypeScript Configuration
+│   │   ├── README.md           # Web App Documentation
+│   ├── admin-portal/           # Angular Admin Portal
+│   │   ├── src/
+│   │   │   ├── app/
+│   │   │   │   ├── components/    # UI Components
+│   │   │   │   ├── pages/         # Page Components
+│   │   │   │   ├── services/      # API & Business Logic
+│   │   │   │   ├── store/         # State Management (NgRx, 
+│   │   │   │   ├── guards/        # Route Guards
+│   │   │   │   ├── interceptors/  # HTTP Interceptors
+│   │   │   ├── assets/        # Static Assets (Images, Fonts)
+│   │   │   ├── environments/   # Environment Configurations
+│   │   ├── angular.json        # Angular Project Config
+│   │   ├── package.json        # Dependencies
+│   │   ├── tsconfig.json       # TypeScript Configuration
+│   │   ├── README.md           # Admin Portal Documentation
+│── libs/                        # Shared Angular Modules (UI, Services)
+│── package.json                 # Global Dependencies
+│── angular.json                 # Angular Workspace Configuration
+│── README.md                     # Frontend Documentation
+
+
+
+## How to Run
+### 1️⃣ Open the Solution in Visual Studio Code
+
+1. **Right-click** on the project and open in **Integrated Terminal**.
+2. **Run** the following command **ng serve**
