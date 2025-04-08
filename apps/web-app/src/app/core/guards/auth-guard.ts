@@ -3,7 +3,7 @@ import { ActivatedRouteSnapshot, CanActivateFn, RouterStateSnapshot } from '@ang
 import { Observable, of } from 'rxjs';
 import { filter, switchMap, take } from 'rxjs/operators';
 
-import { AuthService } from '../services/auth/auth.service';
+import { AuthService } from '../../services/auth/auth.service';
 import { isPlatformBrowser } from '@angular/common';
 
 // Implementing as a functional guard for modern Angular

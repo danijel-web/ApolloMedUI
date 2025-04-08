@@ -1,23 +1,22 @@
-<header>
-    <h1>Apollo Med App</h1>
-    <nav>
-      <a routerLink="/">Home</a>
-      <a *ngIf="isLoggedIn" routerLink="/dashboard">Dashboard</a>
-    </nav>
-  
-    <div class="auth-status">
-      <!-- <button *ngIf="!isLoggedIn" (click)="login()">Login</button> -->
-  
-      <div *ngIf="isLoggedIn">
-        <span>Welcome, {{ userName }}!</span>
-        <button (click)="logout()">Logout</button>
-      </div>
+<div class="flex flex-col min-h-screen">
+  <mat-toolbar color="primary" class="flex justify-between shadow-md">
+    <span class="text-lg font-semibold">Apollo Med App</span>
+    <div *ngIf="isLoggedIn">
+      <span class="mr-4">Welcome, {{ userName }}!</span>
+      <button mat-stroked-button (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Logout
+      </button>
     </div>
-  
-  </header>
-  
-  <router-outlet />
-  
-  <footer>
-    <p>&copy; 2025 Apollo Med</p>
+  </mat-toolbar>
+
+  <main class="flex-grow p-4 md:p-8">
+    <!-- Router outlet for main content -->
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="bg-gray-100 p-4 text-center text-sm text-gray-600">
+    &copy; {{ currentYear }} Apollo Med
   </footer>
+
+</div>
