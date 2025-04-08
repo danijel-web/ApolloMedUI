@@ -5,19 +5,18 @@ import { inject, PLATFORM_ID } from '@angular/core';
 
 
 export function authAppInitializerFactory(authService: AuthService): () => Promise<void> {
-    console.log('[authAppInitializerFactory] Factory function CALLED.'); 
+    // console.log('[authAppInitializerFactory] Factory function CALLED.'); 
     const platformId = inject(PLATFORM_ID);
     
-    // Run initializeAuth ONLY in the browser. The AuthService will handle 
-    // the logic for login, callback handling, etc.
+    // Initialization is now handled in AppComponent.ngOnInit
+    // This factory is not currently used due to APP_INITIALIZER issues.
     if (isPlatformBrowser(platformId)) {
-        console.log('[authAppInitializerFactory] Platform is BROWSER. Returning initializeAuth function.');
-        // Return the function reference to be executed by Angular
-        return () => authService.initializeAuth(); 
+        // console.log('[authAppInitializerFactory] Platform is BROWSER. Returning NO-OP function.');
+        // Return a function that does nothing, as init is elsewhere
+        return () => Promise.resolve(); 
     }
     else {
-        console.log('[authAppInitializerFactory] Platform is SERVER. Skipping initialization.');
-        // Return a function that resolves immediately for SSR
+        // console.log('[authAppInitializerFactory] Platform is SERVER. Skipping initialization.');
         return () => Promise.resolve();
     }
 }

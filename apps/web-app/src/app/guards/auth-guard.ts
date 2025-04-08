@@ -16,27 +16,25 @@ export const authGuard: CanActivateFn = (
 
     // Only run the core logic in the browser
     if (!isPlatformBrowser(platformId)) {
-        console.log('AuthGuard [Server]: Preventing activation server-side.');
-        return of(false); // Return observable false for SSR
+        // console.log('AuthGuard [Server]: Preventing activation server-side.');
+        return of(false); 
     }
 
-    console.log('AuthGuard [Browser]: Running, waiting for auth init...');
+    // console.log('AuthGuard [Browser]: Running, waiting for auth init...');
 
     return authService.isDoneLoading$.pipe(
-        filter(isDone => isDone), // Wait until isDoneLoading$ is true
-        take(1), // Take the first true emission
+        filter(isDone => isDone), 
+        take(1), 
         switchMap(_ => {
-            // Now that initialization is done, check login status
             const isLoggedIn = authService.isLoggedIn();
-            console.log(`AuthGuard [Browser]: Auth init done. isLoggedIn: ${isLoggedIn}`);
+            // console.log(`AuthGuard [Browser]: Auth init done. isLoggedIn: ${isLoggedIn}`);
             if (isLoggedIn) {
-                console.log('AuthGuard [Browser]: User is logged in. Allowing activation.');
-                return of(true); // Allow navigation
+                // console.log('AuthGuard [Browser]: User is logged in. Allowing activation.');
+                return of(true); 
             } else {
-                // Not logged in, initiate login flow
-                console.log('AuthGuard [Browser]: User not logged in after init, redirecting to IDP...');
+                // console.log('AuthGuard [Browser]: User not logged in after init, redirecting to IDP...');
                 authService.login();
-                return of(false); // Prevent navigation (redirect is happening)
+                return of(false); 
             }
         })
     );

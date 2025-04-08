@@ -23,12 +23,11 @@ export class AppComponent implements OnInit {
     return this.authService.getUserName() ?? "No username";
   }
   async ngOnInit(): Promise<void> {
-    // Reverting to initializing here as APP_INITIALIZER proved problematic
-    console.log('AppComponent ngOnInit');
+    // Initialization handled here for browser
     if (isPlatformBrowser(this.platformId)) {
-       console.log('AppComponent ngOnInit - Running in browser, attempting auth init...');
-       await this.authService.initializeAuth(); // RESTORED
-       console.log('AppComponent ngOnInit - Auth init attempt finished.');
+       // console.log('AppComponent ngOnInit - Running in browser, attempting auth init...');
+       await this.authService.initializeAuth(); 
+       // console.log('AppComponent ngOnInit - Auth init attempt finished.');
     }
   }
   logout(): void {
