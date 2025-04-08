@@ -1,13 +1,18 @@
 import { Routes } from '@angular/router';
-import { AppComponent } from './app.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
-import { AuthGuard } from './guards/auth-guard';
+// import { AuthGuard } from './guards/auth-guard'; // Import class-based guard (old)
+import { authGuard } from './guards/auth-guard'; // Import functional guard (new)
+import { HomeComponent } from './components/core/home-component/home-component';
 
 export const routes: Routes = [
-    { path: '', component: AppComponent },
+    { 
+        path: '', 
+        component: HomeComponent,
+        canActivate: [authGuard] // Use functional guard
+    },
     {
         path: 'dashboard',
         component: DashboardComponent,
-        canActivate: [AuthGuard], 
+        canActivate: [authGuard], // Use functional guard
     }
 ];

@@ -1,7 +1,7 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { AuthService } from './auth.service';
+import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { AuthService } from './services/auth/auth.service';
 import { RouterOutlet } from '@angular/router';
-import { NgIf } from '@angular/common';
+import { NgIf, isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-root',
@@ -11,7 +11,9 @@ import { NgIf } from '@angular/common';
 })
 export class AppComponent implements OnInit {
 
+  title = 'web-app';
   private authService: AuthService = inject(AuthService);
+  private platformId = inject(PLATFORM_ID);
 
   get isLoggedIn(): boolean {
     return this.authService.isLoggedIn();
@@ -21,8 +23,13 @@ export class AppComponent implements OnInit {
     return this.authService.getUserName() ?? "No username";
   }
   async ngOnInit(): Promise<void> {
-    // Initialize the authentication service when the app loads
-    await this.authService.initializeAuth();
+    // Reverting to initializing here as APP_INITIALIZER proved problematic
+    console.log('AppComponent ngOnInit');
+    if (isPlatformBrowser(this.platformId)) {
+       console.log('AppComponent ngOnInit - Running in browser, attempting auth init...');
+       await this.authService.initializeAuth(); // RESTORED
+       console.log('AppComponent ngOnInit - Auth init attempt finished.');
+    }
   }
   logout(): void {
     this.authService.logout();
