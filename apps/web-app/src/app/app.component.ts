@@ -1,30 +1,26 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { AuthService } from './auth.service';
+import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { Title } from '@angular/platform-browser';
+import { AuthService } from './services/auth/auth.service';
 import { RouterOutlet } from '@angular/router';
-import { NgIf } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NgIf],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  standalone: true,
+  imports: [RouterOutlet],
+  template: `<router-outlet></router-outlet>`,
 })
 export class AppComponent implements OnInit {
 
   private authService: AuthService = inject(AuthService);
+  private platformId = inject(PLATFORM_ID);
+  private titleService: Title = inject(Title);
 
-  get isLoggedIn(): boolean {
-    return this.authService.isLoggedIn();
-  }
-
-  get userName(): string {
-    return this.authService.getUserName() ?? "No username";
-  }
   async ngOnInit(): Promise<void> {
-    // Initialize the authentication service when the app loads
-    await this.authService.initializeAuth();
-  }
-  logout(): void {
-    this.authService.logout();
+    this.titleService.setTitle('Apollo Med | Client');
+
+    if (isPlatformBrowser(this.platformId)) {
+       await this.authService.initializeAuth(); 
+    }
   }
 }

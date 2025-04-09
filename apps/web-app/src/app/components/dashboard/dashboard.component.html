@@ -1,1 +1,34 @@
-<p> This is my dashboard layout!</p>
+<div class="container mx-auto px-4 py-8">
+  <mat-card class="p-6 shadow-lg">
+    <mat-card-header class="mb-4">
+      <mat-card-title class="text-2xl font-semibold">Dashboard</mat-card-title>
+      <mat-card-subtitle>Your application overview.</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="mb-4">Here you can display key metrics, charts, or other dashboard elements.</p>
+      
+      <!-- Placeholder for dashboard widgets -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <mat-card class="bg-gray-50 p-4">
+          <mat-card-title class="text-lg">Widget 1</mat-card-title>
+          <mat-card-content>
+            <p>Some data...</p>
+          </mat-card-content>
+        </mat-card>
+        <mat-card class="bg-gray-50 p-4">
+          <mat-card-title class="text-lg">Widget 2</mat-card-title>
+          <mat-card-content>
+            <p>More data...</p>
+          </mat-card-content>
+        </mat-card>
+        <mat-card class="bg-gray-50 p-4">
+          <mat-card-title class="text-lg">Widget 3</mat-card-title>
+          <mat-card-content>
+            <p>Analytics...</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+</div>
