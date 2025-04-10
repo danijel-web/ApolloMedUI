@@ -1,10 +1,15 @@
-<mat-toolbar color="primary" class="flex justify-between shadow-md">
+<mat-toolbar color="primary" class="flex justify-between px-6 shadow-md">
   <span class="text-lg font-semibold">Apollo Med App</span>
-  <div *ngIf="isLoggedIn">
-    <span class="mr-4">Welcome, {{ userName }}!</span>
-    <button mat-stroked-button (click)="logout()">
-      <mat-icon>logout</mat-icon>
-      Logout
+  <div *ngIf="isLoggedIn" class="flex items-center gap-4">
+    <span>Welcome, {{ userName }}!</span>
+    <button mat-icon-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>
     </button>
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
   </div>
-</mat-toolbar> 
+</mat-toolbar>

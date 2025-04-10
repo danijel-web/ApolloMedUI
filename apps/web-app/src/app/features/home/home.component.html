@@ -1,67 +1,76 @@
-<div class="container p-6 space-y-6">
-  
-  <div class="top-toolbar flex flex-wrap items-center gap-4">
-    <button mat-button><mat-icon>search</mat-icon> Patient Overview</button>
-    <button mat-button matBadge="3" matBadgeColor="warn">
-      <mat-icon>chat</mat-icon> Patient Messages
+<div class="p-6 space-y-6">
+
+  <div class="flex flex-wrap md:flex-nowrap items-center gap-2 overflow-x-auto pb-2">
+    <button mat-flat-button color="primary"><mat-icon>search</mat-icon> Patient Overview</button>
+    <button mat-flat-button color="accent" class="relative">
+      <mat-icon class="mr-2">chat</mat-icon> Patient Messages
+      <span
+        matBadge="3"
+        matBadgeColor="warn"
+        matBadgeOverlap="false"
+        class="absolute -top-2 -right-2"
+      ></span>
     </button>
-    <button mat-button><mat-icon>mail</mat-icon> Doctor Messages</button>
-    <button mat-button><mat-icon>schedule</mat-icon> Work Hours</button>
-    <button mat-button><mat-icon>calendar_today</mat-icon> Calendar</button>
-    <button mat-button><mat-icon>settings</mat-icon> Settings</button>
-    <button mat-button><mat-icon>folder</mat-icon> Health Portal</button>
+    
+    
+    <button mat-stroked-button><mat-icon>mail</mat-icon> Doctor Messages</button>
+    <button mat-stroked-button><mat-icon>schedule</mat-icon> Work Hours</button>
+    <button mat-stroked-button><mat-icon>calendar_today</mat-icon> Calendar</button>
+    <button mat-stroked-button><mat-icon>settings</mat-icon> Settings</button>
+    <button mat-stroked-button><mat-icon>folder</mat-icon> Health Portal</button>
   </div>
 
-  <div class="main-grid grid md:grid-cols-3 gap-6">
-  
-    <mat-card class="md:col-span-2 p-4 shadow-md rounded-2xl">
-      <div class="flex justify-between items-center">
+  <!-- Main Grid -->
+  <div class="grid md:grid-cols-3 gap-6">
+    
+    <mat-card class="shadow-md rounded-2xl p-4 md:col-span-2">
+      <div class="flex justify-between items-center mb-4">
         <mat-card-title>Work List</mat-card-title>
         <button mat-button color="primary"><mat-icon>calendar_month</mat-icon> Calendar</button>
       </div>
-      <mat-divider class="my-2"></mat-divider>
-
+      <mat-divider></mat-divider>
+      
       <div class="space-y-4 mt-4">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center py-2 border-b" *ngFor="let item of workList">
-          <div>
+        <div *ngFor="let item of workList" class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 border-b pb-3">
+          <div class="text-sm md:text-base">
             <strong>{{ item.time }}</strong> – {{ item.name }} – {{ item.type }}
           </div>
           <div class="flex flex-wrap gap-2 mt-2 md:mt-0">
             <button mat-flat-button color="primary">{{ item.type === 'Remote Appointment' ? 'Start Remote' : 'Start Visit' }}</button>
             <button mat-stroked-button>Open Patient</button>
-            <button mat-button>Messages</button>
+            <button mat-icon-button matTooltip="Message"><mat-icon>chat</mat-icon></button>
           </div>
         </div>
       </div>
     </mat-card>
 
-    <!-- Actions and Recent Patients -->
-    <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-6">
+
+      <!-- Actions -->
       <mat-card class="p-4 shadow-md rounded-2xl">
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-          <button mat-stroked-button color="accent"><mat-icon>local_pharmacy</mat-icon> Prescription</button>
-          <button mat-stroked-button><mat-icon>assignment</mat-icon> Hospital Referral</button>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <button mat-stroked-button><mat-icon>local_pharmacy</mat-icon> Prescription</button>
+          <button mat-stroked-button><mat-icon>assignment</mat-icon> Referral</button>
           <button mat-stroked-button><mat-icon>science</mat-icon> Lab Order</button>
           <button mat-stroked-button><mat-icon>description</mat-icon> Certificates</button>
           <button mat-stroked-button><mat-icon>image</mat-icon> Imaging</button>
-          <button mat-stroked-button><mat-icon>medication</mat-icon> Medication List</button>
-        </div>
-        <div class="mt-4 text-right">
-          <button mat-mini-fab color="primary" aria-label="Add"><mat-icon>add</mat-icon></button>
+          <button mat-stroked-button><mat-icon>medication</mat-icon> Medication</button>
         </div>
       </mat-card>
 
       <mat-card class="p-4 shadow-md rounded-2xl">
         <mat-card-title>Recent Patients</mat-card-title>
-        <mat-form-field appearance="outline" class="w-full mt-2">
-          <mat-label>Search patient name</mat-label>
+        <mat-form-field appearance="fill" class="w-full mt-4">
+          <mat-label>Search</mat-label>
           <input matInput placeholder="e.g. Olavi Virtanen" />
         </mat-form-field>
-        <mat-list>
-          <mat-list-item *ngFor="let patient of recentPatients">
-            {{ patient }}
-          </mat-list-item>
-        </mat-list>
+        
+        <div class="mt-4 space-y-2">
+          <div *ngFor="let patient of recentPatients" class="flex items-center gap-2 text-sm">
+            <mat-icon>person</mat-icon>
+            <span>{{ patient }}</span>
+          </div>
+        </div>
       </mat-card>
     </div>
   </div>
@@ -71,5 +80,13 @@
       <mat-card-title>Notes</mat-card-title>
       <button mat-mini-fab color="primary" aria-label="Add Note"><mat-icon>add</mat-icon></button>
     </div>
+    <mat-accordion class="mt-4">
+      <mat-expansion-panel *ngFor="let note of notes">
+        <mat-expansion-panel-header>
+          <mat-panel-title>{{ note.title }}</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="px-4 pb-4 text-sm">{{ note.content }}</div>
+      </mat-expansion-panel>
+    </mat-accordion>
   </mat-card>
 </div>

@@ -1,15 +1,17 @@
 import { Component } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
-import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatListModule } from '@angular/material/list';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatDividerModule } from '@angular/material/divider';
 import { CommonModule } from '@angular/common';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatToolbarModule } from '@angular/material/toolbar';
+
 
 
 
@@ -20,13 +22,16 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     MatCardModule,
     MatButtonModule,
-    RouterLink,
     MatIconModule,
     MatFormFieldModule,
     MatInputModule,
     MatListModule,
     MatBadgeModule,
-    MatDividerModule 
+    MatDividerModule,
+    MatMenuModule,
+    MatExpansionModule,
+    MatToolbarModule,
+     
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
@@ -49,6 +54,18 @@ export class HomeComponent {
     'Mikko Nieminen – 300630-789P',
     'Aino Salminen – 010141-321N'
   ];
-  
+
+  notes = [
+    { title: 'Follow-up needed', content: 'Patient reported ongoing symptoms.' },
+    { title: 'Lab Results Reviewed', content: 'Blood test values normal.' },
+    { title: 'Referral Sent', content: 'Sent to neurology for evaluation.' }
+  ];
+
+  isLoggedIn = true;
+  userName = 'Dr. Virtanen';
+
+  logout() {
+    console.log('Logout clicked');
+  }
 
 }
