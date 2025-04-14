@@ -1,12 +1,11 @@
-import { ApplicationConfig, importProvidersFrom, inject, provideAppInitializer, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
-
 import { routes } from './app.routes';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
-import { AuthConfig, OAuthModuleConfig, OAuthService, OAuthStorage, provideOAuthClient, SystemDateTimeProvider, UrlHelperService } from 'angular-oauth2-oidc';
+import { AuthConfig, OAuthModuleConfig, OAuthStorage, provideOAuthClient } from 'angular-oauth2-oidc';
 import { provideHttpClient, withFetch, withInterceptorsFromDi, withNoXsrfProtection } from '@angular/common/http';
 import { AuthService } from './services/auth/auth.service';
-import { authAppInitializerFactory, storageFactory } from './services/auth/auth-app-initializer.factory';
+import { storageFactory } from './services/auth/auth-app-initializer.factory';
 import { authConfig } from './services/auth/auth-config';
 import { authModuleConfig } from './services/auth/auth-module-config';
 
