@@ -6,29 +6,23 @@ import { MainLayoutComponent } from '@layout/main-layout/main-layout.component';
 
 export const routes: Routes = [
     {
-        path: '', // All authenticated routes will go under this layout
+        path: '',
         component: MainLayoutComponent,
         canActivate: [authGuard],
         children: [
             {
-                path: '', // Default route within the layout
+                path: '',
                 pathMatch: 'full',
-                redirectTo: 'home' // Redirect empty path to home
+                redirectTo: 'home'
             },
             { 
-                path: 'home', // Changed from ''
+                path: 'home',
                 component: HomeComponent,
-                // Guard might not be needed here if parent has it, but keep for clarity
-                // canActivate: [authGuard] 
             },
             {
                 path: 'dashboard',
                 component: DashboardComponent,
-                // canActivate: [authGuard], 
             }
-            // Add other feature routes here as children
         ]
     },
-    // Add routes outside the main layout (like a dedicated login page if needed) here
-    // { path: 'login', component: LoginComponent }, 
 ];

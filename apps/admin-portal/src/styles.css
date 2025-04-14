@@ -1,1 +1,116 @@
-/* You can add global styles to this file, and also import other style files */
+.login-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+  }
+  
+  .apollo-logo {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+  
+  .welcome-text {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  
+  .form-control {
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border: 1px solid #ddd;
+  }
+  
+  .btn-login {
+    width: 100%;
+    padding: 12px;
+    background-color: #003B7E;
+    border: none;
+    border-radius: 25px;
+    margin-bottom: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: white;
+  }
+  
+  .btn-login i {
+    font-size: 16px;
+  }
+  
+  .forgot-password {
+    text-align: right;
+    margin-top: 8px;
+  }
+  
+  .forgot-password a {
+    color: #0D6EFD;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  
+  .or-divider {
+    text-align: center;
+    margin: 16px 0;
+    color: #666;
+    font-size: 14px;
+    position: relative;
+  }
+  
+  .or-divider::before,
+  .or-divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background-color: #ddd;
+  }
+  
+  .or-divider::before {
+    left: 0;
+  }
+  
+  .or-divider::after {
+    right: 0;
+  }
+  
+  .field-label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 4px;
+  }
+  
+  .password-container {
+    position: relative;
+  }
+  
+  .show-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0;
+  }
+  
+  .login-info {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 16px;
+  }
+  
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

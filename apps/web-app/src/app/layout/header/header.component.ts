@@ -1,9 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common'; // Use CommonModule instead of NgIf
+import { CommonModule } from '@angular/common';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { AuthService } from '../../services/auth/auth.service'; // Adjust path
+import { AuthService } from '../../services/auth/auth.service';
+import { MatMenuModule } from '@angular/material/menu';
 
 @Component({
   selector: 'app-header',
@@ -12,7 +13,8 @@ import { AuthService } from '../../services/auth/auth.service'; // Adjust path
     CommonModule,
     MatToolbarModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    MatMenuModule
   ],
   templateUrl: './header.component.html'
 })
