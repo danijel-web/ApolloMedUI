@@ -35,7 +35,6 @@ export class AuthService {
 
   logout() {
     if (isPlatformBrowser(this.platformId)) {
-        // console.log('[AuthService] Attempting token revocation and logout redirect...');
         this.oauthService.revokeTokenAndLogout(); 
         this.isAuthenticatedSubject$.next(false);
         this._userProfile = null; 
@@ -47,7 +46,7 @@ export class AuthService {
     try {
         return this.oauthService.getAccessToken();
     } catch (e) {
-        console.error("Error getting access token:", e); // Keep error logs
+        console.error("Error getting access token:", e);
         return '';
     }
   }
