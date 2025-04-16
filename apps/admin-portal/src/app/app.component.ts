@@ -16,7 +16,7 @@ export class AppComponent implements OnInit{
   private titleService: Title = inject(Title);
 
   async ngOnInit(): Promise<void> {
-    this.titleService.setTitle('Apollo Med | Client');
+    this.titleService.setTitle('Apollo Med | Admin');
 
     if (isPlatformBrowser(this.platformId)) {
        await this.authService.initializeAuth(); 
