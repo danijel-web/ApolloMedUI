@@ -1,7 +1,11 @@
 <mat-toolbar class="mat-elevation-z3 justify-between px-4 header-toolbar" color="primary">
-  <button mat-icon-button (click)="collapsed.set(!collapsed())">
-    <mat-icon>menu</mat-icon>
-  </button>
+  <div class="flex items-center gap-4">
+    <button mat-icon-button (click)="collapsed.set(!collapsed())">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <img src="assets/logos/apollo-admin-logo.jpg" alt="Apollo Admin Logo" height="26" style="margin-left: 12px;" />
+  </div>
 
   <div class="toolbar-actions flex items-center gap-4 ml-auto">
     <button mat-button [matMenuTriggerFor]="languageMenu" class="language-button">
