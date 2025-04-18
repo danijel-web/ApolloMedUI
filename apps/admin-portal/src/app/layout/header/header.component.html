@@ -1,15 +1,43 @@
-<mat-toolbar color="primary" class="flex justify-between px-6 shadow-md">
-  <span class="text-lg font-semibold">Apollo Med App</span>
-  <div *ngIf="isLoggedIn" class="flex items-center gap-4">
-    <span>Welcome, {{ userName }}!</span>
-    <button mat-icon-button [matMenuTriggerFor]="userMenu">
-      <mat-icon>account_circle</mat-icon>
+<mat-toolbar class="mat-elevation-z3 justify-between px-4 header-toolbar" color="primary">
+  <button mat-icon-button (click)="collapsed.set(!collapsed())">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <div class="toolbar-actions flex items-center gap-4 ml-auto">
+    <button mat-button [matMenuTriggerFor]="languageMenu" class="language-button">
+      <img src="https://flagcdn.com/us.svg" width="24" height="16" />
     </button>
-    <mat-menu #userMenu="matMenu">
-      <button mat-menu-item (click)="logout()">
-        <mat-icon>logout</mat-icon>
-        <span>Logout</span>
+
+    <mat-menu #languageMenu="matMenu">
+      <button mat-menu-item (click)="changeLanguage('en')">
+        <img src="https://flagcdn.com/us.svg" width="24" height="16" />
+        <span class="ml-2">English</span>
+      </button>
+      <button mat-menu-item (click)="changeLanguage('tr')">
+        <img src="https://flagcdn.com/tr.svg" width="24" height="16" />
+        <span class="ml-2">Turkish</span>
       </button>
     </mat-menu>
+
+    <button mat-icon-button>
+      <mat-icon>fullscreen</mat-icon>
+    </button>
+    <button mat-icon-button>
+      <mat-icon>search</mat-icon>
+    </button>
+    <button mat-icon-button>
+      <mat-icon>notifications</mat-icon>
+    </button>
+
   </div>
 </mat-toolbar>
+
+<mat-sidenav-container>
+  <mat-sidenav opened mode="side" [style.width]="sidenavWidth()" style="background: lightslategray;">
+    <app-sidenav [collapsed]="collapsed()" />
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content">
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
