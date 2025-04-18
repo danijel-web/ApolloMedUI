@@ -1,0 +1,150 @@
+.sidenav-header {
+    padding-top: 24px;
+    text-align: center;
+    overflow: hidden;
+
+    >img {
+        border-radius: 100%;
+        object-fit: cover;
+        margin-bottom: 10px;
+    }
+
+    .header-text {
+        >h3 {
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.5rem;
+        }
+    }
+}
+
+.hide-header-text {
+    opacity: 0;
+    height: 0;
+}
+
+.ml-4 {
+    margin-left: 1rem;
+}
+
+
+.ml-auto {
+    margin-left: auto;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.nav-label-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.label-text {
+    font-size: 14px;
+}
+
+.dropdown-icon {
+    font-size: 18px;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+.sidenav-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+mat-nav-list {
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.nav-label-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.label-text {
+    font-size: 14px;
+}
+
+.dropdown-icon {
+    font-size: 18px;
+    margin-left: 4px;
+}
+
+.sidenav-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem;
+    cursor: pointer;
+}
+
+.user-menu-trigger {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+}
+
+.sidenav-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+mat-nav-list {
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.nav-label-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.label-text {
+    font-size: 14px;
+}
+
+.dropdown-icon {
+    font-size: 18px;
+    margin-left: 4px;
+}
+
+.sidenav-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem;
+    margin-top: auto;
+}
