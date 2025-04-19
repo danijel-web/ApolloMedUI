@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -11,12 +11,14 @@ import { CommonModule } from '@angular/common';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatToolbarModule } from '@angular/material/toolbar';
-
-
-
+import { RouterLink } from '@angular/router'; // Added missing RouterLink import
+import { HomeService } from '../../services/api/home.service'; // Use relative path for service
+import { HttpErrorResponse } from '@angular/common/http';
+import { ApiErrorResponse } from '@shared/models/api-error-response.model'; // Keep relative path
+import { ApiResponse } from '@shared/models/api-response.model'; // Keep relative path
 
 @Component({
-  selector: 'app-home',
+  selector: 'app-home', // Keep existing selector
   standalone: true,
   imports: [
     CommonModule,
@@ -31,13 +33,20 @@ import { MatToolbarModule } from '@angular/material/toolbar';
     MatMenuModule,
     MatExpansionModule,
     MatToolbarModule,
-     
+    RouterLink // Added RouterLink to imports
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
 export class HomeComponent {
+  private homeService = inject(HomeService); // Inject the service
 
+  // Properties to display results or errors from API call
+  apiMessage: string | null = null;
+  apiError: string | null = null;
+  isLoading: boolean = false;
+
+  // Existing mock data
   workList = [
     { time: '09:00 AM', name: 'Juha Lahtinen – 240545-123Y', type: 'Remote Appointment' },
     { time: '09:45 AM', name: 'Kaarina Mäkinen – 210637-963A', type: 'Remote Appointment' },
@@ -61,11 +70,35 @@ export class HomeComponent {
     { title: 'Referral Sent', content: 'Sent to neurology for evaluation.' }
   ];
 
-  isLoggedIn = true;
-  userName = 'Dr. Virtanen';
+  isLoggedIn = true; // Note: This might need to be driven by AuthService later
+  userName = 'Dr. Virtanen'; // Note: This might need to be driven by AuthService later
 
+  // Original logout method (can be updated later to use AuthService)
   logout() {
     console.log('Logout clicked');
   }
 
+  // Method to call the API endpoint
+  callApi(): void {
+    this.isLoading = true;
+    this.apiMessage = null;
+    this.apiError = null;
+
+    this.homeService.getWelcomeMessage().subscribe({
+      next: (response: ApiResponse<string>) => {
+        this.apiMessage = response.data ?? 'No message received.';
+        this.isLoading = false;
+      },
+      error: (error: HttpErrorResponse) => {
+        console.error('API call failed:', error);
+        if (error.error && typeof error.error === 'object' && 'message' in error.error && 'statusCode' in error.error) {
+           const apiError = error.error as ApiErrorResponse;
+           this.apiError = `Error ${apiError.statusCode}: ${apiError.message}`;
+        } else {
+          this.apiError = `An error occurred (Status: ${error.status} ${error.statusText})`;
+        }
+        this.isLoading = false;
+      }
+    });
+  }
 }

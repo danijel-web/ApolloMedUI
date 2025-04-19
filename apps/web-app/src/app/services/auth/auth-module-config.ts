@@ -1,5 +1,5 @@
 import { OAuthModuleConfig } from 'angular-oauth2-oidc';
-import { environment } from 'environments/environment';
+import { environment } from '@web/environments/environment'; // Use relative path
 
 export const authModuleConfig: OAuthModuleConfig = {
   resourceServer: {

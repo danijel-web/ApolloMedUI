@@ -1,5 +1,24 @@
 <div class="p-6 space-y-6">
 
+  <!-- Section for API Call Test -->
+  <mat-card class="p-4 shadow-md rounded-lg">
+    <mat-card-title>API Call Test</mat-card-title>
+    <mat-card-content class="mt-2">
+      <button mat-raised-button color="accent" (click)="callApi()" [disabled]="isLoading">
+        Call /api/home
+      </button>
+      <div *ngIf="isLoading" class="mt-2 text-sm text-gray-600">Loading...</div>
+      <div *ngIf="apiMessage" class="mt-2 p-2 bg-green-100 text-green-800 rounded">
+        <strong>Success:</strong> {{ apiMessage }}
+      </div>
+      <div *ngIf="apiError" class="mt-2 p-2 bg-red-100 text-red-800 rounded">
+        <strong>Error:</strong> {{ apiError }}
+      </div>
+    </mat-card-content>
+  </mat-card>
+  <!-- End API Call Test Section -->
+
+
   <div class="flex flex-wrap md:flex-nowrap items-center gap-2 overflow-x-auto pb-2">
     <button mat-flat-button color="primary"><mat-icon>search</mat-icon> Patient Overview</button>
     <button mat-flat-button color="accent" class="relative">
