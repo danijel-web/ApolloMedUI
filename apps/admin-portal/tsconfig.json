@@ -1,0 +1,3 @@
+{
+  "extends": "./tsconfig.app.json" //Extend the app level config to avoid VS Code issues
+}
