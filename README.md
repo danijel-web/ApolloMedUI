@@ -1,64 +1,111 @@
-# ApolloMed Frontend
+# ApolloMed Frontend Workspace
 
-A healthcare management system frontend built with Angular 19, providing user interfaces for dashboard, appointment scheduling, medical record, patient management and practitioner management.
+An Angular 19 workspace containing frontend applications for the ApolloMed healthcare management system.
 
 ## Overview
 
-ApolloMed frontend application consist of two modules:
+This workspace manages the following applications and shared code:
 
-- **Admin Portal**
-- **Web App**:
+-   **web-app**: The main patient and practitioner facing web application.
+-   **admin-portal**: An administrative portal application.
+-   **shared**: Contains shared services, interceptors, models, etc., used by multiple applications.
 
 ## Prerequisites
 
-- [Angular 19]
-- [Visual Studio Code]
-- [Git]
+-   [Node.js](https://nodejs.org/) (includes npm) - Check `.nvmrc` or `package.json` engines for specific version recommendations.
+-   [Angular CLI](https://angular.io/cli) (Install globally: `npm install -g @angular/cli`)
+-   [Git](https://git-scm.com/)
 
 ## Project Structure
 
+```text
+ApolloMed.UI/
+├── apps/
+│   ├── web-app/              # Main Web Application source
+│   │   └── src/
+│   │       ├── app/
+│   │       ├── assets/
+│   │       └── environments/
+│   └── admin-portal/           # Admin Portal Application source
+│       └── src/
+│           ├── app/
+│           ├── assets/
+│           └── environments/
+├── shared/                     # Shared code (services, interceptors, models)
+│   ├── interceptors/
+│   ├── models/
+│   └── services/
+├── angular.json                # Angular Workspace Configuration
+├── package.json                # Root Dependencies & Scripts
+├── tsconfig.base.json          # Base TypeScript Configuration (with path aliases)
+└── README.md                   # This file
+```
 
-apollo-med-frontend/
-│── apps/
-│   ├── web-app/              # Angular Web Application
-│   │   ├── src/
-│   │   │   ├── app/
-│   │   │   │   ├── components/    # UI Components
-│   │   │   │   ├── pages/         # Page Components
-│   │   │   │   ├── services/      # API & Business Logic 
-│   │   │   │   ├── store/         # State Management (NgRx, 
-│   │   │   │   ├── guards/        # Route Guards
-│   │   │   │   ├── interceptors/  # HTTP Interceptors
-│   │   │   ├── assets/        # Static Assets (Images, Fonts)
-│   │   │   ├── environments/   # Environment Configurations
-│   │   ├── angular.json        # Angular Project Config
-│   │   ├── package.json        # Dependencies
-│   │   ├── tsconfig.json       # TypeScript Configuration
-│   │   ├── README.md           # Web App Documentation
-│   ├── admin-portal/           # Angular Admin Portal
-│   │   ├── src/
-│   │   │   ├── app/
-│   │   │   │   ├── components/    # UI Components
-│   │   │   │   ├── pages/         # Page Components
-│   │   │   │   ├── services/      # API & Business Logic
-│   │   │   │   ├── store/         # State Management (NgRx, 
-│   │   │   │   ├── guards/        # Route Guards
-│   │   │   │   ├── interceptors/  # HTTP Interceptors
-│   │   │   ├── assets/        # Static Assets (Images, Fonts)
-│   │   │   ├── environments/   # Environment Configurations
-│   │   ├── angular.json        # Angular Project Config
-│   │   ├── package.json        # Dependencies
-│   │   ├── tsconfig.json       # TypeScript Configuration
-│   │   ├── README.md           # Admin Portal Documentation
-│── libs/                        # Shared Angular Modules (UI, Services)
-│── package.json                 # Global Dependencies
-│── angular.json                 # Angular Workspace Configuration
-│── README.md                     # Frontend Documentation
+## Setup
 
+1.  **Clone the repository.**
+2.  Navigate to the root `ApolloMed.UI` directory in your terminal.
+3.  Install dependencies:
+    ```bash
+    npm install
+    ```
 
+## Running the Applications
 
-## How to Run
-### 1️⃣ Open the Solution in Visual Studio Code
+Run these commands from the root `ApolloMed.UI` directory:
 
-1. **Right-click** on the project and open in **Integrated Terminal**.
-2. **Run** the following command **ng serve**
+*   **Web App (Development Server):**
+    ```bash
+    ng serve web-app
+    ```
+    (Usually runs on `http://localhost:4200/`)
+
+*   **Admin Portal (Development Server):**
+    ```bash
+    ng serve admin-portal --port 2200 # Or another desired port
+    ```
+    (Runs on `http://localhost:2200/` if using the command above)
+
+*   **Build Web App (Production):**
+    ```bash
+    ng build web-app --configuration production
+    ```
+
+*   **Build Admin Portal (Production):**
+    ```bash
+    ng build admin-portal --configuration production
+    ```
+
+## Configuration
+
+### TypeScript Path Aliases (`tsconfig.base.json`)
+
+Common path aliases are configured in `tsconfig.base.json` to simplify imports:
+
+-   `@shared/*`: Maps to `shared/*`
+-   `@web/environments/*`: Maps to `apps/web-app/src/environments/*`
+-   *(Add other relevant aliases if created, e.g., for admin environments)*
+
+### Environment Configuration (`apps/<app-name>/src/environments/`)
+
+Each application (`web-app`, `admin-portal`) has environment-specific configuration files (e.g., `environment.ts`, `environment.development.ts`, `environment.prod.ts`). Key properties include:
+
+-   `production`: `boolean` (Indicates if the build is for production)
+-   `apiBaseUrl`: `string` (The base URL for the backend `ApolloMed.Api`, e.g., `https://localhost:7070/api`)
+-   `auth`: `object` (Configuration for `angular-oauth2-oidc`)
+    -   `issuer`: `string` (URL of the `ApolloMed.IdentityServer`, e.g., `https://localhost:7088`)
+    -   `redirectUri`: `string` (Where the IDP redirects back after login)
+    -   `clientId`: `string` (`apollo-med-web-client` or `apollo-med-admin-client`)
+    -   `responseType`: `string` (Usually `'code'`)
+    -   `scope`: `string` (OAuth scopes, e.g., `'openid profile apollomed-core-api'`)
+    -   `allowedUrls`: `string[]` (Array of URLs where the auth interceptor should attach tokens, typically includes `apiBaseUrl`)
+
+## Authentication
+
+Authentication is handled using the [angular-oauth2-oidc](https://github.com/manfredsteyer/angular-oauth2-oidc) library, configured to communicate with `ApolloMed.IdentityServer` using the OpenID Connect (OIDC) Authorization Code Flow with PKCE.
+
+Configuration is managed via the `auth` object in the environment files and the providers set up in `app.config.ts` for each application.
+
+## Error Handling
+
+A global HTTP error interceptor (`shared/interceptors/http-error.interceptor.ts`) is registered for both applications. It catches HTTP errors from API calls and uses the shared `NotificationService` (`shared/services/notification.service.ts`) to display/log them (currently logs to the console).

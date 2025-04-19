@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
-import { authGuard } from '@guards/auth-guard';
-import { HomeComponent } from '@features/home/home.component';
-import { DashboardComponent } from '@features/dashboard/dashboard.component';
-import { MainLayoutComponent } from '@layout/main-layout/main-layout.component';
+import { authGuard } from './core/guards/auth-guard'; // Use relative path
+import { HomeComponent } from './features/home/home.component'; // Use relative path
+import { DashboardComponent } from './features/dashboard/dashboard.component'; // Use relative path
+import { MainLayoutComponent } from './layout/main-layout/main-layout.component'; // Use relative path
 
 export const routes: Routes = [
     {

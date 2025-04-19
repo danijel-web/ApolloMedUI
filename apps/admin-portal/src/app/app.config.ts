@@ -3,12 +3,13 @@ import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
-import { provideHttpClient, withInterceptorsFromDi, withNoXsrfProtection } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withNoXsrfProtection } from '@angular/common/http'; // Import HTTP_INTERCEPTORS
 import { AuthConfig, OAuthModuleConfig, OAuthStorage, provideOAuthClient } from 'angular-oauth2-oidc';
 import { AuthService } from './services/auth/auth.service';
 import { authConfig } from './services/auth/auth-config';
 import { authModuleConfig } from './services/auth/auth-module-config';
 import { storageFactory } from './services/auth/auth-app-initializer.factory';
+import { HttpErrorInterceptor } from '@shared/interceptors/http-error.interceptor'; // Import the shared interceptor
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -16,7 +17,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideClientHydration(withEventReplay()),
     provideHttpClient(
-      withInterceptorsFromDi(),
+      withInterceptorsFromDi(), // This enables DI for interceptors provided below
       withNoXsrfProtection()
     ),
     provideOAuthClient(),
@@ -24,5 +25,8 @@ export const appConfig: ApplicationConfig = {
     { provide: AuthConfig, useValue: authConfig },
     { provide: OAuthModuleConfig, useValue: authModuleConfig },
     { provide: OAuthStorage, useFactory: storageFactory },
+
+    // Register the HttpErrorInterceptor
+    { provide: HTTP_INTERCEPTORS, useClass: HttpErrorInterceptor, multi: true },
   ]
 };

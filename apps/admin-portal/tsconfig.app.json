@@ -1,12 +1,14 @@
 /* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
 /* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
-  "extends": "./tsconfig.json",
+  "extends": "../../tsconfig.base.json", // Extend the root base config
   "compilerOptions": {
-    "outDir": "./out-tsc/app",
+    "outDir": "../../dist/out-tsc/admin-portal", // Adjusted outDir relative to root
     "types": [
       "node"
     ]
+    // Removed options that are likely inherited from base (like target, module, etc.)
+    // Keep specific 'types' if needed only for this app
   },
   "files": [
     "src/main.ts",
@@ -16,4 +18,4 @@
   "include": [
     "src/**/*.d.ts"
   ]
-}
+} // Added missing closing brace
