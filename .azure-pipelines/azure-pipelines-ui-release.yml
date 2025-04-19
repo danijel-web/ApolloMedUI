@@ -1,0 +1,180 @@
+# Pipeline for ApolloMed UI Frontend - Release Branches (Deploys to Staging then Production)
+
+trigger:
+  branches:
+    include:
+      - release/* # Or your specific release branch pattern
+  paths:
+    include:
+      - ApolloMed.UI/* # Trigger only on frontend changes
+
+pr: none # No pull request triggers
+
+pool:
+  vmImage: 'ubuntu-latest' # Linux agent often preferred for Node/Angular builds
+
+variables:
+  nodeVersion: '18.x' # Specify Node.js version
+
+stages:
+- stage: Build
+  displayName: Build Frontend Applications for Staging & Prod
+  jobs:
+  - job: BuildJob
+    displayName: Build and Publish Staging & Prod Artifacts
+    steps:
+    - task: NodeTool@0
+      displayName: 'Install Node.js $(nodeVersion)'
+      inputs:
+        versionSpec: $(nodeVersion)
+
+    - script: npm install -g @angular/cli
+      displayName: 'Install Angular CLI Globally'
+
+    - script: npm install
+      displayName: 'NPM Install Dependencies'
+      workingDirectory: 'ApolloMed.UI'
+
+    # Add Lint/Test steps here if applicable
+
+    # --- Build for Staging ---
+    - script: ng build web-app --configuration=staging
+      displayName: 'Build Web App (Staging Config)'
+      workingDirectory: 'ApolloMed.UI'
+
+    - script: ng build admin-portal --configuration=staging
+      displayName: 'Build Admin Portal (Staging Config)'
+      workingDirectory: 'ApolloMed.UI'
+
+    - task: ArchiveFiles@2
+      displayName: 'Archive Web App Files for Staging'
+      inputs:
+        rootFolderOrFile: '$(System.DefaultWorkingDirectory)/ApolloMed.UI/dist/web-app/browser'
+        includeRootFolder: false
+        archiveType: 'zip'
+        archiveFile: '$(Build.ArtifactStagingDirectory)/webapp-staging.zip'
+        replaceExistingArchive: true
+
+    - task: ArchiveFiles@2
+      displayName: 'Archive Admin Portal Files for Staging'
+      inputs:
+        rootFolderOrFile: '$(System.DefaultWorkingDirectory)/ApolloMed.UI/dist/admin-portal/browser'
+        includeRootFolder: false
+        archiveType: 'zip'
+        archiveFile: '$(Build.ArtifactStagingDirectory)/adminportal-staging.zip'
+        replaceExistingArchive: true
+
+    # --- Build for Production ---
+    - script: ng build web-app --configuration=production
+      displayName: 'Build Web App (Production Config)'
+      workingDirectory: 'ApolloMed.UI'
+
+    - script: ng build admin-portal --configuration=production
+      displayName: 'Build Admin Portal (Production Config)'
+      workingDirectory: 'ApolloMed.UI'
+
+    - task: ArchiveFiles@2
+      displayName: 'Archive Web App Files for Production'
+      inputs:
+        rootFolderOrFile: '$(System.DefaultWorkingDirectory)/ApolloMed.UI/dist/web-app/browser'
+        includeRootFolder: false
+        archiveType: 'zip'
+        archiveFile: '$(Build.ArtifactStagingDirectory)/webapp-prod.zip'
+        replaceExistingArchive: true
+
+    - task: ArchiveFiles@2
+      displayName: 'Archive Admin Portal Files for Production'
+      inputs:
+        rootFolderOrFile: '$(System.DefaultWorkingDirectory)/ApolloMed.UI/dist/admin-portal/browser'
+        includeRootFolder: false
+        archiveType: 'zip'
+        archiveFile: '$(Build.ArtifactStagingDirectory)/adminportal-prod.zip'
+        replaceExistingArchive: true
+
+    # --- Publish All Artifacts ---
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Artifacts (Staging & Prod)'
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+        ArtifactName: 'frontend-drop-release'
+        publishLocation: 'Container'
+
+- stage: Deploy_Staging
+  displayName: Deploy Frontend to Staging
+  dependsOn: Build
+  condition: succeeded() # Already triggered by release branch
+  jobs:
+  - deployment: DeployStagingJob
+    displayName: Deploy WebApp and AdminPortal to Staging
+    environment: 'ApolloMed-Staging-Frontend' # Replace with your Azure DevOps Environment name for Staging Frontend
+    variables:
+    - group: ApolloMed-Staging-Variables # Replace with your Variable Group name for Staging
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - task: DownloadBuildArtifacts@1
+            displayName: 'Download Build Artifacts'
+            inputs:
+              buildType: 'current'
+              downloadType: 'single'
+              artifactName: 'frontend-drop-release'
+              downloadPath: '$(System.ArtifactsDirectory)'
+
+          - task: AzureRmWebAppDeployment@4
+            displayName: 'Deploy Web App to Staging App Service'
+            inputs:
+              ConnectionType: 'AzureRM'
+              azureSubscription: '$(AzureServiceConnection)'
+              appType: 'webAppLinux'
+              WebAppName: '$(WebAppServiceName)' # Variable from Staging Variable Group
+              package: '$(System.ArtifactsDirectory)/frontend-drop-release/webapp-staging.zip' # Deploy staging build
+
+          - task: AzureRmWebAppDeployment@4
+            displayName: 'Deploy Admin Portal to Staging App Service'
+            inputs:
+              ConnectionType: 'AzureRM'
+              azureSubscription: '$(AzureServiceConnection)'
+              appType: 'webAppLinux'
+              WebAppName: '$(AdminPortalServiceName)' # Variable from Staging Variable Group
+              package: '$(System.ArtifactsDirectory)/frontend-drop-release/adminportal-staging.zip' # Deploy staging build
+
+- stage: Deploy_Production
+  displayName: Deploy Frontend to Production
+  dependsOn: Deploy_Staging
+  condition: succeeded() # Only run if Staging succeeded
+  jobs:
+  - deployment: DeployProdJob
+    displayName: Deploy WebApp and AdminPortal to Production
+    environment: 'ApolloMed-Production-Frontend' # Replace with your Azure DevOps Environment name for Production Frontend (Requires Approval)
+    variables:
+    - group: ApolloMed-Production-Variables # Replace with your Variable Group name for Production
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - task: DownloadBuildArtifacts@1
+            displayName: 'Download Build Artifacts'
+            inputs:
+              buildType: 'current'
+              downloadType: 'single'
+              artifactName: 'frontend-drop-release'
+              downloadPath: '$(System.ArtifactsDirectory)'
+
+          - task: AzureRmWebAppDeployment@4
+            displayName: 'Deploy Web App to Production App Service'
+            inputs:
+              ConnectionType: 'AzureRM'
+              azureSubscription: '$(AzureServiceConnection)'
+              appType: 'webAppLinux'
+              WebAppName: '$(WebAppServiceName)' # Variable from Production Variable Group
+              package: '$(System.ArtifactsDirectory)/frontend-drop-release/webapp-prod.zip' # Deploy production build
+
+          - task: AzureRmWebAppDeployment@4
+            displayName: 'Deploy Admin Portal to Production App Service'
+            inputs:
+              ConnectionType: 'AzureRM'
+              azureSubscription: '$(AzureServiceConnection)'
+              appType: 'webAppLinux'
+              WebAppName: '$(AdminPortalServiceName)' # Variable from Production Variable Group
+              package: '$(System.ArtifactsDirectory)/frontend-drop-release/adminportal-prod.zip' # Deploy production build
