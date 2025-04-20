@@ -99,7 +99,7 @@ stages:
             displayName: 'Deploy Web App to UAT App Service'
             inputs:
               ConnectionType: 'AzureRM'
-              azureSubscription: '$(AzureServiceConnection)' # Variable from Variable Group
+              azureSubscription: 'ARM-UAT-Connection' # Variable from Variable Group
               appType: 'webAppLinux' # Or 'webApp' if using Windows
               WebAppName: '$(WebAppServiceName)' # Variable from Variable Group (e.g., apollomed-uat-webapp-...)
               package: '$(System.ArtifactsDirectory)/frontend-drop-uat/webapp-uat.zip'
@@ -109,7 +109,7 @@ stages:
             displayName: 'Deploy Admin Portal to UAT App Service'
             inputs:
               ConnectionType: 'AzureRM'
-              azureSubscription: '$(AzureServiceConnection)'
+              azureSubscription: 'ARM-UAT-Connection'
               appType: 'webAppLinux' # Or 'webApp' if using Windows
               WebAppName: '$(AdminPortalServiceName)' # Variable from Variable Group (e.g., apollomed-uat-admin-...)
               package: '$(System.ArtifactsDirectory)/frontend-drop-uat/adminportal-uat.zip'
