@@ -11,8 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-// Import HasPermissionDirective if used in template
-import { HasPermissionDirective } from '@shared/directives/has-permission.directive';
+// HasPermissionDirective import removed as it's not used in the current template
 
 
 @Component({
@@ -28,8 +27,8 @@ import { HasPermissionDirective } from '@shared/directives/has-permission.direct
     MatIconModule,
     MatFormFieldModule,
     MatInputModule,
-    MatProgressSpinnerModule,
-    HasPermissionDirective // Import if used in template
+    MatProgressSpinnerModule
+    // HasPermissionDirective removed from imports
   ],
   templateUrl: './role-list.component.html',
   styleUrls: ['./role-list.component.css']
