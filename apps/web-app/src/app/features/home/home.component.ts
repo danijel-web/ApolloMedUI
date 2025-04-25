@@ -1,38 +1,18 @@
 import { Component, inject } from '@angular/core';
-import { MatCardModule } from '@angular/material/card';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatListModule } from '@angular/material/list';
-import { MatBadgeModule } from '@angular/material/badge';
-import { MatDividerModule } from '@angular/material/divider';
 import { CommonModule } from '@angular/common';
-import { MatMenuModule } from '@angular/material/menu';
-import { MatExpansionModule } from '@angular/material/expansion';
-import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterLink } from '@angular/router'; // Added missing RouterLink import
 import { HomeService } from '../../services/api/home.service'; // Use relative path for service
 import { HttpErrorResponse } from '@angular/common/http';
 import { ApiErrorResponse } from '@shared/models/api-error-response.model'; // Keep relative path
 import { ApiResponse } from '@shared/models/api-response.model'; // Keep relative path
+import { SharedUiModule } from '../../core/shared-ui/shared-ui/angular-material.module';
 
 @Component({
-  selector: 'app-home', // Keep existing selector
+  selector: 'app-home',
   standalone: true,
   imports: [
     CommonModule,
-    MatCardModule,
-    MatButtonModule,
-    MatIconModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatListModule,
-    MatBadgeModule,
-    MatDividerModule,
-    MatMenuModule,
-    MatExpansionModule,
-    MatToolbarModule,
+    SharedUiModule,
     RouterLink // Added RouterLink to imports
   ],
   templateUrl: './home.component.html',
@@ -46,14 +26,62 @@ export class HomeComponent {
   apiError: string | null = null;
   isLoading: boolean = false;
 
-  // Existing mock data
+  topMenu = [
+    { icon: 'visibility', label: 'Patient Overview' },
+    { icon: 'mark_email_unread', label: 'Patient Messages', badge: 3 },
+    { icon: 'chat', label: 'Doctor Messages' },
+    { icon: 'schedule', label: 'Work Hours' },
+    { icon: 'calendar_today', label: 'Calendar' },
+    { icon: 'settings', label: 'Settings' },
+    { icon: 'folder', label: 'Health Portal' }
+  ];
+
   workList = [
-    { time: '09:00 AM', name: 'Juha Lahtinen – 240545-123Y', type: 'Remote Appointment' },
-    { time: '09:45 AM', name: 'Kaarina Mäkinen – 210637-963A', type: 'Remote Appointment' },
-    { time: '10:30 AM', name: 'Antti Virtanen – 060526-741B', type: 'Visit' },
-    { time: '11:15 AM', name: 'Mari Hiltunen – 060526-741B', type: 'Call' },
-    { time: '01:00 PM', name: 'Petri Niemi – 060526-741B', type: 'Consultation' },
-    { time: '02:15 PM', name: 'Laura Leppänen – 151139-258J', type: 'Remote Appointment' }
+    {
+      time: '09:00 AM',
+      name: 'Juha Lahtinen – 240545-123Y',
+      id: '240545-123Y',
+      type: 'Remote Appointment'
+    },
+    {
+      time: '09:45 AM',
+      name: 'Kaarina Mäkinen – 210637-963A',
+      id: '210637-963A',
+      type: 'Remote Appointment'
+    },
+    {
+      time: '10:30 AM',
+      name: 'Antti Virtanen – 060526-741B',
+      id: '060526-741B',
+      type: 'Visit'
+    },
+    {
+      time: '11:15 AM',
+      name: 'Mari Hiltunen – 060526-741B',
+      id: '060526-741B',
+      type: 'Call'
+    },
+    {
+      time: '01:00 PM',
+      name: 'Petri Niemi – 060526-741B',
+      id: '060526-741B',
+      type: 'Consultation'
+    },
+    {
+      time: '02:15 PM',
+      name: 'Laura Leppänen – 151139-258J',
+      id: '151139-258J',
+      type: 'Remote Appointment'
+    }
+  ];
+
+  actions = [
+    { icon: 'assignment', label: 'Referral' },
+    { icon: 'science', label: 'Lab Order' },
+    { icon: 'description', label: 'Certificates' },
+    { icon: 'receipt', label: 'Prescription' },
+    { icon: 'image', label: 'Imaging' },
+    { icon: 'medication', label: 'Medication' }
   ];
 
   recentPatients = [
@@ -70,15 +98,13 @@ export class HomeComponent {
     { title: 'Referral Sent', content: 'Sent to neurology for evaluation.' }
   ];
 
-  isLoggedIn = true; // Note: This might need to be driven by AuthService later
-  userName = 'Dr. Virtanen'; // Note: This might need to be driven by AuthService later
+  isLoggedIn = true;
+  userName = 'Dr. Virtanen';
 
-  // Original logout method (can be updated later to use AuthService)
   logout() {
     console.log('Logout clicked');
   }
 
-  // Method to call the API endpoint
   callApi(): void {
     this.isLoading = true;
     this.apiMessage = null;

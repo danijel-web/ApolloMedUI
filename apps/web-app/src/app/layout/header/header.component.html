@@ -1,27 +1,27 @@
-<mat-toolbar color="primary" class="flex justify-between px-6 shadow-md items-center">
+<mat-toolbar class="bg-white shadow-sm h-16 px-6 flex justify-between items-center">
 
   <div class="flex items-center gap-2">
-    <img src="/assets/logos/logo-web-dark.png" alt="ApolloMed Logo" class="h-12 w-48 rounded-full" />
+    <img src="/assets/logos/logo-web-dark.png" alt="ApolloMed Logo" class="h-10 w-44 rounded-full" />
   </div>
-
-  <div class="flex-1 px-4 flex justify-center">
-    <mat-form-field appearance="fill" class="w-full max-w-md m-0">
-      <input matInput placeholder="Hae avainsanoja..." />
-      <button mat-icon-button matSuffix>
-        <mat-icon>search</mat-icon>
+  <div class="flex-1 flex justify-center">
+    <div class="bg-gray-100 border border-gray-300 rounded-full flex items-center px-4 py-1 w-full max-w-md shadow-sm">
+      <input type="text" placeholder="Hae avainsanoja..."
+        class="flex-1 outline-none bg-transparent text-sm text-gray-700" />
+      <button>
+        <mat-icon class="text-gray-500">search</mat-icon>
       </button>
-    </mat-form-field>
+    </div>
   </div>
 
-  <div class="flex items-center gap-4">
-    <button mat-icon-button>
-      <mat-icon>notifications</mat-icon>
+  <div class="flex items-center gap-3">
+    <button mat-icon-button class="bg-gray-100 hover:bg-gray-200 rounded-full p-1">
+      <mat-icon>notifications_none</mat-icon>
     </button>
 
-    <div class="flex items-center gap-1 cursor-pointer" [matMenuTriggerFor]="userMenu">
+    <button mat-icon-button class="bg-gray-100 hover:bg-gray-200 rounded-full p-1" [matMenuTriggerFor]="userMenu">
       <mat-icon>account_circle</mat-icon>
       <mat-icon>arrow_drop_down</mat-icon>
-    </div>
+    </button>
 
     <mat-menu #userMenu="matMenu">
       <div class="px-4 py-2 text-sm text-muted" style="font-weight: 500;">
