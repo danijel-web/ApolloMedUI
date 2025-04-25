@@ -22,6 +22,14 @@ export const routes: Routes = [
                 canActivate: [permissionGuard], // Protect this feature section
                 data: { permissions: ['RoleManagement.Read'] } // Use string literal for permission code
             },
+            // Route for User Management Feature
+            {
+                path: 'user-management', // Base path for user management
+                loadChildren: () => import('./features/user-management/user-management.module')
+                                    .then(m => m.UserManagementModule),
+                canActivate: [permissionGuard], // Protect this feature section
+                data: { permissions: ['UserManagement.Read'] } // Requires user read permission
+            },
 
             // Default route within the layout (optional)
             // { path: '', redirectTo: 'dashboard', pathMatch: 'full' }

@@ -22,7 +22,8 @@ import { SidenavComponent } from '../sidenav/sidenav.component';
     MatSidenavModule,
     SidenavComponent
   ],
-  templateUrl: './header.component.html'
+  templateUrl: './header.component.html',
+  styleUrls: ['./header.component.css'] // Add reference to the CSS file
 })
 export class HeaderComponent {
 

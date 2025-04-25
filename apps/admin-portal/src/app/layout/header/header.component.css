@@ -1,0 +1,25 @@
+/* Ensure the sidenav container takes up the remaining height */
+mat-sidenav-container {
+  /* Height calculation: 100% of viewport height minus the header toolbar height */
+  /* Adjust '64px' if your toolbar height is different */
+  height: calc(100vh - 64px);
+}
+
+/* Ensure the main content area scrolls if needed */
+.mat-sidenav-content {
+  height: 100%; /* Fill the container height */
+  overflow: auto; /* Allow scrolling for content overflow */
+  padding: 16px; /* Add some padding around the content */
+}
+
+/* Optional: Style for the header toolbar itself if needed */
+.header-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Keep header above content */
+}
+
+.header-logo {
+  height: 26px;
+  margin-left: 12px;
+}

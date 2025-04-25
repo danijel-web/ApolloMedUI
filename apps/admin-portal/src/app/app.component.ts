@@ -19,7 +19,15 @@ export class AppComponent implements OnInit{
     this.titleService.setTitle('Apollo Med | Admin');
 
     if (isPlatformBrowser(this.platformId)) {
-       await this.authService.initializeAuth(); 
+       // Initialize authentication first
+       await this.authService.initializeAuth();
+
+       // Hide the initial static loader from index.html
+       const loaderElement = document.getElementById('app-initial-loader');
+       if (loaderElement) {
+         // loaderElement.style.display = 'none'; // Or fade out, then remove
+         loaderElement.remove(); // Remove it completely once Angular is ready
+       }
     }
   }
 }

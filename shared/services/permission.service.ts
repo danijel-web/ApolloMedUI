@@ -1,23 +1,51 @@
-import { Injectable } from '@angular/core';
-import { OAuthService } from 'angular-oauth2-oidc';
+import { Injectable, signal, WritableSignal } from '@angular/core'; // Import signal
+import { OAuthService, OAuthEvent } from 'angular-oauth2-oidc';
+import { filter } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root' // Provide globally
 })
 export class PermissionService {
 
-  private userRoles: string[] = [];
-  private userPermissions: string[] = [];
+  // Use signals to store roles and permissions
+  private _userRoles: WritableSignal<string[]> = signal([]);
+  private _userPermissions: WritableSignal<string[]> = signal([]);
+
+  // Public read-only signals
+  public readonly userRoles = this._userRoles.asReadonly();
+  public readonly userPermissions = this._userPermissions.asReadonly();
+  // Signal to indicate if the first attempt to load claims is done
+  private _initialLoadAttempted: WritableSignal<boolean> = signal(false);
+  public readonly initialClaimsLoadAttempted = this._initialLoadAttempted.asReadonly();
+
 
   constructor(private oauthService: OAuthService) {
-    // Subscribe to events or load claims when the service initializes
-    // This might need adjustment based on how angular-oauth2-oidc is configured
-    this.loadClaims();
+    // Don't load claims immediately. Wait for the library's events.
+    // this.loadClaims(); // REMOVED
 
-    // Consider subscribing to token received events to reload claims if needed
-    // this.oauthService.events
-    //   .pipe(filter(e => e.type === 'token_received' || e.type === 'user_profile_loaded'))
-    //   .subscribe(_ => this.loadClaims());
+    // Subscribe to events indicating claims might be ready
+    this.oauthService.events
+      .pipe(
+          // Filter for events that typically signify claims are available
+          // 'token_received' happens after successful token exchange
+          // 'user_profile_loaded' happens if loadUserProfile is used
+          // 'session_terminated', 'session_error' could be used to clear claims
+          filter((e: OAuthEvent) => e.type === 'token_received' || e.type === 'user_profile_loaded') // Add type to 'e' and use imported filter
+          // Add others like 'discovery_document_loaded' if needed depending on setup
+      )
+      .subscribe((event: OAuthEvent) => { // Add type to event if needed for logging
+          console.log(`OAuth event '${event.type}' received, attempting to load claims...`);
+          console.log('OAuth event received, attempting to load claims...');
+          this.loadClaims();
+      });
+
+      // Also attempt to load claims initially IF a valid token already exists
+      // This handles scenarios like page refresh where the service initializes
+      // after the auth library has already restored the session.
+      if (this.oauthService.hasValidIdToken() || this.oauthService.hasValidAccessToken()) {
+          console.log('Initial check: Valid token found, attempting to load claims...');
+          this.loadClaims();
+      }
   }
 
   private loadClaims(): void {
@@ -25,33 +53,42 @@ export class PermissionService {
 
     console.log('claims', claims)
     if (claims) {
+      let roles: string[] = [];
+      let permissions: string[] = [];
+
       // Extract roles - handles both single string and array for 'role' claim
       const rolesClaim = claims['role']; // Adjust claim name if different
       if (Array.isArray(rolesClaim)) {
-        this.userRoles = rolesClaim;
+        roles = rolesClaim;
       } else if (typeof rolesClaim === 'string') {
-        this.userRoles = [rolesClaim];
-      } else {
-        this.userRoles = [];
+        roles = [rolesClaim];
       }
 
       // Extract permissions - handles both single string and array for 'permission' claim
       const permissionsClaim = claims['permission']; // Adjust claim name if different
        if (Array.isArray(permissionsClaim)) {
-        this.userPermissions = permissionsClaim;
+        permissions = permissionsClaim;
       } else if (typeof permissionsClaim === 'string') {
         // Handle potential space-separated or comma-separated string if needed
-        this.userPermissions = [permissionsClaim]; // Basic handling for single string
-      } else {
-        this.userPermissions = [];
+        permissions = [permissionsClaim]; // Basic handling for single string
       }
 
-      // console.log('Loaded Roles:', this.userRoles);
-      // console.log('Loaded Permissions:', this.userPermissions);
+      // Update signals
+      this._userRoles.set(roles);
+      this._userPermissions.set(permissions);
+
+      console.log('Loaded Roles Signal:', this._userRoles());
+      console.log('Loaded Permissions Signal:', this._userPermissions());
     } else {
-      this.userRoles = [];
-      this.userPermissions = [];
-      // console.log('No identity claims found.');
+       // Clear signals if no claims found
+      this._userRoles.set([]);
+      this._userPermissions.set([]);
+      console.log('No identity claims found, clearing signals.');
+    }
+    // Mark initial load attempt as complete regardless of success
+    if (!this._initialLoadAttempted()) {
+        this._initialLoadAttempted.set(true);
+        console.log('Initial claims load attempt finished.');
     }
   }
 
@@ -62,11 +99,12 @@ export class PermissionService {
    * @returns True if the user has the permission, false otherwise.
    */
   public hasPermission(requiredPermission: string): boolean {
-    // Ensure claims are loaded if they weren't available initially
-    if (this.userPermissions.length === 0 && this.oauthService.hasValidAccessToken()) {
-        this.loadClaims();
-    }
-    return this.userPermissions.includes(requiredPermission);
+    // Rely on claims being loaded by the event subscription or initial load
+    // if (this.userPermissions.length === 0 && this.oauthService.hasValidAccessToken()) {
+    //     this.loadClaims(); // REMOVED Fallback
+    // }
+    // Read from the signal
+    return this._userPermissions().includes(requiredPermission);
   }
 
   /**
@@ -76,11 +114,12 @@ export class PermissionService {
    * @returns True if the user has the role, false otherwise.
    */
   public hasRole(requiredRole: string): boolean {
-     // Ensure claims are loaded if they weren't available initially
-     if (this.userRoles.length === 0 && this.oauthService.hasValidAccessToken()) {
-        this.loadClaims();
-    }
-    return this.userRoles.includes(requiredRole);
+     // Rely on claims being loaded by the event subscription or initial load
+    //  if (this.userRoles.length === 0 && this.oauthService.hasValidAccessToken()) {
+    //     this.loadClaims(); // REMOVED Fallback
+    // }
+    // Read from the signal
+    return this._userRoles().includes(requiredRole);
   }
 
   /**
@@ -88,11 +127,12 @@ export class PermissionService {
    * @returns An array of permission strings.
    */
   public getPermissions(): string[] {
-     // Ensure claims are loaded if they weren't available initially
-     if (this.userPermissions.length === 0 && this.oauthService.hasValidAccessToken()) {
-        this.loadClaims();
-    }
-    return [...this.userPermissions]; // Return a copy
+     // Rely on claims being loaded by the event subscription or initial load
+    //  if (this.userPermissions.length === 0 && this.oauthService.hasValidAccessToken()) {
+    //     this.loadClaims(); // REMOVED Fallback
+    // }
+    // Read from the signal
+    return [...this._userPermissions()]; // Return a copy
   }
 
    /**
@@ -100,11 +140,12 @@ export class PermissionService {
    * @returns An array of role strings.
    */
   public getRoles(): string[] {
-     // Ensure claims are loaded if they weren't available initially
-     if (this.userRoles.length === 0 && this.oauthService.hasValidAccessToken()) {
-        this.loadClaims();
-    }
-    return [...this.userRoles]; // Return a copy
+     // Rely on claims being loaded by the event subscription or initial load
+    //  if (this.userRoles.length === 0 && this.oauthService.hasValidAccessToken()) {
+    //     this.loadClaims(); // REMOVED Fallback
+    // }
+    // Read from the signal
+    return [...this._userRoles()]; // Return a copy
   }
 
   // Optional: Add a method to explicitly reload claims if needed

@@ -94,16 +94,20 @@ export class SidenavComponent {
 
   // Computed signal to filter menu items based on permissions
   filteredMenuItems = computed(() => {
-    return this.filterMenu(this.baseMenuItems);
+    // Read the userPermissions signal to make this computed signal reactive
+    const currentPermissions = this.permissionService.userPermissions();
+    console.log('Sidenav filtering menu. Current permissions:', currentPermissions); // Debug log
+    return this.filterMenu(this.baseMenuItems, currentPermissions);
   });
 
-  private filterMenu(items: menuItem[]): menuItem[] {
+  private filterMenu(items: menuItem[], currentPermissions: string[]): menuItem[] {
     return items
-      .filter(item => !item.requiredPermission || this.permissionService.hasPermission(item.requiredPermission))
+      // Filter based on the permissions signal value passed in
+      .filter(item => !item.requiredPermission || currentPermissions.includes(item.requiredPermission))
       .map(item => ({
         ...item,
-        // Recursively filter children if they exist
-        children: item.children ? this.filterMenu(item.children) : undefined
+        // Recursively filter children if they exist, passing current permissions down
+        children: item.children ? this.filterMenu(item.children, currentPermissions) : undefined
       }))
       // Optional: Remove parent items if they have no visible children after filtering
       .filter(item => !item.children || item.children.length > 0);

@@ -1,88 +1,76 @@
-<h2>{{ isEditMode ? 'Edit Role' : 'Create New Role' }}</h2>
+<!-- Page Title -->
+<h2 class="text-2xl font-semibold mb-4">{{ isEditMode ? 'Edit Role' : 'Create New Role' }}</h2>
 
-<div *ngIf="isLoading" class="loading-shade">
-  <!-- <mat-spinner></mat-spinner> -->
-  Loading Role Data...
+<!-- Loading Indicator -->
+<div *ngIf="isLoading" class="flex justify-center items-center py-10">
+  <mat-spinner diameter="50"></mat-spinner>
 </div>
 
-<form [formGroup]="roleForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
-  <!-- Basic Role Info -->
-  <div class="form-section mb-6 p-4 border rounded">
-    <h3 class="text-lg font-semibold mb-3">Role Details</h3>
+<!-- Form Container -->
+<form [formGroup]="roleForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading" class="space-y-6">
 
-    <!-- Role Name -->
-    <div>
-      <!-- Example using standard input -->
-      <label for="roleName" class="block text-sm font-medium text-gray-700">Role Name:</label>
-      <input
-        id="roleName"
-        type="text"
-        formControlName="name"
-        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-        [ngClass]="{'border-red-500': roleForm.get('name')?.invalid && roleForm.get('name')?.touched}"
-        required>
-      <div *ngIf="roleForm.get('name')?.invalid && roleForm.get('name')?.touched" class="text-red-600 text-sm mt-1">
-        Role name is required.
-      </div>
-    </div>
+  <!-- Basic Role Info Card -->
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Role Details</mat-card-title>
+    </mat-card-header>
+    <mat-card-content class="pt-4 space-y-4">
+      <!-- Role Name -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Role Name</mat-label>
+        <input matInput formControlName="name" required>
+        <mat-error *ngIf="roleForm.get('name')?.hasError('required')">
+          Role name is required.
+        </mat-error>
+      </mat-form-field>
 
-    <!-- Role Description -->
-    <div class="mt-4">
-      <label for="roleDescription" class="block text-sm font-medium text-gray-700">Description:</label>
-      <textarea
-        id="roleDescription"
-        formControlName="description"
-        rows="3"
-        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-      </textarea>
-    </div>
-  </div>
+      <!-- Role Description -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Description (Optional)</mat-label>
+        <textarea matInput formControlName="description" rows="3"></textarea>
+      </mat-form-field>
+    </mat-card-content>
+  </mat-card>
 
-  <!-- Permissions Assignment -->
-  <div class="form-section p-4 border rounded">
-    <h3 class="text-lg font-semibold mb-3">Assign Permissions</h3>
-    <div *ngIf="permissionGroups.length === 0">Loading permissions...</div>
+  <!-- Permissions Assignment Card -->
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Assign Permissions</mat-card-title>
+    </mat-card-header>
+    <mat-card-content class="pt-4">
+      <div *ngIf="permissionGroups.length === 0 && !isLoading">Loading permissions...</div>
 
-    <div *ngFor="let group of permissionGroups" class="mb-4 p-3 border-b last:border-b-0">
-      <h4 class="text-md font-medium mb-2">{{ group.featureName }}</h4>
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
-        <div *ngFor="let perm of group.permissions" class="flex items-center">
-           <!-- Use standard checkbox or Material Checkbox -->
-           <input
-             type="checkbox"
-             [id]="'perm-' + perm.id"
-             [(ngModel)]="perm.assigned"
-             [ngModelOptions]="{standalone: true}"
-             class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded mr-2">
-           <label [for]="'perm-' + perm.id" class="text-sm" [title]="perm.description || perm.actionName">
-             {{ perm.actionName }}
-           </label>
-           <!-- Example using MatCheckbox:
-           <mat-checkbox
-             [id]="'perm-' + perm.id"
-             [(ngModel)]="perm.assigned"
-             [ngModelOptions]="{standalone: true}"
-             [title]="perm.description || perm.actionName">
-             {{ perm.actionName }}
-           </mat-checkbox>
-           -->
+      <!-- Permission Groups -->
+      <div *ngFor="let group of permissionGroups" class="mb-4 last:mb-0">
+        <h4 class="text-md font-semibold mb-2 border-b pb-1">{{ group.featureName }}</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-1 pt-2">
+          <!-- Permission Checkboxes -->
+          <mat-checkbox
+            *ngFor="let perm of group.permissions"
+            class="permission-checkbox"
+            [(ngModel)]="perm.assigned"
+            [ngModelOptions]="{standalone: true}"
+            [title]="perm.description || perm.actionName">
+            {{ perm.actionName }}
+          </mat-checkbox>
         </div>
       </div>
-    </div>
-  </div>
+    </mat-card-content>
+  </mat-card>
 
   <!-- Action Buttons -->
-  <div class="mt-6 flex justify-end gap-3">
-    <button type="button" (click)="cancel()" class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+  <div class="flex justify-end gap-3 pt-4">
+    <button type="button" mat-stroked-button (click)="cancel()">
       Cancel
     </button>
     <button
       type="submit"
-      [disabled]="roleForm.invalid || isSaving"
-      class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed">
+      mat-flat-button color="primary"
+      [disabled]="roleForm.invalid || isSaving">
       <span *ngIf="!isSaving">{{ isEditMode ? 'Update Role' : 'Create Role' }}</span>
-      <span *ngIf="isSaving">Saving...</span>
-      <!-- Add spinner if desired -->
+      <!-- Spinner shown when saving -->
+      <mat-spinner *ngIf="isSaving" diameter="20" mode="indeterminate" class="inline-block ml-2 align-middle"></mat-spinner>
     </button>
   </div>
+
 </form>
