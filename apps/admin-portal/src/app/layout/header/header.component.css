@@ -18,3 +18,8 @@ mat-sidenav-container {
   top: 0;
   z-index: 1000; /* Keep header above content */
 }
+
+.header-logo {
+  height: 26px;
+  margin-left: 12px;
+}
