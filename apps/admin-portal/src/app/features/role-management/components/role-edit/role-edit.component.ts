@@ -1,22 +1,30 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormArray, ReactiveFormsModule, FormsModule } from '@angular/forms'; // Added FormsModule for ngModel
 import { ActivatedRoute, Router, RouterModule } from '@angular/router'; // Added RouterModule
-import { CommonModule } from '@angular/common'; // Added CommonModule
-import { Subject } from 'rxjs';
-import { takeUntil, switchMap } from 'rxjs/operators';
+import { CommonModule } from '@angular/common';
+import { Subject, forkJoin, of, throwError } from 'rxjs'; // Added forkJoin, of, throwError
+import { takeUntil, switchMap, map, catchError } from 'rxjs/operators'; // Added map, catchError
 // Import Angular Material modules if used
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatCardModule } from '@angular/material/card'; // Example if using cards
-// Import services (RoleService, PermissionService, NotificationService)
-// Import models/interfaces (Role, PermissionGroup)
+import { MatCardModule } from '@angular/material/card';
+import { RoleAdminService } from '../../../../services/role-admin.service';
+import { NotificationService } from '@shared/services/notification.service'; // Import NotificationService
+// Import models/interfaces from correct path alias
+import { PermissionGroupDto, PermissionDto } from '@shared/models/admin/roles/permission.dto';
+import { RoleDto, RoleCreateDto, RoleUpdateDto } from '@shared/models/admin/roles/role.dto';
 
-interface PermissionGroup {
+// Define ViewModels used in the component
+interface PermissionViewModel extends PermissionDto {
+  assigned: boolean;
+}
+
+interface PermissionGroupViewModel {
   featureName: string;
-  permissions: { id: number; actionName: string; permissionCode: string; description?: string; assigned: boolean }[];
+  permissions: PermissionViewModel[];
 }
 
 // Import HasPermissionDirective if used in template
@@ -46,32 +54,83 @@ export class RoleEditComponent implements OnInit, OnDestroy {
   roleForm!: FormGroup; // Use definite assignment assertion or initialize in constructor
   isEditMode = false;
   roleId: string | null = null;
-  isLoading = false;
+  isLoading = true;
   isSaving = false;
-  permissionGroups: PermissionGroup[] = []; // To display grouped permissions
+  permissionGroups: PermissionGroupViewModel[] = []; // Use view model
   private destroy$ = new Subject<void>();
 
   constructor(
     private fb: FormBuilder,
     private route: ActivatedRoute,
-    private router: Router
-    // Inject RoleService, PermissionService, NotificationService
+    private router: Router,
+    private roleAdminService: RoleAdminService,
+    private notificationService: NotificationService // Inject NotificationService
   ) {}
+
+  // Alternative using inject function:
+  // private fb = inject(FormBuilder);
+  // private route = inject(ActivatedRoute);
+  // private router = inject(Router);
+  // private roleAdminService = inject(RoleAdminService);
+  // private notificationService = inject(NotificationService);
+
 
   ngOnInit(): void {
     this.initializeForm();
-    this.loadPermissions(); // Load available permissions first
+    // Determine mode and load data
+    this.route.paramMap.pipe(
+        takeUntil(this.destroy$),
+        switchMap(params => {
+            this.roleId = params.get('id');
+            this.isEditMode = !!this.roleId;
+            this.isLoading = true; // Start loading
 
-    this.route.paramMap
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(params => {
-        this.roleId = params.get('id');
-        this.isEditMode = !!this.roleId;
-        if (this.isEditMode) {
-          this.loadRoleData();
-        } else {
-          // Reset form for new role (already done by initializeForm)
-        }
+            // Fetch all permissions first
+            const permissions$ = this.roleAdminService.getAllPermissions();
+
+            // If editing, also fetch role details and assigned permissions
+            const roleDetails$ = this.isEditMode ? this.roleAdminService.getRole(this.roleId!) : of(null);
+            const assignedPermissions$ = this.isEditMode ? this.roleAdminService.getRolePermissions(this.roleId!) : of([]);
+
+            return forkJoin({
+                allPermissions: permissions$,
+                roleDetails: roleDetails$,
+                assignedPermissionIds: assignedPermissions$
+            });
+        }),
+        catchError((err: any) => {
+             const errorMsg = `Error loading data for role edit: ${err.message || err}`;
+             console.error(errorMsg);
+             this.notificationService.showError(errorMsg);
+             this.isLoading = false;
+             this.router.navigate(['/admin/roles']); // Navigate back on error
+             return of(null); // Use imported 'of'
+        })
+    )
+      .subscribe(result => {
+          // Type assertion for result based on forkJoin structure
+          const typedResult = result as {
+              allPermissions: PermissionGroupDto[];
+              roleDetails: RoleDto | null;
+              assignedPermissionIds: number[];
+          } | null;
+
+          if (!typedResult) return; // Exit if loading failed
+
+          const { allPermissions, roleDetails, assignedPermissionIds } = typedResult;
+
+          // Process and group all permissions
+          this.permissionGroups = this.groupPermissions(allPermissions, assignedPermissionIds);
+
+          // If editing, patch the form
+          if (this.isEditMode && roleDetails) {
+              this.roleForm.patchValue({
+                  id: roleDetails.id,
+                  name: roleDetails.name,
+                  // description: roleDetails.description // If description is used
+              });
+          }
+          this.isLoading = false; // Loading finished
       });
   }
 
@@ -89,63 +148,24 @@ export class RoleEditComponent implements OnInit, OnDestroy {
     });
   }
 
-  loadPermissions(): void {
-    this.isLoading = true;
-    // TODO: Call a service (e.g., PermissionService or RoleService)
-    // to fetch ALL available permissions from the backend API.
-    // The backend should return them potentially grouped by FeatureName.
-    console.log('TODO: Load all available permissions');
-    // Example structure after fetching and grouping:
-    this.permissionGroups = [
-      { featureName: 'PatientRecord', permissions: [
-          { id: 25, actionName: 'Read', permissionCode: 'PatientRecord.Read', description: 'Allows viewing patient records', assigned: false },
-          { id: 26, actionName: 'Create', permissionCode: 'PatientRecord.Create', description: 'Allows creating patient records', assigned: false },
-          // ... other PatientRecord permissions
-      ]},
-      { featureName: 'Appointment', permissions: [
-          { id: 19, actionName: 'Read', permissionCode: 'Appointment.Read', description: 'Allows viewing appointments', assigned: false },
-          // ... other Appointment permissions
-      ]},
-      // ... other feature groups
-    ];
-    this.isLoading = false; // Set to false after data is processed
+  // Helper to transform PermissionGroupDto[] into UI model with assigned status
+  private groupPermissions(groups: PermissionGroupDto[], assignedIds: number[]): PermissionGroupViewModel[] {
+      const assignedSet = new Set(assignedIds);
+      return groups.map((group: PermissionGroupDto) => ({
+          featureName: group.featureName,
+          permissions: group.permissions.map((perm: PermissionDto) => ({ // Use imported PermissionDto
+              ...perm,
+              assigned: assignedSet.has(perm.id)
+          }))
+      }));
   }
 
 
-  loadRoleData(): void {
-    if (!this.roleId) return;
-    this.isLoading = true;
-    // TODO: Call RoleService to get role details AND its assigned permissions by roleId
-    console.log(`TODO: Load role data for ID: ${this.roleId}`);
-    // Example response simulation:
-    const mockRoleData = {
-      id: this.roleId,
-      name: 'Doctor',
-      description: 'Healthcare provider role.',
-      assignedPermissionCodes: ['PatientRecord.Read', 'Appointment.Read', 'Appointment.Create'] // Example
-    };
-
-    this.roleForm.patchValue({
-      id: mockRoleData.id,
-      name: mockRoleData.name,
-      description: mockRoleData.description
-    });
-
-    // Mark checkboxes based on assigned permissions
-    this.permissionGroups.forEach(group => {
-      group.permissions.forEach(perm => {
-        perm.assigned = mockRoleData.assignedPermissionCodes.includes(perm.permissionCode);
-      });
-    });
-
-    this.isLoading = false;
-  }
-
-  // Helper to get assigned permission IDs from the UI state
+  // Helper to get assigned permission IDs from the UI state (checkboxes)
   private getSelectedPermissionIds(): number[] {
     const selectedIds: number[] = [];
-    this.permissionGroups.forEach(group => {
-      group.permissions.forEach(perm => {
+    this.permissionGroups.forEach((group: PermissionGroupViewModel) => { // Add type
+      group.permissions.forEach((perm: PermissionViewModel) => { // Add type
         if (perm.assigned) {
           selectedIds.push(perm.id);
         }
@@ -161,45 +181,68 @@ export class RoleEditComponent implements OnInit, OnDestroy {
     }
 
     this.isSaving = true;
-    const roleData = this.roleForm.value;
+    const roleDetails: RoleUpdateDto | RoleCreateDto = { // Use imported DTO types
+      name: this.roleForm.value.name,
+      // description: this.roleForm.value.description // If description is used
+    };
     const assignedPermissionIds = this.getSelectedPermissionIds();
 
-    // Include assigned permissions in the payload
-    const payload = {
-      ...roleData,
-      permissionIds: assignedPermissionIds
-    };
+    console.log('Saving role data:', roleDetails);
+    console.log('Assigned Permission IDs:', assignedPermissionIds);
 
-    console.log('TODO: Save role data:', payload);
+    if (this.isEditMode && this.roleId) {
+      // Update existing role and its permissions
+      const updateRole$ = this.roleAdminService.updateRole(this.roleId, roleDetails as RoleUpdateDto); // Use imported DTO
+      const updatePermissions$ = this.roleAdminService.updateRolePermissions(this.roleId, assignedPermissionIds);
 
-    if (this.isEditMode) {
-      // Call RoleService.updateRole(this.roleId, payload)
+      // Execute both updates
+      forkJoin([updateRole$, updatePermissions$]).pipe( // Use imported forkJoin
+        takeUntil(this.destroy$),
+        catchError((err: any) => {
+            const errorMsg = `Error updating role: ${err.message || err}`;
+            console.error(errorMsg);
+            this.notificationService.showError(errorMsg);
+            this.isSaving = false;
+            return throwError(() => err);
+        })
+      ).subscribe(() => {
+          // console.log("Role updated successfully");
+          this.notificationService.showSuccess(`Role "${this.roleForm.value.name}" updated successfully.`);
+          // Use relative navigation to go back to the parent (list) route
+          this.router.navigate(['../'], { relativeTo: this.route });
+          // No need to set isSaving = false here, navigation happens
+      });
+
     } else {
-      // Call RoleService.createRole(payload)
+      // Create new role - need to create role first, get ID, then assign permissions
+      this.roleAdminService.createRole(roleDetails as RoleCreateDto).pipe( // Use imported DTO
+        takeUntil(this.destroy$),
+        switchMap((createdRole: RoleDto) => { // Use imported DTO
+            console.log("Role created:", createdRole);
+            // Now assign permissions to the newly created role
+            return this.roleAdminService.updateRolePermissions(createdRole.id, assignedPermissionIds);
+        }),
+        catchError((err: any) => {
+            const errorMsg = `Error creating role or assigning permissions: ${err.message || err}`;
+            console.error(errorMsg);
+            this.notificationService.showError(errorMsg);
+            // Consider attempting to delete the created role if permission assignment fails
+            this.isSaving = false;
+            return throwError(() => err);
+        })
+      ).subscribe(() => {
+          // console.log("Role created and permissions assigned successfully");
+          this.notificationService.showSuccess(`Role "${roleDetails.name}" created successfully.`);
+          // Use relative navigation to go back to the parent (list) route
+          this.router.navigate(['../'], { relativeTo: this.route });
+          // No need to set isSaving = false here, navigation happens
+      });
     }
-
-    // Example success handling:
-    // .subscribe({
-    //   next: () => {
-    //     this.notificationService.showSuccess('Role saved successfully!');
-    //     this.router.navigate(['/admin/roles']); // Adjust route
-    //     this.isSaving = false;
-    //   },
-    //   error: (err) => {
-    //     this.notificationService.showError('Failed to save role.');
-    //     console.error(err);
-    //     this.isSaving = false;
-    //   }
-    // });
-
-    // Simulate save finished
-    setTimeout(() => {
-        this.isSaving = false;
-        this.router.navigate(['/admin/roles']); // Navigate back on success
-    }, 1000);
   }
 
   cancel(): void {
-    this.router.navigate(['/admin/roles']); // Adjust route as needed
+    // Navigate relative to the parent of the current activated route
+    // This should reliably go back to the '/roles' list view
+    this.router.navigate(['.'], { relativeTo: this.route.parent });
   }
 }

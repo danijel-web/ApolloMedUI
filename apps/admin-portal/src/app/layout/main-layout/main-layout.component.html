@@ -5,12 +5,8 @@
 </div>
 
 <!-- Actual App Layout (Hidden while loading) -->
-<div *ngIf="!isAppLoading()" class="flex flex-col min-h-screen">
+<div *ngIf="!isAppLoading()" class="app-layout-container"> <!-- Use a simpler container -->
   <app-header></app-header>
-
-  <main class="flex-grow">
-    <router-outlet></router-outlet>
-  </main>
-
+  <!-- Router outlet is now inside app-header's template -->
   <app-footer></app-footer>
 </div>
