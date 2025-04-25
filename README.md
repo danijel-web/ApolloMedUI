@@ -106,6 +106,24 @@ Authentication is handled using the [angular-oauth2-oidc](https://github.com/man
 
 Configuration is managed via the `auth` object in the environment files and the providers set up in `app.config.ts` for each application.
 
+## Authorization Helpers
+
+This workspace includes shared utilities to facilitate Role-Based Access Control (RBAC) based on claims received from `ApolloMed.IdentityServer`.
+
+*   **`shared/services/permission.service.ts`**:
+    *   Injects `angular-oauth2-oidc`'s `OAuthService`.
+    *   Retrieves `role` and `permission` claims from the identity token (`getIdentityClaims()`).
+    *   Provides helper methods `hasPermission(permissionCode: string): boolean` and `hasRole(roleName: string): boolean` for checking user capabilities.
+*   **`shared/guards/permission.guard.ts`**:
+    *   An Angular functional route guard (`CanActivateFn`).
+    *   Uses `PermissionService` to check if the user has the required permissions defined in the route's `data` property (e.g., `data: { permissions: ['Some.Permission'] }`).
+    *   Prevents access to routes if permissions are missing.
+*   **`shared/directives/has-permission.directive.ts`**:
+    *   A standalone structural directive (`*appHasPermission`).
+    *   Uses `PermissionService` to conditionally render template elements based on required permissions.
+    *   Supports checking for single permissions, multiple permissions (OR logic by default), or requiring all permissions (AND logic via `[appHasPermissionOp]="'AND'"`).
+
+These helpers rely on the backend correctly issuing `role` and `permission` claims in the user's token.
 ## Error Handling
 
 A global HTTP error interceptor (`shared/interceptors/http-error.interceptor.ts`) is registered for both applications. It catches HTTP errors from API calls and uses the shared `NotificationService` (`shared/services/notification.service.ts`) to display/log them (currently logs to the console).
