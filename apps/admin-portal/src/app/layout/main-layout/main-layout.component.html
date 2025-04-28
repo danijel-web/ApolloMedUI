@@ -1,9 +1,14 @@
-<div class="flex flex-col min-h-screen">
-  <app-header></app-header>
+<app-header></app-header>
 
-  <main class="flex-grow">
-    <router-outlet></router-outlet> 
-  </main>
+<div class="layout-container">
+  <!-- Sidenav Section -->
+  <div class="sidenav-container" [class.expanded]="isSidenavExpanded">
+    <app-sidenav></app-sidenav>
+  </div>
 
-  <app-footer></app-footer>
-</div> 
+  <!-- Content Section -->
+  <div class="content-container">
+    <router-outlet></router-outlet>
+  </div>
+</div>
+

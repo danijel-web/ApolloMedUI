@@ -1,47 +1,58 @@
-<mat-toolbar class="mat-elevation-z3 justify-between px-4 header-toolbar" color="primary">
-  <div class="flex items-center gap-4">
-    <button mat-icon-button (click)="collapsed.set(!collapsed())">
-      <mat-icon>menu</mat-icon>
-    </button>
-
-    <img src="assets/logos/apollo-admin-logo.jpg" alt="Apollo Admin Logo" height="26" style="margin-left: 12px;" />
-  </div>
-
-  <div class="toolbar-actions flex items-center gap-4 ml-auto">
-    <button mat-button [matMenuTriggerFor]="languageMenu" class="language-button">
-      <img src="https://flagcdn.com/us.svg" width="24" height="16" />
-    </button>
-
-    <mat-menu #languageMenu="matMenu">
-      <button mat-menu-item (click)="changeLanguage('en')">
-        <img src="https://flagcdn.com/us.svg" width="24" height="16" />
-        <span class="ml-2">English</span>
+<div class="full-height-container">
+  <mat-toolbar class="mat-elevation-z3 justify-between  header-toolbar" color="primary">
+    <!-- Left Section: Menu and Logo -->
+    <div class="single-row"  >
+      <button mat-icon-button (click)="toggleSidenav()">
+        <mat-icon>menu</mat-icon>
       </button>
-      <button mat-menu-item (click)="changeLanguage('tr')">
-        <img src="https://flagcdn.com/tr.svg" width="24" height="16" />
-        <span class="ml-2">Turkish</span>
+      <img src="assets/logos/apollo-admin-logo.jpg" alt="Apollo Admin Logo" height="27" style="margin-left: 12px;" />
+    </div>
+
+    <!-- Right Section: Profile and Notifications -->
+    <div class="toolbar-actions flex items-center gap-4 ml-auto">
+      <button mat-icon-button>
+        <mat-icon>notifications</mat-icon>
       </button>
-    </mat-menu>
+      <button mat-icon-button [matMenuTriggerFor]="profileMenu">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      <mat-menu #profileMenu="matMenu">
 
-    <button mat-icon-button>
-      <mat-icon>fullscreen</mat-icon>
-    </button>
-    <button mat-icon-button>
-      <mat-icon>search</mat-icon>
-    </button>
-    <button mat-icon-button>
-      <mat-icon>notifications</mat-icon>
-    </button>
+        <div mat-menu-item class="flex items-center gap-4">
+          <mat-icon>account_circle</mat-icon>
+          <div>
+            <div class="font-bold">Allan Censer</div>
+            <div class="text-sm text-gray-500">Allan-gmail.com</div>
+          </div>
+        </div>
+        <mat-divider></mat-divider>
 
-  </div>
-</mat-toolbar>
+        <button mat-menu-item>
+          <mat-icon>person</mat-icon>
+          <span>My Profile</span>
+        </button>
 
-<mat-sidenav-container>
-  <mat-sidenav opened mode="side" [style.width]="sidenavWidth()" style="background: lightslategray;">
-    <app-sidenav [collapsed]="collapsed()" />
-  </mat-sidenav>
+        <button mat-menu-item>
+          <mat-icon>settings</mat-icon>
+          <span>Account Settings</span>
+        </button>
 
-  <mat-sidenav-content class="content">
-    <router-outlet></router-outlet>
-  </mat-sidenav-content>
-</mat-sidenav-container>
+        <button mat-menu-item>
+          <mat-icon>logout</mat-icon>
+          <span>Sign Out</span>
+        </button>
+      </mat-menu>
+    </div>
+  </mat-toolbar>
+
+  <!-- <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav class="sidenav" opened mode="side" [style.width]="sidenavWidth()">
+      <app-sidenav [collapsed]="collapsed()" />
+    </mat-sidenav>
+    
+    <mat-sidenav-content class="content">
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container> -->
+
+</div>
