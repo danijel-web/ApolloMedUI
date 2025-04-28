@@ -1,0 +1,25 @@
+.sidenav {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for a clean look */
+    border-radius: 0; /* Ensure straight borders */
+    /* height: 100%; */
+}
+
+.full-height-container {
+    max-height: 3000px; /* Set maximum height */
+    overflow: hidden; /* Prevent content overflow */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Add shadow at the bottom */
+    background-color: white; /* Optional: Add a background color for contrast */
+}
+ .mat-toolbar-row, .mat-toolbar-single-row {
+    display: flex
+;
+    box-sizing: border-box;
+    padding: 0 6px;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    white-space: nowrap;
+    height: var(--mat-toolbar-standard-height, 64px);
+}
