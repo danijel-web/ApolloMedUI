@@ -1,0 +1,19 @@
+<h2>User Management</h2>
+
+<div class="actions mb-4">
+  <!-- TODO: Add permission check directive -->
+  <!-- <button mat-raised-button color="primary" (click)="createNewUser()"> -->
+  <button> <!-- Placeholder -->
+    Create New User
+  </button>
+</div>
+
+<div *ngIf="isLoading" class="loading-shade">
+  Loading Users...
+</div>
+
+<div [hidden]="isLoading">
+  <!-- Placeholder for table -->
+  <p>User list table will go here.</p>
+  <p>TODO: Implement table (e.g., using Angular Material MatTable)</p>
+</div>
