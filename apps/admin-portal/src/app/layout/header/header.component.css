@@ -1,25 +1,34 @@
-/* Ensure the sidenav container takes up the remaining height */
-mat-sidenav-container {
-  /* Height calculation: 100% of viewport height minus the header toolbar height */
-  /* Adjust '64px' if your toolbar height is different */
-  height: calc(100vh - 64px);
+.sidenav {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for a clean look */
+    border-radius: 0; /* Ensure straight borders */
+    /* height: 100%; */
 }
 
-/* Ensure the main content area scrolls if needed */
-.mat-sidenav-content {
-  height: 100%; /* Fill the container height */
-  overflow: auto; /* Allow scrolling for content overflow */
-  padding: 16px; /* Add some padding around the content */
+.full-height-container {
+    max-height: 3000px; /* Set maximum height */
+    overflow: hidden; /* Prevent content overflow */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Add shadow at the bottom */
+    background-color: white; /* Optional: Add a background color for contrast */
+}
+ .mat-toolbar-row, .mat-toolbar-single-row {
+    display: flex
+;
+    box-sizing: border-box;
+    padding: 0 6px;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    white-space: nowrap;
+    height: var(--mat-toolbar-standard-height, 64px);
 }
 
-/* Optional: Style for the header toolbar itself if needed */
-.header-toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 1000; /* Keep header above content */
+img, video {
+  max-width: 94px;
+  height: auto;
 }
-
-.header-logo {
-  height: 26px;
-  margin-left: 12px;
+.items-center {
+    align-items: center;
+    margin-left: 4px;
 }

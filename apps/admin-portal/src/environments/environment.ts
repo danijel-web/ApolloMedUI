@@ -1,6 +1,6 @@
 export const environment = {
     production: false,
-    apiBaseUrl: 'https://localhost:7070/api', // Add default/dev value here
+    apiBaseUrl: 'https://localhost:7071/api', // Add default/dev value here
     auth: {
       issuer: 'https://localhost:7088',
       redirectUri: 'http://localhost:2200/',

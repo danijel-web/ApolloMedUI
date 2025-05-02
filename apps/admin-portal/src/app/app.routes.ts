@@ -4,7 +4,7 @@ import { authGuard } from './core/guards/auth-guard';
 // Import permission guard using path alias
 import { permissionGuard } from '@shared/guards/permission.guard';
 // C# constants cannot be imported here. Use string literals for permissions/policies in route data.
-
+import { DashboardComponent } from './layout/components/dashboard/dashboard.component';
 export const routes: Routes = [
     {
         path: '',
@@ -15,12 +15,13 @@ export const routes: Routes = [
             // Example: { path: 'dashboard', component: DashboardComponent },
 
             // Route for Role Management Feature
+            { path: 'dashboard', component: DashboardComponent },
             {
                 path: 'roles', // URL path for role management
                 loadChildren: () => import('./features/role-management/role-management.module')
                                     .then(m => m.RoleManagementModule),
                 canActivate: [permissionGuard], // Protect this feature section
-                data: { permissions: ['RoleManagement.Read'] } // Use string literal for permission code
+                // data: { permissions: ['RoleManagement.Read'] } // Use string literal for permission code
             },
             // Route for User Management Feature
             {
@@ -28,7 +29,7 @@ export const routes: Routes = [
                 loadChildren: () => import('./features/user-management/user-management.module')
                                     .then(m => m.UserManagementModule),
                 canActivate: [permissionGuard], // Protect this feature section
-                data: { permissions: ['UserManagement.Read'] } // Requires user read permission
+                // data: { permissions: ['UserManagement.Read'] } // Requires user read permission
             },
 
             // Default route within the layout (optional)

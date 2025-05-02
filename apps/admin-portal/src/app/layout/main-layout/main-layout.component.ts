@@ -6,6 +6,8 @@ import { FooterComponent } from '../footer/footer.component';
 import { OAuthService } from 'angular-oauth2-oidc'; // Added OAuthService
 import { PermissionService } from '@shared/services/permission.service'; // Added PermissionService
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner'; // Added for loader
+import { MainService } from '../../services/main/main.service';
+import { SidenavComponent } from '../sidenav/sidenav.component';
 
 @Component({
   selector: 'app-main-layout',
@@ -15,18 +17,25 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner'; /
     RouterOutlet,
     HeaderComponent,
     FooterComponent,
-    MatProgressSpinnerModule // Add spinner module
+    MatProgressSpinnerModule, // Add spinner module
+    SidenavComponent
   ],
-  templateUrl: './main-layout.component.html'
+  templateUrl: './main-layout.component.html',
+  styleUrls: ['./main-layout.component.css']
 })
 export class MainLayoutComponent {
+  isSidenavExpanded = false; // Default state is collapsed
+
+
+
+ 
   private oauthService = inject(OAuthService);
   private permissionService = inject(PermissionService);
 
   // Signal to control the global loading state
   isAppLoading = signal<boolean>(true);
 
-  constructor() {
+  constructor(private mainService: MainService) {
     // Effect to watch authentication and permission loading status
     effect(() => {
       const hasToken = this.oauthService.hasValidAccessToken(); // Or check ID token
@@ -56,5 +65,15 @@ export class MainLayoutComponent {
 
       // No need for setTimeout here as we are directly reacting to the permission signal state
     });
+  }
+  ngOnInit(): void {
+    // Subscribe to the sidenav state observable
+    this.mainService.isSidenavExpanded$.subscribe((state) => {
+      this.isSidenavExpanded = state;
+    });
+  }
+
+  toggleSidenav(): void {
+    this.mainService.toggleSidenav(); // Use the service to toggle the state
   }
 }

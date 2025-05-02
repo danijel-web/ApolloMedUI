@@ -1,6 +1,6 @@
 export const environment = {
     production: false,
-    apiBaseUrl: 'https://localhost:7070/api', // Added correct API base URL
+    apiBaseUrl: 'https://localhost:7071/api', // Added correct API base URL
     auth: {
       issuer: 'https://localhost:7088',
       redirectUri: 'http://localhost:2200/', // Correct redirect for admin portal

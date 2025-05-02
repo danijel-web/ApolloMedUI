@@ -1,1 +1,66 @@
-/* Add styles for UserListComponent here */
+/* Add styles for UserListComponent here */.row {
+    display: flex;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  
+  .add-role-row {
+    justify-content: flex-start;
+  }
+  
+  .add-role-button {
+    margin-right: 2px;
+    float: right;
+    background-color: #1976d2;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+  }
+  
+  .add-role-button:hover {
+    background-color: #1565c0;
+  }
+  
+  .col {
+    flex: 1;
+    margin-right: 16px;
+  }
+  
+  .col:last-child {
+    margin-right: 0;
+  }
+  
+  .assign-role-section,
+  .user-list-section {
+    background-color: #ffffff;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  mat-form-field.small-input {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  
+  mat-form-field.small-input input,
+  mat-form-field.small-input mat-select {
+    font-size: 12px;
+    padding: 4px;
+  }
+  
+  table {
+    width: 100%;
+    margin-top: 16px;
+    border-collapse: collapse;
+  }
+  
+  table th,
+  table td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }

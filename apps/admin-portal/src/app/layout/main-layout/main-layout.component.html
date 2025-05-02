@@ -1,12 +1,14 @@
-<!-- Global App Loader -->
-<div *ngIf="isAppLoading()" class="app-global-loader flex flex-col items-center justify-center fixed inset-0 bg-gray-100 z-50">
-  <mat-spinner diameter="50"></mat-spinner>
-  <p style="margin-top: 15px; font-family: Roboto, sans-serif; font-size: 1.1rem; color: #555;">Loading Application...</p>
+<app-header></app-header>
+
+<div class="layout-container">
+  <!-- Sidenav Section -->
+  <div class="sidenav-container" [class.expanded]="isSidenavExpanded">
+    <app-sidenav></app-sidenav>
+  </div>
+
+  <!-- Content Section -->
+  <div class="content-container">
+    <router-outlet></router-outlet>
+  </div>
 </div>
 
-<!-- Actual App Layout (Hidden while loading) -->
-<div *ngIf="!isAppLoading()" class="app-layout-container"> <!-- Use a simpler container -->
-  <app-header></app-header>
-  <!-- Router outlet is now inside app-header's template -->
-  <app-footer></app-footer>
-</div>
