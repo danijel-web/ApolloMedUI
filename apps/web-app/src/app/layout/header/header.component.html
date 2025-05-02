@@ -3,6 +3,7 @@
   <div class="flex items-center gap-2">
     <img src="/assets/logos/logo-web-dark.png" alt="ApolloMed Logo" class="h-10 w-44 rounded-full" />
   </div>
+
   <div class="flex-1 flex justify-center">
     <div class="bg-gray-100 border border-gray-300 rounded-full flex items-center px-4 py-1 w-full max-w-md shadow-sm">
       <input type="text" placeholder="Hae avainsanoja..."
@@ -14,10 +15,34 @@
   </div>
 
   <div class="flex items-center gap-3">
+    <!-- 🔥 Language Dropdown Button with Flag -->
+    <button mat-icon-button [matMenuTriggerFor]="languageMenu" class="p-1 bg-gray-100 hover:bg-gray-200 rounded-full">
+      <img [src]="currentFlag" alt="Lang" class="h-6 w-6 rounded-full" />
+    </button>
+
+    <mat-menu #languageMenu="matMenu" class="min-w-[180px] py-2 px-1 rounded-lg shadow-lg">
+      <button
+        mat-menu-item
+        *ngFor="let lang of languages"
+        (click)="switchLanguage(lang.code)"
+        class="group flex items-center justify-between w-full rounded-md px-3 py-2 transition duration-150 ease-in-out hover:bg-gray-100 focus:outline-none">
+
+        <div class="flex items-center gap-3">
+          <img [src]="lang.flag" alt="{{ lang.label }}" class="h-5 w-5 rounded-full shadow-sm" />
+          <span class="text-sm font-medium text-gray-800 group-hover:text-blue-600">{{ lang.label }}</span>
+        </div>
+
+        <!-- ✅ Selected check icon -->
+        <mat-icon *ngIf="selectedLang === lang.code" class="text-blue-600 text-sm">check</mat-icon>
+      </button>
+    </mat-menu>
+
+    <!-- Notifications -->
     <button mat-icon-button class="bg-gray-100 hover:bg-gray-200 rounded-full p-1">
       <mat-icon>notifications_none</mat-icon>
     </button>
 
+    <!-- User Profile Dropdown -->
     <button mat-icon-button class="bg-gray-100 hover:bg-gray-200 rounded-full p-1" [matMenuTriggerFor]="userMenu">
       <mat-icon>account_circle</mat-icon>
       <mat-icon>arrow_drop_down</mat-icon>
@@ -42,4 +67,5 @@
       </button>
     </mat-menu>
   </div>
+
 </mat-toolbar>

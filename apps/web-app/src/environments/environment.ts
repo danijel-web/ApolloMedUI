@@ -13,6 +13,8 @@ export const environment = {
     responseType: 'code',
     scope: '',
     allowedUrls: [],
+  apiBaseUrl: '', // Added default value for base environment
+
   }
 };
 

@@ -9,5 +9,6 @@ export const environment = {
       scope: 'openid profile apollomed-core-api', // Updated scope
       allowedUrls: ['https://localhost:7070/api'], // Updated allowedUrls to match apiBaseUrl
       // Consider adding sendAccessToken: true here if needed by angular-oauth2-oidc config
+      apiBaseUrl: ''
     }
   };

@@ -1,11 +1,15 @@
-import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router'; // Added missing RouterLink import
-import { HomeService } from '../../services/api/home.service'; // Use relative path for service
+import { Component, Inject, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { HomeService } from '../../services/api/home.service';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ApiErrorResponse } from '@shared/models/api-error-response.model'; // Keep relative path
-import { ApiResponse } from '@shared/models/api-response.model'; // Keep relative path
+import { ApiErrorResponse } from '@shared/models/api-error-response.model';
+import { ApiResponse } from '@shared/models/api-response.model';
 import { SharedUiModule } from '../../core/shared-ui/shared-ui/angular-material.module';
+import { TranslateService, TranslateModule } from '@ngx-translate/core';
+import { FormsModule } from '@angular/forms'; // For ngModel
+import { AuthService } from '../../services/auth/auth.service';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-home',
@@ -13,27 +17,44 @@ import { SharedUiModule } from '../../core/shared-ui/shared-ui/angular-material.
   imports: [
     CommonModule,
     SharedUiModule,
-    RouterLink // Added RouterLink to imports
+    RouterLink,
+    TranslateModule,
+    FormsModule
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
-export class HomeComponent {
-  private homeService = inject(HomeService); // Inject the service
+export class HomeComponent implements OnInit {
 
-  // Properties to display results or errors from API call
+  private homeService = inject(HomeService);
   apiMessage: string | null = null;
   apiError: string | null = null;
   isLoading: boolean = false;
+  private authService: AuthService = inject(AuthService);
+  private titleService: Title = inject(Title);
+
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) { }
+
+  async ngOnInit(): Promise<void> {
+
+    this.titleService.setTitle('Apollo Med | Client');
+
+    if (isPlatformBrowser(this.platformId)) {
+      await this.authService.initializeAuth();
+    }
+  }
+
+  isLoggedIn = true;
+  userName = 'Dr. Virtanen';
 
   topMenu = [
-    { icon: 'visibility', label: 'Patient Overview' },
-    { icon: 'mark_email_unread', label: 'Patient Messages', badge: 3 },
-    { icon: 'chat', label: 'Doctor Messages' },
-    { icon: 'schedule', label: 'Work Hours' },
-    { icon: 'calendar_today', label: 'Calendar' },
-    { icon: 'settings', label: 'Settings' },
-    { icon: 'folder', label: 'Health Portal' }
+    { icon: 'visibility', label: 'PATIENT_OVERVIEW' },
+    { icon: 'mark_email_unread', label: 'PATIENT_MESSAGES', badge: 3 },
+    { icon: 'chat', label: 'DOCTOR_MESSAGES' },
+    { icon: 'schedule', label: 'WORK_HOURS' },
+    { icon: 'calendar_today', label: 'CALENDAR' },
+    { icon: 'settings', label: 'SETTINGS' },
+    { icon: 'folder', label: 'HEALTH_PORTAL' }
   ];
 
   workList = [
@@ -76,12 +97,12 @@ export class HomeComponent {
   ];
 
   actions = [
-    { icon: 'assignment', label: 'Referral' },
-    { icon: 'science', label: 'Lab Order' },
-    { icon: 'description', label: 'Certificates' },
-    { icon: 'receipt', label: 'Prescription' },
-    { icon: 'image', label: 'Imaging' },
-    { icon: 'medication', label: 'Medication' }
+    { icon: 'assignment', label: 'REFERRAL' },
+    { icon: 'science', label: 'LAB_ORDER' },
+    { icon: 'description', label: 'CERTIFICATES' },
+    { icon: 'receipt', label: 'PRESCRIPTION' },
+    { icon: 'image', label: 'IMAGING' },
+    { icon: 'medication', label: 'MEDICATION' }
   ];
 
   recentPatients = [
@@ -97,9 +118,6 @@ export class HomeComponent {
     { title: 'Lab Results Reviewed', content: 'Blood test values normal.' },
     { title: 'Referral Sent', content: 'Sent to neurology for evaluation.' }
   ];
-
-  isLoggedIn = true;
-  userName = 'Dr. Virtanen';
 
   logout() {
     console.log('Logout clicked');
@@ -118,8 +136,8 @@ export class HomeComponent {
       error: (error: HttpErrorResponse) => {
         console.error('API call failed:', error);
         if (error.error && typeof error.error === 'object' && 'message' in error.error && 'statusCode' in error.error) {
-           const apiError = error.error as ApiErrorResponse;
-           this.apiError = `Error ${apiError.statusCode}: ${apiError.message}`;
+          const apiError = error.error as ApiErrorResponse;
+          this.apiError = `Error ${apiError.statusCode}: ${apiError.message}`;
         } else {
           this.apiError = `An error occurred (Status: ${error.status} ${error.statusText})`;
         }
