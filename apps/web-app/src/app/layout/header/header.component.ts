@@ -1,26 +1,50 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth/auth.service';
-import {SharedUiModule} from '../../core/shared-ui/shared-ui/angular-material.module';
+import { SharedUiModule } from '../../core/shared-ui/shared-ui/angular-material.module';
+import { TranslateModule } from '@ngx-translate/core';
+import { MatMenuModule } from '@angular/material/menu';
+import { TranslationService } from '@shared/services/translation.service';
+
 
 @Component({
   selector: 'app-header',
   standalone: true,
   imports: [
     CommonModule,
-    SharedUiModule
+    SharedUiModule,
+    TranslateModule,
+    MatMenuModule
   ],
   templateUrl: './header.component.html'
 })
 export class HeaderComponent {
+
   private authService: AuthService = inject(AuthService);
+  constructor(private translationService: TranslationService ){}
+
+  get languages() {
+    return this.translationService.getLanguages();
+  }
+
+  get selectedLang(): string {
+    return this.translationService.getCurrentLang();
+  }
+
+  get currentFlag(): string {
+    return this.translationService.getCurrentFlag();
+  }
+
+  switchLanguage(langCode: string): void {
+    this.translationService.switchLanguage(langCode);
+  }
 
   get isLoggedIn(): boolean {
     return this.authService.isLoggedIn();
   }
 
   get userName(): string {
-    return this.authService.getUserName() ?? "User"; 
+    return this.authService.getUserName() ?? 'User';
   }
 
   logout(): void {

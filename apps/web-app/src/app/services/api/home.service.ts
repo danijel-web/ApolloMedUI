@@ -12,7 +12,7 @@ import { Speciality } from '@shared/models/speciality.model';
 export class HomeService {
   private http = inject(HttpClient);
   // Ensure apiBaseUrl exists in your environment files
-  private apiUrl = environment.apiBaseUrl || ''; // Fallback to empty string
+  private apiUrl = environment.auth.apiBaseUrl || ''; // Fallback to empty string
 
   constructor() {
     if (!this.apiUrl) {
