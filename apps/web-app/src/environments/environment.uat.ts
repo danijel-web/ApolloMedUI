@@ -7,7 +7,6 @@ export const environment = {
       clientId: 'apollo-med-web-client',
       responseType: 'code',
       scope: 'openid profile apollomed-core-api', // Updated scope
-      allowedUrls: ['https://apollomed-uat-web-api-gve8gmcqcwewc4em.eastus2-01.azurewebsites.net/api'], // Updated allowedUrls to match apiBaseUrl
-      // Consider adding sendAccessToken: true here if needed by angular-oauth2-oidc config
+      allowedUrls: ['https://apollomed-uat-web-api-gve8gmcqcwewc4em.eastus2-01.azurewebsites.net/api']
     }
   };

@@ -6,7 +6,6 @@ export const environment = {
     clientId: 'apollo-med-web-client',
     responseType: 'code',
     scope: 'openid profile api1',
-    allowedUrls: ['https://localhost:7088/api'],
-    apiBaseUrl: ''
+    allowedUrls: ['https://localhost:7088/api']
   }
 };

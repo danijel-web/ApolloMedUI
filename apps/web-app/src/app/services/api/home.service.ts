@@ -10,9 +10,8 @@ import { Speciality } from '@shared/models/speciality.model';
   providedIn: 'root'
 })
 export class HomeService {
-  private http = inject(HttpClient);
-  // Ensure apiBaseUrl exists in your environment files
-  private apiUrl = environment.auth.apiBaseUrl || ''; // Fallback to empty string
+  private http = inject(HttpClient); 
+  private apiUrl = environment.apiBaseUrl || '';
 
   constructor() {
     if (!this.apiUrl) {
