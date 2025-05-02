@@ -150,7 +150,7 @@ a {
 
 .layout-container {
   display: flex;
-  height: 100vh; /* Full viewport height */
+  height: 88vh; /* Full viewport height */
 }
 
 .sidenav-container {
@@ -158,6 +158,7 @@ a {
   background-color: #f4f4f4; /* Optional: Add a background color */
   box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1); /* Optional: Add a subtle shadow */
   transition: width 0.3s ease; /* Smooth transition for width change */
+  max-height: 90vh;
 }
 
 .sidenav-container:hover {
@@ -167,8 +168,11 @@ a {
 .content-container {
   padding: 15px;
   margin-left: 12px;
-  width: 95%; /* Remaining width when sidenav is 5% */
-  transition: width 0.3s ease; /* Smooth transition for width change */
+  width: 95%;
+  transition: width 0.3s ease;
+  overflow-y: auto; /* Vertical scroll only */
+  max-height: 90vh; /* Prevent exceeding viewport height */
+  box-sizing: border-box;
 }
 
 /* .content-container {

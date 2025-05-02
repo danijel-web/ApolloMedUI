@@ -7,6 +7,12 @@ export interface RoleDto {
   // description?: string; // Add if used
 }
 
+export interface UserDto {
+  id: string;
+  name: string;
+  // description?: string; // Add if used
+}
+
 /**
  * Interface mirroring RoleCreateDto from backend
  */

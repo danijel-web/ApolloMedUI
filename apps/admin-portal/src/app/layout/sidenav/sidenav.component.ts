@@ -46,25 +46,25 @@ export class SidenavComponent {
   private baseMenuItems: menuItem[] = [
     {
       icon: 'dashboard',
-      label: 'Dashboard',
+      label: 'Dashboard1',
       routes: 'dashboard' // Assuming dashboard is always visible if logged in
     },
     {
       icon: 'group', // Changed icon for clarity
       label: 'User Management',
-      requiredPermission: 'UserManagement.Read', // Requires at least read to see the section
+       requiredPermission: 'UserManagement.Read', // Requires at least read to see the section
       children: [
         {
           icon: 'person',
           label: 'Users',
           routes: 'user-management/users', // Specific route for users list/management
-          requiredPermission: 'UserManagement.Read' // Requires read to see users link
+           requiredPermission: 'UserManagement.Read' // Requires read to see users link
         },
         {
           icon: 'security',
           label: 'Roles', // Changed label for clarity
           routes: 'roles', // Matches the route defined in app.routes.ts
-          requiredPermission: 'RoleManagement.Read' // Requires role read permission
+           requiredPermission: 'RoleManagement.Read' // Requires role read permission
         }
       ]
     },
@@ -72,7 +72,7 @@ export class SidenavComponent {
       icon: 'manage_history', // Changed icon
       label: 'Audit Logs',
       routes: 'audit/login-logs', // Direct route example
-      requiredPermission: 'AuditLogs.Read' // Requires audit read permission
+       requiredPermission: 'AuditLogs.Read' // Requires audit read permission
     }
     // Add other top-level menu items following this pattern
     // {

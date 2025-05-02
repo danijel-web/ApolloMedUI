@@ -23,3 +23,12 @@
     white-space: nowrap;
     height: var(--mat-toolbar-standard-height, 64px);
 }
+
+img, video {
+  max-width: 94px;
+  height: auto;
+}
+.items-center {
+    align-items: center;
+    margin-left: 4px;
+}

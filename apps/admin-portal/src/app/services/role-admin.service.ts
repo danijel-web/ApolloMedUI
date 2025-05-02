@@ -5,7 +5,7 @@ import { catchError, map } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 
 // Import TS Interfaces mirroring backend DTOs
-import { RoleDto, RoleCreateDto, RoleUpdateDto } from '@shared/models/admin/roles/role.dto'; // Use alias and new file
+import { RoleDto, RoleCreateDto, RoleUpdateDto, UserDto } from '@shared/models/admin/roles/role.dto'; // Use alias and new file
 import { PermissionGroupDto, PermissionDto, UpdateRolePermissionsDto } from '@shared/models/admin/roles/permission.dto'; // Use alias and new file
 import { ApiResponse } from '@shared/models/api-response.model';
 import { ApiErrorResponse } from '@shared/models/api-error-response.model';
@@ -18,8 +18,34 @@ export class RoleAdminService {
   private apiUrl = `${environment.apiBaseUrl}/admin/roles`; // Base URL for role admin API
   private permissionsUrl = `${environment.apiBaseUrl}/admin/permissions`; // URL for all permissions
 
+  //https://localhost:7071/api/admin/roles/user
   // GET: Get all roles
+  //https://localhost:7071/api/admin/roles/userRoleChange
+  changeUserRole(userId: string, roleId: string): Observable<void> {
+    const payload = {
+      userId: userId,
+      roleId: roleId
+    };
+    return this.http.put<void>(`${this.apiUrl}/userRoleChange`, payload).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  
+  getUsers(): Observable<UserDto[]> {
+  
+    // Assuming the API returns RoleDto[] directly or wrapped in ApiResponse
+    // Adjust mapping based on actual API response structure
+    return this.http.get<ApiResponse<UserDto[]>>(this.apiUrl+'/user').pipe(
+      // Provide default empty array if data is null/undefined
+      map(response => response.data ?? []),
+      catchError(this.handleError)
+    );
+    // If API returns RoleDto[] directly:
+    // return this.http.get<RoleDto[]>(this.apiUrl).pipe(catchError(this.handleError));
+  }
   getRoles(): Observable<RoleDto[]> {
+  
     // Assuming the API returns RoleDto[] directly or wrapped in ApiResponse
     // Adjust mapping based on actual API response structure
     return this.http.get<ApiResponse<RoleDto[]>>(this.apiUrl).pipe(
