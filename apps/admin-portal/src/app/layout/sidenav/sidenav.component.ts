@@ -9,6 +9,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
+import { MainService } from '../../services/main/main.service';
 
 export type menuItem = {
   icon: string;
@@ -30,12 +31,24 @@ export type menuItem = {
   styleUrl: './sidenav.component.css'
 })
 export class SidenavComponent {
+  isSidenavExpanded = false; // Default state is collapsed
+
+
+  constructor(private mainService: MainService) {}
 
   sideNavCollapsed = signal(false);
   @Input() set collapsed(val: boolean) {
     this.sideNavCollapsed.set(val);
   }
 
+  ngOnInit(): void {
+    // Subscribe to the sidenav state observable
+    this.mainService.isSidenavExpanded$.subscribe((state) => {
+      this.isSidenavExpanded = state;
+    });
+  }
+
+  
   profilePicSize = computed(() => this.sideNavCollapsed() ? '32' : '100')
   expandedItem = signal<string | null>(null);
   toggleExpand(label: string) {

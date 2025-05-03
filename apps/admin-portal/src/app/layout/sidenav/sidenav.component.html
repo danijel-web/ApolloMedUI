@@ -1,7 +1,6 @@
 <div class="sidenav-wrapper">
-
-  <mat-nav-list>
-    <!-- Iterate over the computed filteredMenuItems signal -->
+  <mat-nav-list *ngIf="isSidenavExpanded; else collapsedSidenav">
+    <!-- Expanded Sidenav -->
     <ng-container *ngFor="let item of filteredMenuItems()">
       <ng-container *ngIf="item.children?.length; else singleItem">
         <a mat-list-item (click)="toggleExpand(item.label)" class="nav-item">
@@ -13,10 +12,9 @@
             </mat-icon>
           </div>
         </a>
-        
+
         <div *ngIf="expandedItem() === item.label" class="ml-4">
           <a mat-list-item class="sidechildicon" *ngFor="let child of item.children" [routerLink]="child.routes">
-             
             <mat-icon matListItemIcon>{{ child.icon }}</mat-icon>
             <span matListItemTitle>{{ child.label }}</span>
           </a>
@@ -31,30 +29,17 @@
           </div>
         </a>
       </ng-template>
-
     </ng-container>
   </mat-nav-list>
 
-  <!-- <div class="sidenav-footer">
-    <button mat-icon-button [matMenuTriggerFor]="userMenu">
-      <mat-icon>account_circle</mat-icon>
-    </button>
-  </div> -->
-
-  <mat-menu #userMenu="matMenu" xPosition="after" yPosition="above">
-    <button mat-menu-item (click)="goToProfile()">
-      <mat-icon>person</mat-icon>
-      <span>Profile</span>
-    </button>
-    <button mat-menu-item (click)="goToSettings()">
-      <mat-icon>settings</mat-icon>
-      <span>Settings</span>
-    </button>
-    <mat-divider></mat-divider>
-    <button mat-menu-item (click)="logout()">
-      <mat-icon>logout</mat-icon>
-      <span>Logout</span>
-    </button>
-  </mat-menu>
-
+  <!-- Collapsed Sidenav -->
+  <ng-template #collapsedSidenav>
+    <mat-nav-list>
+      <ng-container *ngFor="let item of filteredMenuItems()">
+        <a mat-list-item [routerLink]="item.routes" class="nav-item">
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+        </a>
+      </ng-container>
+    </mat-nav-list>
+  </ng-template>
 </div>
