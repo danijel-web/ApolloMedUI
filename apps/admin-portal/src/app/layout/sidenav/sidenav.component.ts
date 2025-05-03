@@ -84,8 +84,7 @@ export class SidenavComponent {
     {
       icon: 'manage_history', // Changed icon
       label: 'Audit Logs',
-      routes: 'audit/login-logs', // Direct route example
-       requiredPermission: 'AuditLogs.Read' // Requires audit read permission
+      routes: 'audit-log'
     }
     // Add other top-level menu items following this pattern
     // {

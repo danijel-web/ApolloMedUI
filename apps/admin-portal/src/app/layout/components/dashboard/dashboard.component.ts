@@ -15,7 +15,7 @@ export class DashboardComponent {
   title = 'Dashboard'; // Title for the page
 
   breadcrumbs = [
-    { label: 'Dashboard', url: '/dashboards/dashboard1', isActive: false },
+    { label: 'Dashboard', url: '/dashboards/dashboard', isActive: false },
     { label: 'Treeview', url: '', isActive: true }
   ];
 }
