@@ -150,49 +150,29 @@ a {
 
 .layout-container {
   display: flex;
-  height: 88vh; /* Full viewport height */
+  height: 100vh; /* Full viewport height */
 }
 
 .sidenav-container {
-  width: 5%; /* Default width */
+  width: 70px; /* Fixed width of 250px for the sidenav */
   background-color: #f4f4f4; /* Optional: Add a background color */
   box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1); /* Optional: Add a subtle shadow */
   transition: width 0.3s ease; /* Smooth transition for width change */
-  max-height: 90vh;
-}
-
-.sidenav-container:hover {
-  width: 20%; /* Expand to 20% on hover */
-}
-
-.content-container {
-  padding: 15px;
-  margin-left: 12px;
-  width: 95%;
-  transition: width 0.3s ease;
-  overflow-y: auto; /* Vertical scroll only */
-  max-height: 90vh; /* Prevent exceeding viewport height */
-  box-sizing: border-box;
-}
-
-/* .content-container {
-  background-color: #f2f2f2;
-  padding: 15px;
-  width: 95%;
-  transition: width 0.3s;
-  margin-left: 15px;
-  border-radius: 21px;
-  margin-top: 8px;} */
-
-.sidenav-container:hover ~ .content-container {
-  width: 80%; /* Adjust content width when sidenav expands */
+  max-height: 100vh; /* Ensure it doesn't exceed the viewport height */
+  flex-shrink: 0; /* Prevent the sidenav from shrinking */
 }
 
 .sidenav-container.expanded {
-  width: 20%; /* Expanded width */
+  width: 250px; /* Expanded width in pixels */
 }
-.sidenav-container.expanded ~ .content-container {
-  width: 80%; /* Adjust content width when sidenav expands */
+
+.content-container {
+  /* background-color: red; */
+  flex: 1; /* Take up the remaining space */
+  padding: 15px;
+  overflow-y: auto; /* Enable vertical scrolling if content overflows */
+  max-height: 100vh; /* Prevent exceeding viewport height */
+  box-sizing: border-box; /* Include padding and border in the element's total width and height */
 }
 
 .mdc-list-item__content { /* can't paste in local sidenav.component.css*/
@@ -204,3 +184,6 @@ a {
   pointer-events: none;
   margin-bottom: 7px;
 }
+
+
+

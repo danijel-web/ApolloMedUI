@@ -9,6 +9,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
+import { MainService } from '../../services/main/main.service';
 
 export type menuItem = {
   icon: string;
@@ -31,9 +32,19 @@ export type menuItem = {
 })
 export class SidenavComponent {
 
+
+  isSidenavExpanded = false; // Default state is collapsed
+
   sideNavCollapsed = signal(false);
   @Input() set collapsed(val: boolean) {
     this.sideNavCollapsed.set(val);
+  }
+  constructor(private mainService: MainService) {}
+  ngOnInit(): void {
+    // Subscribe to the sidenav state observable
+    this.mainService.isSidenavExpanded$.subscribe((state) => {
+      this.isSidenavExpanded = state;
+    });
   }
 
   profilePicSize = computed(() => this.sideNavCollapsed() ? '32' : '100')
@@ -41,12 +52,13 @@ export class SidenavComponent {
   toggleExpand(label: string) {
     this.expandedItem.update((current) => current === label ? null : label);
   }
+  
 
   // Base menu structure - permissions will be checked by computed signal
   private baseMenuItems: menuItem[] = [
     {
       icon: 'dashboard',
-      label: 'Dashboard1',
+      label: 'Dashboard',
       routes: 'dashboard' // Assuming dashboard is always visible if logged in
     },
     {
