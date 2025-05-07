@@ -17,7 +17,11 @@ export class RoleAdminService {
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiBaseUrl}/admin/roles`; // Base URL for role admin API
   private permissionsUrl = `${environment.apiBaseUrl}/admin/permissions`; // URL for all permissions
-
+  roles: RoleDto[] = [];
+  
+  username: string ;
+  role: string;
+  
   //https://localhost:7071/api/admin/roles/user
   // GET: Get all roles
   //https://localhost:7071/api/admin/roles/userRoleChange
@@ -29,14 +33,51 @@ export class RoleAdminService {
     return this.http.put<void>(`${this.apiUrl}/userRoleChange`, payload).pipe(
       catchError(this.handleError)
     );
+    //
+  }
+  
+  setSystemRoles(role: any){
+   this.roles = role;
+  }
+  getSystemRoles(){
+    return this.roles;
+  }
+  getUsername(){
+    return this.username;
+  }
+  getUserRole(){
+    debugger
+    return this.role;
   }
 
-  
+  setUsername(username: string){
+    this.username = username;
+    debugger
+    
+  }
+  setUserRole(role: string){
+    this.role = role;
+    
+  }
+
+//https://localhost:7071/account/register?Username=umunawar&Email=usamamunawar@gmail.com&Password=Admin@123&ConfirmPassword=Admin@123
+createUser(): void {
+  const url = 'https://localhost:7071/account/register?Username=umunawar&Email=usamamunawar@gmail.com&Password=Admin@123&ConfirmPassword=Admin@123';
+
+  this.http.post<void>(url, {}).subscribe({
+    next: () => {
+      console.log('User registered successfully.');
+    },
+    error: (err) => {
+      console.error('Error registering user:', err);
+    }
+  });
+}
   getUsers(): Observable<UserDto[]> {
   
     // Assuming the API returns RoleDto[] directly or wrapped in ApiResponse
     // Adjust mapping based on actual API response structure
-    return this.http.get<ApiResponse<UserDto[]>>(this.apiUrl+'/user').pipe(
+    return this.http.get<ApiResponse<UserDto[]>>(this.apiUrl+'/UserManagement').pipe(
       // Provide default empty array if data is null/undefined
       map(response => response.data ?? []),
       catchError(this.handleError)

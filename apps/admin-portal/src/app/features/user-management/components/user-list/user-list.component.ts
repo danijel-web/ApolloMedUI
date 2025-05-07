@@ -13,6 +13,9 @@ import { NotificationService } from '@shared/services/notification.service';
 import { MatDialog } from '@angular/material/dialog';
 import { RoleDto, UserDto } from '@shared/models/admin/roles/role.dto';
 import { HasPermissionDirective } from '@shared/directives/has-permission.directive'; // Import the directive
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { CreateUserComponent } from '../create-user/create-user.component'; // Import the CreateUserComponent
+import { EditUserComponent } from '../edit-user/edit-user.component'; // Import the EditUserComponent
 
 @Component({
   selector: 'app-user-management',
@@ -25,6 +28,7 @@ import { HasPermissionDirective } from '@shared/directives/has-permission.direct
     MatInputModule,
     MatButtonModule,
     MatSelectModule,
+    MatProgressSpinnerModule,
     CommonModule,
     FormsModule, // Add FormsModule for two-way binding
     HasPermissionDirective
@@ -36,11 +40,9 @@ export class UserListComponent {
   dataSource = new MatTableDataSource<RoleDto>();
   users: UserDto[] = [];
   roles: RoleDto[] = [];
-  userRoles = [
-    { name: 'Test-User', role: 'SystemAdmin' }
-  ];
-  displayedColumns: string[] = ['name', 'role'];
-  isLoading = false;
+  userRoles = [];
+  displayedColumns: string[] = ['name', 'role', 'action']; // Add 'action' to the array
+  isLoading = true;
 
   // Properties for two-way binding
   selectedUser: string | null = null;
@@ -63,7 +65,8 @@ export class UserListComponent {
     this.isLoading = true;
     this.roleAdminService.getUsers().subscribe({
       next: (user) => {
-        this.users = user;
+    
+        this.userRoles = user;
         this.isLoading = false;
         console.log('Users loaded:', user);
       },
@@ -91,23 +94,79 @@ export class UserListComponent {
     });
   }
 
- changeRole() : void {
-    console.log('Selected User ID:', this.selectedUser);
-    console.log('Selected Role ID:', this.selectedRole);
+ changeRole(user:string,role: string, element:any) : void {
+    
+  debugger
 
-    if (this.selectedUser && this.selectedRole) {
-      this.roleAdminService.changeUserRole(this.selectedUser, this.selectedRole).subscribe({
-        next: () => {
-          this.notificationService.showSuccess('Role changed successfully.');
-          this.loadUsers(); // Reload the user list
-        },
-        error: (err: Error) => {
-          console.error('Error changing role:', err);
-          this.notificationService.showError('Failed to change role. Please try again.');
-        }
-      });
-    } else {
-      console.warn('Please select both a user and a role.');
-    }
+     // Open the edit user dialog
+this.roleAdminService.setSystemRoles(this.roles)
+this.roleAdminService.setUsername(user)
+this.roleAdminService.setUserRole(role)
+
+
+this.openEditUserDialog();
+    // this.roleAdminService.set
+    // if (this.selectedUser && this.selectedRole) {
+    //   this.roleAdminService.changeUserRole(this.selectedUser, this.selectedRole).subscribe({
+    //     next: () => {
+    //       this.notificationService.showSuccess('Role changed successfully.');
+    //       this.loadUsers(); // Reload the user list
+    //     },
+    //     error: (err: Error) => {
+    //       console.error('Error changing role:', err);
+    //       this.notificationService.showError('Failed to change role. Please try again.');
+    //     }
+    //   });
+    // } else {
+    //   console.warn('Please select both a user and a role.');
+    // }
+  }
+  editUserRole(user: any): void {
+    console.log('Edit user role:', user);
+    // Add logic to edit the user's role
+  }
+  
+  toggleUserStatus(user: any): void {
+    user.isActive = !user.isActive; // Toggle the user's active status
+    console.log(`${user.name} is now ${user.isActive ? 'enabled' : 'disabled'}.`);
+    // Optionally, call a service to persist the change to the backend
+    // this.userService.updateUserStatus(user.id, user.isActive).subscribe({
+    //   next: () => {
+    //     this.notificationService.showSuccess(`User ${user.isActive ? 'enabled' : 'disabled'} successfully.`);
+    //   },
+    //   error: (err) => {
+    //     console.error('Error updating user status:', err);
+    //     this.notificationService.showError('Failed to update user status. Please try again.');
+    //   }
+    // });
+  }
+
+  openCreateUserDialog(): void {
+    const dialogRef = this.dialog.open(CreateUserComponent, {
+      width: '500px', // Set the width of the dialog
+      height: '400px', // Set the height of the dialog
+      disableClose: true // Prevent closing the dialog by clicking outside
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('User Data:', result);
+        // Handle the created user data (e.g., send it to the server)
+      }
+    });
+  }
+  openEditUserDialog(): void {
+    const dialogRef = this.dialog.open(EditUserComponent, {
+      width: '500px', // Set the width of the dialog
+      height: '400px', // Set the height of the dialog
+      disableClose: true // Prevent closing the dialog by clicking outside
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('User Data:', result);
+        // Handle the created user data (e.g., send it to the server)
+      }
+    });
   }
 }

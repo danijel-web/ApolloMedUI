@@ -1,0 +1,8 @@
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end; /* Align buttons to the right */
+    gap: 10px; /* Add spacing between buttons */
+  }
+  .full-width {
+    width: 100%; /* Ensures the input fields take the full width */
+  }

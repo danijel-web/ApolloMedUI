@@ -1,0 +1,29 @@
+<p *appHasPermission="'RoleManagement.Manage'"></p>
+<h2 mat-dialog-title>Create User</h2>
+<mat-dialog-content>
+  <form #createUserForm="ngForm">
+    <br>
+    <!-- User Name Field -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>User Name</mat-label>
+      <input matInput type="text" name="userName" [(ngModel)]="user.userName" required />
+    </mat-form-field>
+    <br>
+    <!-- Email Field -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" name="email" [(ngModel)]="user.email" required />
+    </mat-form-field>
+
+    <br>
+    <!-- Password Field -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" name="password" [(ngModel)]="user.password" required />
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions class="dialog-actions">
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-raised-button color="primary" [disabled]="!createUserForm.valid" (click)="createUser()">Create</button>
+  </mat-dialog-actions>

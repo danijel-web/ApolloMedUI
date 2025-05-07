@@ -63,4 +63,26 @@
     padding: 8px;
     text-align: left;
     border-bottom: 1px solid #ddd;
+
   }
+
+  .button {
+    background-color: #1976d2;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    text-align: center;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Add shadow */
+  }
+  
+  .button:hover {
+    background-color: #1565c0;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3); /* Increase shadow on hover */
+  }
+
+  .ml-4{
+    margin-left: 10px;
+  }
+
