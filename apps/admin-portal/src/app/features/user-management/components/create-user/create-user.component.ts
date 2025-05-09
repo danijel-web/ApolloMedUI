@@ -16,7 +16,8 @@ import { RoleAdminService } from 'apps/admin-portal/src/app/services/role-admin.
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
-    MatDialogModule
+    MatDialogModule,
+    
   ],
   templateUrl: './create-user.component.html',
   styleUrls: ['./create-user.component.css']
@@ -28,14 +29,33 @@ export class CreateUserComponent {
     password: ''
   };
 
+  role: any; // Example role
+
+  roles: any[] // Example roles
+
   constructor(private dialogRef: MatDialogRef<CreateUserComponent>,
-    private roleAdminService: RoleAdminService,
+    private roleAdminService: RoleAdminService, private roleManagement: RoleAdminService
   ) {}
+
+  ngOnInit(): void {
+
+    this.roles=this.roleManagement.getSystemRoles();
+   debugger
+  }
 
   createUser(): void {
     //createUser
-    this.roleAdminService.createUser()
-    // Close the dialog and pass the user data back
-    this.dialogRef.close(this.user);
+    this.roleAdminService.registerUser(this.user).subscribe({
+      next: () => {
+        console.log('User registered successfully.');
+        this.dialogRef.close(this.user); // Close the dialog after successful registration
+      },
+      error: (err) => {
+        console.error('Error registering user:', err);
+        // Optionally, show an error notification or message to the user
+      }
+    });
+    
+   // this.dialogRef.close(this.user);
   }
 }

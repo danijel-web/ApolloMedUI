@@ -35,6 +35,7 @@ const routes: Routes = [
   declarations: [], // No declarations needed for standalone components
   imports: [
     RouterModule.forChild(routes),
+    
   ]
 })
 export class UserManagementModule { }

@@ -83,6 +83,7 @@ export class UserListComponent {
     this.roleAdminService.getRoles().subscribe({
       next: (roles) => {
         this.roles = roles;
+        this.roleAdminService.setSystemRoles(this.roles)
         this.isLoading = false;
         console.log('Roles loaded:', roles);
       },
@@ -95,34 +96,17 @@ export class UserListComponent {
   }
 
  changeRole(user:string,role: string, element:any) : void {
-    
-  debugger
+    debugger
+    this.roleAdminService.setSystemRoles(this.roles)
+    this.roleAdminService.setUsername(element)
+    this.roleAdminService.setUserRole(role)
+    this.openEditUserDialog();
 
-     // Open the edit user dialog
-this.roleAdminService.setSystemRoles(this.roles)
-this.roleAdminService.setUsername(user)
-this.roleAdminService.setUserRole(role)
-
-
-this.openEditUserDialog();
-    // this.roleAdminService.set
-    // if (this.selectedUser && this.selectedRole) {
-    //   this.roleAdminService.changeUserRole(this.selectedUser, this.selectedRole).subscribe({
-    //     next: () => {
-    //       this.notificationService.showSuccess('Role changed successfully.');
-    //       this.loadUsers(); // Reload the user list
-    //     },
-    //     error: (err: Error) => {
-    //       console.error('Error changing role:', err);
-    //       this.notificationService.showError('Failed to change role. Please try again.');
-    //     }
-    //   });
-    // } else {
-    //   console.warn('Please select both a user and a role.');
-    // }
   }
   editUserRole(user: any): void {
     console.log('Edit user role:', user);
+    debugger
+    this.openCreateUserDialog()
     // Add logic to edit the user's role
   }
   
@@ -142,6 +126,7 @@ this.openEditUserDialog();
   }
 
   openCreateUserDialog(): void {
+    
     const dialogRef = this.dialog.open(CreateUserComponent, {
       width: '500px', // Set the width of the dialog
       height: '400px', // Set the height of the dialog
@@ -164,9 +149,21 @@ this.openEditUserDialog();
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
+        this.loadUsers();
         console.log('User Data:', result);
         // Handle the created user data (e.g., send it to the server)
       }
     });
   }
+
+    deleteUser(userId: string): void {
+      debugger
+      this.roleAdminService.deleteUser(userId).subscribe({
+        next: () => {
+          debugger
+          this.notificationService.showSuccess('User deleted successfully!');
+          this.loadUsers(); // Refresh the user list after deletion
+        }})
+     }
+
 }

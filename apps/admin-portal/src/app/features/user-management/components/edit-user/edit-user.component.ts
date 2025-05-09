@@ -25,10 +25,7 @@ import { NotificationService } from '@shared/services/notification.service';
   styleUrls: ['./edit-user.component.css']
 })
 export class EditUserComponent  {
-  user = {
-    name: '',
-    role: ''
-  };
+  user :any;
 
   roles: any[] // Example roles
 
@@ -43,22 +40,31 @@ export class EditUserComponent  {
   }
 
   ngOnInit(): void {
-    this.user.name=this.roleManagement.getUsername();
+    var user =this.roleManagement.getUsername();
+    this.user=user;
+    
     
     this.user.role=this.roleManagement.getUserRole();
     this.roles=this.roleManagement.getSystemRoles();
-    debugger
+   debugger
   }
 
-  // constructor(
-  //   private router: Router,
-  //   private route: ActivatedRoute,
-   
-  //   private dialog: MatDialog
-  // ) {}
 
-  saveChanges(): void {
-    console.log('Updated User:', this.user);
-    this.dialogRef.close(this.user); // Pass updated user data back to the parent
+  saveChanges(role: any): void {
+    debugger
+    this.roleManagement.changeUserRole(this.user.id,this.user.role.id).subscribe(
+      {
+        next: (response) => {
+          
+          this.notificationService.showSuccess('User role updated successfully!');
+          this.dialogRef.close(this.user); // Pass updated user data back to the parent
+        },
+        error: (error) => {
+          this.notificationService.showError('Failed to update user role!');
+          console.error('Error updating user role:', error);
+        }
+      }
+    )
+     // Pass updated user data back to the parent
   }
 }
