@@ -6,10 +6,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ApiErrorResponse } from '@shared/models/api-error-response.model';
 import { ApiResponse } from '@shared/models/api-response.model';
 import { SharedUiModule } from '../../core/shared-ui/shared-ui/angular-material.module';
-import { TranslateService, TranslateModule } from '@ngx-translate/core';
-import { FormsModule } from '@angular/forms'; // For ngModel
+import { TranslateModule } from '@ngx-translate/core';
+import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth/auth.service';
 import { Title } from '@angular/platform-browser';
+import { LanguageService } from '@shared/services/language.service';
 
 @Component({
   selector: 'app-home',
@@ -27,11 +28,14 @@ import { Title } from '@angular/platform-browser';
 export class HomeComponent implements OnInit {
 
   private homeService = inject(HomeService);
+  private languageService = inject(LanguageService);
+  private authService: AuthService = inject(AuthService);
+  private titleService: Title = inject(Title);
+
   apiMessage: string | null = null;
   apiError: string | null = null;
   isLoading: boolean = false;
-  private authService: AuthService = inject(AuthService);
-  private titleService: Title = inject(Title);
+  
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) { }
 
@@ -40,7 +44,9 @@ export class HomeComponent implements OnInit {
     this.titleService.setTitle('Apollo Med | Client');
 
     if (isPlatformBrowser(this.platformId)) {
+
       await this.authService.initializeAuth();
+      this.languageService.initLanguageFromCookie();
     }
   }
 

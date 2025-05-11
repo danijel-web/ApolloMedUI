@@ -7,7 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class TranslationService {
 
-  private defaultLang = 'en';
+  private defaultLang = 'fi';
   private supportedLanguages = [
     { code: 'en', label: 'English', flag: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS22aB2z-OoNp8WxYNynZh2X3sy7V6zVsRCYw&s' },
     { code: 'fi', label: 'Suomi', flag: 'https://flagpedia.net/data/flags/w1600/fi.png' }
@@ -22,8 +22,16 @@ export class TranslationService {
     if (isPlatformBrowser(this.platformId)) {
       const storedLang = localStorage.getItem('selectedLang');
       const validLang = this.supportedLanguages.find(lang => lang.code === storedLang)?.code;
-      this.selectedLang = validLang || this.defaultLang;
+
+      if (validLang) {
+        this.selectedLang = validLang;
+      } else {
+        this.selectedLang = this.defaultLang;
+        localStorage.setItem('selectedLang', this.defaultLang); // 🟢 Save it immediately on first visit
+      }
+
       this.translate.use(this.selectedLang);
+
     } else {
       this.translate.use(this.defaultLang);
     }

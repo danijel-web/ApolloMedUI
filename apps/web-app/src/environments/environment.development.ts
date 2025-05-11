@@ -6,7 +6,7 @@ export const environment = {
       redirectUri: 'http://localhost:4200/',
       clientId: 'apollo-med-web-client',
       responseType: 'code',
-      scope: 'openid profile apollomed-core-api',
+      scope: 'openid profile apollomed_identity apollomed-core-api',
       allowedUrls: ['https://localhost:7071/api'] 
     }
   };
