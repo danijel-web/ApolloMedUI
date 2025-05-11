@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '@web/environments/environment'; // Use relative path
 import { ApiResponse } from '@shared/models/api-response.model';
 import { Speciality } from '@shared/models/speciality.model';
+import { PatientVisit } from '@shared/models/PatientVisit.model';
 // Removed IEnumerable import
 
 @Injectable({
@@ -35,4 +36,9 @@ export class HomeService {
     const url = `${this.apiUrl}/speciality`; // This endpoint path seems correct based on HomeController
     return this.http.get<ApiResponse<Speciality[]>>(url);
   }
+
+  submitVisitEvent(event: PatientVisit): Observable<ApiResponse<any>> {
+  const url = `${this.apiUrl}/Home/visit-event`;
+  return this.http.post<ApiResponse<any>>(url, event);
+}
 }

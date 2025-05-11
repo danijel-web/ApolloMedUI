@@ -1,4 +1,4 @@
-import { Component, Inject, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { Component, computed, Inject, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { HomeService } from '../../services/api/home.service';
@@ -11,6 +11,8 @@ import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth/auth.service';
 import { Title } from '@angular/platform-browser';
 import { LanguageService } from '@shared/services/language.service';
+import { HasPermissionDirective } from '@shared/directives/has-permission.directive';
+import { PermissionService } from '@shared/services/permission.service';
 
 @Component({
   selector: 'app-home',
@@ -20,7 +22,8 @@ import { LanguageService } from '@shared/services/language.service';
     SharedUiModule,
     RouterLink,
     TranslateModule,
-    FormsModule
+    FormsModule,
+    HasPermissionDirective
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
@@ -31,6 +34,7 @@ export class HomeComponent implements OnInit {
   private languageService = inject(LanguageService);
   private authService: AuthService = inject(AuthService);
   private titleService: Title = inject(Title);
+  private permissionService: PermissionService = inject(PermissionService);
 
   apiMessage: string | null = null;
   apiError: string | null = null;
@@ -54,14 +58,28 @@ export class HomeComponent implements OnInit {
   userName = 'Dr. Virtanen';
 
   topMenu = [
-    { icon: 'visibility', label: 'PATIENT_OVERVIEW' },
-    { icon: 'mark_email_unread', label: 'PATIENT_MESSAGES', badge: 3 },
-    { icon: 'chat', label: 'DOCTOR_MESSAGES' },
-    { icon: 'schedule', label: 'WORK_HOURS' },
-    { icon: 'calendar_today', label: 'CALENDAR' },
-    { icon: 'settings', label: 'SETTINGS' },
+    { icon: 'visibility', label: 'PATIENT_OVERVIEW', requiredPermission: 'Appointment.Read' },
+    { icon: 'mark_email_unread', label: 'PATIENT_MESSAGES', badge: 3,route: '/patient-form', requiredPermission: 'Appointment.Read' },
+    { icon: 'chat', label: 'DOCTOR_MESSAGES', requiredPermission: 'Appointment.Read' },
+    { icon: 'schedule', label: 'WORK_HOURS', requiredPermission: 'Appointment.Update' },
+    { icon: 'calendar_today', label: 'CALENDAR', requiredPermission: 'Appointment.Create' },
+    { icon: 'settings', label: 'SETTINGS', requiredPermission: 'Appointment.Cancel' },
     { icon: 'folder', label: 'HEALTH_PORTAL' }
   ];
+
+  filteredTopMenu = computed(() => {
+
+    const currentPermissions = this.permissionService.userPermissions(); // Signal or getter
+    console.log('Current permissions:', this.permissionService.userPermissions()); // not .value
+
+    var check = this.topMenu.filter(item =>
+      !item.requiredPermission || currentPermissions.includes(item.requiredPermission)
+    );
+    debugger
+
+
+    return check;
+  });
 
   workList = [
     {
