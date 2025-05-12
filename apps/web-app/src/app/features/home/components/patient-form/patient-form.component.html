@@ -1,0 +1,95 @@
+<form [formGroup]="visitForm" (ngSubmit)="submitForm()">
+  <div class="max-w-2xl mx-auto p-6 bg-white rounded-xl shadow-md mt-6 space-y-5">
+    <!-- Header -->
+    <div class="flex justify-between text-sm text-gray-700 font-medium">
+      <span>Tuomas Veikko Kerola, Helsinki Hospital, Cardiology Department</span>
+      <div class="flex items-center gap-1">
+        <span>29/10/2024 14:49</span>
+        <mat-icon class="text-xs cursor-pointer">edit</mat-icon>
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm text-gray-700 mb-1">Patient Full Name:</label>
+      <mat-form-field class="w-full" appearance="outline">
+        <input matInput formControlName="fullName" />
+      </mat-form-field>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm text-gray-700 mb-1">Date of Birth:</label>
+        <mat-form-field appearance="outline" class="w-full">
+          <input matInput formControlName="birthDate" />
+        </mat-form-field>
+      </div>
+      <div>
+        <label class="block text-sm text-gray-700 mb-1">Patient ID:</label>
+        <mat-form-field appearance="outline" class="w-full">
+          <input matInput formControlName="patientId" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm text-gray-700 mb-1">Event Type:</label>
+      <mat-form-field class="w-full" appearance="outline">
+        <mat-icon matPrefix class="text-gray-400">search</mat-icon>
+        <input matInput placeholder="Event type..." formControlName="eventType" />
+        <button mat-icon-button matSuffix tabindex="-1">
+          <mat-icon class="text-gray-400">mic</mat-icon>
+        </button>
+      </mat-form-field>
+    </div>
+
+    <div>
+      <label class="block text-sm text-gray-700 mb-1">Visit Reason:</label>
+      <mat-form-field class="w-full" appearance="outline">
+        <input matInput placeholder="Visit reason..." formControlName="visitReason" />
+        <button mat-icon-button matSuffix tabindex="-1">
+          <mat-icon class="text-gray-400">mic</mat-icon>
+        </button>
+      </mat-form-field>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-2">Status:</label>
+      <mat-radio-group formControlName="status" class="flex gap-4">
+        <mat-radio-button value="Draft">Draft</mat-radio-button>
+        <mat-radio-button value="Completed">Completed</mat-radio-button>
+        <mat-radio-button value="Approved">Approved</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <div>
+      <label class="block text-sm text-gray-700 mb-1">Doctor:</label>
+      <mat-form-field class="w-full" appearance="outline">
+        <input matInput formControlName="doctor" readonly />
+      </mat-form-field>
+    </div>
+
+    <div>
+      <label class="block text-sm text-gray-700 mb-1">Appointment Date & Time:</label>
+      <mat-form-field class="w-full" appearance="outline">
+        <input matInput [matDatepicker]="picker" formControlName="visitDate" />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div>
+      <label class="block text-sm text-gray-700 mb-1">Additional Notes:</label>
+      <mat-form-field class="w-full" appearance="outline">
+        <textarea matInput rows="3" formControlName="notes"></textarea>
+        <button mat-icon-button matSuffix tabindex="-1">
+          <mat-icon class="text-gray-400">mic</mat-icon>
+        </button>
+      </mat-form-field>
+    </div>
+
+    <div class="flex justify-end gap-3">
+      <button mat-raised-button color="primary" type="submit">Create Event</button>
+      <button mat-stroked-button type="button" (click)="closeForm()">Close</button>
+    </div>
+  </div>
+</form>
