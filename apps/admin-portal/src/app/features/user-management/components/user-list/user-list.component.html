@@ -37,11 +37,12 @@
 
 
 
-
+<button class="button" mat-flat-button (click)=" openCreateUserDialog()" >Create User</button>
+<br><br>
 <!-- Row 2: Assign Role and Users and Roles -->
 <div class="row assign-role-row">
   <!-- Column 1: Assign Role to User -->
-  <div class="col assign-role-section">
+  <!-- <div class="col assign-role-section">
     <h4>Assign Role to User</h4>
     <form>
       <mat-form-field appearance="outline" class="small-input">
@@ -60,23 +61,69 @@
 
       <button mat-raised-button color="primary" class="assign-role-button" (click)="changeRole()">Change Role</button>
     </form>
+  </div> -->
+  <div *ngIf="isLoading" class="loading-shade">
+    <mat-spinner></mat-spinner> 
   </div>
 
+  
+  <div *ngIf="!isLoading" class="loading-shade">
+
   <!-- Column 2: Users and Roles -->
-  <div class="col user-list-section">
-    <h4>Users and Roles</h4>
-    <table mat-table [dataSource]="userRoles" class="mat-elevation-z8">
-      <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef>User Name</th>
-        <td mat-cell *matCellDef="let element">{{ element.name }}</td>
-      </ng-container>
+  <div class="row assign-role-row">
+    <!-- Column 2: Users and Roles -->
+    <div class="col user-list-section">
+      <h4>Users and Roles</h4>
+      <table mat-table [dataSource]="userRoles" class="mat-elevation-z8">
+        <!-- User Name Column -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>User Name</th>
+          <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+        </ng-container>
+      
+        <!-- Role Column -->
+        <ng-container matColumnDef="role">
+          <th mat-header-cell *matHeaderCellDef>Role</th>
+          <td mat-cell *matCellDef="let element">{{ element.roles?.[0] || 'No Role Assigned' }}</td>
+        </ng-container>
+      
+        <!-- Action Column -->
+        <ng-container matColumnDef="action">
+          <th mat-header-cell class="text-right" *matHeaderCellDef>Action</th>
+          <td mat-cell class="text-right" *matCellDef="let element">
+            <div class="right-align">
+            
+              <button 
+              mat-icon-button
+              color="primary" 
+              (click)="changeRole(element.name, element.roles?.[0] || 'No Role', element)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <!-- <button 
+              mat-raised-button 
+              class="ml-4" 
+              [color]="element.isActive ? 'warn' : 'accent'" 
+              (click)="toggleUserStatus(element)">
+              {{ element.isActive ? 'Disable' : 'Enable' }}
+            </button> -->
+            <button 
+              mat-icon-button
+              class="ml-4" 
+              (click)="deleteUser(element.id)">
+              <mat-icon>delete</mat-icon>
+             
+            </button>
 
-      <ng-container matColumnDef="role">
-        <th mat-header-cell *matHeaderCellDef>Role</th>
-        <td mat-cell *matCellDef="let element">{{ element.role }}</td>
-      </ng-container>
-
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-    </table>
+            </div>
+            
+          </td>
+        </ng-container>
+      
+        <!-- Header and Row Definitions -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+  </div>
+</div>
   </div>

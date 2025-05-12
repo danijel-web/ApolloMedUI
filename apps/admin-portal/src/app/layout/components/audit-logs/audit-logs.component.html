@@ -1,1 +1,47 @@
-<p>audit-logs works!</p>
+<div class="audit-logs-container">
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <!-- Table -->
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 full-width-table" *ngIf="!isLoading">
+    <!-- Request Timestamp Column -->
+    <ng-container matColumnDef="requestTimestamp">
+      <th mat-header-cell *matHeaderCellDef>Request Timestamp</th>
+      <td mat-cell *matCellDef="let log">{{ log.requestTimestamp | date: 'short' }}</td>
+    </ng-container>
+
+    <!-- Request Path Column -->
+    <ng-container matColumnDef="requestPath">
+      <th mat-header-cell *matHeaderCellDef>Request Path</th>
+      <td mat-cell *matCellDef="let log">{{ log.requestPath }}</td>
+    </ng-container>
+
+    <!-- Request Method Column -->
+    <ng-container matColumnDef="requestMethod">
+      <th mat-header-cell *matHeaderCellDef>Request Method</th>
+      <td mat-cell *matCellDef="let log">{{ log.requestMethod }}</td>
+    </ng-container>
+
+    <!-- Response Status Code Column -->
+    <ng-container matColumnDef="responseStatusCode">
+      <th mat-header-cell *matHeaderCellDef>Response Status Code</th>
+      <td mat-cell *matCellDef="let log">{{ log.responseStatusCode }}</td>
+    </ng-container>
+
+    <!-- Duration Column -->
+    <ng-container matColumnDef="durationMs">
+      <th mat-header-cell *matHeaderCellDef>Duration (ms)</th>
+      <td mat-cell *matCellDef="let log">{{ log.durationMs }}</td>
+    </ng-container>
+
+    <!-- Header and Row Definitions -->
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <!-- Pagination Controls -->
+  <mat-paginator [length]="totalLogs" [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 20]" (page)="onPageChange($event)">
+  </mat-paginator>
+</div>

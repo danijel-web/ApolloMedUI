@@ -16,8 +16,13 @@ import { ApiErrorResponse } from '@shared/models/api-error-response.model';
 export class RoleAdminService {
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiBaseUrl}/admin/roles`; // Base URL for role admin API
+  private issururl = `${environment.auth.issuer}`; // URL for issururl
   private permissionsUrl = `${environment.apiBaseUrl}/admin/permissions`; // URL for all permissions
-
+  roles: RoleDto[] = [];
+  
+  username: string ;
+  role: string;
+  
   //https://localhost:7071/api/admin/roles/user
   // GET: Get all roles
   //https://localhost:7071/api/admin/roles/userRoleChange
@@ -26,17 +31,71 @@ export class RoleAdminService {
       userId: userId,
       roleId: roleId
     };
-    return this.http.put<void>(`${this.apiUrl}/userRoleChange`, payload).pipe(
+    return this.http.put<void>(`${this.apiUrl}/UserManagement/userRoleChange`, payload).pipe(
       catchError(this.handleError)
     );
+    //
+  }
+  
+  setSystemRoles(role: any){
+   this.roles = role;
+  }
+  getSystemRoles(){
+    return this.roles;
+  }
+  getUsername(){
+    return this.username;
+  }
+  getUserRole(){
+
+    return this.role;
   }
 
+  setUsername(username: string){
+    this.username = username;
+
+  }
+  setUserRole(role: string){
+    this.role = role;
+    
+  }
+
+//https://localhost:7071/account/register?Username=umunawar&Email=usamamunawar@gmail.com&Password=Admin@123&ConfirmPassword=Admin@123
+// registerUser(user: any): Observable<void> {
   
+//   const url = 'https://localhost:7088/register';
+//   const payload = {
+//     email: user.email,
+//     password: user.password
+//   };
+
+//   return this.http.post<void>(url, payload).pipe(
+//     catchError(this.handleError)
+//   );
+// }
+
+registerUser(user: any): Observable<void> {
+  
+  const url = this.apiUrl+'/UserManagement/createUserWithRole';
+  const payload = {
+    
+      "useriId": "",
+      "email": user.email,
+      "password": user.password,
+      "roleId": "a5b5c5d5-e5f5-1111-2222-333333333333"
+    
+  };
+
+  return this.http.post<void>(url, payload).pipe(
+    catchError(this.handleError)
+  );
+}
+
   getUsers(): Observable<UserDto[]> {
   
     // Assuming the API returns RoleDto[] directly or wrapped in ApiResponse
     // Adjust mapping based on actual API response structure
-    return this.http.get<ApiResponse<UserDto[]>>(this.apiUrl+'/user').pipe(
+    return this.http.get<ApiResponse<UserDto[]>>(this.apiUrl+'/UserManagement').pipe(
       // Provide default empty array if data is null/undefined
       map(response => response.data ?? []),
       catchError(this.handleError)
@@ -162,5 +221,21 @@ export class RoleAdminService {
       }
     }
     return throwError(() => new Error(errorMessage));
+  }
+
+  //https://localhost:7071/api/admin/roles/UserManagement/deleteUser/feb28ba2-b162-459c-b90f-c2f847383715
+  deleteUser(userId: string): Observable<void> {
+    const url = `${this.apiUrl}/UserManagement/deleteUser/feb28ba2-b162-459c-b90f-c2f847383715`;
+    return this.http.delete<void>(url).pipe(
+      catchError(this.handleError)
+    );
+  }
+//https://localhost:7088/api/logs?pageNumber=1&pageSize=10
+   getLogs(pageNumber: number, pageSize: number): Observable<any> {
+    const url = `https://localhost:7088/api/logs?pageNumber=${pageNumber}&pageSize=${pageSize}`;
+    return this.http.get<any>(url).pipe(
+      map((response) => response), // Process the response if needed
+      catchError(this.handleError) // Handle errors
+    );
   }
 }
