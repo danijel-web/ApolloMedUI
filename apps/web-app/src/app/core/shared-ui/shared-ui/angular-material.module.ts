@@ -32,7 +32,8 @@ const material = [
   MatRadioModule,
   ReactiveFormsModule,
   MatDatepickerModule,
-  MatNativeDateModule
+  MatNativeDateModule,
+  CommonModule
 ];
 
 
