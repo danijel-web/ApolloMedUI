@@ -1,70 +1,74 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner'; // Import for loading spinner
 import { logService } from 'apps/admin-portal/src/app/services/log.service'; // Adjust the import path as necessary
+import { RoleAdminService } from '../../../services/role-admin.service';
+import { HasPermissionDirective } from '@shared/directives/has-permission.directive'; // Import the directive
 
 @Component({
   selector: 'app-audit-logs',
   standalone: true,
-  imports: [CommonModule, MatTableModule],
+  imports: [
+    CommonModule,
+    MatTableModule,
+    MatPaginatorModule,
+    MatProgressSpinnerModule, // Add spinner module
+    HasPermissionDirective
+  ],
   templateUrl: './audit-logs.component.html',
   styleUrls: ['./audit-logs.component.css']
 })
-export class AuditLogsComponent {
-  displayedColumns: string[] = ['timestamp', 'user', 'action', 'details'];
-  
-  constructor(private logservice: logService) { } // Inject your logging service here
+export class AuditLogsComponent implements OnInit {
+ displayedColumns: string[] = ['requestTimestamp', 'requestPath', 'requestMethod', 'responseStatusCode', 'durationMs'];dataSource: any[] = [];
+  totalLogs = 0;
+  pageSize = 10;
+  isLoading = true; // Loading state
+
+//   durationMs
+
+// id
+
+// requestBody
+
+// requestMethod
+
+// requestPath
+
+// requestQueryString
+
+// requestTimestamp
+
+// responseBody
+
+// responseStatusCode
+
+// responseTimestamp
+
+  constructor(private logService: logService, private roleService: RoleAdminService) {}
 
   ngOnInit(): void {
-    this.logservice.getLogs(1, 10).subscribe(
-      (response) => {
-        debugger;
-        console.log('Logs fetched successfully:', response);
-        // Process the response if needed
-      })
+    this.fetchLogs(1, this.pageSize);
   }
-  auditLogs = [
-    {
-      timestamp: '2025-05-08 10:00:00',
-      user: 'John Doe',
-      action: 'Login',
-      details: 'User logged in successfully.'
-    },
-    {
-      timestamp: '2025-05-08 10:15:00',
-      user: 'Jane Smith',
-      action: 'Update',
-      details: 'Updated user profile information.'
-    },
-    {
-      timestamp: '2025-05-08 10:30:00',
-      user: 'Admin',
-      action: 'Delete',
-      details: 'Deleted a user account.'
-    },
-    {
-      timestamp: '2025-05-08 11:00:00',
-      user: 'Alice Brown',
-      action: 'Create',
-      details: 'Created a new project.'
-    },
-    {
-      timestamp: '2025-05-08 11:15:00',
-      user: 'Bob White',
-      action: 'Logout',
-      details: 'User logged out successfully.'
-    },
-    {
-      timestamp: '2025-05-08 11:30:00',
-      user: 'Charlie Green',
-      action: 'Access',
-      details: 'Accessed restricted area.'
-    },
-    {
-      timestamp: '2025-05-08 12:00:00',
-      user: 'Diana Black',
-      action: 'Update',
-      details: 'Updated system settings.'
-    }
-  ];
+
+  fetchLogs(pageNumber: number, pageSize: number): void {
+    this.isLoading = true; // Show spinner
+    this.logService.getLogs(pageNumber, pageSize).subscribe({
+      next: (response: any) => {
+        debugger
+        this.dataSource = response.data.items || [];
+        this.totalLogs = response.data.totalCount || 0; // Assuming the API provides totalCount
+        this.isLoading = false; // Hide spinner
+      },
+      error: (err) => {
+        console.error('Error fetching logs:', err);
+        this.isLoading = false; // Hide spinner even on error
+      }
+    });
+  }
+
+  onPageChange(event: any): void {
+    this.fetchLogs(event.pageIndex + 1, event.pageSize);
+  }
 }

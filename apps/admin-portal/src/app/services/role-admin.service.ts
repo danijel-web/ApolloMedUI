@@ -82,7 +82,7 @@ registerUser(user: any): Observable<void> {
       "useriId": "",
       "email": user.email,
       "password": user.password,
-      "roleId": "a1b1c1d1-e1f1-1111-2222-333333333333"
+      "roleId": "a5b5c5d5-e5f5-1111-2222-333333333333"
     
   };
 
@@ -228,6 +228,14 @@ registerUser(user: any): Observable<void> {
     const url = `${this.apiUrl}/UserManagement/deleteUser/feb28ba2-b162-459c-b90f-c2f847383715`;
     return this.http.delete<void>(url).pipe(
       catchError(this.handleError)
+    );
+  }
+//https://localhost:7088/api/logs?pageNumber=1&pageSize=10
+   getLogs(pageNumber: number, pageSize: number): Observable<any> {
+    const url = `https://localhost:7088/api/logs?pageNumber=${pageNumber}&pageSize=${pageSize}`;
+    return this.http.get<any>(url).pipe(
+      map((response) => response), // Process the response if needed
+      catchError(this.handleError) // Handle errors
     );
   }
 }
