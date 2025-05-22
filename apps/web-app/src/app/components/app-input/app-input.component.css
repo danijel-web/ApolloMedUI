@@ -1,0 +1,28 @@
+/* Input styles */
+input:disabled {
+  background-color: #F2F4F7;
+  cursor: not-allowed;
+}
+
+input:read-only {
+  background-color: #F2F4F7;
+}
+
+/* Icon button styles */
+button {
+  transition: color 0.2s ease;
+}
+
+button:hover {
+  color: #464646;
+}
+
+button:focus {
+  outline: none;
+}
+
+/* Disabled state for buttons */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+} 

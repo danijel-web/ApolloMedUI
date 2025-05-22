@@ -1,21 +1,24 @@
 <!-- Top Menu Component -->
-<app-top-menu></app-top-menu>
 
-<div class="container">
-  <div class="main-content">
-    <!-- Left Content: Work List -->
-    <div class="work-list-section">
-      <app-work-list></app-work-list>
+<div class=" w-full flex flex-col items-center justify-start">
+  <app-top-menu class="w-full"></app-top-menu>
+  <div class="container">
+    <div class="main-content">
+      <!-- Left Content: Work List -->
+      <div class="work-list-section">
+        <app-work-list></app-work-list>
+      </div>
+
+      <!-- Right Content: Actions and Recent Patients -->
+      <div class="sidebar">
+        <!-- Actions Section -->
+        <app-actions></app-actions>
+
+        <!-- Recent Patients Section (Placed below Actions) -->
+        <app-recent-patients></app-recent-patients>
+      </div>
+      <app-notes></app-notes>
     </div>
-
-    <!-- Right Content: Actions and Recent Patients -->
-    <div class="sidebar">
-      <!-- Actions Section -->
-      <app-actions></app-actions>
-
-      <!-- Recent Patients Section (Placed below Actions) -->
-      <app-recent-patients></app-recent-patients>
-    </div>
-    <app-notes></app-notes>
   </div>
+
 </div>

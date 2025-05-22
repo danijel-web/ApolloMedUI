@@ -1,0 +1,48 @@
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+
+export interface AccordianTableRow {
+  doctor: string;
+  type: string;
+  department: string;
+  date: string; // ISO or display string
+  details?: string;
+}
+
+@Component({
+  selector: 'app-accordian-table',
+  standalone: true,
+  imports: [CommonModule, MatIconModule],
+  templateUrl: './accordian-table.component.html',
+  styleUrls: ['./accordian-table.component.css']
+})
+export class AccordianTableComponent {
+  @Input() data: AccordianTableRow[] = [];
+  @Input() expandedIndexes: number[] = [];
+  @Output() expandedIndexesChange = new EventEmitter<number[]>();
+  sortDirection: 'asc' | 'desc' = 'asc';
+
+  get sortedData(): AccordianTableRow[] {
+    return [...this.data].sort((a, b) => {
+      const dateA = new Date(a.date).getTime();
+      const dateB = new Date(b.date).getTime();
+      return this.sortDirection === 'asc' ? dateA - dateB : dateB - dateA;
+    });
+  }
+
+  toggleRow(index: number) {
+    const idx = this.expandedIndexes.indexOf(index);
+    let newIndexes = [...this.expandedIndexes];
+    if (idx > -1) {
+      newIndexes.splice(idx, 1);
+    } else {
+      newIndexes.push(index);
+    }
+    this.expandedIndexesChange.emit(newIndexes);
+  }
+
+  toggleSort() {
+    this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+  }
+} 

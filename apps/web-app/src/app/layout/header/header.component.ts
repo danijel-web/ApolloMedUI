@@ -5,7 +5,7 @@ import { SharedUiModule } from '../../core/shared-ui/shared-ui/angular-material.
 import { TranslateModule } from '@ngx-translate/core';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslationService } from '@shared/services/translation.service';
-
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-header',
@@ -14,7 +14,8 @@ import { TranslationService } from '@shared/services/translation.service';
     CommonModule,
     SharedUiModule,
     TranslateModule,
-    MatMenuModule
+    MatMenuModule,
+    RouterLink
   ],
   templateUrl: './header.component.html'
 })

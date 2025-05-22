@@ -11,7 +11,8 @@ import { FooterComponent } from '../footer/footer.component';
     HeaderComponent, 
     FooterComponent
   ],
-  templateUrl: './main-layout.component.html'
+  templateUrl: './main-layout.component.html',
+  styleUrls: ['./main-layout.component.css']
 })
 export class MainLayoutComponent {
 
