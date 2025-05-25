@@ -9,6 +9,9 @@ import { LanguageService } from '@shared/services/language.service';
 import { TopMenuComponent } from '../home/components/top-menu/top-menu.component';
 import { SortButtonComponent } from './components/sort-button/sort-button.component';
 import { Router } from '@angular/router';
+import { PatientService, Patient } from '../../services/patient/patient.service';
+import { debounceTime, distinctUntilChanged, Subject, catchError, of } from 'rxjs';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-patient-overview',
@@ -19,18 +22,19 @@ import { Router } from '@angular/router';
     TranslateModule,
     FormsModule,
     TopMenuComponent,
-    SortButtonComponent
+    SortButtonComponent,
+    MatProgressSpinnerModule
   ],
   templateUrl: './patient-overview.component.html',
   styleUrl: './patient-overview.component.css'
 })
 export class PatientOverviewComponent implements OnInit {
-
   constructor(
     private languageService: LanguageService,
     private authService: AuthService,
     private titleService: Title,
-    private router: Router
+    private router: Router,
+    private patientService: PatientService
   ) { }
 
   @Inject(PLATFORM_ID) private platformId: Object
@@ -38,81 +42,10 @@ export class PatientOverviewComponent implements OnInit {
   public searchTerm: string = '';
   sortKey: string | null = null;
   sortDirection: 'asc' | 'desc' | null = null;
-
-    patients = [
-    {
-      name: 'Olavi Virtanen',
-      id: '240545-123Y',
-      lastVisit: '15.9.2024'
-    },
-    {
-      name: 'Eeva Korhonen',
-      id: '150238-456K',
-      lastVisit: '11.8.2024'
-    },
-    {
-      name: 'Matti Nieminen',
-      id: '300640-789P',
-      lastVisit: '7.7.2024'
-    },
-    {
-      name: 'Aino Mäkinen',
-      id: '010230-321N',
-      lastVisit: '2.5.2024'
-    },
-    {
-      name: 'Pertti Laaksonen',
-      id: '121134-654M',
-      lastVisit: '20.4.2024'
-    },
-    {
-      name: 'Liisa Saarinen',
-      id: '180544-987T',
-      lastVisit: '18.3.2024'
-    },
-    {
-      name: 'Kalevi Koskinen',
-      id: '250231-159A',
-      lastVisit: '15.2.2024'
-    },
-    {
-      name: 'Olavi Virtanen',
-      id: '240545-123Y',
-      lastVisit: '15.9.2024'
-    },
-    {
-      name: 'Eeva Korhonen',
-      id: '150238-456K',
-      lastVisit: '11.8.2024'
-    },
-    {
-      name: 'Matti Nieminen',
-      id: '300640-789P',
-      lastVisit: '7.7.2024'
-    },
-    {
-      name: 'Aino Mäkinen',
-      id: '010230-321N',
-      lastVisit: '2.5.2024'
-    },
-    {
-      name: 'Pertti Laaksonen',
-      id: '121134-654M',
-      lastVisit: '20.4.2024'
-    },
-  ];
-
-  get filteredPatients() {
-    if (!this.searchTerm) {
-      return this.patients;
-    }
-    const term = this.searchTerm.toLowerCase();
-    return this.patients.filter(patient =>
-      patient.name.toLowerCase().includes(term) ||
-      patient.id.toLowerCase().includes(term) ||
-      (patient.lastVisit && patient.lastVisit.toLowerCase().includes(term))
-    );
-  }
+  patients: Patient[] = [];
+  isLoading: boolean = false;
+  error: string | null = null;
+  private searchSubject = new Subject<string>();
 
   async ngOnInit(): Promise<void> {
     this.titleService.setTitle('Apollo Med | Patient Overview');
@@ -121,23 +54,58 @@ export class PatientOverviewComponent implements OnInit {
       await this.authService.initializeAuth();
       this.languageService.initLanguageFromCookie();
     }
+
+    // Setup search debounce
+    this.searchSubject.pipe(
+      debounceTime(300),
+      distinctUntilChanged()
+    ).subscribe(() => {
+      this.loadPatients();
+    });
+
+    // Initial load
+    this.loadPatients();
+  }
+
+  private loadPatients() {
+    this.isLoading = true;
+    this.error = null;
+    
+    this.patientService.getPatients(
+      this.searchTerm || undefined,
+      this.sortKey || undefined,
+      this.sortDirection === 'desc'
+    ).pipe(
+      catchError(error => {
+        console.error('Error loading patients:', error);
+        this.error = 'Failed to load patients. Please try again later.';
+        return of([]);
+      })
+    ).subscribe({
+      next: (patients) => {
+        this.patients = Array.isArray(patients) ? patients : [];
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Error loading patients:', error);
+        this.error = 'Failed to load patients. Please try again later.';
+        this.isLoading = false;
+      }
+    });
   }
 
   onSortChange(event: { sortKey: string, direction: 'asc' | 'desc' | null }) {
     this.sortKey = event.direction ? event.sortKey : null;
     this.sortDirection = event.direction;
-
-    console.log('Sorting by', this.sortKey, 'direction', this.sortDirection);
-    // Optional: perform the actual sorting of patients here
+    this.loadPatients();
   }
 
   onSearchTermChange(value: string) {
     this.searchTerm = value;
-    console.log('searchTerm updated:', value);
+    this.searchSubject.next(value);
   }
 
-  viewPatient(patient: any) {
-    console.log('Viewing patient with ID:', patient.id);
-    // this.router.navigate(['/patient-review', patient.id]);
+  viewPatient(patient: Patient) {
+    this.router.navigate(['/patient-brief', patient.patientId]);
   }
 } 

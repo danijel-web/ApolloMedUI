@@ -14,7 +14,9 @@ import { FormsModule } from '@angular/forms';
 import { AppSelectComponent } from './components/app-select/app-select.component';
 import { ExpandToggleButtonComponent } from './components/expand-toggle-button/expand-toggle-button.component';
 import { AccordianTableComponent } from './components/accordian-table/accordian-table.component';
-
+import { PatientService, PatientDto, PatientAppointment } from '../../services/patient/patient.service';
+import { CommonModule } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-patient-review',
@@ -33,68 +35,86 @@ import { AccordianTableComponent } from './components/accordian-table/accordian-
     FormsModule,
     AppSelectComponent,
     ExpandToggleButtonComponent,
-    AccordianTableComponent
+    AccordianTableComponent,
+    CommonModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './patient-review.component.html',
   styleUrls: ['./patient-review.component.css']
 })
 export class PatientReviewComponent implements OnInit {
-  patientID: string | null = null;
+  patientId: string | null = null;
+  patient: PatientDto | null = null;
+  isLoading: boolean = false;
+  error: string | null = null;
   public searchTerm: string = '';
   filters = ['Laboratoriotulokset', 'Kuvantamislausunnot', 'Lääkelista', 'Lähetteet', 'Toimenpiteet', 'Loppuarviot'];
   activeFilters = ['Laboratoriotulokset', 'Kuvantamislausunnot'];
-  myTableData = [
-    {
-      doctor: 'Dr. Marja Lahtinen',
-      type: 'Käyntiteksti',
-      department: 'Kardiologia (KAR)',
-      date: '2024-09-15',
-      details: 'Row 1 details...'
-    },
-    {
-      doctor: 'Dr. Jari Rautio',
-      type: 'Käyntiteksti',
-      department: 'Neurologia (NEU)',
-      date: '2024-08-30',
-      details: 'Row 2 details...'
-    },
-    // ...more rows
-  ];
-  events = [
-    {
-      doctor: 'Dr. Marja Lahtinen',
-      type: 'Käyntiteksti',
-      department: 'Kardiologia (KAR)',
-      date: '09/15/2024'
-    },
-    {
-      doctor: 'Dr. Jari Rautio',
-      type: 'Käyntiteksti',
-      department: 'Neurologia (NEU)',
-      date: '08/30/2024'
-    },
-    {
-      doctor: 'Dr. Sari Nieminen',
-      type: 'Laboratoriolähete',
-      department: 'Syöpätaudit (ONK)',
-      date: '07/20/2024'
-    },
-    {
-      doctor: 'Dr. Pekka Salonen',
-      type: 'Kuvantaminen',
-      department: 'Radiologia (RAD)',
-      date: '06/05/2024'
-    },
-    {
-      doctor: 'Dr. Helena Virtanen',
-      type: 'Laboratoriolähete',
-      department: 'Kirurgia (KIR)',
-      date: '03/25/2024'
-    }
-  ];
+  appointments: PatientAppointment[] = [];
   public selectedDate: string | null = null;
   public isExpanded: boolean = false;
-  public expandedIndexes: number[] = [0];
+  public expandedIndexes: number[] = [];
+
+  get tableData() {
+    if (!this.appointments || !Array.isArray(this.appointments)) {
+      return [];
+    }
+
+    let filteredAppointments = this.appointments;
+
+    // Filter by search term
+    if (this.searchTerm) {
+      const searchTermLower = this.searchTerm.toLowerCase();
+      filteredAppointments = filteredAppointments.filter(appointment => 
+        appointment.doctorName.toLowerCase().includes(searchTermLower) ||
+        appointment.type.toLowerCase().includes(searchTermLower) ||
+        appointment.department.toLowerCase().includes(searchTermLower) ||
+        appointment.date.toLowerCase().includes(searchTermLower) ||
+        (appointment.additionalNote || '').toLowerCase().includes(searchTermLower)
+      );
+    }
+
+    // Filter by selected date
+    if (this.selectedDate && this.selectedDate !== 'Kaikki ajanjaksot') {
+      const today = new Date();
+      const appointmentDate = new Date(filteredAppointments[0]?.date);
+      
+      switch (this.selectedDate) {
+        case 'Viimeiset 7 päivää':
+          const sevenDaysAgo = new Date(today.setDate(today.getDate() - 7));
+          filteredAppointments = filteredAppointments.filter(appointment => 
+            new Date(appointment.date) >= sevenDaysAgo
+          );
+          break;
+        case 'Viimeiset 30 päivää':
+          const thirtyDaysAgo = new Date(today.setDate(today.getDate() - 30));
+          filteredAppointments = filteredAppointments.filter(appointment => 
+            new Date(appointment.date) >= thirtyDaysAgo
+          );
+          break;
+        case 'Viimeiset 6 kuukautta':
+          const sixMonthsAgo = new Date(today.setMonth(today.getMonth() - 6));
+          filteredAppointments = filteredAppointments.filter(appointment => 
+            new Date(appointment.date) >= sixMonthsAgo
+          );
+          break;
+        case 'Viime vuosi':
+          const oneYearAgo = new Date(today.setFullYear(today.getFullYear() - 1));
+          filteredAppointments = filteredAppointments.filter(appointment => 
+            new Date(appointment.date) >= oneYearAgo
+          );
+          break;
+      }
+    }
+
+    return filteredAppointments.map(appointment => ({
+      doctor: appointment.doctorName || '',
+      type: appointment.type || '',
+      department: appointment.department || '',
+      date: appointment.date ? new Date(appointment.date).toISOString().split('T')[0] : '',
+      details: appointment.additionalNote || ''
+    }));
+  }
 
   dateOptions = [
     'Kaikki ajanjaksot',
@@ -104,10 +124,65 @@ export class PatientReviewComponent implements OnInit {
     'Viime vuosi',
   ];
 
-  constructor(private route: ActivatedRoute) { }
+  constructor(
+    private route: ActivatedRoute,
+    private patientService: PatientService
+  ) { }
 
   ngOnInit(): void {
-    this.patientID = this.route.snapshot.paramMap.get('patientID');
+    this.patientId = this.route.snapshot.paramMap.get('patientId');
+    if (this.patientId) {
+      this.loadPatientData();
+    } else {
+      this.error = 'Patient ID is required';
+    }
+  }
+
+  private loadPatientData(): void {
+    this.isLoading = true;
+    this.error = null;
+
+    this.patientService.getPatientReview(this.patientId!).subscribe({
+      next: (data) => {
+        this.patient = data;
+        this.loadAppointments();
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Error loading patient data:', error);
+        this.error = 'Failed to load patient data. Please try again later.';
+        this.isLoading = false;
+      }
+    });
+  }
+
+  private loadAppointments(): void {
+    if (!this.patientId) return;
+
+    console.log('Loading appointments for patientId:', this.patientId);
+    this.patientService.getPatientAppointments(this.patientId).subscribe({
+      next: (data) => {
+        console.log('Appointments data received:', JSON.stringify(data, null, 2));
+        this.appointments = data;
+        console.log('Appointments array after assignment:', JSON.stringify(this.appointments, null, 2));
+      },
+      error: (error) => {
+        console.error('Error loading appointments:', error);
+      }
+    });
+  }
+
+  calculateAge(birthday: string): number {
+    const birthDate = new Date(birthday);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    
+    return age;
   }
 
   onSearchTermChange(value: string) {
@@ -123,16 +198,14 @@ export class PatientReviewComponent implements OnInit {
   onExpandToggle(state: boolean) {
     this.isExpanded = state;
     if (state) {
-      // Expand all
-      this.expandedIndexes = this.myTableData.map((_, i) => i);
+      this.expandedIndexes = this.appointments.map((_, i) => i);
     } else {
-      // Collapse all
       this.expandedIndexes = [];
     }
   }
 
   onExpandedIndexesChange(indexes: number[]) {
     this.expandedIndexes = indexes;
-    this.isExpanded = indexes.length === this.myTableData.length;
+    this.isExpanded = indexes.length === this.appointments.length;
   }
 } 

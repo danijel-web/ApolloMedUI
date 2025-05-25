@@ -22,6 +22,9 @@ export class AccordianTableComponent {
   @Input() expandedIndexes: number[] = [];
   @Output() expandedIndexesChange = new EventEmitter<number[]>();
   sortDirection: 'asc' | 'desc' = 'asc';
+  constructor() {
+    console.log(this.data);
+  }
 
   get sortedData(): AccordianTableRow[] {
     return [...this.data].sort((a, b) => {

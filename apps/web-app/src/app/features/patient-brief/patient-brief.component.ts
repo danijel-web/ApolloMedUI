@@ -2,27 +2,27 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { RouterModule } from '@angular/router';
+import { PatientService, PatientBrief } from '../../services/patient/patient.service';
+import { CommonModule } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
-    selector: 'app-patient-brief',
-    standalone: true,
-    imports: [MatCardModule, RouterModule],
-    templateUrl: './patient-brief.component.html',
-    styleUrls: ['./patient-brief.component.css']
+  selector: 'app-patient-brief',
+  standalone: true,
+  imports: [MatCardModule, RouterModule, CommonModule, MatProgressSpinnerModule],
+  templateUrl: './patient-brief.component.html',
+  styleUrls: ['./patient-brief.component.css']
 })
 export class PatientBriefComponent implements OnInit {
-    router: Router;
-    patientID: string | null = null;
-    patient = {
-        name: 'Marja Lehtonen',
-        age: 66,
-        gender: 'nainen',
-        id: '2048573',
-        lastVisit: '9/15/2024'
-    };
+    patientId: string | null = null;
+    patient: PatientBrief | null = null;
+    isLoading: boolean = false;
+    error: string | null = null;
 
     constructor(
-        private route: ActivatedRoute,
+      private route: ActivatedRoute,
+      private router: Router,
+      private patientService: PatientService
     ) { }
 
     createVisit() {
@@ -31,12 +31,50 @@ export class PatientBriefComponent implements OnInit {
     }
 
     viewPatient() {
-        // Navigate to patient review page
-        console.log('Viewing patient with ID:', this.patientID);
-        this.router.navigate(['/dashboard']);
+        if (this.patientId) {
+            this.router.navigate(['/patient-review', this.patientId]);
+        }
     }
 
     ngOnInit(): void {
-        this.patientID = this.route.snapshot.paramMap.get('patientID');
+        // Get patientId from URL parameter
+        this.patientId = this.route.snapshot.paramMap.get('patientId');
+        console.log('Patient ID from URL:', this.patientId); // Debug log
+        
+        if (this.patientId) {
+            this.loadPatientData();
+        } else {
+            this.error = 'Patient ID is required';
+        }
+    }
+
+    private loadPatientData(): void {
+        this.isLoading = true;
+        this.error = null;
+
+        this.patientService.getPatientBrief(this.patientId!).subscribe({
+            next: (data) => {
+                this.patient = data;
+                this.isLoading = false;
+            },
+            error: (error) => {
+                console.error('Error loading patient data:', error);
+                this.error = 'Failed to load patient data. Please try again later.';
+                this.isLoading = false;
+            }
+        });
+    }
+
+    calculateAge(birthday: string): number {
+        const birthDate = new Date(birthday);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        
+        return age;
     }
 } 

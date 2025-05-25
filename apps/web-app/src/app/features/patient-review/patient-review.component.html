@@ -1,38 +1,49 @@
 <div class=" w-full h-full pl-6 pr-7 py-8">
-  <div class="flex w-full gap-2">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="w-full text-center">
+    <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
+    <p class="mt-2 text-gray-600">Loading patient data...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="w-full text-center text-red-600">
+    {{ error }}
+  </div>
+
+  <!-- Patient Data -->
+  <div *ngIf="!isLoading && !error && patient" class="flex w-full gap-2">
     <div class="flex flex-shrink-0 flex-col gap-6 w-[350px]">
       <mat-card class="!rounded-lg !bg-[#E2E5E9] !border-[#D5D7DA] !border-[1px] !rounded-lg !shadow-none p-6">
-        <div class="font-bold text-[20px] text-[#111320]">Marja Lehtonen - 66 v nainen</div>
-        <div class="text-[18px] text-[#414651] mt-2">SOTU: 113456-369K</div>
+        <div class="font-bold text-[20px] text-[#111320]">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} v {{ patient.gender }}</div>
+        <div class="text-[18px] text-[#414651] mt-2">SOTU: {{ patient.patientId }}</div>
         <div class="mt-4 flex flex-col gap-2">
-          <app-diagnosis-info label="Puhelinnumero:" value="+358 40 123 4567"></app-diagnosis-info>
-          <app-diagnosis-info label="Kotipaikkakunta:" value="Helsinki"></app-diagnosis-info>
-          <app-diagnosis-info label="Asiointikieli:" value="Suomi"></app-diagnosis-info>
+          <app-diagnosis-info label="Puhelinnumero:" [value]="patient.phoneNumber"></app-diagnosis-info>
+          <app-diagnosis-info label="Kotipaikkakunta:" [value]="patient.city"></app-diagnosis-info>
+          <app-diagnosis-info label="Asiointikieli:" [value]="patient.language"></app-diagnosis-info>
         </div>
       </mat-card>
       <mat-card class="!rounded-lg !bg-[#E2E5E9] !border-[#D5D7DA] !border-[1px] !rounded-lg !shadow-none p-6">
         <div class="flex flex-col gap-2">
-          <app-diagnosis-info label="Diagnoosit ja pysyvät diagnoosit:"
-            value="Tyypin 2 diabetes, Hypertensio"></app-diagnosis-info>
-          <app-diagnosis-info label="Yliherkkyydet:" value="Penisilliini, Sulfa-lääkkeet"></app-diagnosis-info>
-          <app-diagnosis-info label="Hoidon rajaukset:" value="Ei siedä kortisonilääkkeitä"></app-diagnosis-info>
-          <app-diagnosis-info label="Vierasesineet:" value="Sydämen tahdistin"></app-diagnosis-info>
-          <app-diagnosis-info label="Infektioriskit:" value="Matala immuniteetti"></app-diagnosis-info>
-          <app-diagnosis-info label="Pituus:" value="162 cm"></app-diagnosis-info>
-          <app-diagnosis-info label="Paino (15.9.2024):" value="68 kg"></app-diagnosis-info>
-          <app-diagnosis-info label="BMI:" value="25.9"></app-diagnosis-info>
+          <app-diagnosis-info label="Diagnoosit ja pysyvät diagnoosit:" [value]="patient.diagnoses"></app-diagnosis-info>
+          <app-diagnosis-info label="Yliherkkyydet:" [value]="patient.hypersensitivity"></app-diagnosis-info>
+          <app-diagnosis-info label="Hoidon rajaukset:" [value]="patient.treatmentLimitations"></app-diagnosis-info>
+          <app-diagnosis-info label="Vierasesineet:" [value]="patient.foreignObjects"></app-diagnosis-info>
+          <app-diagnosis-info label="Infektioriskit:" [value]="patient.risksOfInfection"></app-diagnosis-info>
+          <app-diagnosis-info label="Pituus:" [value]="patient.height + ' cm'"></app-diagnosis-info>
+          <app-diagnosis-info label="Paino:" [value]="patient.weight + ' kg'"></app-diagnosis-info>
+          <app-diagnosis-info label="BMI:" [value]="patient.bmi.toString()"></app-diagnosis-info>
         </div>
       </mat-card>
     </div>
 
     <div class="flex-1 flex flex-col overflow-hidden px-6">
       <app-department-h-bar class="mb-4 w-full relative"></app-department-h-bar>
-      <p class="text-[15px] text-[#464646] mt-10">Potilasnäyttö &gt; Marja Lehtonen</p>
+      <p class="text-[15px] text-[#464646] mt-10">Potilasnäyttö &gt; {{ patient.fullName }}</p>
       <p class="text-[24px] text-[#111320] font-semibold mt-6">Aikaisemmat tapahtumat</p>
       <mat-card class="!rounded-lg !shadow-none !bg-white !border-[#DFDFDF] !border-[1px] mt-6 !p-6">
         <div class="flex flex-row gap-6">
           <div class="relative flex-1">
-            <input type="text" placeholder="Search by patient name, persoal ID, or last ..."
+            <input type="text" placeholder="Search by doctor name, department, or date"
               class="w-full h-[42px] shadow-[1px] rounded-sm p-2 outline-none border-[1px] border-gray-300 focus:border-gray-400 focus:shadow-[1px] focus:shadow-gray-400 px-4 py-[9px] placeholder-[#717680] text-[15px]"
               [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
             <mat-icon class="absolute right-2 top-1/2 -translate-y-1/2 z-100">search</mat-icon>
@@ -42,7 +53,7 @@
         </div>
         <div class="w-full mt-6 flex flex-col gap-y-[6px]">
           <p class="text-[15px] text-[#111320] font-semibold">Suodata:</p>
-          <div class=" w-full flex flex-row items-center justify-between">
+          <div class="w-full flex flex-row items-center justify-between">
             <div class="flex flex-row gap-2">
               <button mat-stroked-button
                 class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">Laboratoriotulokset</button>
@@ -63,8 +74,11 @@
             </div>
           </div>
           <div class="mt-10">
-            <app-accordian-table [data]="myTableData" [expandedIndexes]="expandedIndexes"
-              (expandedIndexesChange)="onExpandedIndexesChange($event)"></app-accordian-table>
+            <app-accordian-table 
+              [data]="tableData" 
+              [expandedIndexes]="expandedIndexes"
+              (expandedIndexesChange)="onExpandedIndexesChange($event)">
+            </app-accordian-table>
           </div>
         </div>
       </mat-card>

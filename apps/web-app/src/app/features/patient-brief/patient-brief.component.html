@@ -1,24 +1,35 @@
 <div class="patient-brief-container mt-32">
+	<!-- Loading State -->
+	<div *ngIf="isLoading" class="w-[530px] text-center">
+		<mat-spinner diameter="30" class="mx-auto"></mat-spinner>
+		<p class="mt-2 text-gray-600">Loading patient data...</p>
+	</div>
+
+	<!-- Error State -->
+	<div *ngIf="error" class="w-[530px] text-center text-red-600">
+		{{ error }}
+	</div>
+
 	<!-- Patient Info Card -->
-	<div class="w-[530px] bg-[#E2E5E9] border-[1px] border-[#D5D7DA] rounded-lg shadow-sm mb-6 px-6 py-4 flex flex-col">
+	<div *ngIf="!isLoading && !error && patient" class="w-[530px] bg-[#E2E5E9] border-[1px] border-[#D5D7DA] rounded-lg shadow-sm mb-6 px-6 py-4 flex flex-col">
 		<div class="flex justify-between items-start">
 			<div>
 				<div class="font-semibold text-gray-900 text-[17px]">
-					{{ patient.name }} - {{ patient.age }} v {{ patient.gender }}
+					{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} v {{ patient.gender }}
 				</div>
 				<div class="text-gray-600 text-[15px] mt-2">
-					ID: {{ patientID }}
+					ID: {{ patient.patientId }}
 				</div>
 			</div>
 			<div class="text-gray-600 text-[15px]">
 				Viimeinen käynti:<br>
-				<span class="font-normal">{{ patient.lastVisit }}</span>
+				<span class="font-normal">{{ patient.lastVisitDate || 'Ei käyntejä' }}</span>
 			</div>
 		</div>
 	</div>
 
 	<!-- Action Card -->
-	<div class="w-[530px] bg-white rounded-lg border border-gray-200 shadow-sm px-6 py-10 text-center">
+	<div *ngIf="!isLoading && !error && patient" class="w-[530px] bg-white rounded-lg border border-gray-200 shadow-sm px-6 py-10 text-center">
 		<div class="text-[20px] font-medium text-gray-900 mb-8">
 			Haluatko luoda uuden tapahtuman tälle potilaalle vai vain tarkastella?
 		</div>
