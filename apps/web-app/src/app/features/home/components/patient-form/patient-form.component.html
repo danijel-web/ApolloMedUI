@@ -13,6 +13,9 @@
       <label class="block text-sm text-gray-700 mb-1">Patient Full Name:</label>
       <mat-form-field class="w-full" appearance="outline">
         <input matInput formControlName="fullName" />
+        <mat-error *ngIf="visitForm.get('fullName')?.hasError('required') && visitForm.get('fullName')?.touched">
+          Full Name is required
+        </mat-error>
       </mat-form-field>
     </div>
 
@@ -39,6 +42,9 @@
         <button mat-icon-button matSuffix tabindex="-1">
           <mat-icon class="text-gray-400">mic</mat-icon>
         </button>
+        <mat-error *ngIf="visitForm.get('eventType')?.hasError('required') && visitForm.get('eventType')?.touched">
+          Event Type is required
+        </mat-error>
       </mat-form-field>
     </div>
 
@@ -49,6 +55,9 @@
         <button mat-icon-button matSuffix tabindex="-1">
           <mat-icon class="text-gray-400">mic</mat-icon>
         </button>
+        <mat-error *ngIf="visitForm.get('visitReason')?.hasError('required') && visitForm.get('visitReason')?.touched">
+          Visit Reason is required
+        </mat-error>
       </mat-form-field>
     </div>
 
@@ -74,6 +83,9 @@
         <input matInput [matDatepicker]="picker" formControlName="visitDate" />
         <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
         <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="visitForm.get('visitDate')?.hasError('required') && visitForm.get('visitDate')?.touched">
+          Visit Date is required
+        </mat-error>
       </mat-form-field>
     </div>
 
