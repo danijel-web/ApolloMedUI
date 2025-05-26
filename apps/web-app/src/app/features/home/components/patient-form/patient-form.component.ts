@@ -2,8 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
 import { PatientVisit } from '@shared/models/PatientVisit.model';
 import { SharedUiModule } from 'apps/web-app/src/app/core/shared-ui/shared-ui/angular-material.module';
-import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
-
+import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
 @Component({
   selector: 'app-patient-form',
   imports: [SharedUiModule, FormsModule],
@@ -12,16 +11,16 @@ import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
 export class PatientFormComponent {
   visitForm: FormGroup;
 
-  constructor(private fb: FormBuilder, private homeService: HomeService) {
+  constructor(private fb: FormBuilder, private patientService: PatientService) {
     this.visitForm = this.fb.group({
       fullName: ['', Validators.required],
-      birthDate: ['', Validators.required],
-      patientId: ['', Validators.required],
-      eventType: [''],
-      visitReason: [''],
+      birthDate: [''],
+      patientId: [''],
+      eventType: ['', Validators.required],
+      visitReason: ['', Validators.required],
       status: ['Draft'],
       doctor: [{ value: 'Tuomas Veikko Kerola', disabled: true }],
-      visitDate: [new Date()],
+      visitDate: [new Date(), Validators.required],
       notes: [''],
     });
   }
@@ -36,7 +35,7 @@ export class PatientFormComponent {
         visitDate: new Date(formData.visitDate).toISOString()
       };
 
-      this.homeService.submitVisitEvent(payload).subscribe({
+      this.patientService.submitVisitEvent(payload).subscribe({
         next: (res) => console.log('Submitted successfully', res),
         error: (err) => console.error('Submission failed', err)
       });
@@ -44,7 +43,6 @@ export class PatientFormComponent {
       this.visitForm.markAllAsTouched();
     }
   }
-
 
   closeForm(): void {
     this.visitForm.reset({
