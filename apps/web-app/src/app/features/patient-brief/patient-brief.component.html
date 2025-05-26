@@ -11,8 +11,8 @@
 	</div>
 
 	<!-- Patient Info Card -->
-	<div *ngIf="!isLoading && !error && patient" class="w-[530px] bg-[#E2E5E9] border-[1px] border-[#D5D7DA] rounded-lg shadow-sm mb-6 px-6 py-4 flex flex-col">
-		<div class="flex justify-between items-start">
+	<div *ngIf="!isLoading && !error && patient" class="md:w-[530px] sm:w-[400px] w-[300px] bg-[#E2E5E9] border-[1px] border-[#D5D7DA] rounded-lg shadow-sm mb-6 px-6 py-4 flex flex-col">
+		<div class="flex sm:flex-row flex-col gap-y-2 justify-between items-start">
 			<div>
 				<div class="font-semibold text-gray-900 text-[17px]">
 					{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} v {{ patient.gender }}
@@ -29,11 +29,11 @@
 	</div>
 
 	<!-- Action Card -->
-	<div *ngIf="!isLoading && !error && patient" class="w-[530px] bg-white rounded-lg border border-gray-200 shadow-sm px-6 py-10 text-center">
+	<div *ngIf="!isLoading && !error && patient" class="md:w-[530px] sm:w-[400px] w-[300px] bg-white rounded-lg border border-gray-200 shadow-sm px-6 py-10 text-center">
 		<div class="text-[20px] font-medium text-gray-900 mb-8">
 			Haluatko luoda uuden tapahtuman tälle potilaalle vai vain tarkastella?
 		</div>
-		<div class="flex justify-center gap-4">
+		<div class="flex sm:flex-row flex-col gap-y-2 justify-center gap-4">
 			<button mat-flat-button color="primary"
 				class="!bg-[#0A89FF] !text-white !rounded !px-6 !py-2 !text-[15px] !font-medium !cursor-pointer"
 				(click)="createVisit()">

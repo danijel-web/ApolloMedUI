@@ -26,8 +26,9 @@ export class PatientBriefComponent implements OnInit {
     ) { }
 
     createVisit() {
-        // your logic here
-        alert('Luo uusi käynti');
+        if (this.patientId) {
+            this.router.navigate(['/patient', this.patientId, 'create-appointment']);
+        }
     }
 
     viewPatient() {

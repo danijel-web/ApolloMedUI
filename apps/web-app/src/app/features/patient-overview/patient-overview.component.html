@@ -1,13 +1,13 @@
 <app-top-menu [currentPage]="'patient-overview'" class="w-full"></app-top-menu>
 
-<div class="patient-overview-container w-[50%] mx-auto">
+<div class="patient-overview-container 3xl:w-[50%] 2xl:w-[60%] xl:w-[70%] lg:w-[80%] md:w-[90%] sm:w-[95%] mx-auto">
   <h2 class="text-[24px] font-semibold text-gray-900 mt-12">Patient View</h2>
   <p class="text-[15px] text-gray-900 mt-[6px]">A complete list of all patients.</p>
 
   <div class="mt-[22px] bg-white h-full border-[1px] border-gray-200 rounded-lg py-6">
     <!-- Search Bar -->
     <div class="relative px-6">
-      <input type="text" placeholder="Search by patient name, persoal ID, or last .."
+      <input type="text" placeholder="Search..."
         class="w-full shadow-[1px] rounded-sm p-2 outline-none border-[1px] border-gray-300 focus:border-gray-400 focus:shadow-[1px] focus:shadow-gray-400 px-4 py-[11px] placeholder-[#717680] text-[15px]"
         [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
       <mat-icon class="absolute right-8 top-1/2 -translate-y-1/2 z-100">search</mat-icon>

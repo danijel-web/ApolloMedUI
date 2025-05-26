@@ -54,6 +54,7 @@ export class PatientReviewComponent implements OnInit {
   public selectedDate: string | null = null;
   public isExpanded: boolean = false;
   public expandedIndexes: number[] = [];
+  isSidebarOpen: boolean = false;
 
   get tableData() {
     if (!this.appointments || !Array.isArray(this.appointments)) {
@@ -207,5 +208,13 @@ export class PatientReviewComponent implements OnInit {
   onExpandedIndexesChange(indexes: number[]) {
     this.expandedIndexes = indexes;
     this.isExpanded = indexes.length === this.appointments.length;
+  }
+
+  toggleSidebar() {
+    this.isSidebarOpen = !this.isSidebarOpen;
+  }
+
+  closeSidebar() {
+    this.isSidebarOpen = false;
   }
 } 

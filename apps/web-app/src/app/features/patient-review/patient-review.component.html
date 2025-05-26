@@ -12,9 +12,10 @@
 
   <!-- Patient Data -->
   <div *ngIf="!isLoading && !error && patient" class="flex w-full gap-2">
-    <div class="flex flex-shrink-0 flex-col gap-6 w-[350px]">
+    <div class="flex flex-shrink-0 flex-col gap-y-6 hidden xl:flex 2xl:w-[350px] w-[250px]">
       <mat-card class="!rounded-lg !bg-[#E2E5E9] !border-[#D5D7DA] !border-[1px] !rounded-lg !shadow-none p-6">
-        <div class="font-bold text-[20px] text-[#111320]">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} v {{ patient.gender }}</div>
+        <div class="font-bold text-[20px] text-[#111320]">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }}
+          v {{ patient.gender }}</div>
         <div class="text-[18px] text-[#414651] mt-2">SOTU: {{ patient.patientId }}</div>
         <div class="mt-4 flex flex-col gap-2">
           <app-diagnosis-info label="Puhelinnumero:" [value]="patient.phoneNumber"></app-diagnosis-info>
@@ -24,7 +25,8 @@
       </mat-card>
       <mat-card class="!rounded-lg !bg-[#E2E5E9] !border-[#D5D7DA] !border-[1px] !rounded-lg !shadow-none p-6">
         <div class="flex flex-col gap-2">
-          <app-diagnosis-info label="Diagnoosit ja pysyvät diagnoosit:" [value]="patient.diagnoses"></app-diagnosis-info>
+          <app-diagnosis-info label="Diagnoosit ja pysyvät diagnoosit:"
+            [value]="patient.diagnoses"></app-diagnosis-info>
           <app-diagnosis-info label="Yliherkkyydet:" [value]="patient.hypersensitivity"></app-diagnosis-info>
           <app-diagnosis-info label="Hoidon rajaukset:" [value]="patient.treatmentLimitations"></app-diagnosis-info>
           <app-diagnosis-info label="Vierasesineet:" [value]="patient.foreignObjects"></app-diagnosis-info>
@@ -41,7 +43,7 @@
       <p class="text-[15px] text-[#464646] mt-10">Potilasnäyttö &gt; {{ patient.fullName }}</p>
       <p class="text-[24px] text-[#111320] font-semibold mt-6">Aikaisemmat tapahtumat</p>
       <mat-card class="!rounded-lg !shadow-none !bg-white !border-[#DFDFDF] !border-[1px] mt-6 !p-6">
-        <div class="flex flex-row gap-6">
+        <div class="flex flex-col lg:flex-row gap-6">
           <div class="relative flex-1">
             <input type="text" placeholder="Search by doctor name, department, or date"
               class="w-full h-[42px] shadow-[1px] rounded-sm p-2 outline-none border-[1px] border-gray-300 focus:border-gray-400 focus:shadow-[1px] focus:shadow-gray-400 px-4 py-[9px] placeholder-[#717680] text-[15px]"
@@ -53,20 +55,24 @@
         </div>
         <div class="w-full mt-6 flex flex-col gap-y-[6px]">
           <p class="text-[15px] text-[#111320] font-semibold">Suodata:</p>
-          <div class="w-full flex flex-row items-center justify-between">
-            <div class="flex flex-row gap-2">
-              <button mat-stroked-button
-                class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">Laboratoriotulokset</button>
-              <button mat-stroked-button
-                class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">Kuvantamislausunnot</button>
-              <button mat-stroked-button
-                class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">Lääkelista</button>
-              <button mat-stroked-button
-                class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">Lähetteet</button>
-              <button mat-stroked-button
-                class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">Toimenpiteet</button>
-              <button mat-stroked-button
-                class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">Loppuarviot</button>
+          <div class="w-full flex 3xl:flex-row flex-col 3xl:items-center 3xl:justify-between gap-y-4">
+            <div class="flex 2xl:flex-row xl:flex-col lg:flex-row flex-col sm:gap-y-2 gap-y-4 gap-x-6">
+              <div class="flex sm:flex-row flex-col gap-x-2 gap-y-2">
+                <button mat-stroked-button
+                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">Laboratoriotulokset</button>
+                <button mat-stroked-button
+                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">Kuvantamislausunnot</button>
+              </div>
+              <div class="flex sm:flex-row flex-col gap-x-2 gap-y-2">
+                <button mat-stroked-button
+                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">Lääkelista</button>
+                <button mat-stroked-button
+                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">Lähetteet</button>
+                <button mat-stroked-button
+                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">Toimenpiteet</button>
+                <button mat-stroked-button
+                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">Loppuarviot</button>
+              </div>
             </div>
             <div>
               <app-expand-toggle-button label="Avaa kaikki" [expanded]="isExpanded"
@@ -74,9 +80,7 @@
             </div>
           </div>
           <div class="mt-10">
-            <app-accordian-table 
-              [data]="tableData" 
-              [expandedIndexes]="expandedIndexes"
+            <app-accordian-table [data]="tableData" [expandedIndexes]="expandedIndexes"
               (expandedIndexesChange)="onExpandedIndexesChange($event)">
             </app-accordian-table>
           </div>
@@ -85,13 +89,53 @@
     </div>
 
     <mat-card
-      class="!rounded-lg !shadow-none !flex !flex-shrink-0 items-center !w-[284px] !h-[192px] !bg-white !border-[#DFDFDF] !border-[1px]">
+      class="!rounded-lg !shadow-none !hidden xl:!block !flex !flex-shrink-0 items-center 3xl:!w-[284px] !w-[200px] !h-[192px] !bg-white !border-[#DFDFDF] !border-[1px]">
       <div class="w-full px-3 h-full flex flex-col gap-4 items-center justify-center">
         <div class="text-[20px] text-[#464646] font-semibold text-center">Luo uusi diagnoosi tälle potilaalle.</div>
-        <button mat-raised-button color="primary" class="!bg-[#0880EA] !rounded-md w-[146px] !py-2 !py- !text-white">
+        <button mat-raised-button color="primary" class="!bg-[#0880EA] !rounded-md !py-2 !text-white">
           <p class="py-1">{{'Luo uusi käynti'}}</p>
         </button>
       </div>
     </mat-card>
+  </div>
+
+  <!-- Overlay -->
+  <div *ngIf="isSidebarOpen" class="fixed inset-0 bg-opacity-10 z-40 xl:hidden" (click)="closeSidebar()">
+  </div>
+
+  <!-- Sidebar -->
+  <div [class]="'fixed top-0 left-0 h-full px-4 py-6 z-50 transform transition-transform duration-300 ease-in-out xl:translate-x-0 bg-gray-50 shadow-lg border-r-[1px] border-[#DFDFDF] ' + 
+    (isSidebarOpen ? 'translate-x-0' : '-translate-x-full') + 
+    ' xl:relative xl:z-0 flex flex-shrink-0 flex-col gap-y-6 w-[350px] '">
+    <div class="font-bold text-[20px] text-[#111320]">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }}
+      v {{ patient.gender }}</div>
+    <div class="text-[18px] text-[#414651]">SOTU: {{ patient.patientId }}</div>
+    <div class="mt-2 flex flex-col gap-2">
+      <app-diagnosis-info label="Puhelinnumero:" [value]="patient.phoneNumber"></app-diagnosis-info>
+      <app-diagnosis-info label="Kotipaikkakunta:" [value]="patient.city"></app-diagnosis-info>
+      <app-diagnosis-info label="Asiointikieli:" [value]="patient.language"></app-diagnosis-info>
+    </div>
+    <div class="flex flex-col gap-2">
+      <app-diagnosis-info label="Diagnoosit ja pysyvät diagnoosit:" [value]="patient.diagnoses"></app-diagnosis-info>
+      <app-diagnosis-info label="Yliherkkyydet:" [value]="patient.hypersensitivity"></app-diagnosis-info>
+      <app-diagnosis-info label="Hoidon rajaukset:" [value]="patient.treatmentLimitations"></app-diagnosis-info>
+      <app-diagnosis-info label="Vierasesineet:" [value]="patient.foreignObjects"></app-diagnosis-info>
+      <app-diagnosis-info label="Infektioriskit:" [value]="patient.risksOfInfection"></app-diagnosis-info>
+      <app-diagnosis-info label="Pituus:" [value]="patient.height + ' cm'"></app-diagnosis-info>
+      <app-diagnosis-info label="Paino:" [value]="patient.weight + ' kg'"></app-diagnosis-info>
+      <app-diagnosis-info label="BMI:" [value]="patient.bmi.toString()"></app-diagnosis-info>
+    </div>
+  </div>
+
+  <!-- Floating Buttons -->
+  <div class="xl:hidden fixed bottom-6 right-6 z-50 flex flex-col gap-4">
+    <button
+      class="w-14 h-14 z-50 bg-[#0880EA] cursor-pointer text-white rounded-full p-4 shadow-lg hover:bg-[#0769c5] transition-colors duration-200">
+      <mat-icon class="!text-[24px] !w-[24px] !h-[24px]">medical_services</mat-icon>
+    </button>
+    <button (click)="toggleSidebar()"
+      class="w-14 h-14 z-50 bg-[#0880EA] cursor-pointer text-white rounded-full p-4 shadow-lg hover:bg-[#0769c5] transition-colors duration-200">
+      <mat-icon class="!text-[24px] !w-[24px] !h-[24px]">account_circle</mat-icon>
+    </button>
   </div>
 </div>

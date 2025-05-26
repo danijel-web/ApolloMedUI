@@ -1,10 +1,16 @@
-<table class="min-w-full bg-white border-none rounded-lg">
+<table class="w-full bg-white border-none rounded-lg">
 	<thead class="">
 		<tr class="bg-white text-left text-[15px] text-[#111320] h-5">
-			<th class="">Lähettävä lääkäri</th>
-			<th class="">Tapahtuman tyyppi</th>
-			<th class="">Osasto</th>
-			<th class=" cursor-pointer select-none" (click)="toggleSort()">
+			<th class="pl-2">
+				<p>Lähettävä lääkäri</p>
+			</th>
+			<th class="pl-2 hidden md:table-cell">
+				<p>Tapahtuman tyyppi</p>
+			</th>
+			<th class="pl-2 hidden lg:table-cell">
+				<p>Osasto</p>
+			</th>
+			<th class=" cursor-pointer select-none pl-2" (click)="toggleSort()">
 				<div class="flex items-center gap-1">
 					<span class="flex items-center gap-1">
 						Viimeinen käynti
@@ -21,31 +27,32 @@
 			<tr class="h-3"></tr>
 			<tr class="hover:bg-gray-50 cursor-pointer" (click)="toggleRow(i)">
 				<td>
-					<div class="pl-6 py-4 border-l-[1px] border-b-[1px] border-t-[1px] border-[#DFDFDF] rounded-tl-lg"
+					<div
+						class="lg:px-3 md:px-2 px-1 py-4 border-l-[1px] border-b-[1px] border-t-[1px] border-[#DFDFDF] rounded-tl-lg"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : 'rounded-bl-lg'">
-						<p class="w-full border-r-[1px] border-[#DFDFDF]">{{ row.doctor }}</p>
+						<p class="w-full pr-1 truncate border-r-[1px] border-[#DFDFDF]">{{ row.doctor }}</p>
 					</div>
 				</td>
-				<td>
-					<div class="pl-6 py-4 border-b-[1px] border-t-[1px] border-[#DFDFDF]"
+				<td class="hidden md:table-cell">
+					<div class="lg:px-3 md:px-2 px-1 py-4 border-b-[1px] border-t-[1px] border-[#DFDFDF]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : ''">
-						<p class="w-full border-r-[1px] border-[#DFDFDF]">{{ row.type }}</p>
+						<p class="w-full pr-1 truncate border-r-[1px] border-[#DFDFDF]">{{ row.type }}</p>
 					</div>
 				</td>
-				<td>
-					<div class="pl-6 py-4 border-b-[1px] border-t-[1px] border-[#DFDFDF]"
+				<td class="hidden lg:table-cell">
+					<div class="lg:px-3 md:px-2 px-1 py-4 h-full border-b-[1px] border-t-[1px] border-[#DFDFDF]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : ''">
-						<p class="w-full border-r-[1px] border-[#DFDFDF]">{{ row.department }}</p>
+						<p class="w-full h-full pr-1 truncate border-r-[1px] border-[#DFDFDF]">{{ row.department }}</p>
 					</div>
 				</td>
 				<td>
-					<div class="pl-6 py-4 border-b-[1px] border-t-[1px] border-[#DFDFDF]"
+					<div class="lg:px-3 md:px-2 px-1 py-4 border-b-[1px] border-t-[1px] border-[#DFDFDF]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : ''">
-						<p class="w-full ">{{ row.date }}</p>
+						<p class="w-full pr-1 truncate">{{ row.date }}</p>
 					</div>
 				</td>
 				<td>
-					<div class="px-6 py-4 border-b-[1px] border-t-[1px] border-r-[1px] border-[#DFDFDF] rounded-tr-lg"
+					<div class="3xl:px-6 px-2 py-4 border-b-[1px] border-t-[1px] border-r-[1px] border-[#DFDFDF] rounded-tr-lg"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : 'rounded-br-lg'">
 						<div class="h-6">
 							<mat-icon class="transition-transform duration-200 !h-6"
