@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms'
 import { PatientVisit } from '@shared/models/PatientVisit.model';
 import { SharedUiModule } from 'apps/web-app/src/app/core/shared-ui/shared-ui/angular-material.module';
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-patient-form',
   imports: [SharedUiModule, FormsModule],
@@ -11,7 +12,7 @@ import { PatientService } from 'apps/web-app/src/app/services/api/patient.servic
 export class PatientFormComponent {
   visitForm: FormGroup;
 
-  constructor(private fb: FormBuilder, private patientService: PatientService) {
+  constructor(private fb: FormBuilder, private patientService: PatientService, private router: Router) {
     this.visitForm = this.fb.group({
       fullName: ['', Validators.required],
       birthDate: [''],
@@ -36,7 +37,10 @@ export class PatientFormComponent {
       };
 
       this.patientService.submitVisitEvent(payload).subscribe({
-        next: (res) => console.log('Submitted successfully', res),
+        next: () => {
+          console.log('Submitted successfully');
+          this.router.navigate(['/home']);
+        },
         error: (err) => console.error('Submission failed', err)
       });
     } else {
