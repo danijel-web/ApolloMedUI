@@ -4,6 +4,7 @@ import { PatientVisit } from '@shared/models/PatientVisit.model';
 import { SharedUiModule } from 'apps/web-app/src/app/core/shared-ui/shared-ui/angular-material.module';
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
 import { Router } from '@angular/router';
+import { formatDate } from '@angular/common';
 @Component({
   selector: 'app-patient-form',
   imports: [SharedUiModule, FormsModule],
@@ -29,11 +30,12 @@ export class PatientFormComponent {
   submitForm(): void {
     if (this.visitForm.valid) {
       const formData = this.visitForm.getRawValue();
-
       const payload: PatientVisit = {
         ...formData,
         birthDate: new Date(formData.birthDate).toISOString(),
-        visitDate: new Date(formData.visitDate).toISOString()
+        visitDate: formData.visitDate
+          ? formatDate(formData.visitDate, 'yyyy-MM-dd', 'en-US')
+          : null
       };
 
       this.patientService.submitVisitEvent(payload).subscribe({
