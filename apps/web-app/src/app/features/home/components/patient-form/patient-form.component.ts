@@ -5,6 +5,7 @@ import { SharedUiModule } from 'apps/web-app/src/app/core/shared-ui/shared-ui/an
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
 import { Router } from '@angular/router';
 import { formatDate } from '@angular/common';
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-patient-form',
   imports: [SharedUiModule, FormsModule],
@@ -13,7 +14,7 @@ import { formatDate } from '@angular/common';
 export class PatientFormComponent {
   visitForm: FormGroup;
 
-  constructor(private fb: FormBuilder, private patientService: PatientService, private router: Router) {
+  constructor(private fb: FormBuilder, private patientService: PatientService, private router: Router, private toastr: ToastrService) {
     this.visitForm = this.fb.group({
       fullName: ['', Validators.required],
       birthDate: [''],
@@ -41,9 +42,13 @@ export class PatientFormComponent {
       this.patientService.submitVisitEvent(payload).subscribe({
         next: () => {
           console.log('Submitted successfully');
+          this.toastr.success('Appointment registered successfully');
           this.router.navigate(['/home']);
         },
-        error: (err) => console.error('Submission failed', err)
+        error: (err) => {
+        this.toastr.error('Failed to submit form');
+        console.error('Submission failed', err);
+      }
       });
     } else {
       this.visitForm.markAllAsTouched();
