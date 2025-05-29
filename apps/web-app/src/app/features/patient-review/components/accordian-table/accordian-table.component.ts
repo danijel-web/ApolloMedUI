@@ -4,10 +4,10 @@ import { MatIconModule } from '@angular/material/icon';
 
 export interface AccordianTableRow {
   doctor: string;
-  type: string;
-  department: string;
-  date: string; // ISO or display string
-  details?: string;
+  eventType: string;
+  doctorDepartment: string;
+  appointmentDateTime: string;
+  note?: string;
 }
 
 @Component({
@@ -23,13 +23,13 @@ export class AccordianTableComponent {
   @Output() expandedIndexesChange = new EventEmitter<number[]>();
   sortDirection: 'asc' | 'desc' = 'asc';
   constructor() {
-    console.log(this.data);
+    // console.log("tableData", this.data);
   }
 
   get sortedData(): AccordianTableRow[] {
     return [...this.data].sort((a, b) => {
-      const dateA = new Date(a.date).getTime();
-      const dateB = new Date(b.date).getTime();
+      const dateA = new Date(a.appointmentDateTime).getTime();
+      const dateB = new Date(b.appointmentDateTime).getTime();
       return this.sortDirection === 'asc' ? dateA - dateB : dateB - dateA;
     });
   }

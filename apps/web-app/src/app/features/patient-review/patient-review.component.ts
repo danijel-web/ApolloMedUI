@@ -17,11 +17,17 @@ import { AccordianTableComponent } from './components/accordian-table/accordian-
 import { PatientService, PatientDto, PatientAppointment } from '../../services/patient/patient.service';
 import { CommonModule } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { SharedUiModule } from '../../shared/angular-material.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-patient-review',
   standalone: true,
   imports: [
+    CommonModule,
+    SharedUiModule,
+    TranslateModule,
+    FormsModule,
     MatCardModule,
     MatIconModule,
     MatButtonModule,
@@ -32,11 +38,9 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     MatTableModule,
     DiagnosisInfoComponent,
     DepartmentHBarComponent,
-    FormsModule,
     AppSelectComponent,
     ExpandToggleButtonComponent,
     AccordianTableComponent,
-    CommonModule,
     MatProgressSpinnerModule
   ],
   templateUrl: './patient-review.component.html',
@@ -68,41 +72,41 @@ export class PatientReviewComponent implements OnInit {
       const searchTermLower = this.searchTerm.toLowerCase();
       filteredAppointments = filteredAppointments.filter(appointment => 
         appointment.doctorName.toLowerCase().includes(searchTermLower) ||
-        appointment.type.toLowerCase().includes(searchTermLower) ||
-        appointment.department.toLowerCase().includes(searchTermLower) ||
-        appointment.date.toLowerCase().includes(searchTermLower) ||
-        (appointment.additionalNote || '').toLowerCase().includes(searchTermLower)
+        appointment.eventType.toLowerCase().includes(searchTermLower) ||
+        appointment.doctorDepartment.toLowerCase().includes(searchTermLower) ||
+        appointment.appointmentDateTime.toLowerCase().includes(searchTermLower) ||
+        (appointment.note || '').toLowerCase().includes(searchTermLower)
       );
     }
 
     // Filter by selected date
     if (this.selectedDate && this.selectedDate !== 'Kaikki ajanjaksot') {
       const today = new Date();
-      const appointmentDate = new Date(filteredAppointments[0]?.date);
+      const appointmentDate = new Date(filteredAppointments[0]?.appointmentDateTime);
       
       switch (this.selectedDate) {
         case 'Viimeiset 7 päivää':
           const sevenDaysAgo = new Date(today.setDate(today.getDate() - 7));
           filteredAppointments = filteredAppointments.filter(appointment => 
-            new Date(appointment.date) >= sevenDaysAgo
+            new Date(appointment.appointmentDateTime) >= sevenDaysAgo
           );
           break;
         case 'Viimeiset 30 päivää':
           const thirtyDaysAgo = new Date(today.setDate(today.getDate() - 30));
           filteredAppointments = filteredAppointments.filter(appointment => 
-            new Date(appointment.date) >= thirtyDaysAgo
+            new Date(appointment.appointmentDateTime) >= thirtyDaysAgo
           );
           break;
         case 'Viimeiset 6 kuukautta':
           const sixMonthsAgo = new Date(today.setMonth(today.getMonth() - 6));
           filteredAppointments = filteredAppointments.filter(appointment => 
-            new Date(appointment.date) >= sixMonthsAgo
+            new Date(appointment.appointmentDateTime) >= sixMonthsAgo
           );
           break;
         case 'Viime vuosi':
           const oneYearAgo = new Date(today.setFullYear(today.getFullYear() - 1));
           filteredAppointments = filteredAppointments.filter(appointment => 
-            new Date(appointment.date) >= oneYearAgo
+            new Date(appointment.appointmentDateTime) >= oneYearAgo
           );
           break;
       }
@@ -110,19 +114,19 @@ export class PatientReviewComponent implements OnInit {
 
     return filteredAppointments.map(appointment => ({
       doctor: appointment.doctorName || '',
-      type: appointment.type || '',
-      department: appointment.department || '',
-      date: appointment.date ? new Date(appointment.date).toISOString().split('T')[0] : '',
-      details: appointment.additionalNote || ''
+      eventType: appointment.eventType || '',
+      doctorDepartment: appointment.doctorDepartment || '',
+      appointmentDateTime: appointment.appointmentDateTime ? new Date(appointment.appointmentDateTime).toISOString().split('T')[0] : '',
+      note: appointment.note || ''
     }));
   }
 
   dateOptions = [
-    'Kaikki ajanjaksot',
-    'Viimeiset 7 päivää',
-    'Viimeiset 30 päivää',
-    'Viimeiset 6 kuukautta',
-    'Viime vuosi',
+    'ALL_TIME_RANGES',
+    'LAST_7_DAYS',
+    'LAST_30_DAYS',
+    'LAST_6_MONTHS',
+    'LAST_YEAR',
   ];
 
   constructor(
@@ -160,12 +164,12 @@ export class PatientReviewComponent implements OnInit {
   private loadAppointments(): void {
     if (!this.patientId) return;
 
-    console.log('Loading appointments for patientId:', this.patientId);
+    // console.log('Loading appointments for patientId:', this.patientId);
     this.patientService.getPatientAppointments(this.patientId).subscribe({
       next: (data) => {
-        console.log('Appointments data received:', JSON.stringify(data, null, 2));
+        // console.log('Appointments data received:', JSON.stringify(data));
         this.appointments = data;
-        console.log('Appointments array after assignment:', JSON.stringify(this.appointments, null, 2));
+        // console.log('Appointments array after assignment:', JSON.stringify(this.appointments));
       },
       error: (error) => {
         console.error('Error loading appointments:', error);

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { SharedUiModule } from 'apps/web-app/src/app/core/shared-ui/shared-ui/angular-material.module';
+import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 
 @Component({
   selector: 'app-notes',

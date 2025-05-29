@@ -1,15 +1,15 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
 import { PatientVisit } from '@shared/models/PatientVisit.model';
-import { SharedUiModule } from 'apps/web-app/src/app/core/shared-ui/shared-ui/angular-material.module';
+import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
-import { AppInputComponent } from 'apps/web-app/src/app/components/app-input/app-input.component';
+import { AppInputComponent } from 'apps/web-app/src/app/shared/components/app-input/app-input.component';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { AppDateTimePickerComponent } from 'apps/web-app/src/app/components/app-date-time-picker/app-date-time-picker.component';
+import { AppDateTimePickerComponent } from 'apps/web-app/src/app/shared/components/app-date-time-picker/app-date-time-picker.component';
 
 @Component({
   selector: 'app-patient-form',

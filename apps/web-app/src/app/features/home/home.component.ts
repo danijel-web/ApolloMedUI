@@ -4,7 +4,7 @@ import { HomeService } from '../../services/api/home.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ApiErrorResponse } from '@shared/models/api-error-response.model';
 import { ApiResponse } from '@shared/models/api-response.model';
-import { SharedUiModule } from '../../core/shared-ui/shared-ui/angular-material.module';
+import { SharedUiModule } from '../../shared/angular-material.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth/auth.service';

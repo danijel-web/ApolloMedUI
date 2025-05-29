@@ -1,13 +1,13 @@
 <app-top-menu [currentPage]="'patient-overview'" class="w-full"></app-top-menu>
 
 <div class="patient-overview-container 3xl:w-[50%] 2xl:w-[60%] xl:w-[70%] lg:w-[80%] md:w-[90%] sm:w-[95%] mx-auto">
-  <h2 class="text-[24px] font-semibold text-gray-900 mt-12">Patient View</h2>
-  <p class="text-[15px] text-gray-900 mt-[6px]">A complete list of all patients.</p>
+  <h2 class="text-[24px] font-semibold text-gray-900 mt-12">{{ 'PATIENT_VIEW' | translate }}</h2>
+  <p class="text-[15px] text-gray-900 mt-[6px]">{{ 'COMPLETE_PATIENT_LIST' | translate }}</p>
 
   <div class="mt-[22px] bg-white h-full border-[1px] border-gray-200 rounded-lg py-6">
     <!-- Search Bar -->
     <div class="relative px-6">
-      <input type="text" placeholder="Search..."
+      <input type="text" [placeholder]="'SEARCH_PATIENT' | translate"
         class="w-full shadow-[1px] rounded-sm p-2 outline-none border-[1px] border-gray-300 focus:border-gray-400 focus:shadow-[1px] focus:shadow-gray-400 px-4 py-[11px] placeholder-[#717680] text-[15px]"
         [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
       <mat-icon class="absolute right-8 top-1/2 -translate-y-1/2 z-100">search</mat-icon>
@@ -15,18 +15,18 @@
 
     <!-- Sort By -->
     <div class="mb-4 mt-6 px-6">
-      <label class="block text-sm text-gray-600 mb-2">Sort by:</label>
+      <label class="block text-sm text-gray-600 mb-2">{{ 'SORT_BY' | translate }}:</label>
       <div class="flex flex-wrap gap-2">
-        <app-sort-button label="Visit date" [sortKey]="'visitDate'"
+        <app-sort-button [label]="'VISIT_DATE' | translate" [sortKey]="'visitDate'"
           [direction]="sortKey === 'visitDate' ? sortDirection : null" (sortChange)="onSortChange($event)">
         </app-sort-button>
-        <app-sort-button label="Age" [sortKey]="'age'" [direction]="sortKey === 'age' ? sortDirection : null"
+        <app-sort-button [label]="'AGE' | translate" [sortKey]="'age'" [direction]="sortKey === 'age' ? sortDirection : null"
           (sortChange)="onSortChange($event)">
         </app-sort-button>
-        <app-sort-button label="Gender" [sortKey]="'gender'" [direction]="sortKey === 'gender' ? sortDirection : null"
+        <app-sort-button [label]="'GENDER' | translate" [sortKey]="'gender'" [direction]="sortKey === 'gender' ? sortDirection : null"
           (sortChange)="onSortChange($event)">
         </app-sort-button>
-        <app-sort-button label="Patient ID" [sortKey]="'patientId'"
+        <app-sort-button [label]="'PATIENT_ID' | translate" [sortKey]="'patientId'"
           [direction]="sortKey === 'patientId' ? sortDirection : null" (sortChange)="onSortChange($event)">
         </app-sort-button>
       </div>
@@ -37,7 +37,7 @@
       <!-- Loading State -->
       <div *ngIf="isLoading" class="px-6 py-4 text-center">
         <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-        <p class="mt-2 text-gray-600">Loading patients...</p>
+        <p class="mt-2 text-gray-600">{{ 'LOADING_PATIENTS' | translate }}</p>
       </div>
 
       <!-- Error State -->
@@ -47,7 +47,7 @@
 
       <!-- Empty State -->
       <div *ngIf="!isLoading && !error && patients.length === 0" class="px-6 py-4 text-center text-gray-600">
-        No patients found
+        {{ 'NO_PATIENTS_FOUND' | translate }}
       </div>
 
       <!-- Patient List -->
@@ -63,7 +63,7 @@
               <!-- Last visit (only visible on hover) -->
               <span class="mx-3 text-gray-800 hidden group-hover:inline-block whitespace-nowrap">
                 |
-                <span class="ml-2">{{'Last visit' | translate}}: {{patient.lastVisitDate}}</span>
+                <span class="ml-2">{{ 'LAST_VISIT_LABEL' | translate }}: {{patient.lastVisitDate}}</span>
               </span>
             </div>
 
@@ -71,7 +71,7 @@
             <button
               class="hidden group-hover:inline-block cursor-pointer ml-2 !normal-case !rounded-sm !text-white !bg-[#2599FF] !text-[12px] !font-medium !shadow-none !h-5 !px-3"
               (click)="viewPatient(patient)">
-              Open patient
+              {{ 'OPEN_PATIENT' | translate }}
             </button>
           </div>
         </div>

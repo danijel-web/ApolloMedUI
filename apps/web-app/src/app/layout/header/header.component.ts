@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth/auth.service';
-import { SharedUiModule } from '../../core/shared-ui/shared-ui/angular-material.module';
+import { SharedUiModule } from '../../shared/angular-material.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslationService } from '@shared/services/translation.service';

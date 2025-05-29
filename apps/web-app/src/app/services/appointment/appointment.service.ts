@@ -5,9 +5,11 @@ import { environment } from '../../../environments/environment';
 
 export interface CreateAppointmentDto {
   patientId: number;
-  doctorId: number;
+  doctorId: string;
   eventType: string;
   visitReason: string;
+  doctorName: string;
+  doctorDepartment: string;
   status: number;
   appointmentDateTime: string;
   note: string;
@@ -23,7 +25,7 @@ export interface ApiResponse<T> {
   providedIn: 'root'
 })
 export class AppointmentService {
-  private apiUrl = `${environment.apiBaseUrl}/client/appointments`;
+  private apiUrl = `${environment.apiBaseUrl}/appointment`;
 
   constructor(private http: HttpClient) {}
 

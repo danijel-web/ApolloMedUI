@@ -2,7 +2,7 @@
 	<!-- Loading State -->
 	<div *ngIf="isLoading" class="w-[530px] text-center">
 		<mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-		<p class="mt-2 text-gray-600">Loading patient data...</p>
+		<p class="mt-2 text-gray-600">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
 	</div>
 
 	<!-- Error State -->
@@ -18,12 +18,12 @@
 					{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} v {{ patient.gender }}
 				</div>
 				<div class="text-gray-600 text-[15px] mt-2">
-					ID: {{ patient.patientId }}
+					{{ 'PATIENT_ID' | translate }}: {{ patient.patientId }}
 				</div>
 			</div>
 			<div class="text-gray-600 text-[15px]">
-				Viimeinen käynti:<br>
-				<span class="font-normal">{{ patient.lastVisitDate || 'Ei käyntejä' }}</span>
+				{{ 'LAST_VISIT' | translate }}:<br>
+				<span class="font-normal">{{ patient.lastVisitDate || ('NO_VISITS' | translate) }}</span>
 			</div>
 		</div>
 	</div>
@@ -31,18 +31,18 @@
 	<!-- Action Card -->
 	<div *ngIf="!isLoading && !error && patient" class="md:w-[530px] sm:w-[400px] w-[300px] bg-white rounded-lg border border-gray-200 shadow-sm px-6 py-10 text-center">
 		<div class="text-[20px] font-medium text-gray-900 mb-8">
-			Haluatko luoda uuden tapahtuman tälle potilaalle vai vain tarkastella?
+			{{ 'CREATE_NEW_EVENT' | translate }}
 		</div>
 		<div class="flex sm:flex-row flex-col gap-y-2 justify-center gap-4">
 			<button mat-flat-button color="primary"
 				class="!bg-[#0A89FF] !text-white !rounded !px-6 !py-2 !text-[15px] !font-medium !cursor-pointer"
 				(click)="createVisit()">
-				Luo uusi käynti
+				{{ 'CREATE_NEW_VISIT_BUTTON' | translate }}
 			</button>
 			<button mat-flat-button color="primary"
 				class="!bg-[#103A5C] !text-white !rounded !px-6 !py-2 !text-[15px] !font-medium !cursor-pointer"
 				(click)="viewPatient()">
-				Tarkastele potilasta
+				{{ 'VIEW_PATIENT_BUTTON' | translate }}
 			</button>
 		</div>
 	</div>

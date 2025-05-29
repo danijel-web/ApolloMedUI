@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { SharedUiModule } from 'apps/web-app/src/app/core/shared-ui/shared-ui/angular-material.module';
+import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { PatientService, PatientDto } from '../../services/patient/patient.service';
 import { DoctorService, DoctorDto } from '../../services/doctor/doctor.service';
 import { AppointmentService, CreateAppointmentDto } from '../../services/appointment/appointment.service';
@@ -8,8 +8,9 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormsModule } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { AppInputComponent } from '../../components/app-input/app-input.component';
-import { AppDateTimePickerComponent } from '../../components/app-date-time-picker/app-date-time-picker.component';
+import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
+import { AppDateTimePickerComponent } from '../../shared/components/app-date-time-picker/app-date-time-picker.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-patient-create-appointment',
@@ -21,7 +22,8 @@ import { AppDateTimePickerComponent } from '../../components/app-date-time-picke
         FormsModule,
         MatRadioModule,
         AppInputComponent,
-        AppDateTimePickerComponent
+        AppDateTimePickerComponent,
+        TranslateModule
     ],
     templateUrl: './patient-create-appointment.component.html',
     styleUrls: ['./patient-create-appointment.component.css']
@@ -120,11 +122,12 @@ export class PatientCreateAppointmentComponent implements OnInit {
 
     private loadDoctorData() {
         // For now, using doctor ID 1
-        const doctorId = 1;
+        const doctorId = "7cd4b367-3baa-41d0-641c-08dd9dc5050b";
         this.doctorService.getDoctorById(doctorId).subscribe({
             next: (data) => {
+                console.log('Doctor data:', data);
                 this.doctorInfo = data;
-                this.doctorValue = data.name;
+                this.doctorValue = data.fullName;
                 this.isLoading = false;
             },
             error: (err) => {
@@ -190,8 +193,8 @@ export class PatientCreateAppointmentComponent implements OnInit {
 
     isFormValid(): boolean {
         let isValid = this.isEventTypeValid &&
-        this.isVisitReasonValid &&
-        this.isVisitDateValid;
+            this.isVisitReasonValid &&
+            this.isVisitDateValid;
 
         // console.log("isValid", isValid);
         return this.isEventTypeValid &&
@@ -213,7 +216,9 @@ export class PatientCreateAppointmentComponent implements OnInit {
 
             const appointmentData: CreateAppointmentDto = {
                 patientId: this.patientInfo?.id || 0,
-                doctorId: 1,
+                doctorId: "7cd4b367-3baa-41d0-641c-08dd9dc5050b",
+                "doctorName": "Jari Lehtinen",
+                "doctorDepartment": "Cardiology",
                 eventType: this.eventTypeValue,
                 visitReason: this.visitReasonValue,
                 status: this.getStatusValue(this.visitForm.get('status')?.value),
@@ -221,7 +226,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
                 note: this.noteValue
             };
 
-            // console.log('Submitting appointment data:', JSON.stringify(appointmentData));
+            console.log('Submitting appointment data:', JSON.stringify(appointmentData));
             // return;
             this.appointmentService.createAppointment(appointmentData).subscribe({
                 next: (response) => {

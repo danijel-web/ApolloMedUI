@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, map, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 export interface Patient {
@@ -75,11 +75,12 @@ export interface PatientDto {
 export interface PatientAppointment {
   id: number;
   doctorName: string;
-  department: string;
-  type: string;
-  date: string;
-  additionalNote: string;
+  doctorDepartment: string;
+  eventType: string;
+  visitReason: string;
   status: string;
+  appointmentDateTime: string;
+  note: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -92,7 +93,7 @@ interface ApiResponse<T> {
   providedIn: 'root'
 })
 export class PatientService {
-  private apiUrl = `${environment.apiBaseUrl}/client/patients`;
+  private apiUrl = `${environment.apiBaseUrl}/patient`;
 
   constructor(private http: HttpClient) {}
 
@@ -111,29 +112,35 @@ export class PatientService {
       }
     }
 
-    return this.http.get<ApiResponse<Patient[]>>(`${this.apiUrl}/list`, { params }).pipe(
+    return this.http.get<ApiResponse<Patient[]>>(`${this.apiUrl}/list-with-visits`, { params }).pipe(
       map(response => response.data || [])
     );
   }
 
   getPatientDetails(patientId: string): Observable<PatientDetails> {
-    return this.http.get<PatientDetails>(`${this.apiUrl}/brief/${patientId}`);
+    return this.http.get<PatientDetails>(`${this.apiUrl}/by-patient-id/${patientId}`);
   }
 
   getPatientBrief(patientId: string): Observable<PatientBrief> {
-    return this.http.get<ApiResponse<PatientBrief>>(`${this.apiUrl}/brief/${patientId}`).pipe(
+    return this.http.get<ApiResponse<PatientBrief>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
       map(response => response.data)
     );
   }
 
   getPatientReview(patientId: string): Observable<PatientDto> {
-    return this.http.get<ApiResponse<PatientDto>>(`${this.apiUrl}/review/${patientId}`).pipe(
+    return this.http.get<ApiResponse<PatientDto>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
       map(response => response.data)
     );
   }
 
   getPatientAppointments(patientId: string): Observable<PatientAppointment[]> {
-    return this.http.get<ApiResponse<PatientAppointment[]>>(`${this.apiUrl}/review/${patientId}/appointments`).pipe(
+    return this.http.get<ApiResponse<Patient>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
+      switchMap(response => {
+        if (!response.data) {
+          throw new Error('Patient not found');
+        }
+        return this.http.get<ApiResponse<PatientAppointment[]>>(`${environment.apiBaseUrl}/appointment/patient/${response.data.id}`);
+      }),
       map(response => response.data)
     );
   }

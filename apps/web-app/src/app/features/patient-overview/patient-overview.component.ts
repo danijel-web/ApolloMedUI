@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { SharedUiModule } from '../../core/shared-ui/shared-ui/angular-material.module';
+import { SharedUiModule } from '../../shared/angular-material.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth/auth.service';
@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import { PatientService, Patient } from '../../services/patient/patient.service';
 import { debounceTime, distinctUntilChanged, Subject, catchError, of } from 'rxjs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-patient-overview',
@@ -21,9 +22,10 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     SharedUiModule,
     TranslateModule,
     FormsModule,
+    MatIconModule,
+    MatProgressSpinnerModule,
     TopMenuComponent,
-    SortButtonComponent,
-    MatProgressSpinnerModule
+    SortButtonComponent
   ],
   templateUrl: './patient-overview.component.html',
   styleUrl: './patient-overview.component.css'

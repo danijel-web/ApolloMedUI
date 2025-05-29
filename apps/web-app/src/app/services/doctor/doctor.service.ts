@@ -5,7 +5,7 @@ import { environment } from '../../../environments/environment';
 
 export interface DoctorDto {
   id: number;
-  name: string;
+  fullName: string;
   birthday: string;
   gender: string;
   level: string;
@@ -22,11 +22,11 @@ export interface ApiResponse<T> {
   providedIn: 'root'
 })
 export class DoctorService {
-  private apiUrl = `${environment.apiBaseUrl}/client/doctors`;
+  private apiUrl = `${environment.apiBaseUrl}/doctor`;
 
   constructor(private http: HttpClient) {}
 
-  getDoctorById(id: number): Observable<DoctorDto> {
+  getDoctorById(id: string): Observable<DoctorDto> {
     return this.http.get<ApiResponse<DoctorDto>>(`${this.apiUrl}/${id}`).pipe(
       map(response => response.data)
     );

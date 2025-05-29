@@ -5,11 +5,12 @@ import { RouterModule } from '@angular/router';
 import { PatientService, PatientBrief } from '../../services/patient/patient.service';
 import { CommonModule } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-patient-brief',
   standalone: true,
-  imports: [MatCardModule, RouterModule, CommonModule, MatProgressSpinnerModule],
+  imports: [MatCardModule, RouterModule, CommonModule, MatProgressSpinnerModule, TranslateModule],
   templateUrl: './patient-brief.component.html',
   styleUrls: ['./patient-brief.component.css']
 })
