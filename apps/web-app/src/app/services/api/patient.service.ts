@@ -22,9 +22,9 @@ export class PatientService {
     return this.http.post<ApiResponse<any>>(url, event);
   }
 
-  getWorkList(): Observable<ApiResponse<WorkListItem[]>> {
-  const url = `${this.apiUrl}/Patient/worklist`;
-  return this.http.get<ApiResponse<WorkListItem[]>>(url);
-}
-
+  getWorkList(date?: string): Observable<ApiResponse<WorkListItem[]>> {
+    const url = `${this.apiUrl}/Patient/worklist`;
+    const options = date ? { params: { date } } : {};
+    return this.http.get<ApiResponse<WorkListItem[]>>(url, options);
+  }
 }

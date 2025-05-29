@@ -14,6 +14,7 @@ import { HttpErrorInterceptor } from '@shared/interceptors/http-error.intercepto
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideToastr } from 'ngx-toastr';
 
 // 👇 Define the translate loader
 export function HttpLoaderFactory(http: HttpClient) {
@@ -30,6 +31,7 @@ export const appConfig: ApplicationConfig = {
       withNoXsrfProtection()
     ),
     provideOAuthClient(),
+    provideToastr(),
 
     // 👇 OAuth + Auth
     AuthService,
