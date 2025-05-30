@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
 import { PatientVisit } from '@shared/models/PatientVisit.model';
+<<<<<<< HEAD
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
 import { AppInputComponent } from 'apps/web-app/src/app/shared/components/app-input/app-input.component';
@@ -11,6 +12,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { AppDateTimePickerComponent } from 'apps/web-app/src/app/shared/components/app-date-time-picker/app-date-time-picker.component';
 
+=======
+import { SharedUiModule } from 'apps/web-app/src/app/core/shared-ui/shared-ui/angular-material.module';
+import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
+import { Router } from '@angular/router';
+import { formatDate } from '@angular/common';
+import { ToastrService } from 'ngx-toastr';
+>>>>>>> main
 @Component({
   selector: 'app-patient-form',
   standalone: true,
@@ -21,6 +29,7 @@ import { AppDateTimePickerComponent } from 'apps/web-app/src/app/shared/componen
 export class PatientFormComponent {
   visitForm: FormGroup;
 
+<<<<<<< HEAD
   // Input values
   fullNameValue: string = '';
   birthDateValue: string = '';
@@ -41,15 +50,18 @@ export class PatientFormComponent {
   readonly patientIdPattern = /^[0-9]{6}-[0-9]{3}[A-Z]$/;
 
   constructor(private fb: FormBuilder, private homeService: HomeService) {
+=======
+  constructor(private fb: FormBuilder, private patientService: PatientService, private router: Router, private toastr: ToastrService) {
+>>>>>>> main
     this.visitForm = this.fb.group({
       fullName: ['', Validators.required],
-      birthDate: ['', Validators.required],
-      patientId: ['', Validators.required],
-      eventType: [''],
-      visitReason: [''],
+      birthDate: [''],
+      patientId: [''],
+      eventType: ['', Validators.required],
+      visitReason: ['', Validators.required],
       status: ['Draft'],
       doctor: [{ value: 'Tuomas Veikko Kerola', disabled: true }],
-      visitDate: [new Date()],
+      visitDate: [new Date(), Validators.required],
       notes: [''],
     });
   }
@@ -97,16 +109,24 @@ export class PatientFormComponent {
   submitForm(): void {
     if (this.visitForm.valid && this.isFullNameValid && this.isPatientIdValid) {
       const formData = this.visitForm.getRawValue();
-
       const payload: PatientVisit = {
         ...formData,
         birthDate: new Date(formData.birthDate).toISOString(),
-        visitDate: new Date(formData.visitDate).toISOString()
+        visitDate: formData.visitDate
+          ? formatDate(formData.visitDate, 'yyyy-MM-dd', 'en-US')
+          : null
       };
 
-      this.homeService.submitVisitEvent(payload).subscribe({
-        next: (res) => console.log('Submitted successfully', res),
-        error: (err) => console.error('Submission failed', err)
+      this.patientService.submitVisitEvent(payload).subscribe({
+        next: () => {
+          console.log('Submitted successfully');
+          this.toastr.success('Appointment registered successfully');
+          this.router.navigate(['/home']);
+        },
+        error: (err) => {
+        this.toastr.error('Failed to submit form');
+        console.error('Submission failed', err);
+      }
       });
     } else {
       this.visitForm.markAllAsTouched();

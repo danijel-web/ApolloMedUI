@@ -1,6 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module'; 
+import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
+import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
+import { WorkListItem } from '@shared/models/WorkListItem.model';
 
 @Component({
   selector: 'app-work-list',
@@ -8,44 +10,26 @@ import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.mod
   imports: [TranslateModule, SharedUiModule],
   templateUrl: './work-list.component.html'
 })
-export class WorkListComponent {
+export class WorkListComponent implements OnInit {
+  workList: WorkListItem[] = [];
 
-  workList = [
-    {
-      time: '09:00 AM',
-      name: 'Juha Lahtinen – 240545-123Y',
-      id: '240545-123Y',
-      type: 'Remote Appointment'
-    },
-    {
-      time: '09:45 AM',
-      name: 'Kaarina Mäkinen – 210637-963A',
-      id: '210637-963A',
-      type: 'Remote Appointment'
-    },
-    {
-      time: '10:30 AM',
-      name: 'Antti Virtanen – 060526-741B',
-      id: '060526-741B',
-      type: 'Visit'
-    },
-    {
-      time: '11:15 AM',
-      name: 'Mari Hiltunen – 060526-741B',
-      id: '060526-741B',
-      type: 'Call'
-    },
-    {
-      time: '01:00 PM',
-      name: 'Petri Niemi – 060526-741B',
-      id: '060526-741B',
-      type: 'Consultation'
-    },
-    {
-      time: '02:15 PM',
-      name: 'Laura Leppänen – 151139-258J',
-      id: '151139-258J',
-      type: 'Remote Appointment'
-    }
-  ];
+  constructor(private patientService: PatientService) { }
+
+  ngOnInit(): void {
+    this.loadWorkList();
+  }
+
+  loadWorkList(offset: number = 0) {
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + offset);
+
+    this.patientService.getWorkList(targetDate.toISOString()).subscribe({
+      next: (res) => {
+        this.workList = res.data;
+      },
+      error: (err) => {
+        console.error('Failed to load work list', err);
+      }
+    });
+  }
 }
