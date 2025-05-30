@@ -4,6 +4,10 @@ import { HomeComponent } from './features/home/home.component'; // Use relative 
 import { DashboardComponent } from './features/dashboard/dashboard.component'; // Use relative path
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component'; // Use relative path
 import { PatientFormComponent } from './features/home/components/patient-form/patient-form.component';
+import { PatientOverviewComponent } from './features/patient-overview/patient-overview.component';
+import { PatientBriefComponent } from './features/patient-brief/patient-brief.component';
+import { PatientReviewComponent } from './features/patient-review/patient-review.component';
+import { PatientCreateAppointmentComponent } from './features/patient-create-appointment/patient-create-appointment.component';
 
 export const routes: Routes = [
     {
@@ -27,6 +31,22 @@ export const routes: Routes = [
             {
                 path: 'patient-form',
                 component: PatientFormComponent,
+            },
+            {
+                path: 'patient-overview',
+                component: PatientOverviewComponent,
+            },
+            {
+                path: 'patient-brief/:patientId',
+                component: PatientBriefComponent,
+            },
+            {
+                path: 'patient-review/:patientId',
+                component: PatientReviewComponent,
+            },
+            {
+                path: 'patient/:patientId/create-appointment',
+                component: PatientCreateAppointmentComponent,
             }
         ]
     },

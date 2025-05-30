@@ -3,6 +3,12 @@
 /* You can add global styles to this file, and also import other style files */
 
 /* styles.css or login.css */
+
+body {
+  font-family: 'Segoe UI', 'Arial', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif;
+  background-color: #F2F4F7;
+}
+
 .login-container {
   max-width: 400px;
   margin: 50px auto;
@@ -281,4 +287,31 @@ body {
   font-weight: 500;
   box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.4);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Remove arrow buttons */
+::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Minimal scrollbar thumb only */
+::-webkit-scrollbar {
+  width: 5px;
+  background: transparent;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4dde6;
+  opacity: 0.5;
+  border-radius: 9999px;
+}
+
+/* For Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d4dde6 transparent;
 }
