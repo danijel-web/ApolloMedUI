@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
 import { PatientVisit } from '@shared/models/PatientVisit.model';
-<<<<<<< HEAD
+
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
 import { AppInputComponent } from 'apps/web-app/src/app/shared/components/app-input/app-input.component';
@@ -11,14 +11,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { AppDateTimePickerComponent } from 'apps/web-app/src/app/shared/components/app-date-time-picker/app-date-time-picker.component';
-
-=======
-import { SharedUiModule } from 'apps/web-app/src/app/core/shared-ui/shared-ui/angular-material.module';
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
 import { Router } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
->>>>>>> main
+
 @Component({
   selector: 'app-patient-form',
   standalone: true,
@@ -29,7 +26,6 @@ import { ToastrService } from 'ngx-toastr';
 export class PatientFormComponent {
   visitForm: FormGroup;
 
-<<<<<<< HEAD
   // Input values
   fullNameValue: string = '';
   birthDateValue: string = '';
@@ -49,10 +45,8 @@ export class PatientFormComponent {
   readonly namePattern = /^[a-zA-Z\s]{2,50}$/;
   readonly patientIdPattern = /^[0-9]{6}-[0-9]{3}[A-Z]$/;
 
-  constructor(private fb: FormBuilder, private homeService: HomeService) {
-=======
-  constructor(private fb: FormBuilder, private patientService: PatientService, private router: Router, private toastr: ToastrService) {
->>>>>>> main
+  constructor(private fb: FormBuilder, private homeService: HomeService, private patientService: PatientService, private router: Router, private toastr: ToastrService) {
+
     this.visitForm = this.fb.group({
       fullName: ['', Validators.required],
       birthDate: [''],
