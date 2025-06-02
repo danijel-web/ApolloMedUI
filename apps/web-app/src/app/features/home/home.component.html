@@ -1,107 +1,24 @@
-<div class="p-6 space-y-6 text-sm text-[#5f6b7c] bg-[#f2f4f7]">
+<!-- Top Menu Component -->
 
-  <div class="flex justify-center gap-x-8 px-6 py-5 bg-[#f2f4f7] rounded-xl shadow-sm">
-    <ng-container *ngFor="let item of topMenu">
-      <div class="flex flex-col items-center text-[#5f6b7c]">
-        <div class="relative bg-[#e9ecf1] rounded-lg p-2 shadow-sm">
-          <mat-icon class="text-[20px]">{{ item.icon }}</mat-icon>
-          <span *ngIf="item.badge"
-            class="absolute -top-1 -right-1 bg-blue-600 text-white text-[10px] rounded-full px-1">
-            {{ item.badge }}
-          </span>
-        </div>
-        <span class="text-[11px] mt-1 leading-tight">{{ item.label }}</span>
-      </div>
-    </ng-container>
-  </div>
-
-  <div class="grid md:grid-cols-3 gap-6">
-
-    <div class="md:col-span-2 border border-[#e2e8f0] rounded-xl shadow-sm bg-white">
-      <div class="flex justify-between items-center px-4 py-3 border-b border-[#e2e8f0]">
-        <div class="flex items-center gap-1 text-sm font-medium">
-          <mat-icon class="text-base text-gray-400">chevron_left</mat-icon> Yesterday’s List
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="font-semibold text-sm">Work List</span>
-          <div class="flex items-center text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-md gap-1">
-            <mat-icon class="text-sm">calendar_today</mat-icon> Calendar
-          </div>
-        </div>
-        <div class="flex items-center gap-1 text-sm cursor-pointer">
-          Tomorrow’s List <mat-icon class="text-base text-gray-400">chevron_right</mat-icon>
-        </div>
+<div class=" w-full flex flex-col items-center justify-start">
+  <app-top-menu class="w-full"></app-top-menu>
+  <div class="container">
+    <div class="main-content">
+      <!-- Left Content: Work List -->
+      <div class="work-list-section">
+        <app-work-list></app-work-list>
       </div>
 
-      <div class="divide-y divide-[#e2e8f0] text-sm">
-        <div *ngFor="let item of workList" class="flex justify-between items-center px-4 py-2">
-          <div class="flex items-center gap-2">
-            <mat-icon class="text-gray-400 text-sm">calendar_month</mat-icon>
-            <span class="font-medium">{{ item.time }}</span> – {{ item.name }}
-            <span class="ml-1">| {{ item.type }}</span>
-          </div>
-          <div class="flex gap-2">
-            <button
-              class="bg-[#007bff] hover:bg-[#0056b3] text-white text-xs px-2.5 py-1 rounded-full font-medium transition">
-              {{ item.type === 'Remote Appointment' ? 'Start Remote' : 'Start Visit' }}
-            </button>
-            <button class="border border-[#e2e8f0] px-2.5 py-1 text-xs rounded-full font-medium">Open Patient</button>
-            <button class="border border-[#e2e8f0] px-2.5 py-1 text-xs rounded-full font-medium">Messages</button>
-          </div>
-        </div>
-      </div>
+      <!-- Right Content: Actions and Recent Patients -->
+      <div class="sidebar">
+        <!-- Actions Section -->
+        <app-actions></app-actions>
 
-      <div class="px-4 py-3">
-        <button
-          class="flex items-center gap-2 border border-[#d1d5db] px-4 py-2 rounded-md text-sm hover:bg-gray-50 font-medium">
-          <mat-icon class="text-sm text-gray-500">print</mat-icon> Print
-        </button>
+        <!-- Recent Patients Section (Placed below Actions) -->
+        <app-recent-patients></app-recent-patients>
       </div>
-    </div>
-
-    <div class="space-y-6">
-      <div class="grid grid-cols-3 gap-4 border border-[#e2e8f0] rounded-xl shadow-sm p-4 text-center text-sm bg-white">
-        <ng-container *ngFor="let action of actions">
-          <div class="flex flex-col items-center">
-            <div class="bg-[#e9ecf1] p-3 rounded-xl shadow-sm">
-              <mat-icon class="text-lg text-[#5f6b7c]">{{ action.icon }}</mat-icon>
-            </div>
-            <span class="text-xs mt-1">{{ action.label }}</span>
-          </div>
-        </ng-container>
-        <div class="flex flex-col items-center">
-          <div class="bg-[#e9ecf1] p-3 rounded-xl shadow-sm">
-            <mat-icon class="text-lg text-[#5f6b7c]">add</mat-icon>
-          </div>
-        </div>
-      </div>
-
-      <div class="border border-[#e2e8f0] rounded-xl shadow-sm p-4 bg-white">
-        <h3 class="text-sm font-semibold mb-2">Recent Patients</h3>
-        <div class="relative mb-3">
-          <input type="text" placeholder="Search patient by name or ID..."
-            class="w-full border border-[#d1d5db] rounded-md px-3 py-2 pl-10 text-sm" />
-          <mat-icon class="absolute left-3 top-2.5 text-gray-400">search</mat-icon>
-        </div>
-        <ul class="text-sm divide-y divide-[#e2e8f0]">
-          <li *ngFor="let p of recentPatients" class="py-2 flex items-center gap-2">
-            <mat-icon class="text-xs text-gray-400">chevron_right</mat-icon> {{ p }}
-          </li>
-        </ul>
-      </div>
+      <app-notes></app-notes>
     </div>
   </div>
 
-  <div class="border border-[#e2e8f0] rounded-xl shadow-sm p-4 bg-white">
-    <div class="flex justify-between items-center mb-4">
-      <h3 class="text-sm font-semibold">Notes</h3>
-      <button class="flex items-center gap-1 text-blue-600 text-sm font-medium">
-        <mat-icon>add</mat-icon> Add Note
-      </button>
-    </div>
-    <div
-      class="flex items-center justify-center border border-dashed border-[#d1d5db] rounded-lg p-4 text-xs text-gray-500">
-      <mat-icon class="text-lg mr-1">note_add</mat-icon> Add a new note
-    </div>
-  </div>
 </div>

@@ -1,8 +1,9 @@
-import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { Component, Inject, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { AuthService } from './services/auth/auth.service';
 import { RouterOutlet } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
+import { LanguageService } from '@shared/services/language.service';
 
 @Component({
   selector: 'app-root',
@@ -12,15 +13,21 @@ import { isPlatformBrowser } from '@angular/common';
 })
 export class AppComponent implements OnInit {
 
+  private languageService = inject(LanguageService);
   private authService: AuthService = inject(AuthService);
-  private platformId = inject(PLATFORM_ID);
+
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) { }
+
   private titleService: Title = inject(Title);
 
   async ngOnInit(): Promise<void> {
+
     this.titleService.setTitle('Apollo Med | Client');
 
     if (isPlatformBrowser(this.platformId)) {
-       await this.authService.initializeAuth(); 
+
+      await this.authService.initializeAuth();
+      this.languageService.initLanguageFromCookie();
     }
   }
 }

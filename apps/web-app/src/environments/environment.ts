@@ -12,7 +12,7 @@ export const environment = {
     clientId: '',
     responseType: 'code',
     scope: '',
-    allowedUrls: [],
+    allowedUrls: []
   }
 };
 

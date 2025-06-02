@@ -11,7 +11,12 @@ import { MatCardModule } from '@angular/material/card';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatListModule } from '@angular/material/list';
 import { MatExpansionModule } from '@angular/material/expansion';
-
+import { MatRadioModule } from '@angular/material/radio';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatSelectModule } from '@angular/material/select';
+import { MatOptionModule } from '@angular/material/core';
 const material = [
   MatButtonModule,
   MatIconModule,
@@ -23,8 +28,14 @@ const material = [
   MatCardModule,
   MatBadgeModule,
   MatListModule,
-  MatCardModule,
-  MatExpansionModule
+  MatExpansionModule,
+  MatRadioModule,
+  ReactiveFormsModule,
+  MatDatepickerModule,
+  MatNativeDateModule,
+  MatSelectModule,
+  MatOptionModule,
+  CommonModule
 ];
 
 

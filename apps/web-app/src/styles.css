@@ -3,119 +3,122 @@
 /* You can add global styles to this file, and also import other style files */
 
 /* styles.css or login.css */
+
+body {
+  font-family: 'Segoe UI', 'Arial', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif;
+  background-color: #F2F4F7;
+}
+
 .login-container {
-    max-width: 400px;
-    margin: 50px auto;
-    padding: 20px;
-  }
-  
-  .apollo-logo {
-    width: 48px;
-    height: 48px;
-    margin-bottom: 16px;
-  }
-  
-  .welcome-text {
-    font-size: 30px;
-    font-weight: 700;
-    margin-bottom: 24px;
-    text-align: center;
-  }
-  
-  .form-control {
-    border-radius: 4px;
-    padding: 8px 12px;
-    margin-bottom: 8px;
-    border: 1px solid #ddd;
-  }
-  
-  .btn-login {
-    width: 100%;
-    padding: 12px;
-    background-color: #003B7E;
-    border: none;
-    border-radius: 25px;
-    margin-bottom: 16px;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: white;
-  }
-  
-  .btn-login i {
-    font-size: 16px;
-  }
-  
-  .forgot-password {
-    text-align: right;
-    margin-top: 8px;
-  }
-  
-  .forgot-password a {
-    color: #0D6EFD;
-    text-decoration: none;
-    font-size: 14px;
-  }
-  
-  .or-divider {
-    text-align: center;
-    margin: 16px 0;
-    color: #666;
-    font-size: 14px;
-    position: relative;
-  }
-  
-  .or-divider::before,
-  .or-divider::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    width: 45%;
-    height: 1px;
-    background-color: #ddd;
-  }
-  
-  .or-divider::before {
-    left: 0;
-  }
-  
-  .or-divider::after {
-    right: 0;
-  }
-  
-  .field-label {
-    font-size: 14px;
-    color: #666;
-    margin-bottom: 4px;
-  }
-  
-  .password-container {
-    position: relative;
-  }
-  
-  .show-password {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    color: #666;
-    font-size: 14px;
-    cursor: pointer;
-    padding: 0;
-  }
-  
-  .login-info {
-    font-size: 14px;
-    color: #666;
-    margin-bottom: 16px;
-  }
-  
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.apollo-logo {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+}
+
+.welcome-text {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.form-control {
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #ddd;
+}
+
+.btn-login {
+  width: 100%;
+  padding: 12px;
+  background-color: #003B7E;
+  border: none;
+  border-radius: 25px;
+  margin-bottom: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+}
+
+.btn-login i {
+  font-size: 16px;
+}
+
+.forgot-password {
+  text-align: right;
+  margin-top: 8px;
+}
+
+.forgot-password a {
+  color: #0D6EFD;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.or-divider {
+  text-align: center;
+  margin: 16px 0;
+  color: #666;
+  font-size: 14px;
+  position: relative;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 45%;
+  height: 1px;
+  background-color: #ddd;
+}
+
+.or-divider::before {
+  left: 0;
+}
+
+.or-divider::after {
+  right: 0;
+}
+
+.field-label {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.password-container {
+  position: relative;
+}
+
+.show-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.login-info {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 16px;
+}
 
 ::ng-deep mat-card {
   background-color: #ffffff;
@@ -145,4 +148,170 @@ button mat-icon {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+
+/* General Layout */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Roboto', "Helvetica Neue", sans-serif;
+}
+
+/* Main Layout Container */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 2rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Sidebar with Action Buttons */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar .action-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.sidebar .action-buttons button {
+  background-color: #007bff;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.sidebar .action-buttons button:hover {
+  background-color: #0056b3;
+}
+
+/* Work List Section */
+.work-list-section {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+}
+
+.work-list .list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+}
+
+.work-list .list-item button {
+  margin-left: 8px;
+}
+
+.work-list .list-item button:hover {
+  background-color: #0056b3;
+}
+
+/* Top Menu Styling */
+.app-top-menu {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.app-top-menu .menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.app-top-menu .menu-item mat-icon {
+  font-size: 24px;
+}
+
+.app-top-menu .menu-item span {
+  font-size: 12px;
+}
+
+/* Recent Patients Section */
+.recent-patients-section {
+  margin-top: 1rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.recent-patients-section input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 1rem;
+}
+
+.recent-patients-section ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.recent-patients-section li {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Footer Styling */
+.footer {
+  background: linear-gradient(90deg, #1f1c2c, #928dab);
+  color: #f0f0f0;
+  padding: 1rem 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.4);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Remove arrow buttons */
+::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Minimal scrollbar thumb only */
+::-webkit-scrollbar {
+  width: 5px;
+  background: transparent;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4dde6;
+  opacity: 0.5;
+  border-radius: 9999px;
+}
+
+/* For Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d4dde6 transparent;
 }

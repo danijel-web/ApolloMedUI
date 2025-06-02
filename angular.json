@@ -29,7 +29,8 @@
             ],
             "styles": [
               "apps/web-app/src/custom-theme.scss",
-              "apps/web-app/src/styles.css"
+              "apps/web-app/src/styles.css",
+              "node_modules/ngx-toastr/toastr.css"
             ],
             "scripts": [],
             "server": "apps/web-app/src/main.server.ts",

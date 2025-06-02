@@ -10,9 +10,8 @@ import { Speciality } from '@shared/models/speciality.model';
   providedIn: 'root'
 })
 export class HomeService {
-  private http = inject(HttpClient);
-  // Ensure apiBaseUrl exists in your environment files
-  private apiUrl = environment.apiBaseUrl || ''; // Fallback to empty string
+  private http = inject(HttpClient); 
+  private apiUrl = environment.apiBaseUrl || '';
 
   constructor() {
     if (!this.apiUrl) {
@@ -36,4 +35,6 @@ export class HomeService {
     const url = `${this.apiUrl}/speciality`; // This endpoint path seems correct based on HomeController
     return this.http.get<ApiResponse<Speciality[]>>(url);
   }
+
+  
 }

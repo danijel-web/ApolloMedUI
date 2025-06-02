@@ -1,0 +1,12 @@
+/* Custom styles for department horizontal bar can be added here if needed */
+.scrollbar-hide {
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE 10+ */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari/Webkit */
+}

@@ -209,7 +209,7 @@ export class RoleEditComponent implements OnInit, OnDestroy {
           // console.log("Role updated successfully");
           this.notificationService.showSuccess(`Role "${this.roleForm.value.name}" updated successfully.`);
           // Use relative navigation to go back to the parent (list) route
-          this.router.navigate(['../'], { relativeTo: this.route });
+          this.router.navigate(['./roles']);
           // No need to set isSaving = false here, navigation happens
       });
 

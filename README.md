@@ -91,7 +91,7 @@ Common path aliases are configured in `tsconfig.base.json` to simplify imports:
 Each application (`web-app`, `admin-portal`) has environment-specific configuration files (e.g., `environment.ts`, `environment.development.ts`, `environment.prod.ts`). Key properties include:
 
 -   `production`: `boolean` (Indicates if the build is for production)
--   `apiBaseUrl`: `string` (The base URL for the backend `ApolloMed.Api`, e.g., `https://localhost:7070/api`)
+-   `apiBaseUrl`: `string` (The base URL for the backend `ApolloMed.Api`, e.g., `https://localhost:7071/api`)
 -   `auth`: `object` (Configuration for `angular-oauth2-oidc`)
     -   `issuer`: `string` (URL of the `ApolloMed.IdentityServer`, e.g., `https://localhost:7088`)
     -   `redirectUri`: `string` (Where the IDP redirects back after login)

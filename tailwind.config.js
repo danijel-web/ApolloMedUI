@@ -5,4 +5,12 @@ module.exports = {
     "./shared/**/*.{html,ts}", // Scan all html and ts files within the shared folder
   ],
   plugins: [],
+  theme: {
+    extend: {
+      fontFamily: {
+        // Adds a custom font family called 'segoe'
+        'segoe': ['"Segoe UI"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
 }

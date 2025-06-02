@@ -31,15 +31,16 @@ export type menuItem = {
   styleUrl: './sidenav.component.css'
 })
 export class SidenavComponent {
-
-
   isSidenavExpanded = false; // Default state is collapsed
+
+
+  constructor(private mainService: MainService) {}
 
   sideNavCollapsed = signal(false);
   @Input() set collapsed(val: boolean) {
     this.sideNavCollapsed.set(val);
   }
-  constructor(private mainService: MainService) {}
+
   ngOnInit(): void {
     // Subscribe to the sidenav state observable
     this.mainService.isSidenavExpanded$.subscribe((state) => {
@@ -47,6 +48,7 @@ export class SidenavComponent {
     });
   }
 
+  
   profilePicSize = computed(() => this.sideNavCollapsed() ? '32' : '100')
   expandedItem = signal<string | null>(null);
   toggleExpand(label: string) {
@@ -83,8 +85,13 @@ export class SidenavComponent {
     {
       icon: 'manage_history', // Changed icon
       label: 'Audit Logs',
-      routes: 'audit/login-logs', // Direct route example
-       requiredPermission: 'AuditLogs.Read' // Requires audit read permission
+      routes: 'audit-log',
+      requiredPermission: 'AuditLogs.Read'
+    }
+    ,{
+      icon: 'shortcut', // Changed icon
+      label: 'Shoutcuts',
+      routes: 'shortcut'
     }
     // Add other top-level menu items following this pattern
     // {

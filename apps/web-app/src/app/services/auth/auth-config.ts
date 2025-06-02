@@ -9,5 +9,5 @@ export const authConfig: AuthConfig = {
   scope: environment.auth.scope,
   showDebugInformation: !environment.production,
   strictDiscoveryDocumentValidation: false,
-  checkOrigin: false,
+  checkOrigin: false
 };
