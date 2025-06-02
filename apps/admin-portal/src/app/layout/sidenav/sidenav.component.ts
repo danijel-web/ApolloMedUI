@@ -87,6 +87,11 @@ export class SidenavComponent {
       routes: 'audit-log',
       requiredPermission: 'AuditLogs.Read'
     }
+    ,{
+      icon: 'shortcut', // Changed icon
+      label: 'Shoutcuts',
+      routes: 'shortcut'
+    }
     // Add other top-level menu items following this pattern
     // {
     //   icon: 'calendar_month',
