@@ -16,22 +16,19 @@ export class TopMenuComponent {
   constructor(private permissionService: PermissionService){}
 
   topMenu = [
-    { icon: 'visibility', label: 'PATIENT_OVERVIEW', route: '/patient-overview', value: 'patient-overview' },
-    { icon: 'mark_email_unread', label: 'PATIENT_MESSAGES', badge: 3, route: '/patient-form', value: 'patient-form' },
-    { icon: 'chat', label: 'DOCTOR_MESSAGES', value: 'doctor-messages' },
-    { icon: 'schedule', label: 'WORK_HOURS', value: 'work-hours' },
-    { icon: 'calendar_today', label: 'CALENDAR', value: 'calendar' },
-    { icon: 'settings', label: 'SETTINGS', value: 'settings' },
-    { icon: 'folder', label: 'HEALTH_PORTAL', value: 'health-portal' }
+        { icon: 'visibility', label: 'PATIENT_OVERVIEW', requiredPermission: 'PatientOverview.Read', route: '/patient-overview', value: 'patient-overview' },
+    { icon: 'mark_email_unread', label: 'PATIENT_MESSAGES', badge: 3, route: '/patient-form', requiredPermission: 'PatientMessage.Read', value: 'patient-form' },
+    { icon: 'chat', label: 'DOCTOR_MESSAGES', requiredPermission: 'DoctorMessage.Read', value: 'doctor-messages' },
+    { icon: 'schedule', label: 'WORK_HOURS', requiredPermission: 'WorkHours.Read', value: 'work-hours'  },
+    { icon: 'calendar_today', label: 'CALENDAR', requiredPermission: 'Calendar.Read', value: 'calendar' },
+    { icon: 'settings', label: 'SETTINGS', value: 'settings'  }, // No permission required
+    { icon: 'folder', label: 'HEALTH_PORTAL', requiredPermission: 'HealthPortal.Read' , value: 'health-portal'}
   ];
 
-  // filteredTopMenu = computed(() => {
-
-  //   const currentPermissions = this.permissionService.userPermissions(); // Signal or getter
-  //   console.log('Current permissions:', this.permissionService.userPermissions()); // not .value
-
-  //   return this.topMenu.filter(item =>
-  //     !item.requiredPermission || currentPermissions.includes(item.requiredPermission)
-  //   );
-  // });
+  filteredTopMenu = computed(() => {
+    const currentPermissions = this.permissionService.userPermissions();
+    return this.topMenu.filter(item =>
+      !item.requiredPermission || currentPermissions.includes(item.requiredPermission)
+    );
+  });
 }

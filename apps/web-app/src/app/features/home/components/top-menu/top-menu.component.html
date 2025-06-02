@@ -1,5 +1,5 @@
 <div class="flex justify-center lg:gap-x-8 md:gap-x-4 gap-x-1 px-6 py-5 bg-[#E6EAF0] rounded-xl shadow-sm">
-  <ng-container *ngFor="let item of topMenu">
+  <ng-container *ngFor="let item of filteredTopMenu()">
     <a [routerLink]="item.route" class="no-underline text-inherit"
       [class.disabled-menu-item]="currentPage === item.value" [tabindex]="currentPage === item.value ? -1 : 0"
       [attr.aria-disabled]="currentPage === item.value ? 'true' : null"
