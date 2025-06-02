@@ -84,7 +84,8 @@ export class SidenavComponent {
     {
       icon: 'manage_history', // Changed icon
       label: 'Audit Logs',
-      routes: 'audit-log'
+      routes: 'audit-log',
+      requiredPermission: 'AuditLogs.Read'
     }
     ,{
       icon: 'shortcut', // Changed icon

@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { SharedUiModule } from 'apps/web-app/src/app/core/shared-ui/shared-ui/angular-material.module';
+import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
