@@ -54,7 +54,7 @@ export class SidenavComponent {
   toggleExpand(label: string) {
     this.expandedItem.update((current) => current === label ? null : label);
   }
-
+  
   // Base menu structure - permissions will be checked by computed signal
   private baseMenuItems: menuItem[] = [
     {

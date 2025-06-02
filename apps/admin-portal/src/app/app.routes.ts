@@ -26,7 +26,7 @@ export const routes: Routes = [
             // Example: { path: 'dashboard', component: DashboardComponent },
 
             // Route for Role Management Feature
-          
+            { path: '', component: DashboardComponent },
             { path: 'dashboard', component: DashboardComponent },
             {
                 path: 'roles', // URL path for role management

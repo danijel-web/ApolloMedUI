@@ -37,12 +37,13 @@ import { EditUserComponent } from '../edit-user/edit-user.component'; // Import 
   styleUrls: ['./user-list.component.css']
 })
 export class UserListComponent {
+  
   dataSource = new MatTableDataSource<RoleDto>();
   users: UserDto[] = [];
   roles: RoleDto[] = [];
   userRoles = [];
-  displayedColumns: string[] = ['name', 'role', 'action']; // Add 'action' to the array
-  isLoading = true;
+  displayedColumns: string[] = ['name', 'role', 'action'];
+  isLoading = false;
 
   // Properties for two-way binding
   selectedUser: string | null = null;
