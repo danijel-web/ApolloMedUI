@@ -34,7 +34,6 @@ export const routes: Routes = [
                                     .then(m => m.RoleManagementModule),
                 canActivate: [permissionGuard], // Protect this feature section
                 // data: { permissions: ['RoleManagement.Read'] } // Use string literal for permission code
-                // data: { permissions: ['RoleManagement.Read'] } // Use string literal for permission code
             },
             // Route for User Management Feature
             {

@@ -42,7 +42,7 @@ export class UserListComponent {
   users: UserDto[] = [];
   roles: RoleDto[] = [];
   userRoles = [];
-  displayedColumns: string[] = ['name', 'role'];
+  displayedColumns: string[] = ['name', 'role', 'action'];
   isLoading = false;
 
   // Properties for two-way binding
@@ -59,7 +59,6 @@ export class UserListComponent {
 
   ngOnInit(): void {
     this.loadUsers();
-    this.loadRoles();
     this.loadRoles();
   }
 
