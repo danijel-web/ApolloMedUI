@@ -6,6 +6,9 @@ import { permissionGuard } from '@shared/guards/permission.guard';
 // C# constants cannot be imported here. Use string literals for permissions/policies in route data.
 import { DashboardComponent } from './layout/components/dashboard/dashboard.component';
 import { AuditLogsComponent } from './layout/components/audit-logs/audit-logs.component';
+import {ShoutcutManagementComponent} from './layout/components/shoutcut-management/shoutcut-management.component';
+import { ShoutcutManagementCreateComponent } from './layout/components/shoutcut-management/shoutcut-management-create/shoutcut-management-create.component';
+
 
 export const routes: Routes = [
     {
@@ -42,6 +45,19 @@ export const routes: Routes = [
             },
             {
                 path: 'audit-log', component: AuditLogsComponent
+            },
+            {
+                path: 'shortcut',
+                children: [
+                    {
+                        path: '',
+                        component: ShoutcutManagementComponent
+                    },
+                    {
+                        path: 'shortcut-create',
+                        component: ShoutcutManagementCreateComponent
+                    }
+                ]
             },
 
             // Default route within the layout (optional)
