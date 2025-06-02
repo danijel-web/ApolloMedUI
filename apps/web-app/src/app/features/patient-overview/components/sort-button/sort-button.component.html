@@ -1,0 +1,19 @@
+<div class="flex items-center relative">
+	<button mat-stroked-button
+		class="!rounded-sm !text-gray-700 !border-gray-300 !pl-4 !pr-10 !py-[11px] !text-[15px] !text-[#465261]"
+		(click)="toggleDirection()">
+		{{ label }}
+	</button>
+
+	<!-- Up Arrow Icon -->
+	<mat-icon class="absolute right-1 top-1 !text-[#465261]" fontIcon="arrow_drop_up" [ngClass]="{
+        '!text-gray-300': direction !== 'asc',
+        '!text-gray-500': direction === 'asc'
+      }">arrow_drop_up</mat-icon>
+
+	<!-- Down Arrow Icon -->
+	<mat-icon class="absolute right-1 bottom-1 !text-[#465261]" fontIcon="arrow_drop_down" [ngClass]="{
+        '!text-gray-300': direction !== 'desc',
+        '!text-gray-500': direction === 'desc'
+      }">arrow_drop_down</mat-icon>
+</div>

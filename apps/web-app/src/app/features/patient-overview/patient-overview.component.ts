@@ -1,0 +1,113 @@
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { SharedUiModule } from '../../shared/angular-material.module';
+import { TranslateModule } from '@ngx-translate/core';
+import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../services/auth/auth.service';
+import { Title } from '@angular/platform-browser';
+import { LanguageService } from '@shared/services/language.service';
+import { TopMenuComponent } from '../home/components/top-menu/top-menu.component';
+import { SortButtonComponent } from './components/sort-button/sort-button.component';
+import { Router } from '@angular/router';
+import { PatientService, Patient } from '../../services/patient/patient.service';
+import { debounceTime, distinctUntilChanged, Subject, catchError, of } from 'rxjs';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatIconModule } from '@angular/material/icon';
+
+@Component({
+  selector: 'app-patient-overview',
+  standalone: true,
+  imports: [
+    CommonModule,
+    SharedUiModule,
+    TranslateModule,
+    FormsModule,
+    MatIconModule,
+    MatProgressSpinnerModule,
+    TopMenuComponent,
+    SortButtonComponent
+  ],
+  templateUrl: './patient-overview.component.html',
+  styleUrl: './patient-overview.component.css'
+})
+export class PatientOverviewComponent implements OnInit {
+  constructor(
+    private languageService: LanguageService,
+    private authService: AuthService,
+    private titleService: Title,
+    private router: Router,
+    private patientService: PatientService
+  ) { }
+
+  @Inject(PLATFORM_ID) private platformId: Object
+
+  public searchTerm: string = '';
+  sortKey: string | null = null;
+  sortDirection: 'asc' | 'desc' | null = null;
+  patients: Patient[] = [];
+  isLoading: boolean = false;
+  error: string | null = null;
+  private searchSubject = new Subject<string>();
+
+  async ngOnInit(): Promise<void> {
+    this.titleService.setTitle('Apollo Med | Patient Overview');
+
+    if (isPlatformBrowser(this.platformId)) {
+      await this.authService.initializeAuth();
+      this.languageService.initLanguageFromCookie();
+    }
+
+    // Setup search debounce
+    this.searchSubject.pipe(
+      debounceTime(300),
+      distinctUntilChanged()
+    ).subscribe(() => {
+      this.loadPatients();
+    });
+
+    // Initial load
+    this.loadPatients();
+  }
+
+  private loadPatients() {
+    this.isLoading = true;
+    this.error = null;
+    
+    this.patientService.getPatients(
+      this.searchTerm || undefined,
+      this.sortKey || undefined,
+      this.sortDirection === 'desc'
+    ).pipe(
+      catchError(error => {
+        console.error('Error loading patients:', error);
+        this.error = 'Failed to load patients. Please try again later.';
+        return of([]);
+      })
+    ).subscribe({
+      next: (patients) => {
+        this.patients = Array.isArray(patients) ? patients : [];
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Error loading patients:', error);
+        this.error = 'Failed to load patients. Please try again later.';
+        this.isLoading = false;
+      }
+    });
+  }
+
+  onSortChange(event: { sortKey: string, direction: 'asc' | 'desc' | null }) {
+    this.sortKey = event.direction ? event.sortKey : null;
+    this.sortDirection = event.direction;
+    this.loadPatients();
+  }
+
+  onSearchTermChange(value: string) {
+    this.searchTerm = value;
+    this.searchSubject.next(value);
+  }
+
+  viewPatient(patient: Patient) {
+    this.router.navigate(['/patient-brief', patient.patientId]);
+  }
+} 

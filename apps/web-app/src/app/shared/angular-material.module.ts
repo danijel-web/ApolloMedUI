@@ -15,8 +15,8 @@ import { MatRadioModule } from '@angular/material/radio';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
-
-
+import { MatSelectModule } from '@angular/material/select';
+import { MatOptionModule } from '@angular/material/core';
 const material = [
   MatButtonModule,
   MatIconModule,
@@ -33,6 +33,8 @@ const material = [
   ReactiveFormsModule,
   MatDatepickerModule,
   MatNativeDateModule,
+  MatSelectModule,
+  MatOptionModule,
   CommonModule
 ];
 
