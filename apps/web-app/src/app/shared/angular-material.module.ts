@@ -17,6 +17,8 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { MatOptionModule } from '@angular/material/core';
+import { MatDialogModule } from '@angular/material/dialog';
+
 const material = [
   MatButtonModule,
   MatIconModule,
@@ -35,7 +37,8 @@ const material = [
   MatNativeDateModule,
   MatSelectModule,
   MatOptionModule,
-  CommonModule
+  CommonModule,
+  MatDialogModule
 ];
 
 
