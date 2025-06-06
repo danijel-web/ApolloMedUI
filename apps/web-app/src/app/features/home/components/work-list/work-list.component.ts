@@ -5,15 +5,17 @@ import { PatientService } from 'apps/web-app/src/app/services/api/patient.servic
 import { WorkListItem } from '@shared/models/WorkListItem.model';
 import { CalendarDialogComponent } from '../calendar-dialog/calendar-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
+import { NotesDrawerComponent } from '../notes-drawer/notes-drawer.component'
 
 @Component({
   selector: 'app-work-list',
   standalone: true,
-  imports: [TranslateModule, SharedUiModule],
+  imports: [TranslateModule, SharedUiModule, NotesDrawerComponent],
   templateUrl: './work-list.component.html'
 })
 export class WorkListComponent implements OnInit {
   workList: WorkListItem[] = [];
+  worklistDisplayDate = new Date();
 
   constructor(private patientService: PatientService, private dialog: MatDialog) { }
 
@@ -22,10 +24,12 @@ export class WorkListComponent implements OnInit {
   }
 
   loadWorkList(offset: number = 0) {
-    const targetDate = new Date();
-    targetDate.setDate(targetDate.getDate() + offset);
 
-    this.patientService.getWorkList(targetDate.toISOString()).subscribe({
+    const targetDate = new Date();
+    targetDate.toUTCString();
+    targetDate.setDate(targetDate.getDate() + offset);
+    this.worklistDisplayDate = targetDate;
+    this.patientService.getWorkList(this.worklistDisplayDate.toUTCString()).subscribe({
       next: (res) => {
         this.workList = res.data;
       },

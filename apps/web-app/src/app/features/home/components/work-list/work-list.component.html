@@ -22,7 +22,12 @@
   <div class="divide-y divide-[#e2e8f0] text-sm">
     <div *ngFor="let item of workList" class="flex justify-between items-center px-4 py-2">
       <div class="flex items-center gap-2">
+
+        <button mat-icon-button color="primary" (click)="openNotes(item)" matTooltip="Add Note">
+          <mat-icon>note_add</mat-icon>
+        </button>
         <mat-icon class="text-gray-400 text-sm">calendar_month</mat-icon>
+
         <span class="font-medium">{{ item.time }}</span> – {{ item.fullName }} – {{ item.identifier }}
         <span class="ml-1">| {{ item.type }}</span>
       </div>
@@ -50,3 +55,6 @@
     </button>
   </div>
 </div>
+
+<app-notes-drawer *ngIf="notesDrawerVisible" [visible]="notesDrawerVisible" [patientName]="selectedPatient?.fullName"
+  [patientId]="selectedPatient?.identifier" (close)="closeNotesDrawer()"></app-notes-drawer>
