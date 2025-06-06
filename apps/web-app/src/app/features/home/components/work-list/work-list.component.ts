@@ -3,6 +3,8 @@ import { TranslateModule } from '@ngx-translate/core';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
 import { WorkListItem } from '@shared/models/WorkListItem.model';
+import { CalendarDialogComponent } from '../calendar-dialog/calendar-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-work-list',
@@ -13,7 +15,7 @@ import { WorkListItem } from '@shared/models/WorkListItem.model';
 export class WorkListComponent implements OnInit {
   workList: WorkListItem[] = [];
 
-  constructor(private patientService: PatientService) { }
+  constructor(private patientService: PatientService, private dialog: MatDialog) { }
 
   ngOnInit(): void {
     this.loadWorkList();
@@ -32,4 +34,17 @@ export class WorkListComponent implements OnInit {
       }
     });
   }
+
+
+  openCalendar() {
+    const today = new Date().toISOString();
+    this.patientService.getMonthlyVisitEvents(today).subscribe(res => {
+      this.dialog.open(CalendarDialogComponent, {
+        data: { appointments: res.data },
+        width: '800px',
+      });
+    });
+  }
+
+
 }

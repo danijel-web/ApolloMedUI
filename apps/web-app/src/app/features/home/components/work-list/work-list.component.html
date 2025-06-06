@@ -7,7 +7,7 @@
     </div>
     <div class="flex items-center gap-2">
       <span class="font-semibold text-sm">{{ 'WORK_LIST' | translate }}</span>
-      <div class="flex items-center text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-md gap-1">
+      <div class="flex items-center text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-md gap-1" (click)="openCalendar()">
         <mat-icon class="text-sm">calendar_today</mat-icon>
         {{ 'CALENDAR' | translate }}
       </div>
