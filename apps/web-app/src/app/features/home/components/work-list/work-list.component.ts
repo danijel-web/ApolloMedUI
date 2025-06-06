@@ -39,6 +39,19 @@ export class WorkListComponent implements OnInit {
     });
   }
 
+  // Section for note's
+
+  selectedPatient: WorkListItem | null = null;
+  notesDrawerVisible = false;
+
+  openNotes(item: WorkListItem) {
+    this.selectedPatient = item;
+    this.notesDrawerVisible = true;
+  }
+
+  closeNotesDrawer() {
+    this.notesDrawerVisible = false;
+  }
 
   openCalendar() {
     const today = new Date().toISOString();
