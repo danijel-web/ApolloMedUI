@@ -5,11 +5,6 @@ import { PatientVisit } from '@shared/models/PatientVisit.model';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
 import { AppInputComponent } from 'apps/web-app/src/app/shared/components/app-input/app-input.component';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
 import { AppDateTimePickerComponent } from 'apps/web-app/src/app/shared/components/app-date-time-picker/app-date-time-picker.component';
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
 import { Router } from '@angular/router';
@@ -96,6 +91,7 @@ export class PatientFormComponent {
   }
 
   onVisitDateChange(val: string) {
+      console.log("Check Val", val);
     this.visitDateValue = val;
     this.visitForm.patchValue({ visitDate: val });
   }
@@ -103,14 +99,15 @@ export class PatientFormComponent {
   submitForm(): void {
     if (this.visitForm.valid && this.isFullNameValid && this.isPatientIdValid) {
       const formData = this.visitForm.getRawValue();
+      console.log("Form Data ", formData);
       const payload: PatientVisit = {
         ...formData,
         birthDate: new Date(formData.birthDate).toISOString(),
         visitDate: formData.visitDate
-          ? formatDate(formData.visitDate, 'yyyy-MM-dd', 'en-US')
+          ? formatDate(formData.visitDate, 'yyyy-MM-ddTHH:mm:ss', 'en-US')
           : null
       };
-
+      console.log("Payload ", payload);
       this.patientService.submitVisitEvent(payload).subscribe({
         next: () => {
           console.log('Submitted successfully');
@@ -118,9 +115,9 @@ export class PatientFormComponent {
           this.router.navigate(['/home']);
         },
         error: (err) => {
-        this.toastr.error('Failed to submit form');
-        console.error('Submission failed', err);
-      }
+          this.toastr.error('Failed to submit form');
+          console.error('Submission failed', err);
+        }
       });
     } else {
       this.visitForm.markAllAsTouched();

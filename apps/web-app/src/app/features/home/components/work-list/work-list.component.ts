@@ -3,15 +3,17 @@ import { TranslateModule } from '@ngx-translate/core';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
 import { WorkListItem } from '@shared/models/WorkListItem.model';
+import { NotesDrawerComponent } from '../notes-drawer/notes-drawer.component'
 
 @Component({
   selector: 'app-work-list',
   standalone: true,
-  imports: [TranslateModule, SharedUiModule],
+  imports: [TranslateModule, SharedUiModule, NotesDrawerComponent],
   templateUrl: './work-list.component.html'
 })
 export class WorkListComponent implements OnInit {
   workList: WorkListItem[] = [];
+  worklistDisplayDate = new Date();
 
   constructor(private patientService: PatientService) { }
 
@@ -20,10 +22,12 @@ export class WorkListComponent implements OnInit {
   }
 
   loadWorkList(offset: number = 0) {
-    const targetDate = new Date();
-    targetDate.setDate(targetDate.getDate() + offset);
 
-    this.patientService.getWorkList(targetDate.toISOString()).subscribe({
+    const targetDate = new Date();
+    targetDate.toUTCString();
+    targetDate.setDate(targetDate.getDate() + offset);
+    this.worklistDisplayDate = targetDate;
+    this.patientService.getWorkList(this.worklistDisplayDate.toUTCString()).subscribe({
       next: (res) => {
         this.workList = res.data;
       },
@@ -32,4 +36,20 @@ export class WorkListComponent implements OnInit {
       }
     });
   }
+
+  // Section for note's
+
+  selectedPatient: WorkListItem | null = null;
+  notesDrawerVisible = false;
+
+  openNotes(item: WorkListItem) {
+    this.selectedPatient = item;
+    this.notesDrawerVisible = true;
+  }
+
+  closeNotesDrawer() {
+    this.notesDrawerVisible = false;
+  }
+
+
 }

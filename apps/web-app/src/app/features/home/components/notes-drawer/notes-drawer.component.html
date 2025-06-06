@@ -1,0 +1,37 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/10" (click)="close.emit()">
+    <div class="bg-white w-full max-w-lg rounded-xl shadow-xl border border-gray-200 flex flex-col overflow-hidden pointer-events-auto animate-fade-in-up"
+        (click)="$event.stopPropagation()">
+
+        <!-- Header -->
+
+        <div class="flex items-center justify-between px-5 py-3 border-b">
+            <div class="flex items-center gap-2 text-sm text-gray-700 font-medium">
+                <mat-icon>arrow_back</mat-icon>
+                <span>Notes</span>
+            </div>
+            <button class="text-sm text-blue-600 hover:underline">Attach to Patient</button>
+        </div>
+
+        <!-- Body -->
+        <div class="flex-1 px-5 py-4 overflow-y-auto">
+            <p class="text-sm font-semibold text-gray-600 mb-2">New Note</p>
+            <textarea [(ngModel)]="notesText" placeholder="Write something..." rows="8"
+                class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between px-4 py-3 border-t bg-gray-50 text-gray-500 text-sm">
+            <div class="flex gap-3 overflow-x-auto">
+                <mat-icon class="min-w-[24px]">check_box</mat-icon>
+                <mat-icon class="min-w-[24px]">text_format</mat-icon>
+                <mat-icon class="min-w-[24px]">edit</mat-icon>
+                <mat-icon class="min-w-[24px]">fullscreen</mat-icon>
+                <mat-icon class="min-w-[24px]">undo</mat-icon>
+                <mat-icon class="min-w-[24px]">redo</mat-icon>
+            </div>
+            <div class="flex gap-3">
+                <mat-icon class="min-w-[24px]">search</mat-icon>
+                <mat-icon class="min-w-[24px]">delete</mat-icon>
+            </div>
+        </div>
+    </div>
+</div>
