@@ -315,3 +315,7 @@ body {
   scrollbar-width: thin;
   scrollbar-color: #d4dde6 transparent;
 }
+
+.note-button {
+  cursor: pointer;
+}
