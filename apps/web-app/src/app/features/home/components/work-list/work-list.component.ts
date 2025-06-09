@@ -53,6 +53,8 @@ export class WorkListComponent implements OnInit {
     this.notesDrawerVisible = false;
   }
 
+  // Calendar Section
+
   openCalendar() {
     const today = new Date().toISOString();
     this.patientService.getMonthlyVisitEvents(today).subscribe(res => {
@@ -62,6 +64,5 @@ export class WorkListComponent implements OnInit {
       });
     });
   }
-
 
 }
