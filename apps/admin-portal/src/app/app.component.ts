@@ -11,6 +11,7 @@ import { isPlatformBrowser } from '@angular/common';
   template: `<router-outlet></router-outlet>`,
 })
 export class AppComponent implements OnInit{
+  
   private authService: AuthService = inject(AuthService);
   private platformId = inject(PLATFORM_ID);
   private titleService: Title = inject(Title);

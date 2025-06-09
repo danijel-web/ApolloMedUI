@@ -82,5 +82,13 @@
   "CLOSE": "Sulje",
   "LOADING_PATIENTS": "Ladataan potilaita...",
   "NO_PATIENTS_FOUND": "Potilaita ei löytynyt",
-  "LAST_VISIT_LABEL": "Viimeisin käynti"
+  "LAST_VISIT_LABEL": "Viimeisin käynti",
+  "Dashboard": "Hallintapaneeli",
+  "User Management": "Käyttäjien hallinta",
+  "Users": "Käyttäjät",
+  "Roles": "Roolit",
+  "Audit Logs": "Audit-lokit",
+  "Shoutcuts": "Pikakuvakkeet",
+  "Appointments": "Ajanvaraukset",
+  "Medications": "Lääkkeet"
 }

@@ -8,19 +8,29 @@
           <mat-icon>menu</mat-icon>
         </button>
       </div>
-    
+
       <!-- Column 2 (80% width) - Logo -->
       <div class="w-4/5 pl-3">
-        <img 
-          src="assets/logos/apollo-admin-logo.jpg" 
-          alt="Apollo Admin Logo" 
-          class="h-[27px]" 
-        />
+        <img src="assets/logos/apollo-admin-logo.jpg" alt="Apollo Admin Logo" class="h-[27px]" />
       </div>
     </div>
 
     <!-- Right Section: Profile and Notifications -->
     <div class="toolbar-actions flex items-center gap-4 ml-auto">
+      <!-- Language Switcher -->
+      <!-- Language Switcher Dropdown (simple) -->
+      <button mat-icon-button [matMenuTriggerFor]="langMenu">
+        <mat-icon>language</mat-icon>
+      </button>
+      <mat-menu #langMenu="matMenu">
+        <button mat-menu-item (click)="changeLanguage('en')">
+          <span>English</span>
+        </button>
+        <button mat-menu-item (click)="changeLanguage('fi')">
+          <span>Suomi</span>
+        </button>
+      </mat-menu>
+
       <button mat-icon-button>
         <mat-icon>notifications</mat-icon>
       </button>

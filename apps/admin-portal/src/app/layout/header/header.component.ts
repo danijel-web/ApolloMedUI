@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
@@ -10,6 +10,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { SidenavComponent } from '../sidenav/sidenav.component';
 import { MatDividerModule } from '@angular/material/divider'; // Import MatDividerModule
 import { MainService } from '../../services/main/main.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-header',
@@ -31,8 +32,15 @@ import { MainService } from '../../services/main/main.service';
   styleUrl: './header.component.css'
 })
 export class HeaderComponent {
+  languages = [
+    { code: 'en', label: 'English', flag: 'https://flagcdn.com/gb.svg' },
+    { code: 'fi', label: 'Suomi', flag: 'https://flagcdn.com/fi.svg' }
+  ];
 
-  constructor(private mainService: MainService) { }
+  constructor(
+    private mainService: MainService,
+    public translate: TranslateService // <-- make public for template access
+  ) {}
   
   private authService: AuthService = inject(AuthService);
 
@@ -48,9 +56,9 @@ export class HeaderComponent {
     this.authService.logout();
   }
   changeLanguage(lang: string) {
-    console.log('Switching to:', lang);
+    this.translate.use(lang); // <-- switch language
   }
   toggleSidenav(): void {
     this.mainService.toggleSidenav(); // Use the service to toggle the state
   }
-} 
+}

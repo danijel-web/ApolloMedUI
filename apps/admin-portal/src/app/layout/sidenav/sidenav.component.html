@@ -6,7 +6,7 @@
         <a mat-list-item (click)="toggleExpand(item.label)" class="nav-item">
           <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
           <div class="nav-label-wrapper">
-            <span class="label-text">{{ item.label }}</span>
+            <span class="label-text">{{ item.label | translate }}</span>
             <mat-icon class="dropdown-icon">
               {{ expandedItem() === item.label ? 'expand_less' : 'expand_more' }}
             </mat-icon>
@@ -16,7 +16,7 @@
         <div *ngIf="expandedItem() === item.label" class="ml-4">
           <a mat-list-item class="sidechildicon" *ngFor="let child of item.children" [routerLink]="child.routes">
             <mat-icon matListItemIcon>{{ child.icon }}</mat-icon>
-            <span matListItemTitle>{{ child.label }}</span>
+            <span matListItemTitle>{{ child.label | translate }}</span>
           </a>
         </div>
       </ng-container>
@@ -25,7 +25,7 @@
         <a mat-list-item [routerLink]="item.routes" class="nav-item">
           <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
           <div class="nav-label-wrapper">
-            <span class="label-text">{{ item.label }}</span>
+            <span class="label-text">{{ item.label | translate }}</span>
           </div>
         </a>
       </ng-template>
