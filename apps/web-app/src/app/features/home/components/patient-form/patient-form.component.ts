@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
 import { PatientVisit } from '@shared/models/PatientVisit.model';
-
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
 import { AppInputComponent } from 'apps/web-app/src/app/shared/components/app-input/app-input.component';
@@ -29,6 +28,7 @@ export class PatientFormComponent {
   visitReasonValue: string = '';
   doctorValue: string = 'Tuomas Veikko Kerola';
   visitDateValue: string = '';
+  loading: boolean = false;
 
   // Validation states
   isFullNameValid: boolean = true;
@@ -46,7 +46,7 @@ export class PatientFormComponent {
       fullName: ['', Validators.required],
       birthDate: [''],
       patientId: [''],
-      eventType: ['', Validators.required],
+      eventType: [''],
       visitReason: ['', Validators.required],
       status: ['Draft'],
       doctor: [{ value: 'Tuomas Veikko Kerola', disabled: true }],
@@ -91,13 +91,15 @@ export class PatientFormComponent {
   }
 
   onVisitDateChange(val: string) {
-      console.log("Check Val", val);
+    console.log("Check Val", val);
     this.visitDateValue = val;
     this.visitForm.patchValue({ visitDate: val });
   }
 
   submitForm(): void {
     if (this.visitForm.valid && this.isFullNameValid && this.isPatientIdValid) {
+      this.loading = true;
+
       const formData = this.visitForm.getRawValue();
       console.log("Form Data ", formData);
       const payload: PatientVisit = {
@@ -117,6 +119,9 @@ export class PatientFormComponent {
         error: (err) => {
           this.toastr.error('Failed to submit form');
           console.error('Submission failed', err);
+        },
+        complete: () => {
+          this.loading = false;
         }
       });
     } else {

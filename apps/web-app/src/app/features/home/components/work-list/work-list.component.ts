@@ -31,12 +31,17 @@ export class WorkListComponent implements OnInit {
     this.worklistDisplayDate = targetDate;
     this.patientService.getWorkList(this.worklistDisplayDate.toUTCString()).subscribe({
       next: (res) => {
-        this.workList = res.data;
+        this.workList = res.data.map(item => ({
+          ...item,
+          currentNoteIndex: 0,
+          showNotes: false
+        }));
       },
       error: (err) => {
         console.error('Failed to load work list', err);
       }
     });
+
   }
 
   // Section for note's
@@ -53,6 +58,8 @@ export class WorkListComponent implements OnInit {
     this.notesDrawerVisible = false;
   }
 
+  // Calendar Section
+
   openCalendar() {
     const today = new Date().toISOString();
     this.patientService.getMonthlyVisitEvents(today).subscribe(res => {
@@ -62,6 +69,5 @@ export class WorkListComponent implements OnInit {
       });
     });
   }
-
 
 }
