@@ -1,7 +1,6 @@
 export interface AppointmentNote {
   comment: string;
   createdDate: string;
-  createdBy: string;
 }
 
 export interface WorkListItem {
@@ -12,4 +11,5 @@ export interface WorkListItem {
   notes?: AppointmentNote[];
   currentNoteIndex?: number;
   showNotes?: boolean;
+  appointmentId: string;
 }

@@ -9,7 +9,13 @@
                 <mat-icon>arrow_back</mat-icon>
                 <span>Notes</span>
             </div>
-            <button class="text-sm text-blue-600 hover:underline">Attach to Patient</button>
+            <button class="text-sm text-blue-600 hover:underline hover:cursor-pointer" (click)="saveNote()"
+                [disabled]="loading">
+                <ng-container *ngIf="!loading; else loadingTpl">Add Note</ng-container>
+            </button>
+            <ng-template #loadingTpl>
+                <mat-spinner diameter="20"></mat-spinner>
+            </ng-template>
         </div>
 
         <!-- Body -->

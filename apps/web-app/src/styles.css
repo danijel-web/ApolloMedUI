@@ -319,3 +319,13 @@ body {
 .note-button {
   cursor: pointer;
 }
+
+::ng-deep .mat-snack-bar-container.bg-green-600 {
+  background-color: #16a34a !important;
+  color: white !important;
+}
+
+::ng-deep .mat-snack-bar-container.bg-red-600 {
+  background-color: #dc2626 !important;
+  color: white !important;
+}

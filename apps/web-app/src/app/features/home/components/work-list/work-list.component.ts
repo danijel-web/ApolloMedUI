@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
-import { WorkListItem } from '@shared/models/WorkListItem.model';
+import { AppointmentNote, WorkListItem } from '@shared/models/WorkListItem.model';
 import { CalendarDialogComponent } from '../calendar-dialog/calendar-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { NotesDrawerComponent } from '../notes-drawer/notes-drawer.component'
@@ -57,6 +57,23 @@ export class WorkListComponent implements OnInit {
   closeNotesDrawer() {
     this.notesDrawerVisible = false;
   }
+
+  onNoteAdded(comment: string) {
+    if (this.selectedPatient) {
+      if (!this.selectedPatient.notes) {
+        this.selectedPatient.notes = [];
+      }
+
+      const newNote: AppointmentNote = {
+        comment,
+        createdDate: new Date().toISOString(),
+      };
+
+      this.selectedPatient.notes.push(newNote);
+      this.selectedPatient.showNotes = true;
+    }
+  }
+
 
   // Calendar Section
 
