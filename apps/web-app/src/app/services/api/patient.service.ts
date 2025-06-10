@@ -35,4 +35,13 @@ export class PatientService {
     );
   }
 
+  // Note's Drawer
+
+  addNoteToAppointment(appointmentId: string, comment: string) {
+    const url = `${this.apiUrl}/Appointment/add-notes`;
+    return this.http.post<ApiResponse<any>>(url, {
+      appointmentId,
+      comment
+    });
+  }
 }
