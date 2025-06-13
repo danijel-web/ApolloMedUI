@@ -329,3 +329,8 @@ body {
   background-color: #dc2626 !important;
   color: white !important;
 }
+::ng-deep .cal-month-view .cal-header .cal-cell {
+  min-width: 130px;
+  white-space: nowrap;
+  text-align: center;
+}

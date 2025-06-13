@@ -38,7 +38,9 @@
             class="bg-[#007bff] hover:bg-[#0056b3] text-white text-xs px-2.5 py-1 rounded-full font-medium transition">
             {{ item.type === 'Remote Appointment' ? ('START_REMOTE' | translate) : ('START_VISIT' | translate) }}
           </button>
-          <button class="border border-[#e2e8f0] px-2.5 py-1 text-xs rounded-full font-medium">
+          <button class="border border-[#e2e8f0] px-2.5 py-1 text-xs rounded-full font-medium
+               transition-all duration-300 ease-in-out
+               hover:bg-[#007bff] hover:text-white hover:shadow-md hover:scale-105 cursor-pointer" (click)="viewPatient(item)">
             {{ 'OPEN_PATIENT' | translate }}
           </button>
           <button class="border border-[#e2e8f0] px-2.5 py-1 text-xs rounded-full font-medium">
@@ -79,12 +81,7 @@
 </div>
 
 <!-- Notes Drawer -->
-<app-notes-drawer
-  *ngIf="notesDrawerVisible"
-  [visible]="notesDrawerVisible"
-  [patientName]="selectedPatient?.fullName"
-  [patientId]="selectedPatient?.identifier"
-  [appointmentId]="selectedPatient?.appointmentId"
-  (close)="closeNotesDrawer()"
-  (noteAdded)="onNoteAdded($event)">
+<app-notes-drawer *ngIf="notesDrawerVisible" [visible]="notesDrawerVisible" [patientName]="selectedPatient?.fullName"
+  [patientId]="selectedPatient?.identifier" [appointmentId]="selectedPatient?.appointmentId"
+  (close)="closeNotesDrawer()" (noteAdded)="onNoteAdded($event)">
 </app-notes-drawer>

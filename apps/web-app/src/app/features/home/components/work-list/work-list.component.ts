@@ -6,6 +6,7 @@ import { AppointmentNote, WorkListItem } from '@shared/models/WorkListItem.model
 import { CalendarDialogComponent } from '../calendar-dialog/calendar-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { NotesDrawerComponent } from '../notes-drawer/notes-drawer.component'
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-work-list',
@@ -17,7 +18,7 @@ export class WorkListComponent implements OnInit {
   workList: WorkListItem[] = [];
   worklistDisplayDate = new Date();
 
-  constructor(private patientService: PatientService, private dialog: MatDialog) { }
+  constructor(private patientService: PatientService, private dialog: MatDialog, private router: Router) { }
 
   ngOnInit(): void {
     this.loadWorkList();
@@ -82,9 +83,13 @@ export class WorkListComponent implements OnInit {
     this.patientService.getMonthlyVisitEvents(today).subscribe(res => {
       this.dialog.open(CalendarDialogComponent, {
         data: { appointments: res.data },
-        width: '800px',
+        width: '950px',
       });
     });
+  }
+
+  viewPatient(item: WorkListItem) {
+    this.router.navigate(['/patient-brief', item.identifier]);
   }
 
 }
