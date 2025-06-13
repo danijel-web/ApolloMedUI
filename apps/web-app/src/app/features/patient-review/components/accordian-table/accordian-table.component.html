@@ -30,25 +30,25 @@
 					<div
 						class="lg:px-3 md:px-2 px-1 py-4 border-l-[1px] border-b-[1px] border-t-[1px] border-[#DFDFDF] rounded-tl-lg"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : 'rounded-bl-lg'">
-						<p class="w-full pr-1 truncate border-r-[1px] border-[#DFDFDF]">{{ row.doctor }}</p>
+						<p class="w-full pr-1 truncate border-r-[1px] border-[#DFDFDF] min-h-6">{{ row.doctor }}</p>
 					</div>
 				</td>
 				<td class="hidden md:table-cell">
 					<div class="lg:px-3 md:px-2 px-1 py-4 border-b-[1px] border-t-[1px] border-[#DFDFDF]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : ''">
-						<p class="w-full pr-1 truncate border-r-[1px] border-[#DFDFDF]">{{ row.eventType }}</p>
+						<p class="w-full pr-1 truncate border-r-[1px] border-[#DFDFDF] min-h-6">{{ row.eventType }}</p>
 					</div>
 				</td>
 				<td class="hidden lg:table-cell">
 					<div class="lg:px-3 md:px-2 px-1 py-4 h-full border-b-[1px] border-t-[1px] border-[#DFDFDF]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : ''">
-						<p class="w-full h-full pr-1 truncate border-r-[1px] border-[#DFDFDF]">{{ row.doctorDepartment }}</p>
+						<p class="w-full h-full pr-1 truncate border-r-[1px] border-[#DFDFDF] min-h-6">{{ row.doctorDepartment }}</p>
 					</div>
 				</td>
 				<td>
 					<div class="lg:px-3 md:px-2 px-1 py-4 border-b-[1px] border-t-[1px] border-[#DFDFDF]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : ''">
-						<p class="w-full pr-1 truncate">{{ row.appointmentDateTime }}</p>
+						<p class="w-full pr-1 truncate min-h-6">{{ row.appointmentDateTime }}</p>
 					</div>
 				</td>
 				<td>

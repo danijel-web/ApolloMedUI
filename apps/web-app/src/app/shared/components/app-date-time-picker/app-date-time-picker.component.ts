@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
 import { MatDatepicker, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -14,8 +14,9 @@ import { MatTimepickerModule, MatTimepicker } from '@angular/material/timepicker
     templateUrl: './app-date-time-picker.component.html',
     styleUrls: ['./app-date-time-picker.component.css']
 })
-export class AppDateTimePickerComponent {
+export class AppDateTimePickerComponent implements OnChanges {
     @Input() value: string = '';
+    @Input() disabled: boolean = false;
     @Output() valueChange = new EventEmitter<string>();
     formControl: FormControl<Date | null>;
 
@@ -23,7 +24,34 @@ export class AppDateTimePickerComponent {
     @ViewChild('timePicker') timePicker!: MatTimepicker<Date>;
     dateString: string = '';
     timeString: string = '';
-    dateTime: Date;
+    dateTime: Date = new Date();
+
+    ngOnChanges(changes: SimpleChanges) {
+        if (changes['value'] && changes['value'].currentValue) {
+            console.log('Value changed in date-time picker:', changes['value'].currentValue);
+            this.initializeDateTime(changes['value'].currentValue);
+        }
+    }
+
+    private initializeDateTime(value: string) {
+        try {
+            const date = new Date(value);
+            if (!isNaN(date.getTime())) {
+                this.dateTime = date;
+                const mm = String(date.getMonth() + 1).padStart(2, '0');
+                const dd = String(date.getDate()).padStart(2, '0');
+                const yyyy = date.getFullYear();
+                const hh = String(date.getHours()).padStart(2, '0');
+                const min = String(date.getMinutes()).padStart(2, '0');
+                
+                this.dateString = `${mm}/${dd}/${yyyy}`;
+                this.timeString = `${hh}:${min}`;
+                console.log('Initialized date:', this.dateString, 'time:', this.timeString);
+            }
+        } catch (error) {
+            console.error('Error initializing date time:', error);
+        }
+    }
 
     // Keep stringValue in sync with value input
     get stringDateValue(): string {
@@ -35,6 +63,7 @@ export class AppDateTimePickerComponent {
     }
 
     onValueChange(val: any) {
+        console.log("dateTime:", val);
         const date = new Date(val);
         // if (isNaN(date.getTime())) return ''; // Invalid date
 

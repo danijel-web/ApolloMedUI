@@ -79,6 +79,7 @@
     "ENTER_EVENT_TYPE": "Enter event type",
     "ADDITIONAL_NOTES": "Additional Notes",
     "CREATE_EVENT": "Create Event",
+    "CONTINUE": "Continue",
     "CLOSE": "Close",
     "LOADING_PATIENTS": "Loading patients...",
     "NO_PATIENTS_FOUND": "No patients found",

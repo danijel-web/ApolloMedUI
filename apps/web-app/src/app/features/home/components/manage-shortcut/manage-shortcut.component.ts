@@ -1,0 +1,54 @@
+import { Component, Inject, EventEmitter, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { FormsModule } from '@angular/forms';
+import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
+
+interface Action {
+  icon: string;
+  destination: string;
+  isActive: boolean;
+  name: string;
+}
+
+@Component({
+  selector: 'app-manage-shortcut',
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatDialogModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule,
+    MatCardModule,
+    MatCheckboxModule,
+    FormsModule
+  ],
+  templateUrl: './manage-shortcut.component.html',
+  styleUrls: ['./manage-shortcut.component.css']
+})
+export class ManageShortcutComponent {
+  static readonly PANEL_CLASS = 'create-shortcut-dialog';
+  
+  @Output() actionsChange = new EventEmitter<Action[]>();
+  actions: Action[];
+
+  constructor(
+    public dialogRef: MatDialogRef<ManageShortcutComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: { actions: Action[] }
+  ) {
+    this.actions = [...data.actions];
+  }
+
+  onCheckboxChange(index: number, checked: boolean): void {
+    this.actions[index].isActive = checked;
+    this.actionsChange.emit(this.actions);
+  }
+} 

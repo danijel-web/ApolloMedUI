@@ -1,0 +1,42 @@
+import { Component, Inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+
+@Component({
+  selector: 'app-confirm-dialog',
+  standalone: true,
+  imports: [CommonModule, MatDialogModule, MatButtonModule],
+  template: `
+    <div class="p-6 w-full">
+      <h2 class="text-[20px] font-medium text-gray-800 mb-4">Delete Shortcut</h2>
+      <p class="text-gray-600 mb-6">Are you sure you want to delete this shortcut?</p>
+      <div class="flex justify-end gap-2">
+        <button mat-raised-button type="button" (click)="onCancel()"
+          class="!bg-[#C6CED9] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#b5bec9]">
+          <p class="py-1">Cancel</p>
+        </button>
+        <button mat-raised-button color="warn" type="button"
+          class="!bg-[#dc3545] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#bb2d3b]"
+          (click)="onConfirm()">
+          <p class="py-1">Delete</p>
+        </button>
+      </div>
+    </div>
+  `,
+  styles: []
+})
+export class ConfirmDialogComponent {
+  constructor(
+    private dialogRef: MatDialogRef<ConfirmDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: { shortcutName: string }
+  ) {}
+
+  onCancel(): void {
+    this.dialogRef.close(false);
+  }
+
+  onConfirm(): void {
+    this.dialogRef.close(true);
+  }
+} 

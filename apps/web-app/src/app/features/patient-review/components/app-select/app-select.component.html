@@ -1,11 +1,11 @@
 <div class="relative w-full" (clickOutside)="closeDropdown()">
-    <button type="button" class="w-full border border-gray-300 rounded px-4 py-2 text-left bg-white focus:outline-none"
+    <button type="button" class="w-full border border-gray-300 rounded px-4 py-2 text-left text-gray-700 bg-white focus:outline-none"
         (click)="toggleDropdown()">
         {{ value || placeholder }}
         <span class="float-right">&#9662;</span>
     </button>
     <ul *ngIf="isOpen"
-        class="absolute z-10 w-full bg-white border border-gray-300 rounded mt-1 shadow-lg max-h-60 overflow-auto">
+        class="absolute z-10 w-full bg-white border border-gray-300 text-gray-600 rounded mt-1 shadow-lg max-h-60 overflow-auto">
         <li *ngFor="let option of options" (click)="select(option)" class="px-4 py-2 hover:bg-blue-100 cursor-pointer"
             [class.bg-blue-50]="option === value">
             {{ option }}

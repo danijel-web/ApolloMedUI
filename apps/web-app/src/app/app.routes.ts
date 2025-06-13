@@ -8,6 +8,7 @@ import { PatientOverviewComponent } from './features/patient-overview/patient-ov
 import { PatientBriefComponent } from './features/patient-brief/patient-brief.component';
 import { PatientReviewComponent } from './features/patient-review/patient-review.component';
 import { PatientCreateAppointmentComponent } from './features/patient-create-appointment/patient-create-appointment.component';
+import { ShortcutComponent } from './features/shortcut/shortcut.component';
 
 export const routes: Routes = [
     {
@@ -45,8 +46,20 @@ export const routes: Routes = [
                 component: PatientReviewComponent,
             },
             {
+                path: 'patient-review/:patientId/:eventId',
+                component: PatientReviewComponent,
+            },
+            {
                 path: 'patient/:patientId/create-appointment',
                 component: PatientCreateAppointmentComponent,
+            },
+            {
+                path: 'patient/create-appointment',
+                component: PatientCreateAppointmentComponent,
+            },
+            {
+                path: 'shortcuts',
+                component: ShortcutComponent,
             }
         ]
     },

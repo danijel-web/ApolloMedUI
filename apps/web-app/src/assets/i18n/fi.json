@@ -79,6 +79,7 @@
   "ENTER_EVENT_TYPE": "Syötä tapahtuman tyyppi",
   "ADDITIONAL_NOTES": "Lisämuistiinpanot",
   "CREATE_EVENT": "Luo tapahtuma",
+  "CONTINUE": "Jatka",
   "CLOSE": "Sulje",
   "LOADING_PATIENTS": "Ladataan potilaita...",
   "NO_PATIENTS_FOUND": "Potilaita ei löytynyt",

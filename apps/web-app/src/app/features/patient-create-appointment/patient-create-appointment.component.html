@@ -1,8 +1,10 @@
 <form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="md:mx-10 mx-5">
   <div class="max-w-2xl mx-auto px-8 py-6 bg-white rounded-xl shadow-md my-6 flex flex-col gap-y-6">
     <!-- Header -->
-    <div class="flex justify-between items-end font-medium text-[14px] text-[#757575] pb-2 border-b-[1px] border-[#DFDFDF]">
-      <div class="flex sm:flex-row flex-col gap-y-1"><span class="font-semibold">{{ doctorInfo?.fullName }}, </span> <span>{{ doctorInfo?.department }} Department</span></div>
+    <div
+      class="flex justify-between items-end font-medium text-[14px] text-[#757575] pb-2 border-b-[1px] border-[#DFDFDF]">
+      <div class="flex sm:flex-row flex-col gap-y-1"><span class="font-semibold">{{ doctorInfo?.fullName }}, </span>
+        <span>{{ doctorInfo?.department }} Department</span></div>
       <div class="flex items-center gap-1">
         <span>29/10/2024 14:49</span>
         <mat-icon class="!text-[16px] !w-4 !h-4 cursor-pointer">edit</mat-icon>
@@ -24,38 +26,43 @@
         <app-input placeholder="DD/MM/YYYY" type="text" name="birthDate" id="birthDate" [value]="birthDateValue"
           (valueChange)="onBirthDateChange($event)" [readonly]="true" [disabled]="true">
         </app-input>
-        <span *ngIf="birthDateError" class="text-red-500 text-sm mt-1">{{ birthDateError }}</span>
       </div>
       <div class="w-full flex flex-col gap-y-2">
         <label class="block text-sm text-gray-700">{{ 'PATIENT_ID' | translate }}:</label>
         <app-input placeholder="123456-789A" type="text" name="patientId" id="patientId"
           [validationPattern]="patientIdPattern" errorMessage="Please enter a valid patient ID (format: 123456-789A)"
           [value]="patientIdValue" (valueChange)="onPatientIdChange($event)"
-          (validationChange)="onPatientIdValidation($event)" [readonly]="true" [disabled]="true">
+          (validationChange)="onPatientIdValidation($event)" [readonly]="isPatientIdSet" [disabled]="isPatientIdSet">
         </app-input>
-        <span *ngIf="patientIdError" class="text-red-500 text-sm mt-1">{{ patientIdError }}</span>
       </div>
     </div>
 
     <div class="w-full flex flex-col gap-y-2">
+      <label class="block text-sm text-gray-700">Select appointment</label>
+      <app-select [options]="previousAppointments" [placeholder]="'Select appointment'"
+        [value]="selectedAppointment" (valueChange)="onAppointmentSelect($event)">
+      </app-select>
+    </div>
+
+    <div class="w-full flex flex-col gap-y-2">
       <label class="block text-sm text-gray-700">{{ 'EVENT_TYPE' | translate }}:</label>
-      <app-input [placeholder]="'ENTER_EVENT_TYPE' | translate" type="text" name="eventType" id="eventType" [value]="eventTypeValue"
-        (valueChange)="onEventTypeChange($event)" [readonly]="false" [disabled]="false">
+      <app-input [placeholder]="'ENTER_EVENT_TYPE' | translate" type="text" name="eventType" id="eventType"
+        [value]="eventTypeValue" (valueChange)="onEventTypeChange($event)" 
+        [readonly]="isEventTypeDisabled" [disabled]="isEventTypeDisabled">
       </app-input>
-      <span *ngIf="eventTypeError" class="text-red-500 text-sm mt-1">{{ eventTypeError }}</span>
     </div>
 
     <div class="w-full flex flex-col gap-y-2">
       <label class="block text-sm text-gray-700">{{ 'VISIT_REASON' | translate }}:</label>
       <app-input [placeholder]="'ENTER_VISIT_REASON' | translate" type="text" name="visitReason" id="visitReason"
-        [value]="visitReasonValue" (valueChange)="onVisitReasonChange($event)" [readonly]="false" [disabled]="false">
+        [value]="visitReasonValue" (valueChange)="onVisitReasonChange($event)" 
+        [readonly]="isVisitReasonDisabled" [disabled]="isVisitReasonDisabled">
       </app-input>
-      <span *ngIf="visitReasonError" class="text-red-500 text-sm mt-1">{{ visitReasonError }}</span>
     </div>
 
     <div>
       <label class="block text-sm text-gray-700">{{ 'STATUS' | translate }}:</label>
-      <mat-radio-group formControlName="status" class="flex sm:gap-4 gap-x-1">
+      <mat-radio-group formControlName="status" class="flex sm:gap-4 gap-x-1" [disabled]="isEventTypeDisabled">
         <mat-radio-button value="Draft">{{ 'DRAFT' | translate }}</mat-radio-button>
         <mat-radio-button value="Completed">{{ 'COMPLETED' | translate }}</mat-radio-button>
         <mat-radio-button value="Approved">{{ 'APPROVED' | translate }}</mat-radio-button>
@@ -64,14 +71,15 @@
 
     <div class="w-full flex flex-col gap-y-2">
       <label class="block text-sm text-gray-700">{{ 'DOCTOR' | translate }}:</label>
-      <app-input [placeholder]="'DOCTOR_NAME' | translate" type="text" name="doctor" id="doctor" [value]="doctorInfo?.fullName" [readonly]="true"
-        [disabled]="true">
+      <app-input [placeholder]="'DOCTOR_NAME' | translate" type="text" name="doctor" id="doctor"
+        [value]="doctorInfo?.fullName" [readonly]="true" [disabled]="true">
       </app-input>
     </div>
 
     <div>
       <label class="block text-sm text-gray-700 mb-2">{{ 'APPOINTMENT_DATE_TIME' | translate }}:</label>
-      <app-date-time-picker [value]="visitDateValue" (valueChange)="onVisitDateChange($event)">
+      <app-date-time-picker [value]="visitDateValue" (valueChange)="onVisitDateChange($event)"
+        [disabled]="isVisitDateDisabled">
       </app-date-time-picker>
       <span *ngIf="visitDateError" class="text-red-500 text-sm mt-1">{{ visitDateError }}</span>
     </div>
@@ -81,8 +89,8 @@
       <div class="relative">
         <textarea matInput rows="3"
           class="w-full pl-2 py-2 pr-6 rounded-sm shadow-sm placeholder-[#717680] border border-[#E2E5E9] focus:border-gray-400 focus:ring-2 focus:ring-gray-100 bg-white text-[#464646] outline-none transition text-[15px]"
-          [(ngModel)]="noteValue"
-          [ngModelOptions]="{standalone: true}">
+          [(ngModel)]="noteValue" [ngModelOptions]="{standalone: true}"
+          [readonly]="isNoteDisabled" [disabled]="isNoteDisabled">
         </textarea>
         <mat-icon
           class="!text-gray-400 hover:!text-gray-600 cursor-pointer absolute right-2 top-1/2 -translate-y-1/2">mic</mat-icon>
@@ -92,10 +100,9 @@
     <div class="flex justify-end gap-3">
       <button mat-raised-button color="primary" type="button"
         class="!bg-[#0880EA] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#0769c5]"
-        [disabled]="!isFormValid()"
-        [ngClass]="{'opacity-50 cursor-not-allowed': !isFormValid()}"
+        [disabled]="!isFormValid()" [ngClass]="{'opacity-50 cursor-not-allowed': !isFormValid()}"
         (click)="submitForm()">
-        <p class="py-1">{{ 'CREATE_EVENT' | translate }}</p>
+        <p class="py-1">{{ (selectedAppointment && selectedAppointment !== 'Create new' ? 'CONTINUE' : 'CREATE_EVENT') | translate }}</p>
       </button>
       <button mat-raised-button type="button" (click)="closeForm()"
         class="!bg-[#C6CED9] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#b5bec9]">

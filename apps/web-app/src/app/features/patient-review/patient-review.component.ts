@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -48,6 +48,7 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class PatientReviewComponent implements OnInit {
   patientId: string | null = null;
+  eventId: string | null = null;
   patient: PatientDto | null = null;
   isLoading: boolean = false;
   error: string | null = null;
@@ -131,11 +132,13 @@ export class PatientReviewComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private patientService: PatientService
+    private patientService: PatientService,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
     this.patientId = this.route.snapshot.paramMap.get('patientId');
+    this.eventId = this.route.snapshot.paramMap.get('eventId');
     if (this.patientId) {
       this.loadPatientData();
     } else {
@@ -220,5 +223,12 @@ export class PatientReviewComponent implements OnInit {
 
   closeSidebar() {
     this.isSidebarOpen = false;
+  }
+
+  navigateToPatient() {
+    if (this.patientId) {
+      console.log('Navigating to patient:', this.patientId);
+      this.router.navigate(['/patient-review', this.patientId]);
+    }
   }
 } 
