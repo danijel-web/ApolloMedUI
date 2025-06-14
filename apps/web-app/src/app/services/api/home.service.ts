@@ -10,7 +10,7 @@ import { Speciality } from '@shared/models/speciality.model';
   providedIn: 'root'
 })
 export class HomeService {
-  private http = inject(HttpClient); 
+  private http = inject(HttpClient);
   private apiUrl = environment.apiBaseUrl || '';
 
   constructor() {
@@ -36,5 +36,8 @@ export class HomeService {
     return this.http.get<ApiResponse<Speciality[]>>(url);
   }
 
-  
+  getCurrentUser(): Observable<{ userId: string, userName: string }> {
+    return this.http.get<{ userId: string, userName: string }>(`${this.apiUrl}/UserNotes/currentUser`);
+  }
+
 }

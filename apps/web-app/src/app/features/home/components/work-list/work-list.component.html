@@ -38,9 +38,9 @@
             class="bg-[#007bff] hover:bg-[#0056b3] text-white text-xs px-2.5 py-1 rounded-full font-medium transition">
             {{ item.type === 'Remote Appointment' ? ('START_REMOTE' | translate) : ('START_VISIT' | translate) }}
           </button>
-          <button class="border border-[#e2e8f0] px-2.5 py-1 text-xs rounded-full font-medium
-               transition-all duration-300 ease-in-out
-               hover:bg-[#007bff] hover:text-white hover:shadow-md hover:scale-105 cursor-pointer" (click)="viewPatient(item)">
+          <button
+            class="border border-[#e2e8f0] px-2.5 py-1 text-xs rounded-full font-medium transition-all duration-300 ease-in-out hover:bg-[#007bff] hover:text-white hover:shadow-md hover:scale-105 cursor-pointer"
+            (click)="viewPatient(item)">
             {{ 'OPEN_PATIENT' | translate }}
           </button>
           <button class="border border-[#e2e8f0] px-2.5 py-1 text-xs rounded-full font-medium">
@@ -85,3 +85,52 @@
   [patientId]="selectedPatient?.identifier" [appointmentId]="selectedPatient?.appointmentId"
   (close)="closeNotesDrawer()" (noteAdded)="onNoteAdded($event)">
 </app-notes-drawer>
+
+<!-- USER NOTES SECTION -->
+<div class="border-t border-[#e2e8f0] bg-white px-4 py-3 mt-4 rounded-b-xl">
+
+  <!-- HEADER with Download All / Delete All -->
+  <div class="flex justify-between items-center mb-4">
+    <h3 class="font-semibold text-sm">Muistiinpanot</h3>
+
+    <div class="flex items-center gap-2">
+      <button mat-icon-button matTooltip="Download all" class="rounded-lg bg-[#e2e8f0]">
+        <mat-icon class="text-gray-700 text-sm">download</mat-icon>
+      </button>
+      <button mat-icon-button matTooltip="Delete all" class="rounded-lg bg-[#e2e8f0]">
+        <mat-icon class="text-gray-700 text-sm">delete</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- DOCTOR NOTES BLOCK -->
+  <div class="flex items-center gap-3 flex-wrap">
+
+    <!-- Add Note Button -->
+    <button class="flex justify-center items-center w-16 h-16 rounded-lg bg-[#e2e8f0] hover:bg-[#d1d5db] cursor-pointer"
+      (click)="openDoctorNotesDrawer()">
+      <mat-icon class="text-3xl text-gray-700">add</mat-icon>
+    </button>
+
+    <!-- Existing Notes -->
+    <ng-container *ngIf="userNotes.length > 0; else noNotes">
+      <div *ngFor="let item of userNotes" class="flex items-center gap-3">
+        <div class="flex justify-center items-center w-16 h-16 rounded-lg border border-[#d1d5db] bg-white">
+          <span class="text-xs text-gray-700 truncate" [matTooltip]="item.note">{{ item.note }}</span>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Empty state -->
+    <ng-template #noNotes>
+      <div class="text-gray-400 text-sm">Ei muistiinpanoja</div>
+    </ng-template>
+
+  </div>
+
+</div>
+
+<!-- Doctor Notes Drawer -->
+<app-doctor-notes-drawer *ngIf="doctorNotesDrawerVisible" [visible]="doctorNotesDrawerVisible" [userId]="selectedUserId"
+  (close)="closeDoctorNotesDrawer()" (noteAdded)="onDoctorNoteAdded($event)">
+</app-doctor-notes-drawer>

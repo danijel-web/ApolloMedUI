@@ -7,21 +7,54 @@ import { CalendarDialogComponent } from '../calendar-dialog/calendar-dialog.comp
 import { MatDialog } from '@angular/material/dialog';
 import { NotesDrawerComponent } from '../notes-drawer/notes-drawer.component'
 import { Router } from '@angular/router';
+import { DoctorNotesDrawerComponent } from '../doctor-notes-drawer/doctor-notes-drawer.component';
+import { UserNote } from 'apps/web-app/src/app/services/api/user-notes.service';
+import { UserNotesService } from 'apps/web-app/src/app/services/api/user-notes.service';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
+
 
 @Component({
   selector: 'app-work-list',
   standalone: true,
-  imports: [TranslateModule, SharedUiModule, NotesDrawerComponent],
+  imports: [TranslateModule, SharedUiModule, NotesDrawerComponent, DoctorNotesDrawerComponent, MatTooltipModule],
   templateUrl: './work-list.component.html'
 })
 export class WorkListComponent implements OnInit {
   workList: WorkListItem[] = [];
   worklistDisplayDate = new Date();
 
-  constructor(private patientService: PatientService, private dialog: MatDialog, private router: Router) { }
+  userNotes: UserNote[] = [];
+  selectedUserId: string = '';
+
+  constructor(private patientService: PatientService, private dialog: MatDialog, private router: Router, private userNotesService: UserNotesService, private homeService: HomeService) { }
 
   ngOnInit(): void {
+
     this.loadWorkList();
+    this.homeService.getCurrentUser().subscribe(user => {
+      this.selectedUserId = user.userId;
+      this.loadDoctorNotes(user.userId);
+    });
+  }
+
+  loadDoctorNotes(userId: string) {
+    this.userNotesService.getUserNotes(userId).subscribe({
+      next: (res) => {
+        console.log('Doctor notes loaded:', res);
+        this.userNotes = res
+          .filter(item => item.note && item.note.trim().length > 0)
+          .map(item => ({
+            id: item.id,
+            userId: item.userId,
+            note: item.note,
+            createdDate: item.createdDate || ''
+          }));
+      },
+      error: (err) => {
+        console.error('Failed to load doctor notes', err);
+      }
+    });
   }
 
   loadWorkList(offset: number = 0) {
@@ -49,6 +82,7 @@ export class WorkListComponent implements OnInit {
 
   selectedPatient: WorkListItem | null = null;
   notesDrawerVisible = false;
+  doctorNotesDrawerVisible = false;;
 
   openNotes(item: WorkListItem) {
     this.selectedPatient = item;
@@ -90,6 +124,26 @@ export class WorkListComponent implements OnInit {
 
   viewPatient(item: WorkListItem) {
     this.router.navigate(['/patient-brief', item.identifier]);
+  }
+
+  // Doctor Notes Section
+
+  openDoctorNotesDrawer() {
+    this.doctorNotesDrawerVisible = true;
+  }
+
+  closeDoctorNotesDrawer() {
+    this.doctorNotesDrawerVisible = false;
+  }
+
+  onDoctorNoteAdded(note: string) {
+    const newNote: UserNote = {
+      note,
+      createdDate: new Date().toISOString(),
+    };
+
+    this.userNotes.unshift(newNote);
+    this.doctorNotesDrawerVisible = false;
   }
 
 }
