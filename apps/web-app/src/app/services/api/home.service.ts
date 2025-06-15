@@ -10,7 +10,7 @@ import { Speciality } from '@shared/models/speciality.model';
   providedIn: 'root'
 })
 export class HomeService {
-  private http = inject(HttpClient); 
+  private http = inject(HttpClient);
   private apiUrl = environment.apiBaseUrl || '';
 
   constructor() {
@@ -19,22 +19,18 @@ export class HomeService {
     }
   }
 
-  /**
-   * Gets the welcome message from the /Home endpoint.
-   */
   getWelcomeMessage(): Observable<ApiResponse<string>> {
     const url = `${this.apiUrl}/Home`; // Changed '/home' to '/Home'
     return this.http.get<ApiResponse<string>>(url);
   }
 
-  /**
-   * Gets the list of specialities from the /speciality endpoint.
-   * Assumes the backend returns an array or collection within ApiResponse.data.
-   */
   getSpecialities(): Observable<ApiResponse<Speciality[]>> { // Use Speciality[] directly
     const url = `${this.apiUrl}/speciality`; // This endpoint path seems correct based on HomeController
     return this.http.get<ApiResponse<Speciality[]>>(url);
   }
 
-  
+  getCurrentUser(): Observable<{ userId: string, userName: string }> {
+    return this.http.get<{ userId: string, userName: string }>(`${this.apiUrl}/UserNotes/current-user`);
+  }
+
 }
