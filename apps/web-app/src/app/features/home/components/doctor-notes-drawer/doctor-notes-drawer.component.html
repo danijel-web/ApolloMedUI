@@ -10,7 +10,9 @@
             </div>
             <button class="text-sm text-blue-600 hover:underline hover:cursor-pointer" (click)="saveNote()"
                 [disabled]="loading">
-                <ng-container *ngIf="!loading; else loadingTpl">Add Note</ng-container>
+                <ng-container *ngIf="!loading; else loadingTpl">
+                    {{ isEditMode ? 'Update Note' : 'Add Note' }}
+                </ng-container>
             </button>
             <ng-template #loadingTpl>
                 <mat-spinner diameter="20"></mat-spinner>

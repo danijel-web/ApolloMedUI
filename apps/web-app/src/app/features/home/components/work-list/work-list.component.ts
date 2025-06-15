@@ -5,14 +5,13 @@ import { PatientService } from 'apps/web-app/src/app/services/api/patient.servic
 import { AppointmentNote, WorkListItem } from '@shared/models/WorkListItem.model';
 import { CalendarDialogComponent } from '../calendar-dialog/calendar-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
-import { NotesDrawerComponent } from '../notes-drawer/notes-drawer.component'
+import { NotesDrawerComponent } from '../notes-drawer/notes-drawer.component';
 import { Router } from '@angular/router';
 import { DoctorNotesDrawerComponent } from '../doctor-notes-drawer/doctor-notes-drawer.component';
 import { UserNote } from 'apps/web-app/src/app/services/api/user-notes.service';
 import { UserNotesService } from 'apps/web-app/src/app/services/api/user-notes.service';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
-
 
 @Component({
   selector: 'app-work-list',
@@ -27,10 +26,15 @@ export class WorkListComponent implements OnInit {
   userNotes: UserNote[] = [];
   selectedUserId: string = '';
 
-  constructor(private patientService: PatientService, private dialog: MatDialog, private router: Router, private userNotesService: UserNotesService, private homeService: HomeService) { }
+  constructor(
+    private patientService: PatientService,
+    private dialog: MatDialog,
+    private router: Router,
+    private userNotesService: UserNotesService,
+    private homeService: HomeService
+  ) { }
 
   ngOnInit(): void {
-
     this.loadWorkList();
     this.homeService.getCurrentUser().subscribe(user => {
       this.selectedUserId = user.userId;
@@ -58,7 +62,6 @@ export class WorkListComponent implements OnInit {
   }
 
   loadWorkList(offset: number = 0) {
-
     const targetDate = new Date();
     targetDate.toUTCString();
     targetDate.setDate(targetDate.getDate() + offset);
@@ -75,14 +78,12 @@ export class WorkListComponent implements OnInit {
         console.error('Failed to load work list', err);
       }
     });
-
   }
 
-  // Section for note's
+  // Patient Notes Drawer Section
 
   selectedPatient: WorkListItem | null = null;
   notesDrawerVisible = false;
-  doctorNotesDrawerVisible = false;;
 
   openNotes(item: WorkListItem) {
     this.selectedPatient = item;
@@ -109,7 +110,6 @@ export class WorkListComponent implements OnInit {
     }
   }
 
-
   // Calendar Section
 
   openCalendar() {
@@ -126,9 +126,18 @@ export class WorkListComponent implements OnInit {
     this.router.navigate(['/patient-brief', item.identifier]);
   }
 
-  // Doctor Notes Section
+  // Doctor Notes Drawer Section
+
+  doctorNotesDrawerVisible = false;
+  editingNote: UserNote | null = null;
 
   openDoctorNotesDrawer() {
+    this.editingNote = null;
+    this.doctorNotesDrawerVisible = true;
+  }
+
+  editDoctorNote(note: UserNote) {
+    this.editingNote = note;
     this.doctorNotesDrawerVisible = true;
   }
 
@@ -136,14 +145,16 @@ export class WorkListComponent implements OnInit {
     this.doctorNotesDrawerVisible = false;
   }
 
-  onDoctorNoteAdded(note: string) {
-    const newNote: UserNote = {
-      note,
-      createdDate: new Date().toISOString(),
-    };
-
-    this.userNotes.unshift(newNote);
+  onDoctorNoteAdded(note: UserNote) {
+    this.userNotes.unshift(note);
     this.doctorNotesDrawerVisible = false;
   }
 
+  onDoctorNoteEdited(updatedNote: UserNote) {
+    const index = this.userNotes.findIndex(n => n.id === updatedNote.id);
+    if (index !== -1) {
+      this.userNotes[index] = updatedNote;
+    }
+    this.doctorNotesDrawerVisible = false;
+  }
 }

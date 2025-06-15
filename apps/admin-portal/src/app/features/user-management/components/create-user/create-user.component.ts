@@ -38,9 +38,7 @@ export class CreateUserComponent {
   ) {}
 
   ngOnInit(): void {
-
     this.roles=this.roleManagement.getSystemRoles();
-   debugger
   }
 
   createUser(): void {

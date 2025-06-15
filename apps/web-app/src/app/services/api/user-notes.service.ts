@@ -16,7 +16,7 @@ export interface UserNote {
   providedIn: 'root'
 })
 export class UserNotesService {
-  
+
   private apiUrl = environment.apiBaseUrl || '';
 
   constructor(private http: HttpClient) { }
@@ -25,13 +25,13 @@ export class UserNotesService {
     return this.http.get<UserNote[]>(`${this.apiUrl}/UserNotes/list/${userId}`);
   }
 
- addNote(note: { userId: string, comment: string }): Observable<any> {
-  const payload = {
-    userId: note.userId,
-    note: note.comment
-  };
-  return this.http.post(`${this.apiUrl}/UserNotes/add`, payload);
-}
+  addNote(note: { userId: string, comment: string }): Observable<any> {
+    const payload = {
+      userId: note.userId,
+      note: note.comment
+    };
+    return this.http.post(`${this.apiUrl}/UserNotes/add`, payload);
+  }
 
 
   deleteNote(id: number): Observable<any> {
@@ -39,6 +39,11 @@ export class UserNotesService {
   }
 
   editNote(note: { id: number, comment: string }): Observable<any> {
-    return this.http.put(`${this.apiUrl}/UserNotes/edit`, note);
+    const payload = {
+      id: note.id,
+      note: note.comment
+    };
+    return this.http.put(`${this.apiUrl}/UserNotes/edit`, payload);
   }
+
 }

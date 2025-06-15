@@ -116,7 +116,7 @@
     <ng-container *ngIf="userNotes.length > 0; else noNotes">
       <div *ngFor="let item of userNotes" class="flex items-center gap-3">
         <div class="flex justify-center items-center w-16 h-16 rounded-lg border border-[#d1d5db] bg-white">
-          <span class="text-xs text-gray-700 truncate" [matTooltip]="item.note">{{ item.note }}</span>
+          <span class="text-xs text-gray-700 truncate cursor-pointer" [matTooltip]="item.note" (click)="editDoctorNote(item)">{{ item.note }}</span>
         </div>
       </div>
     </ng-container>
@@ -131,6 +131,12 @@
 </div>
 
 <!-- Doctor Notes Drawer -->
-<app-doctor-notes-drawer *ngIf="doctorNotesDrawerVisible" [visible]="doctorNotesDrawerVisible" [userId]="selectedUserId"
-  (close)="closeDoctorNotesDrawer()" (noteAdded)="onDoctorNoteAdded($event)">
+<app-doctor-notes-drawer 
+  *ngIf="doctorNotesDrawerVisible" 
+  [visible]="doctorNotesDrawerVisible" 
+  [userId]="selectedUserId"
+  [editingNote]="editingNote"
+  (close)="closeDoctorNotesDrawer()" 
+  (noteAdded)="onDoctorNoteAdded($event)"
+  (noteEdited)="onDoctorNoteEdited($event)">
 </app-doctor-notes-drawer>
