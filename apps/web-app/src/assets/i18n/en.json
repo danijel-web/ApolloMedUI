@@ -82,6 +82,14 @@
     "CLOSE": "Close",
     "LOADING_PATIENTS": "Loading patients...",
     "NO_PATIENTS_FOUND": "No patients found",
-    "LAST_VISIT_LABEL": "Last visit"
+    "LAST_VISIT_LABEL": "Last visit",
+    "Dashboard": "Dashboard",
+    "User Management": "User Management",
+    "Users": "Users",
+    "Roles": "Roles",
+    "Audit Logs": "Audit Logs",
+    "Shoutcuts": "Shortcuts",
+    "Appointments": "Appointments",
+    "Medications": "Medications"
 }
   

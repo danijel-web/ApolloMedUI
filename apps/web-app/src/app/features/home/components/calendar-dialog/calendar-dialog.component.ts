@@ -1,14 +1,21 @@
 import { CommonModule } from '@angular/common';
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
-import { CalendarEvent, CalendarView } from 'angular-calendar';
-import {SharedCalendarModule} from "@shared/models/shared-calendar.module"
+import { CalendarDateFormatter, CalendarEvent, CalendarView } from 'angular-calendar';
+import {SharedCalendarModule} from "@shared/models/shared-calendar.module";
+import { CustomDateFormatter } from '@shared/models/custom-date-formatter.provider';
 
 @Component({
   selector: 'app-calendar-dialog',
   imports: [CommonModule, MatDialogModule, SharedCalendarModule],
   templateUrl: './calendar-dialog.component.html',
-  styleUrl: './calendar-dialog.component.css'
+  styleUrl: './calendar-dialog.component.css',
+  providers: [
+    {
+      provide: CalendarDateFormatter,
+      useClass: CustomDateFormatter
+    }
+  ]
 })
 export class CalendarDialogComponent {
 

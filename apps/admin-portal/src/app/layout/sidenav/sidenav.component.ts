@@ -3,36 +3,41 @@ import { Component, computed, inject, Input, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { AuthService } from '../../services/auth/auth.service';
-import { PermissionService } from '@shared/services/permission.service'; // Import PermissionService using alias
+import { PermissionService } from '@shared/services/permission.service';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
 import { MainService } from '../../services/main/main.service';
-
+import { TranslateModule } from '@ngx-translate/core';
 export type menuItem = {
   icon: string;
-  label: string;
+  label: string; // This should be a translation key
   routes?: string;
-  requiredPermission?: string; // Add optional permission requirement
+  requiredPermission?: string;
   children?: menuItem[];
 }
 
 @Component({
   selector: 'app-sidenav',
-  imports: [MatListModule, CommonModule, MatIconModule, MatToolbarModule,
+  imports: [
+    MatListModule,
+    CommonModule,
+    MatIconModule,
+    MatToolbarModule,
     MatButtonModule,
     MatMenuModule,
     MatSidenavModule,
-    RouterModule],
+    RouterModule,
+    TranslateModule // <-- Add TranslateModule here
+  ],
   standalone: true,
   templateUrl: './sidenav.component.html',
   styleUrl: './sidenav.component.css'
 })
 export class SidenavComponent {
-  isSidenavExpanded = false; // Default state is collapsed
-
+  isSidenavExpanded = false;
 
   constructor(private mainService: MainService) {}
 
@@ -42,95 +47,74 @@ export class SidenavComponent {
   }
 
   ngOnInit(): void {
-    // Subscribe to the sidenav state observable
     this.mainService.isSidenavExpanded$.subscribe((state) => {
       this.isSidenavExpanded = state;
     });
   }
 
-  
-  profilePicSize = computed(() => this.sideNavCollapsed() ? '32' : '100')
+  profilePicSize = computed(() => this.sideNavCollapsed() ? '32' : '100');
   expandedItem = signal<string | null>(null);
   toggleExpand(label: string) {
     this.expandedItem.update((current) => current === label ? null : label);
   }
-  
-  // Base menu structure - permissions will be checked by computed signal
+
+  // Use translation keys for all labels
   private baseMenuItems: menuItem[] = [
     {
       icon: 'dashboard',
-      label: 'Dashboard',
-      routes: 'dashboard' // Assuming dashboard is always visible if logged in
+      label: 'Dashboard', // translation key: "Dashboard"
+      routes: 'dashboard'
     },
     {
-      icon: 'group', // Changed icon for clarity
-      label: 'User Management',
-       requiredPermission: 'UserManagement.Read', // Requires at least read to see the section
+      icon: 'group',
+      label: 'User Management', // translation key: "User Management"
+      requiredPermission: 'UserManagement.Read',
       children: [
         {
           icon: 'person',
-          label: 'Users',
-          routes: 'user-management/users', // Specific route for users list/management
-           requiredPermission: 'UserManagement.Read' // Requires read to see users link
+          label: 'Users', // translation key: "Users"
+          routes: 'user-management/users',
+          requiredPermission: 'UserManagement.Read'
         },
         {
           icon: 'security',
-          label: 'Roles', // Changed label for clarity
-          routes: 'roles', // Matches the route defined in app.routes.ts
-           requiredPermission: 'RoleManagement.Read' // Requires role read permission
+          label: 'Roles', // translation key: "Roles"
+          routes: 'roles',
+          requiredPermission: 'RoleManagement.Read'
         }
       ]
     },
     {
-      icon: 'manage_history', // Changed icon
-      label: 'Audit Logs',
+      icon: 'manage_history',
+      label: 'Audit Logs', // translation key: "Audit Logs"
       routes: 'audit-log',
       requiredPermission: 'AuditLogs.Read'
-    }
-    ,{
-      icon: 'shortcut', // Changed icon
-      label: 'Shoutcuts',
+    },
+    {
+      icon: 'shortcut',
+      label: 'Shoutcuts', // translation key: "Shoutcuts"
       routes: 'shortcut'
     }
-    // Add other top-level menu items following this pattern
-    // {
-    //   icon: 'calendar_month',
-    //   label: 'Appointments',
-    //   routes: 'appointments',
-    //   requiredPermission: 'Appointment.Read'
-    // },
-    // {
-    //   icon: 'medication',
-    //   label: 'Medications',
-    //   routes: 'medications',
-    //   requiredPermission: 'Medication.Read'
-    // }
+    // Add more items as needed, using translation keys for labels
   ];
 
   private authService: AuthService = inject(AuthService);
-  private permissionService: PermissionService = inject(PermissionService); // Inject PermissionService
+  private permissionService: PermissionService = inject(PermissionService);
 
-  // Computed signal to filter menu items based on permissions
   filteredMenuItems = computed(() => {
-    // Read the userPermissions signal to make this computed signal reactive
     const currentPermissions = this.permissionService.userPermissions();
-    console.log('Sidenav filtering menu. Current permissions:', currentPermissions); // Debug log
     return this.filterMenu(this.baseMenuItems, currentPermissions);
   });
 
   private filterMenu(items: menuItem[], currentPermissions: string[]): menuItem[] {
     return items
-      // Filter based on the permissions signal value passed in
       .filter(item => !item.requiredPermission || currentPermissions.includes(item.requiredPermission))
       .map(item => ({
         ...item,
-        // Recursively filter children if they exist, passing current permissions down
         children: item.children ? this.filterMenu(item.children, currentPermissions) : undefined
       }))
-      // Optional: Remove parent items if they have no visible children after filtering
       .filter(item => !item.children || item.children.length > 0);
   }
-
 
   get isLoggedIn(): boolean {
     return this.authService.isLoggedIn();
@@ -151,5 +135,4 @@ export class SidenavComponent {
   goToSettings(): void {
     console.log('Navigating to settings...');
   }
-
 }
