@@ -14,8 +14,7 @@ import { HasPermissionDirective } from '@shared/directives/has-permission.direct
     CommonModule,
     MatTableModule,
     MatPaginatorModule,
-    MatProgressSpinnerModule, // Add spinner module
-    HasPermissionDirective
+    MatProgressSpinnerModule
   ],
   templateUrl: './audit-logs.component.html',
   styleUrls: ['./audit-logs.component.css']

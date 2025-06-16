@@ -16,16 +16,12 @@ import { MainService } from '../../services/main/main.service';
   standalone: true,
   imports: [
     CommonModule,
-    RouterOutlet,
     MatToolbarModule,
     MatButtonModule,
     MatIconModule,
     MatMenuModule,
     MatSidenavModule,
-    SidenavComponent,
-    MatDividerModule ,
-    
-  
+    MatDividerModule
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
@@ -33,7 +29,7 @@ import { MainService } from '../../services/main/main.service';
 export class HeaderComponent {
 
   constructor(private mainService: MainService) { }
-  
+
   private authService: AuthService = inject(AuthService);
 
   get isLoggedIn(): boolean {

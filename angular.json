@@ -33,12 +33,7 @@
               "apps/web-app/src/styles.css",
               "node_modules/ngx-toastr/toastr.css"
             ],
-            "scripts": [],
-            "server": "apps/web-app/src/main.server.ts",
-            "outputMode": "server",
-            "ssr": {
-              "entry": "apps/web-app/src/server.ts"
-            }
+            "scripts": []
           },
           "configurations": {
             "production": {
@@ -162,12 +157,7 @@
               "apps/admin-portal/src/custom-theme.scss",
               "apps/admin-portal/src/styles.css"
             ],
-            "scripts": [],
-            "server": "apps/admin-portal/src/main.server.ts",
-            "outputMode": "server",
-            "ssr": {
-              "entry": "apps/admin-portal/src/server.ts"
-            }
+            "scripts": []
           },
           "configurations": {
             "production": {
