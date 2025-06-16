@@ -6,16 +6,20 @@ trigger:
       - main
   paths:
     include:
-      - ApolloMed.UI/* # Trigger only on frontend changes
+      - apps/web-app/*
+      - apps/admin-portal/*
+      - shared/*
+      - package.json
+      - angular.json
 
-pr: none # No pull request triggers
+pr: none
 
 pool:
-  vmImage: 'ubuntu-latest' # Linux agent often preferred for Node/Angular builds
+  vmImage: 'ubuntu-latest'
 
 variables:
-  nodeVersion: '18.x' # Specify Node.js version
-  ngConfigForBuild: 'uat' # Configuration to use for the UAT build
+  nodeVersion: '18.x'
+  ngConfigForBuild: 'uat'
 
 stages:
 - stage: Build
@@ -34,24 +38,23 @@ stages:
 
     - script: npm install
       displayName: 'NPM Install Dependencies'
-      workingDirectory: 'ApolloMed.UI' # Run in the UI project root
 
-    # Add Lint/Test steps here if applicable
-    # - script: ng lint web-app ...
-    # - script: ng test web-app --watch=false --browsers=ChromeHeadless ...
+    - script: ng lint web-app
+      displayName: 'Lint Web App'
+
+    - script: ng test web-app --watch=false --browsers=ChromeHeadless
+      displayName: 'Test Web App'
 
     - script: ng build web-app --configuration=$(ngConfigForBuild)
       displayName: 'Build Web App (UAT Config)'
-      workingDirectory: 'ApolloMed.UI'
 
     - script: ng build admin-portal --configuration=$(ngConfigForBuild)
       displayName: 'Build Admin Portal (UAT Config)'
-      workingDirectory: 'ApolloMed.UI'
 
     - task: ArchiveFiles@2
       displayName: 'Archive Web App Files for UAT'
       inputs:
-        rootFolderOrFile: '$(System.DefaultWorkingDirectory)/ApolloMed.UI/dist/web-app/browser' # Adjust if server output needed
+        rootFolderOrFile: '$(System.DefaultWorkingDirectory)/dist/web-app/browser'
         includeRootFolder: false
         archiveType: 'zip'
         archiveFile: '$(Build.ArtifactStagingDirectory)/webapp-uat.zip'
@@ -60,7 +63,7 @@ stages:
     - task: ArchiveFiles@2
       displayName: 'Archive Admin Portal Files for UAT'
       inputs:
-        rootFolderOrFile: '$(System.DefaultWorkingDirectory)/ApolloMed.UI/dist/admin-portal/browser' # Adjust if server output needed
+        rootFolderOrFile: '$(System.DefaultWorkingDirectory)/dist/admin-portal/browser'
         includeRootFolder: false
         archiveType: 'zip'
         archiveFile: '$(Build.ArtifactStagingDirectory)/adminportal-uat.zip'
@@ -76,13 +79,13 @@ stages:
 - stage: Deploy_UAT
   displayName: Deploy Frontend to UAT
   dependsOn: Build
-  condition: succeeded() # Already triggered by main branch
+  condition: succeeded()
   jobs:
   - deployment: DeployUATJob
     displayName: Deploy WebApp and AdminPortal to UAT
-    environment: 'ApolloMed-UAT-Frontend' # Replace with your Azure DevOps Environment name for UAT Frontend
+    environment: 'ApolloMed-UAT-Frontend'
     variables:
-    - group: ApolloMed-UAT-Variables # Replace with your Variable Group name for UAT
+    - group: ApolloMed-UAT-Variables
     strategy:
       runOnce:
         deploy:
@@ -99,18 +102,16 @@ stages:
             displayName: 'Deploy Web App to UAT App Service'
             inputs:
               ConnectionType: 'AzureRM'
-              azureSubscription: 'ARM-UAT-Connection' # Variable from Variable Group
-              appType: 'webAppLinux' # Or 'webApp' if using Windows
-              WebAppName: '$(WebAppServiceName)' # Variable from Variable Group (e.g., apollomed-uat-webapp-...)
+              azureSubscription: 'ARM-UAT-Connection'
+              appType: 'webAppLinux'
+              WebAppName: '$(WebAppServiceName)'
               package: '$(System.ArtifactsDirectory)/frontend-drop-uat/webapp-uat.zip'
-              # Add deployment method etc. if needed
 
           - task: AzureRmWebAppDeployment@4
             displayName: 'Deploy Admin Portal to UAT App Service'
             inputs:
               ConnectionType: 'AzureRM'
               azureSubscription: 'ARM-UAT-Connection'
-              appType: 'webAppLinux' # Or 'webApp' if using Windows
-              WebAppName: '$(AdminPortalServiceName)' # Variable from Variable Group (e.g., apollomed-uat-admin-...)
+              appType: 'webAppLinux'
+              WebAppName: '$(AdminPortalServiceName)'
               package: '$(System.ArtifactsDirectory)/frontend-drop-uat/adminportal-uat.zip'
-              # Add deployment method etc. if needed
