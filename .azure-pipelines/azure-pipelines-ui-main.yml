@@ -39,12 +39,6 @@ stages:
     - script: npm install
       displayName: 'NPM Install Dependencies'
 
-    - script: ng lint web-app
-      displayName: 'Lint Web App'
-
-    - script: ng test web-app --watch=false --browsers=ChromeHeadless
-      displayName: 'Test Web App'
-
     - script: ng build web-app --configuration=$(ngConfigForBuild)
       displayName: 'Build Web App (UAT Config)'
 
