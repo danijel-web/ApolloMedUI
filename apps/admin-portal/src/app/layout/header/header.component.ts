@@ -17,16 +17,12 @@ import { TranslateService } from '@ngx-translate/core';
   standalone: true,
   imports: [
     CommonModule,
-    RouterOutlet,
     MatToolbarModule,
     MatButtonModule,
     MatIconModule,
     MatMenuModule,
     MatSidenavModule,
-    SidenavComponent,
-    MatDividerModule ,
-    
-  
+    MatDividerModule
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'

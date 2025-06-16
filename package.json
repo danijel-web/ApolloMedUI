@@ -51,6 +51,9 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "~5.7.2"
+    "lmdb": "^3.4.0",
+    "msgpackr": "^1.11.4",
+    "typescript": "~5.7.2",
+    "weak-lru-cache": "^1.2.2"
   }
 }

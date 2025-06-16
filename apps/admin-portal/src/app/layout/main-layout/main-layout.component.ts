@@ -16,7 +16,6 @@ import { SidenavComponent } from '../sidenav/sidenav.component';
     CommonModule, // Add CommonModule for *ngIf
     RouterOutlet,
     HeaderComponent,
-    FooterComponent,
     MatProgressSpinnerModule, // Add spinner module
     SidenavComponent
   ],
