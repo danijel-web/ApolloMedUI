@@ -10,8 +10,8 @@
             <mat-datepicker #datePicker></mat-datepicker>
         </mat-form-field>
         <app-input class="!absolute left-0 top-0 w-full " placeholder="MM/DD/YYYY" type="text" name="visitDate"
-            id="visitDate" [value]="stringDateValue" (valueChange)=" onDateChange($event)" [readonly]="false"
-            [disabled]="false" suffixIcon="calendar_today" [hasSuffixClick]="true" (suffixClick)="onDateSuffixClick()">
+            id="visitDate" [value]="stringDateValue" (valueChange)=" onDateChange($event)" [readonly]="disabled"
+            [disabled]="disabled" suffixIcon="calendar_today" [hasSuffixClick]="true" (suffixClick)="onDateSuffixClick()">
         </app-input>
     </div>
 
@@ -28,8 +28,8 @@
         </mat-form-field>
 
         <app-input class="!absolute left-0 top-0 w-full " placeholder="HH:SS" type="text" name="visitTime"
-            id="visitTime" [value]="stringTimeValue" (valueChange)="onTimeChange($event)" [readonly]="false"
-            [disabled]="false" suffixIcon="access_time" [hasSuffixClick]="true" (suffixClick)="onTimeSuffixClick()">
+            id="visitTime" [value]="stringTimeValue" (valueChange)="onTimeChange($event)" [readonly]="disabled"
+            [disabled]="disabled" suffixIcon="access_time" [hasSuffixClick]="true" (suffixClick)="onTimeSuffixClick()">
         </app-input>
     </div>
 </div>

@@ -1,20 +1,85 @@
-import { Component, Input } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
+import { RouterModule } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { ManageShortcutComponent } from '../manage-shortcut/manage-shortcut.component';
+import { ShortcutService } from 'apps/web-app/src/app/services/shortcut/shortcut.service';
 
 @Component({
   selector: 'app-actions',
-  imports: [TranslateModule, SharedUiModule],
+  imports: [TranslateModule, SharedUiModule, RouterModule],
   templateUrl: './actions.component.html'
 })
-export class ActionsComponent {
+export class ActionsComponent implements OnInit {
 
   actions = [
-    { icon: 'assignment', label: 'REFERRAL' },
-    { icon: 'science', label: 'LAB_ORDER' },
-    { icon: 'description', label: 'CERTIFICATES' },
-    { icon: 'receipt', label: 'PRESCRIPTION' },
-    { icon: 'image', label: 'IMAGING' },
-    { icon: 'medication', label: 'MEDICATION' }
   ];
+
+  userId = "7CD4B367-3BAA-41D0-641C-08DD9DC5050B";
+
+  constructor(
+    private router: Router,
+    private dialog: MatDialog,
+    private shortcutService: ShortcutService
+  ) { }
+
+  ngOnInit() {
+    this.shortcutService.getShortcutList().subscribe({
+      next: (res: any) => {
+        const allShortcuts = res.data.map((item: any) => ({
+          icon: item.icon,
+          destination: item.screenUrl,
+          isActive: false,
+          name: item.name
+        }));
+
+        this.shortcutService.getShortcutListByUser(this.userId).subscribe({
+          next: (userRes: any) => {
+            console.log("userRes:", JSON.stringify(userRes.data));
+            const userShortcuts = userRes.data;
+            // Update isActive for shortcuts that exist in user's list
+            this.actions = allShortcuts.map(shortcut => ({
+              ...shortcut,
+              isActive: userShortcuts.some((userShortcut: any) => 
+                userShortcut.screenUrl === shortcut.destination
+              )
+            }));
+          },
+          error: (err) => {
+            console.error('Error loading user shortcuts:', err);
+            this.actions = allShortcuts;
+          }
+        });
+      },
+      error: (err) => {
+        console.error('Error loading shortcuts:', err);
+      }
+    });
+  }
+
+  navigateTo(destination: string) {
+    if (destination == "shortcuts") {
+      this.openCreateDialog();
+    } else {
+      localStorage.setItem("shortcut_destination", destination);
+      this.router.navigate(["/patient/create-appointment"]);
+    }
+  }
+
+  openCreateDialog(): void {
+    const dialogRef = this.dialog.open(ManageShortcutComponent, {
+      width: '90%',
+      maxWidth: '540px',
+      panelClass: ManageShortcutComponent.PANEL_CLASS,
+      disableClose: true,
+      data: { actions: this.actions }
+    });
+
+    dialogRef.componentInstance.actionsChange.subscribe((updatedActions) => {
+      this.actions = updatedActions;
+      console.log(updatedActions);
+    });
+  }
 }

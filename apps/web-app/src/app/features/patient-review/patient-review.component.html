@@ -25,11 +25,16 @@
       </mat-card>
       <mat-card class="!rounded-lg !bg-[#E2E5E9] !border-[#D5D7DA] !border-[1px] !rounded-lg !shadow-none p-6">
         <div class="flex flex-col gap-2">
-          <app-diagnosis-info [label]="'DIAGNOSES_AND_PERMANENT' | translate" [value]="patient.diagnoses"></app-diagnosis-info>
-          <app-diagnosis-info [label]="'HYPERSENSITIVITY' | translate" [value]="patient.hypersensitivity"></app-diagnosis-info>
-          <app-diagnosis-info [label]="'TREATMENT_LIMITATIONS' | translate" [value]="patient.treatmentLimitations"></app-diagnosis-info>
-          <app-diagnosis-info [label]="'FOREIGN_OBJECTS' | translate" [value]="patient.foreignObjects"></app-diagnosis-info>
-          <app-diagnosis-info [label]="'INFECTION_RISKS' | translate" [value]="patient.risksOfInfection"></app-diagnosis-info>
+          <app-diagnosis-info [label]="'DIAGNOSES_AND_PERMANENT' | translate"
+            [value]="patient.diagnoses"></app-diagnosis-info>
+          <app-diagnosis-info [label]="'HYPERSENSITIVITY' | translate"
+            [value]="patient.hypersensitivity"></app-diagnosis-info>
+          <app-diagnosis-info [label]="'TREATMENT_LIMITATIONS' | translate"
+            [value]="patient.treatmentLimitations"></app-diagnosis-info>
+          <app-diagnosis-info [label]="'FOREIGN_OBJECTS' | translate"
+            [value]="patient.foreignObjects"></app-diagnosis-info>
+          <app-diagnosis-info [label]="'INFECTION_RISKS' | translate"
+            [value]="patient.risksOfInfection"></app-diagnosis-info>
           <app-diagnosis-info [label]="'HEIGHT' | translate" [value]="patient.height + ' cm'"></app-diagnosis-info>
           <app-diagnosis-info [label]="'WEIGHT' | translate" [value]="patient.weight + ' kg'"></app-diagnosis-info>
           <app-diagnosis-info [label]="'BMI' | translate" [value]="patient.bmi.toString()"></app-diagnosis-info>
@@ -39,7 +44,12 @@
 
     <div class="flex-1 flex flex-col overflow-hidden px-6">
       <app-department-h-bar class="mb-4 w-full relative"></app-department-h-bar>
-      <p class="text-[15px] text-[#464646] mt-10">{{ 'PATIENT_VIEW' | translate }} &gt; {{ patient.fullName }}</p>
+      <p class="text-[15px] text-[#464646] mt-10">
+        {{ 'PATIENT_VIEW' | translate }} &gt;
+        <a class="cursor-pointer hover:text-[#0880EA] hover:underline" (click)="navigateToPatient()">{{ patient.fullName
+          }}</a>
+        <span *ngIf="eventId" class="text-[#464646]">&gt; {{ eventId }}</span>
+      </p>
       <p class="text-[24px] text-[#111320] font-semibold mt-6">{{ 'PREVIOUS_EVENTS' | translate }}</p>
       <mat-card class="!rounded-lg !shadow-none !bg-white !border-[#DFDFDF] !border-[1px] mt-6 !p-6">
         <div class="flex flex-col lg:flex-row gap-6">
@@ -49,8 +59,9 @@
               [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
             <mat-icon class="absolute right-2 top-1/2 -translate-y-1/2 z-100">search</mat-icon>
           </div>
-          <app-select class="!h-[42px] !w-[193px] text-[15px]" [options]="dateOptions" [placeholder]="'TIME_RANGE' | translate"
-            [value]="selectedDate" (valueChange)="onSelectDateChange($event)"></app-select>
+          <app-select class="!h-[42px] !w-[193px] text-[15px]" [options]="dateOptions"
+            [placeholder]="'TIME_RANGE' | translate" [value]="selectedDate"
+            (valueChange)="onSelectDateChange($event)"></app-select>
         </div>
         <div class="w-full mt-6 flex flex-col gap-y-[6px]">
           <p class="text-[15px] text-[#111320] font-semibold">{{ 'FILTER' | translate }}:</p>
@@ -58,19 +69,25 @@
             <div class="flex 2xl:flex-row xl:flex-col lg:flex-row flex-col sm:gap-y-2 gap-y-4 gap-x-6">
               <div class="flex sm:flex-row flex-col gap-x-2 gap-y-2">
                 <button mat-stroked-button
-                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">{{ 'LAB_RESULTS' | translate }}</button>
+                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">{{
+                  'LAB_RESULTS' | translate }}</button>
                 <button mat-stroked-button
-                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">{{ 'IMAGING_REPORTS' | translate }}</button>
+                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">{{
+                  'IMAGING_REPORTS' | translate }}</button>
               </div>
               <div class="flex sm:flex-row flex-col gap-x-2 gap-y-2">
                 <button mat-stroked-button
-                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{ 'MEDICATION_LIST' | translate }}</button>
+                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{
+                  'MEDICATION_LIST' | translate }}</button>
                 <button mat-stroked-button
-                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{ 'REFERRALS' | translate }}</button>
+                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{
+                  'REFERRALS' | translate }}</button>
                 <button mat-stroked-button
-                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{ 'PROCEDURES' | translate }}</button>
+                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{
+                  'PROCEDURES' | translate }}</button>
                 <button mat-stroked-button
-                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{ 'FINAL_REPORTS' | translate }}</button>
+                  class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{
+                  'FINAL_REPORTS' | translate }}</button>
               </div>
             </div>
             <div>
@@ -88,14 +105,100 @@
     </div>
 
     <mat-card
-      class="!rounded-lg !shadow-none !hidden xl:!block !flex !flex-shrink-0 items-center 3xl:!w-[284px] !w-[200px] !h-[192px] !bg-white !border-[#DFDFDF] !border-[1px]">
-      <div class="w-full px-3 h-full flex flex-col gap-4 items-center justify-center">
-        <div class="text-[20px] text-[#464646] font-semibold text-center">{{ 'CREATE_NEW_DIAGNOSIS' | translate }}</div>
-        <button mat-raised-button color="primary" class="!bg-[#0880EA] !rounded-md !py-2 !text-white">
-          <p class="py-1">{{ 'CREATE_NEW_VISIT' | translate }}</p>
-        </button>
+      class="!rounded-lg !shadow-none !hidden xl:!block !flex !flex-shrink-0 items-center 3xl:!w-[240px] !w-[240px] !bg-white !border-[#DFDFDF] !border-[1px]"
+      [ngClass]="{'!h-[192px]': !eventId, '!h-[400px]': eventId}">
+      <div class="w-full px-6 h-full flex flex-col gap-4 items-center "
+        [ngClass]="{'justify-center': !eventId, 'justify-start py-6': eventId}">
+        <ng-container *ngIf="!eventId">
+          <div class="text-[20px] text-[#464646] font-semibold text-center">{{ 'CREATE_NEW_DIAGNOSIS' | translate }}
+          </div>
+          <button mat-raised-button color="primary" class="!bg-[#0880EA] !rounded-md !py-2 !text-white">
+            <p class="py-1">{{ 'CREATE_NEW_VISIT' | translate }}</p>
+          </button>
+        </ng-container>
+        <ng-container *ngIf="eventId">
+          <div class=" w-full text-[16px] text-[#717680] text-left font-semibold">Shortcuts</div>
+          <div class="flex flex-col gap-3 w-full">
+            <div
+              class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
+              (click)="openRightSidebar('statement')">
+              <mat-icon class="!text-blue-600">edit_note</mat-icon>
+              <p class="text-[16px] text-[#111320]">Statement</p>
+            </div>
+            <div
+              class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
+              (click)="openRightSidebar('certificate')">
+              <mat-icon class="!text-blue-600">assignment_turned_in</mat-icon>
+              <p class="text-[16px] text-[#111320]">Certificate</p>
+            </div>
+            <div
+              class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
+              (click)="openRightSidebar('referral')">
+              <mat-icon class="!text-blue-600">edit_note</mat-icon>
+              <p class="text-[16px] text-[#111320]">Make a referral</p>
+            </div>
+            <div
+              class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
+              (click)="openRightSidebar('medication')">
+              <mat-icon class="!text-blue-600">edit_note</mat-icon>
+              <p class="text-[16px] text-[#111320]">Medication</p>
+            </div>
+            <div
+              class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
+              (click)="openRightSidebar('prescription')">
+              <mat-icon class="!text-blue-600">edit_note</mat-icon>
+              <p class="text-[16px] text-[#111320]">Prescription</p>
+            </div>
+          </div>
+        </ng-container>
       </div>
     </mat-card>
+  </div>
+
+  <!-- Right Sidebar -->
+  <div class="fixed top-0 right-0 h-full bg-white shadow-lg border-l-[1px] border-[#DFDFDF] z-50 transform transition-transform duration-300 ease-in-out"
+    [class.translate-x-0]="currentOpenSidebar !== null"
+    [class.translate-x-full]="currentOpenSidebar === null"
+    [class.w-[400px]]="currentOpenSidebar !== null">
+    <div class="h-full flex flex-col">
+      <!-- Header with close button -->
+      <div class="p-4 border-b border-[#DFDFDF] flex items-center">
+        <mat-icon (click)="closeRightSidebar()" class="!rotate-180 !cursor-pointer">arrow_forward</mat-icon>
+        <h2 class="ml-2 text-[18px] font-semibold text-[#111320]">{{ sidebarTitle }}</h2>
+      </div>
+      
+      <!-- Content area with scrolling -->
+      <div class="flex-1 overflow-y-auto p-4">
+        <ng-container [ngSwitch]="currentOpenSidebar">
+          <div *ngSwitchCase="'statement'">
+            <!-- Statement content -->
+            <p>Statement content goes here</p>
+          </div>
+          <div *ngSwitchCase="'certificate'">
+            <!-- Certificate content -->
+            <p>Certificate content goes here</p>
+          </div>
+          <div *ngSwitchCase="'referral'">
+            <!-- Referral content -->
+            <p>Referral content goes here</p>
+          </div>
+          <div *ngSwitchCase="'medication'">
+            <!-- Medication content -->
+            <p>Medication content goes here</p>
+          </div>
+          <div *ngSwitchCase="'prescription'">
+            <!-- Prescription content -->
+            <p>Prescription content goes here</p>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div *ngIf="currentOpenSidebar !== null" 
+    class="fixed inset-0 bg-opacity-10 z-40 transition-opacity duration-300"
+    (click)="closeRightSidebar()">
   </div>
 
   <!-- Overlay -->
@@ -115,11 +218,16 @@
       <app-diagnosis-info [label]="'LANGUAGE' | translate" [value]="patient?.language"></app-diagnosis-info>
     </div>
     <div class="flex flex-col gap-2">
-      <app-diagnosis-info [label]="'DIAGNOSES_AND_PERMANENT' | translate" [value]="patient?.diagnoses"></app-diagnosis-info>
-      <app-diagnosis-info [label]="'HYPERSENSITIVITY' | translate" [value]="patient?.hypersensitivity"></app-diagnosis-info>
-      <app-diagnosis-info [label]="'TREATMENT_LIMITATIONS' | translate" [value]="patient?.treatmentLimitations"></app-diagnosis-info>
-      <app-diagnosis-info [label]="'FOREIGN_OBJECTS' | translate" [value]="patient?.foreignObjects"></app-diagnosis-info>
-      <app-diagnosis-info [label]="'INFECTION_RISKS' | translate" [value]="patient?.risksOfInfection"></app-diagnosis-info>
+      <app-diagnosis-info [label]="'DIAGNOSES_AND_PERMANENT' | translate"
+        [value]="patient?.diagnoses"></app-diagnosis-info>
+      <app-diagnosis-info [label]="'HYPERSENSITIVITY' | translate"
+        [value]="patient?.hypersensitivity"></app-diagnosis-info>
+      <app-diagnosis-info [label]="'TREATMENT_LIMITATIONS' | translate"
+        [value]="patient?.treatmentLimitations"></app-diagnosis-info>
+      <app-diagnosis-info [label]="'FOREIGN_OBJECTS' | translate"
+        [value]="patient?.foreignObjects"></app-diagnosis-info>
+      <app-diagnosis-info [label]="'INFECTION_RISKS' | translate"
+        [value]="patient?.risksOfInfection"></app-diagnosis-info>
       <app-diagnosis-info [label]="'HEIGHT' | translate" [value]="patient?.height + ' cm'"></app-diagnosis-info>
       <app-diagnosis-info [label]="'WEIGHT' | translate" [value]="patient?.weight + ' kg'"></app-diagnosis-info>
       <app-diagnosis-info [label]="'BMI' | translate" [value]="patient?.bmi.toString()"></app-diagnosis-info>
