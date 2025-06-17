@@ -9,6 +9,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { FormsModule } from '@angular/forms';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
+import { ShortcutService } from 'apps/web-app/src/app/services/shortcut/shortcut.service';
 
 interface Action {
   icon: string;
@@ -38,17 +39,46 @@ export class ManageShortcutComponent {
   static readonly PANEL_CLASS = 'create-shortcut-dialog';
   
   @Output() actionsChange = new EventEmitter<Action[]>();
-  actions: Action[];
+  actions: Action[] = [];
+  userId = "7CD4B367-3BAA-41D0-641C-08DD9DC5050B";
 
   constructor(
     public dialogRef: MatDialogRef<ManageShortcutComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: { actions: Action[] }
+    @Inject(MAT_DIALOG_DATA) public data: { actions: Action[] },
+    private shortcutService: ShortcutService
   ) {
     this.actions = [...data.actions];
   }
 
   onCheckboxChange(index: number, checked: boolean): void {
     this.actions[index].isActive = checked;
+    
+    if (checked) {
+      // Add shortcut for user
+      this.shortcutService.addUserShortcut(this.userId, index).subscribe({
+        next: () => {
+          console.log('Shortcut added successfully');
+        },
+        error: (err) => {
+          console.error('Error adding shortcut:', err);
+          // Revert the change if the API call fails
+          this.actions[index].isActive = false;
+        }
+      });
+    } else {
+      // Remove shortcut for user
+      this.shortcutService.deleteUserShortcut(this.userId, index).subscribe({
+        next: () => {
+          console.log('Shortcut removed successfully');
+        },
+        error: (err) => {
+          console.error('Error removing shortcut:', err);
+          // Revert the change if the API call fails
+          this.actions[index].isActive = true;
+        }
+      });
+    }
+
     this.actionsChange.emit(this.actions);
   }
 } 

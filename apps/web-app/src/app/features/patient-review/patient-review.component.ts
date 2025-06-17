@@ -60,6 +60,10 @@ export class PatientReviewComponent implements OnInit {
   public isExpanded: boolean = false;
   public expandedIndexes: number[] = [];
   isSidebarOpen: boolean = false;
+  isRightSidebarOpen = false;
+  activeSidebarContent: 'statement' | 'certificate' | 'referral' | 'medication' | 'prescription' | null = null;
+  sidebarTitle = '';
+  currentOpenSidebar: 'statement' | 'certificate' | 'referral' | 'medication' | 'prescription' | null = null;
 
   get tableData() {
     if (!this.appointments || !Array.isArray(this.appointments)) {
@@ -71,7 +75,7 @@ export class PatientReviewComponent implements OnInit {
     // Filter by search term
     if (this.searchTerm) {
       const searchTermLower = this.searchTerm.toLowerCase();
-      filteredAppointments = filteredAppointments.filter(appointment => 
+      filteredAppointments = filteredAppointments.filter(appointment =>
         appointment.doctorName.toLowerCase().includes(searchTermLower) ||
         appointment.eventType.toLowerCase().includes(searchTermLower) ||
         appointment.doctorDepartment.toLowerCase().includes(searchTermLower) ||
@@ -84,29 +88,29 @@ export class PatientReviewComponent implements OnInit {
     if (this.selectedDate && this.selectedDate !== 'Kaikki ajanjaksot') {
       const today = new Date();
       const appointmentDate = new Date(filteredAppointments[0]?.appointmentDateTime);
-      
+
       switch (this.selectedDate) {
         case 'Viimeiset 7 päivää':
           const sevenDaysAgo = new Date(today.setDate(today.getDate() - 7));
-          filteredAppointments = filteredAppointments.filter(appointment => 
+          filteredAppointments = filteredAppointments.filter(appointment =>
             new Date(appointment.appointmentDateTime) >= sevenDaysAgo
           );
           break;
         case 'Viimeiset 30 päivää':
           const thirtyDaysAgo = new Date(today.setDate(today.getDate() - 30));
-          filteredAppointments = filteredAppointments.filter(appointment => 
+          filteredAppointments = filteredAppointments.filter(appointment =>
             new Date(appointment.appointmentDateTime) >= thirtyDaysAgo
           );
           break;
         case 'Viimeiset 6 kuukautta':
           const sixMonthsAgo = new Date(today.setMonth(today.getMonth() - 6));
-          filteredAppointments = filteredAppointments.filter(appointment => 
+          filteredAppointments = filteredAppointments.filter(appointment =>
             new Date(appointment.appointmentDateTime) >= sixMonthsAgo
           );
           break;
         case 'Viime vuosi':
           const oneYearAgo = new Date(today.setFullYear(today.getFullYear() - 1));
-          filteredAppointments = filteredAppointments.filter(appointment => 
+          filteredAppointments = filteredAppointments.filter(appointment =>
             new Date(appointment.appointmentDateTime) >= oneYearAgo
           );
           break;
@@ -143,6 +147,33 @@ export class PatientReviewComponent implements OnInit {
       this.loadPatientData();
     } else {
       this.error = 'Patient ID is required';
+    }
+
+    // Check if there's a shortcut destination in localStorage
+    const stDest = localStorage.getItem('shortcut_destination');
+    if (stDest) {
+      // Add a small delay to ensure animation works
+      setTimeout(() => {
+        switch (stDest) {
+          case 'statement':
+            this.openRightSidebar(stDest);
+            break;
+          case 'certificate':
+            this.openRightSidebar(stDest);
+            break;
+          case 'referral':
+            this.openRightSidebar(stDest);
+            break;
+          case 'medication':
+            this.openRightSidebar(stDest);
+            break;
+          case 'prescription':
+            this.openRightSidebar(stDest);
+            break;
+        }
+        // Clear the destination after using it
+        localStorage.removeItem('shortcut_destination');
+      }, 100); // Small delay to ensure animation works
     }
   }
 
@@ -185,11 +216,11 @@ export class PatientReviewComponent implements OnInit {
     const today = new Date();
     let age = today.getFullYear() - birthDate.getFullYear();
     const monthDiff = today.getMonth() - birthDate.getMonth();
-    
+
     if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
       age--;
     }
-    
+
     return age;
   }
 
@@ -229,6 +260,46 @@ export class PatientReviewComponent implements OnInit {
     if (this.patientId) {
       console.log('Navigating to patient:', this.patientId);
       this.router.navigate(['/patient-review', this.patientId]);
+    }
+  }
+
+  openRightSidebar(content: 'statement' | 'certificate' | 'referral' | 'medication' | 'prescription') {
+    this.currentOpenSidebar = content;
+    this.activeSidebarContent = content;
+    this.isRightSidebarOpen = true;
+
+    // Set the title based on the content
+    switch (content) {
+      case 'statement':
+        this.sidebarTitle = 'Statement';
+        break;
+      case 'certificate':
+        this.sidebarTitle = 'Certificate';
+        break;
+      case 'referral':
+        this.sidebarTitle = 'Make a Referral';
+        break;
+      case 'medication':
+        this.sidebarTitle = 'Medication';
+        break;
+      case 'prescription':
+        this.sidebarTitle = 'Prescription';
+        break;
+    }
+  }
+
+  closeRightSidebar() {
+    this.isRightSidebarOpen = false;
+    this.activeSidebarContent = null;
+    this.currentOpenSidebar = null;
+  }
+
+  // Add a method to handle external sidebar opening
+  setCurrentSidebar(content: 'statement' | 'certificate' | 'referral' | 'medication' | 'prescription' | null) {
+    if (content) {
+      this.openRightSidebar(content);
+    } else {
+      this.closeRightSidebar();
     }
   }
 } 
