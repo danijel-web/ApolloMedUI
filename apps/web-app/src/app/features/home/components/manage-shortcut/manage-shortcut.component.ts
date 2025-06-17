@@ -55,7 +55,7 @@ export class ManageShortcutComponent {
     
     if (checked) {
       // Add shortcut for user
-      this.shortcutService.addUserShortcut(this.userId, index).subscribe({
+      this.shortcutService.addUserShortcut(this.userId, index + 1).subscribe({
         next: () => {
           console.log('Shortcut added successfully');
         },
@@ -67,7 +67,7 @@ export class ManageShortcutComponent {
       });
     } else {
       // Remove shortcut for user
-      this.shortcutService.deleteUserShortcut(this.userId, index).subscribe({
+      this.shortcutService.deleteUserShortcut(this.userId, index + 1).subscribe({
         next: () => {
           console.log('Shortcut removed successfully');
         },
