@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface Shortcut {
   id?: number;
@@ -13,7 +14,7 @@ export interface Shortcut {
   providedIn: 'root'
 })
 export class ShortcutManagementService {
-  private apiUrl = 'https://localhost:7071/api/Shortcut';
+  private apiUrl = `${environment.apiBaseUrl}/Shortcut`;
 
   constructor(private http: HttpClient) {}
 

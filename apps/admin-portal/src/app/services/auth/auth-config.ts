@@ -1,5 +1,5 @@
 import { AuthConfig } from 'angular-oauth2-oidc';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '@admin/environments/environment';
 
 export const authConfig: AuthConfig = {
   issuer: environment.auth.issuer,
