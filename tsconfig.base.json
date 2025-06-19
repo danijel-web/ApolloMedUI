@@ -29,6 +29,8 @@
       "@web/features/*": ["apps/web-app/src/app/features/*"],
       "@web/layout/*": ["apps/web-app/src/app/layout/*"],
       "@web/environments/*": ["apps/web-app/src/environments/*"],
+      
+      "@admin/environments/*": ["apps/admin-portal/src/environments/*"],
 
       "@shared/*": ["shared/*"]
     }

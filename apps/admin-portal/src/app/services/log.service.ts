@@ -20,7 +20,7 @@ export class logService {
   private permissionsUrl = `${environment.apiBaseUrl}/admin/permissions`; // URL for all permissions
  //https://localhost:7088/api/logs
   getLogs(pageNumber: number, pageSize: number): Observable<any> {
-    const url = `https://localhost:7088/api/logs?pageNumber=${pageNumber}&pageSize=${pageSize}`;
+    const url = `${environment.auth.issuer}/api/logs?pageNumber=${pageNumber}&pageSize=${pageSize}`;
     return this.http.get<any>(url).pipe(
       map((response) => response), // Process the response if needed
       catchError(this.handleError) // Handle errors
