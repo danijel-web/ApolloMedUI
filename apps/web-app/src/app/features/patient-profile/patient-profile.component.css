@@ -1,0 +1,13 @@
+/* Custom styles for patient review page can be added here if needed */
+
+.patient-review-info-label {
+    color: #717680;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.patient-review-info-value {
+    font-weight: 400;
+    font-size: 18px;
+    color: #414651;
+}

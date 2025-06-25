@@ -1,0 +1,108 @@
+<div class=" w-full h-full px-45 py-8">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="w-full text-center">
+    <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
+    <p class="mt-2 text-gray-600">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="w-full text-center text-red-600">
+    {{ error }}
+  </div>
+
+  <!-- Patient Data -->
+  <div *ngIf="!isLoading && !error && patient" class=" w-full h-full">
+    <div class="rounded-[12px] border-[1px] border-[#DFDFDF] bg-white">
+      <div class="px-6 py-5 flex flex-row justify-between items-center bg-[#E2E5E9] rounded-t-[12px]">
+        <div class="text-[20px]">{{ 'PATIENT_BASIC_INFORMATION' | translate }}</div>
+        <div class="flex items-center cursor-pointer" (click)="viewPatientReview()">
+          <div class="mr-[6px] text-[16px]">{{ 'CLOSE' | translate }}</div>
+          <mat-icon>close</mat-icon>
+        </div>
+      </div>
+      <div class="p-6 flex items-center justify-between flex-row border-b-[#D5D7DA] border-b-[1px] bg-white">
+        <div class="flex items-center">
+          <app-image-picker [imageUrl]="patientImageUrl" placeholder="Patient Photo" size="large" shape="circle"
+            (imageSelected)="onImageSelected($event)" (imageRemoved)="onImageRemoved()">
+          </app-image-picker>
+          <div class="ml-6">
+            <div class="text-[20px] text-[#111320] font-bold">{{ patient.fullName }} - {{ calculateAge(patient.birthday)
+              }}
+              v, {{ patient.gender }}</div>
+            <div class="mt-[6px] text-[#414651] text-[18px]">{{ patient.fullName }}</div>
+            <div class="mt-[11px] text-[#414651] text-[18px]">{{ patient.patientId }}</div>
+          </div>
+        </div>
+        <div class="flex space-x-6">
+          <div class="flex flex-col gap-y-2">
+            <div class="flex items-center gap-x-2">
+              <div class="text-[#111320] w-24 text-[16px]">Edited</div>
+              <div class="text-[#717680] text-[16px]">11.03.2022 09:34</div>
+            </div>
+            <div class="flex items-center gap-x-2">
+              <div class="text-[#111320] w-24 text-[16px]">VRK update</div>
+              <div class="text-[#717680] text-[16px]">03.17.2020 14:42</div>
+            </div>
+            <div class="flex items-center  gap-x-2">
+              <div class="text-[#111320] w-24 text-[16px]">Checked</div>
+              <div class="text-[#717680] text-[16px]">09.15.2018 17:04</div>
+            </div>
+          </div>
+          <div class="">
+            <div class="!bg-[#CEE7FE] !rounded-[8px] px-5 py-1 text-[#1E3E6E] text-[15px]">Check</div>
+          </div>
+        </div>
+      </div>
+      <div class="h-[480px] flex !rounded-b-[12px]">
+        <!-- Left vertical menu -->
+        <div class="w-72 h-full bg-gray-50 py-6 flex flex-col rounded-b-[12px]">
+          <ng-container *ngFor="let item of menuItems; let i = index">
+            <div
+              class="flex flex-row gap-x-4 text-left py-[6px] text-[16px] h- font-medium transition-colors rounded-l-lg focus:outline-none cursor-pointer"
+              [ngClass]="{
+                'text-gray-900': selectedMenuIndex === i,
+                'text-gray-600 hover:bg-gray-100': selectedMenuIndex !== i
+              }" 
+              (click)="selectMenu(i)">
+              <div *ngIf="selectedMenuIndex == i" class="w-2 h-full bg-[#66B5FF] rounded-r-[6px]"></div>
+              <div *ngIf="selectedMenuIndex != i" class="w-2 "></div>
+              <p>{{item}}</p>
+            </div>
+          </ng-container>
+        </div>
+        <!-- Right content area -->
+        <div class="flex-1 p-6 overflow-y-auto bg-white rounded-b-[12px]">
+          <ng-container [ngSwitch]="selectedMenuIndex">
+            <div *ngSwitchCase="0">
+              <app-patient-basic-info [patient]="patient"></app-patient-basic-info>
+            </div>
+            <div *ngSwitchCase="1">
+                <app-contacts-organizations />
+            </div>
+            <div *ngSwitchCase="2">
+                <app-disclusures-consents />
+            </div>
+            <div *ngSwitchCase="3">
+              <app-expressions-of-will />
+            </div>
+            <div *ngSwitchCase="4">
+              <app-responsible-nurses-doctors />
+            </div>
+            <div *ngSwitchCase="5">
+              <app-client-groups />
+            </div>
+            <div *ngSwitchCase="6">
+              <app-prohibitions />
+            </div>
+            <div *ngSwitchCase="7">
+              <app-prescription-related-restrictions />
+            </div>
+            <div *ngSwitchCase="8">
+              <app-other-info />
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

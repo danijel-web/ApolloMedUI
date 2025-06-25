@@ -1,0 +1,74 @@
+<div class=" w-full h-full">
+  <div>
+    <p class="text-[20px] font-medium">Disclosures</p>
+    <p class="text-gray-800 text-sm font-medium mt-2">The patient has been informed</p>
+    <div class="mt-4 space-y-3">
+      <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
+        <input type="checkbox" [(ngModel)]="aboutNationalPatientData" class="mr-2">
+        About the National Patient Data Repository
+      </label>
+      <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
+        <input type="checkbox" [(ngModel)]="informationProvidedToGuardian" class="mr-2">
+        The information has been provided to the minor patient's guardian or legal representative
+      </label>
+    </div>
+  </div>
+  <div class="mt-10 mb-4">
+    <p class="text-[20px] font-medium">Consents</p>
+    <p class="text-gray-800 text-sm font-medium mt-2">The patient consents to the disclosure of information</p>
+    <p class=" text-[16px] text-[#414651] mt-6">Disclosure of information:</p>
+    <div class="mt-3 space-y-3">
+      <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
+        <input type="checkbox" [(ngModel)]="aboutNationalPatientData" class="mr-2">
+        Between healthcare service providers &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Data: 26.10.2024, Approver: Marja
+        Lehtonen
+      </label>
+
+      <div
+        class="inline-flex items-center cursor-pointer gap-x-1 text-[12px] text-white bg-[#00447F] transition px-2 py-1 rounded-sm w-fit">
+        Withdraw consent
+      </div>
+
+    </div>
+    <p class=" text-[16px] text-[#414651] mt-6">Visibility of social and healthcare data:</p>
+    <div class="mt-3 space-y-3">
+      <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
+        <input type="checkbox" [(ngModel)]="informationProvidedToGuardian" class="mr-2">
+      </label>
+    </div>
+  </div>
+  <div class="w-full h-[1px] bg-gray-200 my-4"></div>
+  <div class=" w-full flex flex-row items-center justify-start rounded-full bg-slate-200 h-[44px] px-[2px] gap-x-2">
+    <img class="w-10 h-10 rounded-full" src="../../../../../assets/icons/info_icon.png" alt="">
+    <p class="text-sm text-gray-800">
+      The patient’s email address is missing. Open the patient’s basic information.
+    </p>
+  </div>
+  <div class="mt-6">
+    <p class="text-[20px] font-medium">SMS and email consents</p>
+    <p class="text-gray-800 text-sm font-medium mt-2">The patient allows:</p>
+    <div class="mt-4 space-y-3">
+      <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
+        <input type="checkbox" [(ngModel)]="aboutNationalPatientData" class="mr-2">
+        Sending reminders via text mesage (09.12.2017, System)
+      </label>
+      <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
+        <input type="checkbox" [(ngModel)]="informationProvidedToGuardian" class="mr-2">
+        Sending health information via text message.
+      </label>
+      <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
+        <input type="checkbox" [(ngModel)]="informationProvidedToGuardian" class="mr-2">
+        Sending emails.
+      </label>
+    </div>
+  </div>
+  <div class="w-full h-[1px] bg-gray-200 my-4"></div>
+  <div class="flex justify-start gap-4">
+    <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button">
+      Save
+    </button>
+    <button class="px-6 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400 transition" type="button">
+      Close
+    </button>
+  </div>
+</div>
