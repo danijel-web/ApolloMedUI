@@ -10,6 +10,7 @@ import { authConfig } from './services/auth/auth-config';
 import { authModuleConfig } from './services/auth/auth-module-config';
 import { storageFactory } from './services/auth/auth-app-initializer.factory';
 import { HttpErrorInterceptor } from '@shared/interceptors/http-error.interceptor'; // Import the shared interceptor
+import { TenantInterceptor } from '@shared/interceptors/tenant.interceptor';
 
 import { importProvidersFrom } from '@angular/core';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
@@ -44,7 +45,8 @@ export const appConfig: ApplicationConfig = {
     { provide: OAuthModuleConfig, useValue: authModuleConfig },
     { provide: OAuthStorage, useFactory: storageFactory },
 
-    // Register the HttpErrorInterceptor
+    // Register HTTP Interceptors
     { provide: HTTP_INTERCEPTORS, useClass: HttpErrorInterceptor, multi: true },
+    { provide: HTTP_INTERCEPTORS, useClass: TenantInterceptor, multi: true },
   ]
 };

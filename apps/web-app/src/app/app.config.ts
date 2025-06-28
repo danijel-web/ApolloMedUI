@@ -9,6 +9,7 @@ import { storageFactory } from './services/auth/auth-app-initializer.factory';
 import { authConfig } from './services/auth/auth-config';
 import { authModuleConfig } from './services/auth/auth-module-config';
 import { HttpErrorInterceptor } from '@shared/interceptors/http-error.interceptor';
+import { TenantInterceptor } from '@shared/interceptors/tenant.interceptor';
 
 // 🌐 NGX-TRANSLATE
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
@@ -39,8 +40,9 @@ export const appConfig: ApplicationConfig = {
     { provide: OAuthModuleConfig, useValue: authModuleConfig },
     { provide: OAuthStorage, useFactory: storageFactory },
 
-    // 👇 Error Interceptor
+    // 👇 HTTP Interceptors
     { provide: HTTP_INTERCEPTORS, useClass: HttpErrorInterceptor, multi: true },
+    { provide: HTTP_INTERCEPTORS, useClass: TenantInterceptor, multi: true },
 
     // ✅ Add ngx-translate globally
     importProvidersFrom(
