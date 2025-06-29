@@ -4,25 +4,13 @@ import { Observable } from 'rxjs';
 import { isPlatformBrowser } from '@angular/common';
 import { TenantService } from '../services/tenant.service';
 
-// API configuration interface
-export interface ApiConfig {
-  baseUrl: string;
-  alternativeUrls?: string[];
-}
-
 @Injectable()
 export class TenantInterceptor implements HttpInterceptor {
-  private apiConfig: ApiConfig | null = null;
 
   constructor(
     private tenantService: TenantService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
-
-  // Initialize method to be called from app component with environment config
-  initialize(apiConfig: ApiConfig): void {
-    this.apiConfig = apiConfig;
-  }
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     // Don't add tenant headers for external URLs
@@ -70,36 +58,33 @@ export class TenantInterceptor implements HttpInterceptor {
   }
 
   private isInternalRequest(url: string): boolean {
-    // If API config is not initialized, use basic fallback
-    if (!this.apiConfig) {
-      return this.isBasicInternalRequest(url);
-    }
-
-    // Check against configured API base URL
-    if (url.includes(this.apiConfig.baseUrl) || url.startsWith(this.apiConfig.baseUrl)) {
-      return true;
-    }
-
-    // Check against alternative URLs if provided
-    if (this.apiConfig.alternativeUrls) {
-      for (const altUrl of this.apiConfig.alternativeUrls) {
-        if (url.includes(altUrl) || url.startsWith(altUrl)) {
-          return true;
-        }
-      }
-    }
-
-    // Check for relative API URLs
+    // Check for relative API URLs (this covers most cases)
     if (url.startsWith('/api/') || url.includes('/api/')) {
       return true;
     }
 
-    return false;
-  }
+    // For absolute URLs, check if it's the same origin
+    if (isPlatformBrowser(this.platformId)) {
+      try {
+        const requestUrl = new URL(url, window.location.origin);
+        const currentOrigin = window.location.origin;
+        
+        // If same origin, it's internal
+        if (requestUrl.origin === currentOrigin) {
+          return true;
+        }
+        
+        // Check if the URL contains /api/ path
+        if (requestUrl.pathname.includes('/api/')) {
+          return true;
+        }
+      } catch (e) {
+        // If URL parsing fails, treat as external
+        return false;
+      }
+    }
 
-  private isBasicInternalRequest(url: string): boolean {
-    // Fallback logic when API config is not available
-    return url.includes('/api/') || url.startsWith('/api/');
+    return false;
   }
 
   private isDevelopment(): boolean {
