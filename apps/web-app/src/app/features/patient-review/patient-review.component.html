@@ -106,53 +106,18 @@
         </div>
       </mat-card>
     </div>
-    <div class="flex flex-col gap-6">
-      <mat-card class="!rounded-lg !shadow-none !hidden xl:!block !flex !flex-shrink-0 items-center 3xl:!w-[240px] !w-[280px] !bg-white !border-[#DFDFDF] !border-[1px]"
-      [ngClass]="{'!h-[770px]': !eventId, '!h-[400px]': eventId}">
-        <div class="w-full px-6 h-full flex flex-col" [ngClass]="{'pt-6': !eventId, 'justify-start py-6 gap-4 items-center': eventId}">
-          <ng-container *ngIf="!eventId flex flex-col items-center justify-center">
-            <div class="text-[16px] text-[#464646]">Shortcut Keys</div>
-            <div class="flex flex-row items-center cursor-pointer mt-6 gap-x-3 bg-[#F2F4F7] transition p-[11px] rounded-[5px] border-[1px] border-[#EBEBEB]"
-            (click)="openRightSidebar('create_visit_text')">
-              <mat-icon class="!text-blue-600 !text-[40px] !w-[40px] !h-[40px]">edit_note</mat-icon>
-              <div class="!text-[16px] text-[#111320]">Create a visit text</div>
-            </div>
-            <div class="flex flex-row items-center cursor-pointer mt-3 gap-x-3 bg-[#F2F4F7] transition p-[11px] rounded-[5px] border-[1px] border-[#EBEBEB]"
-            (click)="openRightSidebar('create_certificate')">
-              <mat-icon class="!text-blue-600 !text-[40px] !w-[40px] !h-[40px]">assignment_add</mat-icon>
-              <div class="!text-[16px] text-[#111320]">Create a certificate</div>
-            </div>
-            <div class="flex flex-row items-center cursor-pointer mt-3 gap-x-3 bg-[#F2F4F7] transition p-[11px] rounded-[5px] border-[1px] border-[#EBEBEB]"
-            (click)="openRightSidebar('way_you_go')">
-              <mat-icon class="!text-blue-600 !text-[40px] !w-[40px] !h-[40px]">outbox</mat-icon>
-              <div class="!text-[16px] text-[#111320]">The way you go</div>
-            </div>
-            <div class="flex flex-row items-center cursor-pointer mt-8 gap-x-3 bg-[#F2F4F7] transition p-[11px] rounded-[5px] border-[1px] border-[#EBEBEB]"
-            (click)="openRightSidebar('medication_list')">
-              <mat-icon class="!text-[#618aaf] !text-[40px] !w-[40px] !h-[40px]">medication</mat-icon>
-              <div class="!text-[16px] text-[#111320]">Medication list</div>
-            </div>
-            <div class="flex flex-row items-center cursor-pointer mt-3 gap-x-3 bg-[#F2F4F7] transition p-[11px] rounded-[5px] border-[1px] border-[#EBEBEB]"
-            (click)="openRightSidebar('create_prescription')">
-              <mat-icon class="!text-[#618aaf] !text-[40px] !w-[40px] !h-[40px]">sticky_note_2</mat-icon>
-              <div class="!text-[16px] text-[#111320]">Create a prescription</div>
-            </div>
-            <div class="flex flex-row items-center cursor-pointer mt-8 gap-x-3 bg-[#F2F4F7] transition p-[11px] rounded-[5px] border-[1px] border-[#EBEBEB]"
-            (click)="openRightSidebar('laboratory_referral')">
-              <mat-icon class="!text-[#9ecefc] !text-[40px] !w-[40px] !h-[40px]">checkbox</mat-icon>
-              <div class="!text-[16px] text-[#111320]">Laboratory referral</div>
-            </div>
-            <div class="flex flex-row items-center cursor-pointer mt-8 gap-x-3 bg-[#F2F4F7] transition p-[11px] rounded-[5px] border-[1px] border-[#EBEBEB]"
-            (click)="openRightSidebar('imaging_referral')">
-              <mat-icon class="!text-[#a9bed2] !text-[40px] !w-[40px] !h-[40px]">checkbox</mat-icon>
-              <div class="!text-[16px] text-[#111320]">Imaging referral</div>
-            </div>
-            <div class="flex flex-row items-center cursor-pointer mt-8 gap-x-3 bg-[#F2F4F7] transition p-[11px] rounded-[5px] border-[1px] border-[#EBEBEB]"
-            (click)="openRightSidebar('regulations')">
-              <mat-icon class="!text-[#f6b1c0] !text-[40px] !w-[40px] !h-[40px]">medical_services</mat-icon>
-              <div class="!text-[16px] text-[#111320]">Regulations</div>
-            </div>
-          </ng-container>
+    <mat-card
+      class="!rounded-lg !shadow-none !hidden xl:!block !flex !flex-shrink-0 items-center 3xl:!w-[240px] !w-[240px] !bg-white !border-[#DFDFDF] !border-[1px]"
+      [ngClass]="{'!h-[192px]': !eventId, '!h-[400px]': eventId}">
+      <div class="w-full px-6 h-full flex flex-col gap-4 items-center "
+        [ngClass]="{'justify-center': !eventId, 'justify-start py-6': eventId}">
+        <ng-container *ngIf="!eventId">
+          <div class="text-[20px] text-[#464646] font-semibold text-center">{{ 'CREATE_NEW_DIAGNOSIS' | translate }}
+          </div>
+          <button mat-raised-button color="primary" class="!bg-[#0880EA] !rounded-md !py-2 !text-white">
+            <p class="py-1">{{ 'CREATE_NEW_VISIT' | translate }}</p>
+          </button>
+        </ng-container>
           
           <ng-container *ngIf="eventId">
             <div class=" w-full text-[16px] text-[#717680] text-left font-semibold">Shortcuts</div>
@@ -191,12 +156,6 @@
           </ng-container>
         </div>
       </mat-card>
-      <div *ngIf="!eventId">
-        <div class="w-full flex flex-row items-center justify-center cursor-pointer bg-[#0880EA] transition py-[12px] rounded-[6px]">
-          <div class="!text-[16px] text-white flex text-center items-center">Close this event</div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- Right Sidebar -->
@@ -216,47 +175,23 @@
         <ng-container [ngSwitch]="currentOpenSidebar">
           <div *ngSwitchCase="'statement'">
             <!-- Statement content -->
-            <app-statement />
+             <p>Statement component</p>
           </div>
           <div *ngSwitchCase="'certificate'">
             <!-- Certificate content -->
-            <app-certificate />
+            <p>Certificate component</p>
           </div>
           <div *ngSwitchCase="'make_referral'">
             <!-- Referral content -->
-            <app-make-referral />
+            <p>Make referral component</p>
           </div>
           <div *ngSwitchCase="'medication'">
             <!-- Medication content -->
-            <app-medication />
+            <p>Medication component</p>
           </div>
           <div *ngSwitchCase="'prescription'">
             <!-- Prescription content -->
-            <app-prescription />
-          </div>
-          <div *ngSwitchCase="'create_visit_text'">
-            <app-create-visit-text />
-          </div>
-          <div *ngSwitchCase="'create_certificate'">
-            <app-create-certificate />
-          </div>
-          <div *ngSwitchCase="'way_you_go'">
-            <app-way-you-go />
-          </div>
-          <div *ngSwitchCase="'medication_list'">
-            <app-medication-list />
-          </div>
-          <div *ngSwitchCase="'create_prescription'">
-            <app-create-prescription />
-          </div>
-          <div *ngSwitchCase="'laboratory_referral'">
-            <app-laboratory-referral />
-          </div>
-          <div *ngSwitchCase="'imaging_referral'">
-            <app-image-referral />
-          </div>
-          <div *ngSwitchCase="'regulations'">
-            <app-regulation />
+            <p>Prescription component</p>
           </div>
         </ng-container>
       </div>

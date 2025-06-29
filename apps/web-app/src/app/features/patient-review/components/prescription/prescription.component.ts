@@ -1,9 +1,0 @@
-import { Component } from '@angular/core';
-
-@Component({
-  selector: 'app-prescription',
-  standalone: true,
-  templateUrl: './prescription.component.html',
-  styleUrls: ['./prescription.component.css']
-})
-export class PrescriptionComponent {} 

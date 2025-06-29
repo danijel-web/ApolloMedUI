@@ -14,19 +14,6 @@ import { FormsModule } from '@angular/forms';
 import { AppSelectComponent } from './components/app-select/app-select.component';
 import { ExpandToggleButtonComponent } from './components/expand-toggle-button/expand-toggle-button.component';
 import { AccordianTableComponent } from './components/accordian-table/accordian-table.component';
-import { MedicationListComponent } from './components/medication-list/medication-list.component';
-import { StatementComponent } from './components/statement/statement.component';
-import { CertificateComponent } from './components/certificate/certificate.component';
-import { MakeReferralComponent } from './components/make-referral/make-referral.component';
-import { CreateCertificateComponent } from './components/create-certificate/create-certificate.component';
-import { CreateVisitTextComponent } from './components/create-visit-text/create-visit-text.component';
-import { MedicationComponent } from './components/medication/medication.component';
-import { PrescriptionComponent } from './components/prescription/prescription.component';
-import { CreatePrescriptionComponent } from './components/create-prescription/create-prescription.component';
-import { LaboratoryReferralComponent } from './components/laboratory-referral/laboratory-referral.component';
-import { ImageReferralComponent } from './components/image-referral/image-referral.component';
-import { RegulationComponent } from './components/regulation/regulation.component';
-import { WayYouGoComponent } from './components/way-you-go/way-you-go.component';
 import { PatientService, PatientDto, PatientAppointment } from '../../services/patient/patient.service';
 import { CommonModule } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -55,19 +42,6 @@ import { TranslateModule } from '@ngx-translate/core';
     ExpandToggleButtonComponent,
     AccordianTableComponent,
     MatProgressSpinnerModule,
-    MedicationListComponent,
-    StatementComponent,
-    CertificateComponent,
-    MakeReferralComponent,
-    MedicationComponent,
-    PrescriptionComponent,
-    CreatePrescriptionComponent,
-    CreateVisitTextComponent,
-    CreateCertificateComponent,
-    LaboratoryReferralComponent,
-    ImageReferralComponent,
-    RegulationComponent,
-    WayYouGoComponent
   ],
   templateUrl: './patient-review.component.html',
   styleUrls: ['./patient-review.component.css']
@@ -87,9 +61,9 @@ export class PatientReviewComponent implements OnInit {
   public expandedIndexes: number[] = [];
   isSidebarOpen: boolean = false;
   isRightSidebarOpen = false;
-  activeSidebarContent: 'statement' | 'certificate' | 'make_referral' | 'medication' | 'prescription' | 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'medication_list' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'regulations' | null = null;
+  activeSidebarContent: 'statement' | 'certificate' | 'make_referral' | 'medication' | 'prescription' | null = null;
   sidebarTitle = '';
-  currentOpenSidebar: 'statement' | 'certificate' | 'make_referral' | 'medication' | 'prescription' | 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'medication_list' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'regulations' | null = null;
+  currentOpenSidebar: 'statement' | 'certificate' | 'make_referral' | 'medication' | 'prescription'  | null = null;
 
   get tableData() {
     if (!this.appointments || !Array.isArray(this.appointments)) {
@@ -196,33 +170,6 @@ export class PatientReviewComponent implements OnInit {
           case 'prescription':
             this.openRightSidebar(stDest);
             break;
-          case 'create_visit_text':
-            this.openRightSidebar(stDest);
-            break;
-          case 'create_certificate':
-            this.openRightSidebar(stDest);
-            break;
-          case 'way_you_go':
-            this.openRightSidebar(stDest);
-            break;
-          case 'medication_list':
-            this.openRightSidebar(stDest);
-            break;
-          case 'create_prescription':
-            this.openRightSidebar(stDest);
-            break;
-          case 'laboratory_referral':
-            this.openRightSidebar(stDest);
-            break;
-          case 'imaging_referral':
-            this.openRightSidebar(stDest);
-            break;
-          case 'regulations':
-            this.openRightSidebar(stDest);
-            break;
-            
-            
-            
         }
         // Clear the destination after using it
         localStorage.removeItem('shortcut_destination');
@@ -322,7 +269,7 @@ export class PatientReviewComponent implements OnInit {
     }
   }
 
-  openRightSidebar(content: 'statement' | 'certificate' | 'make_referral' | 'medication' | 'prescription' | 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'medication_list' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'regulations' | 'create_visit_text' | 'create_certificate' | 'make_referral' | 'medication_list' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'regulations') {
+  openRightSidebar(content: 'statement' | 'certificate' | 'make_referral' | 'medication' | 'prescription') {
     this.currentOpenSidebar = content;
     this.activeSidebarContent = content;
     this.isRightSidebarOpen = true;
@@ -345,30 +292,6 @@ export class PatientReviewComponent implements OnInit {
       case 'prescription':
         this.sidebarTitle = 'Prescription';
         break;
-      case 'create_visit_text':
-        this.sidebarTitle = 'Create a visit text';
-        break;
-      case 'create_certificate':
-        this.sidebarTitle = 'Create a certificate';
-        break;    
-      case 'way_you_go':
-        this.sidebarTitle = 'The way you go';
-        break;
-      case 'medication_list':
-        this.sidebarTitle = 'Medication list';
-        break;
-      case 'create_prescription':
-        this.sidebarTitle = 'Create a prescription';
-        break;
-      case 'laboratory_referral':
-        this.sidebarTitle = 'Laboratory referral';
-        break;
-      case 'imaging_referral':
-        this.sidebarTitle = 'Imaging referral';
-        break;
-      case 'regulations':
-        this.sidebarTitle = 'Regulations';
-        break;
     }
   }
 
@@ -379,7 +302,7 @@ export class PatientReviewComponent implements OnInit {
   }
 
   // Add a method to handle external sidebar opening
-  setCurrentSidebar(content: 'statement' | 'certificate' | 'make_referral' | 'medication' | 'prescription' | 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'medication_list' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'regulations' | null) {
+  setCurrentSidebar(content: 'statement' | 'certificate' | 'make_referral' | 'medication' | 'prescription'  | null) {
     if (content) {
       this.openRightSidebar(content);
     } else {
