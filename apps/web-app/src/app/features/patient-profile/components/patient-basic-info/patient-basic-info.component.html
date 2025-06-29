@@ -1,5 +1,5 @@
 <div class="flex flex-col gap-12">
-	<div class="flex flex-row gap-8 w-full">
+	<div class="flex flex-col xl:flex-row gap-8 xl:gap-0 w-full">
 		<div class="flex flex-1 flex-col">
 			<label class="font-medium mb-1">Home municipality:</label>
 			<app-select [options]="homeOptions" [placeholder]="'Select home municipality'" [(value)]="homeType"></app-select>
@@ -7,8 +7,7 @@
 		<div class="flex-1"></div>
 	</div>
 
-
-	<div class="flex flex-row gap-8 w-full">
+	<div class="flex flex-col xl:flex-row gap-8 w-full">
 		<!-- Permanent address part -->
 		<div class="flex-1 flex flex-col gap-4">
 			<div class="font-semibold mb-2">Permanent Address</div>
@@ -51,7 +50,7 @@
 			</div>
 		</div>
 		<!-- Contact part -->
-		<div class="flex-1 flex flex-col gap-4">
+		<div class="flex-1 flex flex-col gap-4 mt-8 lg:mt-0">
 			<div class="font-semibold mb-2">Contact information</div>
 			<div>
 				<label class="block mb-1">Phone:</label>
@@ -91,7 +90,7 @@
 	</div>
 
 	<!-- Third line: Language/Citizenship and Primary Contact Person -->
-	<div class="flex flex-row gap-8 w-full mt-6">
+	<div class="flex flex-col xl:flex-row gap-8 w-full mt-6">
 		<!-- Language and Citizenship part -->
 		<div class="flex-1 flex flex-col" >
 			<div class="flex flex-col gap-4">

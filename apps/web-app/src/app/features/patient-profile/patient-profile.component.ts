@@ -70,13 +70,13 @@ export class PatientProfileComponent implements OnInit {
     'Contacts and organizations',
     'Disclusures and consents',
     'Expressions of will',
-    'Responsible nourses and doctors',
+    'Responsible nurses and doctors',
     'Client groups',
     'Prohibitions',
     'Prescription-related restrictions',
     'Other information'
   ];
-  selectedMenuIndex = 5;
+  selectedMenuIndex = 0;
 
   selectMenu(index: number): void {
     this.selectedMenuIndex = index;

@@ -2,7 +2,8 @@
   <p class="text-[20px] font-medium">Contact persons</p>
   <div class="flex items-center gap-4 mt-4">
     <div
-      class="flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-white bg-[#00447F] transition px-2 py-1 rounded-sm">
+      class="flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-white bg-[#00447F] transition px-2 py-1 rounded-sm"
+      (click)="openAddContactModal()">
       <mat-icon class="text-base !text-[12px] !w-3 !h-3">add</mat-icon>
       Add
     </div>
@@ -14,7 +15,8 @@
   </div>
   <!-- Contact persons table -->
   <div class="overflow-x-auto mt-8">
-    <table class="min-w-full bg-white border border-gray-300 shadow-sm">
+    <!-- Table for xl and up -->
+    <table class="min-w-full bg-white border border-gray-300 shadow-sm hidden xl:table">
       <thead>
         <tr class="bg-[#E2E5E9] text-[#111320] text-xs font-semibold">
           <th class="px-4 py-2 text-left">Contact person</th>
@@ -33,7 +35,7 @@
               <div>
                 <div class="font-medium">{{ person.name }}</div>
                 <div class="text-xs text-gray-500">{{ person.relation }}</div>
-                <div *ngIf="person.isPrimary" class="text-xs text-blue-600 font-semibold">Primary contact</div>
+                <div *ngIf="person.isPrimary" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded mt-1">Primary</div>
               </div>
             </div>
           </td>
@@ -42,7 +44,7 @@
             <div>Email: {{ person.email }}</div>
             <div>Phone: {{ person.phone }}</div>
           </td>
-          <td class="px-4 py-2">{{ person.disclosure }}</td>
+          <td class="px-4 py-2">{{ person.disclosure ? 'Allowed' : 'Not allowed' }}</td>
           <td class="px-4 py-2">{{ person.payer }}</td>
           <td class="px-2 py-2">
             <button class="text-gray-500 hover:text-gray-700" (click)="removeContactPerson(i)">
@@ -52,13 +54,80 @@
         </tr>
       </tbody>
     </table>
+    <!-- Card view for < xl screens -->
+    <div class="flex flex-col gap-4 xl:hidden">
+      <div *ngFor="let person of contactPersons; let i = index" class="bg-white border border-gray-300 rounded-lg shadow-sm p-4 flex flex-col gap-2">
+        <div class="flex items-center gap-3 mb-2">
+          <img [src]="person.avatar" alt="avatar" class="w-12 h-12 rounded-md object-cover" />
+          <div>
+            <div class="font-medium text-base">{{ person.name }}</div>
+            <div class="text-xs text-gray-500">{{ person.relation }}</div>
+            <div *ngIf="person.isPrimary" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded mt-1">Primary</div>
+          </div>
+          <button class="ml-auto text-gray-500 hover:text-gray-700" (click)="removeContactPerson(i)">
+            <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
+          </button>
+        </div>
+        <div class="text-sm"><span class="font-semibold">Address:</span> {{ person.address }}</div>
+        <div class="text-sm"><span class="font-semibold">Email:</span> {{ person.email }}</div>
+        <div class="text-sm"><span class="font-semibold">Phone:</span> {{ person.phone }}</div>
+        <div class="text-sm"><span class="font-semibold">Disclosure:</span> {{ person.disclosure ? 'Allowed' : 'Not allowed' }}</div>
+        <div class="text-sm"><span class="font-semibold">Payer:</span> {{ person.payer }}</div>
+      </div>
+    </div>
   </div>
   <div class="mt-10">
     <p class="text-[20px] font-medium">Organizations</p>
-    <p class="text-gray-500 text-sm mt-2">No contact organizations found</p>
+    <ng-container *ngIf="organizations.length === 0; else orgTable">
+      <p class="text-gray-500 text-sm mt-2">No contact organizations found</p>
+    </ng-container>
+    <ng-template #orgTable>
+      <!-- Table for xl and up -->
+      <div class="overflow-x-auto mt-4 hidden xl:block">
+        <table class="min-w-full bg-white border border-gray-300 shadow-sm">
+          <thead>
+            <tr class="bg-[#E2E5E9] text-[#111320] text-xs font-semibold">
+              <th class="px-4 py-2 text-left">Name</th>
+              <th class="px-4 py-2 text-left">Address</th>
+              <th class="px-4 py-2 text-left">Phone</th>
+              <th class="px-4 py-2 text-left">Email</th>
+              <th class="px-2 py-2"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let org of organizations; let i = index" class="border-t border-gray-200 text-sm h-18">
+              <td class="px-4 py-2">{{ org.name }}</td>
+              <td class="px-4 py-2">{{ org.address }}</td>
+              <td class="px-4 py-2">{{ org.phone }}</td>
+              <td class="px-4 py-2">{{ org.email }}</td>
+              <td class="px-2 py-2">
+                <button class="text-gray-500 hover:text-gray-700" (click)="organizations.splice(i, 1)">
+                  <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Card view for < xl screens -->
+      <div class="flex flex-col gap-4 xl:hidden mt-4">
+        <div *ngFor="let org of organizations; let i = index" class="bg-white border border-gray-300 rounded-lg shadow-sm p-4 flex flex-col gap-2">
+          <div class="flex items-center mb-2">
+            <div class="font-medium text-base">{{ org.name }}</div>
+            <button class="ml-auto text-gray-500 hover:text-gray-700" (click)="organizations.splice(i, 1)">
+              <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
+            </button>
+          </div>
+          <div class="text-sm"><span class="font-semibold">Address:</span> {{ org.address }}</div>
+          <div class="text-sm"><span class="font-semibold">Phone:</span> {{ org.phone }}</div>
+          <div class="text-sm"><span class="font-semibold">Email:</span> {{ org.email }}</div>
+        </div>
+      </div>
+    </ng-template>
     <div class="flex items-center gap-4 mt-4">
       <div
-        class="flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-white bg-[#00447F] transition px-2 py-1 rounded-sm">
+        class="flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-white bg-[#00447F] transition px-2 py-1 rounded-sm"
+        (click)="openAddOrganizationModal()">
         <mat-icon class="text-base !text-[12px] !w-3 !h-3">add</mat-icon>
         Add
       </div>
@@ -73,5 +142,175 @@
     <button class="px-6 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400 transition" type="button">
       Close
     </button>
+  </div>
+
+  <!-- Add Contact Person Modal -->
+  <div *ngIf="showAddModal" class="fixed inset-0 z-50 flex items-center justify-center bg-white/30 backdrop-blur-sm">
+    <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-md relative">
+      <button class="absolute top-2 right-2 text-gray-400 hover:text-gray-600" (click)="closeAddModal()">
+        <mat-icon>close</mat-icon>
+      </button>
+      <h2 class="text-lg font-semibold mb-4">Add Contact Person</h2>
+      <form (ngSubmit)="saveNewContact()" autocomplete="off">
+        <div class="mb-3 flex flex-col items-center justify-center">
+          <app-image-picker
+            [imageUrl]="newContact.avatar"
+            (imageSelected)="onNewContactImageSelected($event)"
+            size="large"
+            shape="rounded"
+            placeholder=""
+          ></app-image-picker>
+          <span *ngIf="showError.avatar" class="text-red-500 text-xs mt-2 text-center w-full">Avatar image is required</span>
+        </div>
+        <div class="mb-3">
+          <label class="block text-sm mb-1">Name</label>
+          <app-input
+            [value]="newContact.name"
+            (valueChange)="newContact.name = $event"
+            name="name"
+            placeholder="Enter name"
+            [validationPattern]="namePattern"
+            [errorMessage]="'Name is required'"
+            [showError]="showError.name"
+          ></app-input>
+        </div>
+        <div class="mb-3">
+          <label class="block text-sm mb-1">Relation</label>
+          <app-input
+            [value]="newContact.relation"
+            (valueChange)="newContact.relation = $event"
+            name="relation"
+            placeholder="Enter relation"
+            [validationPattern]="relationPattern"
+            [errorMessage]="'Relation is required'"
+            [showError]="showError.relation"
+          ></app-input>
+        </div>
+        <div class="mb-3">
+          <label class="block text-sm mb-1">Address</label>
+          <app-input
+            [value]="newContact.address"
+            (valueChange)="newContact.address = $event"
+            name="address"
+            placeholder="Enter address"
+            [validationPattern]="addressPattern"
+            [errorMessage]="'Address is required'"
+            [showError]="showError.address"
+          ></app-input>
+        </div>
+        <div class="mb-3">
+          <label class="block text-sm mb-1">Email</label>
+          <app-input
+            [value]="newContact.email"
+            (valueChange)="newContact.email = $event"
+            name="email"
+            placeholder="Enter email"
+            [validationPattern]="emailPattern"
+            [errorMessage]="'Invalid email address'"
+            [showError]="showError.email"
+          ></app-input>
+        </div>
+        <div class="mb-3">
+          <label class="block text-sm mb-1">Phone</label>
+          <app-input
+            [value]="newContact.phone"
+            (valueChange)="newContact.phone = $event"
+            name="phone"
+            placeholder="Enter phone"
+            [validationPattern]="phonePattern"
+            [errorMessage]="'Invalid phone number'"
+            [showError]="showError.phone"
+          ></app-input>
+        </div>
+        <div class="mb-3 flex items-center">
+          <input type="checkbox" [(ngModel)]="newContact.disclosure" name="disclosure" class="mr-2" />
+          <label>Disclosure of information</label>
+        </div>
+        <div class="mb-3">
+          <label class="block text-sm mb-1">Payer</label>
+          <app-input
+            [value]="newContact.payer"
+            (valueChange)="newContact.payer = $event"
+            name="payer"
+            placeholder="Enter payer"
+            [validationPattern]="payerPattern"
+            [errorMessage]="'Payer is required'"
+            [showError]="showError.payer"
+          ></app-input>
+        </div>
+        <div class="mb-3 flex items-center">
+          <input type="checkbox" [(ngModel)]="newContact.isPrimary" name="isPrimary" class="mr-2" />
+          <label>Primary contact</label>
+        </div>
+        <div class="flex justify-end gap-2 mt-4">
+          <button type="button" class="px-4 py-2 bg-gray-300 rounded" (click)="closeAddModal()">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded" [disabled]="showError.name || showError.email || showError.phone || showError.relation || showError.address || showError.payer || showError.avatar">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Organization Modal -->
+  <div *ngIf="showAddOrganizationModal" class="fixed inset-0 z-50 flex items-center justify-center bg-white/30 backdrop-blur-sm">
+    <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-md relative">
+      <button class="absolute top-2 right-2 text-gray-400 hover:text-gray-600" (click)="closeAddOrganizationModal()">
+        <mat-icon>close</mat-icon>
+      </button>
+      <h2 class="text-lg font-semibold mb-4">Add Organization</h2>
+      <form (ngSubmit)="saveNewOrganization()" autocomplete="off">
+        <div class="mb-3">
+          <label class="block text-sm mb-1">Name</label>
+          <app-input
+            [value]="newOrganization.name"
+            (valueChange)="newOrganization.name = $event"
+            name="orgName"
+            placeholder="Enter name"
+            [validationPattern]="orgNamePattern"
+            [errorMessage]="'Name is required'"
+            [showError]="orgShowError.name"
+          ></app-input>
+        </div>
+        <div class="mb-3">
+          <label class="block text-sm mb-1">Address</label>
+          <app-input
+            [value]="newOrganization.address"
+            (valueChange)="newOrganization.address = $event"
+            name="orgAddress"
+            placeholder="Enter address"
+            [validationPattern]="orgAddressPattern"
+            [errorMessage]="'Address is required'"
+            [showError]="orgShowError.address"
+          ></app-input>
+        </div>
+        <div class="mb-3">
+          <label class="block text-sm mb-1">Phone</label>
+          <app-input
+            [value]="newOrganization.phone"
+            (valueChange)="newOrganization.phone = $event"
+            name="orgPhone"
+            placeholder="Enter phone"
+            [validationPattern]="orgPhonePattern"
+            [errorMessage]="'Invalid phone number'"
+            [showError]="orgShowError.phone"
+          ></app-input>
+        </div>
+        <div class="mb-3">
+          <label class="block text-sm mb-1">Email</label>
+          <app-input
+            [value]="newOrganization.email"
+            (valueChange)="newOrganization.email = $event"
+            name="orgEmail"
+            placeholder="Enter email"
+            [validationPattern]="orgEmailPattern"
+            [errorMessage]="'Invalid email address'"
+            [showError]="orgShowError.email"
+          ></app-input>
+        </div>
+        <div class="flex justify-end gap-2 mt-4">
+          <button type="button" class="px-4 py-2 bg-gray-300 rounded" (click)="closeAddOrganizationModal()">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded" [disabled]="orgShowError.name || orgShowError.address || orgShowError.phone || orgShowError.email">Save</button>
+        </div>
+      </form>
+    </div>
   </div>
 </div>

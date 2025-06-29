@@ -1,0 +1,86 @@
+<div class="patient-info flex items-center gap-4 mb-4">
+  <span class="font-semibold">{{ patient.fullName }}</span>
+  <span>|</span>
+  <span>{{ patient.gender }}</span>
+  <span>|</span>
+  <span>{{ patient.birthday }}</span>
+  <span>|</span>
+  <span>ID: {{ patient.patientId }}</span>
+  <span>|</span>
+  <span>{{ patient.phoneNumber }}</span>
+  <span>|</span>
+  <span>{{ patient.city }}</span>
+  <span>|</span>
+  <span>{{ patient.language }}</span>
+</div>
+
+<div class="mt-8">
+  <p class="text-[18px] text-[#464646] font-semibold mb-4">Select the type of visit text:</p>
+  <div class="grid grid-cols-2 gap-x-8 gap-y-4">
+    <label class="flex items-center cursor-pointer text-[18px] text-[#464646]">
+      <input type="checkbox" [(ngModel)]="visitText" class="mr-2">
+      Visit text
+    </label>
+    <label class="flex items-center cursor-pointer text-[18px] text-[#464646]">
+      <input type="checkbox" [(ngModel)]="careCall" class="mr-2">
+      Care call
+    </label>
+    <label class="flex items-center cursor-pointer text-[18px] text-[#464646]">
+      <input type="checkbox" [(ngModel)]="interimAssessment" class="mr-2">
+      Interim assessment
+    </label>
+    <label class="flex items-center cursor-pointer text-[18px] text-[#464646]">
+      <input type="checkbox" [(ngModel)]="consultationRequest" class="mr-2">
+      Consultation request
+    </label>
+    <label class="flex items-center cursor-pointer text-[18px] text-[#464646]">
+      <input type="checkbox" [(ngModel)]="finalStatement" class="mr-2">
+      Final statement
+    </label>
+    <label class="flex items-center cursor-pointer text-[18px] text-[#464646]">
+      <input type="checkbox" [(ngModel)]="consultationResponse" class="mr-2">
+      Consultation response
+    </label>
+    <label class="flex items-center cursor-pointer text-[18px] text-[#464646]">
+      <input type="checkbox" [(ngModel)]="remoteReception" class="mr-2">
+      Remote reception
+    </label>
+  </div>
+
+  <!-- New 4 input components in one column -->
+  <div class="flex flex-col gap-6 mt-7">
+    <div class="relative">
+      <label class="block mb-2 text-[18px] font-semibold text-[#464646]">Reason for visit:</label>
+      <span class="absolute right-1 top-10 text-gray-400 cursor-pointer">
+        <mat-icon>mic</mat-icon>
+      </span>
+      <textarea [(ngModel)]="reasonForVisit" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none"></textarea>
+    </div>
+    <div class="relative">
+      <label class="block mb-2 text-[18px] font-semibold text-[#464646]">Previous information:</label>
+      <span class="absolute right-1 top-10 text-gray-400 cursor-pointer">
+        <mat-icon>mic</mat-icon>
+      </span>
+      <textarea [(ngModel)]="previousInformation" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none"></textarea>
+    </div>
+    <div class="relative">
+      <label class="block mb-2 text-[18px] font-semibold text-[#464646]">Current status:</label>
+      <span class="absolute right-1 top-10 text-gray-400 cursor-pointer">
+        <mat-icon>mic</mat-icon>
+      </span>
+      <textarea [(ngModel)]="currentStatus" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none"></textarea>
+    </div>
+    <div class="relative">
+      <label class="block mb-2 text-[18px] font-semibold text-[#464646]">Plan:</label>
+      <span class="absolute right-1 top-10 text-gray-400 cursor-pointer">
+        <mat-icon>mic</mat-icon>
+      </span>
+      <textarea [(ngModel)]="plan" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none"></textarea>
+    </div>
+
+    <div class="relative">
+      <label class="block mb-2 text-[18px] font-semibold text-[#464646]">diagnosis (ICD code)</label>
+      <app-input [(ngModel)]="diagnosis" placeholder="Search diagnosis..." prefixIcon="search" suffixIcon="mic"></app-input>
+    </div>
+  </div>
+</div>

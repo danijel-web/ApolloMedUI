@@ -1,1 +1,148 @@
- 
+@media (max-width: 1279px) {
+  .xl\:flex-row {
+    flex-direction: column !important;
+  }
+  .xl\:gap-x-6 {
+    gap: 0 !important;
+  }
+  .xl\:block {
+    display: none !important;
+  }
+  .xl\:table {
+    display: none !important;
+  }
+  .xl\:hidden {
+    display: block !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .xl\:flex-row {
+    flex-direction: row !important;
+  }
+  .xl\:gap-x-6 {
+    gap: 1.5rem !important;
+  }
+  .xl\:block {
+    display: block !important;
+  }
+  .xl\:table {
+    display: table !important;
+  }
+  .xl\:hidden {
+    display: none !important;
+  }
+}
+
+.max-w-screen-xl {
+  max-width: 1280px;
+}
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.sm\:px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.md\:px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+.lg\:px-16 {
+  padding-left: 4rem;
+  padding-right: 4rem;
+}
+.xl\:px-24 {
+  padding-left: 6rem;
+  padding-right: 6rem;
+}
+.\32 xl\:px-32 {
+  padding-left: 8rem;
+  padding-right: 8rem;
+}
+.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.sm\:py-6 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+.md\:py-8 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+.w-full {
+  width: 100%;
+}
+
+/* Card view improvements for client groups */
+.bg-white {
+  background: #fff;
+}
+.rounded-lg {
+  border-radius: 0.75rem;
+}
+.shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(16,30,54,0.04);
+}
+.p-4 {
+  padding: 1rem;
+}
+.gap-2 {
+  gap: 0.5rem;
+}
+.gap-3 {
+  gap: 0.75rem;
+}
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+.ml-auto {
+  margin-left: auto;
+}
+.bg-green-100 {
+  background-color: #C8FFBB;
+}
+.text-green-700 {
+  color: #15803d;
+}
+.bg-gray-200 {
+  background-color: #e5e7eb;
+}
+.text-gray-500 {
+  color: #6b7280;
+}
+
+.group .opacity-0 {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.group:hover .opacity-0 {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.w-\[220px\] {
+  width: 220px;
+}
+.\32xl\:w-\[296px\] {
+  width: 296px;
+}
+@media (min-width: 1536px) {
+  .\32xl\:w-\[296px\] {
+    width: 296px !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .max-w-\[400px\] {
+    max-width: calc(100vw - 32px) !important;
+  }
+} 

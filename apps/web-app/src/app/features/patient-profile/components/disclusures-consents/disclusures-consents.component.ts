@@ -13,4 +13,10 @@ export class DisclusuresConsentsComponent {
   @Input() patient: any;
   aboutNationalPatientData: boolean = false;
   informationProvidedToGuardian: boolean = false;
+  visibilityOfSocialAndHealthcareData: boolean = false;
+  sendingRemindersViaTextMessage: boolean = false;
+  sendingHealthInformationViaTextMessage: boolean = false;
+  sendingEmails: boolean = false;
+  disclosureOfInformation: boolean = false;
+  
 } 

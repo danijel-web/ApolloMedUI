@@ -12,10 +12,10 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class AppImagePickerComponent {
   @Input() imageUrl: string | null = null;
-  @Input() placeholder: string = 'Select Image';
+  @Input() placeholder: string = '';
   @Input() disabled: boolean = false;
   @Input() size: 'small' | 'medium' | 'large' = 'medium';
-  @Input() shape: 'circle' | 'square' | 'rounded' = 'circle';
+  @Input() shape: 'circle' | 'square' | 'rounded' = 'rounded';
   
   @Output() imageSelected = new EventEmitter<File>();
   @Output() imageRemoved = new EventEmitter<void>();
@@ -25,7 +25,7 @@ export class AppImagePickerComponent {
   uniqueId: string;
 
   constructor() {
-    this.uniqueId = 'image-picker-' + Math.random().toString(36).substr(2, 9);
+    this.uniqueId = 'image-picker-' + Math.random().toString(36);
   }
 
   get containerClasses(): string {
@@ -36,8 +36,6 @@ export class AppImagePickerComponent {
     };
 
     const shapeClasses = {
-      circle: 'rounded-full',
-      square: 'rounded-none',
       rounded: 'rounded-lg'
     };
 
@@ -46,8 +44,6 @@ export class AppImagePickerComponent {
 
   get imageClasses(): string {
     const shapeClasses = {
-      circle: 'rounded-full object-cover',
-      square: 'rounded-none object-cover',
       rounded: 'rounded-lg object-cover'
     };
 
