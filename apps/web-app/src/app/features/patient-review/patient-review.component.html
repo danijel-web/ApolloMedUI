@@ -220,7 +220,7 @@
           </div>
           <div *ngSwitchCase="'imaging_referral'">
             <!-- Imaging referral content -->
-            <app-image-referral />
+            <app-image-referral (closeSidebar)="closeRightSidebar()" />
           </div>
           <div *ngSwitchCase="'regulations'">
             <!-- Regulations content -->

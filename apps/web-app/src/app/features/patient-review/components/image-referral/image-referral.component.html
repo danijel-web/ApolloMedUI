@@ -1,4 +1,67 @@
-<div class="p-4">
-  <h3 class="text-lg font-semibold mb-2">image-referral</h3>
-  <p>image-referral component</p>
+<div class="flex flex-col gap-6">
+  <!-- 1. Name input -->
+  <div>
+    <label class="block mb-4 text-[18px] font-semibold text-[#464646]">Imaging choice</label>
+    <app-input [(ngModel)]="imagingChoice" placeholder="unit information" suffixIcon="edit"></app-input>
+  </div>
+
+  <!-- 2. Gender radio group -->
+  <div class="mt-2">
+    <p class="text-[18px] text-[#464646]">Urgency of the study:</p>
+    <div class="mt-5">
+      <div class="flex flex-row gap-4">
+        <label class="flex items-center  cursor-pointer text-[18px] text-[#464646]">
+          <input type="radio" [(ngModel)]="urgency_study" value="not-expressed" class="mr-2">
+          Urgent
+        </label>
+        <label class="flex items-center  cursor-pointer text-[18px] text-[#464646]">
+          <input type="radio" [(ngModel)]="urgency_study" value="not-donate" class="mr-2">
+          Normal urgent
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Diagnosis input -->
+  <div>
+    <label class="block mb-2 text-[18px] text-[#464646]">Select a radiological examination:</label>
+    <app-input [(ngModel)]="radiological" placeholder="Search for research..." prefixIcon="search" suffixIcon="mic"></app-input>
+  </div>
+
+  <!-- 4. Visit type radio group -->
+  <div>
+    <p class="text-[18px] text-[#464646]">Is the patient pregnant?</p>
+    <div class="mt-5">
+      <div class="flex flex-row gap-4">
+        <label class="flex items-center cursor-pointer text-[18px] text-[#464646]">
+          <input type="radio" [(ngModel)]="pregnant" value="not-expressed" class="mr-2">
+          Yes
+        </label>
+        <label class="flex items-center  cursor-pointer text-[18px] text-[#464646]">
+          <input type="radio" [(ngModel)]="pregnant" value="not-donate" class="mr-2">
+          No
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Notes textarea -->
+  <div>
+    <label class="block mb-2 text-[18px] text-[#464646]">Text</label>
+    <textarea [(ngModel)]="text" placeholder="text" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none"></textarea>
+  </div>
+
+  <div class="flex flex-row gap-x-2 items-center justify-end border-t-[2px] p-6 border-[#EBEBEB]">
+    <div>
+      <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]">
+        <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">Save</div>
+      </div>
+    </div>
+    <div>
+      <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]"
+           (click)="onCloseSidebar()">
+        <div class="!text-[16px] text-[#66717f] flex text-center items-center">Close</div>
+      </div>
+    </div>
+  </div>
 </div> 
