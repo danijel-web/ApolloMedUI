@@ -24,6 +24,7 @@ export class AppInputComponent {
   @Input() hasSuffixClick: boolean = false;
   @Input() validationPattern: RegExp | null = null;
   @Input() errorMessage: string = 'Invalid input';
+  @Input() showError: boolean = false;
 
   @Output() valueChange = new EventEmitter<string>();
   @Output() prefixClick = new EventEmitter<void>();
@@ -44,6 +45,16 @@ export class AppInputComponent {
     } else {
       this.isInvalid = false;
       this.validationChange.emit(true);
+    }
+  }
+
+  ngOnChanges() {
+    if (this.showError) {
+      if (this.validationPattern) {
+        this.isInvalid = !this.validationPattern.test(this.value || '');
+      } else {
+        this.isInvalid = !(this.value && this.value.length > 0);
+      }
     }
   }
 }

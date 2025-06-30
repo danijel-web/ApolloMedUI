@@ -1,0 +1,21 @@
+.pb-info-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+.pb-info-row {
+  margin-bottom: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.pb-info-label {
+  font-weight: 500;
+  color: #1E3E6E;
+} 
+
+.pbi-title {
+  font: 20px;
+  color: #111320;
+  margin-bottom: 20px;
+  font-weight: 600;
+}

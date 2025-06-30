@@ -24,6 +24,9 @@
         </div>
       </mat-card>
       <mat-card class="!rounded-lg !bg-[#E2E5E9] !border-[#D5D7DA] !border-[1px] !rounded-lg !shadow-none p-6">
+        <div class="absolute right-2 top-2 cursor-pointer text-[#465261]" (click)="viewPatientProfile()">
+          <mat-icon>open_in_new</mat-icon>
+        </div>
         <div class="flex flex-col gap-2">
           <app-diagnosis-info [label]="'DIAGNOSES_AND_PERMANENT' | translate"
             [value]="patient.diagnoses"></app-diagnosis-info>
@@ -103,7 +106,6 @@
         </div>
       </mat-card>
     </div>
-
     <mat-card
       class="!rounded-lg !shadow-none !hidden xl:!block !flex !flex-shrink-0 items-center 3xl:!w-[240px] !w-[240px] !bg-white !border-[#DFDFDF] !border-[1px]"
       [ngClass]="{'!h-[192px]': !eventId, '!h-[400px]': eventId}">
@@ -116,55 +118,56 @@
             <p class="py-1">{{ 'CREATE_NEW_VISIT' | translate }}</p>
           </button>
         </ng-container>
-        <ng-container *ngIf="eventId">
-          <div class=" w-full text-[16px] text-[#717680] text-left font-semibold">Shortcuts</div>
-          <div class="flex flex-col gap-3 w-full">
-            <div
-              class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
-              (click)="openRightSidebar('statement')">
-              <mat-icon class="!text-blue-600">edit_note</mat-icon>
-              <p class="text-[16px] text-[#111320]">Statement</p>
+          
+          <ng-container *ngIf="eventId">
+            <div class=" w-full text-[16px] text-[#717680] text-left font-semibold">Shortcuts</div>
+            <div class="flex flex-col gap-3 w-full">
+              <div
+                class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
+                (click)="openRightSidebar('statement')">
+                <mat-icon class="!text-blue-600">edit_note</mat-icon>
+                <p class="text-[16px] text-[#111320]">Statement</p>
+              </div>
+              <div
+                class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
+                (click)="openRightSidebar('certificate')">
+                <mat-icon class="!text-blue-600">assignment_turned_in</mat-icon>
+                <p class="text-[16px] text-[#111320]">Certificate</p>
+              </div>
+              <div
+                class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
+                (click)="openRightSidebar('make_referral')">
+                <mat-icon class="!text-blue-600">edit_note</mat-icon>
+                <p class="text-[16px] text-[#111320]">Make a referral</p>
+              </div>
+              <div
+                class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
+                (click)="openRightSidebar('medication')">
+                <mat-icon class="!text-blue-600">edit_note</mat-icon>
+                <p class="text-[16px] text-[#111320]">Medication</p>
+              </div>
+              <div
+                class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
+                (click)="openRightSidebar('prescription')">
+                <mat-icon class="!text-blue-600">edit_note</mat-icon>
+                <p class="text-[16px] text-[#111320]">Prescription</p>
+              </div>
             </div>
-            <div
-              class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
-              (click)="openRightSidebar('certificate')">
-              <mat-icon class="!text-blue-600">assignment_turned_in</mat-icon>
-              <p class="text-[16px] text-[#111320]">Certificate</p>
-            </div>
-            <div
-              class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
-              (click)="openRightSidebar('referral')">
-              <mat-icon class="!text-blue-600">edit_note</mat-icon>
-              <p class="text-[16px] text-[#111320]">Make a referral</p>
-            </div>
-            <div
-              class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
-              (click)="openRightSidebar('medication')">
-              <mat-icon class="!text-blue-600">edit_note</mat-icon>
-              <p class="text-[16px] text-[#111320]">Medication</p>
-            </div>
-            <div
-              class="w-full p-3 bg-[#F2F4F7] rounded-sm border-[1px] border-[#EBEBEB] shadow-sm flex flex-row justify-start items-center gap-3 cursor-pointer"
-              (click)="openRightSidebar('prescription')">
-              <mat-icon class="!text-blue-600">edit_note</mat-icon>
-              <p class="text-[16px] text-[#111320]">Prescription</p>
-            </div>
-          </div>
-        </ng-container>
-      </div>
-    </mat-card>
+          </ng-container>
+        </div>
+      </mat-card>
   </div>
 
   <!-- Right Sidebar -->
-  <div class="fixed top-0 right-0 h-full bg-white shadow-lg border-l-[1px] border-[#DFDFDF] z-50 transform transition-transform duration-300 ease-in-out"
+  <div class="fixed top-0 right-0 h-full bg-white shadow-lg border-l-[1px] border-[#DFDFDF] z-50 transform transition-transform duration-300 ease-in-out z-100"
     [class.translate-x-0]="currentOpenSidebar !== null"
     [class.translate-x-full]="currentOpenSidebar === null"
-    [class.w-[400px]]="currentOpenSidebar !== null">
+    [class.w-[612px]]="currentOpenSidebar !== null">
     <div class="h-full flex flex-col">
       <!-- Header with close button -->
-      <div class="p-4 border-b border-[#DFDFDF] flex items-center">
+      <div class="p-4 bg-[#F2F4F7] flex items-center">
         <mat-icon (click)="closeRightSidebar()" class="!rotate-180 !cursor-pointer">arrow_forward</mat-icon>
-        <h2 class="ml-2 text-[18px] font-semibold text-[#111320]">{{ sidebarTitle }}</h2>
+        <h2 class="ml-3 text-[24px] font-semibold text-[#343434]">{{ sidebarTitle }}</h2>
       </div>
       
       <!-- Content area with scrolling -->
@@ -172,23 +175,23 @@
         <ng-container [ngSwitch]="currentOpenSidebar">
           <div *ngSwitchCase="'statement'">
             <!-- Statement content -->
-            <p>Statement content goes here</p>
+             <p>Statement component</p>
           </div>
           <div *ngSwitchCase="'certificate'">
             <!-- Certificate content -->
-            <p>Certificate content goes here</p>
+            <p>Certificate component</p>
           </div>
-          <div *ngSwitchCase="'referral'">
+          <div *ngSwitchCase="'make_referral'">
             <!-- Referral content -->
-            <p>Referral content goes here</p>
+            <p>Make referral component</p>
           </div>
           <div *ngSwitchCase="'medication'">
             <!-- Medication content -->
-            <p>Medication content goes here</p>
+            <p>Medication component</p>
           </div>
           <div *ngSwitchCase="'prescription'">
             <!-- Prescription content -->
-            <p>Prescription content goes here</p>
+            <p>Prescription component</p>
           </div>
         </ng-container>
       </div>
@@ -218,8 +221,13 @@
       <app-diagnosis-info [label]="'LANGUAGE' | translate" [value]="patient?.language"></app-diagnosis-info>
     </div>
     <div class="flex flex-col gap-2">
-      <app-diagnosis-info [label]="'DIAGNOSES_AND_PERMANENT' | translate"
-        [value]="patient?.diagnoses"></app-diagnosis-info>
+      <div class="flex flex-row justify-between">
+        <app-diagnosis-info [label]="'DIAGNOSES_AND_PERMANENT' | translate"
+          [value]="patient?.diagnoses"></app-diagnosis-info>
+        <div class="cursor-pointer text-[#465261] " (click)="viewPatientProfile()">
+          <mat-icon>open_in_new</mat-icon>
+        </div>
+      </div>
       <app-diagnosis-info [label]="'HYPERSENSITIVITY' | translate"
         [value]="patient?.hypersensitivity"></app-diagnosis-info>
       <app-diagnosis-info [label]="'TREATMENT_LIMITATIONS' | translate"

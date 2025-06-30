@@ -90,5 +90,7 @@
   "Audit Logs": "Audit-lokit",
   "Shoutcuts": "Pikakuvakkeet",
   "Appointments": "Ajanvaraukset",
-  "Medications": "Lääkkeet"
+  "Medications": "Lääkkeet",
+  "PATIENT_BASIC_INFORMATION": "Patient's basic..."
+
 }

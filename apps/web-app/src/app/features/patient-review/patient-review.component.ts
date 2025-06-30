@@ -41,7 +41,7 @@ import { TranslateModule } from '@ngx-translate/core';
     AppSelectComponent,
     ExpandToggleButtonComponent,
     AccordianTableComponent,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
   ],
   templateUrl: './patient-review.component.html',
   styleUrls: ['./patient-review.component.css']
@@ -61,9 +61,9 @@ export class PatientReviewComponent implements OnInit {
   public expandedIndexes: number[] = [];
   isSidebarOpen: boolean = false;
   isRightSidebarOpen = false;
-  activeSidebarContent: 'statement' | 'certificate' | 'referral' | 'medication' | 'prescription' | null = null;
+  activeSidebarContent: 'statement' | 'certificate' | 'make_referral' | 'medication' | 'prescription' | null = null;
   sidebarTitle = '';
-  currentOpenSidebar: 'statement' | 'certificate' | 'referral' | 'medication' | 'prescription' | null = null;
+  currentOpenSidebar: 'statement' | 'certificate' | 'make_referral' | 'medication' | 'prescription'  | null = null;
 
   get tableData() {
     if (!this.appointments || !Array.isArray(this.appointments)) {
@@ -161,7 +161,7 @@ export class PatientReviewComponent implements OnInit {
           case 'certificate':
             this.openRightSidebar(stDest);
             break;
-          case 'referral':
+          case 'make_referral':
             this.openRightSidebar(stDest);
             break;
           case 'medication':
@@ -224,6 +224,12 @@ export class PatientReviewComponent implements OnInit {
     return age;
   }
 
+  viewPatientProfile() {
+		if (this.patientId) {
+			this.router.navigate(['/patient-profile', this.patientId]);
+		}
+	}
+
   onSearchTermChange(value: string) {
     this.searchTerm = value;
     console.log('searchTerm updated:', value);
@@ -263,7 +269,7 @@ export class PatientReviewComponent implements OnInit {
     }
   }
 
-  openRightSidebar(content: 'statement' | 'certificate' | 'referral' | 'medication' | 'prescription') {
+  openRightSidebar(content: 'statement' | 'certificate' | 'make_referral' | 'medication' | 'prescription') {
     this.currentOpenSidebar = content;
     this.activeSidebarContent = content;
     this.isRightSidebarOpen = true;
@@ -276,9 +282,10 @@ export class PatientReviewComponent implements OnInit {
       case 'certificate':
         this.sidebarTitle = 'Certificate';
         break;
-      case 'referral':
-        this.sidebarTitle = 'Make a Referral';
+      case 'make_referral':
+        this.sidebarTitle = 'Make a referral';
         break;
+      
       case 'medication':
         this.sidebarTitle = 'Medication';
         break;
@@ -295,7 +302,7 @@ export class PatientReviewComponent implements OnInit {
   }
 
   // Add a method to handle external sidebar opening
-  setCurrentSidebar(content: 'statement' | 'certificate' | 'referral' | 'medication' | 'prescription' | null) {
+  setCurrentSidebar(content: 'statement' | 'certificate' | 'make_referral' | 'medication' | 'prescription'  | null) {
     if (content) {
       this.openRightSidebar(content);
     } else {
