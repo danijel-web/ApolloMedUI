@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -13,6 +13,7 @@ import { AppInputComponent } from '../../../../shared/components/app-input/app-i
 })
 export class CreateVisitTextComponent {
   @Input() patient: any;
+  @Output() closeSidebar = new EventEmitter<void>();
 
   // Checkbox states and labels
   visitText = false;
@@ -28,4 +29,8 @@ export class CreateVisitTextComponent {
   currentStatus = '';
   plan = '';
   diagnosis = '';
+
+  onCloseSidebar() {
+    this.closeSidebar.emit();
+  }
 } 

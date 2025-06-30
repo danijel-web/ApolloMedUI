@@ -1,12 +1,4 @@
-<div class="patient-info flex items-center justify-between gap-2 mb-4 border-b-[2px] border-[#EBEBEB] pb-2">
-  <span class="text-[14px] text-[#757575]">{{ patient?.fullName }}, {{ patient?.city }}</span>
-  <div class="flex flex-row items-center gap-2">
-    <span class="text-[14px] text-[#757575]">{{ patient?.updatedAt }}</span>
-    <mat-icon class="!text-[14px] !text-[#757575] !cursor-pointer !w-[14px] !h-[14px]">edit</mat-icon>
-  </div>
-</div>
-
-<div class="mt-8">
+<div>
   <p class="text-[18px] text-[#464646] font-semibold mb-4">Select the type of visit text:</p>
   <div class="grid grid-cols-2 gap-x-8 gap-y-4">
     <label class="flex items-center cursor-pointer text-[18px] text-[#464646]">
@@ -109,7 +101,8 @@
         </div>
       </div>
       <div>
-        <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]">
+        <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]"
+             (click)="onCloseSidebar()">
           <div class="!text-[16px] text-[#66717f] flex text-center items-center">Close</div>
         </div>
       </div>
