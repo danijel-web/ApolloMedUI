@@ -61,9 +61,9 @@ export class PatientReviewComponent implements OnInit {
   public expandedIndexes: number[] = [];
   isSidebarOpen: boolean = false;
   isRightSidebarOpen = false;
-  activeSidebarContent: 'statement' | 'certificate' | 'referral' | 'medication' | 'prescription' | null = null;
+  activeSidebarContent: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'medication_list' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'regulations' | null = null;
   sidebarTitle = '';
-  currentOpenSidebar: 'statement' | 'certificate' | 'referral' | 'medication' | 'prescription' | null = null;
+  currentOpenSidebar: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'medication_list' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'regulations' | null = null;
 
   get tableData() {
     if (!this.appointments || !Array.isArray(this.appointments)) {
@@ -155,19 +155,25 @@ export class PatientReviewComponent implements OnInit {
       // Add a small delay to ensure animation works
       setTimeout(() => {
         switch (stDest) {
-          case 'statement':
+          case 'create_visit_text':
             this.openRightSidebar(stDest);
             break;
-          case 'certificate':
+          case 'create_certificate':
             this.openRightSidebar(stDest);
             break;
-          case 'referral':
+          case 'way_you_go':
             this.openRightSidebar(stDest);
             break;
-          case 'medication':
+          case 'medication_list':
             this.openRightSidebar(stDest);
             break;
-          case 'prescription':
+          case 'create_prescription':
+            this.openRightSidebar(stDest);
+            break;
+          case 'laboratory_referral':
+            this.openRightSidebar(stDest);
+            break;
+          case 'imaging_referral':
             this.openRightSidebar(stDest);
             break;
         }
@@ -180,7 +186,7 @@ export class PatientReviewComponent implements OnInit {
   private loadPatientData(): void {
     this.isLoading = true;
     this.error = null;
-
+    
     this.patientService.getPatientReview(this.patientId!).subscribe({
       next: (data) => {
         this.patient = data;
@@ -263,27 +269,36 @@ export class PatientReviewComponent implements OnInit {
     }
   }
 
-  openRightSidebar(content: 'statement' | 'certificate' | 'referral' | 'medication' | 'prescription') {
+  openRightSidebar(content: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'medication_list' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'regulations') {
     this.currentOpenSidebar = content;
     this.activeSidebarContent = content;
     this.isRightSidebarOpen = true;
 
     // Set the title based on the content
     switch (content) {
-      case 'statement':
-        this.sidebarTitle = 'Statement';
+      case 'create_visit_text':
+        this.sidebarTitle = 'Create a visit text';
         break;
-      case 'certificate':
-        this.sidebarTitle = 'Certificate';
+      case 'create_certificate':
+        this.sidebarTitle = 'Create a certificate';
         break;
-      case 'referral':
-        this.sidebarTitle = 'Make a Referral';
+      case 'way_you_go':
+        this.sidebarTitle = 'The way you go';
         break;
-      case 'medication':
-        this.sidebarTitle = 'Medication';
+      case 'medication_list':
+        this.sidebarTitle = 'Medication list';
         break;
-      case 'prescription':
-        this.sidebarTitle = 'Prescription';
+      case 'create_prescription':
+        this.sidebarTitle = 'Create a prescription';
+        break;
+      case 'laboratory_referral':
+        this.sidebarTitle = 'Laboratory referral';
+        break;
+      case 'imaging_referral':
+        this.sidebarTitle = 'Imaging referral';
+        break;
+      case 'regulations':
+        this.sidebarTitle = 'Regulations';
         break;
     }
   }
@@ -295,7 +310,7 @@ export class PatientReviewComponent implements OnInit {
   }
 
   // Add a method to handle external sidebar opening
-  setCurrentSidebar(content: 'statement' | 'certificate' | 'referral' | 'medication' | 'prescription' | null) {
+  setCurrentSidebar(content: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'medication_list' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'regulations' | null) {
     if (content) {
       this.openRightSidebar(content);
     } else {
