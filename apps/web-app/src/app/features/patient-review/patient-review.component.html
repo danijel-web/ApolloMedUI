@@ -216,7 +216,7 @@
           </div>
           <div *ngSwitchCase="'laboratory_referral'">
             <!-- Laboratory referral content -->
-            <app-laboratory-referral />
+            <app-laboratory-referral [patient]="patient" />
           </div>
           <div *ngSwitchCase="'imaging_referral'">
             <!-- Imaging referral content -->
