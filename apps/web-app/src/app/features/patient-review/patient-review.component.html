@@ -174,15 +174,15 @@
   </div>
 
   <!-- Right Sidebar -->
-  <div class="fixed top-0 right-0 h-full bg-white shadow-lg border-l-[1px] border-[#DFDFDF] z-50 transform transition-transform duration-300 ease-in-out"
+  <div class="fixed top-0 right-0 h-full bg-white shadow-lg border-l-[1px] border-[#DFDFDF] z-100 transform transition-transform duration-300 ease-in-out"
     [class.translate-x-0]="currentOpenSidebar !== null"
     [class.translate-x-full]="currentOpenSidebar === null"
-    [class.w-[400px]]="currentOpenSidebar !== null">
+    [class.w-[612px]]="currentOpenSidebar !== null">
     <div class="h-full flex flex-col">
       <!-- Header with close button -->
-      <div class="p-4 border-b border-[#DFDFDF] flex items-center">
+      <div class="p-2 flex items-center bg-[#F2F4F7]">
         <mat-icon (click)="closeRightSidebar()" class="!rotate-180 !cursor-pointer">arrow_forward</mat-icon>
-        <h2 class="ml-2 text-[18px] font-semibold text-[#111320]">{{ sidebarTitle }}</h2>
+        <h2 class="ml-2 text-[24px] font-semibold text-[#343434]">{{ sidebarTitle }}</h2>
       </div>
       
       <!-- Content area with scrolling -->
@@ -190,35 +190,35 @@
         <ng-container [ngSwitch]="currentOpenSidebar">
           <div *ngSwitchCase="'create_visit_text'">
             <!-- Statement content -->
-            <p>Create a visit text content goes here</p>
+           <app-create-visit-text [patient]="patient" />
           </div>
           <div *ngSwitchCase="'create_certificate'">
             <!-- Certificate content -->
-            <p>Certificate content goes here</p>
+            <app-create-certificate />
           </div>
           <div *ngSwitchCase="'way_you_go'">
             <!-- Referral content -->
-            <p>The way you go content goes here</p>
+            <app-way-you-go />
           </div>
           <div *ngSwitchCase="'medication_list'">
             <!-- Medication content -->
-            <p>Medication content goes here</p>
+            <app-medication-list />
           </div>
           <div *ngSwitchCase="'create_prescription'">
             <!-- Prescription content -->
-            <p>Prescription content goes here</p>
+            <app-create-prescription />
           </div>
           <div *ngSwitchCase="'laboratory_referral'">
             <!-- Laboratory referral content -->
-            <p>Laboratory referral content goes here</p>
+            <app-laboratory-referral />
           </div>
           <div *ngSwitchCase="'imaging_referral'">
             <!-- Imaging referral content -->
-            <p>Imaging referral content goes here</p>
+            <app-image-referral />
           </div>
           <div *ngSwitchCase="'regulations'">
             <!-- Regulations content -->
-            <p>Regulations content goes here</p>
+            <app-regulation />
           </div>
         </ng-container>
       </div>

@@ -14,6 +14,14 @@ import { FormsModule } from '@angular/forms';
 import { AppSelectComponent } from './components/app-select/app-select.component';
 import { ExpandToggleButtonComponent } from './components/expand-toggle-button/expand-toggle-button.component';
 import { AccordianTableComponent } from './components/accordian-table/accordian-table.component';
+import { CreateVisitTextComponent } from './components/create-visit-text/create-visit-text.component';
+import { CreateCertificateComponent } from './components/create-certificate/create-certificate.component';
+import { WayYouGoComponent } from './components/way-you-go/way-you-go.component';
+import { MedicationListComponent } from './components/medication-list/medication-list.component';
+import { CreatePrescriptionComponent } from './components/create-prescription/create-prescription.component';
+import { LaboratoryReferralComponent } from './components/laboratory-referral/laboratory-referral.component';
+import { ImageReferralComponent } from './components/image-referral/image-referral.component';
+import { RegulationComponent } from './components/regulation/regulation.component';
 import { PatientService, PatientDto, PatientAppointment } from '../../services/patient/patient.service';
 import { CommonModule } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -41,7 +49,15 @@ import { TranslateModule } from '@ngx-translate/core';
     AppSelectComponent,
     ExpandToggleButtonComponent,
     AccordianTableComponent,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    CreateVisitTextComponent,
+    CreateCertificateComponent,
+    WayYouGoComponent,
+    MedicationListComponent,
+    CreatePrescriptionComponent,
+    LaboratoryReferralComponent,
+    ImageReferralComponent,
+    RegulationComponent
   ],
   templateUrl: './patient-review.component.html',
   styleUrls: ['./patient-review.component.css']
