@@ -1,0 +1,7 @@
+<div class="progress-bar-container">
+  <div class="progress-bar-fill"></div>
+  <div class="progress-bar-thumb"
+       [style.left.%]="progress"
+       (mousedown)="onThumbMouseDown($event)"
+       (touchstart)="onThumbTouchStart($event)"></div>
+</div>

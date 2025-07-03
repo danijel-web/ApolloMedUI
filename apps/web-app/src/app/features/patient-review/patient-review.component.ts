@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, HostListener } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -22,12 +22,23 @@ import { CreatePrescriptionComponent } from './components/create-prescription/cr
 import { LaboratoryReferralComponent } from './components/laboratory-referral/laboratory-referral.component';
 import { ImageReferralComponent } from './components/image-referral/image-referral.component';
 import { RegulationComponent } from './components/regulation/regulation.component';
+import { MedicalCertificateAComponent } from './components/medical-certificate-a/medical-certificate-a.component';
+import { MedicalCertificateBComponent } from './components/medical-certificate-b/medical-certificate-b.component';
+import { MedicalCertificateCComponent } from './components/medical-certificate-c/medical-certificate-c.component';
+import { MedicalCertificateDComponent } from './components/medical-certificate-d/medical-certificate-d.component';
 import { PatientService, PatientDto, PatientAppointment } from '../../services/patient/patient.service';
 import { CommonModule } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SharedUiModule } from '../../shared/angular-material.module';
 import { TranslateModule } from '@ngx-translate/core';
-
+import { TravelReimbursementFormComponent } from './components/travel-reimbursement-form/travel-reimbursement-form.component';
+import { DrivesLicenseCertificateComponent } from './components/drives-license-certificate/drives-license-certificate.component';
+import { ExaminationTreatmentCertificateKelaComponent } from './components/examination-treatment-certificate-kela/examination-treatment-certificate-kela.component';
+import { StatementTreatmentFeesKelaComponent } from './components/statement-treatment-fees-kela/statement-treatment-fees-kela.component';
+import { AppMultiSelectComponent } from '../../shared/components/app-multi-select/app-multi-select.component';
+import { AppDatePickerComponent } from '../../shared/components/app-date-picker/app-date-picker.component';
+import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
+import { ProgressBarComponent } from '../../shared/components/progress-bar/progress-bar.component';
 @Component({
   selector: 'app-patient-review',
   standalone: true,
@@ -57,7 +68,19 @@ import { TranslateModule } from '@ngx-translate/core';
     CreatePrescriptionComponent,
     LaboratoryReferralComponent,
     ImageReferralComponent,
-    RegulationComponent
+    RegulationComponent,
+    MedicalCertificateAComponent,
+    MedicalCertificateBComponent,
+    MedicalCertificateCComponent,
+    MedicalCertificateDComponent,
+    TravelReimbursementFormComponent,
+    DrivesLicenseCertificateComponent,
+    ExaminationTreatmentCertificateKelaComponent,
+    StatementTreatmentFeesKelaComponent,
+    AppMultiSelectComponent,
+    AppDatePickerComponent,
+    AppInputComponent,
+    ProgressBarComponent
   ],
   templateUrl: './patient-review.component.html',
   styleUrls: ['./patient-review.component.css']
@@ -76,10 +99,105 @@ export class PatientReviewComponent implements OnInit {
   public isExpanded: boolean = false;
   public expandedIndexes: number[] = [];
   isSidebarOpen: boolean = false;
-  isRightSidebarOpen = false;
-  activeSidebarContent: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'medication_list' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'regulations' | null = null;
+  isRightSidebarOpen: boolean = false;
+  activeSidebarContent: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'medical_certificate_a' | 'medical_certificate_b' | 'medical_certificate_c' | 'travel_reimbursement_form' | 'drivers_license_certificate' | 'examination_treatment_certificate_kela' | 'statement_treatment_fees_kela' | 'medical_certificate_d' | null = null;
   sidebarTitle = '';
-  currentOpenSidebar: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'medication_list' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'regulations' | null = null;
+  currentOpenSidebar: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'medical_certificate_a' | 'medical_certificate_b' | 'medical_certificate_c' | 'travel_reimbursement_form' | 'drivers_license_certificate' | 'examination_treatment_certificate_kela' | 'statement_treatment_fees_kela' | 'medical_certificate_d' | null = null;
+  showMore = false;
+  openPatientInfo : boolean = false;
+  openPatientDiag : boolean = false;
+  showTestOrderModal = false;
+  showAddMedicineModal = false;
+
+  @Output() selectedChange = new EventEmitter<string[]>();
+  testOrderOptions: {title: string, value: string, desc: string}[] = [
+    {title: 'Blood test package', value: 'blood_test_package', desc: '(hemoglobin, red blood cells, white blood cells, platelets, cholesterol levels, glucose levels, liver values, kidney values)'},
+    {title: 'Urine test kit', value: 'urine_test_kit', desc: '(urine culture, protein content, gulcose, red blood cells, white blood cells, pH values, density)'},
+    {title: 'Blood pressure package', value: 'blood_pressure_package', desc: '(blood pressure measurement, heart rate, electrocardiogram (EGC), cardiovascular risk assessment)'},
+    {title: 'Abdominal pain package', value: 'abdominal_pain_package', desc: '(liver values, kidney values, abdominal ultrasound, amylase, lipase, C-reactive protein (CRP))'},
+  ];
+  selectedTestOrder: string[] = [];
+  isOpen = false;
+
+  drugGroup_all: boolean = false;
+  drugGroup_antibiotics: boolean = false;
+  drugGroup_heartMedicines: boolean = false;
+  drugGroup_farmacaFennia: boolean = false;
+
+  selfDeterminded_all: boolean = false;
+  selfDeterminded_selfDetermined: boolean = false;
+  selfDeterminded_confirmedByDoctor: boolean = false;
+  selfDeterminded_awaitingRevision: boolean = false;
+  selfDeterminded_discontinuedByPatient: boolean = false;
+
+  duration_all: boolean = false;
+  duration_brief: boolean = false;
+  duration_prolonged: boolean = false;
+  duration_temporary: boolean = false;
+  duration_continuous: boolean = false;
+
+  routeOfAdministration_orally: boolean = false;
+  routeOfAdministration_injection: boolean = false;
+  routeOfAdministration_locally: boolean = false;
+  routeOfAdministration_inhaling: boolean = false;
+  routeOfAdministration_familyBusiness: boolean = false;
+  routeOfAdministration_skinSurgery: boolean = false;
+
+  lastModified_all: boolean = false;
+  lastModified_lastWeek: boolean = false;
+  lastModified_lastMonth: boolean = false;
+  lastModified_last3Months: boolean = false;
+  lastModified_lastYear: boolean = false;
+  lastModified_customInterval: boolean = false;
+  lastModifiedDate: string = '';
+
+  accordingToDG: string = '';
+  dg: string = '';
+  moreInformation: string = '';
+  timeInterval: string = '';
+  startDate: string = '';
+  
+  // Add Medicine Modal Table Data
+  addMedicineTableData = [
+    { checked: false, color: '#FF0000', medicine: 'Aspirin', table: '2.5mg', year: '1x1', route: 'PO', annosraja: 50, status: 'permant' },
+    { checked: false, color: '#00FF00', medicine: 'Paracetamol', table: '100mg', year: '1x1', route: 'PO', annosraja: 30, status: 'Temporary' },
+    { checked: false, color: '#00FF00', medicine: 'Panadol', table: '1g', year: '1x3', route: 'PO', annosraja: 1, status: 'If necessary' },
+    { checked: false, color: '#00FF00', medicine: 'Panadol', table: '1g', year: '1x3', route: 'PO', annosraja: 99, status: 'If necessary' }
+  ];
+
+  hoveredRowIndex: number | null = null;
+
+  openMedication: boolean = false;
+
+  get selectedTestOrders(): string {
+    return this.testOrderOptions.filter(o => this.selectedTestOrder.includes(o.value)).map(o => o.title).join(', ');
+  }
+
+  toggleDropdown() {
+    this.isOpen = !this.isOpen;
+  }
+
+  selectOption(selectedValue: string) {
+    const idx = this.selectedTestOrder.indexOf(selectedValue);
+    if (idx > -1) {
+      this.selectedTestOrder = this.selectedTestOrder.filter(v => v !== selectedValue);
+    } else {
+      this.selectedTestOrder = [...this.selectedTestOrder, selectedValue];
+    }
+    this.selectedChange.emit(this.selectedTestOrder);
+  }
+
+  isChecked(selectedValue: string): boolean {
+    return this.selectedTestOrder.includes(selectedValue);
+  }
+
+  @HostListener('document:click', ['$event'])
+  onClickOutside(event: MouseEvent) {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.app-multi-select-dropdown')) {
+      this.isOpen = false;
+    }
+  }
 
   get tableData() {
     if (!this.appointments || !Array.isArray(this.appointments)) {
@@ -180,9 +298,6 @@ export class PatientReviewComponent implements OnInit {
           case 'way_you_go':
             this.openRightSidebar(stDest);
             break;
-          case 'medication_list':
-            this.openRightSidebar(stDest);
-            break;
           case 'create_prescription':
             this.openRightSidebar(stDest);
             break;
@@ -190,6 +305,30 @@ export class PatientReviewComponent implements OnInit {
             this.openRightSidebar(stDest);
             break;
           case 'imaging_referral':
+            this.openRightSidebar(stDest);
+            break;
+          case 'medical_certificate_a':
+            this.openRightSidebar(stDest);
+            break;
+          case 'medical_certificate_b':
+            this.openRightSidebar(stDest);
+            break;
+          case 'medical_certificate_c':
+            this.openRightSidebar(stDest);
+            break;
+          case 'travel_reimbursement_form':
+            this.openRightSidebar(stDest);
+            break;
+          case 'drivers_license_certificate':
+            this.openRightSidebar(stDest);
+            break;
+          case 'examination_treatment_certificate_kela':
+            this.openRightSidebar(stDest);
+            break;
+          case 'statement_treatment_fees_kela':
+            this.openRightSidebar(stDest);
+            break;
+          case 'medical_certificate_d':
             this.openRightSidebar(stDest);
             break;
         }
@@ -285,7 +424,7 @@ export class PatientReviewComponent implements OnInit {
     }
   }
 
-  openRightSidebar(content: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'medication_list' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'regulations') {
+  openRightSidebar(content: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'medical_certificate_a' | 'medical_certificate_b' | 'medical_certificate_c' | 'travel_reimbursement_form' | 'drivers_license_certificate' | 'examination_treatment_certificate_kela' | 'statement_treatment_fees_kela' | 'medical_certificate_d') {
     this.currentOpenSidebar = content;
     this.activeSidebarContent = content;
     this.isRightSidebarOpen = true;
@@ -301,9 +440,6 @@ export class PatientReviewComponent implements OnInit {
       case 'way_you_go':
         this.sidebarTitle = 'The way you go';
         break;
-      case 'medication_list':
-        this.sidebarTitle = 'Medication list';
-        break;
       case 'create_prescription':
         this.sidebarTitle = 'Create a prescription';
         break;
@@ -313,24 +449,105 @@ export class PatientReviewComponent implements OnInit {
       case 'imaging_referral':
         this.sidebarTitle = 'Imaging referral';
         break;
-      case 'regulations':
-        this.sidebarTitle = 'Regulations';
+      case 'medical_certificate_a':
+        this.sidebarTitle = 'Medical certificate A';
+        break;
+      case 'medical_certificate_b':
+        this.sidebarTitle = 'Medical certificate B';
+        break;
+      case 'medical_certificate_c':
+        this.sidebarTitle = 'Medical certificate C';
+        break;
+      case 'travel_reimbursement_form':
+        this.sidebarTitle = 'Travel reimbursement form';
+        break;  
+      case 'drivers_license_certificate':
+        this.sidebarTitle = 'Driver\'s license certificate';
+        break;
+      case 'examination_treatment_certificate_kela':
+        this.sidebarTitle = 'Examination or treatment certificate KELA';
+        break;
+      case 'statement_treatment_fees_kela':
+        this.sidebarTitle = 'Statement on the treatment provided by the doctor and the fees charged KELA';
+        break;
+      case 'medical_certificate_d':
+        this.sidebarTitle = 'Medical certificate D';
         break;
     }
   }
 
   closeRightSidebar() {
-    this.isRightSidebarOpen = false;
-    this.activeSidebarContent = null;
-    this.currentOpenSidebar = null;
+    if(this.currentOpenSidebar === 'create_visit_text' || 
+      this.currentOpenSidebar === 'create_certificate' || 
+      this.currentOpenSidebar === 'way_you_go' || 
+      this.currentOpenSidebar === 'create_prescription' || 
+      this.currentOpenSidebar === 'laboratory_referral' || 
+      this.currentOpenSidebar === 'imaging_referral') {
+        this.isRightSidebarOpen = false;
+        this.activeSidebarContent = null;
+        this.currentOpenSidebar = null;
+        this.openPatientInfo = false;
+        this.openPatientDiag = false;
+      } else {
+        this.activeSidebarContent = 'create_certificate';
+        this.currentOpenSidebar = 'create_certificate';
+      }
+    
   }
 
   // Add a method to handle external sidebar opening
-  setCurrentSidebar(content: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'medication_list' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'regulations' | null) {
+  setCurrentSidebar(content: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'medical_certificate_a' | 'medical_certificate_b' | 'medical_certificate_c' | 'travel_reimbursement_form' | 'drivers_license_certificate' | 'examination_treatment_certificate_kela' | 'statement_treatment_fees_kela' | 'medical_certificate_d' | null) {
     if (content) {
       this.openRightSidebar(content);
     } else {
       this.closeRightSidebar();
     }
+  }
+
+  // Add a getter for dynamic right sidebar width
+  get rightSidebarWidth(): string {
+    return this.currentOpenSidebar === 'examination_treatment_certificate_kela' || this.currentOpenSidebar === 'statement_treatment_fees_kela'
+      ? 'calc(100vw - 100px)'
+      : (this.currentOpenSidebar !== null ? '612px' : '0');
+  }
+
+  showLeftSidebar() {
+    this.isSidebarOpen = true;
+  }
+
+  openPatientInfoSidebar() {
+    this.openPatientInfo = true;
+  }
+
+  openPatientDiagSidebar() {
+    this.openPatientDiag = true;
+  }
+
+  closePatientInfoSidebar() {
+    this.openPatientInfo = false;
+  }
+
+  closePatientDiagSidebar() {
+    this.openPatientDiag = false;
+  }
+
+  onOpenTestOrderModal() {
+    this.showTestOrderModal = true;
+  }
+
+  closeTestOrderModal() {
+    this.showTestOrderModal = false;
+  }
+
+  onOpenAddMedicineModal() {
+    this.showAddMedicineModal = true;
+  }
+
+  closeAddMedicineModal() {
+    this.showAddMedicineModal = false;
+  }
+
+  openMedicationList() {
+    this.openMedication = !this.openMedication;
   }
 } 

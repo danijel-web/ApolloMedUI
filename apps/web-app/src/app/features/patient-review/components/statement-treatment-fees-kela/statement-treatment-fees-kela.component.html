@@ -1,0 +1,124 @@
+<div class="p-4 flex flex-col gap-6">
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <div class="flex flex-row gap-4 items-center">
+            <div class="w-3/4">
+              <label class="block mb-2 text-[18px] text-[#464646]">Patient Name</label>
+              <app-input [(ngModel)]="patientName"></app-input>
+            </div>
+            <div class="w-1/4">
+              <label class="block mb-2 text-[18px] text-[#464646]">Personal Identification Number</label>
+              <app-input [(ngModel)]="personalId"></app-input>
+            </div>
+        </div>
+
+        <label class="block text-[18px] mt-6 text-[#464646]">The issue is</label>
+        <div class="flex flex-row gap-4 items-center mt-5">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="issue" value="diseaseTreatment" />
+                <label class="text-[18px] text-[#464646]">Disease or inpatient treatment</label>
+            </div>
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="issue" value="fullDentureTreatment" />
+                <label class="text-[18px] text-[#464646]">Full denture treatment of a war veteran or mine sweeper by a specialist dental technician</label>
+            </div>
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="issue" value="psychologistExamination" />
+                <label class="text-[18px] text-[#464646]">Examination by a psychologist</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">Examination by a psychologist</label>
+        <label class="block text-[18px] mt-4 text-[#464646]"> - Examinations or treatment measures prescribed by a psychiatrist, oral and maxillofacial surgeon or dentist</label>
+        <label class="block text-[18px] mt-2 text-[#464646]"> - Examinations prescribed by a psychologist</label>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] mb-2 font-semibold text-[#464646]">Enter the code or examination/procedure to be performed in the table.</label>
+        <table class="w-full mt-4 border border-gray-200 rounded-lg">
+          <thead>
+            <tr class="bg-[#f8f8f8]">
+              <th class="px-2 py-2 border border-gray-200 text-[16px] text-[#464646] text-left w-1/6">Code</th>
+              <th class="px-2 py-2 border border-gray-200 text-[16px] text-[#464646] text-left w-2/6">Examination or treatment</th>
+              <th class="px-2 py-2 border border-gray-200 text-[16px] text-[#464646] text-left w-1/6">Date</th>
+              <th class="px-2 py-2 border border-gray-200 text-[16px] text-[#464646] text-left w-1/6">Cost</th>
+              <th class="px-2 py-2 border border-gray-200 text-[16px] text-[#464646] text-left w-1/6">Compensation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of fiveData">
+              <td class="px-2 py-2 border border-gray-200"><app-input [(ngModel)]="row.col1" /></td>
+              <td class="px-2 py-2 border border-gray-200"><app-input [(ngModel)]="row.col2" /></td>
+              <td class="px-2 py-2 border border-gray-200"><app-input [(ngModel)]="row.col3" /></td>
+              <td class="px-2 py-2 border border-gray-200"><app-input [(ngModel)]="row.col4" /></td>
+              <td class="px-2 py-2 border border-gray-200"><app-input [(ngModel)]="row.col5" /></td>
+            </tr>
+            <tr>
+              <td class="px-2 py-2 border border-gray-200 align-top align-top text-[18px] text-[#464646]" style="vertical-align: top;">Name of the investigating unit</td>
+              <td class="px-2 py-2 border border-gray-200" colspan="2">
+                <label class="text-[18px] text-[#464646]">Name of the examining unit when the sample has been sent else where for examination</label>
+                <textarea [(ngModel)]="examiningUnitName" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+              </td>
+              <td class="px-2 py-2 border border-gray-200">
+                <label class="text-[18px] text-[#464646]">Total costs</label>
+                <textarea [(ngModel)]="totalCosts" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+              </td>
+              <td class="px-2 py-2 border border-gray-200">
+                <label class="text-[18px] text-[#464646]">Total compensations *)</label>
+                <textarea [(ngModel)]="totalCompensations" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+              </td>
+            </tr>
+            <tr>
+                <td class="px-2 py-2 border border-gray-200 align-top align-top text-[18px] text-[#464646]" style="vertical-align: top;">Name of the investigating unit</td>
+                <td class="px-2 py-2 border border-gray-200" colspan="2">
+                  <label class="text-[18px] text-[#464646]">Name of the examining unit when the sample has been sent else where for examination</label>
+                  <textarea [(ngModel)]="examiningUnitName" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                </td>
+                <td class="px-2 py-2 border border-gray-200" colspan="2">
+                  <label class="text-[18px] text-[#464646]">Deductible share *)</label>
+                  <textarea [(ngModel)]="deductibleShare" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-2 py-2 border border-gray-200 align-top align-top text-[18px] text-[#464646]" style="vertical-align: top;">Signature of the doctor or dentist who ordered the examination or treatment</td>
+                <td class="px-2 py-2 border border-gray-200" colspan="2">
+                  <label class="text-[18px] text-[#464646]">Place and time. Signature, stamp on the document or clarification of the name and individual ID and telephone number of the doctor or dentist who ordered the examination or treatment</label>
+                  <textarea [(ngModel)]="examiningUnitName" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                </td>
+                <td class="px-2 py-2 border border-gray-200 align-top align-top text-[18px] text-[#464646]" style="vertical-align: top;" colspan="2">
+                  <label class="text-[18px] text-[#464646]">Doctor or dentist's office in writing</label>
+                  <div class="flex items-center gap-2 mt-4">
+                    <input type="radio" [(ngModel)]="doctorOffice" value="privateHealthcare" />
+                    <label class="text-[18px] text-[#464646]">Private healthcare</label>
+                  </div>
+                  <div class="flex items-center gap-2 mt-4">
+                    <input type="radio" [(ngModel)]="doctorOffice" value="publicHealthcare" />
+                    <label class="text-[18px] text-[#464646]">Public healthcare</label>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-2 py-2 border border-gray-200 align-top align-top text-[18px] text-[#464646]" style="vertical-align: top;">Signature of the doctor or dentist who ordered the examination or treatment to the teemager</td>
+                <td class="px-2 py-2 border border-gray-200" colspan="4">
+                  <label class="text-[18px] text-[#464646]">Place and time. Name and registration number of the person who took the sample, performed the examination or provided the treatment; nameor stamp and signature of the service provider</label>
+                  <textarea [(ngModel)]="examiningUnitName" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+    </div>
+    <div class="flex flex-row gap-x-2 items-center mb-4 justify-end">
+      <div>
+        <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]">
+          <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">Save</div>
+        </div>
+      </div>
+      <div>
+        <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]"
+              (click)="onCloseSidebar()">
+          <div class="!text-[16px] text-[#66717f] flex text-center items-center">Close</div>
+        </div>
+      </div>
+    </div>
+</div>

@@ -11,3 +11,17 @@
     font-size: 18px;
     color: #414651;
 }
+
+/* Style for the double-arrow button shown when right sidebar is open */
+.show-left-sidebar-btn {
+  position: static;
+  z-index: 200;
+  background: #c6ced9;
+  border: 1px solid #e5e7eb;
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  display: flex;
+  align-items: center;
+  transition: background 0.2s;
+}
+

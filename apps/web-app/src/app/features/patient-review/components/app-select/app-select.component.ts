@@ -1,10 +1,11 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-select',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, MatIconModule],
   templateUrl: './app-select.component.html',
   styleUrls: ['./app-select.component.css']
 })
@@ -12,6 +13,8 @@ export class AppSelectComponent {
   @Input() options: string[] = [];
   @Input() placeholder: string = 'Select';
   @Input() value: string | null = null;
+  @Input() suffixIcon: string = '';
+  @Input() prefixIcon: string = '';
   @Output() valueChange = new EventEmitter<string>();
 
   isOpen = false;

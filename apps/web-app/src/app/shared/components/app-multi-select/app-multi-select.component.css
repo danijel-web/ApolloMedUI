@@ -1,0 +1,33 @@
+.app-multi-select-dropdown {
+  position: relative;
+}
+.app-multi-select-dropdown button {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+.app-multi-select-dropdown ul {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  margin-top: 0.25rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  max-height: 15rem;
+  overflow-y: auto;
+  z-index: 10;
+}
+.app-multi-select-dropdown li {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+}
+.app-multi-select-dropdown li:hover {
+  background: #e0f2fe;
+}
+.app-multi-select-dropdown input[type="checkbox"] {
+  margin-right: 0.5rem;
+} 

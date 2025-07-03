@@ -1,0 +1,463 @@
+<div class="p-4 flex flex-col gap-6">
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">1. Personal information</label>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Personal identification number
+            </label>
+              <app-input [disabled]="true" [(ngModel)]="personalNumber"></app-input>
+            </div>
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Surname and first names</label>
+              <app-input [disabled]="true" [(ngModel)]="names"></app-input>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Local address</label>
+              <app-input [disabled]="true" [(ngModel)]="localAddress"></app-input>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Postal code</label>
+              <app-input [disabled]="true" [(ngModel)]="postalCode"></app-input>
+            </div>
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Postal town</label>
+              <app-input [disabled]="true" [(ngModel)]="postalTown"></app-input>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Name and address of guardian or trustee</label>
+              <app-input [disabled]="true" [(ngModel)]="guardianName"></app-input>
+            </div>
+        </div>
+    </div>
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">2. Diseases</label>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Disability-affecting diseases in order of priority (maps ICD disease classification codes)</label>
+              <textarea [(ngModel)]="diseasePriority" rows="5"
+                class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">3. Functional capacity / Strain</label>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block text-[18px] text-[#464646]">Has functional capacity been impaired continuously for at least a year? Does the illness or injury limit daily life?</label>
+              <div class="flex flex-row gap-4 items-center mt-6 mb-2">
+                <div class="flex flex-row items-center gap-2">
+                  <input type="radio" [(ngModel)]="injuryLimitDailyLife" value="no" />
+                  <label class="block text-[18px] text-[#464646]">No</label>
+                </div>
+                <div class="flex flex-row items-center gap-2">
+                  <input type="radio" [(ngModel)]="injuryLimitDailyLife" value="yes" />
+                  <label class="block text-[18px] text-[#464646]">Yes, starting from when?</label>
+                </div>
+              </div>
+              <textarea [(ngModel)]="injuryLimitStartDate" rows="5"
+                class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block text-[18px] text-[#464646]">Does the treatment, care and rehabilitation of a person under 16 years of age cause greater strain and dependency than usual for at least 6 months?</label>
+              <div class="flex flex-row gap-4 items-center mt-6 mb-2">
+                <div class="flex flex-row items-center gap-2">
+                  <input type="radio" [(ngModel)]="greaterStrainAndDependency" value="no" />
+                  <label class="block  text-[18px] text-[#464646]">No</label>
+                </div>
+                <div class="flex flex-row items-center gap-2">
+                  <input type="radio" [(ngModel)]="greaterStrainAndDependency" value="yes" />
+                  <label class="block  text-[18px] text-[#464646]">Yes, starting from when?</label>
+                </div>
+              </div>
+              <textarea [(ngModel)]="greaterStrainAndDependencyReason" rows="5"
+                class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">4. Background</label>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block text-[18px] mb-2 text-[#464646]">Initial stages and development of the disease</label>
+              <textarea [(ngModel)]="initialStagesAndDevelopment" rows="5"
+                class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block text-[18px] mb-2 text-[#464646]">Previous examinations, treatment and rehabilitation and their outcome</label>
+              <textarea [(ngModel)]="previousExaminationsResult" rows="5"
+                class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block text-[18px] mb-2 text-[#464646]">Current symptoms</label>
+              <textarea [(ngModel)]="currentSymptoms" rows="5"
+                class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">5. Research - Observations</label>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1 text-[18px] text-[#464646]">Clinical Examination; Date</div>
+            <div class="flex-1">
+              <app-input [disabled]="true" [(ngModel)]="clinical"></app-input>
+            </div>
+            <div class="flex-1">
+              <app-input [disabled]="true" [(ngModel)]="examination"></app-input>
+            </div>
+            <div class="flex-1">
+                <app-input [disabled]="true" [(ngModel)]="date"></app-input>
+            </div>
+        </div>
+
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1 flex flex-row gap-2 items-center">
+              <label class="block text-[18px] text-[#464646]">Weight</label>
+              <app-input [disabled]="true" [(ngModel)]="weight"></app-input>
+              <label class="block text-[18px] text-[#464646]">kg</label>
+            </div>
+            <div class="flex-1 flex flex-row gap-2 items-center">
+                <label class="block text-[18px] text-[#464646]">Height</label>
+                <app-input [disabled]="true" [(ngModel)]="height"></app-input>
+                <label class="block text-[18px] text-[#464646]">cm</label>
+            </div>
+        </div>
+
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block text-[18px] mb-2 text-[#464646]">Mental state and memory</label>
+              <textarea [(ngModel)]="mentalStateAndMemory" rows="5"
+                class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block text-[18px] mb-2 text-[#464646]">Results of functional capacity tests during appropriate drug treatment, visual acuity and visual fields of visual impairment, hearing, speech, laboratory and imaging tests and other studies (study results attached)</label>
+              <textarea [(ngModel)]="variousTestResults" rows="5"
+                class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">6. Functional capacity</label>
+        <label class="block text-[16px] font-semibold text-[#464646] mt-6">For those over 16 years of age, this section can also be completed by a public health nurse/nurse</label>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] text-[#464646]">Describe coping in the following activities
+        </label>
+        <div class=" flex-1 gap-4 items-center mt-6">
+            <label class="block text-[18px] mb-2 text-[#464646]">Moving around indoors</label>
+            <textarea [(ngModel)]="movingAroundIndoors" rows="5"
+            class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+        </div>
+        <div class=" flex-1 gap-4 items-center mt-6">
+            <label class="block text-[18px] mb-2 text-[#464646]">Dressing</label>
+            <textarea [(ngModel)]="dressing" rows="5"
+            class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+        </div>
+        <div class=" flex-1 gap-4 items-center mt-6">
+            <label class="block text-[18px] mb-2 text-[#464646]">Personal hygiene, washing, toileting, urinary and fecal continence</label>
+            <textarea [(ngModel)]="personalToileting" rows="5"
+            class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+        </div>
+        <div class=" flex-1 gap-4 items-center mt-6">
+            <label class="block text-[18px] mb-2 text-[#464646]">Eating, cooking</label>
+            <textarea [(ngModel)]="eatingCooking" rows="5"
+            class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+        </div>
+        <div class=" flex-1 gap-4 items-center mt-6">
+            <label class="block text-[18px] mb-2 text-[#464646]">Interacting with other people (e.g. speaking, behaving, expressing oneself)</label>
+            <textarea [(ngModel)]="intrectingWithOtherPeople" rows="5"
+            class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+        </div>
+        <div class=" flex-1 gap-4 items-center mt-6">
+            <label class="block text-[18px] mb-2 text-[#464646]">Taking care of one's own things, remembering things, seeing, hearing.</label>
+            <textarea [(ngModel)]="rememberingThingsAndSeeing" rows="5"
+            class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+        </div>
+        <div class=" flex-1 gap-4 items-center mt-6">
+            <label class="block text-[18px] mb-2 text-[#464646]">Taking medication, hospital care, oxygen concentrator, dialysis treatment, other</label>
+            <textarea [(ngModel)]="takingMedication" rows="5"
+            class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+        </div>
+        <div class=" flex-1 gap-4 items-center mt-6">
+            <label class="block text-[18px] mb-2 text-[#464646]">Cleaning, clothing care, doing things outside the home</label>
+            <textarea [(ngModel)]="outSideHomeActivities" rows="5"
+            class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+        </div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">7. Need for assistive devices</label>
+        <label class="block text-[18px] mt-4 text-[#464646]">Auxiliary devices in use</label>
+        <div class="flex flex-col gap-4 mt-4">
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="selfAccessWheelchair" />
+                <label class="block text-[18px] text-[#464646]">Wheelchair, self-access</label>
+            </div>
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="assistedWheelchair" />
+                <label class="block text-[18px] text-[#464646]">Wheelchair, assisted</label>
+            </div>
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="walkingFrame" />
+                <label class="block text-[18px] text-[#464646]">Walking frame (rollator)</label>
+            </div>
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="cruises" />
+                <label class="block text-[18px] text-[#464646]">Cruises</label>
+            </div>
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="other" />
+                <label class="block text-[18px] text-[#464646]">Other; what (e.g. hearing aid)?</label>
+            </div>
+        </div>
+        <div class="mt-2">
+            <textarea [(ngModel)]="needAssistiveDevices" rows="5"
+            class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+        </div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">8. Treatment and rehabilitation plan</label>
+        <label class="block text-[18px] mt-6 text-[#464646]">Separate attachment</label>
+        <div class="mt-6 flex flex-row gap-4">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="separateAttachment" value="yes" />
+                <label class="text-[18px] text-[#464646]">Yes</label>
+            </div>
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="separateAttachment" value="no" />
+                <label class="text-[18px] text-[#464646]">No; describe the plan in the following parts</label>
+            </div>
+        </div>
+        <label class="block text-[18px] mt-6 text-[#464646]"> - Examination and treatment visits (including what, how often, until what?)</label>
+        <label class="block text-[18px] mt-6 text-[#464646]"> -  Doctor's visits, physical therapy, speech and psychotherapy</label>
+        <label class="block text-[18px] mt-6 text-[#464646]"> -  Surgery plan and estimated implementation date</label>
+        <label class="block text-[18px] mt-6 text-[#464646]"> -  Type of special diet</label>
+        <label class="block text-[18px] mt-6 text-[#464646]"> - Treatment and examination procedures to be performed at home, e.g.
+            blood sugar measurements (how often?)</label>
+        <div class="mt-4">
+            <textarea [(ngModel)]="examinationProcedures" rows="5"
+            class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+        </div>
+        <label class="block text-[18px] mt-6 text-[#464646]">Medications in use</label>
+        <div class="mt-4">
+            <textarea [(ngModel)]="medicationsInUse" rows="5"
+            class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+        </div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">9. Management decisions</label>
+        <label class="block text-[18px] mt-6 text-[#464646]">Is functional capacity impaired?</label>
+        <div class="mt-6 flex flex-row gap-4">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="functionImpaired" value="yes" />
+                <label class="text-[18px] text-[#464646]">Yes</label>
+            </div>
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="functionImpaired" value="no" />
+                <label class="text-[18px] text-[#464646]">No</label>
+            </div>
+        </div>
+        <div class="mt-6 flex flex-row gap-4 items-center">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="temporarily" value="yes" />
+                <label class="text-[18px] text-[#464646]">Temporarily</label>
+            </div>
+            <div class="flex-1">
+                <app-input />
+            </div>
+            <div class="flex-1">
+                <app-input />
+            </div>
+            <div class="flex-1">
+                <app-input />
+            </div>
+        </div>
+        <div class="mt-6 flex flex-row gap-4 border-b-[1px] border-[#f9f9f9] pb-4">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="forNow" value="yes" />
+                <label class="text-[18px] text-[#464646]">For now</label>
+            </div>
+        </div>
+
+        <label class="block text-[18px] mt-6 text-[#464646]">Does the treatment and rehabilitation of an illness or injury in a person under 16 years of age cause greater strain and dependency than usual?</label>
+        <div class="mt-6 flex flex-row gap-4">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="greaterStrainAndDependencyFor16" value="yes" />
+                <label class="text-[18px] text-[#464646]">Yes</label>
+            </div>
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="greaterStrainAndDependencyFor16" value="no" />
+                <label class="text-[18px] text-[#464646]">No</label>
+            </div>
+        </div>
+        <div class="mt-6 flex flex-row gap-4 items-center">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="greaterStrainTemporarily" value="yes" />
+                <label class="text-[18px] text-[#464646]">Temporarily</label>
+            </div>
+            <div class="flex-1">
+                <app-input />
+            </div>
+            <div class="flex-1">
+                <app-input />
+            </div>
+            <div class="flex-1">
+                <app-input />
+            </div>
+        </div>
+        <div class="mt-6 flex flex-row gap-4 border-b-[1px] border-[#f9f9f9] pb-4">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="greaterStrainForNow" value="yes" />
+                <label class="text-[18px] text-[#464646]">For now</label>
+            </div>
+        </div>
+
+        <label class="block text-[18px] mt-6 text-[#464646]">Do you need help or guidance and supervision in the activities mentioned in section 6?</label>
+        <div class="mt-6 flex flex-row gap-4 mb-4">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="needGuidance" value="yes" />
+                <label class="text-[18px] text-[#464646]">Yes</label>
+            </div>
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="needGuidance" value="no" />
+                <label class="text-[18px] text-[#464646]">No</label>
+            </div>
+        </div>
+        <textarea [(ngModel)]="needGuidanceReason" rows="5"
+                class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+        
+        <label class="block text-[18px] mt-6 text-[#464646]">How often?</label>
+        <div class="mt-6 flex flex-row gap-4">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="howOften" value="yes" />
+                <label class="text-[18px] text-[#464646]">Occasionally</label>
+            </div>
+        </div>
+        <div class="mt-6 flex flex-row gap-4">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="howOften" value="yes" />
+                <label class="text-[18px] text-[#464646]">Weekly</label>
+            </div>
+        </div>
+        <div class="mt-6 flex flex-row gap-4">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="howOften" value="yes" />
+                <label class="text-[18px] text-[#464646]">Daily</label>
+            </div>
+        </div>
+        <div class="mt-6 flex flex-row gap-4 border-b-[1px] border-[#f9f9f9] pb-4">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="howOften" value="yes" />
+                <label class="text-[18px] text-[#464646]">Constantly</label>
+            </div>
+        </div>
+
+        <label class="block text-[18px] mt-6 text-[#464646]">Prognosis of the disease</label>
+        <div class="mt-6 flex flex-row gap-4">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="prognosisDisease" value="yes" />
+                <label class="text-[18px] text-[#464646]">Improves</label>
+            </div>
+        </div>
+        <div class="mt-6 flex flex-row gap-4">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="prognosisDisease" value="yes" />
+                <label class="text-[18px] text-[#464646]">remains the same</label>
+            </div>
+        </div>
+        <div class="mt-6 flex flex-row gap-4">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="prognosisDisease" value="yes" />
+                <label class="text-[18px] text-[#464646]">worsens</label>
+            </div>
+        </div>
+    
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">10. Additional information</label>
+        <div class="mt-2">
+            <textarea [(ngModel)]="additionalInformation" rows="5"
+            class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+        </div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">11. Signature</label>
+        <label class="block text-[16px] font-semibold text-[#464646] mt-6">I declare the above on my honor and conscience</label>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Day</label>
+              <app-input [(ngModel)]="dayDoctor"></app-input>
+            </div>
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Doctor</label>
+              <app-input [(ngModel)]="doctor"></app-input>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Day</label>
+              <app-input [(ngModel)]="dayNurse"></app-input>
+            </div>
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Nurse</label>
+              <app-input [(ngModel)]="nurse"></app-input>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Healthcare unit where the statement was prepared</label>
+              <app-input [(ngModel)]="healthcareUnitPrepared"></app-input>
+            </div>
+        </div>
+    </div>
+
+    <div class="pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">12. Applicant's consent</label>
+        <label class="block text-[16px] text-[#464646] mt-6">Does the applicant agree to the medical report being sent directly to Kela?</label>
+        <div class="mt-6 flex flex-row gap-4">
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="applicantAgree" value="yes" />
+                <label class="text-[18px] text-[#464646]">Agree</label>
+            </div>
+            <div class="flex items-center gap-2">
+                <input type="radio" [(ngModel)]="applicantAgree" value="no" />
+                <label class="text-[18px] text-[#464646]">Disagree</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-row gap-x-2 items-center justify-end border-t-[2px] p-6 border-[#EBEBEB]">
+        <div>
+            <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]">
+                <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">Save</div>
+            </div>
+        </div>
+        <div>
+            <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]"
+                (click)="onCloseSidebar()">
+                <div class="!text-[16px] text-[#66717f] flex text-center items-center">Close</div>
+            </div>
+        </div>
+    </div>
+</div>

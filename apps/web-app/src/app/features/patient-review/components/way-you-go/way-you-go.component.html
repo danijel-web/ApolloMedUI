@@ -1,4 +1,235 @@
-<div class="p-4">
-  <h3 class="text-lg font-semibold mb-2">way you go</h3>
-  <p>way-you-go component</p>
+<div class="p-4 flex flex-col gap-6">
+  <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+    <label class="block text-[18px] font-semibold text-[#464646]">You are going</label>
+    <div class="flex flex-col gap-2 mt-6">
+      <label class="block mb-2 text-[18px] text-[#464646]">Sending institution/unit and address:</label>
+      <textarea [(ngModel)]="sendingInstitution" rows="5"
+                class="w-full bg-white shadow-sm border-[#DFDFDF] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+    </div>
+    <div class="flex flex-row gap-4 items-center mt-6">
+      <div class="flex-1">
+        <label class="block mb-2 text-[18px] text-[#464646]">Date:</label>
+        <app-input [(ngModel)]="date"></app-input>
+      </div>
+      <div class="flex-1">
+        <label class="block mb-2 text-[18px] text-[#464646]">Shipment arrival date:</label>
+        <app-input [(ngModel)]="shipmentArrivalDate"></app-input>
+      </div>
+    </div>
+  </div>
+  
+  <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+    <div class="flex flex-col gap-2">
+      <label class="block mb-2 text-[18px] text-[#464646]">Name and address of the receiving hospital or outpatient clinic</label>
+      <textarea [(ngModel)]="receivingHospital" rows="5"
+                class="w-full bg-white shadow-sm border-[#DFDFDF] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+    </div>
+    <div class="mt-6">
+      <label class="block mb-2 text-[18px] text-[#464646]">Specialty to which it is sent</label>
+      <app-input [(ngModel)]="specialtySent"></app-input>
+    </div>
+    <div class="mt-6">
+      <label class="block text-[18px] mt-6 text-[#464646]">Referring physician's urgency classification</label>
+      <div class="flex flex-row gap-4 items-center justify-start mt-5">
+        <div class="flex items-center gap-2">
+          <input type="radio" [(ngModel)]="physicianUrgencyClassification" value="onCall" />
+          <label class="text-[18px] text-[#464646]">On-call</label>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="radio" [(ngModel)]="physicianUrgencyClassification" value="oneWeek" />
+          <label class="text-[18px] text-[#464646]">1-7 days</label>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="radio" [(ngModel)]="physicianUrgencyClassification" value="oneMonth" />
+          <label class="text-[18px] text-[#464646]">8-30 days</label>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="radio" [(ngModel)]="physicianUrgencyClassification" value="overMonth" />
+          <label class="text-[18px] text-[#464646]">Over 30 days</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+   <div>
+    <label class="block mb-2 text-[18px] text-[#464646]">Personal identification number</label>
+    <app-input [(ngModel)]="personalIdentificationNumber"></app-input>
+  </div>
+
+  <div>
+    <label class="block mb-2 text-[18px] text-[#464646]">Patient's last and first names (including former ones)</label>
+    <app-input [(ngModel)]="patientNames"></app-input>
+  </div>
+
+  <div>
+    <label class="block mb-2 text-[18px] text-[#464646]">profession (current and former)</label>
+    <app-input [(ngModel)]="presession"></app-input>
+  </div>
+
+  <div>
+    <label class="block mb-2 text-[18px] text-[#464646]">patient's home address</label>
+    <app-input [(ngModel)]="patientHomeAddress"></app-input>
+  </div>
+
+  <div class="flex flex-row gap-4 items-center">
+    <div class="flex-1">
+      <label class="block mb-2 text-[18px] text-[#464646]">Postal code</label>
+      <app-input [(ngModel)]="postalCode"></app-input>
+    </div>
+    <div class="flex-1">
+      <label class="block mb-2 text-[18px] text-[#464646]">Place of purchase</label>
+      <app-input [(ngModel)]="placeOfPurchase"></app-input>
+    </div>
+  </div>
+
+  <div>
+    <label class="block mb-2 text-[18px] text-[#464646]">Municipality</label>
+    <app-input [(ngModel)]="municipality"></app-input>
+  </div>
+
+  <div class="flex flex-row gap-4 items-center">
+    <div class="flex-1">
+      <label class="block mb-2 text-[18px] text-[#464646]">Home phone number</label>
+      <app-input [(ngModel)]="homePhoneNumber"></app-input>
+    </div>
+    <div class="flex-1">
+      <label class="block mb-2 text-[18px] text-[#464646]">Work</label>
+      <app-input [(ngModel)]="work"></app-input>
+    </div>
+  </div>
+
+  <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+    <label class="block text-[18px] mt-6 text-[#464646]">Employed</label>
+    <div class="flex flex-row gap-4 items-center justify-start mt-5">
+      <div class="flex items-center gap-2">
+        <input type="radio" [(ngModel)]="employed" value="yesAtWork" />
+        <label class="text-[18px] text-[#464646]">Yes at work</label>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="radio" [(ngModel)]="employed" value="unemployed" />
+        <label class="text-[18px] text-[#464646]">Unemployed</label>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="radio" [(ngModel)]="employed" value="disabled" />
+        <label class="text-[18px] text-[#464646]">Disabled</label>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="radio" [(ngModel)]="employed" value="onPerson" />
+        <label class="text-[18px] text-[#464646]">On person</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <label class="block mb-2 text-[18px] text-[#464646]">Diagnosis or cardinal symptom</label>
+    <textarea [(ngModel)]="diagnosisOrCardinalSymptom" rows="5"
+              class="w-full bg-white shadow-sm border-[#DFDFDF] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+  </div>
+
+  <div class="flex flex-col gap-2 border-b-[1px] border-[#e1e1e1] pb-6">
+    <label class="block mb-2 text-[18px] text-[#464646]">1. Background information; 2. Current illness; 3. Examinations and treatment given (including medications and written medical records); 4. Reason for referral</label>
+    <textarea [(ngModel)]="bgInfo" rows="5"
+              class="w-full bg-white shadow-sm border-[#DFDFDF] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+  </div>
+
+  <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+    <div class="flex flex-row gap-4 items-center justify-start mt-5">
+      <div class="flex flex-row items-center gap-2">
+        <input type="radio" [(ngModel)]="referringDoctorCantProvide" value="yes" />
+        <label class="block text-[18px] text-[#464646]">The referring doctor/device cannot provide follow-up care</label>
+      </div>
+    </div>
+    <label class="block text-[18px] mt-6 text-[#464646]">The referring doctor needs a final statement.</label>
+    <div class="flex flex-row gap-4 items-center justify-start mt-5">
+      <div class="flex items-center gap-2">
+        <input type="radio" [(ngModel)]="referringDoctor" value="yes" />
+        <label class="text-[18px] text-[#464646]">Yes</label>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="radio" [(ngModel)]="referringDoctor" value="no" />
+        <label class="text-[18px] text-[#464646]">No</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+    <label class="block text-[18px] text-[#464646]">patient brings/attaches</label>
+    <div class="flex flex-row gap-4 items-center justify-between mt-5">
+      <div class="flex items-center gap-2">
+        <input type="radio" [(ngModel)]="patientBringsAttaches" value="x-rays/reports" />
+        <label class="text-[18px] text-[#464646]">X-rays/reports</label>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="radio" [(ngModel)]="patientBringsAttaches" value="labResults" />
+        <label class="text-[18px] text-[#464646]">Lab results</label>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="radio" [(ngModel)]="patientBringsAttachesOtherToggle" />
+        <app-input class="w-32" placeholder="Other" [(ngModel)]="patientBringsAttachesOtherValue"></app-input>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <label class="block mb-2 text-[18px] text-[#464646]">Referring physician's signature, name clarification and SV number</label>
+    <app-input [(ngModel)]="referringPhysicianSignature"></app-input>
+  </div>
+
+  <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+    <label class="block mb-2 text-[18px] text-[#464646]">Referring physician's address (if different from above) and telephone number</label>
+    <app-input [(ngModel)]="referringPhysicianAddress"></app-input>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <input type="radio" [(ngModel)]="specialtyMedicalCare" value="yes" />
+    <label class="text-[18px] text-[#464646]">Specialty medical care</label>
+  </div>
+
+  <div>
+    <label class="block mb-2 text-[18px] text-[#464646]">Care level group</label>
+    <app-input [(ngModel)]="careLevelGroup"></app-input>
+  </div>
+
+  <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+    <label class="block mb-2 text-[18px] text-[#464646]">Chief medical officer certification (specialty medical care)</label>
+    <app-input [(ngModel)]="chiefMedicalOfficerCertification"></app-input>
+  </div>
+
+  <div>
+    <label class="block text-[18px] font-semibold text-[#464646]">Receiving hospital to fill in</label>
+    <div class="border-[1px] border-[#e1e1e1] mt-6 ">
+      <div class="flex flex-row items-center border-b-[1px] border-[#e1e1e1]">
+        <div class="flex-1 text-[18px] text-[#464646] border-r-[1px] border-[#e1e1e1] pt-2 pl-2 pb-12">Urgency category</div>
+        <div class="flex-1 text-[18px] text-[#464646] border-r-[1px] border-[#e1e1e1] pt-2 pl-2 pb-12">Target treatment time</div>
+      </div>
+      <div class="flex flex-row items-center">
+        <div class="flex-1 text-[18px] text-[#464646] border-r-[1px] border-[#e1e1e1] pt-2 pl-2 pb-12">Specialist level of medical care</div>
+        <div class="flex-1 text-[18px] text-[#464646] border-r-[1px] border-[#e1e1e1] pt-2 pl-2 pb-12">Date and doctor's signature</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-[1px] border-[#e1e1e1] flex-1 p-4">
+    <label class="block mb-2 text-[18px] text-[#464646]">Hospital list</label>
+    <app-select [options]="selectHospitals" [(value)]="selectedHospital"></app-select>
+  </div>
+
+  <div class="border-[1px] border-[#e1e1e1] flex-1 p-4">
+    <label class="block mb-2 text-[18px] text-[#464646]">Telephone</label>
+    <app-input [(ngModel)]="telephone"></app-input>
+  </div>
+  
+  <div class="flex flex-row gap-x-2 items-center justify-end border-t-[2px] p-6 border-[#EBEBEB]">
+    <div>
+      <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]">
+        <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">Save</div>
+      </div>
+    </div>
+    <div>
+      <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]"
+           (click)="onCloseSidebar()">
+        <div class="!text-[16px] text-[#66717f] flex text-center items-center">Close</div>
+      </div>
+    </div>
+  </div>
 </div> 

@@ -1,0 +1,229 @@
+<div class="p-4 flex flex-col gap-6">
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">Additional form settings</label>
+        <div class="flex-1 mt-6">
+            <label class="block mb-2 text-[18px] text-[#464646]">Delayed display to the patient</label>
+            <app-select [options]="delayedDisplayOptions" [(value)]="delayedDisplay"></app-select>
+        </div>
+        <div class="mt-6 text-[16px] text-[#464646]">For more information about the benefits, please visit Kela's website (www.kela.fi/web/asiointiohjeet/b-lausunto#kelafi-laakarit). You can ask for more information by calling Kela's doctors' service numbers (www.kela.fi/web/asiointiohjeet/b-lausunto#laakarilinja). Instructions for the person completing the form: You can fill in the fields that are necessary for the purpose of the statement. However, some of the fields are mandatory. The same information does not need to be entered in several fields. If Kela's demanding medical rehabilitation is being applied for for the patient, fill in the Rehabilitation Plan form (KU 207). If it is only a statutory statement from occupational health care on the possibility of continuing to work and the patient is not also applying for an extension of the sickness allowance period already granted, fill in the Medical Certificate A (SV 6). If the B-statement has been prepared solely for partial rehabilitation allowance or partial disability pension or career pension, the B-statement is not transmitted electronically to Kela, but the certificate is delivered to the earnings-related pension company.</div>
+    </div>
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">Personal information</label>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex flex-col flex-1">
+                <label class="block mb-2 text-[18px] text-[#464646]">Name</label>
+                <app-input [disabled]="true" [(ngModel)]="name"></app-input>
+            </div>
+        </div>
+
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex flex-col flex-1">
+                <label class="block mb-2 text-[18px] text-[#464646]">Age</label>
+                <app-input [disabled]="true" [(ngModel)]="age"></app-input>
+            </div>
+            <div class="flex flex-col flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Personal ID</label>
+              <app-input [disabled]="true" [(ngModel)]="personalId"></app-input>
+            </div>
+        </div>
+
+        <div class="flex flex-row gap-4 items-center justify-between mt-6">
+            <div class="flex flex-col">
+                <label class="block mb-2 text-[18px] text-[#464646]">Patient's native language</label>
+                <app-select [options]="nativeLanguageOptions" [(value)]="nativeLanguage"></app-select>
+            </div>
+            <div class="flex flex-col">
+              <label class="block mb-2 text-[18px] text-[#464646]">Patient's language of communication</label>
+              <app-select [options]="languageOfCommunicationOptions" [(value)]="languageOfCommunication"></app-select>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">Knowing the patient's health</label>
+        <div class="flex flex-col gap-4 mt-4">
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="knowHealthPersonally" />
+                <label class="block text-[18px] text-[#464646]">I know the patient's health condition personally</label>
+            </div>
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="readDocuments" />
+                <label class="block text-[18px] text-[#464646]">I have read the patient's documents</label>
+            </div>
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="dontKnowHealth" />
+                <label class="block text-[18px] text-[#464646]">I do not know the patient's previous health condition
+                </label>
+            </div>
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="basedOnRemoteConsultation" />
+                <label class="block text-[18px] text-[#464646]">The opinion is based on a remote consultation</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">Purpose of the statement</label>
+        <label class="block text-[16px] mt-6 italic text-[#464646]">More detailed information about benefits can be found on the Kela website (www.kela.fi/web/asiointiohjeet/b-lausunto#kelafi-laakarit).
+
+            You can ask for more information from Kela's doctors' service numbers (www.kela.fi/web/asiointiohjeet/b-lausunto#laakarilinja). Instructions for the person completing the form: You can fill in the sections on the form that are necessary.
+            
+            in terms of the purpose of the statement. However, some of the fields must be filled in. The same information does not need to be entered in several fields. If Kela's demanding medical rehabilitation is being applied for, fill in the Rehabilitation Plan form (KU 207). If it is only a statutory statement from occupational health care on the possibility of continuing to work and the patient is not also applying for a continuation of the already granted sickness allowance period, fill in Medical Certificate A (SV 6). If the B statement has been prepared solely for the purpose of partial rehabilitation allowance or partial disability pension or career pension, the B statement is not transmitted electronically to Kela, but the certificate is delivered to the earnings-related pension company.
+        </label>
+        <div class="mt-6 flex flex-col gap-2">
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="workAbility" />
+                <label class="block text-[18px] text-[#8d8d8d]">Workability</label>
+            </div>
+            <div class="ml-6 flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="partialSicknessAllowance" />
+                <label class="block text-[16px] text-[#c3c3c3]">Partial sickness allowance</label>
+            </div>
+            <div class="ml-6 flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="sicknessAllowance" />
+                <label class="block text-[16px] text-[#c3c3c3]">Sickness allowance</label>
+            </div>
+            <div class="ml-6 flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="rehabilitationAllowance" />
+                <label class="block text-[16px] text-[#c3c3c3]">Rehabilitation allowance/Work disability act</label>
+            </div>
+            <div class="ml-6 flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="partialRehabilitationAllowance" />
+                <label class="block text-[16px] text-[#c3c3c3]">Partial rehabilitation allowance/Partial disability act</label>
+            </div>
+            <div class="ml-6 flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="workDisabilityAct" />
+                <label class="block text-[16px] text-[#c3c3c3]">Work disability act</label>
+            </div>
+            <div class="ml-6 flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="occupationalHealthCareStatutoryStatement" />
+                <label class="block text-[16px] text-[#c3c3c3]">Occupational health care statutory statement on possibilities to continue working</label>
+            </div>
+            <div class="ml-6 flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="otherComprehensiveStatement" />
+                <label class="block text-[16px] text-[#c3c3c3]">Other comprehensive statement on work ability</label>
+            </div>
+        </div>
+        <div class="mt-6 flex flex-col gap-2">
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="rehabilitation" />
+                <label class="block text-[18px] text-[#8d8d8d]">Rehabilitation</label>
+            </div>
+            <div class="ml-6 flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="legalRehabilitation" />
+                <label class="block text-[16px] text-[#c3c3c3]">Legal rehabilitation</label>
+            </div>
+            <div class="ml-6 flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="rehabilitationPsychotherapy" />
+                <label class="block text-[16px] text-[#c3c3c3]">Rehabilitation psychotherapy</label>
+            </div>
+            <div class="ml-6 flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="vocationalRehabilitation" />
+                <label class="block text-[16px] text-[#c3c3c3]">Vocational rehabilitation</label>
+            </div>
+            <div class="ml-6 flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="youthRehabilitation" />
+                <label class="block text-[16px] text-[#c3c3c3]">Youth rehabilitation allowance</label>
+            </div>
+        </div>
+        <div class="mt-6 flex flex-col gap-2">
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="medicines" />
+                <label class="block text-[18px] text-[#8d8d8d]">Medicines</label>
+            </div>
+            <div class="ml-6 flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="reimbursementForMedicines" />
+                <label class="block text-[16px] text-[#c3c3c3]">Right to reimbursement for medicines or clinical nutritional products</label>
+            </div>
+        </div>
+        <div class="mt-6 flex flex-col gap-2">
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="otherPurpose" />
+                <label class="block text-[18px] text-[#8d8d8d]">Other purpose</label>
+            </div>
+            <div class="ml-6 flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="statementForOtherPurposes" />
+                <label class="block text-[16px] text-[#c3c3c3]">Statement for other purposes</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">Attachments</label>
+        <div class="mt-6 flex flex-col">
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="statementIncludesAttachments" />
+                <label class="block text-[18px] text-[#464646]">The statement includes attachments to be sent by post</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">Disclaimer</label>
+        <label class="block text-[18px]  text-[#464646]">I declare the above on my honor and conscience</label>
+        <div class="mt-6">
+            <label class="block text-[18px] font-semibold text-[#464646]">Personal information</label>
+            <div class="flex flex-row gap-4 items-center mt-6">
+                <div class="flex flex-col flex-1">
+                    <label class="block mb-2 text-[18px] text-[#464646]">Doctor's name</label>
+                    <app-input [disabled]="true" [(ngModel)]="doctorName"></app-input>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex flex-col flex-1">
+                <label class="block mb-2 text-[18px] text-[#464646]">Time</label>
+                <app-input [disabled]="true" [(ngModel)]="time"></app-input>
+            </div>
+            <div class="flex flex-col flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Place</label>
+              <app-input  [(ngModel)]="place"></app-input>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex flex-col flex-1">
+                <label class="block mb-2 text-[18px] text-[#464646]">Personalization ID</label>
+                <app-input [disabled]="true" [(ngModel)]="personalizationId"></app-input>
+            </div>
+            <div class="flex flex-col flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Doctor's office phone number</label>
+              <app-input [disabled]="true" [(ngModel)]="doctorPhoneNumber"></app-input>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex flex-col flex-1">
+                <label class="block mb-2 text-[18px] text-[#464646]">Specialty</label>
+                <app-input [disabled]="true" [(ngModel)]="specialty"></app-input>
+            </div>
+            <div class="flex flex-col flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Specialist's specialty</label>
+              <app-input [disabled]="true" [(ngModel)]="specialistSpecialty"></app-input>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex flex-col flex-1">
+                <label class="block mb-2 text-[18px] text-[#464646]">Doctor's office</label>
+                <app-input [disabled]="true" [(ngModel)]="doctorOffice"></app-input>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex flex-col flex-1">
+                <label class="block mb-2 text-[18px] text-[#464646]">Treatment unit</label>
+                <app-input [disabled]="true" [(ngModel)]="treatmentUnit"></app-input>
+            </div>
+        </div>
+    </div>
+    <div class="flex flex-row gap-x-2 items-center justify-end border-t-[2px] p-6 border-[#EBEBEB]">
+        <div>
+            <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]">
+                <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">Save</div>
+            </div>
+        </div>
+        <div>
+            <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]"
+                (click)="onCloseSidebar()">
+                <div class="!text-[16px] text-[#66717f] flex text-center items-center">Close</div>
+            </div>
+        </div>
+    </div>
+</div>

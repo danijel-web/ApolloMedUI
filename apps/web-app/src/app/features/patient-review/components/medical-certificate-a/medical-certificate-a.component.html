@@ -1,0 +1,261 @@
+<div class="p-4 flex flex-col gap-6">
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">Advanced form settings</label>
+        <div class="flex-1 mt-6">
+            <label class="block mb-2 text-[18px] text-[#464646]">Delayed display to the patient</label>
+            <app-select [options]="delayedDisplayOptions" [(value)]="delayedDisplay"></app-select>
+        </div>
+        <div class="mt-6 text-[16px] text-[#464646]">Medical certificate A is intended to prove incapacity for work due to a short-term illness. In the case of an accident at work, an occupational disease or a traffic accident, compensation should primarily be applied for from the insurance company. If the incapacity for work is caused by a military accident, compensation should be applied for from the State Treasury. If compensation is applied for from somewhere other than Kela, the medical certificate or statement must be submitted to the insurance company in question. The occupational health service's statement on the possibility of continuing to work is primarily prepared on form Medical certificate B, while also taking into account the period of incapacity for work. For the occupational health service's statement on the possibility of continuing to work only, sections 1, 5 and 7 of Medical certificate A are completed.</div>
+    </div>
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">Purpose of the certificate</label>
+        <div class="flex flex-col gap-4 mt-4">
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="sicknessAllowance" />
+                <label class="block text-[18px] text-[#464646]">Sickness allowance</label>
+            </div>
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="possibilityOfContinuingToWork" />
+                <label class="block text-[18px] text-[#464646]">Occupational health service statement on the possibility of continuing to work</label>
+            </div>
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="infectiousDiseaseAllowance" />
+                <label class="block text-[18px] text-[#464646]">Infectious disease allowance</label>
+            </div>
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="surrenderAllowance" />
+                <label class="block text-[18px] text-[#464646]">Surrender allowance</label>
+            </div>
+            <div class="flex flex-row gap-2 items-center">
+                <input type="checkbox" [(ngModel)]="other" />
+                <label class="block text-[18px] text-[#464646]">Other, what?</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">1. Personal information</label>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Personal ID:</label>
+              <app-input [disabled]="true" [(ngModel)]="personalId"></app-input>
+            </div>
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Last name and first names:</label>
+              <app-input [disabled]="true" [(ngModel)]="name"></app-input>
+            </div>
+        </div>
+        
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex flex-col flex-1">
+                <label class="block mb-2 text-[18px] text-[#464646]">Current job title:</label>
+                <app-input [(ngModel)]="currentJobTitle"></app-input>
+            </div>
+            <div class="flex flex-col flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Profession:</label>
+              <app-input [(ngModel)]="profession"></app-input>
+            </div>
+        </div>
+
+        <div class="mt-6">
+            <label class="block mb-2 text-[18px] text-[#464646]">Main employer:</label>
+            <app-input [(ngModel)]="mainEmployer"></app-input>
+        </div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">2. Diseases</label>
+        <div class="pb-6">
+            <div class="flex-1 mt-6">
+                <label class="block mb-2 text-[18px] text-[#464646]">Most significant disabling disease, injury or organ donation</label>
+                <app-select [options]="mostSignificantDiseaseOptions" [(value)]="mostSignificantDisease"></app-select>
+            </div>
+        </div>
+        <div class="pb-6">
+            <label class="block text-[18px] font-semibold text-[#464646]">This includes</label>
+            <div class="flex flex-col gap-4 mt-4">
+                <div class="flex flex-row gap-2 items-center">
+                    <input type="checkbox" [(ngModel)]="workAccident" />
+                    <label class="block text-[18px] text-[#464646]">Work accident</label>
+                </div>
+                <div class="flex flex-row gap-2 items-center">
+                    <input type="checkbox" [(ngModel)]="trafficAccident" />
+                    <label class="block text-[18px] text-[#464646]">Traffic accident</label>
+                </div>
+                <div class="flex flex-row gap-2 items-center">
+                    <input type="checkbox" [(ngModel)]="leisureAccident" />
+                    <label class="block text-[18px] text-[#464646]">Leisure accident</label>
+                </div>
+                <div class="flex flex-row gap-2 items-center">
+                    <input type="checkbox" [(ngModel)]="otherAccident" />
+                    <label class="block text-[18px] text-[#464646]">Other accident</label>
+                </div>
+                <div class="flex flex-row gap-2 items-center">
+                    <input type="checkbox" [(ngModel)]="occupationalDisease" />
+                    <label class="block text-[18px] text-[#464646]">Occupational disease</label>
+                </div>
+                <div class="flex flex-row gap-2 items-center">
+                    <input type="checkbox" [(ngModel)]="organOrTissueDonation" />
+                    <label class="block text-[18px] text-[#464646]">Organ or tissue donation</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="pb-6">
+            <label class="block text-[18px] font-semibold text-[#464646]">This is in accordance with the Infectious Diseases Act</label>
+            <div class="mt-6">
+                <label class="block text-[18px] mb-2 text-[#464646]">Absence from work</label>
+                <div class="flex flex-row gap-4 items-center">
+                    <div class="flex-1">
+                        <app-input [disabled]="true" [(ngModel)]="startAbsence"></app-input>
+                    </div>-
+                    <div class="flex-1">
+                        <app-input [disabled]="true" [(ngModel)]="endAbsence"></app-input>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6">
+                <label class="block text-[18px] mb-2 text-[#464646]">Quarantine</label>
+                <div class="flex flex-row gap-4 items-center">
+                    <div class="flex-1">
+                        <app-input [disabled]="true" [(ngModel)]="startQuarantine"></app-input>
+                    </div>-
+                    <div class="flex-1">
+                        <app-input [disabled]="true" [(ngModel)]="endQuarantine"></app-input>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6">
+                <label class="block text-[18px] mb-2 text-[#464646]">Isolation</label>
+                <div class="flex flex-row gap-4 items-center">
+                    <div class="flex-1">
+                        <app-input [disabled]="true" [(ngModel)]="startIsolation"></app-input>
+                    </div>-
+                    <div class="flex-1">
+                        <app-input [disabled]="true" [(ngModel)]="endIsolation"></app-input>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">3. Period of disability</label>
+        <div class="mt-6">
+            <label class="block text-[18px] mb-2 text-[#464646]">I consider the subject to be disabled</label>
+            <div class="flex flex-row gap-4 items-center">
+                <div class="flex-1">
+                    <app-date-picker [(value)]="startDisability"></app-date-picker>
+                </div>-
+                <div class="flex-1">
+                    <app-date-picker [(value)]="endDisability"></app-date-picker>
+                </div>
+            </div>
+        </div>
+        <div class="mt-6">
+            <label class="block text-[18px] mb-2 text-[#464646]">The date on which the doctor diagnosed the disability, if it is not the same as the date of signature</label>
+            <div class="">
+                <app-date-picker [(value)]="dateOnDoctorDiagnosedDisability"></app-date-picker>
+            </div>
+        </div>
+        <div class="mt-6">
+            <label class="block text-[18px] mb-2 text-[#464646]">Working part-time (40-60%) does not jeopardize the patient's health and recovery, so I will prevent the patient from receiving partial sick leave for a period of time.</label>
+            <div class="">
+                <app-input [disabled]="true" [(ngModel)]="preventPartialSickLeave"></app-input>
+            </div>
+        </div>
+        <div class="mt-6 text-[16px] text-[#464646] italic">Doctor's certificate B is required at the latest when the number of days of sick pay or partial sick pay exceeds 60 days.</div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">4. Rehabilitation need</label>
+        <div class="mt-6 text-[16px] text-[#464646]">Take a position on the need for rehabilitation, if the case is prolonged disability, disability has lasted more than 60 days. When recommending medical or vocational rehabilitation, either the form Doctor's Report B or the form Rehabilitation Needs Assessment is an individual situation assessment of the need for rehabilitation and possibilities arranged by Kela. Vocational rehabilitation includes measures aimed at supporting a disabled or long-term ill person to get to work, continue working or return to work. Medical rehabilitation refers to rehabilitation advice, examinations to determine the need for rehabilitation, nursing and rehabilitation periods to improve work and functional capacity, assistive device services, as well as adaptation training and rehabilitation guidance.</div>
+        <div class="flex-1 mt-6">
+            <label class="block mb-2 text-[18px] text-[#464646]">Need for rehabilitation</label>
+            <app-select [options]="rehabilitationNeedOptions" [(value)]="rehabilitationNeed"></app-select>
+        </div>
+        <div class="pt-6">
+            <label class="block text-[18px] font-semibold text-[#464646]">Recommended</label>
+            <div class="flex flex-col gap-4 mt-4">
+                <div class="flex flex-row gap-2 items-center">
+                    <input type="checkbox" [(ngModel)]="rehabilitationAssessment" />
+                    <label class="block text-[18px] text-[#464646]">For rehabilitation assessment</label>
+                </div>
+                <div class="flex flex-row gap-2 items-center">
+                    <input type="checkbox" [(ngModel)]="legalRehabilitation" />
+                    <label class="block text-[18px] text-[#464646]">For legal rehabilitation</label>
+                </div>
+                <div class="flex flex-row gap-2 items-center">
+                    <input type="checkbox" [(ngModel)]="vocationalRehabilitation" />
+                    <label class="block text-[18px] text-[#464646]">For vocational rehabilitation</label>
+                </div>
+            </div>
+        </div>
+        <div class="mt-6 text-[16px] text-[#464646]">When recommending legal or vocational rehabilitation, a Medical Certificate B with a rehabilitation plan is required.</div>
+    </div>
+
+    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">6. More information</label>
+
+        <div class="mt-6">
+            <label class="block mb-2 text-[18px] text-[#464646]">More information</label>
+            <app-input [(ngModel)]="moreInformation"></app-input>
+        </div>
+    </div>
+
+    <div class="pb-6">
+        <label class="block text-[18px] font-semibold text-[#464646]">7. Signature</label>
+        <label class="block text-[18px] mt-6 text-[#464646]">I declare the above on my honor and conscience</label>
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Place</label>
+              <app-input [(ngModel)]="place"></app-input>
+            </div>
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Time</label>
+              <app-input [disabled]="true" [(ngModel)]="time"></app-input>
+            </div>
+        </div>
+        
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex flex-col flex-1">
+                <label class="block mb-2 text-[18px] text-[#464646]">Name of signatory</label>
+                <app-input [disabled]="true" [(ngModel)]="nameOfSignatory"></app-input>
+            </div>
+            <div class="flex flex-col flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Isolation ID</label>
+              <app-input [disabled]="true" [(ngModel)]="isolationId"></app-input>
+            </div>
+        </div>
+
+        <div class="flex flex-row gap-4 items-center mt-6">
+            <div class="flex flex-col flex-1">
+                <label class="block mb-2 text-[18px] text-[#464646]">Specialty</label>
+                <app-input [disabled]="true" [(ngModel)]="specialty"></app-input>
+            </div>
+            <div class="flex flex-col flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">Telephone number</label>
+              <app-input [(ngModel)]="telephoneNumber"></app-input>
+            </div>
+        </div>
+
+        <div class="mt-6">
+            <label class="block mb-2 text-[18px] text-[#464646]">Place of business</label>
+            <app-input [disabled]="true" [(ngModel)]="placeOfBusiness" placeholder="Atostek Healthcare Hervanta"></app-input>
+        </div>
+    </div>
+
+    <div class="flex flex-row gap-x-2 items-center justify-end border-t-[2px] p-6 border-[#EBEBEB]">
+        <div>
+            <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]">
+                <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">Save</div>
+            </div>
+        </div>
+        <div>
+            <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]"
+                (click)="onCloseSidebar()">
+                <div class="!text-[16px] text-[#66717f] flex text-center items-center">Close</div>
+            </div>
+        </div>
+    </div>
+</div>
