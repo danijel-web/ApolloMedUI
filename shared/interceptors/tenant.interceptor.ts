@@ -1,15 +1,18 @@
-import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { Injectable, Inject, PLATFORM_ID, InjectionToken } from '@angular/core';
 import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { isPlatformBrowser } from '@angular/common';
 import { TenantService } from '../services/tenant.service';
+
+export const AUTH_CONFIG = new InjectionToken<{issuer: string}>('auth.config');
 
 @Injectable()
 export class TenantInterceptor implements HttpInterceptor {
 
   constructor(
     private tenantService: TenantService,
-    @Inject(PLATFORM_ID) private platformId: Object
+    @Inject(PLATFORM_ID) private platformId: Object,
+    @Inject(AUTH_CONFIG) private authConfig: {issuer: string}
   ) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
@@ -63,19 +66,19 @@ export class TenantInterceptor implements HttpInterceptor {
       return true;
     }
 
-    // For absolute URLs, check if it's the same origin
+    // For absolute URLs, check if it's our API endpoints
     if (isPlatformBrowser(this.platformId)) {
       try {
         const requestUrl = new URL(url, window.location.origin);
-        const currentOrigin = window.location.origin;
         
-        // If same origin, it's internal
-        if (requestUrl.origin === currentOrigin) {
-          return true;
+        // Exclude IdentityServer URLs - they should not have tenant headers
+        if (requestUrl.origin === this.authConfig.issuer) {
+          return false;
         }
         
-        // Check if the URL contains /api/ path
-        if (requestUrl.pathname.includes('/api/')) {
+        // Only include if it's same origin AND contains /api/
+        const currentOrigin = window.location.origin;
+        if (requestUrl.origin === currentOrigin && requestUrl.pathname.includes('/api/')) {
           return true;
         }
       } catch (e) {

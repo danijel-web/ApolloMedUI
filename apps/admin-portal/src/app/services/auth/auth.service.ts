@@ -4,6 +4,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { filter } from 'rxjs/operators';
 import { BehaviorSubject } from 'rxjs';
 import { authConfig } from './auth-config';
+import { TenantService } from '@shared/services/tenant.service';
 
 @Injectable({
   providedIn: 'root'
@@ -18,6 +19,7 @@ export class AuthService {
 
   private oauthService: OAuthService = inject(OAuthService);
   private platformId = inject(PLATFORM_ID);
+  private tenantService: TenantService = inject(TenantService);
 
   constructor() {
     if (!isPlatformBrowser(this.platformId)) {
@@ -28,7 +30,16 @@ export class AuthService {
 
   login() {
     if (isPlatformBrowser(this.platformId)) {
-       this.oauthService.initCodeFlow();
+      // Pass tenant context as additional parameter
+      const tenantId = this.tenantService.getTenantId();
+      const additionalParams: any = {};
+      
+      if (tenantId) {
+        // Add tenant hint to OAuth flow
+        additionalParams['tenant'] = tenantId;
+      }
+      
+      this.oauthService.initCodeFlow(additionalParams);
     }
   }
 
@@ -91,7 +102,8 @@ export class AuthService {
 
     try {
         this.oauthService.configure(authConfig);
-        this.oauthService.redirectUri = window.location.origin + '/';
+        // Set redirect URI to maintain tenant context (e.g., acme.localhost:2200/auth-callback)
+        this.oauthService.redirectUri = window.location.origin + '/auth-callback';
         this.oauthService.events
           .pipe(filter((e) => e.type === 'session_terminated' || e.type === 'session_error'))
           .subscribe((e) => {

@@ -8,9 +8,20 @@ import { DashboardComponent } from './layout/components/dashboard/dashboard.comp
 import { AuditLogsComponent } from './layout/components/audit-logs/audit-logs.component';
 import {ShoutcutManagementComponent} from './layout/components/shoutcut-management/shoutcut-management.component';
 import { ShoutcutManagementCreateComponent } from './layout/components/shoutcut-management/shoutcut-management-create/shoutcut-management-create.component';
+import { Component } from '@angular/core';
 
+// Simple auth callback component
+@Component({
+  template: '<p>Processing authentication...</p>',
+  standalone: true
+})
+export class AuthCallbackComponent {}
 
 export const routes: Routes = [
+    {
+        path: 'auth-callback',
+        component: AuthCallbackComponent
+    },
     {
         path: '',
         component: MainLayoutComponent,

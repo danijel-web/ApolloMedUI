@@ -52,6 +52,7 @@ export class TenantService {
       return;
     }
 
+
     // Development overrides - check first
     const devTenant = this.checkDevelopmentOverride();
     if (devTenant) {
@@ -66,6 +67,7 @@ export class TenantService {
     const hostname = window.location.hostname;
     const port = window.location.port;
     const fullHost = port ? `${hostname}:${port}` : hostname;
+    
     
     // Check if this is a known host domain
     if (this.isHostDomain(fullHost)) {
@@ -113,22 +115,30 @@ export class TenantService {
   }
 
   private isHostDomain(fullHost: string): boolean {
-    if (!this.config) return false;
+    if (!this.config) {
+      return false;
+    }
+    
     
     // Check if the current host matches any configured host domain
-    return this.config.hostDomains.some(hostDomain => {
+    const isHost = this.config.hostDomains.some(hostDomain => {
       // Exact match
-      if (fullHost === hostDomain) return true;
+      if (fullHost === hostDomain) {
+        return true;
+      }
       
       // Check if it's a subdomain of a host domain (for www.domain.com scenarios)
       if (fullHost.endsWith(`.${hostDomain}`)) {
         // Only treat as host if it's www.hostdomain or similar known prefixes
         const prefix = fullHost.replace(`.${hostDomain}`, '');
-        return ['www', 'admin'].includes(prefix);
+        const isKnownPrefix = ['www', 'admin'].includes(prefix);
+        return isKnownPrefix;
       }
       
       return false;
     });
+    
+    return isHost;
   }
 
   private extractTenantFromHost(fullHost: string): string | null {

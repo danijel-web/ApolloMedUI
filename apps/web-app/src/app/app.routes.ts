@@ -9,8 +9,20 @@ import { PatientBriefComponent } from './features/patient-brief/patient-brief.co
 import { PatientReviewComponent } from './features/patient-review/patient-review.component';
 import { PatientCreateAppointmentComponent } from './features/patient-create-appointment/patient-create-appointment.component';
 import { ShortcutComponent } from './features/shortcut/shortcut.component';
+import { Component } from '@angular/core';
+
+// Simple auth callback component
+@Component({
+  template: '<p>Processing authentication...</p>',
+  standalone: true
+})
+export class AuthCallbackComponent {}
 
 export const routes: Routes = [
+    {
+        path: 'auth-callback',
+        component: AuthCallbackComponent
+    },
     {
         path: '',
         component: MainLayoutComponent,

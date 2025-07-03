@@ -9,7 +9,7 @@ export const environment = {
   },
   auth: {
     issuer: 'https://localhost:7088',
-    redirectUri: 'http://localhost:2200/',
+    redirectUri: 'http://localhost:2200/auth-callback',
     clientId: 'apollo-med-admin-client',
     responseType: 'code',
     scope: 'openid profile apollomed_identity apollomed-core-api',
