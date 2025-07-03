@@ -27,7 +27,6 @@ export class TopMenuComponent {
 
   filteredTopMenu = computed(() => {
     const currentPermissions = this.permissionService.userPermissions();
-    return this.topMenu;
     return this.topMenu.filter(item =>
       !item.requiredPermission || currentPermissions.includes(item.requiredPermission)
     );

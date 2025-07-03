@@ -45,7 +45,8 @@ export class AuthService {
 
   logout() {
     if (isPlatformBrowser(this.platformId)) {
-        this.oauthService.revokeTokenAndLogout(); 
+        // Use logOut with proper configuration instead of revokeTokenAndLogout
+        this.oauthService.logOut();
         this.isAuthenticatedSubject$.next(false);
         this._userProfile = null; 
     }

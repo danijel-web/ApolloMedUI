@@ -10,4 +10,5 @@ export const authConfig: AuthConfig = {
   showDebugInformation: !environment.production,
   strictDiscoveryDocumentValidation: false,
   checkOrigin: false,
+  postLogoutRedirectUri: window.location.origin + '/'
 };

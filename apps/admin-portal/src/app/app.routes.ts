@@ -3,11 +3,14 @@ import { MainLayoutComponent } from './layout/main-layout/main-layout.component'
 import { authGuard } from './core/guards/auth-guard';
 // Import permission guard using path alias
 import { permissionGuard } from '@shared/guards/permission.guard';
+import { RoleGuard } from './guards/role.guard';
 // C# constants cannot be imported here. Use string literals for permissions/policies in route data.
 import { DashboardComponent } from './layout/components/dashboard/dashboard.component';
 import { AuditLogsComponent } from './layout/components/audit-logs/audit-logs.component';
 import {ShoutcutManagementComponent} from './layout/components/shoutcut-management/shoutcut-management.component';
 import { ShoutcutManagementCreateComponent } from './layout/components/shoutcut-management/shoutcut-management-create/shoutcut-management-create.component';
+import { NoAccessComponent } from './features/error-pages/no-access/no-access.component';
+import { InsufficientPermissionsComponent } from './features/error-pages/insufficient-permissions/insufficient-permissions.component';
 import { Component } from '@angular/core';
 
 // Simple auth callback component
@@ -23,9 +26,17 @@ export const routes: Routes = [
         component: AuthCallbackComponent
     },
     {
+        path: 'no-access',
+        component: NoAccessComponent
+    },
+    {
+        path: 'insufficient-permissions',
+        component: InsufficientPermissionsComponent
+    },
+    {
         path: '',
         component: MainLayoutComponent,
-        canActivate: [authGuard], // User must be logged in
+        canActivate: [authGuard, RoleGuard], // User must be logged in and have at least one role
         children: [
 
             {
@@ -44,7 +55,7 @@ export const routes: Routes = [
                 loadChildren: () => import('./features/role-management/role-management.module')
                                     .then(m => m.RoleManagementModule),
                 canActivate: [permissionGuard], // Protect this feature section
-                // data: { permissions: ['RoleManagement.Read'] } // Use string literal for permission code
+                data: { permissions: ['RoleManagement.Read'] } // Use string literal for permission code
             },
             // Route for User Management Feature
             {
@@ -52,7 +63,7 @@ export const routes: Routes = [
                 loadChildren: () => import('./features/user-management/user-management.module')
                                     .then(m => m.UserManagementModule),
                 canActivate: [permissionGuard], // Protect this feature section
-                // data: { permissions: ['UserManagement.Read'] } // Requires user read permission
+                data: { permissions: ['UserManagement.Read'] } // Requires user read permission
             },
             {
                 path: 'audit-log', component: AuditLogsComponent

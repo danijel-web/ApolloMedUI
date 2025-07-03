@@ -59,7 +59,8 @@ export class AuthService {
 
   logout() {
     if (isPlatformBrowser(this.platformId)) {
-        this.oauthService.revokeTokenAndLogout(); 
+        // Use logOut with proper configuration instead of revokeTokenAndLogout
+        this.oauthService.logOut();
         this.isAuthenticatedSubject$.next(false);
         this._userProfile = null; 
     }
@@ -144,23 +145,24 @@ export class AuthService {
         const loginResult = await this.oauthService.loadDiscoveryDocumentAndTryLogin();
         // console.log('[AuthService - initializeAuth] Discovery document loaded and login attempt finished.');
         
-        // Handle OAuth callback redirect
-        if (isPlatformBrowser(this.platformId) && loginResult) {
+        // Handle OAuth callback redirect faster
+        if (isPlatformBrowser(this.platformId)) {
           const currentUrl = window.location.pathname;
           if (currentUrl === '/auth-callback') {
-            // Get the state parameter to determine where to redirect
-            const state = this.oauthService.state;
-            let redirectUrl = '/home'; // default redirect
-            
-            // If there's a stored redirect URL, use it
-            const storedRedirectUrl = sessionStorage.getItem('auth-redirect-url');
-            if (storedRedirectUrl) {
-              redirectUrl = storedRedirectUrl;
-              sessionStorage.removeItem('auth-redirect-url');
+            // Process tokens immediately if we have them
+            if (this.oauthService.hasValidAccessToken()) {
+              let redirectUrl = '/home'; // default redirect
+              
+              // If there's a stored redirect URL, use it
+              const storedRedirectUrl = sessionStorage.getItem('auth-redirect-url');
+              if (storedRedirectUrl) {
+                redirectUrl = storedRedirectUrl;
+                sessionStorage.removeItem('auth-redirect-url');
+              }
+              
+              // Navigate away from callback page immediately
+              window.location.href = redirectUrl;
             }
-            
-            // Navigate away from callback page
-            window.location.href = redirectUrl;
           }
         }
 

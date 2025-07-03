@@ -6,14 +6,14 @@ import { UserListComponent } from './components/user-list/user-list.component';
 // Import UserEditComponent when created
 
 // Import Permission Guard if needed for routes within this module
-// import { permissionGuard } from '@shared/guards/permission.guard';
+import { permissionGuard } from '@shared/guards/permission.guard';
 
 const routes: Routes = [
   {
     path: 'users', // Changed base path to 'users' to match sidenav link
     component: UserListComponent, // Reference the standalone component
-    // canActivate: [permissionGuard], // Protect list view
-    // data: { permissions: ['UserManagement.Read'] } // Use string literal
+    canActivate: [permissionGuard], // Protect list view
+    data: { permissions: ['UserManagement.Read'] } // Use string literal
   },
   // Add routes for user edit/create later
   // {
