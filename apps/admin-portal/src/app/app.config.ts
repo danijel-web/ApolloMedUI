@@ -17,6 +17,7 @@ import { importProvidersFrom } from '@angular/core';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideToastr } from 'ngx-toastr';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -41,6 +42,7 @@ export const appConfig: ApplicationConfig = {
       })
     ),
     provideOAuthClient(),
+    provideToastr(),
     AuthService,
     { provide: AuthConfig, useValue: authConfig },
     { provide: OAuthModuleConfig, useValue: authModuleConfig },

@@ -25,6 +25,10 @@ export const authGuard: CanActivateFn = (
             if (isLoggedIn) {
                 return of(true); 
             } else {
+                // Store the URL user was trying to access
+                if (isPlatformBrowser(platformId)) {
+                    sessionStorage.setItem('auth-redirect-url', state.url);
+                }
                 authService.login();
                 return of(false); 
             }

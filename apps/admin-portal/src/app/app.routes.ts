@@ -11,14 +11,7 @@ import {ShoutcutManagementComponent} from './layout/components/shoutcut-manageme
 import { ShoutcutManagementCreateComponent } from './layout/components/shoutcut-management/shoutcut-management-create/shoutcut-management-create.component';
 import { NoAccessComponent } from './features/error-pages/no-access/no-access.component';
 import { InsufficientPermissionsComponent } from './features/error-pages/insufficient-permissions/insufficient-permissions.component';
-import { Component } from '@angular/core';
-
-// Simple auth callback component
-@Component({
-  template: '<p>Processing authentication...</p>',
-  standalone: true
-})
-export class AuthCallbackComponent {}
+import { AuthCallbackComponent } from './components/auth-callback/auth-callback.component';
 
 export const routes: Routes = [
     {
