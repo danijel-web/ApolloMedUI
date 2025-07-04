@@ -85,6 +85,19 @@ export class SidenavComponent {
       ]
     },
     {
+      icon: 'business',
+      label: 'Tenant Management', // translation key: "Tenant Management"
+      requiredPermission: 'TenantManagement.Read',
+      children: [
+        {
+          icon: 'domain',
+          label: 'Tenants', // translation key: "Tenants"
+          routes: 'tenant-management/tenants',
+          requiredPermission: 'TenantManagement.Read'
+        }
+      ]
+    },
+    {
       icon: 'manage_history',
       label: 'Audit Logs', // translation key: "Audit Logs"
       routes: 'audit-log',

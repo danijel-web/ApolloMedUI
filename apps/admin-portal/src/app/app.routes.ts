@@ -58,6 +58,14 @@ export const routes: Routes = [
                 canActivate: [permissionGuard], // Protect this feature section
                 data: { permissions: ['UserManagement.Read'] } // Requires user read permission
             },
+            // Route for Tenant Management Feature
+            {
+                path: 'tenant-management', // Base path for tenant management
+                loadChildren: () => import('./features/tenant-management/tenant-management.module')
+                                    .then(m => m.TenantManagementModule),
+                canActivate: [permissionGuard], // Protect this feature section
+                data: { permissions: ['TenantManagement.Read'] } // Requires tenant read permission
+            },
             {
                 path: 'audit-log', component: AuditLogsComponent
             },
