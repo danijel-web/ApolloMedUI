@@ -16,13 +16,13 @@ export class TopMenuComponent {
   constructor(private permissionService: PermissionService){}
 
   topMenu = [
-        { icon: 'visibility', label: 'PATIENT_OVERVIEW', requiredPermission: 'PatientOverview.Read', route: '/patient-overview', value: 'patient-overview' },
-    { icon: 'mark_email_unread', label: 'PATIENT_MESSAGES', badge: 3, route: '/patient-form', requiredPermission: 'PatientMessage.Read', value: 'patient-form' },
-    { icon: 'chat', label: 'DOCTOR_MESSAGES', requiredPermission: 'DoctorMessage.Read', value: 'doctor-messages' },
-    { icon: 'schedule', label: 'WORK_HOURS', requiredPermission: 'WorkHours.Read', value: 'work-hours'  },
-    { icon: 'calendar_today', label: 'CALENDAR', requiredPermission: 'Calendar.Read', value: 'calendar' },
+        { icon: 'visibility', label: 'PATIENT_OVERVIEW', requiredPermission: 'PatientRecord.Read', route: '/patient-overview', value: 'patient-overview' },
+    { icon: 'mark_email_unread', label: 'PATIENT_MESSAGES', badge: 3, route: '/patient-form', requiredPermission: 'Chat.Read', value: 'patient-form' },
+    { icon: 'chat', label: 'DOCTOR_MESSAGES', requiredPermission: 'Chat.Read', value: 'doctor-messages' },
+    { icon: 'schedule', label: 'WORK_HOURS', requiredPermission: 'Appointment.Read', value: 'work-hours'  },
+    { icon: 'calendar_today', label: 'CALENDAR', requiredPermission: 'Appointment.Read', value: 'calendar' },
     { icon: 'settings', label: 'SETTINGS', value: 'settings'  }, // No permission required
-    { icon: 'folder', label: 'HEALTH_PORTAL', requiredPermission: 'HealthPortal.Read' , value: 'health-portal'}
+    // Health Portal removed until backend support is available
   ];
 
   filteredTopMenu = computed(() => {
