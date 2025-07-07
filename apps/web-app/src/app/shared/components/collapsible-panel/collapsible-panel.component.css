@@ -57,17 +57,17 @@
   border-top: 1px solid #e2e5e9;
 } 
 
+/* Group hover styles for collapsible panel */
 .collapsible-border {
   border-top: 1px solid #DFDFDF;
   border-right: 1px solid #DFDFDF;
   border-bottom: 1px solid #DFDFDF;
-  border-left: 5px solid white;
 }
-
-
 .collapsible-border:hover {
   border-top: 1px solid #66b5ff;
   border-right: 1px solid #66b5ff;
   border-bottom: 1px solid #66b5ff;
-  border-left: 5px solid #66b5ff;
+  /* Do not set background here, handled by group-hover in HTML */
 }
+
+/* The left border color and main content background are set via group-hover utility classes in the HTML. */

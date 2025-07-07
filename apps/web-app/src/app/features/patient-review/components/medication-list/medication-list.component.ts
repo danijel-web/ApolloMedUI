@@ -8,6 +8,8 @@ import { ProgressBarComponent } from '../../../../shared/components/progress-bar
 import { AppSelectComponent } from '../../components/app-select/app-select.component';
 import { CollapsiblePanelComponent } from '../../../../shared/components/collapsible-panel/collapsible-panel.component';
 import { Router } from '@angular/router';
+import { AppAutocompleteSelectComponent } from '../../../../shared/components/app-autocomplete-select/app-autocomplete-select.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-medication-list',
@@ -21,7 +23,9 @@ import { Router } from '@angular/router';
     AppInputComponent,
     ProgressBarComponent,
     AppSelectComponent,
-    CollapsiblePanelComponent
+    CollapsiblePanelComponent,
+    AppAutocompleteSelectComponent,
+    TranslateModule
   ],
   templateUrl: './medication-list.component.html',
   styleUrls: ['./medication-list.component.css']
@@ -67,6 +71,7 @@ export class MedicationListComponent {
   lastModified_lastWeek: boolean = false;
   lastModified_lastMonth: boolean = false;
   lastModified_last3Months: boolean = false;
+  lastModified_last6Months: boolean = false;
   lastModified_lastYear: boolean = false;
   lastModified_customInterval: boolean = false;
   lastModifiedDate: string = '';
@@ -98,6 +103,14 @@ export class MedicationListComponent {
   years: string = '';
   route: string = '';
   status: string = '';
+
+  medicineOptions: string[] = [
+    'Aspirin',
+    'Paracetamol',
+    'Ibuprofen',
+    'Amoxicillin',
+    'Metformin'
+  ];
 
   prescriptions = [
     {

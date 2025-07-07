@@ -3,12 +3,17 @@
     <ng-container *ngIf="prefixIcon && prefixIcon.length > 0">
       <mat-icon class="mr-2">{{prefixIcon}}</mat-icon>
     </ng-container>
-    <span class="flex-grow text-left" *ngIf="selected.length; else placeholderBlock">
-      {{ selectedLabels }}
-    </span>
-    <ng-template #placeholderBlock>
-      <span class="flex-grow text-left text-gray-400">Select...</span>
-    </ng-template>
+    <ng-container *ngIf="isOpen">
+      <input type="text" [(ngModel)]="filterText" (focus)="onInputFocus()" class="flex-grow border-none outline-none bg-transparent text-left text-[15px] text-gray-700" (click)="$event.stopPropagation()" />
+    </ng-container>
+    <ng-container *ngIf="!isOpen">
+      <span class="flex-grow text-left" *ngIf="selected.length; else placeholderBlock">
+        {{ selectedLabels }}
+      </span>
+      <ng-template #placeholderBlock>
+        <span class="flex-grow text-left text-gray-400">Select...</span>
+      </ng-template>
+    </ng-container>
     <ng-container *ngIf="suffixIcon && suffixIcon.length > 0; else defaultSuffixIcon">
       <mat-icon class="ml-2">{{suffixIcon}}</mat-icon>
     </ng-container>
@@ -16,13 +21,16 @@
       <mat-icon class="ml-2">arrow_drop_down</mat-icon>
     </ng-template>
   </button>
-  <ul *ngIf="isOpen" class="absolute z-10 w-full p-2 bg-white border border-gray-300 text-gray-600 rounded mt-1 shadow-lg max-h-60 overflow-auto">
-    <li *ngFor="let option of options; let i = index"
+  <ul *ngIf="isOpen" class="absolute z-10 w-full bg-white border border-gray-300 text-gray-600 rounded mt-1 shadow-lg max-h-60 overflow-auto">
+    <li *ngFor="let option of filteredOptions; let i = index"
         (click)="selectOption(option.value)"
-        class="p-2 hover:bg-blue-100 cursor-pointer flex items-center"
-        [ngClass]="{'border-b border-gray-300': i < options.length - 1}">
-      <input type="checkbox" [checked]="isChecked(option.value)" class="mr-2" />
-      <span>{{ option.label }}</span>
+        class="hover:bg-blue-100 cursor-pointer"
+        [ngClass]="{'border-b border-gray-300': i < filteredOptions.length - 1}">
+      <div class="flex items-center">
+        <input type="checkbox" [checked]="isChecked(option.value)" class="mr-2" />
+        <span>{{ option.title }}</span>
+      </div>
+      <div class="ml-6" *ngIf="option.desc">{{ option.desc }}</div>
     </li>
   </ul>
 </div> 

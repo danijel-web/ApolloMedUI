@@ -1,80 +1,81 @@
-<div class="p-4 flex flex-col gap-6">
-    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
-        <label class="block text-[18px] font-semibold text-[#464646]">Additional form settings</label>
-        <div class="flex-1 mt-6">
-            <label class="block mb-2 text-[18px] text-[#464646]">Delayed presentation to the patient</label>
+<div class="flex flex-col gap-6">
+    <div class=" flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">{{ 'FORM_ADDITIONAL_SETTINGS' | translate }}</label>
+        <div class="flex flex-col flex-1 gap-2">
+            <label class="block text-[18px] text-[#464646]">{{ 'DELAYED_DISPLAY_TO_PATIENT' | translate }}</label>
             <app-select [options]="delayedPresentationOptions" [(value)]="delayedPresentation"></app-select>
         </div>
-        <div class="mt-6 text-[16px] text-[#464646]">More detailed information about special care allowance can be found on the Kela website. www.kela.fi/erityishoitorah You can ask for more information about the sickness service number and the doctors' service numbers.</div>
-        <div class="mt-6 italic text-[16px] text-[#464646]">Instructions for the person completing the form: Special care allowance is intended for the parent or guardian of a child aged 0-15, whose participation in the child's medical care is necessary and who is therefore temporarily unable to do their job and does not receive income from work.</div>
+        <div class="text-[16px] text-[#464646] italic">{{ 'MORE_DETAILED_INFORMATION' | translate }}.</div>
+        <div class="text-[16px] text-[#464646]">{{ 'INSTRUCTIONS_FOR_THE_FORM_FILLER' | translate }}.</div>
     </div>
 
-    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
-        <label class="block text-[18px] font-semibold text-[#464646]">1. Personal information</label>
-        <div class="flex flex-row gap-4 items-center mt-6">
+    <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">1 {{ 'CHILD_PERSONAL_INFORMATION' | translate }}</label>
+        <div class="flex flex-row gap-4 items-center">
             <div class="flex-1">
-              <label class="block mb-2 text-[18px] text-[#464646]">Name</label>
-              <app-input [disabled]="true" [(ngModel)]="name"></app-input>
+              <label class="block mb-2 text-[18px] text-[#464646]">{{ 'NAME' | translate }}</label>
+              <app-input [disabled]="true" [value]="name"></app-input>
             </div>
         </div>
         
-        <div class="flex flex-row gap-4 items-center mt-6">
-            <div class="flex flex-col flex-1">
-                <label class="block mb-2 text-[18px] text-[#464646]">Age</label>
-                <app-input [disabled]="true" [(ngModel)]="age"></app-input>
+        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-end">
+            <div class="flex flex-col gap-2 flex-1">
+                <label class="block text-[18px] text-[#464646]">{{ 'AGE' | translate }}</label>
+                <app-input [disabled]="true" [value]="age"></app-input>
             </div>
-            <div class="flex flex-col flex-1">
-              <label class="block mb-2 text-[18px] text-[#464646]">Personal identification number</label>
-              <app-input [disabled]="true" [(ngModel)]="personalIdentificationNumber"></app-input>
-            </div>
-        </div>
-    </div>
-
-    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
-        <label class="block text-[18px] font-semibold text-[#464646]">2. Personal information of the parent or guardian participating in the care</label>
-        <div class="flex flex-row gap-4 items-center mt-6">
-            <div class="flex-1">
-              <label class="block mb-2 text-[18px] text-[#464646]">Personal ID</label>
-              <app-input [disabled]="true" [(ngModel)]="parentPersonalId"></app-input>
-            </div>
-            <div class="flex-1">
-                <label class="block mb-2 text-[18px] text-[#464646]">First name</label>
-                <app-input [disabled]="true" [(ngModel)]="parentFirstName"></app-input>
-              </div>
-              <div class="flex-1">
-                <label class="block mb-2 text-[18px] text-[#464646]">Last name</label>
-                <app-input [disabled]="true" [(ngModel)]="parentLastName"></app-input>
-              </div>
-        </div>
-        
-        <div class="flex flex-row gap-4 items-center mt-6">
-            <div class="flex flex-col flex-1">
-                <label class="block mb-2 text-[18px] text-[#464646]">Personal ID</label>
-                <app-input [disabled]="true" [(ngModel)]="guardianPersonalId"></app-input>
-            </div>
-            <div class="flex flex-col flex-1">
-                <label class="block mb-2 text-[18px] text-[#464646]">First name</label>
-                <app-input [disabled]="true" [(ngModel)]="guardianFirstName"></app-input>
-            </div>
-            <div class="flex flex-col flex-1">
-                <label class="block mb-2 text-[18px] text-[#464646]">Last name</label>
-                <app-input [disabled]="true" [(ngModel)]="guardianLastName"></app-input>
+            <div class="flex flex-col gap-2 flex-1">
+              <label class="block text-[18px] text-[#464646]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
+              <app-input [disabled]="true" [value]="personalIdentificationNumber"></app-input>
             </div>
         </div>
     </div>
 
-    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
-        <label class="block text-[18px] font-semibold text-[#464646]">3. Child's medical information</label>
-        <label class="block text-[18px] mt-6 text-[#464646]">Diagnoses in order of importance for the statement</label>
+    <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">2 {{ 'INFORMATION_ABOUT_THE_PARENT' | translate }}</label>
+        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+            <div class="flex flex-col gap-2 flex-1">
+              <label class="block text-[18px] text-[#464646]">{{ 'ID' | translate }}</label>
+              <app-input [value]="parentPersonalId"></app-input>
+            </div>
+            <div class="flex flex-col gap-2 flex-1">
+                <label class="block text-[18px] text-[#464646]">{{ 'FIRST_NAME' | translate }}</label>
+                <app-input [value]="parentFirstName"></app-input>
+            </div>
+            <div class="flex flex-col gap-2 flex-1">
+                <label class="block text-[18px] text-[#464646]">{{ 'LAST_NAME' | translate }}</label>
+                <app-input [value]="parentLastName"></app-input>
+            </div>
+        </div>
         
-        <table class="w-full mt-4 border border-gray-200 rounded-lg">
+        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+            <div class="flex flex-col gap-2 flex-1">
+                <label class="block text-[18px] text-[#464646]">{{ 'ID' | translate }}</label>
+                <app-input [value]="guardianPersonalId"></app-input>
+            </div>
+            <div class="flex flex-col gap-2flex-1">
+                <label class="block mb-2 text-[18px] text-[#464646]">{{ 'FIRST_NAME' | translate }}</label>
+                <app-input [value]="guardianFirstName"></app-input>
+            </div>
+            <div class="flex flex-col gap-2 flex-1">
+                <label class="block text-[18px] text-[#464646]">{{ 'LAST_NAME' | translate }}</label>
+                <app-input [value]="guardianLastName"></app-input>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">3 {{ 'CHILD_ILLNESS_INFORMATION' | translate }}</label>
+        <label class="block text-[18px] text-[#464646]">{{ 'DIAGNOSES_PRIORITIZED_FOR_THE_STATEMENT' | translate }}</label>
+        
+        <!-- Table for xl and up -->
+        <table class="w-full !border-[1px] !border-[#dfdfdf] !rounded-[12px] hidden xl:table">
           <thead>
             <tr class="bg-[#f8f8f8]">
-              <th class="px-4 py-2 text-left text-[16px] text-[#464646] border border-gray-200">ICD text</th>
-              <th class="px-4 py-2 text-left text-[16px] text-[#464646] border border-gray-200">ICD code</th>
-              <th class="px-4 py-2 text-left text-[16px] text-[#464646] flex items-center gap-2 border border-gray-200">
-                Date of diagnosis
-                <button (click)="sortByDate()" class="ml-2 text-gray-500 hover:text-gray-800" title="Sort by date">
+              <th class="px-4 py-2 text-left text-[18px] text-[#464646] !border-[1px] !border-[#dfdfdf]">{{ 'ICD_TEXT' | translate }}</th>
+              <th class="px-4 py-2 text-left text-[18px] text-[#464646] !border-[1px] !border-[#dfdfdf]">{{ 'ICD_CODE' | translate }}</th>
+              <th class="px-4 py-2 text-left text-[18px] text-[#464646] flex items-center gap-2">
+                {{ 'DATE_OF_DIAGNOSIS' | translate }}
+                <button (click)="sortByDate()" class="ml-2 !text-[#464646] hover:text-gray-800" title="Sort by date">
                   <span class="material-icons align-middle">sort</span>
                 </button>
               </th>
@@ -82,252 +83,264 @@
           </thead>
           <tbody>
             <tr *ngFor="let diagnosis of diagnoses">
-              <td class="px-4 py-2 border border-gray-200">{{ diagnosis.icdText }}</td>
-              <td class="px-4 py-2 border border-gray-200">{{ diagnosis.icdCode }}</td>
-              <td class="px-4 py-2 border border-gray-200">{{ diagnosis.date | date:'yyyy-MM-dd' }}</td>
+              <td class="px-4 py-2 border-[1px] !border-[#dfdfdf] text-[18px] text-[#464646]">{{ diagnosis.icdText }}</td>
+              <td class="px-4 py-2 border-[1px] !border-[#dfdfdf] text-[18px] text-[#464646]">{{ diagnosis.icdCode }}</td>
+              <td class="px-4 py-2 border-[1px] !border-[#dfdfdf] text-[18px] text-[#464646]">{{ diagnosis.date | date:'yyyy-MM-dd' }}</td>
             </tr>
           </tbody>
         </table>
+        <!-- Card layout for smaller screens -->
+        <div class="flex flex-col gap-4 xl:hidden">
+          <div *ngFor="let diagnosis of diagnoses" class="bg-white rounded-[12px] gap-2 shadow-sm border border-[#dfdfdf] p-4">
+            <div><span class="font-semibold">{{ 'ICD_TEXT' | translate }}:</span> {{ diagnosis.icdText }}</div>
+            <div><span class="font-semibold">{{ 'ICD_CODE' | translate }}:</span> {{ diagnosis.icdCode }}</div>
+            <div><span class="font-semibold">{{ 'DATE_OF_DIAGNOSIS' | translate }}:</span> {{ diagnosis.date | date:'yyyy-MM-dd' }}</div>
+          </div>
+        </div>
 
-        <div class="flex flex-row gap-x-2 items-center justify-start mt-6">
+        <div class="flex flex-row gap-2 items-center justify-between lg:justify-start">
             <div>
-                <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]">
-                    <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">Add</div>
+                <div class="p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]"
+                     (click)="openAddDiagnosisModal()">
+                    <div class="!text-[18px] text-[#f0f7fd] flex text-center items-center">{{ 'ADD' | translate }}</div>
                 </div>
             </div>
             <div>
-                <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#00447f] transition py-[12px] rounded-[6px]">
-                    <div class="!text-[16px] text-white flex text-center items-center">Edit</div>
+                <div class="p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#00447f] transition py-[12px] rounded-[6px]">
+                    <div class="!text-[18px] text-white flex text-center items-center">{{ 'EDIT' | translate }}</div>
                 </div>
             </div>
             <div>
-                <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]">
-                    <div class="!text-[16px] text-[#66717f] flex text-center items-center">Delete</div>
+                <div class="p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]">
+                    <div class="!text-[18px] text-[#66717f] flex text-center items-center">{{ 'DELETE' | translate }}</div>
                 </div>
+            </div>
+        </div>
+        <app-add-diagnosis-modal *ngIf="showAddDiagnosisModal" (close)="closeAddDiagnosisModal()" (addDiagnosis)="onAddDiagnosis($event)"></app-add-diagnosis-modal>
+    </div>
+
+    <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">4 {{ 'INFORMATION_RELATED_TO_THE_CHILD_CARE' | translate }}</label>
+        <label class="block text-[16px] text-[#464646]">{{ 'THE_PARENT_OR_GUARDIAN_PARTICIPATION_IN_THE_CHILD_CARE_IS_NECESSARY' | translate }}</label>
+        <label class="block text-[16px] text-[#464646] italic">{{ 'THE_CHILD_PARENT_OR_GUARDIAN_MAY_RECEIVE_SPECIAL_CARE' | translate }}</label>
+        <div class="flex flex-col gap-4">
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="inHospital" />
+                <label class="block text-[18px] text-[#464646]">{{ 'IN_HOSPITAL' | translate }}.</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="outPatientClinic" />
+                <label class="block text-[18px] text-[#464646]">{{ 'AT_THE_HOSPITAL_OUTPATIENT_CLINIC' | translate }}.</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="homeCareRelatedHospital" />
+                <label class="block text-[18px] text-[#464646]">{{ 'IN_HOME_CARE_RELATED_TO_HOSPITAL' | translate }}.</label>
+            </div>
+        </div>
+        <div class="flex flex-col gap-4">
+            <label class="block text-[18px] text-[#464646]">{{ 'CHILD_TRIAL_PERIOD_AT_SCHOOL_OR_DAYCARE' | translate }}</label>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="homeCareIncludesTrialPeriod" />
+                <label class="block text-[18px] text-[#464646]">{{ 'IN_HOME_CARE_INCLUDING_A_TEMPORARY_TRIAL_PERIOD' | translate }}</label>
+            </div>
+        </div>
+        <div class="flex flex-col gap-4">
+            <label class="block text-[18px] text-[#464646]">{{ 'CHILD_REHABILITATION' | translate }}</label>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="childRehabilitation" />
+                <label class="block text-[18px] text-[#464646]">{{ 'PARENTAL_OR_GUARDIAN_PARTICIPATION' | translate }}.</label>
+            </div>
+        </div>
+        <div class="flex flex-col gap-4">
+            <label class="block text-[18px] text-[#464646]">{{ 'SEVERITY_OF_THE_CHILD_ILLNESS' | translate }}</label>
+            <label class="block text-[18px] text-[#464646]">{{ 'THE_CHILD_HAS_ONE_OF_THE_FOLLOWING_SEVERE_ILLNESSES_OR_INJURIES' | translate }}:</label>
+            <label class="block text-[16px] italic text-[#464646]">{{ 'FILL_IN_THIS_SECTION_IF_THE_CHILD_IS_7_15_YEARS_OLD' | translate }}.</label>
+        </div>  
+        <div class="flex flex-col gap-4">
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="leukemia" />
+                <label class="block text-[18px] text-[#464646]">{{ 'LEUKEMIA' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="malignantTumor" />
+                <label class="block text-[18px] text-[#464646]">{{ 'MALIGNANT_TUMOR' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="severeHeartFailure" />
+                <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_HEART_DEFECT' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="seriousAccident" />
+                <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_ACCIDENT' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="seriousAccident" />
+                <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_BURN_INJURY' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="severeMentalDisorder" />
+                <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_MENTAL_HEALTH_DISORDER' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="severeIntellectualDisability" />
+                <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_DEVELOPMENTAL_DISABILITY' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="severeNeurologicalDisorder" />
+                <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_NEUROLOGICAL_DISEASE_NOT_CLASSIFIED' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="severeLungDisease" />
+                <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_PULMONARY_DISEASE' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="severeRheumatoidArthritis" />
+                <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_RHEUMATOID_ARTHRITIS' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="difficultToControlDiabetes" />
+                <label class="block text-[18px] text-[#464646]">{{ 'DIFFICULT_TO_CONTROL_DIABETES' | translate }} </label>
+            </div>
+
+        </div>
+        <div class="flex flex-row gap-4 items-center">
+            <div class="flex flex-col gap-2 flex-1">
+              <label class="block text-[18px] text-[#464646]">{{ 'THE_CHILD_HAS_A_DISEASE_ILLNESS_OR_INJURY' | translate }}:</label>
+              <app-input [value]="otherInjury"></app-input>
+            </div>
+        </div>
+
+        <div class="flex flex-row gap-4 items-center">
+            <div class="flex flex-col gap-x-2">
+              <label class="block text-[18px] text-[#464646]">{{ 'THE_CHILD_ILLNESS_IS_IN_A_RAPIDLY_PROGRESSING_OR_DEMANDING_TREATMENT_PHASE' | translate }}.</label>
+              <app-input [value]="illnessRapidlyDeveloping"></app-input>
             </div>
         </div>
     </div>
 
-    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
-        <label class="block text-[18px] font-semibold text-[#464646]">4. Information related to the care of the child</label>
-        <label class="block text-[18px] mt-6 text-[#464646]">Parent or guardian involvement in the child's care is necessary</label>
-        <label class="block text-[18px] mt-6 text-[#464646]">The child's parent or guardian can receive special care allowance for the period of treatment provided in a hospital, a hospital outpatient clinic or a special care district unit, as well as related home care.
-            If necessary, you can mark multiple time periods for each item. In the hospital.</label>
-        <div class="flex flex-col gap-4 mt-6">
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="inHospital" />
-                <label class="block text-[18px] text-[#464646]">In the hospital</label>
-            </div>
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="outPatientClinic" />
-                <label class="block text-[18px] text-[#464646]">At a hospital outpatient clinic or a special care district unit</label>
-            </div>
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="homeCareRelatedHospital" />
-                <label class="block text-[18px] text-[#464646]">In home care, which is related to hospital or outpatient care</label>
-            </div>
-        </div>
-        <div class="flex flex-col gap-4 mt-6">
-            <label class="block text-[18px] text-[#464646]">A child's trial period at school or kindergarten</label>
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="homeCareIncludesTrialPeriod" />
-                <label class="block text-[18px] text-[#464646]">In home care, which includes a temporary trial period at school or daycare.</label>
-            </div>
-        </div>
-        <div class="flex flex-col gap-4 mt-6">
-            <label class="block text-[18px] text-[#464646]">Child rehabilitation</label>
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="childRehabilitation" />
-                <label class="block text-[18px] text-[#464646]">The participation of parents or guardians is necessary due to the child's illness and/or disability.</label>
-            </div>
-        </div>
-
-        <label class="block text-[18px] mt-6 text-[#464646]">The severity of the child's illness and the complexity of the treatment</label>
-        <label class="block text-[18px] mt-6 text-[#464646]">The child has one of the following serious illnesses or disabilities:</label>
-        <label class="block text-[18px] mt-4 italic text-[#464646]">Complete this section when the child is 7-15 years old or 0-6 years old in home care. For home care and hospital and outpatient care for children aged 7-15, the condition is that the child's illness is one of the serious illnesses referred to in Government Decree (1335/2004) and the child's illness is in a rapidly developing or demanding treatment phase (www.kela.fi/erityishoitoraha).</label>
+    <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">5 {{ 'EXCEEDING_MAXIMUM_DURATIONS' | translate }}</label>
+        <label class="block text-[16px] italic text-[#464646]">{{ 'YOU_CAN_READ_MORE_ABOUT_THE_SPECIAL_CARE_ALLOWANCE_MAXIMUM_DURATIONS' | translate }}.</label>
         
-        <div class="flex flex-col gap-4 mt-6">
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="leukemia" />
-                <label class="block text-[18px] text-[#464646]">Leukemia</label>
-            </div>
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="malignantTumor" />
-                <label class="block text-[18px] text-[#464646]">Malignant tumor</label>
-            </div>
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="severeHeartFailure" />
-                <label class="block text-[18px] text-[#464646]">Severe heart failure</label>
-            </div>
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="seriousAccident" />
-                <label class="block text-[18px] text-[#464646]">Serious accident</label>
-            </div>
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="severeBurn" />
-                <label class="block text-[18px] text-[#464646]">Severe burn</label>
-            </div>
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="severeMentalDisorder" />
-                <label class="block text-[18px] text-[#464646]">Severe mental disorder</label>
-            </div>
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="severeIntellectualDisability" />
-                <label class="block text-[18px] text-[#464646]">Severe intellectual disability</label>
-            </div>
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="severeNeurologicalDisorder" />
-                <label class="block text-[18px] text-[#464646]">Severe neurological disease that is not a developmental disability</label>
-            </div>
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="severeLungDisease" />
-                <label class="block text-[18px] text-[#464646]">Severe lung disease</label>
-            </div>
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="severeRheumatoidArthritis" />
-                <label class="block text-[18px] text-[#464646]">Severe rheumatoid arthritis</label>
-            </div>
-            <div class="flex flex-row gap-2 items-center">
-                <input type="checkbox" [(ngModel)]="difficultToControlDiabetes" />
-                <label class="block text-[18px] text-[#464646]">Diabetes that is difficult to control or the initial stage of diabetes treatment</label>
-            </div>
-
-        </div>
-
-        <div class="flex flex-row gap-4 items-center mt-6">
-            <div class="flex-1">
-              <label class="block mb-2 text-[18px] text-[#464646]">The child has a medical condition, illness or injury other than the above-mentioned illnesses in terms of severity:</label>
-              <app-input [disabled]="true" [(ngModel)]="otherInjury"></app-input>
+        <div class="flex flex-col gap-4">
+            <label class="block text-[18px] text-[#464646]">{{ 'SPECIAL_CARE_REASON' | translate }}</label>
+            <label class="block text-[16px] italic text-[#464646]">{{ 'FILL_IN_IF_YOU_KNOW_THAT_SPECIAL_CARE_ALLOWANCE_HAS_ALREADY_BEEN_GRANTED_60_WEEKDAYS' | translate }}.</label>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="specificTherapeuticReason" />
+                <label class="block text-[18px] text-[#464646]">{{ 'TREATMENT_OF_THE_CHILD_ILLNESS_HAS_STARTED_AND' | translate }}.</label>
             </div>
         </div>
 
-        <div class="flex flex-row gap-4 items-center mt-6">
-            <div class="flex-1">
-              <label class="block mb-2 text-[18px] text-[#464646]">The child's illness is rapidly developing or in a demanding treatment phase.</label>
-              <app-input [disabled]="true" [(ngModel)]="illnessRapidlyDeveloping"></app-input>
+        <div class="flex flex-col gap-4">
+            <label class="block text-[18px] text-[#464646]">{{ 'SERIOUS_MEDICAL_REASON' | translate }}</label>
+            <label class="block text-[16px] italic text-[#464646]">{{ 'FILL_IN_IF_YOU_KNOW_THAT_SPECIAL_CARE_ALLOWANCE_HAS_ALREADY_BEEN_GRANTED_90_WEEKDAYS' | translate }}.</label>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="compellingMedicalReason" />
+                <label class="block text-[18px] text-[#464646]">{{ 'THE_IMPLEMENTATION_OF_THE_CHILD_CARE_OR_UNEXPECTED_WORSENING' | translate }}.</label>
             </div>
         </div>
     </div>
 
-    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
-        <label class="block text-[18px] font-semibold text-[#464646]">5. Exceeding maximum times</label>
-        <label class="block text-[18px] italic mt-6 text-[#464646]">You can read more about the maximum periods of special care allowance and when the maximum period can be exceeded (www.kela.fi/erityishoitoraha).</label>
-        
-        <label class="block text-[20px] mt-6 text-[#464646]">Specific therapeutic reason</label>
-        <label class="block text-[18px] mt-4 italic text-[#464646]">Fill in if you know that special care allowance has already been granted for 60 weekdays during home care.</label>
-        <div class="flex flex-row mt-4 gap-2 items-center">
-            <input type="checkbox" [(ngModel)]="specificTherapeuticReason" />
-            <label class="block text-[18px] text-[#464646]">Treatment for the child's illness has begun and the parent or guardian's participation in home care is necessary to ensure continuity of care.</label>
-        </div>
-
-        <label class="block text-[20px] mt-6 text-[#464646]">Compelling medical reason</label>
-        <label class="block text-[18px] mt-4 italic text-[#464646]">Fill in if you know that special care allowance has already been granted for 60 weekdays during hospital care or 90 weekdays during home care.</label>
-        <div class="flex flex-row mt-4 gap-2 items-center">
-            <input type="checkbox" [(ngModel)]="compellingMedicalReason" />
-            <label class="block text-[18px] text-[#464646]">Providing care for the child or in the event of an unexpected worsening of the illness, the parent or guardian will still require the constant presence and/or supervision of the child.</label>
-        </div>
-    </div>
-
-    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
-        <label class="block text-[18px] font-semibold text-[#464646]">6. other things to consider</label>
-        <div class="flex-1 mt-6">
-            <label class="block mb-2 text-[18px] text-[#464646]">Possible other things to consider</label>
+    <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">6 {{ 'OTHER_REMARKS' | translate }}</label>
+        <div class="flex flex-col gap-2 flex-1">
+            <label class="block text-[18px] text-[#464646]">{{ 'ANY_OTHER_RELEVANT_REMARKS' | translate }}:</label>
             <div class="flex flex-row items-center">
                 <textarea [(ngModel)]="possibleOtherThings" rows="5"
                   class="w-[470px] text-sm bg-white border border-gray-300 rounded-l-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
                 <div class="w-[140px] h-[125px] bg-[#c6ced9] rounded-r-lg text-[#465161] flex items-center justify-center">
-                    <div>Phrase</div>
+                        <div>Phrase</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="border-b-[1px] border-[#e1e1e1] pb-6">
-        <label class="block text-[18px] font-semibold text-[#464646]">7. Contact person</label>
-        <label class="block text-[18px] mt-6 text-[#464646]">person from whom additional information can be asked (e.g. personal caregiver, social worker):</label>
-        <div class="flex flex-row gap-4 items-center mt-6">
-            <div class="flex flex-col flex-1">
-                <label class="block mb-2 text-[18px] text-[#464646]">Contact person's first name</label>
-                <app-input [disabled]="true" [(ngModel)]="contactPersonFirstName"></app-input>
+    <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">7 {{ 'CONTACT_PERSON' | translate }}</label>
+        <label class="block text-[18px] text-[#464646]">{{ 'PERSON_TO_CONTACT_FOR_FURTHER_INFORMATION' | translate }}:</label>
+        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+            <div class="flex flex-col flex-1 gap-2">
+                <label class="block text-[18px] text-[#464646]">{{ 'CONTACT_PERSON_FIRST_NAME' | translate }}</label>
+                <app-input [value]="contactPersonFirstName"></app-input>
             </div>
-            <div class="flex flex-col flex-1">
-              <label class="block mb-2 text-[18px] text-[#464646]">Contact person's last name</label>
-              <app-input [disabled]="true" [(ngModel)]="contactPersonLastName"></app-input>
-            </div>
-        </div>
-        <div class="flex flex-row gap-4 items-center mt-6">
-            <div class="flex flex-col flex-1">
-                <label class="block mb-2 text-[18px] text-[#464646]">Contact person's email address</label>
-                <app-input [disabled]="true" [(ngModel)]="age"></app-input>
-            </div>
-            <div class="flex flex-col flex-1">
-              <label class="block mb-2 text-[18px] text-[#464646]">Contact person's phone number</label>
-              <app-input [disabled]="true" [(ngModel)]="personalIdentificationNumber"></app-input>
+            <div class="flex flex-col flex-1 gap-2">
+              <label class="block text-[18px] text-[#464646]">{{ 'CONTACT_PERSON_LAST_NAME' | translate }}</label>
+              <app-input [value]="contactPersonLastName"></app-input>
             </div>
         </div>
-    </div>
-
-    <div class="pb-6">
-        <label class="block text-[18px] font-semibold text-[#464646]">8. Signature</label>
-        <label class="block text-[18px] mt-6 text-[#464646]">I declare the above on my honor and conscience.</label>
-        <div class="flex flex-row gap-4 items-center mt-6">
-            <div class="flex flex-col flex-1">
-                <label class="block mb-2 text-[18px] text-[#464646]">Place of signature</label>
-                <app-input [disabled]="true" [(ngModel)]="signaturePlace"></app-input>
+        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+            <div class="flex flex-col flex-1 gap-2">
+                <label class="block text-[18px] text-[#464646]">{{ 'CONTACT_PERSON_EMAIL_ADDRESS' | translate }}</label>
+                <app-input [value]="age"></app-input>
             </div>
-            <div class="flex flex-col flex-1">
-              <label class="block mb-2 text-[18px] text-[#464646]">Signing time</label>
-              <app-input [disabled]="true" [(ngModel)]="signingTime"></app-input>
-            </div>
-        </div>
-        <div class="flex flex-row gap-4 items-center mt-6">
-            <div class="flex flex-col flex-1">
-                <label class="block mb-2 text-[18px] text-[#464646]">Name of the signatory</label>
-                <app-input [disabled]="true" [(ngModel)]="signatoryName"></app-input>
-            </div>
-        </div>
-        <div class="flex flex-row gap-4 items-center mt-6">
-            <div class="flex flex-col flex-1">
-                <label class="block mb-2 text-[18px] text-[#464646]">Signatory identification code</label>
-                <app-input [disabled]="true" [(ngModel)]="signatoryIdentificationCode"></app-input>
-            </div>
-            <div class="flex flex-col flex-1">
-              <label class="block mb-2 text-[18px] text-[#464646]">Post</label>
-              <app-input [disabled]="true" [(ngModel)]="post"></app-input>
-            </div>
-        </div>
-        <div class="flex flex-row gap-4 items-center mt-6">
-            <div class="flex flex-col flex-1">
-                <label class="block mb-2 text-[18px] text-[#464646]">Nursing unit</label>
-                <app-input [disabled]="true" [(ngModel)]="nursingUnit"></app-input>
-            </div>
-            <div class="flex flex-col flex-1">
-              <label class="block mb-2 text-[18px] text-[#464646]">Telephone number of the office</label>
-              <app-input [disabled]="true" [(ngModel)]="telephoneNumber"></app-input>
-            </div>
-        </div>
-        <div class="flex flex-row gap-4 items-center mt-6">
-            <div class="flex flex-col flex-1">
-                <label class="block mb-2 text-[18px] text-[#464646]">Medical specialty</label>
-                <app-input [disabled]="true" [(ngModel)]="medicalSpecialty"></app-input>
-            </div>
-            <div class="flex flex-col flex-1">
-              <label class="block mb-2 text-[18px] text-[#464646]">Specialist doctor's specialty</label>
-              <app-input [disabled]="true" [(ngModel)]="specialistDoctorSpecialty"></app-input>
+            <div class="flex flex-col flex-1 gap-2">
+              <label class="block mb-2 text-[18px] text-[#464646]">{{ 'CONTACT_PERSON_PHONE_NUMBER' | translate }}</label>
+              <app-input [value]="personalIdentificationNumber"></app-input>
             </div>
         </div>
     </div>
 
-    <div class="flex flex-row gap-x-2 items-center justify-end border-t-[2px] p-6 border-[#EBEBEB]">
+    <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">8 {{ 'SIGNATURE' | translate }}</label>
+        <label class="block text-[18px] text-[#464646]">{{ 'I_HEREBY_CERTIFY_THE_ABOVE' | translate }}.</label>
+        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+            <div class="flex flex-col flex-1 gap-2">
+                <label class="block text-[18px] text-[#464646]">{{ 'PLACE_OF_SIGNATURE' | translate }}</label>
+                <app-input [value]="signaturePlace"></app-input>
+            </div>
+            <div class="flex flex-col flex-1 gap-2">
+              <label class="block text-[18px] text-[#464646]">{{ 'DATE_OF_SIGNATURE' | translate }}</label>
+              <app-input [disabled]="true" [value]="signingTime"></app-input>
+            </div>
+        </div>
+        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+            <div class="flex flex-col flex-1 gap-2">
+                <label class="block text-[18px] text-[#464646]">{{ 'NAME_OF_SIGNER' | translate }}</label>
+                <app-input [disabled]="true" [value]="signatoryName"></app-input>
+            </div>
+        </div>
+        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+            <div class="flex flex-col flex-1 gap-2">
+                <label class="block text-[18px] text-[#464646]">{{ 'SIGNER_IDENTIFICATION_CODE' | translate }}</label>
+                <app-input [disabled]="true" [value]="signatoryIdentificationCode"></app-input>
+            </div>
+            <div class="flex flex-col flex-1 gap-2">
+              <label class="block text-[18px] text-[#464646]">{{ 'WORKPLACE' | translate }}</label>
+              <app-input [disabled]="true" [value]="post"></app-input>
+            </div>
+        </div>
+        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+            <div class="flex flex-col flex-1 gap-2">
+                <label class="block text-[18px] text-[#464646]">{{ 'TREATING_UNIT' | translate }}</label>
+                <app-input [disabled]="true" [value]="nursingUnit"></app-input>
+            </div>
+            <div class="flex flex-col flex-1 gap-2">
+              <label class="block text-[18px] text-[#464646]">{{ 'WORKPLACE_PHONE_NUMBER' | translate }}</label>
+              <app-input [disabled]="true" [value]="telephoneNumber"></app-input>
+            </div>
+        </div>
+        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+            <div class="flex flex-col flex-1 gap-2">
+                <label class="block text-[18px] text-[#464646]">{{ 'PHYSICIAN_SPECIALTY' | translate }}</label>
+                <app-input [disabled]="true" [value]="medicalSpecialty"></app-input>
+            </div>
+            <div class="flex flex-col flex-1 gap-2">
+              <label class="block text-[18px] text-[#464646]">{{ 'SPECIALTY_OF_PHYSICIAN_IN_TRAINING' | translate }}</label>
+              <app-input [disabled]="true" [value]="specialistDoctorSpecialty"></app-input>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-row gap-x-2 items-center justify-end p-6">
         <div>
             <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]">
-                <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">Save</div>
+                <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
             </div>
         </div>
         <div>
             <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]"
                 (click)="onCloseSidebar()">
-                <div class="!text-[16px] text-[#66717f] flex text-center items-center">Close</div>
+                <div class="!text-[16px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
             </div>
         </div>
     </div>

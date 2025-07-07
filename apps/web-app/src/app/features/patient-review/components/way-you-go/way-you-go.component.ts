@@ -3,11 +3,11 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { AppSelectComponent } from '../app-select/app-select.component';
-
+import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'app-way-you-go',
   standalone: true,
-  imports: [CommonModule, AppInputComponent, FormsModule, AppSelectComponent],
+  imports: [CommonModule, AppInputComponent, FormsModule, AppSelectComponent, TranslateModule],
   templateUrl: './way-you-go.component.html',
   styleUrls: ['./way-you-go.component.css']
 })
@@ -32,9 +32,9 @@ export class WayYouGoComponent {
   employed : string = '';
   diagnosisOrCardinalSymptom : string = '';
   bgInfo : string = '';
-  referringDoctor : string = '';
+  referringDoctor : string = 'yes';
   referringDoctorCantProvide : string = '';
-  patientBringsAttaches : string = '';
+  patientBringsAttaches : string = 'x-rays/reports';
   patientBringsAttachesOtherValue : string = '';
   patientBringsAttachesOtherToggle : boolean = false;
   referringPhysicianSignature : string = '';

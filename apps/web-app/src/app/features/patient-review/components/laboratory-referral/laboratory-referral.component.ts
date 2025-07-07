@@ -8,6 +8,7 @@ import { MatDatepicker, MatDatepickerModule } from '@angular/material/datepicker
 import { MatInputModule } from '@angular/material/input';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
 import { AppDatePickerComponent } from '../../../../shared/components/app-date-picker/app-date-picker.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-laboratory-referral',
@@ -23,7 +24,8 @@ import { AppDatePickerComponent } from '../../../../shared/components/app-date-p
     MatInputModule, 
     MatDatepickerModule, 
     MatIconModule, 
-    AppDatePickerComponent
+    AppDatePickerComponent,
+    TranslateModule
   ]
 })
 export class LaboratoryReferralComponent {
@@ -42,7 +44,7 @@ export class LaboratoryReferralComponent {
   time: string = '';
   series: string = '';
   duration: string = '';
-  shipmentType: string = '';
+  shipmentType: string = 'single';
   samplingTime: string = '';
   dateTime: string = '';
   additional_info: string = '';

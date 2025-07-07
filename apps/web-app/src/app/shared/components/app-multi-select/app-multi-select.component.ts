@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
 
-
 @Component({
   selector: 'app-multi-select',
   standalone: true,
@@ -12,19 +11,32 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./app-multi-select.component.css']
 })
 export class AppMultiSelectComponent {
-  @Input() options: {label: string, value: string}[] = [];
+  @Input() options: {title: string, value: string, desc: string}[] = [];
   @Input() selected: string[] = [];
   @Input() prefixIcon: string = '';
   @Input() suffixIcon: string = '';
   @Output() selectedChange = new EventEmitter<string[]>();
   isOpen = false;
+  filterText: string = '';
 
   get selectedLabels(): string {
-    return this.options.filter(o => this.selected.includes(o.value)).map(o => o.label).join(', ');
+    return this.options.filter(o => this.selected.includes(o.value)).map(o => o.title).join(', ');
+  }
+
+  get filteredOptions() {
+    if (!this.filterText) return this.options;
+    return this.options.filter(o => o.title.toLowerCase().includes(this.filterText.toLowerCase()));
   }
 
   toggleDropdown() {
     this.isOpen = !this.isOpen;
+    if (!this.isOpen) {
+      this.filterText = '';
+    }
+  }
+
+  onInputFocus() {
+    this.isOpen = true;
   }
 
   selectOption(optionValue: string) {
@@ -46,6 +58,7 @@ export class AppMultiSelectComponent {
     const target = event.target as HTMLElement;
     if (!target.closest('.app-multi-select-dropdown')) {
       this.isOpen = false;
+      this.filterText = '';
     }
   }
 } 

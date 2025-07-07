@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-create-visit-text',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatIconModule, AppInputComponent],
+  imports: [CommonModule, FormsModule, MatIconModule, AppInputComponent, TranslateModule],
   templateUrl: './create-visit-text.component.html',
   styleUrls: ['./create-visit-text.component.css']
 })
@@ -30,6 +31,7 @@ export class CreateVisitTextComponent {
   currentStatus = '';
   plan = '';
   diagnosis = '';
+  procedures = '';
 
   // For check icon toggling on action buttons
   takeSourceChecked = false;

@@ -3,11 +3,12 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-medical-certificate-c',
   standalone: true,
-  imports: [CommonModule, FormsModule, AppSelectComponent, AppInputComponent],
+  imports: [CommonModule, FormsModule, AppSelectComponent, AppInputComponent, TranslateModule],
   templateUrl: './medical-certificate-c.component.html',
   styleUrls: ['./medical-certificate-c.component.css']
 })
@@ -21,9 +22,10 @@ export class MedicalCertificateCComponent {
   postalTown: string = '';
   guardianName: string = '';
   diseasePriority: string = '';
-  injuryLimitDailyLife: string = '';
+  injuryLimitDailyLife: string = 'no';
   injuryLimitStartDate: string = '';
-  greaterStrainAndDependency: string = '';
+  greaterStrainStartDate: string= '';
+  greaterStrainAndDependency: string = 'no';
   greaterStrainAndDependencyReason: string = '';
   initialStagesAndDevelopment: string = '';
   previousExaminationsResult: string = '';
@@ -49,26 +51,26 @@ export class MedicalCertificateCComponent {
   cruises: boolean = false;
   other: boolean = false;
   needAssistiveDevices: string = '';
-  separateAttachment: string = '';
+  separateAttachment: string = 'no';
   examinationProcedures: string = '';
   medicationsInUse: string = '';
-  functionImpaired: string = '';
+  functionImpaired: string = 'no';
   temporarily: string = '';
   forNow: string = '';
-  greaterStrainAndDependencyFor16: string = '';
+  greaterStrainAndDependencyFor16: string = 'no';
   greaterStrainTemporarily: string = '';
   greaterStrainForNow: string = '';
-  needGuidance: string = '';
+  needGuidance: string = 'no';
   needGuidanceReason: string = '';
-  howOften: string = '';
-  prognosisDisease: string = '';
+  howOften: string = 'occasionally';
+  prognosisDisease: string = 'improves';
   additionalInformation: string = '';
   dayDoctor: string = '';
   doctor: string = '';
   dayNurse: string = '';
   nurse: string = '';
   healthcareUnitPrepared: string = '';
-  applicantAgree: string = '';
+  applicantAgree: string = 'no';
 
   onCloseSidebar() {
     this.closeSidebar.emit();

@@ -4,11 +4,12 @@ import { CommonModule } from '@angular/common';
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { AppDatePickerComponent } from '../../../../shared/components/app-date-picker/app-date-picker.component';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-medical-certificate-a',
   standalone: true,
-  imports: [CommonModule, FormsModule, AppSelectComponent, AppDatePickerComponent, AppInputComponent],
+  imports: [CommonModule, FormsModule, AppSelectComponent, AppDatePickerComponent, AppInputComponent, TranslateModule],
   templateUrl: './medical-certificate-a.component.html',
   styleUrls: ['./medical-certificate-a.component.css']
 })
@@ -33,6 +34,7 @@ export class MedicalCertificateAComponent {
   otherAccident: boolean = false;
   occupationalDisease: boolean = false;
   organOrTissueDonation: boolean = false;
+  partialSicknessAllowance: boolean = false;
   mostSignificantDiseaseOptions: string[] = [
     'Arthritis',
     'Asthma',

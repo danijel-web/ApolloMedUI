@@ -3,11 +3,12 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-medical-certificate-b',
   standalone: true,
-  imports: [CommonModule, FormsModule, AppSelectComponent, AppInputComponent],
+  imports: [CommonModule, FormsModule, AppSelectComponent, AppInputComponent, TranslateModule],
   templateUrl: './medical-certificate-b.component.html',
   styleUrls: ['./medical-certificate-b.component.css']
 })
@@ -73,5 +74,59 @@ export class MedicalCertificateBComponent {
   
   onCloseSidebar() {
     this.closeSidebar.emit();
+  }
+
+  onWorkAbilityChange(event: Event) {
+    const checked = (event.target as HTMLInputElement).checked;
+    this.partialSicknessAllowance = checked;
+    this.sicknessAllowance = checked;
+    this.rehabilitationAllowance = checked;
+    this.partialRehabilitationAllowance = checked;
+    this.workDisabilityAct = checked;
+    this.occupationalHealthCareStatutoryStatement = checked;
+    this.otherComprehensiveStatement = checked;
+  }
+
+  updateWorkAbility() {
+    this.workAbility = this.partialSicknessAllowance &&
+      this.sicknessAllowance &&
+      this.rehabilitationAllowance &&
+      this.partialRehabilitationAllowance &&
+      this.workDisabilityAct &&
+      this.occupationalHealthCareStatutoryStatement &&
+      this.otherComprehensiveStatement;
+  }
+
+  updateRehabilitation() {
+    this.rehabilitation = this.legalRehabilitation &&
+      this.rehabilitationPsychotherapy &&
+      this.vocationalRehabilitation &&
+      this.youthRehabilitation;
+  }
+
+  onRehabilitationChange(event: Event) {
+    const checked = (event.target as HTMLInputElement).checked;
+    this.legalRehabilitation = checked;
+    this.rehabilitationPsychotherapy = checked;
+    this.vocationalRehabilitation = checked;
+    this.youthRehabilitation = checked;
+  }
+
+  updateMedicines() {
+    this.medicines = this.reimbursementForMedicines;
+  }
+
+  onReimbursementForMedicinesChange(event: Event) {
+    const checked = (event.target as HTMLInputElement).checked;
+      this.reimbursementForMedicines = checked;
+  }
+
+  updateOtherPurpose() {
+    this.otherPurpose = this.statementForOtherPurposes;
+  }
+
+  onOtherPurposeChange(event: Event) {
+    const checked = (event.target as HTMLInputElement).checked;
+    this.statementForOtherPurposes = checked;
   }
 } 

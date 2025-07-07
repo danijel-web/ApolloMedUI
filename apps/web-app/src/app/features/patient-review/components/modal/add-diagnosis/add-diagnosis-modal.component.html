@@ -1,0 +1,27 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm">
+  <div class="bg-white rounded-lg shadow-lg p-6 w-[250px] lg:w-full max-w-md relative">
+    <button (click)="onClose()" class="absolute top-2 right-2 text-gray-400 hover:text-gray-600">
+      <span class="material-icons">close</span>
+    </button>
+    <h2 class="text-xl font-semibold mb-4 text-[#343434]">{{ 'ADD_DIAGNOSIS' | translate }}</h2>
+    <form (ngSubmit)="onSave()" #diagnosisForm="ngForm" class="flex flex-col gap-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">{{ 'ICD_TEXT' | translate }}<span class="text-red-500">*</span></label>
+        <app-input [(value)]="icdText" name="icdText" placeholder="Enter ICD Text" required></app-input>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">{{ 'ICD_CODE' | translate }}<span class="text-red-500">*</span></label>
+        <app-input [(value)]="icdCode" name="icdCode" placeholder="Enter ICD Code" required></app-input>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">{{ 'DATE_OF_DIAGNOSIS' | translate }}<span class="text-red-500">*</span></label>
+        <app-date-picker [(value)]="diagnosisDate" name="diagnosisDate" placeholder="Select date" required></app-date-picker>
+      </div>
+      <div *ngIf="showError" class="text-red-500 text-sm">{{ 'ALL_FIELDS_ARE_REQUIRED' | translate }}.</div>
+      <div class="flex gap-2 mt-2">
+        <button type="submit" class="flex-1 bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">Save</button>
+        <button type="button" (click)="onCancel()" class="flex-1 bg-gray-200 text-gray-700 py-2 rounded hover:bg-gray-300 transition">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div> 

@@ -2,6 +2,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-collapsible-panel',
@@ -9,7 +10,8 @@ import { FormsModule } from '@angular/forms';
   imports: [
     MatIconModule,
     CommonModule,
-    FormsModule
+    FormsModule,
+    TranslateModule
   ],
   templateUrl: './collapsible-panel.component.html',
   styleUrls: ['./collapsible-panel.component.css']
