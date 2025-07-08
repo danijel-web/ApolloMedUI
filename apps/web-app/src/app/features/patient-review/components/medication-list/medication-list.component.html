@@ -8,7 +8,7 @@
   </div>
 
   <p class="text-[15px] text-[#464646] mt-4">
-    {{ 'PATIENT_VIEW'}} &gt;
+    {{ 'PATIENT_VIEW' | translate }} &gt;
     <a class="cursor-pointer hover:text-[#464646] hover:underline" (click)="navigateToPatient()">{{ patient.fullName
       }}</a>
     <span *ngIf="eventId" class="text-[#464646]"> &gt; {{ eventId }}</span>
@@ -191,7 +191,7 @@
               <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646]">{{ 'DOSAGE' | translate }}</th>
               <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646]">{{ 'ROUTE' | translate }}</th>
               <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646]">{{ 'DOSE_LIMIT' | translate }}</th>
-              <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646] w-[200px]">{{ 'STATUS' | translate }}</th>
+              <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646] w-[200px]">Status</th>
               <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646]">{{ 'PROCEDURE' | translate }}</th>
             </tr>
           </thead>
@@ -348,7 +348,7 @@
             <app-input [value]="route"></app-input>
           </div>
           <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'STATUS' | translate }}:</label>
+            <label class="block mb-2 text-[18px] text-[#464646]">Status:</label>
             <app-input [value]="status"></app-input>
           </div>
         </div>

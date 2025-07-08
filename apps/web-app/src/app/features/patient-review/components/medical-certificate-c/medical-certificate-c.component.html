@@ -60,7 +60,7 @@
                     </div>
                     <div class="flex flex-row items-center gap-2">
                         <input type="radio" [(ngModel)]="injuryLimitDailyLife" name="injuryLimitDailyLife" value="yes" />
-                        <label class="block text-[18px] text-[#464646]">{{ 'YES' | translate }}, {{ 'SINCE_WHEN' | translate }}?</label>
+                        <label class="block text-[18px] text-[#464646]">{{ 'YES' | translate }}; {{ 'SINCE_WHEN' | translate }}?</label>
                     </div>
                 </div>
                 <textarea [(ngModel)]="injuryLimitStartDate" rows="5" [disabled]="injuryLimitDailyLife === 'no'"
@@ -75,7 +75,7 @@
                     </div>
                     <div class="flex flex-row items-center gap-2">
                         <input type="radio" [(ngModel)]="greaterStrainAndDependency" name="greaterStrainAndDependency" value="yes" />
-                        <label class="block text-[18px] text-[#464646]">{{ 'YES' | translate }}, {{ 'SINCE_WHEN' | translate }}?</label>
+                        <label class="block text-[18px] text-[#464646]">{{ 'YES' | translate }}; {{ 'SINCE_WHEN' | translate }}?</label>
                     </div>
                 </div>
                 <textarea [(ngModel)]="greaterStrainStartDate" rows="5" [disabled]="greaterStrainAndDependency === 'no'"
@@ -181,7 +181,7 @@
             class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
         </div>
         <div class="flex flex-col gap-2">
-            <label class="block text-[18px] text-[#464646]">{{ 'MANAGING_PERSONAL_AFFAIRS_MEMORY_VISION_HEARING'| translate }}.</label>
+            <label class="block text-[18px] text-[#464646]">{{ 'MANAGING_PERSONAL_AFFAIRS_MEMORY_VISION_HEARING'| translate }}</label>
             <textarea [(ngModel)]="rememberingThingsAndSeeing" rows="5"
             class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
         </div>
