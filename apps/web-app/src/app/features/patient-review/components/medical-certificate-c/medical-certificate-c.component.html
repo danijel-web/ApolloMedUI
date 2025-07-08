@@ -295,7 +295,7 @@
             </div>
         </div>
         <div class="flex flex-col gap-4">
-            <label class="block text-[18px] text-[#464646]">{{ 'DOES_THE_CARE_AND_REHABILITATION' | translate }}?</label>
+            <label class="block text-[18px] text-[#464646]">{{ 'DOES_THE_TREATMENT_AND_REHABILITATION' | translate }}</label>
             <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2 items-center">
                 <div class="flex flex-row items-center gap-2">
                     <input type="radio" [(ngModel)]="greaterStrainAndDependencyFor16" name="greaterStrainAndDependencyFor16" value="yes" />
@@ -363,7 +363,7 @@
             </div>
         </div>
         <div class="flex flex-col gap-4">
-            <label class="block text-[18px] text-[#464646]">{{ 'PROGNOSIS_OF_THE_DISEASE' | translate }}:</label>
+            <label class="block text-[18px] text-[#464646]">{{ 'PROGNOSIS_OF_THE_DISEASE' | translate }}</label>
             <div class="flex items-center gap-2">
                 <input type="radio" [(ngModel)]="prognosisDisease" name="prognosisDisease" value="improves" />
                 <label class="text-[18px] text-[#464646]">{{ 'IMPROVING' | translate }}</label>
@@ -387,7 +387,7 @@
 
     <div class="flex flex-col border-b-[1px] border-[#e1e1e1] gap-6 pb-6">
         <label class="block text-[20px] font-semibold text-[#464646]">11 {{ 'SIGNATURE' | translate }}</label>
-        <label class="block text-[18px] font-semibold text-[#464646]">{{ 'I_HEREBY_CERTIFY_THE_ABOVE' | translate }}</label>
+        <label class="block text-[18px] font-semibold text-[#464646]">{{ 'I_HEREBY_CERTIFY_THE_ABOVE_TRUTHFULLY_AND_CONSCIENTIOUSLY' | translate }}</label>
         <div class="flex flex-col gap-4">
             <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
                 <div class="flex flex-col gap-2 flex-1">
@@ -423,11 +423,11 @@
             <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
                 <div class="flex items-center gap-2">
                     <input type="radio" [(ngModel)]="applicantAgree" name="applicantAgree" value="yes" />
-                    <label class="text-[18px] text-[#464646]">{{ 'AGREE' | translate }}</label>
+                    <label class="text-[18px] text-[#464646]">{{ 'CONSENTS' | translate }}</label>
                 </div>
                 <div class="flex items-center gap-2">
                     <input type="radio" [(ngModel)]="applicantAgree" name="applicantAgree" value="no" />
-                    <label class="text-[18px] text-[#464646]">{{ 'DISAGREE' | translate }}</label>
+                    <label class="text-[18px] text-[#464646]">{{ 'DOES_NOT_CONSENT' | translate }}</label>
                 </div>
             </div>
         </div>

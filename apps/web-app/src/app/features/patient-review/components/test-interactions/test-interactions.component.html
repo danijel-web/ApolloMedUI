@@ -35,7 +35,7 @@
     <div class="relative">
       <div class="flex flex-row items-start gap-x-2 mb-2">
         <input type="checkbox" class="mt-[6px]" [(ngModel)]="remoteReception">
-        <label class="block text-[18px] text-[#464646]">{{ 'FINAL_REPORT' | translate }}</label>
+        <label class="block text-[18px] text-[#464646]">{{ 'REMOTE_RECEPTION' | translate }}</label>
       </div>
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
@@ -124,7 +124,7 @@
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <app-input [value]="diagnosis" placeholder="Search by code or name..." prefixIcon="search" suffixIcon="mic_none"></app-input>
+      <app-input [value]="diagnosis" placeholder="{{ 'SEARCH_BY_CODE_OR_NAME' | translate }}" prefixIcon="search" suffixIcon="mic_none"></app-input>
     </div>
 
     <div class="relative">

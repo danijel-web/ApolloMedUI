@@ -12,10 +12,10 @@
             <div *ngIf="expanded" class="flex flex-1 flex-col gap-2">
                 <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'MEDICINE' | translate }}: <p class="font-semibold">{{ data.drug }}</p></div>
                 <div class="md:flex grid grid-cols-1 md:flex-row gap-2">
-                    <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'QUANTITY' | translate }}: {{ data.quantity }},  {{ 'QUALITY' | translate }}: {{ data.quality }}</div>
+                    <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'AMOUNT' | translate }}: {{ data.quantity }},  {{ 'TABLETS' | translate }}: {{ data.quality }}</div>
                     <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'NUMBER_OF_PACKAGES'|  translate}}: {{ data.numberOfPackages }}</div>
                 </div>
-                <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'DEADLINE' | translate }}: {{ data.deadline }}</div>
+                <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'PRESCRIPTION_DATE' | translate }}: {{ data.deadline }}</div>
                 <div class="md:flex grid grid-cols-1 md:flex-row items-center justify-between">
                     <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'VALIDITY_PERIOD' | translate }}: {{ data.validityPeriod }}</div>
                     <div class="flex flex-row items-center gap-2">

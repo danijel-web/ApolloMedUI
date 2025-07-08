@@ -19,15 +19,15 @@
     
     <div class="lg:flex grid grid-cols-1 md:grid-cols-2 lg:flex-row items-center justify-start gap-3 mb-6">
       <button class="bg-[#C6CED9] text-[#465261] px-4 py-3 shadow-sm rounded-[6px] text-[15px] font-semibold cursor-pointer" (click)="showAddDrugModal = true">{{ 'NEW_MEDICINE' | translate }}</button>
-      <button class="bg-[#C6CED9] text-[#465261] px-4 py-3 shadow-sm rounded-[6px] text-[15px] font-semibold cursor-pointer" (click)="showApplyPrescriptionCenterModal = true">{{ 'SEARCH_IN_THE_PRESCRIPTION_CENTER' | translate }}</button>
-      <button class="bg-[#C6CED9] text-[#465261] px-4 py-3 shadow-sm rounded-[6px] text-[15px] font-semibold cursor-pointer" (click)="showRetrieveMedicationsModal = true">{{ 'RETIRE_DEDICATIONS_ENTERE_BY_PATIENT' | translate }}</button>
+      <button class="bg-[#C6CED9] text-[#465261] px-4 py-3 shadow-sm rounded-[6px] text-[15px] font-semibold cursor-pointer" (click)="showApplyPrescriptionCenterModal = true">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</button>
+      <button class="bg-[#C6CED9] text-[#465261] px-4 py-3 shadow-sm rounded-[6px] text-[15px] font-semibold cursor-pointer" (click)="showRetrieveMedicationsModal = true">{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</button>
       <button class="bg-[#A5B2C5] text-[#111320] px-4 py-3 shadow-sm rounded-[6px] text-[15px] font-semibold cursor-pointer" (click)="onTestInteractions()">{{ 'TEST_INTERACTIONS' | translate }}</button>
     </div>
       <!-- Add your form fields here -->
       <div class="bg-[#F2F4F7] rounded-[12px] border-[1px] border-[#DFDFDF] p-3">
         <div class="flex flex-row items-center gap-1 mb-3">
           <mat-icon class="!text-[#707070] text-[15px]">present_to_all</mat-icon>
-          <div class="text-[15px] text-[#707070]">{{ 'ORGANIZE' | translate }}</div>
+          <div class="text-[15px] text-[#707070]">{{ 'SORT' | translate }}</div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:flex xl:flex-row items-start gap-6">
           <div class="flex flex-col gap-2">
@@ -379,7 +379,7 @@
       <p class="text-[#343434] text-sm"></p><mat-icon class="!text-[#343434] !w-5 !h-5">close</mat-icon>
     </button>
     <div class="px-8 py-4 bg-[#F2F4F7] rounded-t-[12px] border border-[#DFDFDF]">
-      <div class="text-[#343434] text-[24px] font-semibold">{{ 'SEARCH_IN_THE_PRESCRIPTION_CENTER' | translate }}</div>
+      <div class="text-[#343434] text-[24px] font-semibold">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</div>
       <div class="text-[#343434] text-[18px] mt-1">{{ 'FIND_AND_ACTIVATE_VALID_PRESCRIPTIONS_TO_THE_MEDICATION_LIST' | translate }}.</div>
     </div>
     <div class="p-8 bg-[#cdcecf] rounded-b-[12px] max-h-[calc(90vh-120px)] overflow-y-auto">
@@ -398,7 +398,7 @@
       <mat-icon class="!text-[#343434] !w-5 !h-5">close</mat-icon>
     </button>
     <div *ngIf="!isCompare" class="px-8 py-4 bg-[#F2F4F7] rounded-t-[12px] border border-[#DFDFDF]">
-      <div class="text-[#343434] text-[24px] font-semibold">{{ 'RETRIEVE_MEDICATIONS_ENTRED_MY_THE_PATIENT' | translate }}</div>
+      <div class="text-[#343434] text-[24px] font-semibold">{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</div>
       <div class="text-[#343434] text-[18px] mt-1">{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT_AND_ADD_THEM_TO_THE_MEDICAION_LIST' | translate }}.</div>
     </div>
     <div *ngIf="isCompare" class="px-8 py-4 bg-[#F2F4F7] rounded-t-[12px] border border-[#DFDFDF]">
