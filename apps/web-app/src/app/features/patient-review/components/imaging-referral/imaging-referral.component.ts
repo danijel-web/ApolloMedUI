@@ -7,13 +7,13 @@ import { AppMultiSelectComponent } from '../../../../shared/components/app-multi
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-image-referral',
+  selector: 'app-imaging-referral',
   standalone: true,
   imports: [CommonModule, AppInputComponent, FormsModule, AppSelectComponent, AppMultiSelectComponent, TranslateModule],
-  templateUrl: './image-referral.component.html',
-  styleUrls: ['./image-referral.component.css']
+  templateUrl: './imaging-referral.component.html',
+  styleUrls: ['./imaging-referral.component.css']
 })
-export class ImageReferralComponent {
+export class ImagingReferralComponent {
   @Output() closeSidebar = new EventEmitter<void>();
   imagingChoice: string[] = ['Requesting unit:P0007 - cardiac outpatient clinic', 'Requesting unit:P0007 - cardiac outpatient clinic'];
   selectedImagingChoice: string = '';

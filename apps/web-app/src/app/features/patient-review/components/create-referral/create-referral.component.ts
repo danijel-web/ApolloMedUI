@@ -5,13 +5,13 @@ import { AppInputComponent } from '../../../../shared/components/app-input/app-i
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { TranslateModule } from '@ngx-translate/core';
 @Component({
-  selector: 'app-way-you-go',
+  selector: 'app-create-referral',
   standalone: true,
   imports: [CommonModule, AppInputComponent, FormsModule, AppSelectComponent, TranslateModule],
-  templateUrl: './way-you-go.component.html',
-  styleUrls: ['./way-you-go.component.css']
+  templateUrl: './create-referral.component.html',
+  styleUrls: ['./create-referral.component.css']
 })
-export class WayYouGoComponent {
+export class CreateReferralComponent {
   @Output() closeSidebar = new EventEmitter<void>();
 
   sendingInstitution : string = '';

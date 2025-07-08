@@ -14,13 +14,12 @@ import { FormsModule } from '@angular/forms';
 import { AppSelectComponent } from './components/app-select/app-select.component';
 import { ExpandToggleButtonComponent } from './components/expand-toggle-button/expand-toggle-button.component';
 import { AccordianTableComponent } from './components/accordian-table/accordian-table.component';
-import { CreateVisitTextComponent } from './components/create-visit-text/create-visit-text.component';
-import { CreateCertificateComponent } from './components/create-certificate/create-certificate.component';
-import { WayYouGoComponent } from './components/way-you-go/way-you-go.component';
+import { CreateVisitNoteComponent } from './components/create-visit-note/create-visit-note.component';
+import { CreateReferralComponent } from './components/create-referral/create-referral.component';
 import { MedicationListComponent } from './components/medication-list/medication-list.component';
 import { CreatePrescriptionComponent } from './components/create-prescription/create-prescription.component';
 import { LaboratoryReferralComponent } from './components/laboratory-referral/laboratory-referral.component';
-import { ImageReferralComponent } from './components/image-referral/image-referral.component';
+import { ImagingReferralComponent } from './components/imaging-referral/imaging-referral.component';
 import { RegulationComponent } from './components/regulation/regulation.component';
 import { MedicalCertificateAComponent } from './components/medical-certificate-a/medical-certificate-a.component';
 import { MedicalCertificateBComponent } from './components/medical-certificate-b/medical-certificate-b.component';
@@ -33,8 +32,8 @@ import { SharedUiModule } from '../../shared/angular-material.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { TravelReimbursementFormComponent } from './components/travel-reimbursement-form/travel-reimbursement-form.component';
 import { DrivesLicenseCertificateComponent } from './components/drives-license-certificate/drives-license-certificate.component';
-import { ExaminationTreatmentCertificateKelaComponent } from './components/examination-treatment-certificate-kela/examination-treatment-certificate-kela.component';
-import { StatementTreatmentFeesKelaComponent } from './components/statement-treatment-fees-kela/statement-treatment-fees-kela.component';
+import { ExaminationTreatmentKelaComponent } from './components/examination-treatment-kela/examination-treatment-kela.component';
+import { StatementTreatmentKelaComponent } from './components/statement-treatment-kela/statement-treatment-kela.component';
 import { AppMultiSelectComponent } from '../../shared/components/app-multi-select/app-multi-select.component';
 import { AppDatePickerComponent } from '../../shared/components/app-date-picker/app-date-picker.component';
 import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
@@ -62,13 +61,12 @@ import { TestInteractionsComponent } from './components/test-interactions/test-i
     ExpandToggleButtonComponent,
     AccordianTableComponent,
     MatProgressSpinnerModule,
-    CreateVisitTextComponent,
-    CreateCertificateComponent,
-    WayYouGoComponent,
+    CreateVisitNoteComponent,
+    CreateReferralComponent,
     MedicationListComponent,
     CreatePrescriptionComponent,
     LaboratoryReferralComponent,
-    ImageReferralComponent,
+    ImagingReferralComponent,
     RegulationComponent,
     MedicalCertificateAComponent,
     MedicalCertificateBComponent,
@@ -76,8 +74,8 @@ import { TestInteractionsComponent } from './components/test-interactions/test-i
     MedicalCertificateDComponent,
     TravelReimbursementFormComponent,
     DrivesLicenseCertificateComponent,
-    ExaminationTreatmentCertificateKelaComponent,
-    StatementTreatmentFeesKelaComponent,
+    ExaminationTreatmentKelaComponent,
+    StatementTreatmentKelaComponent,
     AppMultiSelectComponent,
     AppDatePickerComponent,
     AppInputComponent,

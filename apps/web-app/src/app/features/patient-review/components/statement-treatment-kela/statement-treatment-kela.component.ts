@@ -6,13 +6,13 @@ import { AppInputComponent } from '../../../../shared/components/app-input/app-i
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-examination-treatment-certificate-kela',
+  selector: 'app-statement-treatment-kela',
   standalone: true,
   imports: [CommonModule, FormsModule, AppSelectComponent, AppInputComponent, TranslateModule],
-  templateUrl: './examination-treatment-certificate-kela.component.html',
-  styleUrls: ['./examination-treatment-certificate-kela.component.css']
+  templateUrl: './statement-treatment-kela.component.html',
+  styleUrls: ['./statement-treatment-kela.component.css']
 })
-export class ExaminationTreatmentCertificateKelaComponent {
+export class StatementTreatmentKelaComponent {
   @Output() closeSidebar = new EventEmitter<void>();
   patientName: string = '';
   personalId: string = '';
@@ -34,7 +34,6 @@ export class ExaminationTreatmentCertificateKelaComponent {
   deductibleShare: string = '';
   signature: string = '';
   placeAndTime: string = '';
-  doctorOrDentistOffice: string = '';
   doctorOffice: string = 'privateHealthcare';
   registrationNumber: string = '';
   placeTime: string = '';

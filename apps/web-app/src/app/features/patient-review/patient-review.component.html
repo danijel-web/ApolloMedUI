@@ -213,7 +213,7 @@
         <ng-container [ngSwitch]="currentOpenSidebar">
           <div *ngSwitchCase="'create_visit_text'">
             <!-- Statement content -->
-           <app-create-visit-text (closeSidebar)="closeRightSidebar()" (openAddMedicineModal)="onOpenAddMedicineModal()" />
+           <app-create-visit-note (closeSidebar)="closeRightSidebar()" (openAddMedicineModal)="onOpenAddMedicineModal()" />
           </div>
           <div *ngSwitchCase="'create_certificate'">
             <!-- Certificate content -->
@@ -267,7 +267,7 @@
           </div>
           <div *ngSwitchCase="'way_you_go'">
             <!-- Referral content -->
-            <app-way-you-go (closeSidebar)="closeRightSidebar()"/>
+            <app-create-referral (closeSidebar)="closeRightSidebar()"/>
           </div>
           <div *ngSwitchCase="'create_prescription'">
             <!-- Prescription content -->
@@ -279,7 +279,7 @@
           </div>
           <div *ngSwitchCase="'imaging_referral'">
             <!-- Imaging referral content -->
-            <app-image-referral (closeSidebar)="closeRightSidebar()" />
+            <app-imaging-referral (closeSidebar)="closeRightSidebar()" />
           </div>
           <div *ngSwitchCase="'regulations'">
             <!-- Regulations content -->
@@ -307,11 +307,11 @@
           </div>
           <div *ngSwitchCase="'examination_treatment_certificate_kela'">
             <!-- Examination or treatment certificate KELA content -->
-            <app-examination-treatment-certificate-kela (closeSidebar)="closeRightSidebar()"  />
+            <app-examination-treatment-kela (closeSidebar)="closeRightSidebar()"  />
           </div>
           <div *ngSwitchCase="'statement_treatment_fees_kela'">
             <!-- Statement on the treatment provided by the doctor and the fees charged KELA content -->
-            <app-statement-treatment-fees-kela (closeSidebar)="closeRightSidebar()" />
+            <app-statement-treatment-kela (closeSidebar)="closeRightSidebar()" />
           </div>
           <div *ngSwitchCase="'medical_certificate_d'">
             <!-- Medical certificate D content -->

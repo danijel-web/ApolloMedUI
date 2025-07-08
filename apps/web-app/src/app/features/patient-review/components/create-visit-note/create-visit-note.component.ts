@@ -6,13 +6,13 @@ import { AppInputComponent } from '../../../../shared/components/app-input/app-i
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-create-visit-text',
+  selector: 'app-create-visit-note',
   standalone: true,
   imports: [CommonModule, FormsModule, MatIconModule, AppInputComponent, TranslateModule],
-  templateUrl: './create-visit-text.component.html',
-  styleUrls: ['./create-visit-text.component.css']
+  templateUrl: './create-visit-note.component.html',
+  styleUrls: ['./create-visit-note.component.css']
 })
-export class CreateVisitTextComponent {
+export class CreateVisitNoteComponent {
   @Input() patient: any;
   @Output() closeSidebar = new EventEmitter<void>();
   @Output() openAddMedicineModal = new EventEmitter<void>();
