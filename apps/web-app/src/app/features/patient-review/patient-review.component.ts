@@ -475,49 +475,49 @@ export class PatientReviewComponent implements OnInit {
     // Set the title based on the content
     switch (content) {
       case 'create_visit_text':
-        this.sidebarTitle = 'Create visit note';
+        this.sidebarTitle = 'CREATE_VISIT_NOTE';
         break;
       case 'create_certificate':
-        this.sidebarTitle = 'Create statement';
+        this.sidebarTitle = 'CREATE_STATEMENT';
         break;
       case 'way_you_go':
-        this.sidebarTitle = 'Create referral';
+        this.sidebarTitle = 'CREATE_REFERRAL';
         break;
       case 'create_prescription':
-        this.sidebarTitle = 'Create prescription';
+        this.sidebarTitle = 'CREATE_PRESCRIPTION';
         break;
       case 'laboratory_referral':
-        this.sidebarTitle = 'Laboratory referral';
+        this.sidebarTitle = 'LABORATORY_REFERRAL';
         break;
       case 'imaging_referral':
-        this.sidebarTitle = 'Imaging referral';
+        this.sidebarTitle = 'IMAGING_REFERRAL';
         break;
       case 'medical_certificate_a':
-        this.sidebarTitle = 'Medical certificate A';
+        this.sidebarTitle = 'MEDICAL_CERTIFICATE_A';
         break;
       case 'medical_certificate_b':
-        this.sidebarTitle = 'Medical certificate B';
+        this.sidebarTitle = 'MEDICAL_CERTIFICATE_B';
         break;
       case 'medical_certificate_c':
-        this.sidebarTitle = 'Medical certificate C';
+        this.sidebarTitle = 'MEDICAL_CERTIFICATE_C';
         break;
-      case 'travel_reimbursement_form':
-        this.sidebarTitle = 'Travel reimbursement form';
-        break;  
-      case 'drivers_license_certificate':
-        this.sidebarTitle = 'Driver\'s license certificate';
-        break;
+      // case 'travel_reimbursement_form':
+      //   this.sidebarTitle = 'TRAVEL_REIMBURSEMENT_FORM_TITLE';
+      //   break;  
+      // case 'drivers_license_certificate':
+      //   this.sidebarTitle = 'DRIVERS_LICENSE_CERTIFICATE_TITLE';
+      //   break;
       case 'examination_treatment_certificate_kela':
-        this.sidebarTitle = 'Examination or treatment order KELA';
+        this.sidebarTitle = 'EXAMINATION_OR_TREATMENT_ORDER_KELA';
         break;
       case 'statement_treatment_fees_kela':
-        this.sidebarTitle = 'Statement of the medical care provided and fees cahrged by the physician to KELA';
+        this.sidebarTitle = 'STATEMENT_ON_TREATMENT';
         break;
       case 'medical_certificate_d':
-        this.sidebarTitle = 'Medical certificate D';
+        this.sidebarTitle = 'MEDICAL_CERTIFICATE_D';
         break;
       case 'test_interactions':
-        this.sidebarTitle = 'Create visit note';
+        this.sidebarTitle = 'CREATE_VISIT_NOTE';
         break;
     }
   }
@@ -538,6 +538,7 @@ export class PatientReviewComponent implements OnInit {
       } else {
         this.activeSidebarContent = 'create_certificate';
         this.currentOpenSidebar = 'create_certificate';
+        this.sidebarTitle = 'CREATE_STATEMENT';
       }
     
   }

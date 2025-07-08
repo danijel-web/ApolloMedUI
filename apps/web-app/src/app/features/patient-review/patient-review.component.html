@@ -196,7 +196,7 @@
       <!-- Header with close button -->
       <div class="p-2 flex items-center bg-[#F2F4F7]">
         <mat-icon (click)="closeRightSidebar()" class="!rotate-180 !cursor-pointer">arrow_forward</mat-icon>
-        <h2 class="ml-2 text-[24px] font-semibold text-[#343434]">{{ sidebarTitle }}</h2>
+        <h2 class="ml-2 text-[24px] font-semibold text-[#343434]">{{ sidebarTitle | translate }}</h2>
       </div>
       <div class="patient-info flex items-center justify-between border-b-[1px] border-[#EBEBEB] p-2 m-2">
         <div class="flex flex-row items-center gap-1">
@@ -235,12 +235,12 @@
                 <mat-icon class="!text-[24px] !text-[#b6b6b6]">arrow_forward_ios</mat-icon>
               </button>
               <button class="w-full flex flex-row items-center justify-between px-6 py-4 bg-white rounded-[6px] border-[1px] border-[#DFDFDF] shadow-sm"
-              (click)="openRightSidebar('travel_reimbursement_form')">
+              >
                 <span class="text-[18px] text-[#323232] font-semibold">{{ 'TRAVEL_COMPENSATION_FORM' | translate }}</span>
                 <mat-icon class="!text-[24px] !text-[#b6b6b6]">arrow_forward_ios</mat-icon>
               </button>
               <button class="w-full flex flex-row items-center justify-between px-6 py-4 bg-white rounded-[6px] border-[1px] border-[#DFDFDF] shadow-sm"
-              (click)="openRightSidebar('drivers_license_certificate')">
+              >
                 <span class="text-[18px] text-[#323232] font-semibold">{{ 'DRIVER_LICENSE_CERTIFICATE' | translate }}</span>
                 <mat-icon class="!text-[24px] !text-[#b6b6b6]">arrow_forward_ios</mat-icon>
               </button>
