@@ -541,8 +541,27 @@
     "SELECT_RADIOLOGICAL_EXAMINATION": "Valitse radiologinen tutkimus",
     "IS_THE_PATIENT_PREGNANT": "Onko potilas raskaana",
     "TEXT": "Teksti",
+    "HOSPITAL_REFERRAL": "Sairaalalähete",
+    "ADDITIONAL_EXPLANATION_FOR_IDENTIFICATION": "Lisäselitys tunnistamiselle",
+    "CANCEL": "Peruuta",
+    "CLOSE_VISIT": "Sulje käynti",
+    "SAVE_AS_DRAFT": "Tallenna luonnoksena",
+    "BEFORE_CLOSING_VISIT": "Ennen käynnin sulkemista, syötä seuraavat koodit:",
+    "PREVIEW_BEFORE_CLOSING": "Esikatselu ennen sulkemista",
+    "VISIT_CODE": "Käyntikoodi:",
+    "WHO_PAYS": "Kuka maksaa:",
+    "CHOOSE_SERVICE": "Valitse palvelu:",
+    "SERVICE_DURATION": "Palvelun kesto:",
+    "PAYER": "Maksaja:",
+    "SEND": "Lähetä",
+    "VISIT_SUCCESSFULLY_CLOSED": "Käynti suljettu onnistuneesti!",
+    "ARE_YOU_SURE_YOU_WANT_TO_CLOSE_THIS_VISIT": "Haluatko varmasti sulkea tämän käynnin?",
+    "VISIT_SUMMARY": "Käynnin yhteenveto:",
+    "ASSIGNMENT_AND_PLAN": "Arvio ja Suunnitelma",
+    "DIAGNOSIS_1": "Diagnosis",
+    "PRICE": "Hinta",
 
-    
+
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"
 }

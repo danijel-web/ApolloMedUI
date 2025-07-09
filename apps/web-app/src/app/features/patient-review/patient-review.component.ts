@@ -39,6 +39,8 @@ import { AppDatePickerComponent } from '../../shared/components/app-date-picker/
 import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
 import { ProgressBarComponent } from '../../shared/components/progress-bar/progress-bar.component';
 import { TestInteractionsComponent } from './components/test-interactions/test-interactions.component';
+import { CloseEventModalComponent } from './components/modal/close-event/close-event-modal.component';
+import { ConfirmCloseEventModalComponent } from './components/modal/confirm-close-event/confirm-close-event-modal.component';
 @Component({
   selector: 'app-patient-review',
   standalone: true,
@@ -80,7 +82,9 @@ import { TestInteractionsComponent } from './components/test-interactions/test-i
     AppDatePickerComponent,
     AppInputComponent,
     ProgressBarComponent,
-    TestInteractionsComponent
+    TestInteractionsComponent,
+    CloseEventModalComponent,
+    ConfirmCloseEventModalComponent
   ],
   templateUrl: './patient-review.component.html',
   styleUrls: ['./patient-review.component.css']
@@ -110,6 +114,9 @@ export class PatientReviewComponent implements OnInit {
   showAddMedicineModal = false;
   showMobileMedicalSidebar = false;
   filterText: string = '';
+  showCloseEventModal = false;
+  showConfirmCloseEventModal = false;
+  showAlert = false;
 
   @Output() selectedChange = new EventEmitter<string[]>();
   testOrderOptions: {title: string, value: string, desc: string}[] = [
@@ -602,6 +609,34 @@ export class PatientReviewComponent implements OnInit {
 
   openMedicationList() {
     this.openMedication = !this.openMedication;
+  }
+
+  onOpenCloseEventModal() {
+    this.showCloseEventModal = true;
+    this.showMobileMedicalSidebar = false;
+    
+  }
+
+  onCloseCloseEventModal() {
+    this.showCloseEventModal = false;
+  }
+
+  onConfirmCloseEvent() {
+    // Add your event closing logic here
+    this.showCloseEventModal = false;
+    this.showConfirmCloseEventModal = true;
+  }
+
+  onCloseConfirmCloseEventModal() {
+    this.showConfirmCloseEventModal = false;
+  }
+
+  onSendConfirmCloseEventModal() {
+    this.showConfirmCloseEventModal = false;
+    this.showAlert = true;
+    setTimeout(() => {
+      this.showAlert = false;
+    }, 2000);
   }
 
 

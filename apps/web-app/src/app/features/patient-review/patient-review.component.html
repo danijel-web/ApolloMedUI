@@ -180,8 +180,8 @@
       </div>
       </mat-card>
       <div *ngIf="eventId" class="!hidden xl:!block">
-        <div class="w-full flex flex-row mt-6 items-center justify-center cursor-pointer bg-[#0880EA] transition py-[12px] rounded-[6px]">
-          <div class="!text-[16px] text-white flex font-semibold text-center items-center">{{ 'CLOSE_THIS_EVENT' | translate }}</div>
+        <div class="w-full flex flex-row mt-6 items-center justify-center cursor-pointer bg-[#0880EA] transition py-[12px] rounded-[6px]" (click)="onOpenCloseEventModal()">
+          <div class="!text-[16px] text-white font-semibold flex text-center items-center">{{ 'CLOSE_THIS_EVENT' | translate }}</div>
         </div>
       </div>
     </div>
@@ -428,7 +428,7 @@
             <div class="!text-[16px] text-[#111320] font-semibold">{{ 'PRESCRIPTIONS' | translate }}</div>
           </div>
         </div>
-        <div class="w-full flex flex-row mt-6 items-center justify-center cursor-pointer bg-[#0880EA] transition py-[12px] rounded-[6px]">
+        <div class="w-full flex flex-row mt-6 items-center justify-center cursor-pointer bg-[#0880EA] transition py-[12px] rounded-[6px]" (click)="onOpenCloseEventModal()">
           <div class="!text-[16px] text-white font-semibold flex text-center items-center">{{ 'CLOSE_THIS_EVENT' | translate }}</div>
         </div>
       </div>
@@ -752,6 +752,27 @@
           <button class="bg-[#00447F] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Close Event Modal -->
+  <app-close-event-modal *ngIf="showCloseEventModal"
+    (closeCloseEventModal)="onCloseCloseEventModal()"
+    (confirmCloseEventModal)="onConfirmCloseEvent()">
+  </app-close-event-modal>
+
+  <!-- Confirm Close Event Modal -->
+  <app-confirm-close-event-modal *ngIf="showConfirmCloseEventModal"
+    (closeConfirmModal)="onCloseConfirmCloseEventModal()"
+    (sendConfirmModal)="onSendConfirmCloseEventModal()">
+  </app-confirm-close-event-modal>
+
+  <!-- Alert Modal -->
+  <div *ngIf="showAlert" class="fixed inset-0 z-150 flex items-center justify-center bg-gray-500/30 backdrop-blur-sm">
+    <!-- Modal content -->
+    <div class="relative w-[350px] h-[270px] lg:w-[684px] lg:h-[419px] bg-white rounded-lg shadow-lg p-12 flex items-center justify-center">
+      <!-- Close button at top-right corner of modal content -->
+      <div class="text-[32px] font-semibold text-[#111320]">{{ 'VISIT_SUCCESSFULLY_CLOSED' | translate }}</div>
     </div>
   </div>
 </div>

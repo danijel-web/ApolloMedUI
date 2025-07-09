@@ -541,8 +541,26 @@
     "SELECT_RADIOLOGICAL_EXAMINATION": "Select radiological examination",
     "IS_THE_PATIENT_PREGNANT": "Is the patient pregnant",
     "TEXT": "Text",
+    "HOSPITAL_REFERRAL": "Hospital referral",
+    "ADDITIONAL_EXPLANATION_FOR_IDENTIFICATION": "Additional explanation for identification",
+    "CANCEL": "Cancel",
+    "CLOSE_VISIT": "Close visit",
+    "SAVE_AS_DRAFT": "Save as draft",
+    "BEFORE_CLOSING_VISIT": "Before closing the visit, enter the following codes:",
+    "PREVIEW_BEFORE_CLOSING": "Preview before closing",
+    "VISIT_CODE": "Visit code:",
+    "WHO_PAYS": "Who pays:",
+    "CHOOSE_SERVICE": "Choose service:",
+    "SERVICE_DURATION": "Service duration:",
+    "PAYER": "Payer:",
+    "SEND": "Send",
+    "VISIT_SUCCESSFULLY_CLOSED": "Visit Successfully closed!",
+    "ARE_YOU_SURE_YOU_WANT_TO_CLOSE_THIS_VISIT": "Are you sure you want to close this visit?",
+    "VISIT_SUMMARY": "Visit summary:",
+    "ASSIGNMENT_AND_PLAN": "Assessment and Plan",
+    "DIAGNOSIS_1": "Diagnosis",
+    "PRICE": "Price",
 
-    
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"
 }
