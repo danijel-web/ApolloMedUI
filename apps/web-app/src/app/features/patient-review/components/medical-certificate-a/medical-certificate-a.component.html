@@ -147,18 +147,18 @@
             <label class="block text-[18px] mb-2 text-[#464646]">{{ 'I_CONSIDER_THE_EXAMINEE_UNABLE_TO_WORK' | translate }}</label>
             <div class="lg:flex grid grid-cols-1 lg:flex-row gap-2 items-center">
                 <div class="flex-1 h-[42px]">
-                    <app-date-picker [(value)]="startDisability"></app-date-picker>
+                    <app-date-picker placeholder="" [(value)]="startDisability"></app-date-picker>
                 </div>
                 <div class="flex justify-center"><p>~</p></div>
                 <div class="flex-1 h-[42px]">
-                    <app-date-picker [(value)]="endDisability"></app-date-picker>
+                    <app-date-picker placeholder="" [(value)]="endDisability"></app-date-picker>
                 </div>
             </div>
         </div>
         <div>
             <label class="block text-[18px] mb-2 text-[#464646]">{{ 'DATE_WHE_THE_DOCTOR_DIAGNOSED' | translate }}</label>
             <div class="h-[42px] flex-1">
-                <app-date-picker [(value)]="dateOnDoctorDiagnosedDisability"></app-date-picker>
+                <app-date-picker placeholder="" [(value)]="dateOnDoctorDiagnosedDisability"></app-date-picker>
             </div>
         </div>
         <div>

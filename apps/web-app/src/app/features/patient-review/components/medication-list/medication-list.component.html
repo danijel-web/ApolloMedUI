@@ -148,7 +148,7 @@
               <input type="checkbox" class="mt-[6px]" [(ngModel)]="lastModified_customInterval" />
               <label class="block text-[15px] text-[#464646]">{{ 'LAST_YEAR' | translate }}</label>
             </div>
-            <app-date-picker [(value)]="lastModifiedDate" placeholder="Custom interval"></app-date-picker>
+            <app-date-picker [(value)]="lastModifiedDate" placeholder="{{ 'CUSTOM_TIME_RANGE' | translate }}"></app-date-picker>
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:flex xl:flex-row items-end mt-6 gap-6">
@@ -170,12 +170,12 @@
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
             <label class="block text-[15px] font-semibold text-[#464646]">&nbsp;</label>
             <label class="block text-[15px] text-[#323232]">{{ 'SELECT_TIME_RANGE_IF_NEEDED' | translate }}</label>
-            <app-date-picker [(value)]="timeInterval" class="w-full h-[42px]"></app-date-picker>
+            <app-date-picker plceholder="" [(value)]="timeInterval" class="w-full h-[42px]"></app-date-picker>
           </div>
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
             <label class="block text-[15px] font-semibold text-[#464646]">{{ 'SELECT_TIME' | translate }}</label>
             <label class="block text-[15px] text-[#323232]">{{ 'SELECT_START_DATE' | translate }}</label>
-            <app-date-picker [(value)]="startDate" class="w-full h-[42px]"></app-date-picker>
+            <app-date-picker plceholder="" [(value)]="startDate" class="w-full h-[42px]"></app-date-picker>
           </div>
         </div>
       </div>

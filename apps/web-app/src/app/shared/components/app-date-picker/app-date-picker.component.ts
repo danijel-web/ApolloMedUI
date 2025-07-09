@@ -16,6 +16,7 @@ import { AppInputComponent } from '../app-input/app-input.component';
 export class AppDatePickerComponent implements OnChanges {
     @Input() value: string = '';
     @Input() disabled: boolean = false;
+    @Input() placeholder: string = 'MM/DD/YYYY';
     @Output() valueChange = new EventEmitter<string>();
 
     @ViewChild('datePicker') datePicker!: MatDatepicker<Date>;

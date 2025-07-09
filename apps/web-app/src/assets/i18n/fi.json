@@ -560,6 +560,10 @@
     "ASSIGNMENT_AND_PLAN": "Arvio ja Suunnitelma",
     "DIAGNOSIS_1": "Diagnosis",
     "PRICE": "Hinta",
+    "CUSTOM_TIME_RANGE": "Mukautettu aikaväli",
+    "SELECT_EXPIRATION_DATE": "Valitse vanhenemispäivä",
+    "SELECT_SAMPLE_COLLECTION_TIME": "Valitse näytteenottoaika",
+
 
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
