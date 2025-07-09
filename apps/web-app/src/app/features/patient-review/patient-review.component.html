@@ -486,7 +486,7 @@
       <label class="block text-[20px] font-semibold text-[#464646] mb-2">{{ 'TEST_ORDER' | translate }}</label>
       <label class="block text-[18px] font-semibold text-[#464646] mb-6">{{ 'SELECT_TESTS_FROM_A_LIST' | translate }}</label>
   
-      <app-multi-select [options]="testOrderOptions" [selected]="selectedTestOrder" (selectedChange)="selectedTestOrder = $event" prefixIcon="search" suffixIcon="mic_none"></app-multi-select>
+      <app-multi-select placeholder="" [options]="testOrderOptions" [selected]="selectedTestOrder" (selectedChange)="selectedTestOrder = $event" prefixIcon="search" suffixIcon="mic_none"></app-multi-select>
       
     </div>
   </div>

@@ -11,7 +11,7 @@
         {{ selectedLabels }}
       </span>
       <ng-template #placeholderBlock>
-        <span class="flex-grow text-left text-gray-400">Select...</span>
+        <span class="flex-grow text-left text-gray-400">{{ placeholder }}</span>
       </ng-template>
     </ng-container>
     <ng-container *ngIf="suffixIcon && suffixIcon.length > 0; else defaultSuffixIcon">

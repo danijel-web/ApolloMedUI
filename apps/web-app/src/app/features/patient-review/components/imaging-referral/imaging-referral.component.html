@@ -23,7 +23,7 @@
   <!-- 3. Diagnosis input -->
   <div class="flex flex-col gap-4">
     <label class="block text-[18px] text-[#464646]">{{ 'SELECT_RADIOLOGICAL_EXAMINATION' | translate }}:</label>
-    <app-multi-select [options]="radiologicalExaminOptions" [selected]="selectedOptions" (selectedChange)="selectedOptions = $event" prefixIcon="search" suffixIcon="mic_none"></app-multi-select>
+    <app-multi-select placeholder="{{ 'SEARCH_EXAMINATON' | translate }}" [options]="radiologicalExaminOptions" [selected]="selectedOptions" (selectedChange)="selectedOptions = $event" prefixIcon="search" suffixIcon="mic_none"></app-multi-select>
   </div>
 
   <!-- 4. Visit type radio group -->

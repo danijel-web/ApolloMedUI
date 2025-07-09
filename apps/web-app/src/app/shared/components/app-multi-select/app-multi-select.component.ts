@@ -15,6 +15,7 @@ export class AppMultiSelectComponent {
   @Input() selected: string[] = [];
   @Input() prefixIcon: string = '';
   @Input() suffixIcon: string = '';
+  @Input() placeholder: string = 'Select...';
   @Output() selectedChange = new EventEmitter<string[]>();
   isOpen = false;
   filterText: string = '';
