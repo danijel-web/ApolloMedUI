@@ -3,7 +3,7 @@
         <label class="block text-[20px] font-semibold text-[#464646]">{{'FORM_ADDITIONAL_SETTINGS' | translate}}</label>
         <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[#464646]">{{'DELAYED_DISPLAY_TO_PATIENT' | translate}}</label>
-            <app-select [options]="delayedDisplayOptions" [(value)]="delayedDisplay"></app-select>
+            <app-select placeholder="{{ 'SELECT' | translate }}" [options]="delayedDisplayOptions" [(value)]="delayedDisplay"></app-select>
         </div>
         <div class="text-[16px] italic text-[#464646]">{{ 'MORE_DETAILED_INFORMATION_ABOUT_BENEFITS' | translate }}</div>
     </div>
@@ -27,11 +27,11 @@
         <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4 items-end">
             <div class="flex flex-col flex-1">
                 <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PATIENT_NATIVE_LANGUAGE' | translate }}</label>
-                <app-select [options]="nativeLanguageOptions" [(value)]="nativeLanguage"></app-select>
+                <app-select placeholder="{{ 'SELECT' | translate }}" [options]="nativeLanguageOptions" [(value)]="nativeLanguage"></app-select>
             </div>
             <div class="flex flex-col flex-1">
               <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PATIENT_SERVICE_LANGUAGE' | translate }}</label>
-              <app-select [options]="languageOfCommunicationOptions" [(value)]="languageOfCommunication"></app-select>
+              <app-select placeholder="{{ 'SELECT' | translate }}" [options]="languageOfCommunicationOptions" [(value)]="languageOfCommunication"></app-select>
             </div>
         </div>
     </div>

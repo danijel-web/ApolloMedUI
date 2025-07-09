@@ -3,7 +3,7 @@
         <label class="block text-[20px] font-semibold text-[#464646]">{{ 'FORM_ADDITIONAL_SETTINGS' | translate }}</label>
         <div class="flex flex-col flex-1 gap-2">
             <label class="block text-[18px] text-[#464646]">{{ 'DELAYED_DISPLAY_TO_PATIENT' | translate }}</label>
-            <app-select [options]="delayedPresentationOptions" [(value)]="delayedPresentation"></app-select>
+            <app-select placeholder="{{ 'SELECT' | translate }}" [options]="delayedPresentationOptions" [(value)]="delayedPresentation"></app-select>
         </div>
         <div class="text-[16px] text-[#464646] italic">{{ 'MORE_DETAILED_INFORMATION' | translate }}.</div>
         <div class="text-[16px] text-[#464646]">{{ 'INSTRUCTIONS_FOR_THE_FORM_FILLER' | translate }}.</div>

@@ -563,7 +563,9 @@
     "CUSTOM_TIME_RANGE": "Mukautettu aikaväli",
     "SELECT_EXPIRATION_DATE": "Valitse vanhenemispäivä",
     "SELECT_SAMPLE_COLLECTION_TIME": "Valitse näytteenottoaika",
-
+    "NO_DELAY": "Ei viivästystä",
+    "NO_NEED": "Ei tarvetta",
+    "SELECT": "valita",
 
 
     "ADD_DIAGNOSIS": "Add Diagnosis",

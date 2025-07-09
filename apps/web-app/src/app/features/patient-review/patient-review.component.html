@@ -73,7 +73,7 @@
               <mat-icon class="absolute right-2 top-1/2 -translate-y-1/2 z-100">search</mat-icon>
             </div>
             <app-select class="!h-[42px] !w-[193px] text-[15px]" [options]="dateOptions"
-              [placeholder]="'TIME_RANGE' | translate" [value]="selectedDate"
+            placeholder="{{ 'SELECT' | translate }}" [value]="selectedDate"
               (valueChange)="onSelectDateChange($event)"></app-select>
           </div>
           <div class="w-full mt-6 flex flex-col gap-y-[6px]">

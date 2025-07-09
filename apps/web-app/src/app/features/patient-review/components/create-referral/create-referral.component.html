@@ -219,7 +219,7 @@
 
     <div class="flex flex-col border-[1px] border-[#e1e1e1] gap-2 p-4">
       <label class="block text-[18px] text-[#464646]">{{ 'HOSPITAL_LIST' | translate }}</label>
-      <app-select [options]="selectHospitals" [(value)]="selectedHospital"></app-select>
+      <app-select placeholder="{{ 'SELECT' | translate }}" [options]="selectHospitals" [(value)]="selectedHospital"></app-select>
     </div>
 
     <div class="flex flex-col border-[1px] border-[#e1e1e1]  gap-2 p-4">

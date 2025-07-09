@@ -3,7 +3,7 @@
         <label class="block text-[20px] flex flex-col font-semibold text-[#464646]">{{ 'FORM_ADDITIONAL_SETTINGS' | translate }}</label>
         <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[#464646]">{{ 'DELAYED_DISPLAY_TO_PATIENT' | translate }}</label>
-            <app-select [options]="delayedDisplayOptions" [(value)]="delayedDisplay"></app-select>
+            <app-select [options]="delayedDisplayOptions" placeholder="{{ 'NO_DELAY' | translate }}" [(value)]="delayedDisplay"></app-select>
         </div>
         <div class="text-[16px] text-[#464646]">{{ 'MEDICAL_CERTIFICATE_A_IS_INTENDED' | translate }}</div>
     </div>
@@ -70,7 +70,7 @@
 
         <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[#464646]">{{ 'MAIN_ILLNESS_INJURY' | translate }}</label>
-            <app-select [options]="mostSignificantDiseaseOptions" [(value)]="mostSignificantDisease"></app-select>
+            <app-select [options]="mostSignificantDiseaseOptions" placeholder="{{ 'SELECT' | translate }}" [(value)]="mostSignificantDisease"></app-select>
         </div>
         <div class="flex flex-col gap-4">
             <label class="block text-[18px] font-semibold text-[#464646]">{{ 'THE_CASE_INVOLVES' | translate }}</label>
@@ -173,7 +173,7 @@
         <div class="text-[16px] text-[#464646] italic">{{ 'ADRESS_THE_NEED_FOR_REHABILITAION' | translate }}</div>
         <div>
             <label class="block mb-2 text-[18px] text-[#464646]">{{ 'REHABILITATION_NEEDS' | translate }}</label>
-            <app-select [options]="rehabilitationNeedOptions" [(value)]="rehabilitationNeed"></app-select>
+            <app-select [options]="rehabilitationNeedOptions" placeholder="{{ 'NO_NEED' | translate }}" [(value)]="rehabilitationNeed"></app-select>
         </div>
         <div class="flex flex-col gap-4">
             <label class="block text-[18px] text-[#464646]">{{ 'RECOMMENDED' | translate }}</label>

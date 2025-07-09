@@ -563,6 +563,9 @@
     "CUSTOM_TIME_RANGE": "Custom time range",
     "SELECT_EXPIRATION_DATE": "Select expiration date",
     "SELECT_SAMPLE_COLLECTION_TIME": "Select sample collection time",
+    "NO_DELAY": "No delay",
+    "NO_NEED": "No need",
+    "SELECT": "Select",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

@@ -10,7 +10,7 @@
       <!-- Select component -->
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'SAMPLE_COLLECTION_SITE' | translate }}:</label>
-        <app-select class="!h-[42px]" [options]="selectLocation" [(value)]="selectedLocation"></app-select>
+        <app-select placeholder="{{ 'SELECT' | translate }}" class="!h-[42px]" [options]="selectLocation" [(value)]="selectedLocation"></app-select>
       </div>
       <!-- Radio group -->
       <div class="flex flex-col gap-2 w-full">

@@ -15,7 +15,7 @@
     <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-end">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'IDENTIFICATION_METHOD' | translate }}:</label>
-        <app-select class="!h-[42px]" [options]="identifications" [value]="identification"></app-select>
+        <app-select class="!h-[42px]" placeholder="{{ 'SELECT' | translate }}" [options]="identifications" [value]="identification"></app-select>
       </div>
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'ADDITIONAL_EXPLANATION' | translate }}:</label>
@@ -54,7 +54,7 @@
     <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'ENTRY_METHOD' | translate }}:</label>
-        <app-select [options]="recordingMethods" [value]="selectedRecordingMethod"></app-select>
+        <app-select placeholder="{{ 'SELECT' | translate }}" [options]="recordingMethods" [value]="selectedRecordingMethod"></app-select>
       </div>
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'DOSAGE_INSTRUCTIONS' | translate }}:</label>
@@ -85,7 +85,7 @@
       </div>
       <div class="flex flex-col w-full gap-2">
         <label class="block text-[18px] text-[#464646]">{{ 'ITERATION' | translate }}:</label>
-        <app-select [options]="iterations" [value]="selectedIteration"></app-select>
+        <app-select placeholder="{{ 'SELECT' | translate }}" [options]="iterations" [value]="selectedIteration"></app-select>
       </div>
     </div>
     <div class="flex flex-row gap-4">
