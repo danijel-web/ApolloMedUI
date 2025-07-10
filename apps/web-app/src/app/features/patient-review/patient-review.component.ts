@@ -279,15 +279,13 @@ export class PatientReviewComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    // this.patientId = this.route.snapshot.paramMap.get('patientId');
-    // this.eventId = this.route.snapshot.paramMap.get('eventId');
-    this.patientId = '131185-123A';
-    this.eventId = '394831-DDL-12';
-    // if (this.patientId) {
+    this.patientId = this.route.snapshot.paramMap.get('patientId');
+    this.eventId = this.route.snapshot.paramMap.get('eventId');
+    if (this.patientId) {
       this.loadPatientData();
-    // } else {
-    //   this.error = 'Patient ID is required';
-    // }
+    } else {
+      this.error = 'Patient ID is required';
+    }
 
     // Check if there's a shortcut destination in localStorage
     const stDest = localStorage.getItem('shortcut_destination');
@@ -361,63 +359,37 @@ export class PatientReviewComponent implements OnInit {
 
     this.isLoading = true;
     this.error = null;
-
-    this.patient = {
-      id: 1,
-      fullName: 'John Doe',
-      patientId: '131185-123A',
-      birthday: '1990-01-01',
-      gender: 'Male',
-      phoneNumber: '1234567890',  
-      city: 'Helsinki', 
-      language: 'Finnish',
-      isActive: true,
-      createdAt: '2021-01-01',
-      updatedAt: '2021-01-01',
-      bloodGroup: 'A+', 
-      diagnoses: 'Fever',
-      hypersensitivity: 'Penicillin',
-      treatmentLimitations: 'None',
-      foreignObjects: 'None',
-      risksOfInfection: 'None',
-      height: 180,
-      weight: 70,
-      bmi: 24.5,
-    };
     this.loadAppointments();
     this.isLoading = false;
     
-    // this.patientService.getPatientReview(this.patientId!).subscribe({
-    //   next: (data) => {
-    //     this.patient = data;
-    //     this.loadAppointments();
-    //     this.isLoading = false;
-    //   },
-    //   error: (error) => {
-    //     console.error('Error loading patient data:', error);
-    //     this.error = 'Failed to load patient data. Please try again later.';
-    //     this.isLoading = false;
-    //   }
-    // });
+    this.patientService.getPatientReview(this.patientId!).subscribe({
+      next: (data) => {
+        this.patient = data;
+        this.loadAppointments();
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Error loading patient data:', error);
+        this.error = 'Failed to load patient data. Please try again later.';
+        this.isLoading = false;
+      }
+    });
   }
 
   private loadAppointments(): void {
     if (!this.patientId) return;
-
-    this.appointments = [];
     
-
     // console.log('Loading appointments for patientId:', this.patientId);
-    // this.patientService.getPatientAppointments(this.patientId).subscribe({
-    //   next: (data) => {
-    //     // console.log('Appointments data received:', JSON.stringify(data));
-    //     this.appointments = data;
-    //     // console.log('Appointments array after assignment:', JSON.stringify(this.appointments));
-    //   },
-    //   error: (error) => {
-    //     console.error('Error loading appointments:', error);
-    //   }
-    // });
+    this.patientService.getPatientAppointments(this.patientId).subscribe({
+      next: (data) => {
+        // console.log('Appointments data received:', JSON.stringify(data));
+        this.appointments = data;
+        // console.log('Appointments array after assignment:', JSON.stringify(this.appointments));
+      },
+      error: (error) => {
+        console.error('Error loading appointments:', error);
+      }
+    });
   }
 
   calculateAge(birthday: string): number {
