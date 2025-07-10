@@ -1,0 +1,39 @@
+<div class="w-full h-full">
+  <div>
+    <p class="text-[20px] font-medium">Living will</p>
+    <div class="mt-4 max-w-[600px]">
+      <app-input [(value)]="livingWill"
+        placeholder="The patient does not have a living will. Record it here."></app-input>
+    </div>
+  </div>
+  <div class="mt-12">
+    <p class="text-[20px] font-medium">Organ donation will</p>
+    <div class="mt-4 max-w-[600px]">
+      <div class="space-y-3">
+        <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
+          <input type="radio" [(ngModel)]="organDonationPreference" value="not-expressed" class="mr-2">
+          The patient has not expressed their organ donation preference
+        </label>
+        <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
+          <input type="radio" [(ngModel)]="organDonationPreference" value="not-donate" class="mr-2">
+          The patient does not wish to donate their organs.
+        </label>
+        <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
+          <input type="radio" [(ngModel)]="organDonationPreference" value="donate" class="mr-2">
+          The patient wishes to donate their organs.
+        </label>
+      </div>
+    </div>
+  </div>
+  <div class="mt-12">
+    <div class="w-full h-[1px] bg-gray-200 my-4"></div>
+    <div class="flex justify-start gap-4">
+      <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button">
+        Save
+      </button>
+      <button class="px-6 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400 transition" type="button">
+        Close
+      </button>
+    </div>
+  </div>
+</div>

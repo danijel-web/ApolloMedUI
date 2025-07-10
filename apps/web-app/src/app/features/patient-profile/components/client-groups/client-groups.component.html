@@ -1,0 +1,228 @@
+<div class="w-full h-full">
+  <div class=" w-full flex flex-row gap-x-6">
+    <div class=" flex flex-1 flex-col">
+      <div class=" w-full">
+        <p class="text-[20px] font-medium">Client groups</p>
+        <p class="text-gray-800 text-sm font-medium mt-4">This section lists the patient's possible client groups.
+          <br />
+          The groups may affect the organization of care and the patient's information.
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-y-2 sm:gap-x-6 justify-start mt-6">
+        <div class="w-full sm:w-64">
+          <app-input [(value)]="searchTerm" placeholder="Search..." suffixIcon="search"></app-input>
+        </div>
+        <div class="w-full sm:w-48">
+          <app-select [options]="filterOptions" [placeholder]="'Filter'" [(value)]="selectedFilter"></app-select>
+        </div>
+      </div>
+      <!-- Client groups table -->
+      <div class="overflow-x-auto mt-6">
+        <!-- Table for lg and up -->
+        <table class="min-w-full bg-white border border-gray-300 shadow-sm hidden lg:table">
+          <thead>
+            <tr class="bg-[#E2E5E9] text-[#111320] text-xs font-semibold">
+              <th class="px-4 py-2 text-left w-16"></th>
+              <th class="px-4 py-2 text-left">Group name</th>
+              <th class="px-4 py-2 text-left">Category</th>
+              <th class="px-4 py-2 text-left">Starting</th>
+              <th class="px-4 py-2 text-left">Ending</th>
+              <th class="px-4 py-2 text-left">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let group of filteredClientGroups" class="border-t border-gray-200 text-sm cursor-pointer hover:bg-blue-50" (click)="selectGroup(group)">
+              <td class="px-4 py-2">
+                <div class="w-3 h-3 rounded-full"
+                  [ngClass]="group.status === 'Active' ? 'bg-[#C8FFBB]' : 'bg-[#D5D5D5]'"
+                ></div>
+              </td>
+              <td class="px-4 py-2 font-medium">{{ group.groupName }}</td>
+              <td class="px-4 py-2">{{ group.category }}</td>
+              <td class="px-4 py-2">{{ group.startingDate }}</td>
+              <td class="px-4 py-2">{{ group.endingDate || '-' }}</td>
+              <td class="px-4 py-2">{{ group.status }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <!-- Card view for < lg screens -->
+        <div class="flex flex-col gap-4 lg:hidden mt-4">
+          <div *ngFor="let group of filteredClientGroups" class="group bg-white border border-gray-300 rounded-lg shadow-sm p-4 flex flex-col gap-2 relative">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-3 h-3 rounded-full mr-2" [ngClass]="group.status === 'Active' ? 'bg-[#C8FFBB]' : 'bg-[#D5D5D5]'" ></div>
+              <div class="font-medium text-base">{{ group.groupName }}</div>
+              <div class="ml-auto text-xs px-2 py-1 rounded" [ngClass]="group.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-500'">{{ group.status }}</div>
+            </div>
+            <div class="text-sm"><span class="font-semibold">Category:</span> {{ group.category }}</div>
+            <div class="text-sm"><span class="font-semibold">Starting:</span> {{ group.startingDate }}</div>
+            <div class="text-sm"><span class="font-semibold">Ending:</span> {{ group.endingDate || '-' }}</div>
+            <div class="text-sm"><span class="font-semibold">Added by:</span> {{ group.addedBy }}</div>
+            <div class="text-sm"><span class="font-semibold">Notes:</span> {{ group.notes }}</div>
+            <div class="text-sm"><span class="font-semibold">Related services:</span> {{ group.relatedServices }}</div>
+            <div class="flex justify-between gap-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-0 right-0 bottom-4 px-4">
+              <button class="cursor-pointer inline-flex flex-row items-center gap-x-1 text-[12px] text-white bg-[#00447F] transition px-2 py-1 rounded-sm" (click)="openAddGroupModal(true)">
+                <mat-icon class="text-base !text-[12px] !w-3 !h-3">edit</mat-icon>
+                Edit group
+              </button>
+              <button class="cursor-pointer inline-flex flex-row items-center gap-x-1 text-[12px] text-[#00447F] bg-[#E2E5E9] transition px-2 py-1 rounded-sm" (click)="removeSelectedGroup()">
+                <mat-icon class="text-base !text-[12px] !w-3 !h-3">delete</mat-icon>
+                Remove from group
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="inline-flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-white bg-[#00447F] transition px-2 py-1 rounded-sm w-fit mt-3"
+        (click)="openAddGroupModal()">
+        <mat-icon class="text-base !text-[12px] !w-3 !h-3">add</mat-icon>
+        Add a new client group
+      </div>
+      <!-- Add Client Group Modal -->
+      <div *ngIf="showAddGroupModal" class="fixed inset-0 z-50 flex items-center justify-center bg-white/30 backdrop-blur-sm">
+        <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-md relative">
+          <button class="absolute top-2 right-2 text-gray-400 hover:text-gray-600" (click)="closeAddGroupModal()">
+            <mat-icon>close</mat-icon>
+          </button>
+          <h2 class="text-lg font-semibold mb-4">Add Client Group</h2>
+          <form (ngSubmit)="saveNewGroup()" autocomplete="off">
+            <div class="mb-3">
+              <label class="block text-sm mb-1">Group Name</label>
+              <app-input
+                [value]="newGroup.groupName"
+                (valueChange)="newGroup.groupName = $event"
+                name="groupName"
+                placeholder="Enter group name"
+                [errorMessage]="'Group name is required'"
+                [showError]="groupShowError.groupName"
+              ></app-input>
+            </div>
+            <div class="mb-3">
+              <label class="block text-sm mb-1">Category</label>
+              <app-select
+                [options]="filterOptions"
+                [placeholder]="'Select category'"
+                [value]="newGroup.category"
+                (valueChange)="onCategoryChange($event)"
+                name="category"
+              ></app-select>
+              <span *ngIf="groupShowError.category" class="text-red-500 text-xs mt-1">Category is required</span>
+            </div>
+            <div class="mb-3">
+              <label class="block text-sm mb-1">Starting Date</label>
+              <app-input
+                [value]="newGroup.startingDate"
+                (valueChange)="newGroup.startingDate = $event"
+                name="startingDate"
+                placeholder="Enter starting date"
+                [errorMessage]="'Starting date is required'"
+                [showError]="groupShowError.startingDate"
+              ></app-input>
+            </div>
+            <div class="mb-3">
+              <label class="block text-sm mb-1">Ending Date</label>
+              <app-input
+                [value]="newGroup.endingDate"
+                (valueChange)="newGroup.endingDate = $event"
+                name="endingDate"
+                placeholder="Enter ending date (optional)"
+              ></app-input>
+            </div>
+            <div class="mb-3">
+              <label class="block text-sm mb-1">Status</label>
+              <app-select
+                [options]="['Active', 'Inactive']"
+                [placeholder]="'Select status'"
+                [value]="newGroup.status"
+                (valueChange)="newGroup.status = $event"
+                name="status"
+              ></app-select>
+            </div>
+            <div class="mb-3">
+              <label class="block text-sm mb-1">Added By</label>
+              <app-input
+                [value]="newGroup.addedBy"
+                (valueChange)="newGroup.addedBy = $event"
+                name="addedBy"
+                placeholder="Enter added by (optional)"
+              ></app-input>
+            </div>
+            <div class="mb-3">
+              <label class="block text-sm mb-1">Notes</label>
+              <app-input
+                [value]="newGroup.notes"
+                (valueChange)="newGroup.notes = $event"
+                name="notes"
+                placeholder="Enter notes (optional)"
+              ></app-input>
+            </div>
+            <div class="mb-3">
+              <label class="block text-sm mb-1">Related Services</label>
+              <app-input
+                [value]="newGroup.relatedServices"
+                (valueChange)="newGroup.relatedServices = $event"
+                name="relatedServices"
+                placeholder="Enter related services (optional)"
+              ></app-input>
+            </div>
+            <div class="flex justify-end gap-2 mt-4">
+              <button type="button" class="px-4 py-2 bg-gray-300 rounded" (click)="closeAddGroupModal()">Cancel</button>
+              <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded" [disabled]="groupShowError.groupName || groupShowError.category || groupShowError.startingDate">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="hidden xl:block">
+      <div class="w-[220px] 2xl:w-[296px] border-[1px] border-gray-200 rounded-lg">
+        <ng-container *ngIf="selectedGroup; else noGroupSelected">
+          <div class="mb-5 ml-4 mt-4">
+            <div class="text-[#464646] text-[15px] mb-1">Group name</div>
+            <div class="text-[#464646] text-[18px]">{{ selectedGroup.groupName }}</div>
+          </div>
+          <div class="mb-5 ml-4">
+            <div class="text-[#464646] text-[15px] mb-1">Category</div>
+            <div class="text-[#464646] text-[18px]">{{ selectedGroup.category }}</div>
+          </div>
+          <div class="mb-5 ml-4">
+            <div class="text-[#464646] text-[15px] mb-1">Added by</div>
+            <div class="text-[#464646] text-[18px]">{{ selectedGroup.addedBy }}</div>
+          </div>
+          <div class="mb-5 ml-4">
+            <div class="text-[#464646] text-[15px] mb-1">Date added</div>
+            <div class="text-[#464646] text-[18px]">{{ selectedGroup.startingDate }}</div>
+          </div>
+          <div class="mb-5 ml-4">
+            <div class="text-[#464646] text-[15px] mb-1">Notes</div>
+            <div class="text-[#464646] text-[18px]">{{ selectedGroup.notes }}</div>
+          </div>
+          <div class="mb-5 ml-4">
+            <div class="text-[#464646] text-[15px] mb-1">Related services</div>
+            <div class="text-[#464646] text-[18px]">{{ selectedGroup.relatedServices }}</div>
+          </div>
+          <div class="border-t-[1px] border-gray-200 p-3 flex justify-between">
+            <div class="cursor-pointer inline-flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-white bg-[#00447F] transition px-2 py-1 rounded-sm" (click)="openAddGroupModal(true)">Edit group</div>
+            <div class="cursor-pointer inline-flex flex-row items-center cursor-pointer text-[12px] text-[#00447F] bg-[#E2E5E9] transition px-2 py-1 rounded-sm" (click)="removeSelectedGroup()">Remove from group</div>
+          </div>
+        </ng-container>
+        <ng-template #noGroupSelected>
+          <div class="text-gray-400 text-center mt-32">Select a client group to see details</div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+  <div class="w-full mt-12">
+    <div class="w-full h-[1px] bg-gray-200 my-4"></div>
+    <div class="flex justify-start gap-4">
+
+      <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button">
+        Save
+      </button>
+      <button class="px-6 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400 transition" type="button">
+        Close
+      </button>
+    </div>
+  </div>
+
+
+</div>

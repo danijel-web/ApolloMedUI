@@ -405,6 +405,12 @@ export class PatientReviewComponent implements OnInit {
     return age;
   }
 
+  viewPatientProfile() {
+		if (this.patientId) {
+			this.router.navigate(['/patient-profile', this.patientId]);
+		}
+	}
+
   onSearchTermChange(value: string) {
     this.searchTerm = value;
     console.log('searchTerm updated:', value);

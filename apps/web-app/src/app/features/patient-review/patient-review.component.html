@@ -24,6 +24,9 @@
         </div>
       </mat-card>
       <mat-card class="!rounded-lg !bg-[#E2E5E9] !border-[#D5D7DA] !border-[1px] !rounded-lg !shadow-none p-6">
+        <div class="absolute right-2 top-2 cursor-pointer text-[#465261]" (click)="viewPatientProfile()">
+          <mat-icon>open_in_new</mat-icon>
+        </div>
         <div class="flex flex-col gap-2">
           <app-diagnosis-info [label]="'DIAGNOSES_AND_PERMANENT' | translate"
             [value]="patient.diagnoses"></app-diagnosis-info>
@@ -348,8 +351,13 @@
       <app-diagnosis-info [label]="'LANGUAGE' | translate" [value]="patient?.language"></app-diagnosis-info>
     </div>
     <div class="flex flex-col gap-2">
-      <app-diagnosis-info [label]="'DIAGNOSES_AND_PERMANENT' | translate"
-        [value]="patient?.diagnoses"></app-diagnosis-info>
+      <div class="flex flex-row justify-between">
+        <app-diagnosis-info [label]="'DIAGNOSES_AND_PERMANENT' | translate"
+          [value]="patient?.diagnoses"></app-diagnosis-info>
+        <div class="cursor-pointer text-[#465261] " (click)="viewPatientProfile()">
+          <mat-icon>open_in_new</mat-icon>
+        </div>
+      </div>
       <app-diagnosis-info [label]="'HYPERSENSITIVITY' | translate"
         [value]="patient?.hypersensitivity"></app-diagnosis-info>
       <app-diagnosis-info [label]="'TREATMENT_LIMITATIONS' | translate"

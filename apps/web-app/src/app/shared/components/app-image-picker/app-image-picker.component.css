@@ -1,0 +1,86 @@
+/* Custom styles for the image picker component */
+
+/* Ensure proper sizing for different shapes */
+.rounded-full {
+    border-radius: 50%;
+  }
+  
+  .rounded-lg {
+    border-radius: 0.5rem;
+  }
+  
+  .rounded-none {
+    border-radius: 0;
+  }
+  
+  /* Smooth transitions for all interactive elements */
+  * {
+    transition: all 0.2s ease-in-out;
+  }
+  
+  /* Hover effects for the container */
+  .cursor-pointer:hover {
+    transform: scale(1.02);
+  }
+  
+  /* Ensure images maintain aspect ratio */
+  img {
+    object-fit: cover;
+    object-position: center;
+  }
+  
+  /* Custom scrollbar for file input (hidden but accessible) */
+  input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  /* Focus styles for accessibility */
+  .cursor-pointer:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+  
+  /* Animation for drag and drop */
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+  
+  .border-blue-400 {
+    animation: pulse 1s infinite;
+  }
+  
+  /* Ensure proper z-index stacking */
+  .relative {
+    z-index: 1;
+  }
+  
+  .absolute {
+    z-index: 2;
+  }
+  
+  /* Custom button styles */
+  button[type="button"] {
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+  
+  button[type="button"]:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 640px) {
+    .w-16, .w-20, .w-24 {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
