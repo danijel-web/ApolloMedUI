@@ -1,0 +1,59 @@
+<div class="modal-overlay">
+  <div class="relative w-[300px] md:w-[628px] min-h-[200px] rounded-[12px] bg-white p-8 flex flex-col gap-8 max-h-[90vh]">
+    <div class="flex flex-col gap-1">
+      <div class="text-[24px] text-[#111320] font-semibold">{{ 'BEFORE_CLOSING_VISIT' | translate }}</div>
+      <div class="text-[18px] text-[#464646]">{{ 'PREVIEW_BEFORE_CLOSING' | translate }}</div>
+      <button class="absolute top-0 right-0 text-gray-800 rounded-full w-10 p-2 hover:bg-gray-100 flex flex-row items-center gap-1 cursor-pointer z-160" aria-label="Close modal" (click)="onClose()">
+        <mat-icon class="!text-[#343434] !w-5 !h-5">close</mat-icon>
+      </button>
+    </div>
+    <div class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-8 p-2">
+      <div class="flex flex-col gap-6 pb-6 broder-b border-[#DFDFDF]">
+        <div class="flex flex-col gap-2">
+          <div class="text-[18px] text-[#464646]">{{ 'VISIT_CODE' | translate }}</div>
+          <app-input [value]="visitCode" class="w-full"></app-input>
+        </div>
+        <div class="flex flex-col gap-2">
+          <div class="text-[18px] text-[#464646]">{{ 'PROCEDURE_CODE' | translate }}:</div>
+          <app-input [value]="procedureCode" class="w-full"></app-input>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-6 broder-b border-[#DFDFDF]">
+        <div class="flex flex-col gap-2">
+          <div class="text-[18px] text-[#464646]">{{ 'WHO_PAYS' | translate }}</div>
+          <app-select placeholder="{{ 'SELECT' | translate }}" [options]="payers" [value]="selectedPayer"></app-select>
+        </div>
+        <div class="flex flex-col gap-2">
+          <div class="text-[18px] text-[#464646]">{{ 'CHOOSE_SERVICE' | translate }}</div>
+          <app-input [value]="chooseService" class="w-full"></app-input>
+        </div>
+
+        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+          <div class="flex flex-col gap-2 w-full">
+            <label class="block text-[18px] text-[#464646]">{{ 'SERVICE_DURATION' | translate }}</label>
+            <app-input [value]="payer"></app-input>
+          </div>
+          <div class="flex flex-col gap-2 w-full">
+            <label class="block text-[18px] text-[#464646]">{{ 'PRICE' | translate }}:</label>
+            <app-input [value]="price"></app-input>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <div class="text-[18px] text-[#464646]">{{ 'PAYER' | translate }}</div>
+          <app-input [value]="payer" class="w-full"></app-input>
+        </div>
+      </div>
+
+      <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2 items-center justify-end">
+        <div>
+          <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]"
+            (click)="onConfirm()">
+            <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'SEND' | translate }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> 
+</div> 

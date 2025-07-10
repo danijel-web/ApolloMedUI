@@ -1,0 +1,24 @@
+<div class="relative w-full">
+  <div class="flex items-center w-full border rounded px-3 py-2 focus-within:ring transition">
+    <span *ngIf="prefixIcon" class="material-icons text-gray-400 mr-2">{{ prefixIcon }}</span>
+    <input
+      type="text"
+      class="w-full outline-none bg-transparent"
+      [value]="inputValue"
+      (input)="onInput($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      [placeholder]="placeholder"
+    />
+    <span *ngIf="suffixIcon" class="material-icons text-gray-400 ml-2">{{ suffixIcon }}</span>
+  </div>
+  <ul *ngIf="showDropdown && filteredOptions.length" class="absolute left-0 border-[1px] border-[#e1e1e1] right-0 bg-white border rounded shadow z-10 mt-1 max-h-48 overflow-auto">
+    <li
+      *ngFor="let option of filteredOptions"
+      (mousedown)="onSelect(option)"
+      class="px-3 py-2 cursor-pointer hover:bg-blue-100 border-b-[1px] border-[#e1e1e1]"
+    >
+      {{ option }}
+    </li>
+  </ul>
+</div> 

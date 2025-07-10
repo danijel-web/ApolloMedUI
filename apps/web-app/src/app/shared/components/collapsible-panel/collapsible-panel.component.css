@@ -1,0 +1,73 @@
+.collapsible-panel-container {
+  background: #fff;
+  border: 1px solid #DFDFDF;
+  border-radius: 12px;
+  padding: 16px;
+  transition: border-color 0.2s;
+}
+.collapsible-panel-container:hover {
+  border: 2px solid #0880EA;
+}
+
+.collapsible-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f7f8fa;
+  border-radius: 8px 8px 0 0;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.collapsible-panel-header:hover {
+  background: #e2e5e9;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.collapse-icon {
+  font-size: 24px;
+  color: #465261;
+}
+.panel-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #343434;
+}
+.panel-action-btn {
+  background: #0880ea;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.panel-action-btn:hover {
+  background: #0769c5;
+}
+.collapsible-panel-content {
+  background: #fff;
+  border-radius: 0 0 8px 8px;
+  padding: 20px;
+  border-top: 1px solid #e2e5e9;
+} 
+
+/* Group hover styles for collapsible panel */
+.collapsible-border {
+  border-top: 1px solid #DFDFDF;
+  border-right: 1px solid #DFDFDF;
+  border-bottom: 1px solid #DFDFDF;
+}
+.collapsible-border:hover {
+  border-top: 1px solid #66b5ff;
+  border-right: 1px solid #66b5ff;
+  border-bottom: 1px solid #66b5ff;
+  /* Do not set background here, handled by group-hover in HTML */
+}
+
+/* The left border color and main content background are set via group-hover utility classes in the HTML. */

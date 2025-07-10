@@ -30,7 +30,7 @@
     "PHONE_NUMBER": "Phone Number",
     "CITY": "City",
     "LANGUAGE": "Language",
-    "DIAGNOSES_AND_PERMANENT": "",
+    "DIAGNOSES_AND_PERMANENT": "Diagnoses and Permanent Diagnoses",
     "HYPERSENSITIVITY": "Hypersensitivity",
     "TREATMENT_LIMITATIONS": "Treatment Limitations",
     "FOREIGN_OBJECTS": "Foreign Objects",
@@ -90,7 +90,6 @@
     "Audit Logs": "Audit Logs",
     "Shoutcuts": "Shortcuts",
     "Appointments": "Appointments",
-    "Medications": "Medications",
-    "PATIENT_BASIC_INFORMATION": "Patient's basic information"
+    "Medications": "Medications"
 }
   

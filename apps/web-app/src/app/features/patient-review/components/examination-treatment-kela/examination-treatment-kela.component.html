@@ -1,0 +1,173 @@
+<div class="flex flex-col gap-6">
+  <div class="xl:flex grid xl:flex-row grid-cols-1 gap-4 items-center">
+    <div class="xl:w-3/4 w-full">
+      <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PATIENT_NAME' | translate }}</label>
+      <app-input [value]="patientName"></app-input>
+    </div>
+    <div class="xl:w-1/4 w-full">
+      <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
+      <app-input [value]="personalId"></app-input>
+    </div>
+  </div>
+
+  <div class="flex flex-col border-b-[1px] border-[#e1e1e1] pb-6 gap-4">
+    <label class="block text-[18px] mt-6 text-[#464646]">{{ 'THE_MATTER_CONCERNS' | translate }}</label>
+    <div class="xl:flex grid xl:flex-row grid-cols-1 gap-4 items-center">
+      <div class="flex items-start gap-2">
+          <input type="radio" class="mt-[6px]" [(ngModel)]="issue" name="issue" value="diseaseTreatment"  />
+          <label class="text-[18px] text-[#464646]">{{ 'ILLNESS_OR_DENTAL_CARE' | translate }}</label>
+      </div>
+      <div class="flex items-start gap-2">
+          <input type="radio" class="mt-[6px]" [(ngModel)]="issue" name="issue" value="fullDentureTreatment" />
+          <label class="text-[18px] text-[#464646]">{{ 'FULL_PROSTHESIS_TREATMENT' | translate }}</label>
+      </div>
+      <div class="flex items-start gap-2">
+          <input type="radio" class="mt-[6px]" [(ngModel)]="issue" name="issue" value="psychologistExamination" />
+          <label class="text-[18px] text-[#464646]">{{ 'EXAMINATION_PERFORMED_BY_A_PSYCHOLOGIST' | translate }}</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-col border-b-[1px] border-[#e1e1e1] pb-6">
+      <label class="block text-[18px] font-semibold text-[#464646]">{{ 'EXAMINATIONS_OR_PROCEDURES' | translate }}</label>
+      <label class="block text-[18px] mt-4 text-[#464646]"> - {{ 'EXAMINATIONS_OR_TREATMENTS_PRESCRIBED' | translate }}</label>
+      <label class="block text-[18px] mt-2 text-[#464646]"> - {{ 'PSYCHOLOGICAL_EXAMINATIONS_ORDERED' | translate }}</label>
+  </div>
+
+  <div class="flex flex-col border-b-[1px] border-[#e1e1e1] pb-6">
+      <label class="block text-[18px] mb-2 font-semibold text-[#464646]">{{ 'ENTER_IN_THE_TABLE_THE_CODE' | translate }}.</label>
+      <!-- Table for xl and up -->
+      <table class="w-full mt-4 border border-gray-200 rounded-lg hidden xl:table">
+        <thead>
+          <tr class="bg-[#f8f8f8]">
+            <th class="px-2 py-2 border border-gray-200 text-[16px] text-[#464646] text-left w-1/6">{{ 'CODE' | translate }}</th>
+            <th class="px-2 py-2 border border-gray-200 text-[16px] text-[#464646] text-left w-2/6">{{ 'EXAMINATION_OR_TREATMENT_PROCEDURE' | translate }}</th>
+            <th class="px-2 py-2 border border-gray-200 text-[16px] text-[#464646] text-left w-1/6">{{ 'DATE_OF_VISIT' | translate }}</th>
+            <th class="px-2 py-2 border border-gray-200 text-[16px] text-[#464646] text-left w-1/6">{{ 'COST' | translate }}</th>
+            <th class="px-2 py-2 border border-gray-200 text-[16px] text-[#464646] text-left w-1/6">{{ 'REIMBURSEMENT' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of fiveData">
+            <td class="px-2 py-2 border border-gray-200"><app-input [value]="row.col1" /></td>
+            <td class="px-2 py-2 border border-gray-200"><app-input [value]="row.col2" /></td>
+            <td class="px-2 py-2 border border-gray-200"><app-input [value]="row.col3" /></td>
+            <td class="px-2 py-2 border border-gray-200"><app-input [value]="row.col4" /></td>
+            <td class="px-2 py-2 border border-gray-200"><app-input [value]="row.col5" /></td>
+          </tr>
+          <!-- Summary/info rows for xl and up -->
+          <tr>
+            <td class="px-2 py-2 border border-gray-200 align-top text-[18px] font-semibold text-[#464646]" style="vertical-align: top;">{{ 'NAME_OF_THE_EXAMINING_UNIT' | translate }}</td>
+            <td class="px-2 py-2 border border-gray-200" colspan="2">
+              <label class="text-[18px] text-[#464646]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
+              <textarea [(ngModel)]="examiningUnitName1" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            </td>
+            <td class="px-2 py-2 border border-gray-200">
+              <label class="text-[18px] text-[#464646]">{{ 'TOTAL_COSTS' | translate }}</label>
+              <textarea [(ngModel)]="totalCosts" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            </td>
+            <td class="px-2 py-2 border border-gray-200">
+              <label class="text-[18px] text-[#464646]">{{ 'TOTAL_REIMBURSEMENTS' | translate }}</label>
+              <textarea [(ngModel)]="totalCompensations" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            </td>
+          </tr>
+          <tr>
+              <td class="px-2 py-2 border border-gray-200 align-top text-[18px] font-semibold text-[#464646]" style="vertical-align: top;">{{ 'ADDITIONAL_INFORMATION' | translate }}</td>
+              <td class="px-2 py-2 border border-gray-200" colspan="2">
+                <label class="text-[18px] text-[#464646]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
+                <textarea [(ngModel)]="examiningUnitName2" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+              </td>
+              <td class="px-2 py-2 border border-gray-200" colspan="2">
+                <label class="text-[18px] text-[#464646]">{{ 'PATIENT_CO_PAYMENT_SHARE' | translate }}</label>
+                <textarea [(ngModel)]="deductibleShare" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-2 py-2 border border-gray-200 align-top text-[18px] font-semibold text-[#464646]" style="vertical-align: top;">{{ 'SIGNATURE_OF_THE_PHYSICIAN_OR_DENTIST' | translate }}</td>
+              <td class="px-2 py-2 border border-gray-200" colspan="2">
+                <label class="text-[18px] text-[#464646]">{{ 'PLACE_AND_TIME_SIGNATURE_OF_THE_PHYSICIAN' | translate }}</label>
+                <textarea [(ngModel)]="placeTime" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+              </td>
+              <td class="px-2 py-2 border border-gray-200 align-top text-[18px] text-[#464646]" style="vertical-align: top;" colspan="2">
+                <label class="text-[18px] text-[#464646]">{{ 'PHYSICIAN_OR_DENTIST_WORKPLACE' | translate }}</label>
+                <div class="flex items-center gap-2 mt-4">
+                  <input type="radio" [(ngModel)]="doctorOffice" name="doctorOffice" value="privateHealthcare" />
+                  <label class="text-[18px] text-[#464646]">{{ 'PRIVATE_HEALTHCARE' | translate }}</label>
+                </div>
+                <div class="flex items-center gap-2 mt-4">
+                  <input type="radio" [(ngModel)]="doctorOffice" name="doctorOffice" value="publicHealthcare" />
+                  <label class="text-[18px] text-[#464646]">{{ 'PUBLIC_HEALTHCARE' | translate }}</label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-2 py-2 border border-gray-200 align-top text-[18px] font-semibold text-[#464646]" style="vertical-align: top;">{{ 'SIGNATURE_OF_THE_PERSON_WHO_TOOK' | translate }}</td>
+              <td class="px-2 py-2 border border-gray-200" colspan="4">
+                <label class="text-[18px] text-[#464646]">{{ 'PLACE_AND_TIME_NAME_AND_REGISTRATION_NUMBER' | translate }}</label>
+                <textarea [(ngModel)]="registrationNumber" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+      <!-- Card layout for smaller screens -->
+      <div class="flex flex-col gap-4 xl:hidden mt-4">
+        <div *ngFor="let row of fiveData" class="bg-white rounded-lg shadow border border-gray-200 p-4">
+          <div class="mb-2"><span class="font-semibold">{{ 'CODE' | translate }}:</span> <app-input [value]="row.col1" /></div>
+          <div class="mb-2"><span class="font-semibold">{{ 'EXAMINATION_OR_TREATMENT_PROCEDURE' | translate }}:</span> <app-input [value]="row.col2" /></div>
+          <div class="mb-2"><span class="font-semibold">{{ 'DATE_OF_VISIT' | translate }}:</span> <app-input [value]="row.col3" /></div>
+          <div class="mb-2"><span class="font-semibold">{{ 'COST' | translate }}:</span> <app-input [value]="row.col4" /></div>
+          <div class="mb-2"><span class="font-semibold">{{ 'REIMBURSEMENT' | translate }}:</span> <app-input [value]="row.col5" /></div>
+        </div>
+        <!-- Summary/info cards for smaller screens -->
+        <div class="bg-white rounded-lg shadow border border-gray-200 p-4">
+          <div class="mb-2 font-semibold">{{ 'NAME_OF_THE_EXAMINING_UNIT' | translate }}</div>
+          <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
+            <textarea [(ngModel)]="examiningUnitName" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea></div>
+          <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'TOTAL_COSTS' | translate }}</label>
+            <textarea [(ngModel)]="totalCosts" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea></div>
+          <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'TOTAL_REIMBURSEMENTS' | translate }}</label>
+            <textarea [(ngModel)]="totalCompensations" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea></div>
+        </div>
+        <div class="bg-white rounded-lg shadow border border-gray-200 p-4">
+          <div class="mb-2 font-semibold">{{ 'ADDITIONAL_INFORMATION' | translate }}</div>
+          <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
+            <textarea [(ngModel)]="examiningUnitName" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea></div>
+          <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'PATIENT_CO_PAYMENT_SHARE' | translate }}</label>
+            <textarea [(ngModel)]="deductibleShare" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea></div>
+        </div>
+        <div class="bg-white rounded-lg shadow border border-gray-200 p-4">
+          <div class="mb-2 font-semibold">{{ 'SIGNATURE_OF_THE_PHYSICIAN_OR_DENTIST' | translate }}</div>
+          <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'PLACE_AND_TIME_SIGNATURE_OF_THE_PHYSICIAN' | translate }}</label>
+            <textarea [(ngModel)]="examiningUnitName" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea></div>
+          <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'PHYSICIAN_OR_DENTIST_WORKPLACE' | translate }}</label>
+          <div class="flex items-start gap-2 mt-4">
+            <input type="radio" class="mt-[6px]" [(ngModel)]="doctorOffice" value="privateHealthcare" />
+            <label class="text-[18px] text-[#464646]">{{ 'PRIVATE_HEALTHCARE' | translate }}</label>
+          </div>
+          <div class="flex items-start gap-2 mt-4">
+            <input type="radio" class="mt-[6px]" [(ngModel)]="doctorOffice" value="publicHealthcare" />
+            <label class="text-[18px] text-[#464646]">{{ 'PUBLIC_HEALTHCARE' | translate }}</label>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow border border-gray-200 p-4">
+        <div class="mb-2 font-semibold">{{ 'SIGNATURE_OF_THE_PERSON_WHO_TOOK' | translate }}</div>
+        <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'PLACE_AND_TIME_NAME_AND_REGISTRATION_NUMBER' | translate }}</label>
+          <textarea [(ngModel)]="examiningUnitName" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea></div>
+      </div>
+  </div>
+    
+  <div class="flex flex-row mt-6 gap-x-4 items-center justify-end">
+    <div>
+      <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]">
+        <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+      </div>
+    </div>
+    <div>
+      <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]"
+          (click)="onCloseSidebar()">
+        <div class="!text-[16px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
+      </div>
+    </div>
+  </div>
+</div>

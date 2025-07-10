@@ -1,0 +1,264 @@
+<div class="flex flex-col gap-6">
+    <div class="flex flex-col border-b-[1px] border-[#e1e1e1] gap-6 pb-6">
+        <label class="block text-[20px] flex flex-col font-semibold text-[#464646]">{{ 'FORM_ADDITIONAL_SETTINGS' | translate }}</label>
+        <div class="flex-1">
+            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'DELAYED_DISPLAY_TO_PATIENT' | translate }}</label>
+            <app-select [options]="delayedDisplayOptions" placeholder="{{ 'NO_DELAY' | translate }}" [(value)]="delayedDisplay"></app-select>
+        </div>
+        <div class="text-[16px] text-[#464646]">{{ 'MEDICAL_CERTIFICATE_A_IS_INTENDED' | translate }}</div>
+    </div>
+    <div class="flex flex-col border-b-[1px] border-[#e1e1e1] gap-4 pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">{{ 'PURPOSE_OF_CERTIFICATE' | translate }}</label>
+        <div class="flex flex-row gap-2  items-start">
+            <input type="checkbox"class="mt-[6px]" [(ngModel)]="sicknessAllowance" />
+            <label class="block text-[18px] text-[#464646]">{{ 'SICKNESS_ALLOWANCE' | translate }}</label>
+        </div>
+        <div class="flex flex-row gap-2  items-start">
+            <input type="checkbox"class="mt-[6px]" [(ngModel)]="partialSicknessAllowance" />
+            <label class="block text-[18px] text-[#464646]">{{ 'PARTIAL_SICKNESS_ALLOWANCE' | translate }}</label>
+        </div>
+        <div class="flex flex-row gap-2 items-start">
+            <input type="checkbox" class="mt-[6px]" [(ngModel)]="possibilityOfContinuingToWork" />
+            <label class="block text-[18px] text-[#464646]">{{ 'OCCUPATIONAL_HEALTH_STATEMENT_ON_ABILITY' | translate }}</label>
+        </div>
+        <div class="flex flex-row gap-2 items-start">
+            <input type="checkbox" class="mt-[6px]" [(ngModel)]="infectiousDiseaseAllowance" />
+            <label class="block text-[18px] text-[#464646]">{{ 'INFECTION_DISEASE_ALLOWANCE' | translate }}</label>
+        </div>
+        <div class="flex flex-row gap-2 items-start">
+            <input type="checkbox"  class="mt-[6px]" [(ngModel)]="surrenderAllowance" />
+            <label class="block text-[18px] text-[#464646]">{{ 'DONATION_ALLOWANCE' | translate }}</label>
+        </div>
+        <div class="flex flex-row gap-2 items-start">
+            <input type="checkbox" class="mt-[6px]" [(ngModel)]="other" />
+            <label class="block text-[18px] text-[#464646]">{{ 'OTHER_SPECIFY' | translate }}?</label>
+        </div>
+    </div>
+
+    <div class="flex flex-col border-b-[1px] border-[#e1e1e1] gap-6 pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">1 {{ 'PERSONAL_INFORMATION' | translate }}</label>
+        <div class="lg:flex grid grid-cols-1 lg:flex-row gap-4 items-center">
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
+              <app-input [disabled]="true" [value]="personalId"></app-input>
+            </div>
+            <div class="flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">{{ 'SURNAME_AND_GIVEN_NAMES' | translate }}</label>
+              <app-input [disabled]="true" [value]="name"></app-input>
+            </div>
+        </div>
+        
+        <div class="lg:flex grid grid-cols-1 lg:flex-row gap-4 items-center">
+            <div class="flex flex-col flex-1">
+                <label class="block mb-2 text-[18px] text-[#464646]">{{ 'CURRENT_JOB_ROLE' | translate }}</label>
+                <app-input [value]="currentJobTitle"></app-input>
+            </div>
+            <div class="flex flex-col flex-1">
+              <label class="block mb-2 text-[18px] text-[#464646]">{{ 'OCCUPATION' | translate }}</label>
+              <app-input [value]="profession"></app-input>
+            </div>
+        </div>
+
+        <div class="flex flex-col">
+            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PRIMARY_EMPLOYER' | translate }}</label>
+            <app-input [value]="mainEmployer"></app-input>
+        </div>
+    </div>
+
+    <div class="flex flex-col border-b-[1px] border-[#e1e1e1] gap-6 pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">2 {{ 'ILLNESSES' | translate }}</label>
+
+        <div class="flex-1">
+            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'MAIN_ILLNESS_INJURY' | translate }}</label>
+            <app-select [options]="mostSignificantDiseaseOptions" placeholder="{{ 'SELECT' | translate }}" [(value)]="mostSignificantDisease"></app-select>
+        </div>
+        <div class="flex flex-col gap-4">
+            <label class="block text-[18px] font-semibold text-[#464646]">{{ 'THE_CASE_INVOLVES' | translate }}</label>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="workAccident" />
+                <label class="block text-[18px] text-[#464646]">{{ 'WORK_ACCIDENT' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="trafficAccident" />
+                <label class="block text-[18px] text-[#464646]">{{ 'TRAFFIC_ACCIDENT' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="leisureAccident" />
+                <label class="block text-[18px] text-[#464646]">{{ 'LEISURE_ACCIDENT' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="otherAccident" />
+                <label class="block text-[18px] text-[#464646]">{{ 'OTHER_ACCIDENT' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="occupationalDisease" />
+                <label class="block text-[18px] text-[#464646]">{{ 'SUSPECTED_OCCUPATIONAL_DISEASE' | translate }}</label>
+            </div>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="organOrTissueDonation" />
+                <label class="block text-[18px] text-[#464646]">{{ 'ORGAN_OR_TISSUE_DONATION' | translate }}</label>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <label class="block text-[18px] font-semibold text-[#464646]">{{ 'THE_CASE_CONCERNS_AN_INFECTIOUS' | translate }}</label>
+            <div>
+                <label class="block text-[18px] mb-2 text-[#464646]">{{ 'ABSENC_FROM_WOWRK' | translate }}</label>
+                <div class="lg:flex grid grid-cols-1 lg:flex-row gap-2 items-center">
+                    <div class="flex-1">
+                        <app-input [disabled]="true" [value]="startAbsence"></app-input>
+                    </div>
+                    <div class="flex justify-center"><p>~</p></div>
+                    <div class="flex-1">
+                        <app-input [disabled]="true" [value]="endAbsence"></app-input>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <label class="block text-[18px] mb-2 text-[#464646]">{{ 'QUARANTINE' | translate }}</label>
+                <div class="lg:flex grid grid-cols-1 lg:flex-row gap-2 items-center">
+                    <div class="flex-1">
+                        <app-input [disabled]="true" [value]="startQuarantine"></app-input>
+                    </div>
+                    <div class="flex justify-center"><p>~</p></div>
+                    <div class="flex-1">
+                        <app-input [disabled]="true" [value]="endQuarantine"></app-input>
+                    </div>
+                </div>
+            </div>
+            <div >
+                <label class="block text-[18px] mb-2 text-[#464646]">{{ 'ISOLATION' | translate }}</label>
+                <div class="lg:flex grid grid-cols-1 lg:flex-row gap-2 items-center">
+                    <div class="flex-1">
+                        <app-input [disabled]="true" [value]="startIsolation"></app-input>
+                    </div>
+                    <div class="flex justify-center"><p>~</p></div>
+                    <div class="flex-1">
+                        <app-input [disabled]="true" [value]="endIsolation"></app-input>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col border-b-[1px] border-[#e1e1e1] gap-6 pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">3 {{ 'PERIOD_OF_INCAPACITY' | translate }}</label>
+        <div>
+            <label class="block text-[18px] mb-2 text-[#464646]">{{ 'I_CONSIDER_THE_EXAMINEE_UNABLE_TO_WORK' | translate }}</label>
+            <div class="lg:flex grid grid-cols-1 lg:flex-row gap-2 items-center">
+                <div class="flex-1 h-[42px]">
+                    <app-date-picker placeholder="" [(value)]="startDisability"></app-date-picker>
+                </div>
+                <div class="flex justify-center"><p>~</p></div>
+                <div class="flex-1 h-[42px]">
+                    <app-date-picker placeholder="" [(value)]="endDisability"></app-date-picker>
+                </div>
+            </div>
+        </div>
+        <div>
+            <label class="block text-[18px] mb-2 text-[#464646]">{{ 'DATE_WHE_THE_DOCTOR_DIAGNOSED' | translate }}</label>
+            <div class="h-[42px] flex-1">
+                <app-date-picker placeholder="" [(value)]="dateOnDoctorDiagnosedDisability"></app-date-picker>
+            </div>
+        </div>
+        <div>
+            <label class="block text-[18px] mb-2 text-[#464646]">{{ 'PART_TIME_WORK_40_60' | translate }}</label>
+            <app-input [value]="preventPartialSickLeave"></app-input>
+        </div>
+        <div class="text-[16px] text-[#464646] italic">{{ 'MEDICAL_STATEMENT_B_IS_REQIRED_ON_LATER' | translate }}.</div>
+    </div>
+
+    <div class="flex flex-col border-b-[1px] border-[#e1e1e1] gap-6 pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">4 {{ 'REHABILITATION_NEEDS' | translate }}</label>
+        <div class="text-[16px] text-[#464646] italic">{{ 'ADRESS_THE_NEED_FOR_REHABILITAION' | translate }}</div>
+        <div>
+            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'REHABILITATION_NEEDS' | translate }}</label>
+            <app-select [options]="rehabilitationNeedOptions" placeholder="{{ 'NO_NEED' | translate }}" [(value)]="rehabilitationNeed"></app-select>
+        </div>
+        <div class="flex flex-col gap-4">
+            <label class="block text-[18px] text-[#464646]">{{ 'RECOMMENDED' | translate }}</label>
+            <div class="flex flex-col gap-4">
+                <div class="flex flex-row gap-2 items-start">
+                    <input type="checkbox" class="mt-[6px]" [(ngModel)]="rehabilitationAssessment" />
+                    <label class="block text-[18px] text-[#464646]">{{ 'FOR_REHABILITATION_NEEDS_ASSESSMENT' | translate }}</label>
+                </div>
+                <div class="flex flex-row gap-2 items-start">
+                    <input type="checkbox" class="mt-[6px]" [(ngModel)]="legalRehabilitation" />
+                    <label class="block text-[18px] text-[#464646]">{{ 'FOR_MEDICAL_REHABILITATION' | translate }}</label>
+                </div>
+                <div class="flex flex-row gap-2 items-start">
+                    <input type="checkbox" class="mt-[6px]" [(ngModel)]="vocationalRehabilitation" />
+                    <label class="block text-[18px] text-[#464646]">{{ 'FOR_VOCATIONAL_REHABILITATION' | translate }}</label>
+                </div>
+            </div>
+        </div>
+        <div class="text-[16px] text-[#464646] italic">{{ 'WHEN_RECOMMENDING_MEDICAL_OR_VOCATIONAL_REHABILITATION' | translate }}.</div>
+    </div>
+
+    <div class="flex flex-col border-b-[1px] border-[#e1e1e1] gap-6 pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">6 {{ 'ADDITIONAL_INFORMATION' | translate }}</label>
+        <div>
+            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'ADDITIONAL_INFORMATION' | translate }}</label>
+            <app-input [value]="moreInformation"></app-input>
+        </div>
+    </div>
+
+    <div class="flex flex-col border-b-[1px] border-[#e1e1e1] gap-6 pb-6">
+        <label class="block text-[20px] font-semibold text-[#464646]">7 {{ 'SIGNATURE' | translate }}</label>
+        <label class="block text-[18px] text-[#464646]">{{ 'I_HEREBY_CERTIFY_THE_ABOVE_TRUTHFULLY_AND_CONSCIENTIOUSLY' | translate }}</label>
+        <div class="flex flex-col gap-4">
+            <div class=" grid grid-cols-1 lg:flex lg:flex-row gap-4 items-center">
+                <div class="flex-1">
+                  <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PLACE' | translate }}</label>
+                  <app-input [value]="place"></app-input>
+                </div>
+                <div class="flex-1">
+                  <label class="block mb-2 text-[18px] text-[#464646]">{{ 'DATE' | translate }}</label>
+                  <app-input [disabled]="true" [value]="time"></app-input>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4 items-center">
+                <div class="flex flex-col flex-1">
+                    <label class="block mb-2 text-[18px] text-[#464646]">{{ 'NAME_OF_SIGNER' | translate }}</label>
+                    <app-input [disabled]="true" [value]="nameOfSignatory"></app-input>
+                </div>
+                <div class="flex flex-col flex-1">
+                  <label class="block mb-2 text-[18px] text-[#464646]">{{ 'IDENTIFICATION_CODE' | translate }}</label>
+                  <app-input [disabled]="true" [value]="isolationId"></app-input>
+                </div>
+            </div>
+    
+            <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4 items-center">
+                <div class="flex flex-col flex-1">
+                    <label class="block mb-2 text-[18px] text-[#464646]">{{ 'SPECIALTY' | translate }}</label>
+                    <app-input [disabled]="true" [value]="specialty"></app-input>
+                </div>
+                <div class="flex flex-col flex-1">
+                  <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PHONE_NUMBER' | translate }}</label>
+                  <app-input [value]="telephoneNumber"></app-input>
+                </div>
+            </div>
+    
+            <div>
+                <label class="block mb-2 text-[18px] text-[#464646]">{{ 'WORKPLACE' | translate }}</label>
+                <app-input [disabled]="true" [value]="placeOfBusiness" placeholder=""></app-input>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="flex flex-row gap-x-4 items-center justify-end">
+        <div>
+            <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]">
+                <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+            </div>
+        </div>
+        <div>
+            <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]"
+                (click)="onCloseSidebar()">
+                <div class="!text-[16px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
+            </div>
+        </div>
+    </div>
+</div>
