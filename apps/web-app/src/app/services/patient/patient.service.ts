@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { dummyPatients, dummyPatientBriefs, dummyPatientReviews, dummyPatientAppointments } from '../../utils/dummy';
 
 export interface Patient {
   id: number;
@@ -74,6 +75,7 @@ export interface PatientDto {
 
 export interface PatientAppointment {
   id: number;
+  patientId: string;
   doctorName: string;
   doctorDepartment: string;
   eventType: string;
@@ -98,50 +100,93 @@ export class PatientService {
   constructor(private http: HttpClient) {}
 
   getPatients(searchTerm?: string, sortBy?: string, desc?: boolean): Observable<Patient[]> {
-    console.log('getPatients', searchTerm, sortBy, desc);
-    let params = new HttpParams();
-    
+    // Return dummy data for now
+    let patients = dummyPatients;
     if (searchTerm) {
-      params = params.set('searchTerm', searchTerm);
+      patients = patients.filter(p =>
+        p.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        p.patientId.toLowerCase().includes(searchTerm.toLowerCase())
+      );
     }
-    
-    if (sortBy) {
-      params = params.set('sortBy', sortBy);
-      if (desc) {
-        params = params.set('desc', 'true');
-      }
-    }
-
-    return this.http.get<ApiResponse<Patient[]>>(`${this.apiUrl}/list-with-visits`, { params }).pipe(
-      map(response => response.data || [])
-    );
+    // Optionally add sorting here if needed
+    return new Observable(observer => {
+      observer.next(patients);
+      observer.complete();
+    });
   }
+
+  // getPatients(searchTerm?: string, sortBy?: string, desc?: boolean): Observable<Patient[]> {
+  //   console.log('getPatients', searchTerm, sortBy, desc);
+  //   let params = new HttpParams();
+    
+  //   if (searchTerm) {
+  //     params = params.set('searchTerm', searchTerm);
+  //   }
+    
+  //   if (sortBy) {
+  //     params = params.set('sortBy', sortBy);
+  //     if (desc) {
+  //       params = params.set('desc', 'true');
+  //     }
+  //   }
+
+  //   return this.http.get<ApiResponse<Patient[]>>(`${this.apiUrl}/list-with-visits`, { params }).pipe(
+  //     map(response => response.data || [])
+  //   );
+  // }
 
   getPatientDetails(patientId: string): Observable<PatientDetails> {
     return this.http.get<PatientDetails>(`${this.apiUrl}/by-patient-id/${patientId}`);
   }
 
-  getPatientBrief(patientId: string): Observable<PatientBrief> {
-    return this.http.get<ApiResponse<PatientBrief>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
-      map(response => response.data)
-    );
+  // getPatientBrief(patientId: string): Observable<PatientBrief> {
+  //   return this.http.get<ApiResponse<PatientBrief>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
+  //     map(response => response.data)
+  //   );
+  // }
+  getPatientBrief(patientId: string): Observable<PatientBrief | undefined> {
+    const brief = dummyPatientBriefs.find(p => p.patientId === patientId);
+    return new Observable(observer => {
+      observer.next(brief);
+      observer.complete();
+    });
   }
 
-  getPatientReview(patientId: string): Observable<PatientDto> {
-    return this.http.get<ApiResponse<PatientDto>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
-      map(response => response.data)
-    );
+  // getPatientReview(patientId: string): Observable<PatientDto> {
+  //   return this.http.get<ApiResponse<PatientDto>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
+  //     map(response => response.data)
+  //   );
+  // }
+
+  getPatientReview(patientId: string): Observable<PatientDto | undefined> {
+    const review = dummyPatientReviews.find(p => p.patientId === patientId);
+    return new Observable(observer => {
+      observer.next(review);
+      observer.complete();
+    });
   }
+
+  // getPatientAppointments(patientId: string): Observable<PatientAppointment[]> {
+  //   return this.http.get<ApiResponse<Patient>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
+  //     switchMap(response => {
+  //       if (!response.data) {
+  //         throw new Error('Patient not found');
+  //       }
+  //       return this.http.get<ApiResponse<PatientAppointment[]>>(`${environment.apiBaseUrl}/appointment/patient/${response.data.id}`);
+  //     }),
+  //     map(response => response.data)
+  //   );
+  // }
 
   getPatientAppointments(patientId: string): Observable<PatientAppointment[]> {
-    return this.http.get<ApiResponse<Patient>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
-      switchMap(response => {
-        if (!response.data) {
-          throw new Error('Patient not found');
-        }
-        return this.http.get<ApiResponse<PatientAppointment[]>>(`${environment.apiBaseUrl}/appointment/patient/${response.data.id}`);
-      }),
-      map(response => response.data)
-    );
+    // For demo, assign appointments by patientId: odd id gets first, even id gets second
+    let appointments: any[] = [];
+    
+    appointments = dummyPatientAppointments.filter(a => a.patientId === patientId);
+
+    return new Observable(observer => {
+      observer.next(appointments);
+      observer.complete();
+    });
   }
 } 

@@ -280,7 +280,8 @@ export class PatientReviewComponent implements OnInit {
 
   ngOnInit(): void {
     this.patientId = this.route.snapshot.paramMap.get('patientId');
-    this.eventId = this.route.snapshot.paramMap.get('eventId');
+    // this.eventId = this.route.snapshot.paramMap.get('eventId');
+    this.eventId = '123';
     if (this.patientId) {
       this.loadPatientData();
     } else {
@@ -359,8 +360,6 @@ export class PatientReviewComponent implements OnInit {
 
     this.isLoading = true;
     this.error = null;
-    this.loadAppointments();
-    this.isLoading = false;
     
     this.patientService.getPatientReview(this.patientId!).subscribe({
       next: (data) => {

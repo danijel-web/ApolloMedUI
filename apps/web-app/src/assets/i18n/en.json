@@ -567,6 +567,7 @@
     "NO_NEED": "No need",
     "SELECT": "Select",
     "SEARCH_EXAMINATON": "Search examination...",
+    "PATIENT_BASIC_INFORMATION": "Patient basic information",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"
