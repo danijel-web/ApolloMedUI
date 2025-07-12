@@ -568,6 +568,8 @@
     "SELECT": "Select",
     "SEARCH_EXAMINATON": "Search examination...",
     "PATIENT_BASIC_INFORMATION": "Patient basic information",
+    "PRE_MESSAGE": "Pre-message",
+    "PRE_MESSAGE_DESCRIPTION": "Hello doctor, thank you for accepting the appointment. I need help with new symptoms I started experiencing last week.",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

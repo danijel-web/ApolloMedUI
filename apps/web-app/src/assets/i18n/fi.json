@@ -568,6 +568,8 @@
     "SELECT": "valita",
     "SEARCH_EXAMINATON": "Hae tutkimus...",
     "PATIENT_BASIC_INFORMATION": "Potilaan perusasiat",
+    "PRE_MESSAGE": "Ennakkoviesti",
+    "PRE_MESSAGE_DESCRIPTION": "Hei tohtori, kiitos, että hyväksyitte tapaamisen. Tarvitsen apua uusien oireideni kanssa, joita aloin kokea viime viikolla.",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

@@ -23,6 +23,10 @@
           <app-diagnosis-info [label]="'LANGUAGE' | translate" [value]="patient.language"></app-diagnosis-info>
         </div>
       </mat-card>
+      <mat-card class="!rounded-lg !bg-[#E2E5E9] !border-[#D5D7DA] !border-[1px] !rounded-lg !shadow-none p-6 flex flex-col gap-4">
+        <div class="flex text-[16px] text-[#414651] font-bold">{{ 'PRE_MESSAGE' | translate }}</div>
+        <div class="text-[18px] text-[##414651]">{{ 'PRE_MESSAGE_DESCRIPTION' | translate }}</div>
+      </mat-card>
       <mat-card class="!rounded-lg !bg-[#E2E5E9] !border-[#D5D7DA] !border-[1px] !rounded-lg !shadow-none p-6">
         <div class="absolute right-2 top-2 cursor-pointer text-[#465261]" (click)="viewPatientProfile()">
           <mat-icon>open_in_new</mat-icon>
