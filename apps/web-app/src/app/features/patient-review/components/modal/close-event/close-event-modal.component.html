@@ -77,8 +77,8 @@
                         </table>
                         <!-- Card layout for small screens -->
                         <div class="flex flex-col gap-4 lg:hidden">
-                            <div class="bg-white rounded-lg shadow border border-[#DFDFDF] p-4">
-                                <div class="flex flex-wrap gap-2 text-[15px] text-[#464646] mb-2">
+                            <div class="bg-white shadow p-4">
+                                <div class="flex flex-wrap gap-2 text-[15px] text-[#464646] mb-2 flex-col gap-2">
                                     <span><b>{{ 'NAME' | translate }}:</b> {{ data.patientName }}</span>
                                     <span><b>{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}:</b> {{ data.patientPersonalIdentificationCode }}</span>
                                     <span><b>{{ 'IDENTIFICATION_METHOD' | translate }}:</b> {{ data.patientIdentificationMethod }}</span>
@@ -125,8 +125,8 @@
                         </table>
                         <!-- Card layout for small screens -->
                         <div class="flex flex-col gap-4 lg:hidden">
-                            <div class="bg-white rounded-lg shadow border border-[#DFDFDF] p-4">
-                                <div class="flex flex-wrap gap-2 text-[15px] text-[#464646] mb-2">
+                            <div class="bg-white shadow p-4">
+                                <div class="flex flex-wrap gap-2 text-[15px] text-[#464646] mb-2 flex-col gap-2">
                                     <span><b>{{ 'REASON_FOR_TREATMENT' | translate }}:</b> {{ data.patientReasonForTreatment }}</span>
                                     <span><b>{{ 'ACTIVE_INGREDIENT' | translate }}:</b> {{ data.patientActiveIngredient }}</span>
                                     <span><b>{{ 'PURPOSE_OF_MEDICATION' | translate }}:</b> {{ data.patientPurposeOfMedication }}</span>
@@ -177,8 +177,8 @@
                         </table>
                         <!-- Card layout for small screens -->
                         <div class="flex flex-col gap-4 lg:hidden">
-                            <div class="bg-white rounded-lg shadow border border-[#DFDFDF] p-4">
-                                <div class="flex flex-wrap gap-2 text-[15px] text-[#464646] mb-2">
+                            <div class="bg-white shadow p-4">
+                                <div class="flex flex-wrap gap-2 text-[15px] text-[#464646] mb-2 flex-col gap-2">
                                     <span><b>{{ 'PACKAGE_SIZE' | translate }}:</b> {{ data.packageSize }}</span>
                                     <span><b>{{ 'NUMBER_OF_PACKAGES' | translate }}:</b> {{ data.numberOfPackages }}</span>
                                     <span><b>{{ 'MEDICATION_START_DATE' | translate }}:</b> {{ data.medicationStartDate }}</span>
@@ -197,13 +197,13 @@
                         <table class="min-w-full divide-y divide-[#DFDFDF] !rounded-[12px] hidden lg:table">
                             <tbody>
                                 <tr class="text-[#464646] border-b-[1px] border-[#DFDFDF]">
-                                    <td class="modal-td py-3 px-6 text-[#464646] align-top flex flex-col gap-[6px]">
-                                        <div class="text-[14px] font-semibold">{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</div>
+                                    <td class=" py-3 px-6 text-[#464646] align-top flex flex-col gap-[6px]">
+                                        <div class="text-[14px] font-semibold flex-1">{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</div>
                                         <div class="text-[18px]">{{ data.restrictionsAndScecialMarkings }}</div>
                                     </td>
                                 </tr>
                                 <tr class="text-[#464646] ">
-                                    <td class="modal-td py-3 px-6 text-[18px] align-top">
+                                    <td class=" py-3 px-6 text-[18px] align-top">
                                         <div class="text-[14px] font-semibold">{{ 'MESSAGE_TO_PHARMACY' | translate }}:</div>
                                         <div class="text-[18px]">{{ data.messageToPharmacy }}</div>
                                     </td>
@@ -212,8 +212,8 @@
                         </table>
                         <!-- Card layout for small screens -->
                         <div class="flex flex-col gap-4 lg:hidden">
-                            <div class="bg-white rounded-lg shadow border border-[#DFDFDF] p-4">
-                                <div class="flex flex-wrap gap-2 text-[15px] text-[#464646] mb-2">
+                            <div class="bg-white rounded-b-lg shadow border border-[#DFDFDF] p-4">
+                                <div class="flex flex-wrap gap-2 text-[15px] text-[#464646] mb-2 w-full flex-col gap-2">
                                     <span><b>{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</b> {{ data.restrictionsAndScecialMarkings }}</span>
                                     <span><b>{{ 'MESSAGE_TO_PHARMACY' | translate }}:</b> {{ data.messageToPharmacy }}</span>
                                 </div>
