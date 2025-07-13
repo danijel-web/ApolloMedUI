@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 export interface Shortcut {
@@ -8,6 +8,12 @@ export interface Shortcut {
   name?: string | null;
   icon: string;
   screenUrl: string;
+}
+
+export interface ApiResponse<T> {
+  data: T;
+  message: string;
+  success: boolean;
 }
 
 @Injectable({
@@ -19,10 +25,20 @@ export class ShortcutManagementService {
   constructor(private http: HttpClient) {}
 
 addNewShortcut(shortcut: Shortcut): Observable<any> {
-  return this.http.post(`${this.apiUrl}/addnewshortcut`, shortcut);
+  console.log('ShortcutManagementService.addNewShortcut called with:', shortcut);
+  return this.http.post(`${this.apiUrl}/add`, shortcut);
 }
 
   getAllShortcuts(): Observable<Shortcut[]> {
-    return this.http.get<Shortcut[]>(`${this.apiUrl}/getallshortcuts`);
+    return this.http.get<ApiResponse<Shortcut[]>>(`${this.apiUrl}/list`).pipe(
+      map(response => {
+        console.log('API Response:', response);
+        return response.data || [];
+      })
+    );
+  }
+
+  updateShortcut(shortcut: Shortcut): Observable<any> {
+    return this.http.put(`${this.apiUrl}/update`, shortcut);
   }
 }

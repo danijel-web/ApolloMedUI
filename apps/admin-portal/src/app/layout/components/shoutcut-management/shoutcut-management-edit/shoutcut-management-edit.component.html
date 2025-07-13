@@ -1,0 +1,38 @@
+<div class="edit-shortcut-dialog">
+  <h2 mat-dialog-title>Edit Shortcut</h2>
+  
+  <mat-dialog-content>
+    <div class="form-container">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Shortcut Name</mat-label>
+        <input matInput [(ngModel)]="shortcut.name" placeholder="Enter shortcut name" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Screen URL</mat-label>
+        <input matInput [(ngModel)]="shortcut.screenUrl" placeholder="Enter screen URL" required>
+      </mat-form-field>
+
+      <div class="icon-selection">
+        <label class="icon-label">Select Icon:</label>
+        <div class="icon-grid">
+          <div 
+            *ngFor="let icon of availableIcons" 
+            class="icon-item"
+            [class.selected]="shortcut.icon === icon"
+            (click)="selectIcon(icon)"
+            [title]="icon">
+            <mat-icon>{{ icon }}</mat-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSave()" [disabled]="!shortcut.name || !shortcut.screenUrl">
+      Save
+    </button>
+  </mat-dialog-actions>
+</div> 
