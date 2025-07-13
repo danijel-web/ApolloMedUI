@@ -1,14 +1,13 @@
 import { Component, Output, EventEmitter } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { AppSelectComponent } from '../app-select/app-select.component';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-medical-certificate-c',
   standalone: true,
-  imports: [CommonModule, FormsModule, AppSelectComponent, AppInputComponent, TranslateModule],
+  imports: [CommonModule, FormsModule, AppInputComponent, TranslateModule],
   templateUrl: './medical-certificate-c.component.html',
   styleUrls: ['./medical-certificate-c.component.css']
 })

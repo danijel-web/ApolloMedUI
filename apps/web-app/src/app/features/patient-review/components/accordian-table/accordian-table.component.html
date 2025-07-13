@@ -65,7 +65,7 @@
 					</div>
 				</td>
 			</tr>
-			<tr *ngIf="expandedIndexes.includes(i)" class="border-r border-b border-l border-[#dfdfdf]">
+			<tr *ngIf="expandedIndexes.includes(i)">
 				<td colspan="5">
 					<ng-container [ngSwitch]="row.eventType">
 						<app-visit-note *ngSwitchCase="'1'" [row]="row"></app-visit-note>
