@@ -1,24 +1,20 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-
-export interface AccordianTableRow {
-  doctor: string;
-  eventType: string;
-  doctorDepartment: string;
-  appointmentDateTime: string;
-  note?: string;
-}
+import { TranslateModule } from '@ngx-translate/core';
+import { VisitNoteComponent } from './components/visit-note/visit-note.component';
+import { ImageComponent } from './components/image/image.component';
+import { LaboratoryComponent } from './components/laboratory/laboratory.component';
 
 @Component({
   selector: 'app-accordian-table',
   standalone: true,
-  imports: [CommonModule, MatIconModule],
+  imports: [CommonModule, MatIconModule, TranslateModule, VisitNoteComponent, ImageComponent, LaboratoryComponent],
   templateUrl: './accordian-table.component.html',
   styleUrls: ['./accordian-table.component.css']
 })
 export class AccordianTableComponent {
-  @Input() data: AccordianTableRow[] = [];
+  @Input() data: any[] = [];
   @Input() expandedIndexes: number[] = [];
   @Output() expandedIndexesChange = new EventEmitter<number[]>();
   sortDirection: 'asc' | 'desc' = 'asc';
@@ -26,7 +22,7 @@ export class AccordianTableComponent {
     // console.log("tableData", this.data);
   }
 
-  get sortedData(): AccordianTableRow[] {
+  get sortedData(): any[] {
     return [...this.data].sort((a, b) => {
       const dateA = new Date(a.appointmentDateTime).getTime();
       const dateB = new Date(b.appointmentDateTime).getTime();

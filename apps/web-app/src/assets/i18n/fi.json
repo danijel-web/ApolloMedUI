@@ -595,6 +595,20 @@
     "RADIOLOGY": "Radiologia",
     "MEDICAL_GENETICS": "Perinnöllisyyslääketiede",
     "FORENSIC_MEDICINE": "Oikeuslääketiede",
+    "REFERRING_DOCTOR": "Lähettävä lääkäri",
+    "DEPARTMENT": "Osasto",
+    "STATEMENT": "Lausunto",
+    "RADIOLOGIST": "Radiologi",
+    "LINK_TO_IMAGES": "Kuvien linkki",
+    "IMAGE_NAME": "Kuvan nimi",
+    "OPEN_IMAGE_IN_A_NEW_TAB": "Avaa kuva uudessa välilehdessä",
+    "DOWNLOAD_IMAGE": "Lataa kuva",
+    "TEST": "Testi",
+    "RESULT": "Rulos",
+    "REFERENCE_VALUE": "Viitearvo",
+    "UNIT": "Yksikkö",
+    "ASSESSMENT_AND_PLAN": "Arvio ja suunnitelma",
+
 
 
     "ADD_DIAGNOSIS": "Add Diagnosis",

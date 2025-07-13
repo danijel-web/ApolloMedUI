@@ -208,7 +208,7 @@ export class PatientReviewComponent implements OnInit {
       return [];
     }
 
-    let filteredAppointments = this.appointments;
+    let filteredAppointments = this.appointments
 
     // Filter by search term
     if (this.searchTerm) {
@@ -255,13 +255,14 @@ export class PatientReviewComponent implements OnInit {
       }
     }
 
-    return filteredAppointments.map(appointment => ({
-      doctor: appointment.doctorName || '',
-      eventType: appointment.eventType || '',
-      doctorDepartment: appointment.doctorDepartment || '',
-      appointmentDateTime: appointment.appointmentDateTime ? new Date(appointment.appointmentDateTime).toISOString().split('T')[0] : '',
-      note: appointment.note || ''
-    }));
+    // return filteredAppointments.map(appointment => ({
+    //   doctor: appointment.doctorName || '',
+    //   eventType: appointment.eventType || '',
+    //   doctorDepartment: appointment.doctorDepartment || '',
+    //   appointmentDateTime: appointment.appointmentDateTime ? new Date(appointment.appointmentDateTime).toISOString().split('T')[0] : '',
+    //   note: appointment.note || ''
+    // }));
+    return filteredAppointments;
   }
 
   dateOptions = [

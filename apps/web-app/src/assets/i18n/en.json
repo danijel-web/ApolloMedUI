@@ -595,8 +595,22 @@
     "RADIOLOGY": "Radiology",
     "MEDICAL_GENETICS": "Medical genetics",
     "FORENSIC_MEDICINE": "Forensic medicine",
-
+    "REFERRING_DOCTOR": "Referring doctor",
+    "DEPARTMENT": "Department",
+    "STATEMENT": "Statement",
+    "RADIOLOGIST": "Radiologist",
+    "LINK_TO_IMAGES": "Link to images",
+    "IMAGE_NAME": "Image name",
+    "OPEN_IMAGE_IN_A_NEW_TAB": "Open image in a new tab",
+    "DOWNLOAD_IMAGE": "Download image",
+    "TEST": "Test",
+    "RESULT": "Result",
+    "REFERENCE_VALUE": "Reference value",
+    "UNIT": "Unit",
+    "ASSESSMENT_AND_PLAN": "Assessment and Plan",
     
+
+
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"
 }

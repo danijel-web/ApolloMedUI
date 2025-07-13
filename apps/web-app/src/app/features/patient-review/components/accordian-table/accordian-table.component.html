@@ -2,18 +2,18 @@
 	<thead class="">
 		<tr class="bg-white text-left text-[15px] text-[#111320] h-5">
 			<th class="pl-2">
-				<p>Lähettävä lääkäri</p>
+				<p>{{ 'REFERRING_DOCTOR' | translate }}</p>
 			</th>
 			<th class="pl-2 hidden md:table-cell">
-				<p>Tapahtuman tyyppi</p>
+				<p>{{ 'EVENT_TYPE' | translate }}</p>
 			</th>
 			<th class="pl-2 hidden lg:table-cell">
-				<p>Osasto</p>
+				<p>{{ 'DEPARTMENT' | translate }}</p>
 			</th>
 			<th class=" cursor-pointer select-none pl-2" (click)="toggleSort()">
 				<div class="flex items-center gap-1">
 					<span class="flex items-center gap-1">
-						Viimeinen käynti
+						{{ 'LAST_VISIT' | translate }}
 					</span>
 					<mat-icon class="text-base align-middle !text-[15px] !mt-2">{{ sortDirection === 'asc' ?
 						'arrow_downward' : 'arrow_upward' }}</mat-icon>
@@ -30,13 +30,15 @@
 					<div
 						class="lg:px-3 md:px-2 px-1 py-4 border-l-[1px] border-b-[1px] border-t-[1px] border-[#DFDFDF] rounded-tl-lg"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : 'rounded-bl-lg'">
-						<p class="w-full pr-1 truncate border-r-[1px] border-[#DFDFDF] min-h-6">{{ row.doctor }}</p>
+						<p class="w-full pr-1 truncate border-r-[1px] border-[#DFDFDF] min-h-6">{{ row.doctorName }}</p>
 					</div>
 				</td>
 				<td class="hidden md:table-cell">
 					<div class="lg:px-3 md:px-2 px-1 py-4 border-b-[1px] border-t-[1px] border-[#DFDFDF]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : ''">
-						<p class="w-full pr-1 truncate border-r-[1px] border-[#DFDFDF] min-h-6">{{ row.eventType }}</p>
+						<p class="w-full pr-1 truncate border-r-[1px] border-[#DFDFDF] min-h-6">
+							{{ (row.eventType === '1' ? 'VISIT_NOTE' : row.eventType === '2' ? 'IMAGING' : 'LABORATORY_REFERRAL') | translate }}
+						</p>
 					</div>
 				</td>
 				<td class="hidden lg:table-cell">
@@ -48,7 +50,7 @@
 				<td>
 					<div class="lg:px-3 md:px-2 px-1 py-4 border-b-[1px] border-t-[1px] border-[#DFDFDF]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : ''">
-						<p class="w-full pr-1 truncate min-h-6">{{ row.appointmentDateTime }}</p>
+						<p class="w-full pr-1 truncate min-h-6">{{ row.appointmentDateTime.split('T')[0] }}</p>
 					</div>
 				</td>
 				<td>
@@ -63,54 +65,13 @@
 					</div>
 				</td>
 			</tr>
-			<tr *ngIf="expandedIndexes.includes(i)" class="bg-gray-50">
+			<tr *ngIf="expandedIndexes.includes(i)" class="border-r border-b border-l border-[#dfdfdf]">
 				<td colspan="5">
-					<div class="p-8 rounded-b-lg border-b-[1px] border-r-[1px] border-l-[1px] border-[#DFDFDF] bg-white">
-						{{ row.note }}
-						<div class="py-4">
-							<div class="font-semibold text-[16px] mb-1">Käynnin yhteenveto:</div>
-							<div>
-								Potilas saapui sairaalaan valittaen toistuvaa päänsärkyä, huimausta ja toispuoleista puutumista.
-								Neurologiset tutkimukset osoittavat migreenin ja aivoverenkierron häiriön mahdollisuuden.
-							</div>
-						</div>
-						<hr class="border-[#E2E5E9]">
-
-						<!-- Diagnoosi -->
-						<div class="py-4">
-							<div class="font-semibold text-[16px] mb-1">Diagnoosi:</div>
-							<div>
-								G43.1 – Migreeni auralla<br>
-								I67.9 – Aivoverisuonien toimintahäiriö, tarkemmin määrittelemätön
-							</div>
-						</div>
-						<hr class="border-[#E2E5E9]">
-
-						<!-- Arvio ja Suunnitelma -->
-						<div class="py-4">
-							<div class="font-semibold text-[16px] mb-1">Arvio ja Suunnitelma</div>
-							<ol class="list-decimal ml-5">
-								<li>Aloitetaan estolääkitys:
-									<ul class="list-disc ml-5">
-										<li>Propranololi (Inderal) 20 mg x2 päivässä</li>
-									</ul>
-								</li>
-								<li>Magneettikuvaus ja neurologin jatkokonsultaatio.</li>
-								<li>Fysioterapian aloittaminen huimauksen ja tasapainon hallintaan.</li>
-								<li>Seuranta 3 viikon kuluttua.</li>
-							</ol>
-						</div>
-						<hr class="border-[#E2E5E9]">
-
-						<!-- Lisähuomiot -->
-						<div class="py-4">
-							<div class="font-semibold text-[16px] mb-1">Lisähuomiot:</div>
-							<div>
-								Potilaalle kerrottiin migreenin hallinnasta ja huimauksen oireiden lievityksestä. Ohjeistettiin
-								välttämään laukaisevia tekijöitä.
-							</div>
-						</div>
-					</div>
+					<ng-container [ngSwitch]="row.eventType">
+						<app-visit-note *ngSwitchCase="'1'" [row]="row"></app-visit-note>
+						<app-image *ngSwitchCase="'2'" [row]="row"></app-image>
+						<app-laboratory *ngSwitchCase="'3'" [row]="row"></app-laboratory>
+					</ng-container>
 				</td>
 			</tr>
 		</ng-container>

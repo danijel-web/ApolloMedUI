@@ -231,109 +231,162 @@ export const dummyPatientReviews: import('../services/patient/patient.service').
   }
 ];
 
-export const dummyPatientAppointments: import('../services/patient/patient.service').PatientAppointment[] = [
+export const dummyPatientAppointments: any[] = [
   {
     id: 1,
     patientId: '1234567890',
     doctorName: 'Dr. Alice Smith',
-    doctorDepartment: 'Cardiology',
-    eventType: 'Consultation',
-    visitReason: 'Routine checkup',
-    status: 'Completed',
+    doctorDepartment: 'Kardiologia (KAR)',
+    eventType: '1',
     appointmentDateTime: '2023-01-10T09:00:00Z',
-    note: 'Patient in good health.',
-    createdAt: '2023-01-01T08:00:00Z',
-    updatedAt: '2023-01-10T10:00:00Z'
+    visitSummary: 'The patient arrived at the hospital complaining of chest pain, shortness of breath, and fatigue. Examinations indicate a suspected heart attack.',
+    diagnosis: 'I21.4 – Acute subendocardial myocardial infarction',
+    assessmentPlan: ['Start medication', 'Cardiological follwo-up in 2 weeks', 'Reconnend lifestyle changes'],
+    additionalNotes: 'The patient was informed about the risks of a heart attack and the importance of medication. If needed, the patient can call the nurse’s number provided during the visit.'
   },
   {
     id: 2,
     patientId: '1234567890',
-    doctorName: 'Dr. Alice Smith',
-    doctorDepartment: 'Cardiology',
-    eventType: 'Consultation',
-    visitReason: 'Routine checkup',
-    status: 'Completed',
+    doctorName: 'Dr. Marja Lahtinen',
+    doctorDepartment: 'Neurologia (NEU)',
+    eventType: '2',
     appointmentDateTime: '2023-01-10T09:00:00Z',
-    note: 'Patient in good health.',
-    createdAt: '2023-01-01T08:00:00Z',
-    updatedAt: '2023-01-10T10:00:00Z'
+    referral: {
+      date: '10.12.2024',
+      examination: 'Head CT',
+      priority: 'Urgent'
+    },
+    statement: {
+      radiologist: 'Dr. Anna Korhonen',
+      date: '12.12.2024',
+      summary: 'Extensive ischemic damage in the right hemisphere.'
+    },
+    imageName: 'Head CT',
   },
   {
     id: 3,
     patientId: '1234567890',
-    doctorName: 'Dr. Alice Smith',
-    doctorDepartment: 'Cardiology',
-    eventType: 'Consultation',
-    visitReason: 'Routine checkup',
-    status: 'Completed',
+    doctorName: 'Dr. Sari Nieminen',
+    doctorDepartment: 'Radiologia (RAD)',
+    eventType: '3',
     appointmentDateTime: '2023-01-10T09:00:00Z',
-    note: 'Patient in good health.',
-    createdAt: '2023-01-01T08:00:00Z',
-    updatedAt: '2023-01-10T10:00:00Z'
+    testResults: [
+      {
+        test: 'White blood cells',
+        date: '07/20/2024',
+        result: '5.34',
+        referenceValue: '4-9',
+        unit: 'x10^9/L',
+        percent: 80
+      },
+      {
+        test: 'Red blood cells',
+        date: '07/20/2024',
+        result: '4.82',
+        referenceValue: '4-5',
+        unit: 'x10^12/L',
+        percent: 50
+      },
+      {
+        test: 'Platelets',
+        date: '07/20/2024',
+        result: '202',
+        referenceValue: '180-360',
+        unit: 'x10^9/L',
+        percent: 30
+      }
+    ]
   },
   {
     id: 4,
     patientId: '1234567890',
-    doctorName: 'Dr. Alice Smith',
-    doctorDepartment: 'Cardiology',
-    eventType: 'Consultation',
-    visitReason: 'Routine checkup',
-    status: 'Completed',
+    doctorName: 'Dr. Pella Salonen',
+    doctorDepartment: 'Kirurgia (KIR)',
+    eventType: '1',
     appointmentDateTime: '2023-01-10T09:00:00Z',
-    note: 'Patient in good health.',
-    createdAt: '2023-01-01T08:00:00Z',
-    updatedAt: '2023-01-10T10:00:00Z'
+    visitSummary: 'The patient arrived at the hospital complaining of recurrent headaches, dizziness, and unilateral numbness. Neurological examinations indicate the possibility of migraine and cerebrovascular disorder.',
+    diagnosis: 'G43.1 – Migraine with aura',
+    assessmentPlan: ['Start preventive medication', 'MRI and neurologist follow-up consultation', 'Initiate physiotherapy for dizziness and balance control.'],
+    additionalNotes: 'The patient was informed about migraine management and relief of dizziness symptoms. Instructions were given to avoid triggering factors.'
+  
   },
   {
     id: 5,
     patientId: '9876543210',
-    doctorName: 'Dr. Bob Lee',
-    doctorDepartment: 'Pulmonology',
-    eventType: 'Follow-up',
-    visitReason: 'Asthma management',
-    status: 'Scheduled',
+    doctorName: 'Dr. Helena Virtanen',
+    doctorDepartment: 'Kardiologia (KAR)',
+    eventType: '1',
     appointmentDateTime: '2023-02-15T14:30:00Z',
-    note: 'Discuss medication adjustment.',
-    createdAt: '2023-02-01T09:00:00Z',
-    updatedAt: '2023-02-10T11:00:00Z'
+    visitSummary: 'The patient arrived due to rash and severe itching. Symptoms have worsened over the past weeks. The dermatologist suspects atopic dermatitis.',
+    diagnosis: 'L20.9 – Atopic dermatitis, unspecified',
+    assessmentPlan: ['Start corticosteroid ointment', 'Enhance moisturizing treatment', 'Allergy testing to identify possible triggers'],
+    additionalNotes: 'The patient was given instructions on skin care and the use of corticosteroid ointment.'
+  
   },
   {
     id: 6,
     patientId: '9876543210',
-    doctorName: 'Dr. Bob Lee',
-    doctorDepartment: 'Pulmonology',
-    eventType: 'Follow-up',
-    visitReason: 'Asthma management',
-    status: 'Scheduled',
+    doctorName: 'Dr. Joonas Nieminen',
+    doctorDepartment: 'Neurologia (NEU)',
+    eventType: '1',
     appointmentDateTime: '2023-02-15T14:30:00Z',
-    note: 'Discuss medication adjustment.',
-    createdAt: '2023-02-01T09:00:00Z',
-    updatedAt: '2023-02-10T11:00:00Z'
+    visitSummary: 'The patient arrived due to rash and severe itching. Symptoms have worsened over the past weeks. The dermatologist suspects atopic dermatitis.',
+    diagnosis: 'K81.0 – Acute cholecystitis without gallstones',
+    assessmentPlan: ['Urgent surgery decided (laparoscopic cholecystectomy)', 'Cefuroxime 1.5g as antibiotic prophylaxis.', 'Postoperative pain management and monitoring'],
+    additionalNotes: 'The patient was informed about the surgical method, risks, and postoperative recovery time.'
+  
   },
   {
     id: 7,
     patientId: '9876543210',
-    doctorName: 'Dr. Bob Lee',
-    doctorDepartment: 'Pulmonology',
-    eventType: 'Follow-up',
-    visitReason: 'Asthma management',
-    status: 'Scheduled',
+    doctorName: 'Dr. Marja Lahtinen',
+    doctorDepartment: 'Kardiologia (KAR)',
+    eventType: '2',
     appointmentDateTime: '2023-02-15T14:30:00Z',
-    note: 'Discuss medication adjustment.',
-    createdAt: '2023-02-01T09:00:00Z',
-    updatedAt: '2023-02-10T11:00:00Z'
+    referral: {
+      date: '05.11.2024',
+      examination: 'Chest X-ray',
+      priority: 'Normal urgency'
+    },
+    statement: {
+      radiologist: 'Dr. Pekka Virtanan',
+      date: '06.11.2024',
+      summary: 'No significant findings in the lung structures.'
+    },
+    imageName: 'Chest X-ray',
   },
   {
     id: 8,
     patientId: '9876543210',
-    doctorName: 'Dr. Bob Lee',
-    doctorDepartment: 'Pulmonology',
-    eventType: 'Follow-up',
-    visitReason: 'Asthma management',
-    status: 'Scheduled',
+    doctorName: 'Dr. Pella Salonen',
+    doctorDepartment: 'Radiologia (RAD)',
+    eventType: '3',
     appointmentDateTime: '2023-02-15T14:30:00Z',
-    note: 'Discuss medication adjustment.',
-    createdAt: '2023-02-01T09:00:00Z',
-    updatedAt: '2023-02-10T11:00:00Z'
+    testResults: [
+      {
+        test: 'Neutrophils abs.',
+        date: '07/20/2024',
+        result: '2.33',
+        referenceValue: '1.78-5.38',
+        unit: 'x10^9/L',
+        percent: 80
+      },
+      {
+        test: 'Eosinophils %',
+        date: '07/20/2024',
+        result: '2.1',
+        referenceValue: '0.5-5',
+        unit: 'x10^9/L',
+        percent: 50
+      },
+      {
+        test: 'Lymphocytes abs.',
+        date: '07/20/2024',
+        result: '1.82',
+        referenceValue: '180-360',
+        unit: 'x10^9/L',
+        percent: 30
+      }
+    ]
   }
 ];

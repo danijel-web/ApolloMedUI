@@ -185,7 +185,6 @@
           <thead>
             <tr class="bg-[#E2E5E9] border-[1px] border-[#DFDFDF]">
               <th></th>
-              <th></th>
               <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646]">{{ 'MEDICINE' | translate }}</th>
               <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646]">{{ 'TABLET' | translate }}</th>
               <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646]">{{ 'DOSAGE' | translate }}</th>
@@ -200,12 +199,6 @@
                 (mouseenter)="hoveredRowIndex = i"
                 (mouseleave)="hoveredRowIndex = null"
                 class="transition">
-              <!-- Check -->
-              <td class="p-2 border-[1px] border-[#DFDFDF] text-[#464646]">
-                <div class="flex items-center justify-center">
-                  <input type="checkbox" [(ngModel)]="row.checked" />
-                </div>
-              </td>
               <!-- Color -->
               <td class="p-2 border-[1px] border-[#DFDFDF] text-[#464646]">
                 <div class="flex items-center justify-center">
