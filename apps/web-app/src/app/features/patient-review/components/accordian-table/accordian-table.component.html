@@ -23,7 +23,7 @@
 		</tr>
 	</thead>
 	<tbody class=" mt-2">
-		<ng-container *ngFor="let row of sortedData; let i = index">
+		<ng-container *ngFor="let row of data; let i = index">
 			<tr class="h-3"></tr>
 			<tr class="hover:bg-gray-50 cursor-pointer" (click)="toggleRow(i)">
 				<td>
@@ -44,7 +44,7 @@
 				<td class="hidden lg:table-cell">
 					<div class="lg:px-3 md:px-2 px-1 py-4 h-full border-b-[1px] border-t-[1px] border-[#DFDFDF]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : ''">
-						<p class="w-full h-full pr-1 truncate border-r-[1px] border-[#DFDFDF] min-h-6">{{ row.doctorDepartment }}</p>
+						<p class="w-full h-full pr-1 truncate border-r-[1px] border-[#DFDFDF] min-h-6">{{ row.doctorDepartment.split(' ')[0] | translate }} {{ row.doctorDepartment.split(' ')[1] }}</p>
 					</div>
 				</td>
 				<td>

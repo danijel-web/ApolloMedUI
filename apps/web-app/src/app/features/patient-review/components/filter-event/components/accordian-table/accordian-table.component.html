@@ -1,0 +1,42 @@
+<table class="w-full border-none rounded-lg">
+	<tbody class=" mt-2">
+		<ng-container *ngFor="let row of data; let i = index">
+			<tr class="h-3"></tr>
+			<tr class="hover:bg-gray-50 cursor-pointer bg-[#f8f9fa]" (click)="toggleRow(i)">
+				<td>
+					<div class="p-2 border-l-[1px] border-b-[1px] border-t-[1px] border-[#DFDFDF] rounded-tl-lg"
+						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : 'rounded-bl-lg'">
+						<div class="flex flex-col gap-2  border-r border-[#DFDFDF]">
+							<p>{{ row.doctorName }}</p>
+							<p>{{ (row.eventType === '1' ? 'VISIT_NOTE' : row.eventType === '2' ? 'IMAGING' : 'LABORATORY_REFERRAL') | translate }}</p>
+						</div>
+					</div>
+				</td>
+				<td>
+					<div class="p-2 border-b-[1px] border-t-[1px] border-[#DFDFDF] flex flex-row items-center justify-between border-r-[1px] rounded-tr-lg"
+						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : 'rounded-r-lg'">
+						<div class="flex flex-col gap-2">
+							<p>{{ row.appointmentDateTime.split('T')[0] }}</p>
+							<p>{{ row.doctorDepartment.split(' ')[0] | translate }} {{ row.doctorDepartment.split(' ')[1] }}</p>
+						</div>
+						<div class="h-6">
+							<mat-icon class="transition-transform duration-200 !h-6"
+								[ngClass]="expandedIndexes.includes(i) ? 'rotate-180' : ''">
+								expand_more
+							</mat-icon>
+						</div>
+					</div>
+				</td>
+			</tr>
+			<tr *ngIf="expandedIndexes.includes(i)">
+				<td colspan="5">
+					<ng-container [ngSwitch]="row.eventType">
+						<app-visit-note *ngSwitchCase="'1'" [row]="row"></app-visit-note>
+						<app-image *ngSwitchCase="'2'" [row]="row"></app-image>
+						<app-laboratory *ngSwitchCase="'3'" [row]="row"></app-laboratory>
+					</ng-container>
+				</td>
+			</tr>
+		</ng-container>
+	</tbody>
+</table>

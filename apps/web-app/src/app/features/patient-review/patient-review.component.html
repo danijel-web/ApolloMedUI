@@ -63,65 +63,74 @@
     </div>
     <ng-template #dontShowMedicationList>
       <div class="flex-1 flex flex-col overflow-hidden px-6">
-        <app-department-h-bar class="mb-4 w-full relative"></app-department-h-bar>
+        <app-department-h-bar class="mb-4 w-full relative" (specialtyClick)="onDepartmentCodeSelected($event)" [selectedCode]="selectedDepartmentCode"></app-department-h-bar>
+        
         <p class="text-[15px] text-[#464646] mt-10">
           {{ 'PATIENT_VIEW' | translate }} &gt;
           <a class="cursor-pointer hover:text-[#0880EA] hover:underline" (click)="navigateToPatient()">{{ patient.fullName
             }}</a>
           <span *ngIf="eventId" class="text-[#464646]">&gt; {{ eventId }}</span>
         </p>
-        <p class="text-[24px] text-[#111320] font-semibold mt-6">{{ 'PREVIOUS_EVENTS' | translate }}</p>
-        <mat-card class="!rounded-lg !shadow-none !bg-white !border-[#DFDFDF] !border-[1px] mt-6 !p-6">
-          <div class="flex flex-col lg:flex-row gap-6">
-            <div class="relative flex-1">
-              <input type="text" [placeholder]="'SEARCH_PATIENT' | translate"
-                class="w-full h-[42px] shadow-[1px] rounded-sm p-2 outline-none border-[1px] border-gray-300 focus:border-gray-400 focus:shadow-[1px] focus:shadow-gray-400 px-4 py-[9px] placeholder-[#717680] text-[15px]"
-                [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
-              <mat-icon class="absolute right-2 top-1/2 -translate-y-1/2 z-100">search</mat-icon>
-            </div>
-            <app-select class="!h-[42px] !w-[193px] text-[15px]" [options]="dateOptions"
-            placeholder="{{ 'SELECT' | translate }}" [value]="selectedDate"
-              (valueChange)="onSelectDateChange($event)"></app-select>
-          </div>
-          <div class="w-full mt-6 flex flex-col gap-y-[6px]">
-            <p class="text-[15px] text-[#111320] font-semibold">{{ 'FILTER' | translate }}:</p>
-            <div class="w-full flex 3xl:flex-row flex-col 3xl:items-center 3xl:justify-between gap-y-4">
-              <div class="flex 2xl:flex-row xl:flex-col lg:flex-row flex-col sm:gap-y-2 gap-y-4 gap-x-6">
-                <div class="flex sm:flex-row flex-col gap-x-2 gap-y-2">
-                  <button mat-stroked-button
-                    class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">{{
-                    'LAB_RESULTS' | translate }}</button>
-                  <button mat-stroked-button
-                    class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">{{
-                    'IMAGING_REPORTS' | translate }}</button>
+        <div *ngIf="selectedDepartmentCode; else showPreviousEvents" class="mt-6">
+          <app-filter-event [selectedDepartmentCode]="selectedDepartmentCode" (close)="selectedDepartmentCode = null"></app-filter-event>
+        </div>
+        <ng-template #showPreviousEvents>
+          <div class="flex flex-col gap-4 mt-6">
+            <p class="text-[24px] text-[#111320] font-semibold">{{ 'PREVIOUS_EVENTS' | translate }}</p>
+            <mat-card class="!rounded-lg !shadow-none !bg-white !border-[#DFDFDF] !border-[1px] !p-6">
+              <div class="flex flex-col lg:flex-row gap-6">
+                <div class="relative flex-1">
+                  <input type="text" [placeholder]="'SEARCH_PATIENT' | translate"
+                    class="w-full h-[42px] shadow-[1px] rounded-sm p-2 outline-none border-[1px] border-gray-300 focus:border-gray-400 focus:shadow-[1px] focus:shadow-gray-400 px-4 py-[9px] placeholder-[#717680] text-[15px]"
+                    [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
+                  <mat-icon class="absolute right-2 top-1/2 -translate-y-1/2 z-100">search</mat-icon>
                 </div>
-                <div class="flex sm:flex-row flex-col gap-x-2 gap-y-2">
-                  <button mat-stroked-button
-                    class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{
-                    'MEDICATION_LIST' | translate }}</button>
-                  <button mat-stroked-button
-                    class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{
-                    'REFERRALS' | translate }}</button>
-                  <button mat-stroked-button
-                    class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{
-                    'PROCEDURES' | translate }}</button>
-                  <button mat-stroked-button
-                    class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{
-                    'FINAL_REPORTS' | translate }}</button>
+                <app-select class="!h-[42px] !w-[193px] text-[15px]" [options]="dateOptions"
+                placeholder="{{ 'SELECT' | translate }}" [value]="selectedDate"
+                  (valueChange)="onSelectDateChange($event)"></app-select>
+              </div>
+              <div class="w-full mt-6 flex flex-col gap-y-[6px]">
+                <p class="text-[15px] text-[#111320] font-semibold">{{ 'FILTER' | translate }}:</p>
+                <div class="w-full flex 3xl:flex-row flex-col 3xl:items-center 3xl:justify-between gap-y-4">
+                  <div class="flex 2xl:flex-row xl:flex-col lg:flex-row flex-col sm:gap-y-2 gap-y-4 gap-x-6">
+                    <div class="flex sm:flex-row flex-col gap-x-2 gap-y-2">
+                      <button mat-stroked-button
+                        class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">{{
+                        'LAB_RESULTS' | translate }}</button>
+                      <button mat-stroked-button
+                        class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">{{
+                        'IMAGING_REPORTS' | translate }}</button>
+                    </div>
+                    <div class="flex sm:flex-row flex-col gap-x-2 gap-y-2">
+                      <button mat-stroked-button
+                        class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{
+                        'MEDICATION_LIST' | translate }}</button>
+                      <button mat-stroked-button
+                        class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{
+                        'REFERRALS' | translate }}</button>
+                      <button mat-stroked-button
+                        class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{
+                        'PROCEDURES' | translate }}</button>
+                      <button mat-stroked-button
+                        class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{
+                        'FINAL_REPORTS' | translate }}</button>
+                    </div>
+                  </div>
+                  <div>
+                    <app-expand-toggle-button [label]="'EXPAND_ALL' | translate" [expanded]="isExpanded"
+                      (expandedChange)="onExpandToggle($event)" class="mb-4"></app-expand-toggle-button>
+                  </div>
+                </div>
+                <div class="mt-10">
+                  <app-accordian-table [data]="tableData" [expandedIndexes]="expandedIndexes"
+                    (expandedIndexesChange)="onExpandedIndexesChange($event)">
+                  </app-accordian-table>
                 </div>
               </div>
-              <div>
-                <app-expand-toggle-button [label]="'EXPAND_ALL' | translate" [expanded]="isExpanded"
-                  (expandedChange)="onExpandToggle($event)" class="mb-4"></app-expand-toggle-button>
-              </div>
-            </div>
-            <div class="mt-10">
-              <app-accordian-table [data]="tableData" [expandedIndexes]="expandedIndexes"
-                (expandedIndexesChange)="onExpandedIndexesChange($event)">
-              </app-accordian-table>
-            </div>
+            </mat-card>
           </div>
-        </mat-card>
+        </ng-template>
+        
       </div>
     </ng-template>
     

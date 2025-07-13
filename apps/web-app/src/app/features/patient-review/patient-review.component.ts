@@ -41,6 +41,7 @@ import { ProgressBarComponent } from '../../shared/components/progress-bar/progr
 import { TestInteractionsComponent } from './components/test-interactions/test-interactions.component';
 import { CloseEventModalComponent } from './components/modal/close-event/close-event-modal.component';
 import { ConfirmCloseEventModalComponent } from './components/modal/confirm-close-event/confirm-close-event-modal.component';
+import { FilterEventComponent } from './components/filter-event/filter-event.component';
 @Component({
   selector: 'app-patient-review',
   standalone: true,
@@ -84,7 +85,8 @@ import { ConfirmCloseEventModalComponent } from './components/modal/confirm-clos
     ProgressBarComponent,
     TestInteractionsComponent,
     CloseEventModalComponent,
-    ConfirmCloseEventModalComponent
+    ConfirmCloseEventModalComponent,
+    FilterEventComponent
   ],
   templateUrl: './patient-review.component.html',
   styleUrls: ['./patient-review.component.css']
@@ -117,6 +119,7 @@ export class PatientReviewComponent implements OnInit {
   showCloseEventModal = false;
   showConfirmCloseEventModal = false;
   showAlert = false;
+  selectedDepartmentCode: string | null = null;
 
   @Output() selectedChange = new EventEmitter<string[]>();
   testOrderOptions: {title: string, value: string, desc: string}[] = [
@@ -208,7 +211,7 @@ export class PatientReviewComponent implements OnInit {
       return [];
     }
 
-    let filteredAppointments = this.appointments
+    let filteredAppointments = this.appointments;
 
     // Filter by search term
     if (this.searchTerm) {
@@ -223,30 +226,29 @@ export class PatientReviewComponent implements OnInit {
     }
 
     // Filter by selected date
-    if (this.selectedDate && this.selectedDate !== 'Kaikki ajanjaksot') {
+    if (this.selectedDate && this.selectedDate !== 'ALL_TIME_RANGES') {
       const today = new Date();
-      const appointmentDate = new Date(filteredAppointments[0]?.appointmentDateTime);
 
       switch (this.selectedDate) {
-        case 'Viimeiset 7 päivää':
+        case 'LAST_7_DAYS':
           const sevenDaysAgo = new Date(today.setDate(today.getDate() - 7));
           filteredAppointments = filteredAppointments.filter(appointment =>
             new Date(appointment.appointmentDateTime) >= sevenDaysAgo
           );
           break;
-        case 'Viimeiset 30 päivää':
+        case 'LAST_30_DAYS':
           const thirtyDaysAgo = new Date(today.setDate(today.getDate() - 30));
           filteredAppointments = filteredAppointments.filter(appointment =>
             new Date(appointment.appointmentDateTime) >= thirtyDaysAgo
           );
           break;
-        case 'Viimeiset 6 kuukautta':
+        case 'LAST_6_MONTHS':
           const sixMonthsAgo = new Date(today.setMonth(today.getMonth() - 6));
           filteredAppointments = filteredAppointments.filter(appointment =>
             new Date(appointment.appointmentDateTime) >= sixMonthsAgo
           );
           break;
-        case 'Viime vuosi':
+        case 'LAST_YEAR':
           const oneYearAgo = new Date(today.setFullYear(today.getFullYear() - 1));
           filteredAppointments = filteredAppointments.filter(appointment =>
             new Date(appointment.appointmentDateTime) >= oneYearAgo
@@ -254,6 +256,13 @@ export class PatientReviewComponent implements OnInit {
           break;
       }
     }
+
+    filteredAppointments.sort((a, b) => {
+      const dateA = new Date(a.appointmentDateTime);
+      const dateB = new Date(b.appointmentDateTime);
+      return dateB.getTime() - dateA.getTime();
+    });
+
 
     // return filteredAppointments.map(appointment => ({
     //   doctor: appointment.doctorName || '',
@@ -617,7 +626,9 @@ export class PatientReviewComponent implements OnInit {
     }, 2000);
   }
 
-
+  onDepartmentCodeSelected(code: string) {
+    this.selectedDepartmentCode = code;
+  }
 
 
 } 

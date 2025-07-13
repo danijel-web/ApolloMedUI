@@ -608,7 +608,10 @@
     "REFERENCE_VALUE": "Reference value",
     "UNIT": "Unit",
     "ASSESSMENT_AND_PLAN": "Assessment and Plan",
-    
+    "ALL_TIME_RANGES": "All time ranges",
+    "LAST_7_DAYS": "Last 7 days",
+    "LAST_30_DAYS": "Last 30 days",
+    "SEARCH": "Search...",
 
 
     "ADD_DIAGNOSIS": "Add Diagnosis",

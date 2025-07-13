@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, ElementRef } from '@angular/core';
+import { Component, Input, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
@@ -39,6 +39,10 @@ export class DepartmentHBarComponent {
         { code: 'OIK', name: 'FORENSIC_MEDICINE', color: 'text-[#E74C3C]'}
     ];
 
+    @Input() selectedCode: string | null = null;
+
+    @Output() specialtyClick = new EventEmitter<string>();
+
     scrollBy(offset: number, duration = 100) {
         const container = this.scrollContainer.nativeElement;
         const start = container.scrollLeft;
@@ -56,5 +60,9 @@ export class DepartmentHBarComponent {
         };
 
         requestAnimationFrame(animateScroll);
+    }
+
+    onSpecialtyClick(code: string) {
+        this.specialtyClick.emit(code);
     }
 } 

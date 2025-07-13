@@ -22,13 +22,7 @@ export class AccordianTableComponent {
     // console.log("tableData", this.data);
   }
 
-  get sortedData(): any[] {
-    return [...this.data].sort((a, b) => {
-      const dateA = new Date(a.appointmentDateTime).getTime();
-      const dateB = new Date(b.appointmentDateTime).getTime();
-      return this.sortDirection === 'asc' ? dateA - dateB : dateB - dateA;
-    });
-  }
+
 
   toggleRow(index: number) {
     const idx = this.expandedIndexes.indexOf(index);

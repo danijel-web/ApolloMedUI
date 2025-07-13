@@ -1,0 +1,26 @@
+<div class="p-4 border-r border-b border-l border-[#dfdfdf] rounded-b-[12px]">
+  <div class="flex flex-col gap-6">
+    <!-- Visit Summary -->
+    <div class="flex flex-col gap-2 border-b border-[#d7d7d7] pb-4">
+      <div class="text-[18px] md:text-[20px] font-semibold text-[#111320]">{{ 'VISIT_SUMMARY' | translate }}</div>
+      <div class="text-[16px] md:text-[18px] text-[#464646]">{{ row.visitSummary }}</div>
+    </div>
+    <!-- Diagnosis -->
+    <div class="flex flex-col gap-2 border-b border-[#d7d7d7] pb-4">
+      <div class="text-[18px] md:text-[20px] font-semibold text-[#111320]">{{ 'DIAGNOSIS' | translate }}</div>
+      <div class="text-[16px] md:text-[18px] text-[#464646]">{{ row.diagnosis }}</div>
+    </div>
+    <!-- Assessment and Plan (full width) -->
+    <div class="flex flex-col gap-2 border-b border-[#d7d7d7] pb-4">
+      <div class="text-[18px] md:text-[20px] font-semibold text-[#111320]">{{ 'ASSESSMENT_AND_PLAN' | translate }}</div>
+      <ul class="list-disc ml-5">
+        <li *ngFor="let plan of row.assessmentPlan" class="text-[16px] md:text-[18px] text-[#464646]">{{ plan }}</li>
+      </ul>
+    </div>
+    <!-- Additional Notes (full width) -->
+    <div class="flex flex-col gap-2">
+      <div class="text-[18px] md:text-[20px] font-semibold text-[#111320]">{{ 'ADDITIONAL_NOTES' | translate }}</div>
+      <div class="text-[16px] md:text-[18px] text-[#464646]">{{ row.additionalNotes }}</div>
+    </div>
+  </div>
+</div>
