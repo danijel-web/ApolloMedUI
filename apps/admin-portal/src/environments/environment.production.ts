@@ -1,13 +1,11 @@
 export const environment = {
   production: true,
   apiBaseUrl: 'https://api.apollomed.com/api',
-  domains: {
-    webApp: 'www.apollomed.com',
-    adminApp: 'www.admin-apollomed.com',
-    tenantSuffix: '.apollomed.com',
-    devWebApp: 'localhost:4200',
-    devAdminApp: 'localhost:2200',
-    devTenantSuffix: 'localhost'
+  multiTenant: {
+    enabled: true,
+    strategy: 'subdomain' as const,
+    hostDomains: ['www.admin-apollomed.com', 'auth.apollomed.com'],
+    appType: 'admin-portal' as const
   },
   auth: {
     issuer: 'https://auth.apollomed.com',
