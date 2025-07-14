@@ -9,6 +9,7 @@ import { PatientFormComponent } from './features/home/components/patient-form/pa
 import { PatientOverviewComponent } from './features/patient-overview/patient-overview.component';
 import { PatientBriefComponent } from './features/patient-brief/patient-brief.component';
 import { PatientReviewComponent } from './features/patient-review/patient-review.component';
+import { PatientProfileComponent } from './features/patient-profile/patient-profile.component';
 import { PatientCreateAppointmentComponent } from './features/patient-create-appointment/patient-create-appointment.component';
 import { ShortcutComponent } from './features/shortcut/shortcut.component';
 import { AuthCallbackComponent } from './components/auth-callback/auth-callback.component';
@@ -75,6 +76,10 @@ export const routes: Routes = [
                 component: PatientReviewComponent,
                 canActivate: [permissionGuard],
                 data: { permissions: ['PatientRecord.Read'] }
+            },
+            {
+                path: 'patient-profile/:patientId',
+                component: PatientProfileComponent,
             },
             {
                 path: 'patient/:patientId/create-appointment',

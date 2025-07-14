@@ -27,7 +27,7 @@ export class TranslationService {
         this.selectedLang = validLang;
       } else {
         this.selectedLang = this.defaultLang;
-        localStorage.setItem('selectedLang', this.defaultLang); // 🟢 Save it immediately on first visit
+        localStorage.setItem('selectedLang', this.defaultLang); // ?? Save it immediately on first visit
       }
 
       this.translate.use(this.selectedLang);

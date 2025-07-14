@@ -1,0 +1,29 @@
+::placeholder {
+  color: #464646;
+  opacity: 1;
+}
+
+input::placeholder {
+  color: #464646;
+  opacity: 1;
+}
+
+input {
+  color: #464646;
+}
+
+.relative { position: relative; }
+input { width: 100%; box-sizing: border-box; }
+ul { list-style: none; margin: 0; padding: 0; }
+li {
+  color: #464646;
+  transition: background 0.2s;
+}
+li:hover { background: #e0f2fe; }
+
+.flex.items-center.w-full {
+  border-color: #e1e1e1;
+}
+.flex.items-center.w-full:focus-within {
+  box-shadow: 0 0 0 2px #1976d233;
+} 

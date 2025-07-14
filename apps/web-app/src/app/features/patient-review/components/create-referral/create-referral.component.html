@@ -1,0 +1,244 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+    <label class="block text-[20px] font-semibold text-[#464646]">{{ 'REFERRAL' | translate }}</label>
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'REFERRING_INSTITUTION/UNIT_AND_ADDRESS' | translate }}</label>
+      <textarea [(ngModel)]="sendingInstitution" rows="5"
+                class="w-full bg-white shadow-sm border-[#DFDFDF] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+    </div>
+    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+      <div class="flex flex-col gap-2 w-full">
+        <label class="block text-[18px] text-[#464646]">{{ 'DATE' | translate }}</label>
+        <app-input [value]="date"></app-input>
+      </div>
+      <div class="flex flex-col gap-2 w-full">
+        <label class="block text-[18px] text-[#464646]">{{ 'DATE_OF_REFERRAL_RECEIPT' | translate }}</label>
+        <app-input [value]="shipmentArrivalDate"></app-input>
+      </div>
+    </div>
+  </div>
+  
+  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'NAME_AND_ADDRESS_OF_RECEIVING_HOSPITAL' | translate }}</label>
+      <textarea [(ngModel)]="receivingHospital" rows="5"
+                class="w-full bg-white shadow-sm border-[#DFDFDF] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+    </div>
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'SPECIALTY_TO_WHICH_REFERRED' | translate }}</label>
+      <app-input [value]="specialtySent"></app-input>
+    </div>
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'URGENCY_CLASSIFICATION_BY_REFERRING_PHYSICIAN' | translate }}</label>
+      <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center justify-start">
+        <div class="flex items-center gap-2">
+          <input type="radio" [(ngModel)]="physicianUrgencyClassification" name="physicianUrgencyClassification" value="onCall" />
+          <label class="text-[18px] text-[#464646]">{{ 'ON_CALL' | translate }}</label>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="radio" [(ngModel)]="physicianUrgencyClassification" name="physicianUrgencyClassification" value="oneWeek" />
+          <label class="text-[18px] text-[#464646]">{{ '1_7_DAYS' | translate }}</label>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="radio" [(ngModel)]="physicianUrgencyClassification" name="physicianUrgencyClassification" value="oneMonth" />
+          <label class="text-[18px] text-[#464646]">{{ '8_30_DAYS' | translate }}</label>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="radio" [(ngModel)]="physicianUrgencyClassification" name="physicianUrgencyClassification" value="overMonth" />
+          <label class="text-[18px] text-[#464646]">{{ 'OVER_30_DAYS' | translate }}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
+      <app-input [value]="personalIdentificationNumber"></app-input>
+    </div>
+  
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'PATIENT_LAST_AND_FIRST_NAMES' | translate }}</label>
+      <app-input [value]="patientNames"></app-input>
+    </div>
+  
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'OCCUPATION_INCLUDING_FORMER_OCCUPATION' | translate }}</label>
+      <app-input [value]="presession"></app-input>
+    </div>
+    
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'PATIENT_STREET_ADDRESS' | translate }}</label>
+      <app-input [value]="patientHomeAddress"></app-input>
+    </div>
+    
+    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+      <div class="flex flex-col gap-2 w-full">
+        <label class="block text-[18px] text-[#464646]">{{ 'POSTAL_CODE' | translate }}</label>
+        <app-input [value]="postalCode"></app-input>
+      </div>
+      <div class="flex flex-col gap-2 w-full">
+        <label class="block mb-2 text-[18px] text-[#464646]">{{ 'POSTAL_CITY' | translate }}</label>
+        <app-input [value]="placeOfPurchase"></app-input>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'HOME_MUNICIPALITY' | translate }}</label>
+      <app-input [value]="municipality"></app-input>
+    </div>
+
+    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4  items-center">
+      <div class="flex flex-col gap-2 w-full">
+        <label class="block text-[18px] text-[#464646]">{{ 'PHONE_NUMBER_HOME' | translate }}</label>
+        <app-input [value]="homePhoneNumber"></app-input>
+      </div>
+      <div class="flex flex-col gap-2 w-full">
+        <label class="block text-[18px] text-[#464646]">{{ 'PHONE_NUMBER_WORK' | translate }}</label>
+        <app-input [value]="work"></app-input>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'EMPLOYMENT_STATUS' | translate }}</label>
+      <div class="lg:flex grid flex-row grid-cols-1 gap-4 items-center justify-start">
+        <div class="flex items-center gap-2">
+          <input type="radio" [(ngModel)]="employed" name="employed" value="yesAtWork" />
+          <label class="text-[18px] text-[#464646]">{{ 'EMPLOYED' | translate }}</label>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="radio" [(ngModel)]="employed" name="employed" value="unemployed" />
+          <label class="text-[18px] text-[#464646]">{{ 'UNEMPLOYED' | translate }}</label>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="radio" [(ngModel)]="employed" name="employed" value="disabled" />
+          <label class="text-[18px] text-[#464646]">{{ 'DISABLED' | translate }}</label>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="radio" [(ngModel)]="employed" name="employed" value="onPerson" />
+          <label class="text-[18px] text-[#464646]">{{ 'RETIRED' | translate }}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'DIAGNOSIS_OR_PRIMARY_SYMPTOM' | translate }}</label>
+      <textarea [(ngModel)]="diagnosisOrCardinalSymptom" rows="5"
+                class="w-full bg-white shadow-sm border-[#DFDFDF] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+    </div>
+    <div class="flex flex-col gap-2 ">
+      <label class="block text-[18px] text-[#464646]">1. {{ 'MEDICAL_HISTORY' | translate }}; 2. {{ 'CURRENT_ILLNESS' | translate}}; 3. {{ 'EXAMINATIONS_AND_TREATMENTS_PROVIC' | translate}}; 4. {{ 'REASON_FOR_REFERRAL' | translate}}</label>
+      <textarea [(ngModel)]="bgInfo" rows="5"
+                class="w-full bg-white shadow-sm border-[#DFDFDF] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+    <div class="flex flex-row items-start gap-2">
+      <input type="radio" class="mt-[6px]" [(ngModel)]="referringDoctorCantProvide" name="referringDoctorCantProvide" value="cannotProvide" />
+      <label class="block text-[18px] text-[#464646]">{{ 'REFERRING_PHYSICIAN_UNIT' | translate }}</label>
+    </div>
+    <div class="flex flex-col items-start gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'REFERRING_PHYSICIAN_REQUIRES_FINAL_REPORT' | translate }}</label>
+      <div class="lg:flex grid flex-row grid-cols-1 gap-4 items-center justify-start">
+        <div class="flex items-center gap-2">
+          <input type="radio" [(ngModel)]="referringDoctor" name="referringDoctor" value="yes" />
+          <label class="text-[18px] text-[#464646]">{{ 'YES' | translate }}</label>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="radio" [(ngModel)]="referringDoctor" name="referringDoctor" value="no" />
+          <label class="text-[18px] text-[#464646]">{{ 'NO' | translate }}</label>
+        </div>
+      </div>
+    </div> 
+  </div>
+
+  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+    <label class="block text-[18px] text-[#464646]">{{ 'PATIENT_BRINGS_ATTACHES' | translate }}</label>
+    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2 items-center justify-between">
+      <div class="flex items-start gap-2">
+        <input type="radio" class="mt-[6px]" [(ngModel)]="patientBringsAttaches" name="patientBringsAttaches" value="x-rays/reports" />
+        <label class="text-[18px] text-[#464646]">{{ 'X_RAY_IMAGES_REPORTS' | translate }}</label>
+      </div>
+      <div class="flex items-start gap-2">
+        <input type="radio" class="mt-[6px]" [(ngModel)]="patientBringsAttaches" name="patientBringsAttaches" value="labResults" />
+        <label class="text-[18px] text-[#464646]">{{ 'LAB_RESULTS' | translate }}</label>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="radio" [(ngModel)]="patientBringsAttaches" name="patientBringsAttaches" />
+        <label class="text-[18px] text-[#464646]">{{ 'OTHER' | translate }}</label>
+        <app-input [disabled]="patientBringsAttaches !== 'other'" [value]="patientBringsAttachesOtherValue"></app-input>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'REFERRING_PHYSICIAN_SIGNATURE_PRINTED_NAME' | translate }}</label>
+      <app-input [value]="referringPhysicianSignature"></app-input>
+    </div>
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'REFERRING_PHYSICIAN_ADDRESS' | translate }}</label>
+      <app-input [value]="referringPhysicianAddress"></app-input>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+    <div class="flex flex-row items-start gap-2">
+      <input type="radio" class="mt-[6px]" [(ngModel)]="specialtyMedicalCare" name="specialtyMedicalCare" value="yes" />
+      <label class="text-[18px] text-[#464646]">{{ 'SPECIALIZED_LEVEL_HOSPITAL_CARE' | translate }}</label>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'CARE_LEVEL_GROUP' | translate }}</label>
+      <app-input [value]="careLevelGroup"></app-input>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label class="block text-[18px] text-[#464646]">{{ 'CHIEF_PHYSICIAN_APPROVAL' | translate }}</label>
+      <app-input [value]="chiefMedicalOfficerCertification"></app-input>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+    <label class="block text-[18px] font-semibold text-[#464646]">{{ 'RECEIVING_HOSPITAL_COMPLETES' | translate }}</label>
+    <table class="min-w-full divide-y divide-[#e1e1e1]">
+      <tbody>
+        <tr>
+          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{ 'URGENCY_CLASSIFICATION' | translate }}</td>
+          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{ 'TARGET_TREATMENT_TIME' | translate }}</td>
+        </tr>
+        <tr>
+          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{ 'SPECIALIZED_HOSPITAL_CARE_LEVEL_GROUP' | translate }}</td>
+          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{ 'DATE_AND_PHYSICIAN_SIGNATURE' | translate }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="flex flex-col border-[1px] border-[#e1e1e1] gap-2 p-4">
+      <label class="block text-[18px] text-[#464646]">{{ 'HOSPITAL_LIST' | translate }}</label>
+      <app-select placeholder="{{ 'SELECT' | translate }}" [options]="selectHospitals" [(value)]="selectedHospital"></app-select>
+    </div>
+
+    <div class="flex flex-col border-[1px] border-[#e1e1e1]  gap-2 p-4">
+      <label class="block text-[18px] text-[#464646]">{{ 'PHONE_NUMBER' | translate }}</label>
+      <app-input [value]="telephone"></app-input>
+    </div>
+  </div>
+
+  <div class="flex flex-row gap-x-4 items-center justify-end">
+    <div>
+        <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]">
+            <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+        </div>
+    </div>
+    <div>
+        <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]"
+            (click)="onCloseSidebar()">
+            <div class="!text-[16px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
+        </div>
+    </div>
+</div>
+</div> 

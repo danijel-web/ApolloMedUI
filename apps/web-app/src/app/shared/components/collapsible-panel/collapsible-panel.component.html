@@ -1,0 +1,38 @@
+<div class="group">
+    <div class="bg-white rounded-[6px] flex flex-row collapsible-border">
+        <div class="w-[6px] rounded-l-[6px] h-auto group-hover:bg-[#66b5ff] transition-colors duration-200"></div>
+        <div class="w-full p-4 group-hover:bg-[#f7f8fa] transition-colors rounded-r-[6px] duration-200">
+            <div class="md:flex grid grid-cols-1 md:flex-row itms-center justify-between">
+                <div class="flex flex-row items-center gap-4" (click)="expanded = !expanded">
+                    <mat-icon class="!text-[#323232] cursor-pointer">{{ expanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+                    <div class="text-[#323232] text-[18px] flex flex-row gap-2">{{ 'PATIENT_NAME' | translate }}: <p class="font-semibold">{{ data.patientName }}</p></div>
+                </div>
+                <button class="text-white text-[16px] bg-[#0880EA] rounded-[6px] px-4 py-2 cursor-pointer" (click)="onButtonClick()">{{ 'ACTIVATE_TO_MEDICATION_LIST' | translate }}</button>
+            </div>
+            <div *ngIf="expanded" class="flex flex-1 flex-col gap-2">
+                <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'MEDICINE' | translate }}: <p class="font-semibold">{{ data.drug }}</p></div>
+                <div class="md:flex grid grid-cols-1 md:flex-row gap-2">
+                    <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'AMOUNT' | translate }}: {{ data.quantity }},  {{ 'TABLETS' | translate }}: {{ data.quality }}</div>
+                    <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'NUMBER_OF_PACKAGES'|  translate}}: {{ data.numberOfPackages }}</div>
+                </div>
+                <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'PRESCRIPTION_DATE' | translate }}: {{ data.deadline }}</div>
+                <div class="md:flex grid grid-cols-1 md:flex-row items-center justify-between">
+                    <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'VALIDITY_PERIOD' | translate }}: {{ data.validityPeriod }}</div>
+                    <div class="flex flex-row items-center gap-2">
+                        <mat-icon class="cursor-pointer" [ngClass]="{
+                          '!text-[#f6c845]': data.alertType === 1,
+                          '!text-[#d5452f]': data.alertType === 2,
+                          '!text-[#0880EA]': data.alertType === 3
+                        }">warning</mat-icon>
+                        <div class="text-[#323232] text-[18px] flex flex-row">{{ data.alert }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
