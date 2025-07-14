@@ -9,6 +9,7 @@ import { RoleDto, RoleCreateDto, RoleUpdateDto, UserDto } from '@shared/models/a
 import { PermissionGroupDto, PermissionDto, UpdateRolePermissionsDto } from '@shared/models/admin/roles/permission.dto'; // Use alias and new file
 import { ApiResponse } from '@shared/models/api-response.model';
 import { ApiErrorResponse } from '@shared/models/api-error-response.model';
+import { ChangePasswordRequest } from '@shared/models/admin/change-password.model';
 
 @Injectable({
   providedIn: 'root' // Provide globally or in RoleManagementModule if preferred
@@ -225,8 +226,14 @@ registerUser(user: any): Observable<void> {
 
   //https://localhost:7071/api/admin/roles/UserManagement/deleteUser/feb28ba2-b162-459c-b90f-c2f847383715
   deleteUser(userId: string): Observable<void> {
-    const url = `${this.apiUrl}/UserManagement/deleteUser/feb28ba2-b162-459c-b90f-c2f847383715`;
+    const url = `${this.apiUrl}/UserManagement/deleteUser/${userId}`;
     return this.http.delete<void>(url).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  changePassword(request: ChangePasswordRequest): Observable<ApiResponse<string>> {
+    return this.http.put<ApiResponse<string>>(`${this.apiUrl}/UserManagement/changePassword`, request).pipe(
       catchError(this.handleError)
     );
   }

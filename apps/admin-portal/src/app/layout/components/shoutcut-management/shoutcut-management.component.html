@@ -1,6 +1,8 @@
 <div class="shortcut-management-container">
   <button class="create-btn" (click)="createNewShortcut()">Create New Shortcut</button>
 
+
+
   <div *ngIf="isLoading" class="loading">
     Loading...
   </div>
@@ -10,12 +12,17 @@
   </div>
 
   <div *ngIf="!isLoading && shortcuts.length > 0" class="shortcut-list">
-    <div *ngFor="let shortcut of shortcuts" class="shortcut-card">
-      <mat-icon class="shortcut-icon">{{ shortcut.icon }}</mat-icon>
-      <div class="shortcut-info">
-        <div class="shortcut-name">{{ shortcut.icon || 'No Name' }}</div>
-        <div class="shortcut-url">{{ shortcut.screenUrl }}</div>
+    <div *ngFor="let shortcut of shortcuts; let i = index" class="shortcut-card">
+      <div class="shortcut-content">
+        <mat-icon class="shortcut-icon">{{ shortcut.icon }}</mat-icon>
+        <div class="shortcut-info">
+          <div class="shortcut-name">{{ shortcut.name || 'No Name' }}</div>
+          <div class="shortcut-url">{{ shortcut.screenUrl }}</div>
+        </div>
       </div>
+      <button mat-icon-button class="edit-button" (click)="editShortcut(shortcut)" title="Edit shortcut">
+        <mat-icon>edit</mat-icon>
+      </button>
     </div>
   </div>
 </div>

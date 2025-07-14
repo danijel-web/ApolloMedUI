@@ -1,0 +1,168 @@
+<div class="tenant-create-container">
+  <mat-card class="tenant-create-card">
+    <mat-card-header>
+      <mat-card-title>{{ 'Create New Tenant' | translate }}</mat-card-title>
+      <mat-card-subtitle>{{ 'Add a new tenant organization to the system' | translate }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="tenantForm" (ngSubmit)="onSubmit()" class="tenant-form">
+        
+        <!-- Basic Information Section -->
+        <div class="form-section">
+          <h3 class="section-title">{{ 'Basic Information' | translate }}</h3>
+          
+          <div class="form-row">
+            <mat-form-field class="full-width">
+              <mat-label>{{ 'Tenant Name' | translate }}</mat-label>
+              <input matInput formControlName="tenantName" placeholder="Enter tenant organization name">
+              <mat-error *ngIf="tenantName?.hasError('required')">
+                {{ 'Tenant name is required' | translate }}
+              </mat-error>
+              <mat-error *ngIf="tenantName?.hasError('minlength')">
+                {{ 'Tenant name must be at least 2 characters' | translate }}
+              </mat-error>
+              <mat-error *ngIf="tenantName?.hasError('maxlength')">
+                {{ 'Tenant name cannot exceed 100 characters' | translate }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field class="full-width">
+              <mat-label>{{ 'Subdomain' | translate }}</mat-label>
+              <input matInput formControlName="subdomain" placeholder="acme-medical">
+              <mat-hint>{{ 'Used for tenant-specific URLs (e.g., acme.apollomed.com)' | translate }}</mat-hint>
+              <mat-error *ngIf="subdomain?.hasError('required')">
+                {{ 'Subdomain is required' | translate }}
+              </mat-error>
+              <mat-error *ngIf="subdomain?.hasError('minlength')">
+                {{ 'Subdomain must be at least 3 characters' | translate }}
+              </mat-error>
+              <mat-error *ngIf="subdomain?.hasError('maxlength')">
+                {{ 'Subdomain cannot exceed 50 characters' | translate }}
+              </mat-error>
+              <mat-error *ngIf="subdomain?.hasError('pattern')">
+                {{ 'Subdomain must be lowercase alphanumeric with optional hyphens' | translate }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field class="half-width">
+              <mat-label>{{ 'Plan Type' | translate }}</mat-label>
+              <mat-select formControlName="planType">
+                <mat-option *ngFor="let plan of planOptions" [value]="plan.value">
+                  {{ plan.label | translate }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-checkbox formControlName="isActive" class="active-checkbox">
+              {{ 'Active' | translate }}
+            </mat-checkbox>
+          </div>
+        </div>
+
+        <!-- Contact Information Section -->
+        <div class="form-section">
+          <h3 class="section-title">{{ 'Contact Information' | translate }}</h3>
+          
+          <div class="form-row">
+            <mat-form-field class="half-width">
+              <mat-label>{{ 'Contact Email' | translate }}</mat-label>
+              <input matInput formControlName="contactEmail" type="email" placeholder="admin@tenant.com">
+              <mat-error *ngIf="contactEmail?.hasError('email')">
+                {{ 'Please enter a valid email address' | translate }}
+              </mat-error>
+              <mat-error *ngIf="contactEmail?.hasError('maxlength')">
+                {{ 'Email cannot exceed 100 characters' | translate }}
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="half-width">
+              <mat-label>{{ 'Contact Phone' | translate }}</mat-label>
+              <input matInput formControlName="contactPhone" type="tel" placeholder="+1 (555) 123-4567">
+              <mat-error *ngIf="contactPhone?.hasError('maxlength')">
+                {{ 'Phone number cannot exceed 20 characters' | translate }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <!-- Technical Configuration Section -->
+        <div class="form-section">
+          <h3 class="section-title">{{ 'Technical Configuration' | translate }}</h3>
+          
+          <div class="form-row">
+            <mat-form-field class="full-width">
+              <mat-label>{{ 'Database Name' | translate }}</mat-label>
+              <input matInput formControlName="databaseName" placeholder="ApolloMed_TenantName">
+              <mat-hint>{{ 'Leave empty to auto-generate from tenant name' | translate }}</mat-hint>
+              <mat-error *ngIf="databaseName?.hasError('maxlength')">
+                {{ 'Database name cannot exceed 100 characters' | translate }}
+              </mat-error>
+              <mat-error *ngIf="databaseName?.hasError('pattern')">
+                {{ 'Database name must start with a letter and contain only letters, numbers, and underscores' | translate }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field class="full-width">
+              <mat-label>{{ 'Connection String' | translate }}</mat-label>
+              <textarea matInput formControlName="connectionString" 
+                        placeholder="Server=localhost;Database=ApolloMed_TenantName;..."
+                        rows="3"></textarea>
+              <mat-hint>{{ 'Optional - can be configured later during database provisioning' | translate }}</mat-hint>
+              <mat-error *ngIf="connectionString?.hasError('maxlength')">
+                {{ 'Connection string cannot exceed 500 characters' | translate }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field class="full-width">
+              <mat-label>{{ 'Custom Domain' | translate }}</mat-label>
+              <input matInput formControlName="customDomain" placeholder="tenant.example.com">
+              <mat-hint>{{ 'Optional - for tenants with their own domain' | translate }}</mat-hint>
+              <mat-error *ngIf="customDomain?.hasError('maxlength')">
+                {{ 'Custom domain cannot exceed 255 characters' | translate }}
+              </mat-error>
+              <mat-error *ngIf="customDomain?.hasError('pattern')">
+                {{ 'Please enter a valid domain format' | translate }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <!-- Error message -->
+        <div *ngIf="error()" class="error-message">
+          <mat-icon color="warn">error</mat-icon>
+          <span>{{ error() }}</span>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="form-actions">
+          <button 
+            mat-button 
+            type="button" 
+            (click)="onCancel()"
+            [disabled]="loading()">
+            {{ 'Cancel' | translate }}
+          </button>
+          
+          <button 
+            mat-raised-button 
+            color="primary" 
+            type="submit"
+            [disabled]="loading() || tenantForm.invalid">
+            <mat-spinner *ngIf="loading()" diameter="20"></mat-spinner>
+            <mat-icon *ngIf="!loading()">save</mat-icon>
+            {{ loading() ? ('Creating...' | translate) : ('Create Tenant' | translate) }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

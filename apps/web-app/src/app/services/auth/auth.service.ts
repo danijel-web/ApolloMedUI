@@ -4,6 +4,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { filter } from 'rxjs/operators';
 import { BehaviorSubject } from 'rxjs';
 import { authConfig } from './auth-config';
+import { TenantService } from '@shared/services/tenant.service';
 
 @Injectable({
   providedIn: 'root'
@@ -18,6 +19,7 @@ export class AuthService {
 
   private oauthService: OAuthService = inject(OAuthService);
   private platformId = inject(PLATFORM_ID);
+  private tenantService: TenantService = inject(TenantService);
 
   constructor() {
     // Constructor should be lightweight
@@ -29,13 +31,36 @@ export class AuthService {
 
   login() {
     if (isPlatformBrowser(this.platformId)) {
-       this.oauthService.initCodeFlow();
+      // Pass tenant context as additional parameter
+      const tenantId = this.tenantService.getTenantId();
+      const additionalParams: any = {};
+      
+      if (tenantId) {
+        // Add tenant hint to OAuth flow
+        additionalParams['tenant'] = tenantId;
+      } else {
+        // Fallback: extract tenant from hostname if service failed
+        if (window.location.hostname.includes('.')) {
+          const parts = window.location.hostname.split('.');
+          if (parts[0] !== 'localhost' && parts[0] !== 'www') {
+            additionalParams['tenant'] = parts[0];
+          }
+        }
+      }
+      
+      // Set custom query parameters to ensure tenant parameter is included
+      if (additionalParams.tenant) {
+        this.oauthService.customQueryParams = { tenant: additionalParams.tenant };
+      }
+      
+      this.oauthService.initCodeFlow(additionalParams);
     }
   }
 
   logout() {
     if (isPlatformBrowser(this.platformId)) {
-        this.oauthService.revokeTokenAndLogout(); 
+        // Use logOut with proper configuration instead of revokeTokenAndLogout
+        this.oauthService.logOut();
         this.isAuthenticatedSubject$.next(false);
         this._userProfile = null; 
     }
@@ -96,9 +121,8 @@ export class AuthService {
         this.oauthService.configure(authConfig);
         // console.log('[AuthService - initializeAuth] OAuthService configured.');
 
-        // console.log('[AuthService - initializeAuth] Setting redirect URI...');
-        this.oauthService.redirectUri = window.location.origin + '/';
-        // console.log('[AuthService - initializeAuth] Redirect URI set to:', this.oauthService.redirectUri);
+        // Set redirect URI to maintain tenant context (e.g., acme.localhost:4200/auth-callback)
+        this.oauthService.redirectUri = window.location.origin + '/auth-callback';
 
         // console.log('[AuthService - initializeAuth] Subscribing to events...');
         this.oauthService.events
@@ -118,8 +142,29 @@ export class AuthService {
         // console.log('[AuthService - initializeAuth] Event subscriptions done.');
 
         // console.log('[AuthService - initializeAuth] Loading discovery document and trying login...');
-        await this.oauthService.loadDiscoveryDocumentAndTryLogin();
+        const loginResult = await this.oauthService.loadDiscoveryDocumentAndTryLogin();
         // console.log('[AuthService - initializeAuth] Discovery document loaded and login attempt finished.');
+        
+        // Handle OAuth callback redirect faster
+        if (isPlatformBrowser(this.platformId)) {
+          const currentUrl = window.location.pathname;
+          if (currentUrl === '/auth-callback') {
+            // Process tokens immediately if we have them
+            if (this.oauthService.hasValidAccessToken()) {
+              let redirectUrl = '/home'; // default redirect
+              
+              // If there's a stored redirect URL, use it
+              const storedRedirectUrl = sessionStorage.getItem('auth-redirect-url');
+              if (storedRedirectUrl) {
+                redirectUrl = storedRedirectUrl;
+                sessionStorage.removeItem('auth-redirect-url');
+              }
+              
+              // Navigate away from callback page immediately
+              window.location.href = redirectUrl;
+            }
+          }
+        }
 
         const loggedIn = this.oauthService.hasValidAccessToken();
         this.isAuthenticatedSubject$.next(loggedIn);

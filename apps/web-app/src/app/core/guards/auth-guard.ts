@@ -33,6 +33,8 @@ export const authGuard: CanActivateFn = (
                 return of(true); 
             } else {
                 // console.log('AuthGuard [Browser]: User not logged in after init, redirecting to IDP...');
+                // Store the intended URL for redirect after authentication
+                sessionStorage.setItem('auth-redirect-url', state.url);
                 authService.login();
                 return of(false); 
             }

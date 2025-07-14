@@ -96,22 +96,26 @@
               <button 
               mat-icon-button
               color="primary" 
-              (click)="changeRole(element.name, element.roles?.[0] || 'No Role', element)">
+              (click)="changeRole(element.name, element.roles?.[0] || 'No Role', element)"
+              matTooltip="Edit User Role">
               <mat-icon>edit</mat-icon>
             </button>
-            <!-- <button 
-              mat-raised-button 
-              class="ml-4" 
-              [color]="element.isActive ? 'warn' : 'accent'" 
-              (click)="toggleUserStatus(element)">
-              {{ element.isActive ? 'Disable' : 'Enable' }}
-            </button> -->
+            
+            <button 
+              mat-icon-button
+              color="accent" 
+              class="ml-4"
+              (click)="openChangePasswordDialog(element)"
+              matTooltip="Change Password">
+              <mat-icon>lock</mat-icon>
+            </button>
+            
             <button 
               mat-icon-button
               class="ml-4" 
-              (click)="deleteUser(element.id)">
+              (click)="deleteUser(element.id, element.name)"
+              matTooltip="Delete User">
               <mat-icon>delete</mat-icon>
-             
             </button>
 
             </div>

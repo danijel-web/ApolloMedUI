@@ -3,6 +3,8 @@ import { RouterOutlet } from '@angular/router';
 import { AuthService } from './services/auth/auth.service';
 import { Title } from '@angular/platform-browser';
 import { isPlatformBrowser } from '@angular/common';
+import { TenantService } from '@shared/services/tenant.service';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'app-root',
@@ -13,6 +15,7 @@ import { isPlatformBrowser } from '@angular/common';
 export class AppComponent implements OnInit{
   
   private authService: AuthService = inject(AuthService);
+  private tenantService: TenantService = inject(TenantService);
   private platformId = inject(PLATFORM_ID);
   private titleService: Title = inject(Title);
 
@@ -20,15 +23,19 @@ export class AppComponent implements OnInit{
     this.titleService.setTitle('Apollo Med | Admin');
 
     if (isPlatformBrowser(this.platformId)) {
-       // Initialize authentication first
-       await this.authService.initializeAuth();
+      
+      // Initialize tenant service with environment configuration BEFORE auth
+      this.tenantService.initialize(environment.multiTenant);
 
-       // Hide the initial static loader from index.html
-       const loaderElement = document.getElementById('app-initial-loader');
-       if (loaderElement) {
-         // loaderElement.style.display = 'none'; // Or fade out, then remove
-         loaderElement.remove(); // Remove it completely once Angular is ready
-       }
+      // Initialize auth after tenant context is established
+      await this.authService.initializeAuth();
+
+
+      // Hide the initial static loader from index.html
+      const loaderElement = document.getElementById('app-initial-loader');
+      if (loaderElement) {
+        loaderElement.remove(); // Remove it completely once Angular is ready
+      }
     }
   }
 }

@@ -70,9 +70,11 @@ export const permissionGuard: CanActivateFn = (
     return true;
   } else {
     // console.warn('PermissionGuard: Access denied. Missing permissions:', requiredPermissions);
-    // Optional: Redirect to an 'unauthorized' page or home page
-    // return router.parseUrl('/unauthorized');
-    return false; // Deny access
+    // Redirect to insufficient permissions page with the first required permission
+    const firstPermission = requiredPermissions[0] || '';
+    return router.createUrlTree(['/insufficient-permissions'], {
+      queryParams: { permission: firstPermission }
+    });
   }
 };
 

@@ -14,8 +14,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { RoleDto, UserDto } from '@shared/models/admin/roles/role.dto';
 import { HasPermissionDirective } from '@shared/directives/has-permission.directive'; // Import the directive
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { CreateUserComponent } from '../create-user/create-user.component'; // Import the CreateUserComponent
-import { EditUserComponent } from '../edit-user/edit-user.component'; // Import the EditUserComponent
+import { EditUserComponent } from '../edit-user/edit-user.component';
+import { ChangePasswordComponent } from '../change-password/change-password.component'; // Import the EditUserComponent
 
 @Component({
   selector: 'app-user-management',
@@ -29,6 +31,7 @@ import { EditUserComponent } from '../edit-user/edit-user.component'; // Import 
     MatButtonModule,
     MatSelectModule,
     MatProgressSpinnerModule,
+    MatTooltipModule,
     CommonModule,
     FormsModule, // Add FormsModule for two-way binding
     HasPermissionDirective
@@ -157,14 +160,38 @@ export class UserListComponent {
     });
   }
 
-    deleteUser(userId: string): void {
-      debugger
-      this.roleAdminService.deleteUser(userId).subscribe({
-        next: () => {
-          debugger
-          this.notificationService.showSuccess('User deleted successfully!');
-          this.loadUsers(); // Refresh the user list after deletion
-        }})
-     }
+  openChangePasswordDialog(user: any): void {
+    const dialogRef = this.dialog.open(ChangePasswordComponent, {
+      width: '450px',
+      disableClose: true,
+      data: {
+        userId: user.id,
+        userName: user.name
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Password changed successfully');
+      }
+    });
+  }
+
+    deleteUser(userId: string, userName: string): void {
+      const confirmMessage = `Are you sure you want to delete user "${userName}"? This action cannot be undone.`;
+      
+      if (confirm(confirmMessage)) {
+        this.roleAdminService.deleteUser(userId).subscribe({
+          next: () => {
+            this.notificationService.showSuccess('User deleted successfully!');
+            this.loadUsers(); // Refresh the user list after deletion
+          },
+          error: (error) => {
+            console.error('Error deleting user:', error);
+            this.notificationService.showError('Failed to delete user. Please try again.');
+          }
+        });
+      }
+    }
 
 }
