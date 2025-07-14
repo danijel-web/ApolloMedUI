@@ -38,9 +38,16 @@ export class ShoutcutManagementCreateComponent {
     this.successMsg = '';
     this.errorMsg = '';
     this.isLoading = true;
+    
+    // Debug: Log the shortcut data being sent
+    console.log('Sending shortcut data:', this.shortcut);
+    console.log('Shortcut name:', this.shortcut.name);
+    console.log('Shortcut icon:', this.shortcut.icon);
+    console.log('Shortcut screenUrl:', this.shortcut.screenUrl);
+    
     this.shortcutService.addNewShortcut(this.shortcut).subscribe({
-      next: () => {
-        debugger
+      next: (response) => {
+        console.log('Shortcut created successfully:', response);
         this.successMsg = 'Shortcut created successfully!';
         this.shortcut = { name: '', icon: '', screenUrl: '' };
         this.isLoading = false;
@@ -48,9 +55,17 @@ export class ShoutcutManagementCreateComponent {
           this.dialogRef.close(true);
         }
       },
-      error: () => {
-        debugger
-        this.errorMsg = 'Failed to create shortcut.';
+      error: (error) => {
+        console.error('Error creating shortcut:', error);
+        if (error.error && error.error.message) {
+          this.errorMsg = error.error.message;
+        } else if (error.status === 400) {
+          this.errorMsg = 'Invalid shortcut data. Please check all fields.';
+        } else if (error.status === 500) {
+          this.errorMsg = 'Server error. Please try again later.';
+        } else {
+          this.errorMsg = 'Failed to create shortcut. Please try again.';
+        }
         this.isLoading = false;
       }
     });

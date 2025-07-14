@@ -2,7 +2,7 @@
 <form (ngSubmit)="addNewShortcut()" #shortcutForm="ngForm" mat-dialog-content>
   <mat-form-field appearance="fill" class="full-width">
     <mat-label>Name</mat-label>
-    <input matInput id="name" name="name" [(ngModel)]="shortcut.name" />
+    <input matInput id="name" name="name" [(ngModel)]="shortcut.name" required />
   </mat-form-field>
   <mat-form-field appearance="fill" class="full-width">
     <mat-label>Icon</mat-label>
@@ -13,7 +13,7 @@
     <input matInput id="screenUrl" name="screenUrl" [(ngModel)]="shortcut.screenUrl" required />
   </mat-form-field>
   <div class="actions">
-    <button mat-raised-button color="primary" type="submit" [disabled]="isLoading || !shortcut.icon || !shortcut.screenUrl">
+    <button mat-raised-button color="primary" type="submit" [disabled]="isLoading || !shortcut.name || !shortcut.icon || !shortcut.screenUrl">
       {{ isLoading ? 'Creating...' : 'Create Shortcut' }}
     </button>
     <button mat-button type="button" (click)="closeDialog()">Cancel</button>

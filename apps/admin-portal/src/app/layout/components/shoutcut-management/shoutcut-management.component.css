@@ -36,16 +36,33 @@
 .shortcut-card {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   background: #f1f5f9;
   border-radius: 8px;
   padding: 14px 18px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.04);
 }
 
+.shortcut-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
 .shortcut-icon {
   font-size: 25px;
   color: #2563eb;
   margin-right: 18px;
+}
+
+.edit-button {
+  color: #64748b;
+  transition: color 0.2s;
+  margin-left: 16px;
+}
+
+.edit-button:hover {
+  color: #2563eb;
 }
 
 .shortcut-info {
