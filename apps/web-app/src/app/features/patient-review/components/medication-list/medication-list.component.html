@@ -208,7 +208,7 @@
               <!-- Laake -->
               <td class="py-2 px-4 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646]">{{ row.medicine }}</td>
               <!-- Tabl -->
-              <td class="py-2 px-4 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646]">{{ row.table }}</td>
+              <td class="py-2 px-4 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646]">{{ row.tablet }}</td>
               <!-- Annos -->
               <td class="py-2 px-4 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646]">{{ row.year }}</td>
               <!-- Reitti -->
@@ -221,7 +221,7 @@
               <td class="py-2 px-4 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646]">
                 <div class="flex flex-row items-center justify-between">
                   <ng-container *ngIf="hoveredRowIndex === i; else emptyButtons">
-                    <button class="bg-[#0880EA] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'CHANGE' | translate }}</button>
+                    <button class="bg-[#0880EA] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold" (click)="onEditMedicine(row, i)">{{ 'CHANGE' | translate }}</button>
                     <button class="bg-[#00447F] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
                     <button class="bg-[#C6CED9] text-[#00265E] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
                   </ng-container>
@@ -246,7 +246,7 @@
               <span class="font-semibold text-lg">{{ row.medicine }}</span>
             </div>
             <div class="flex flex-wrap gap-2 text-[15px] text-[#464646] mb-2">
-              <span><b>{{ 'TABLE' | translate }}:</b> {{ row.table }}</span>
+              <span><b>{{ 'TABLET' | translate }}:</b> {{ row.tablet }}</span>
               <span><b>{{ 'DOSAGE' | translate }}:</b> {{ row.year }}</span>
               <span><b>{{ 'ROUTE' | translate }}:</b> {{ row.route }}</span>
               <span><b>{{ 'STATUS' | translate }}:</b> {{ row.status }}</span>
@@ -254,7 +254,7 @@
             <div class="gap-2 text-[18px] text-[#464646] w-full"><span class="font-semibold">{{ 'DOSE_LIMIT' | translate }}:</span><app-progress-bar [progress]="row.annosraja"></app-progress-bar></div>
 
             <div class="flex flex-row gap-2 mt-2">
-              <button class="bg-[#0880EA] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'CHANGE' | translate }}</button>
+              <button class="bg-[#0880EA] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold" (click)="onEditMedicine(row, i)">{{ 'CHANGE' | translate }}</button>
               <button class="bg-[#00447F] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
               <button class="bg-[#C6CED9] text-[#00265E] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
             </div>
@@ -272,95 +272,14 @@
   </div>
 </div>
 
-<div *ngIf="showAddDrugModal" class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">
-  <div class="relative w-[300px] md:w-[628px] min-h-[200px] rounded-[12px] bg-white">
-    <div class="px-8 py-4 bg-[#F2F4F7] rounded-t-[12px] border border-[#DFDFDF]">
-      <div class="text-[#343434] text-[24px] font-semibold">{{ 'PRESCRIBE_NEW_MEDICATION' | translate }}</div>
-      <div class="text-[#343434] text-[18px] mt-1">{{ 'FILL_IN_THE_FORM_BELOW_TO_PRESCRIBE_A_NEW_MEDICATION' | translate }}.</div>
-    </div>
-    <div class="px-8 py-4 bg-white rounded-b-[12px] border border-[#DFDFDF] max-h-[calc(90vh-160px)] overflow-y-auto">
-      <div class="flex flex-row items-center justify-between border-b-[1px] border-[#DFDFDF] pb-2">
-        <span class="text-[14px] text-[#757575] font-semibold">{{ patient?.fullName }}, {{ patient?.city }}</span>
-        <div class="flex flex-row items-center gap-2">
-          <span class="text-[14px] text-[#757575] font-semibold">{{ patient?.updatedAt }}</span>
-          <mat-icon class="!text-[14px] !text-[#757575] !cursor-pointer !w-[14px] !h-[14px]">edit</mat-icon>
-        </div>
-      </div>
-      <div class="mt-6 flex flex-col gap-4 border-b-[1px] border-[#DFDFDF] pb-4">
-        <div class="text-[20px] text-[#111320] font-semibold">{{ 'PATIENT_INFORMATION' | translate }}</div>
-        <div class="md:flex grid grid-cols-1 md:flex-row gap-4 items-center">
-          <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'NAME' | translate }}:</label>
-            <app-input [disabled]="true" [(value)]="name"></app-input>
-          </div>
-          <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}:</label>
-            <app-input [disabled]="true"[(value)]="personalId"></app-input>
-          </div>
-        </div>
-        <div class="md:flex grid grid-cols-1 md:flex-row gap-4 items-end">
-          <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'IDENTIFICATION_METHOD' | translate }}:</label>
-            <app-select placeholder="{{ 'SELECT' | translate }}" [options]="identificationMethodOptions" [(value)]="identificationMethod"></app-select>
-          </div>
-          <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'ADDITIONAL_EXPLANATION' | translate }}:</label>
-            <app-input [(value)]="additionalExplanation"></app-input>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-6 flex flex-col gap-4 border-b-[1px] border-[#DFDFDF] pb-4">
-        <div class="text-[20px] text-[#111320] font-semibold">{{ 'PRESCRIBE_MEDICATION' | translate }}</div>
-        <div class="flex flex-row gap-4 items-center">
-          <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'CHOOSE_MEDICINE' | translate }}:</label>
-            <app-autocomplete-select
-              [options]="medicineOptions"
-              [(value)]="medicine"
-              prefixIcon="search"
-              suffixIcon="mic_none"
-              placeholder="Write the name of the active ingredient..."
-            ></app-autocomplete-select>
-          </div>
-        </div>
-        <div class="md:flex grid grid-cols-1 md:flex-row gap-4 items-center">
-          <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'TABLET' | translate }}:</label>
-            <app-input [(value)]="tablet"></app-input>
-          </div>
-          <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'DOSE' | translate }}:</label>
-            <app-input [(value)]="dose"></app-input>
-          </div>
-        </div>
-        <div class="md:flex grid grid-cols-1 md:flex-row gap-4 items-end">
-          <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'ROUTE' | translate }}:</label>
-            <app-input [(value)]="route"></app-input>
-          </div>
-          <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">Status:</label>
-            <app-input [(value)]="status"></app-input>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-row gap-2 items-center justify-end mt-4">
-        <div>
-          <div class="p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]">
-            <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
-          </div>
-        </div>
-        <div>
-          <div class="p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[12px]"
-                (click)="showAddDrugModal = false">
-            <div class="!text-[16px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div *ngIf="showAddDrugModal">
+  <app-add-medicine-modal
+    [patient]="patient"
+    [editMedicine]="editingMedicine"
+    [isEdit]="editingMedicineIndex !== null"
+    (close)="showAddDrugModal = false; editingMedicineIndex = null; editingMedicine = null"
+    (saveMedicine)="onAddMedicine($event)">
+  </app-add-medicine-modal>
 </div>
 
 <div *ngIf="showApplyPrescriptionCenterModal" class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">

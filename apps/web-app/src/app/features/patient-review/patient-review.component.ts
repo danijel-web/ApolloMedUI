@@ -752,10 +752,7 @@ export class PatientReviewComponent implements OnInit {
     selectTimeRange: '',
     startDate: '',
     medicineTableData: [
-      { checked: false, color: '#FF0000', medicine: 'Aspirin', table: '2.5mg', year: '1x1', route: 'PO', annosraja: 50, status: 'permant' },
-      { checked: false, color: '#00FF00', medicine: 'Paracetamol', table: '100mg', year: '1x1', route: 'PO', annosraja: 30, status: 'Temporary' },
-      { checked: false, color: '#00FF00', medicine: 'Panadol', table: '1g', year: '1x3', route: 'PO', annosraja: 1, status: 'If necessary' },
-      { checked: false, color: '#00FF00', medicine: 'Panadol', table: '1g', year: '1x3', route: 'PO', annosraja: 99, status: 'If necessary' }
+      { identificationMethod: 'Social Security Number', additionalExplanation: 'asd', checked: false, color: '#00FF00', medicine: 'Panadol', table: '1g', year: '1x3', route: 'PO', annosraja: 99, status: 'If necessary' }
     ],
   };
 

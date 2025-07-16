@@ -10,6 +10,7 @@ import { CollapsiblePanelComponent } from '../../../../shared/components/collaps
 import { Router } from '@angular/router';
 import { AppAutocompleteSelectComponent } from '../../../../shared/components/app-autocomplete-select/app-autocomplete-select.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { AddMedicineModalComponent } from '../../components/modal/add-medicine/add-medicine-modal.component';
 
 @Component({
   selector: 'app-medication-list',
@@ -25,7 +26,8 @@ import { TranslateModule } from '@ngx-translate/core';
     AppSelectComponent,
     CollapsiblePanelComponent,
     AppAutocompleteSelectComponent,
-    TranslateModule
+    TranslateModule,
+    AddMedicineModalComponent
   ],
   templateUrl: './medication-list.component.html',
   styleUrls: ['./medication-list.component.css']
@@ -48,28 +50,8 @@ export class MedicationListComponent {
   isCompare: boolean = false;
 
   hoveredRowIndex: number | null = null;
-
-
-  name: string = '';
-  personalId: string = '';
-  identificationMethod: string = '';
-  identificationMethodOptions: string[] = ['Personal identification Number', 'Driver\'s license', 'Passport'];
-  additionalExplanation: string = '';
-
-  medicineOptions: string[] = [
-    'Aspirin',
-    'Paracetamol',
-    'Ibuprofen',
-    'Amoxicillin',
-    'Metformin'
-  ];
-  medicine: string = '';
-
-  tablet: string = '';
-  dose: string = '';
-  route: string = '';
-  status: string = '';
-
+  editingMedicineIndex: number | null = null;
+  editingMedicine: any = null;
 
 
   prescriptions = [
@@ -125,6 +107,29 @@ export class MedicationListComponent {
 
   onFieldChange() {
     this.dataChange.emit(this.data);
+  }
+
+  onEditMedicine(row: any, index: number) {
+    this.editingMedicineIndex = index;
+    // Make a copy to avoid mutating the table directly before save
+    this.editingMedicine = { ...row };
+    this.showAddDrugModal = true;
+  }
+
+  onAddMedicine(medicineData: any) {
+    if (this.data && Array.isArray(this.data.medicineTableData)) {
+      if (this.editingMedicineIndex !== null) {
+        // Update existing
+        this.data.medicineTableData[this.editingMedicineIndex] = medicineData;
+      } else {
+        // Add new
+        this.data.medicineTableData.push(medicineData);
+      }
+      this.dataChange.emit(this.data);
+    }
+    this.showAddDrugModal = false;
+    this.editingMedicineIndex = null;
+    this.editingMedicine = null;
   }
 
 } 
