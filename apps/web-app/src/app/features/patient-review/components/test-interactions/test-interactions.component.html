@@ -1,79 +1,135 @@
   <div class="flex flex-col gap-6">
     <div class="relative">
       <div class="flex flex-row items-start gap-x-2 mb-2">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="visitText">
+        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.visitNote" (ngModelChange)="onDataChange()">
         <label class="block text-[18px] text-[#464646]">{{ 'VISIT_NOTE' | translate }}</label>
       </div>
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="visitTextDesc" [disabled]="!visitText" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('visitText')"></textarea>
+      <textarea 
+        [(ngModel)]="data.visitNoteDesc" 
+        [disabled]="!data.visitNote" 
+        rows="3" 
+        class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        (focus)="onTextareaFocus('visitText')"
+        (ngModelChange)="onDataChange()"
+        >
+      </textarea>
     </div>
 
     <div class="relative">
       <div class="flex flex-row items-start gap-x-2 mb-2">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="interimAssessment">
+        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.interimAssessment" (ngModelChange)="onDataChange()">
         <label class="block text-[18px] text-[#464646]">{{ 'INTERIM_ASSESSMENT' | translate }}</label>
       </div>
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="interimAssessmentDesc" [disabled]="!interimAssessment" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('interimAssessment')"></textarea>
+      <textarea 
+        [(ngModel)]="data.interimAssessmentDesc" 
+        [disabled]="!data.interimAssessment" 
+        rows="3" 
+        class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        (focus)="onTextareaFocus('interimAssessment')"
+        (ngModelChange)="onDataChange()"
+        >
+      </textarea>
     </div>
 
     <div class="relative">
       <div class="flex flex-row items-start gap-x-2 mb-2">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="finalStatement">
+        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.finalReport" (ngModelChange)="onDataChange()">
         <label class="block text-[18px] text-[#464646]">{{ 'FINAL_REPORT' | translate }}</label>
       </div>
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="finalStatementDesc" [disabled]="!finalStatement" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('finalStatement')"></textarea>
+      <textarea 
+        [(ngModel)]="data.finalReportDesc" 
+        [disabled]="!data.finalReport" 
+        rows="3" 
+        class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        (focus)="onTextareaFocus('finalStatement')"
+        (ngModelChange)="onDataChange()"
+        >
+      </textarea>
     </div>
 
     <div class="relative">
       <div class="flex flex-row items-start gap-x-2 mb-2">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="remoteReception">
+        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.remoteReception" (ngModelChange)="onDataChange()">
         <label class="block text-[18px] text-[#464646]">{{ 'REMOTE_RECEPTION' | translate }}</label>
       </div>
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="remoteReceptionDesc" [disabled]="!remoteReception" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('remoteReception')"></textarea>
+      <textarea
+        [(ngModel)]="data.remoteReceptionDesc"
+        [disabled]="!data.remoteReception" 
+        rows="3" 
+        class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        (focus)="onTextareaFocus('remoteReception')"
+        (ngModelChange)="onDataChange()"
+        >
+      </textarea>
     </div>
 
     <div class="relative">
       <div class="flex flex-row items-start gap-x-2 mb-2">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="careCall">
+        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.nursingCall" (ngModelChange)="onDataChange()">
         <label class="block text-[18px] text-[#464646]">{{ 'NURSING_CALL' | translate }}</label>
       </div>
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="careCallDesc" [disabled]="!careCall" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('careCall')"></textarea>
+      <textarea 
+        [(ngModel)]="data.nursingCallDesc" 
+        [disabled]="!data.nursingCall" 
+        rows="3" 
+        class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none"
+        (focus)="onTextareaFocus('careCall')"
+        (ngModelChange)="onDataChange()"
+        >
+      </textarea>
     </div>
 
     <div class="relative">
       <div class="flex flex-row items-start gap-x-2 mb-2">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="consultationRequest">
+        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.consultationRequest" (ngModelChange)="onDataChange()">
         <label class="block text-[18px] text-[#464646]">{{ 'CONSULTATION_REQUEST' | translate }}</label>
       </div>
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="consultationRequestDesc" [disabled]="!consultationRequest" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('consultationRequest')"></textarea>
+      <textarea 
+        [(ngModel)]="data.consultationRequestDesc" 
+        [disabled]="!data.consultationRequest" 
+        rows="3" 
+        class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        (focus)="onTextareaFocus('consultationRequest')"
+        (ngModelChange)="onDataChange()"
+        >
+      </textarea>
     </div>
 
     <div class="relative">
       <div class="flex flex-row items-start gap-x-2 mb-2">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="consultationResponse">
+        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.consultationResponse" (ngModelChange)="onDataChange()">
         <label class="block text-[18px] text-[#464646]">{{ 'CONSULTATION_RESPONSE' | translate }}</label>
       </div>
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-        <textarea [(ngModel)]="consultationRequestDesc" [disabled]="!consultationRequest" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('consultationRequest')"></textarea>
+      <textarea 
+        [(ngModel)]="data.consultationResponseDesc" 
+        [disabled]="!data.consultationResponse" 
+        rows="3" 
+        class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        (focus)="onTextareaFocus('consultationRequest')"
+        (ngModelChange)="onDataChange()"
+        >
+      </textarea>
     </div>
 
     <div class="relative">
@@ -83,7 +139,14 @@
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="reasonForVisitDesc" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('consultationRequest')"></textarea>
+      <textarea 
+        [(ngModel)]="data.reasonForVisit" 
+        rows="3" 
+        class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        (focus)="onTextareaFocus('consultationRequest')"
+        (ngModelChange)="onDataChange()"
+        >
+      </textarea>
     </div>
 
     <div class="relative">
@@ -93,7 +156,14 @@
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="previousInformationDesc"  rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('consultationRequest')"></textarea>
+      <textarea 
+        [(ngModel)]="data.medicalHistory"  
+        rows="3" 
+        class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        (focus)="onTextareaFocus('consultationRequest')"
+        (ngModelChange)="onDataChange()"
+        >
+    </textarea>
     </div>
 
     <div class="relative">
@@ -103,7 +173,14 @@
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="currentStatusDesc" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('consultationRequest')"></textarea>
+      <textarea
+        [(ngModel)]="data.currentStatus" 
+        rows="3" 
+        class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        (focus)="onTextareaFocus('consultationRequest')"
+        (ngModelChange)="onDataChange()"
+      >
+    </textarea>
     </div>
 
     <div class="relative">
@@ -113,18 +190,31 @@
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="planDesc" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('consultationRequest')"></textarea>
+      <textarea 
+        [(ngModel)]="data.plan" 
+        rows="3" 
+        class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none"
+        (focus)="onTextareaFocus('consultationRequest')"
+        (ngModelChange)="onDataChange()"
+        >
+      </textarea>
     </div>
 
     <div class="relative">
       <div class="flex flex-row items-start gap-x-2 mb-2">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="diagnosis">
+        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.diagnosis" (ngModelChange)="onDataChange()">
         <label class="block text-[18px] text-[#464646]">{{ 'DIAGNOSIS' | translate }} ({{ 'ICD_CODE' | translate }})</label>
       </div>
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <app-input [value]="diagnosis" placeholder="{{ 'SEARCH_BY_CODE_OR_NAME' | translate }}" prefixIcon="search" suffixIcon="mic_none"></app-input>
+      <app-input 
+        [(value)]="data.diagnosisDesc" 
+        placeholder="{{ 'SEARCH_BY_CODE_OR_NAME' | translate }}" 
+        prefixIcon="search" 
+        suffixIcon="mic_none"
+        (ngModelChange)="onDataChange()"
+      ></app-input>
     </div>
 
     <div class="relative">
@@ -132,7 +222,14 @@
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="plan" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('action')"></textarea>
+      <textarea 
+        [(ngModel)]="data.procedures" 
+        rows="5" 
+        class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        (focus)="onTextareaFocus('action')"
+        (ngModelChange)="onDataChange()"
+      >
+    </textarea>
     </div>
 
     <div class="flex flex-col gap-6">
@@ -140,18 +237,18 @@
       <div class="hidden lg:block">
         <table class="min-w-full divide-y divide-[#e1e1e1]">
           <tbody>
-            <tr>
-              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">Emconcor</td>
-              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">2.5mg</td>
-              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">1x1</td>
-              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">PO</td>
-              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">permanent</td>
+            <tr *ngFor="let medication of data.medicationList">
+              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{medication.name}}</td>
+              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{medication.tablet}}</td>
+              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{medication.dosage}}</td>
+              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{medication.route}}</td>
+              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{medication.status}}</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="block lg:hidden">
-        <div class="bg-white rounded-lg shadow border border-[#DFDFDF] p-4 mb-2">
+        <div class="bg-white rounded-lg shadow border border-[#DFDFDF] p-4 mb-2" *ngFor="let medication of data.medicationList">
           <div class="flex flex-col gap-1">
             <div><span class="font-semibold">{{ 'MEDICATION' | translate }}:</span> Emconcor</div>
             <div><span class="font-semibold">{{ 'TABLET' | translate }}:</span> 2.5mg</div>

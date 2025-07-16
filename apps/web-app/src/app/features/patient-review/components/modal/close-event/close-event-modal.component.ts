@@ -1,8 +1,12 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
+import { dummyWorkList, dummyDraftData } from '../../../../../utils/dummy';
+import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
+import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-close-event-modal',
@@ -14,29 +18,34 @@ import { FormsModule } from '@angular/forms';
 export class CloseEventModalComponent {
   @Output() closeCloseEventModal = new EventEmitter<void>();
   @Output() confirmCloseEventModal = new EventEmitter<void>();
+  @Input() createVisitNoteData: any;
+  @Input() createReferralData: any;
+  @Input() medicationListData: any;
+  @Input() createPrescriptionData: any;
+  @Input() laboratoryReferralData: any;
+  @Input() imagingReferralData: any;
+  @Input() testInteractionsData: any;
+  @Input() medicalAData: any;
+  @Input() medicalBData: any;
+  @Input() medicalCData: any;
+  @Input() medicalDData: any;
+  @Input() examinationTreatmentKelaData: any;
+  @Input() statementTreatmentKelaData: any;
+  @Input() patient: any;
+  @Input() eventId: string;
+
+  constructor(
+    private patientService: PatientService,
+    private router: Router
+  ) { }
+
 
   showConfirmModal = false;
 
   data = {
-    patientName: '123123',
-    patientPersonalIdentificationCode: '123123',
-    patientIdentificationMethod: '123123',
-    patientAdditionalExplanationForIdentification: '123123',
-    patientReasonForTreatment: '123123',
-    patientActiveIngredient: '123123',
-    purposeOfMedication: '123123',
-    patientEntryMethod: '123123',
-    dosageInstructions: '123123',
-    packageSize: '123123',
-    numberOfPackages: '123123',
     medicationStartDate: '123123',
-    permanentMedicaion: '123123',
-    iteration: '123123',
-    expirationDate: '123123',
-    messageToPharmacy: '123123',
     restrictionsAndScecialMarkings: '123123',
-    patientPurposeOfMedication: '123123',
-    patientDosageInstructions: '123123',
+    assignmentAndPlan: '123123',
   }
 
   confirmCloseEvent() {
@@ -47,5 +56,55 @@ export class CloseEventModalComponent {
     this.closeCloseEventModal.emit();
   }
 
+  saveAsDraft() {
+    const newWorkListEntry = {
+      time: new Date().getHours() + ':' + new Date().getMinutes(),
+      fullName: this.patient.fullName,
+      identifier: this.patient.patientId,
+      type: 'Draft',
+      appointmentId: this.eventId,
+      notes: [
+        { comment: this.laboratoryReferralData?.additionalInformation, createdDate: new Date().toISOString() }
+      ],
+      currentNoteIndex: 0,
+      showNotes: false
+    };
 
+    const existingWorkListIndex = dummyWorkList.findIndex(w => w.appointmentId === this.eventId);
+    if (existingWorkListIndex !== -1) {
+      dummyWorkList[existingWorkListIndex] = newWorkListEntry;
+    } else {
+      dummyWorkList.push(newWorkListEntry);
+    }
+
+    const newDraft = {
+      draftId: this.eventId,
+      draft: {
+        createVisitNoteData: this.createVisitNoteData,
+        createReferralData: this.createReferralData,
+        medicationListData: this.medicationListData,
+        createPrescriptionData: this.createPrescriptionData,
+        laboratoryReferralData: this.laboratoryReferralData,
+        imagingReferralData: this.imagingReferralData,
+        testInteractionsData: this.testInteractionsData,
+        medicalAData: this.medicalAData,
+        medicalBData: this.medicalBData,
+        medicalCData: this.medicalCData,
+        medicalDData: this.medicalDData,
+        examinationTreatmentKelaData: this.examinationTreatmentKelaData,
+        statementTreatmentKelaData: this.statementTreatmentKelaData,
+      }
+    };
+
+    const existingDraftIndex = dummyDraftData.findIndex(d => d.draftId === this.eventId);
+    if (existingDraftIndex !== -1) {
+      dummyDraftData[existingDraftIndex] = newDraft;
+    } else {
+      dummyDraftData.push(newDraft);
+    }
+
+    this.closeCloseEventModal.emit();
+    this.router.navigate(['/home']);
+    // Optionally, you can close the modal or show a notification here
+  }
 } 

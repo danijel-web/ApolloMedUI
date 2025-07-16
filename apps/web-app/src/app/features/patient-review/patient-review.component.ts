@@ -42,6 +42,7 @@ import { TestInteractionsComponent } from './components/test-interactions/test-i
 import { CloseEventModalComponent } from './components/modal/close-event/close-event-modal.component';
 import { ConfirmCloseEventModalComponent } from './components/modal/confirm-close-event/confirm-close-event-modal.component';
 import { FilterEventComponent } from './components/filter-event/filter-event.component';
+
 @Component({
   selector: 'app-patient-review',
   standalone: true,
@@ -92,6 +93,7 @@ import { FilterEventComponent } from './components/filter-event/filter-event.com
   styleUrls: ['./patient-review.component.css']
 })
 export class PatientReviewComponent implements OnInit {
+  // Patient Review
   patientId: string | null = null;
   eventId: string | null = null;
   patient: PatientDto | null = null;
@@ -131,16 +133,16 @@ export class PatientReviewComponent implements OnInit {
   selectedTestOrder: string[] = [];
   isOpen = false;
 
-  drugGroup_all: boolean = false;
-  drugGroup_antibiotics: boolean = false;
-  drugGroup_heartMedicines: boolean = false;
-  drugGroup_farmacaFennia: boolean = false;
+  medicationGroup_all: boolean = false;
+  medicationGroup_antibiotics: boolean = false;
+  medicationGroup_heartMedicines: boolean = false;
+  medicationGroup_farmacaFennia: boolean = false;
 
-  selfDeterminded_all: boolean = false;
-  selfDeterminded_selfDetermined: boolean = false;
-  selfDeterminded_confirmedByDoctor: boolean = false;
-  selfDeterminded_awaitingRevision: boolean = false;
-  selfDeterminded_discontinuedByPatient: boolean = false;
+  selfPrescribed_all: boolean = false;
+  selfPrescribed_selfDetermined: boolean = false;
+  selfPrescribed_confirmedByDoctor: boolean = false;
+  selfPrescribed_awaitingRevision: boolean = false;
+  selfPrescribed_discontinuedByPatient: boolean = false;
 
   duration_all: boolean = false;
   duration_brief: boolean = false;
@@ -163,14 +165,14 @@ export class PatientReviewComponent implements OnInit {
   lastModified_customInterval: boolean = false;
   lastModifiedDate: string = '';
 
-  accordingToDG: string = '';
-  dg: string = '';
-  moreInformation: string = '';
-  timeInterval: string = '';
-  startDate: string = '';
+  routeOfAdministration: string = '';
+  diagnosis: string = '';
+  addAdditionalInformation: string = '';
+  selectTimeRange: string = '';
+  selectStartDate: string = '';
   
   // Add Medicine Modal Table Data
-  addMedicineTableData = [
+  medicineTableData = [
     { checked: false, color: '#FF0000', medicine: 'Aspirin', table: '2.5mg', year: '1x1', route: 'PO', annosraja: 50, status: 'permant' },
     { checked: false, color: '#00FF00', medicine: 'Paracetamol', table: '100mg', year: '1x1', route: 'PO', annosraja: 30, status: 'Temporary' },
     { checked: false, color: '#00FF00', medicine: 'Panadol', table: '1g', year: '1x3', route: 'PO', annosraja: 1, status: 'If necessary' },
@@ -290,13 +292,18 @@ export class PatientReviewComponent implements OnInit {
 
   ngOnInit(): void {
     this.patientId = this.route.snapshot.paramMap.get('patientId');
-    // this.eventId = this.route.snapshot.paramMap.get('eventId');
-    this.eventId = '123';
+    this.eventId = this.route.snapshot.paramMap.get('eventId');
     if (this.patientId) {
       this.loadPatientData();
     } else {
       this.error = 'Patient ID is required';
     }
+
+    if (this.eventId) {
+      this.loadDraftData();
+    }
+
+    
 
     // Check if there's a shortcut destination in localStorage
     const stDest = localStorage.getItem('shortcut_destination');
@@ -384,6 +391,38 @@ export class PatientReviewComponent implements OnInit {
       }
     });
   }
+
+  private loadDraftData(): void {
+    this.isLoading = true;
+    this.error = null;
+
+    this.patientService.getDraftData(this.eventId!).subscribe({
+      next: (data) => {
+
+        this.createVisitNoteData = data?.draft?.createVisitNoteData || this.createVisitNoteData;
+        this.createReferralData = data?.draft?.createReferralData || this.createReferralData;
+        this.medicationListData = data?.draft?.medicationListData || this.medicationListData;
+        this.createPrescriptionData = data?.draft?.createPrescriptionData || this.createPrescriptionData;
+        this.laboratoryReferralData = data?.draft?.laboratoryReferralData || this.laboratoryReferralData;
+        this.imagingReferralData = data?.draft?.imagingReferralData || this.imagingReferralData;
+        this.testInteractionsData = data?.draft?.testInteractionsData || this.testInteractionsData;
+        this.medicalAData = data?.draft?.medicalAData || this.medicalAData;
+        this.medicalBData = data?.draft?.medicalBData || this.medicalBData;
+        this.medicalCData = data?.draft?.medicalCData || this.medicalCData;
+        this.medicalDData = data?.draft?.medicalDData || this.medicalDData;
+        this.examinationTreatmentKelaData = data?.draft?.examinationTreatmentKelaData || this.examinationTreatmentKelaData;
+        this.statementTreatmentKelaData = data?.draft?.statementTreatmentKelaData || this.statementTreatmentKelaData;
+
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Error loading patient draft data:', error);
+        this.error = 'Failed to load patient draft data. Please try again later.';
+        this.isLoading = false;
+      }
+    })
+  }
+
 
   private loadAppointments(): void {
     if (!this.patientId) return;
@@ -601,7 +640,6 @@ export class PatientReviewComponent implements OnInit {
   onOpenCloseEventModal() {
     this.showCloseEventModal = true;
     this.showMobileMedicalSidebar = false;
-    
   }
 
   onCloseCloseEventModal() {
@@ -630,6 +668,467 @@ export class PatientReviewComponent implements OnInit {
     this.selectedDepartmentCode = code;
   }
 
+  createVisitNoteData = {
+    visitNote: false,
+    nursingCall: false,
+    interimAssessment: false,
+    consultationRequest: false,
+    finalStatement: false,
+    consultationResponse: false,
+    remoteConsulation: false,
+    reasonForVisit: '',
+    medicalHistory: '',
+    currentStatus: '',
+    plan: '',
+    diagnosis: '',
+    procedures: ''
+  };
 
+  createReferralData = {
+    referingInstitution : '',
+    date : '',
+    dateOfReferralReceipt : '',
+    nameAndAddressOfReceivingHospital : '',
+    urgencyClassification : '',
+    specialtyToWhichReferred : '',
+    personalId : '',
+    patientLastAndFirstNames : '',
+    occupation : '',
+    patientStreetAddress : '',
+    postalCode : '',
+    postalCity : '',
+    homeMunicipality : '',
+    phoneNumberHome : '',
+    phoneNumberWork : '',
+    employmentStatus : '',
+    diagnosisOrCardinalSymptom : '',
+    medicalHisoryCurrentIllness : '',
+    referringPhysicianUnit : '',
+    referringPhysicianRequiresFinalReport : 'yes',
+    patientBringsAttaches : 'x-rays/reports',
+    patientBringsAttachesOtherDesc : '',
+    referringPhysicianSignature : '',
+    referringPhysicianAddress : '',
+    specializedLevelHospitalCare : '',
+    careLevelGroup : '',
+    chiefPhysicianApproval : '',
+    hospital : '',
+    hospitalOptions : ['Hospital 1', 'Hospital 2', 'Hospital 3'],
+    phoneNumber : '',
+  };
+
+  medicationListData = {
+    medicationGroup_all: false,
+    medicationGroup_antibiotics: false,
+    medicationGroup_heartMedicines: false,
+    medicationGroup_farmacaFennia: false,
+    selfPrescribed_all: false,
+    selfPrescribed_selfDetermined: false,
+    selfPrescribed_confirmedByDoctor: false,
+    selfPrescribed_awaitingRevision: false,
+    selfPrescribed_discontinuedByPatient: false,
+    duration_all: false,
+    duration_brief: false,
+    duration_prolonged: false,
+    duration_temporary: false,
+    duration_continuous: false,
+    routeOfAdministration_oral: false,
+    routeOfAdministration_injection: false,
+    routeOfAdministration_locally: false,
+    routeOfAdministration_inhaling: false,
+    routeOfAdministration_familyBusiness: false,
+    routeOfAdministration_skinSurgery: false,
+    lastModified_all: false,
+    lastModified_lastWeek: false,
+    lastModified_lastMonth: false,
+    lastModified_last3Months: false,
+    lastModified_last6Months: false,
+    lastModified_lastYear: false,
+    lastModified_customInterval: false,
+    lastModifiedDate: '',
+    routeOfAdministration: '',
+    diagnosis: '',
+    addAdditionalInformation: '',
+    selectTimeRange: '',
+    startDate: '',
+    medicineTableData: [
+      { checked: false, color: '#FF0000', medicine: 'Aspirin', table: '2.5mg', year: '1x1', route: 'PO', annosraja: 50, status: 'permant' },
+      { checked: false, color: '#00FF00', medicine: 'Paracetamol', table: '100mg', year: '1x1', route: 'PO', annosraja: 30, status: 'Temporary' },
+      { checked: false, color: '#00FF00', medicine: 'Panadol', table: '1g', year: '1x3', route: 'PO', annosraja: 1, status: 'If necessary' },
+      { checked: false, color: '#00FF00', medicine: 'Panadol', table: '1g', year: '1x3', route: 'PO', annosraja: 99, status: 'If necessary' }
+    ],
+  };
+
+  createPrescriptionData = {
+    name : '',
+    personalId : '',
+    identificationMethodOptions : ['Social Security Number', 'Driver\'s License', 'Passport'],
+    identificationMethod : '',
+    additionalExplanation : '',
+    reasonForTreatment : 'disease',
+    reasonForTreatmentDesc : '',
+    activeIngredientOptions : ['Metoprolol Orion     25mg     tabletti', 'Metoprolol Orion     25mg     tabletti'],
+    activeIngredient : '',
+    purposeOfMedication : '',
+    entryMethodOptions : ['Text only', 'Standard dose'],
+    entryMethod : '',
+    dosageInstructions : '',
+    packageSize : '',
+    numberOfPackages : '',
+    permanentMedication : false,
+    iterationOptions : ['No iteration', 'Determine the number of iterations'],
+    iteration : '',
+    expirationDate : '',
+    medicationSubstitutionProhibition : false,
+    renewProhibited : false,
+    doseDispending : false,
+    forPurchaseAbroad : false,
+    medicationUnderCommunicableDiseasesLaw : false,
+    messageToPharmacy : '',
+  };
+
+  laboratoryReferralData = {
+    laboratoryTestOptions: ['requesting unit: P0007 - cardiac outpatient clinic', 'requesting unit: P0007 - cardiac outpatient clinic'],
+    laboratoryTest: '',
+    sampleCollectionOptions: ['Outpatient laboratory A', 'Emergency laboratory'],
+    sampleCollection: '',
+    referralType: 'single',
+    sampleCollectionTime: '',
+    additionalInformation: '',
+  };
+
+  imagingReferralData = {
+    imagingReferralOptions: ['Requesting unit:P0007 - cardiac outpatient clinic', 'Requesting unit:P0007 - cardiac outpatient clinic'],
+    imagingReferral: '',
+    urgencyExamination: 'urgent',
+    radiologicalExamination: [],
+    radiologicalExaminationOptions: [
+      {title: 'Native images', value: 'Native images', desc: ''},
+      {title: 'CT images', value: 'CT images', desc: ''},
+      {title: 'Analog images', value: 'Analog images', desc: ''},
+    ],
+    isThePatientPregnant: 'no',
+    text: '',
+  };
+
+  testInteractionsData = {
+    visitNote: false,
+    visitNoteDesc: '',
+    interimAssessment: false,
+    interimAssessmentDesc: '',
+    finalReport: false,
+    finalReportDesc: '',
+    remoteReception: false,
+    remoteReceptionDesc: '',
+    nursingCall: false,
+    nursingCallDesc: '',
+    consultationRequest: false,
+    consultationRequestDesc: '',
+    consultationResponse: false,
+    consultationResponseDesc: '',
+    reasonForVisit: '',
+    medicalHistory: '',
+    currentStatus: '',
+    plan: '',
+    diagnosis: false,
+    diagnosisDesc: '',
+    procedures: '',
+    medicationList: [
+      {name: 'Emconcor', tablet: '2.5mg', dosage: '1x1', route: 'PO', status: 'permanent'},
+      {name: 'Emconcor', tablet: '2.5mg', dosage: '1x1', route: 'PO', status: 'permanent'},
+    ],
+  };
+  
+  medicalAData = {
+    delayedDisplayOptions :  [ 'No delay', 'Other' ],
+    delayedDisplay: '',
+    sicknessAllowance: false,
+    partialSicknessAllowance: false,
+    occupationalHealth: false,
+    infectionDiseaseAllowance: false,
+    donationAllowance: false,
+    otherSpecify: false,
+    personalId: '',
+    surnameAndGivenNames: '',
+    currentJobRole: '',
+    occupation: '',
+    primaryEmployer: '',
+    mainIllnessInjury: '',
+    mainIllnessInjuryOptions: ['Arthritis', 'Asthma', 'Cancer', 'Diabetes', 'Heart disease'],
+    workAccident: false,
+    trafficAccident: false,
+    leisureAccident: false,
+    otherAccident: false,
+    suspectedOccupationalDisease: false,
+    organOrTissueDonation: false,
+    startAbsenceFromWork: '',
+    endAbsenceFromWork: '',
+    startQuarantine: '',
+    endQuarantine: '',
+    startIsolation: '',
+    endIsolation: '',
+    startUnableToWork: '',
+    endUnableToWork: '',
+    dateWhenTheDoctorDiagnosed: '',
+    partTimeWork_40_60: '',
+    rehabilitationNeed: '',
+    rehabilitationNeedOptions: ['Rehabilitation assessment', 'Legal rehabilitation', 'Vocational rehabilitation'],
+    forRehabilitationNeedAssessment: false,
+    forMedicalRehabilitation: false,
+    forVocationalRehabilitation: false,
+    additionalInformation: '',
+    place: '',
+    time: '',
+    nameOfSinger: '',
+    identificationCode: '',
+    specialty: '',
+    telephoneNumber: '',
+    placeOfBusiness: '',
+  }
+
+  medicalBData = {
+    delayedDisplayOptions: [ 'No delay', 'Other' ],
+    delayedDisplay: '',
+    name: '',
+    age: '',
+    personalId: '',
+    patientNativeLanguage: '',
+    patientNativeLanguageOptions: ['Finnish', 'Swedish', 'Estonian', 'Russian', 'Other'],
+    patientServiceLanguage: '',
+    patientServiceLanguageOptions: ['Finnish', 'Swedish', 'Estonian', 'Russian', 'Other'],
+    knowThePatientHealth: false,
+    reviewedPatientRecords: false,
+    dontKnowPatientPreviousHealth: false,
+    basedOnRemoteConsultation: false,
+    workAbility: false,
+    partialSicknessAllowance: false,
+    sicknessAllowance: false,
+    rehabilitationAllowance: false,
+    partialRehabilitationAllowance: false,
+    careerPension: false,
+    statutoryOccupationalHealthStatement: false,
+    otherBoardStatement: false,
+    rehabilitation: false,
+    medicalRehabilitation: false,
+    rehabilitationPsychotherapy: false,
+    vocationalRehabilitation: false,
+    youngPersonRehabilitation: false,
+    medications: false,
+    reimbursementRightsForMedications: false,
+    otherPurpose: false,
+    statementForAnotherPurposes: false,
+    attachmentsToTheStatement: false,
+    doctorName: '',
+    date: '',
+    place: '',
+    identificationCode: '',
+    doctorOfficePhone: '',
+    specialty: '',
+    specialtyOfThePhysician: '',
+    physicianWorkPlace: '',
+    treatingUnit: '',
+  }
+
+  medicalCData = {
+    personalId: '',
+    lastAndFirstName: '',
+    streetAddress: '',
+    postalCode: '',
+    postalTown: '',
+    nameAddressOfGuardian: '',
+    diseasesAffectingFunctional: '',
+    hasFunctionalCapacity: 'no',
+    hasFunctionalCapacityDesc: '',
+    doesTheCareSupervision: 'no',
+    doesTheCareSupervisionDesc: '',
+    onsetAndProgressionOfDisease: '',
+    previousExaminationsTreatments: '',
+    currentSymptoms: '',
+    clinical: '',
+    examination: '',
+    date: '',
+    weight: '',
+    height: '',
+    mentalStateAndMemory: '',
+    resultOfFunctionalCapacityAssessment: '',
+    movingAroundIndoors: '',
+    dressing: '',
+    personalHygieneWashing: '',
+    eatingCooking: '',
+    intrectingWithOtherPeople: '',
+    managingPersonalAffairsMemoryVisionHearing: '',
+    takingMedications: '',
+    cleaningLaundryErrandsOutsideTheHome: '',
+    selfAccessWheelchair: false,
+    assistedWheelchair: false,
+    walkerRollator: false,
+    cruises: false,
+    otherSpecify: false,
+    needAssistiveDevicesDesc: '',
+    separateAttachment: 'no',
+    careAndExaminationsPerformed: '',
+    medicationsInUse: '',
+    hasFunctionalCapacityDeclined: 'no',
+    greaterStrainAndDependencyFor16: 'no',
+    doesTheCareAndRehabilitation: 'no',
+    doesTheCareAndRehabilitationDesc: '',
+    howOften: 'occasionally',
+    prognosisOfTheDisease: 'improves',
+    additionalInformation: '',
+    signDate: '',
+    doctor: '',
+    dayNurse: '',
+    publicHealthNurse: '',
+    healthcareUnitWhere: '',
+    applicantAgree: 'no',
+  }
+
+  examinationTreatmentKelaData = {
+    patientName: '',
+    personalId: '',
+    theMatterConcerns: 'diseaseTreatment',
+    fiveData: [
+      { col1: '', col2: '', col3: '', col4: '', col5: '' },
+      { col1: '', col2: '', col3: '', col4: '', col5: '' },
+      { col1: '', col2: '', col3: '', col4: '', col5: '' },
+      { col1: '', col2: '', col3: '', col4: '', col5: '' },
+      { col1: '', col2: '', col3: '', col4: '', col5: '' },
+    ],
+    nameOfTheExaminingUnit1: '',
+    totalCosts: '',
+    totalReimbursements: '',
+    nameOfTheExaminingUnit2: '',
+    patientCoPaymentShare: '',
+    placeAndTimeSignature: '',
+    physicianOrDentistWorkplace: 'privateHealthcare',
+    placeAndTheTimeName: '',
+  }
+
+  statementTreatmentKelaData = {
+    patientName: '',
+    personalId: '',
+    theMatterConcerns: 'diseaseTreatment',
+    fiveData: [
+      { col1: '', col2: '', col3: '', col4: '', col5: '' },
+      { col1: '', col2: '', col3: '', col4: '', col5: '' },
+      { col1: '', col2: '', col3: '', col4: '', col5: '' },
+      { col1: '', col2: '', col3: '', col4: '', col5: '' },
+      { col1: '', col2: '', col3: '', col4: '', col5: '' },
+    ],
+    nameOfTheExaminingUnit1: '',
+    totalCosts: '',
+    totalReimbursements: '',
+    nameOfTheExaminingUnit2: '',
+    patientCoPaymentShare: '',
+    placeAndTimeSignature: '',
+    physicianOrDentistWorkplace: 'privateHealthcare',
+    placeAndTheTimeName: '',
+  }
+
+  medicalDData = {
+    delayedDelayedDisplayToPatientOptions: ['No delay', 'Other'],
+    delayedDisplayToPatient: '',
+    name: '',
+    age: '',
+    personalId: '',
+    parentPersonalId: '',
+    parentFirstName: '',
+    parentLastName: '',
+    guardianPersonalId: '',
+    guardianFirstName: '',
+    guardianLastName: '',
+    diagnoses : [
+      { icdText: 'Type 2 Diabetes Mellitus', icdCode: 'E11', date: '2022-03-15' },
+      { icdText: 'Essential Hypertension', icdCode: 'I10', date: '2021-11-02' },
+      { icdText: 'Acute Bronchitis', icdCode: 'J20', date: '2023-01-20' }
+    ],
+    sortAsc: true,
+    inHospital: false,
+    atTheHospitalOutpatientClinic: false,
+    inHomeCareRelatedToHospital: false,
+    inHomeCareIncludingTemporaryTrialPeriod: false,
+    parentParticipationInChildRehabilitation: false,
+    leukemia: false,
+    malignantTumor: false,
+    severeHeartFailure: false,
+    severeAccident: false,
+    severeBurnInjury: false,
+    severeMentalHealthDisorder: false,
+    severeDevelopmentalDisability: false,
+    severeNeurologicalDisease: false,
+    severeRhumonaryDisease: false,
+    severeRheumatoidArthritis: false,
+    difficultToControlDiabetes: false,
+    theChildHasADiseaseIllnessOrInjury: '',
+    theChildIllnessIsRapidlyProgressing: '',
+    treatmentOfTheChildIllnessHasStartedAnd: false,
+    theImplementationOfTheChildCare: false,
+    anyOtherRelevantRemarks: '',
+    contactPersonFirstName: '',
+    contactPersonLastName: '',
+    contactPersonEmailAddress: '',
+    contactPersonPhoneNumber: '',
+    placeOfSignature: '',
+    dateOfSignature: '',
+    nameOfSigner: '',
+    signerIdentificationCode: '',
+    workplace: '',
+    treatingUnit: '',
+    workplacePhoneNumber: '',
+    physicianSpecialty: '',
+    specialtyOfPhysicianInTraining: '',
+  }
+
+  onVisitNoteDataChange(updatedData: any) {
+    this.createVisitNoteData = { ...updatedData };
+  }
+
+  onCreateReferralDataChange(updatedData: any) {
+    this.createReferralData = { ...updatedData };
+  }
+
+  onMedicationListDataChange(updatedData: any) {
+    this.medicationListData = { ...updatedData };
+  }
+
+  onCreatePrescriptionDataChange(updatedData: any) {
+    this.createPrescriptionData = { ...updatedData };
+  }
+
+  onLaboratoryReferralDataChange(updatedData: any) {
+    this.laboratoryReferralData = { ...updatedData };
+  }
+
+  onImagingReferralDataChange(updatedData: any) {
+    this.imagingReferralData = { ...updatedData };
+  }
+
+  onTestInterationsDataChange(updatedData: any) {
+    this.testInteractionsData = { ...updatedData };
+  }
+
+  onMedicalADataChange(updatedData: any) {
+    this.medicalAData = { ...updatedData };
+  }
+
+  onMedicalBDataChange(updatedata: any) {
+    this.medicalBData = { ...updatedata };
+  }
+
+  onMedicalCDataChange(updatedData: any) {
+    this.medicalCData = { ...updatedData };
+  }
+
+  onExaminationTreatmentKelaDataChange(updatedData: any) {
+    this.examinationTreatmentKelaData = { ...updatedData };
+  }
+
+  onStatementTreatmentKelaDataChange(updatedData: any) {
+    this.statementTreatmentKelaData = { ...updatedData };
+  }
+
+  onMedicalDDataChange(updatedData: any) {
+    this.medicalDData = { ...updatedData };
+  }
 } 
 

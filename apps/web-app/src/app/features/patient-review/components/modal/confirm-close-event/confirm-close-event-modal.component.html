@@ -11,38 +11,38 @@
       <div class="flex flex-col gap-6 pb-6 broder-b border-[#DFDFDF]">
         <div class="flex flex-col gap-2">
           <div class="text-[18px] text-[#464646]">{{ 'VISIT_CODE' | translate }}</div>
-          <app-input [value]="visitCode" class="w-full"></app-input>
+          <app-input [(value)]="visitCode" class="w-full"></app-input>
         </div>
         <div class="flex flex-col gap-2">
           <div class="text-[18px] text-[#464646]">{{ 'PROCEDURE_CODE' | translate }}:</div>
-          <app-input [value]="procedureCode" class="w-full"></app-input>
+          <app-input [(value)]="procedureCode" class="w-full"></app-input>
         </div>
       </div>
 
       <div class="flex flex-col gap-6 broder-b border-[#DFDFDF]">
         <div class="flex flex-col gap-2">
           <div class="text-[18px] text-[#464646]">{{ 'WHO_PAYS' | translate }}</div>
-          <app-select placeholder="{{ 'SELECT' | translate }}" [options]="payers" [value]="selectedPayer"></app-select>
+          <app-select placeholder="{{ 'SELECT' | translate }}" [options]="payers" [(value)]="selectedPayer"></app-select>
         </div>
         <div class="flex flex-col gap-2">
           <div class="text-[18px] text-[#464646]">{{ 'CHOOSE_SERVICE' | translate }}</div>
-          <app-input [value]="chooseService" class="w-full"></app-input>
+          <app-input [(value)]="chooseService" class="w-full"></app-input>
         </div>
 
         <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
           <div class="flex flex-col gap-2 w-full">
             <label class="block text-[18px] text-[#464646]">{{ 'SERVICE_DURATION' | translate }}</label>
-            <app-input [value]="payer"></app-input>
+            <app-input [(value)]="payer"></app-input>
           </div>
           <div class="flex flex-col gap-2 w-full">
             <label class="block text-[18px] text-[#464646]">{{ 'PRICE' | translate }}:</label>
-            <app-input [value]="price"></app-input>
+            <app-input [(value)]="price"></app-input>
           </div>
         </div>
 
         <div class="flex flex-col gap-2">
           <div class="text-[18px] text-[#464646]">{{ 'PAYER' | translate }}</div>
-          <app-input [value]="payer" class="w-full"></app-input>
+          <app-input [(value)]="payer" class="w-full"></app-input>
         </div>
       </div>
 

@@ -123,7 +123,7 @@ export class WorkListComponent implements OnInit {
   }
 
   viewPatient(item: WorkListItem) {
-    this.router.navigate(['/patient-brief', item.identifier]);
+    this.router.navigate(['/patient-review', item.identifier, item.appointmentId]);
   }
 
   // Doctor Notes Drawer Section

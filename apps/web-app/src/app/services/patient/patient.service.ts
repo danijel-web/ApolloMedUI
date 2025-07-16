@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { dummyPatients, dummyPatientBriefs, dummyPatientReviews, dummyPatientAppointments } from '../../utils/dummy';
+import { dummyPatients, dummyPatientBriefs, dummyPatientReviews, dummyPatientAppointments, dummyDraftData } from '../../utils/dummy';
 
 export interface Patient {
   id: number;
@@ -186,6 +186,14 @@ export class PatientService {
 
     return new Observable(observer => {
       observer.next(appointments);
+      observer.complete();
+    });
+  }
+
+  getDraftData(eventId: string): Observable<any> {
+    const draft = dummyDraftData.find(d => d.draftId === eventId);
+    return new Observable(observer => {
+      observer.next(draft);
       observer.complete();
     });
   }

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, SimpleChanges, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -15,30 +15,9 @@ export class TestInteractionsComponent {
   @Input() patient: any;
   @Output() closeSidebar = new EventEmitter<void>();
   @Output() openAddMedicineModal = new EventEmitter<void>();
-
-  reasonForVisit: string = '';
-  previousInformation: string = '';
-  currentStatus: string = '';
-  plan: string = '';
-  diagnosis: string = '';
-  visitText: string = '';
-  visitTextDesc: string = '';
-  interimAssessment: string = '';
-  interimAssessmentDesc: string = '';
-  finalStatement: string = '';
-  finalStatementDesc: string = '';
-  remoteReception: string = '';
-  remoteReceptionDesc: string = '';
-  careCall: string = '';
-  careCallDesc: string = '';
-  consultationRequest: string = '';
-  consultationRequestDesc: string = '';
-  consultationResponse: string = '';
-  consultationResponseDesc: string = '';
-  reasonForVisitDesc: string = '';
-  previousInformationDesc: string = '';
-  currentStatusDesc: string = '';
-  planDesc: string = '';
+  @Output() dataChange = new EventEmitter<any>();
+  @Input() data: any;
+  
 
   // For check icon toggling on action buttons
   takeSourceChecked = false;
@@ -47,7 +26,7 @@ export class TestInteractionsComponent {
   // Default values for textareas
   private defaultValues: { [key: string]: string } = {
     reasonForVisit: 'Chest pain and shortness of breath',
-    previousInformation: 'The patient is a 56-year-old man with a history of hypertension and hyperkolesterolemia. He has smoked for 20 years, quit 5 years age. No previous heart disease.',
+    medicalHistory: 'The patient is a 56-year-old man with a history of hypertension and hyperkolesterolemia. He has smoked for 20 years, quit 5 years age. No previous heart disease.',
     currentStatus: 'The patient complains of a squeezing chest pain that radiates to the left arm. The pain has occurred with exertion for the past week. Breathing is slightly shallow, but there is no obvious shortness of breath.',
     plan: 'The patient is sent for an emergency cardiogram and blood tests(troponins). Follow-up in the ward and, if necessary, an echocardiogram. ASA and nitroglycerin are prescribed.',
     action: 'Troponin-T'
@@ -74,5 +53,9 @@ export class TestInteractionsComponent {
   // Add medicine modal event
   onAddMedicineClick() {
     this.openAddMedicineModal.emit();
+  }
+
+  onDataChange() {
+    this.dataChange.emit(this.data);
   }
 } 

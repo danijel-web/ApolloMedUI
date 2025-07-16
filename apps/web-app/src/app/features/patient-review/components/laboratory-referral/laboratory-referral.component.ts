@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, Input } from '@angular/core';
+import { Component, Output, EventEmitter, Input, SimpleChanges, OnChanges } from '@angular/core';
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -10,6 +10,7 @@ import { AppDatePickerComponent } from '../../../../shared/components/app-date-p
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
+
   selector: 'app-laboratory-referral',
   standalone: true,
   templateUrl: './laboratory-referral.component.html',
@@ -33,29 +34,23 @@ export class LaboratoryReferralComponent {
   @Output() valueChange = new EventEmitter<string>();
   @Output() openTestOrderModal = new EventEmitter<void>();
   @Input() patient: any;
+  @Input() data: any;
+  @Output() dataChange = new EventEmitter<any>();
 
-
-  laboratoryOptions: string[] = ['requesting unit: P0007 - cardiac outpatient clinic', 'requesting unit: P0007 - cardiac outpatient clinic'];
-  selectedLaboratory: string = '';
-  selectLocation: string[] = ['Outpatient laboratory A', 'Emergency laboratory'];
-  selectedLocation: string = '';
-  time: string = '';
-  series: string = '';
-  duration: string = '';
-  shipmentType: string = 'single';
-  samplingTime: string = '';
-  dateTime: string = '';
-  additional_info: string = '';
 
 
   onCloseSidebar() {
     this.closeSidebar.emit();
   }
 
+  onOpenTestOrderModal() {
+    this.openTestOrderModal.emit();
+  }
 
-onOpenTestOrderModal() {
-  this.openTestOrderModal.emit();
-}
+  onFieldChange() {
+    this.dataChange.emit({ ...this.data });
+  }
+
 
 }
  

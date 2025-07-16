@@ -390,3 +390,23 @@ export const dummyPatientAppointments: any[] = [
     ]
   }
 ];
+
+import { WorkListItem } from '@shared/models/WorkListItem.model';
+
+export const dummyWorkList: WorkListItem[] = [
+  {
+    time: '08:30',
+    fullName: 'John Doe',
+    identifier: '1234567890',
+    type: 'Consultation',
+    appointmentId: 'appt-1',
+    notes: [
+      { comment: 'Patient arrived early.', createdDate: '2024-06-01T08:00:00Z' }
+    ],
+    currentNoteIndex: 0,
+    showNotes: false
+  },
+  
+];
+
+export const dummyDraftData: any[] = [];
