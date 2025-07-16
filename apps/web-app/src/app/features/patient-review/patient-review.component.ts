@@ -42,6 +42,7 @@ import { TestInteractionsComponent } from './components/test-interactions/test-i
 import { CloseEventModalComponent } from './components/modal/close-event/close-event-modal.component';
 import { ConfirmCloseEventModalComponent } from './components/modal/confirm-close-event/confirm-close-event-modal.component';
 import { FilterEventComponent } from './components/filter-event/filter-event.component';
+import { TestOrderModalComponent } from './components/modal/test-order/test-order-modal.component';
 
 @Component({
   selector: 'app-patient-review',
@@ -87,7 +88,8 @@ import { FilterEventComponent } from './components/filter-event/filter-event.com
     TestInteractionsComponent,
     CloseEventModalComponent,
     ConfirmCloseEventModalComponent,
-    FilterEventComponent
+    FilterEventComponent,
+    TestOrderModalComponent
   ],
   templateUrl: './patient-review.component.html',
   styleUrls: ['./patient-review.component.css']
@@ -792,6 +794,7 @@ export class PatientReviewComponent implements OnInit {
     referralType: 'single',
     sampleCollectionTime: '',
     additionalInformation: '',
+    selectedTestOrder: [], // <-- add this line
   };
 
   imagingReferralData = {
@@ -1094,6 +1097,12 @@ export class PatientReviewComponent implements OnInit {
 
   onLaboratoryReferralDataChange(updatedData: any) {
     this.laboratoryReferralData = { ...updatedData };
+    // Sync selectedTestOrder if present in updatedData
+    if (updatedData.selectedTestOrder) {
+      this.selectedTestOrder = [...updatedData.selectedTestOrder];
+    } else {
+      this.laboratoryReferralData.selectedTestOrder = [...this.selectedTestOrder];
+    }
   }
 
   onImagingReferralDataChange(updatedData: any) {

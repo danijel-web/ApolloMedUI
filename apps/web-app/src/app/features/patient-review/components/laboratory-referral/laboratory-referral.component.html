@@ -74,15 +74,26 @@
       </div>
       <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2">
         <div class="w-[200px] text-[#5d5d5d]">{{ 'ORDERED_TESTS' | translate }}:</div> 
-        <div class="text-[#464646]"> {{ patient?.city }}</div>
+        <div class="text-[#464646]">
+          <ng-container *ngIf="data.selectedTestOrder?.length; else noTests">
+            <ul>
+              <li *ngFor="let test of data.selectedTestOrder">
+                {{ getTestOrderTitle(test) }}
+              </li>
+            </ul>
+          </ng-container>
+          <ng-template #noTests>
+            <span></span>
+          </ng-template>
+        </div>
       </div>
       <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2">
         <div class="w-[200px] text-[#5d5d5d]">{{ 'PRIORITY' | translate }}:</div>
-        <div class="text-[#464646]">{{ patient?.language }}</div>
+        <div class="text-[#464646]"></div>
       </div>
       <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2">
         <div class="w-[200px] text-[#5d5d5d]">{{ 'INSTRUCTIONS' | translate }}:</div>
-        <div class="text-[#464646]"> {{ patient?.instructions }}</div>
+        <div class="text-[#464646]"></div>
       </div>
     </div>
   </div>

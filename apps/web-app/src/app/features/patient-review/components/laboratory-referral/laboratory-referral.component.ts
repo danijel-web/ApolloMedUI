@@ -36,7 +36,9 @@ export class LaboratoryReferralComponent {
   @Input() patient: any;
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
-
+  @Input() selectedTestOrder: string[] = [];
+  @Output() selectedTestOrderChange = new EventEmitter<string[]>();
+  @Input() testOrderOptions: any[] = [];
 
 
   onCloseSidebar() {
@@ -49,6 +51,17 @@ export class LaboratoryReferralComponent {
 
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
+  }
+
+  onSelectedTestOrderChange(selected: string[]) {
+    this.data.selectedTestOrder = selected;
+    this.dataChange.emit({ ...this.data });
+    this.selectedTestOrderChange.emit(selected);
+  }
+
+  getTestOrderTitle(value: string): string {
+    const found = this.testOrderOptions.find(option => option.value === value);
+    return found ? found.title : value;
   }
 
 
