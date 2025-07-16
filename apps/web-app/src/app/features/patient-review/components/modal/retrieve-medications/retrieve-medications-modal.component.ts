@@ -1,0 +1,33 @@
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
+import { CollapsiblePanelComponent } from '../../../../../shared/components/collapsible-panel/collapsible-panel.component';
+
+
+@Component({
+  selector: 'app-retrieve-medications-modal',
+  standalone: true,
+  templateUrl: './retrieve-medications-modal.component.html',
+  styleUrls: [],
+  imports: [
+    MatIconModule,
+    CommonModule,
+    FormsModule,
+    TranslateModule,
+    CollapsiblePanelComponent
+  ]
+})
+export class RetrieveMedicationsModalComponent {
+  @Input() data: any;
+  @Input() patient: any;
+  @Output() close = new EventEmitter<void>();
+
+  isCompare = false;
+
+  onClose() {
+    this.close.emit();
+    this.isCompare = false;
+  }
+}

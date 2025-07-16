@@ -1,4 +1,5 @@
-import { Component, Input, Output, EventEmitter, SimpleChanges, OnChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,10 +8,11 @@ import { AppInputComponent } from '../../../../shared/components/app-input/app-i
 import { ProgressBarComponent } from '../../../../shared/components/progress-bar/progress-bar.component';
 import { AppSelectComponent } from '../../components/app-select/app-select.component';
 import { CollapsiblePanelComponent } from '../../../../shared/components/collapsible-panel/collapsible-panel.component';
-import { Router } from '@angular/router';
 import { AppAutocompleteSelectComponent } from '../../../../shared/components/app-autocomplete-select/app-autocomplete-select.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { AddMedicineModalComponent } from '../../components/modal/add-medicine/add-medicine-modal.component';
+import { PrescriptionCenterModalComponent } from '../../components/modal/prescriptionCenter/prescription-center-modal.component';
+import { RetrieveMedicationsModalComponent } from '../../components/modal/retrieve-medications/retrieve-medications-modal.component';
 
 @Component({
   selector: 'app-medication-list',
@@ -27,68 +29,36 @@ import { AddMedicineModalComponent } from '../../components/modal/add-medicine/a
     CollapsiblePanelComponent,
     AppAutocompleteSelectComponent,
     TranslateModule,
-    AddMedicineModalComponent
+    AddMedicineModalComponent,
+    PrescriptionCenterModalComponent,
+    RetrieveMedicationsModalComponent
   ],
   templateUrl: './medication-list.component.html',
   styleUrls: ['./medication-list.component.css']
 })
-export class MedicationListComponent {
+export class MedicationListComponent implements OnInit {
   @Input() patient: any;
   @Output() close = new EventEmitter<void>();
   @Output() testInteractions = new EventEmitter<void>();
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
 
+  constructor(private router: Router, private route: ActivatedRoute) {}
 
-  constructor(private router: Router) {}
-
-  eventId: string = '394831-DDL-12';
-  patientId: string = '131185-123A';
+  eventId: string;
+  patientId: string;
   showAddDrugModal: boolean = false;
   showApplyPrescriptionCenterModal: boolean = false;
   showRetrieveMedicationsModal: boolean = false;
-  isCompare: boolean = false;
 
   hoveredRowIndex: number | null = null;
   editingMedicineIndex: number | null = null;
   editingMedicine: any = null;
 
-
-  prescriptions = [
-    {
-      patientName: 'John Doe',
-      drug: 'Aspirin',
-      quantity: 30,
-      quality: '500mg',
-      numberOfPackages: 2,
-      deadline: '2024-07-31',
-      validityPeriod: '6 months',
-      alert: 'Expiring soon',
-      alertType: 1
-    },
-    {
-      patientName: 'Jane Smith',
-      drug: 'Paracetamol',
-      quantity: 20,
-      quality: '250mg',
-      numberOfPackages: 1,
-      deadline: '2024-08-15',
-      validityPeriod: '1 year',
-      alert: '',
-      alertType: 0
-    },
-    {
-      patientName: 'Alice Brown',
-      drug: 'Ibuprofen',
-      quantity: 15,
-      quality: '200mg',
-      numberOfPackages: 3,
-      deadline: '2024-06-20',
-      validityPeriod: '3 months',
-      alert: 'Expired',
-      alertType: 3
-    }
-  ];
+  ngOnInit(): void {
+    this.patientId = this.route.snapshot.paramMap.get('patientId');
+    this.eventId = this.route.snapshot.paramMap.get('eventId');
+  }
 
   navigateToPatient() {
     if (this.patientId) {
