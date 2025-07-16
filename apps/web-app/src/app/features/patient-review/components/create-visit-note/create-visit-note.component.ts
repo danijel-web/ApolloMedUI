@@ -38,8 +38,9 @@ export class CreateVisitNoteComponent {
   }
 
   onTextareaFocus(field: string) {
-    if (this[field] === '') {
-      this[field] = this.defaultValues[field] || '';
+    if (this.data && (this.data[field] === undefined || this.data[field] === '')) {
+      this.data[field] = this.defaultValues[field] || '';
+      this.onFieldChange(); // emit change if needed
     }
   }
 
