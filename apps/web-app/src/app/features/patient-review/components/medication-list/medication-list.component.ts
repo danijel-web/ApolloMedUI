@@ -6,9 +6,6 @@ import { FormsModule } from '@angular/forms';
 import { AppDatePickerComponent } from '../../../../shared/components/app-date-picker/app-date-picker.component';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { ProgressBarComponent } from '../../../../shared/components/progress-bar/progress-bar.component';
-import { AppSelectComponent } from '../../components/app-select/app-select.component';
-import { CollapsiblePanelComponent } from '../../../../shared/components/collapsible-panel/collapsible-panel.component';
-import { AppAutocompleteSelectComponent } from '../../../../shared/components/app-autocomplete-select/app-autocomplete-select.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { AddMedicineModalComponent } from '../../components/modal/add-medicine/add-medicine-modal.component';
 import { PrescriptionCenterModalComponent } from '../../components/modal/prescriptionCenter/prescription-center-modal.component';
@@ -25,9 +22,6 @@ import { RetrieveMedicationsModalComponent } from '../../components/modal/retrie
     AppDatePickerComponent,
     AppInputComponent,
     ProgressBarComponent,
-    AppSelectComponent,
-    CollapsiblePanelComponent,
-    AppAutocompleteSelectComponent,
     TranslateModule,
     AddMedicineModalComponent,
     PrescriptionCenterModalComponent,

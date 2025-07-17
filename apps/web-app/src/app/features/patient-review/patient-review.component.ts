@@ -34,16 +34,12 @@ import { TravelReimbursementFormComponent } from './components/travel-reimbursem
 import { DrivesLicenseCertificateComponent } from './components/drives-license-certificate/drives-license-certificate.component';
 import { ExaminationTreatmentKelaComponent } from './components/examination-treatment-kela/examination-treatment-kela.component';
 import { StatementTreatmentKelaComponent } from './components/statement-treatment-kela/statement-treatment-kela.component';
-import { AppMultiSelectComponent } from '../../shared/components/app-multi-select/app-multi-select.component';
-import { AppDatePickerComponent } from '../../shared/components/app-date-picker/app-date-picker.component';
-import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
-import { ProgressBarComponent } from '../../shared/components/progress-bar/progress-bar.component';
 import { TestInteractionsComponent } from './components/test-interactions/test-interactions.component';
 import { CloseEventModalComponent } from './components/modal/close-event/close-event-modal.component';
 import { ConfirmCloseEventModalComponent } from './components/modal/confirm-close-event/confirm-close-event-modal.component';
 import { FilterEventComponent } from './components/filter-event/filter-event.component';
 import { TestOrderModalComponent } from './components/modal/test-order/test-order-modal.component';
-
+import { AddMedicationListModalComponent } from './components/modal/add-medication-list/add-medication-list-modal.component';
 @Component({
   selector: 'app-patient-review',
   standalone: true,
@@ -81,207 +77,31 @@ import { TestOrderModalComponent } from './components/modal/test-order/test-orde
     DrivesLicenseCertificateComponent,
     ExaminationTreatmentKelaComponent,
     StatementTreatmentKelaComponent,
-    AppMultiSelectComponent,
-    AppDatePickerComponent,
-    AppInputComponent,
-    ProgressBarComponent,
     TestInteractionsComponent,
     CloseEventModalComponent,
     ConfirmCloseEventModalComponent,
     FilterEventComponent,
-    TestOrderModalComponent
+    TestOrderModalComponent,
+    AddMedicationListModalComponent
   ],
   templateUrl: './patient-review.component.html',
   styleUrls: ['./patient-review.component.css']
 })
 export class PatientReviewComponent implements OnInit {
+  @Output() selectedChange = new EventEmitter<string[]>();
+  windowWidth: number = window.innerWidth;
+
+  isLoading: boolean = false;
+  error: string | null = null;
+  
   // Patient Review
   patientId: string | null = null;
   eventId: string | null = null;
   patient: PatientDto | null = null;
-  isLoading: boolean = false;
-  error: string | null = null;
-  public searchTerm: string = '';
-  filters = ['Laboratoriotulokset', 'Kuvantamislausunnot', 'Lääkelista', 'Lähetteet', 'Toimenpiteet', 'Loppuarviot'];
-  activeFilters = ['Laboratoriotulokset', 'Kuvantamislausunnot'];
-  appointments: PatientAppointment[] = [];
-  public selectedDate: string | null = null;
-  public isExpanded: boolean = false;
-  public expandedIndexes: number[] = [];
-  isSidebarOpen: boolean = false;
-  isRightSidebarOpen: boolean = false;
-  activeSidebarContent: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'medical_certificate_a' | 'medical_certificate_b' | 'medical_certificate_c' | 'travel_reimbursement_form' | 'drivers_license_certificate' | 'examination_treatment_certificate_kela' | 'statement_treatment_fees_kela' | 'medical_certificate_d'| 'test_interactions' | null = null;
-  sidebarTitle = '';
-  currentOpenSidebar: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'medical_certificate_a' | 'medical_certificate_b' | 'medical_certificate_c' | 'travel_reimbursement_form' | 'drivers_license_certificate' | 'examination_treatment_certificate_kela' | 'statement_treatment_fees_kela' | 'medical_certificate_d' | 'test_interactions' | null = null;
-  showMore = false;
-  openPatientInfo : boolean = false;
-  openPatientDiag : boolean = false;
-  showTestOrderModal = false;
-  showAddMedicineModal = false;
-  showMobileMedicalSidebar = false;
-  filterText: string = '';
-  showCloseEventModal = false;
-  showConfirmCloseEventModal = false;
-  showAlert = false;
-  selectedDepartmentCode: string | null = null;
-
-  @Output() selectedChange = new EventEmitter<string[]>();
-  testOrderOptions: {title: string, value: string, desc: string}[] = [
-    {title: 'Blood test package', value: 'blood_test_package', desc: '(hemoglobin, red blood cells, white blood cells, platelets, cholesterol levels, glucose levels, liver values, kidney values)'},
-    {title: 'Urine test kit', value: 'urine_test_kit', desc: '(urine culture, protein content, gulcose, red blood cells, white blood cells, pH values, density)'},
-    {title: 'Blood pressure package', value: 'blood_pressure_package', desc: '(blood pressure measurement, heart rate, electrocardiogram (EGC), cardiovascular risk assessment)'},
-    {title: 'Abdominal pain package', value: 'abdominal_pain_package', desc: '(liver values, kidney values, abdominal ultrasound, amylase, lipase, C-reactive protein (CRP))'},
-  ];
-  selectedTestOrder: string[] = [];
-  isOpen = false;
-
-  medicationGroup_all: boolean = false;
-  medicationGroup_antibiotics: boolean = false;
-  medicationGroup_heartMedicines: boolean = false;
-  medicationGroup_farmacaFennia: boolean = false;
-
-  selfPrescribed_all: boolean = false;
-  selfPrescribed_selfDetermined: boolean = false;
-  selfPrescribed_confirmedByDoctor: boolean = false;
-  selfPrescribed_awaitingRevision: boolean = false;
-  selfPrescribed_discontinuedByPatient: boolean = false;
-
-  duration_all: boolean = false;
-  duration_brief: boolean = false;
-  duration_prolonged: boolean = false;
-  duration_temporary: boolean = false;
-  duration_continuous: boolean = false;
-
-  routeOfAdministration_orally: boolean = false;
-  routeOfAdministration_injection: boolean = false;
-  routeOfAdministration_locally: boolean = false;
-  routeOfAdministration_inhaling: boolean = false;
-  routeOfAdministration_familyBusiness: boolean = false;
-  routeOfAdministration_skinSurgery: boolean = false;
-
-  lastModified_all: boolean = false;
-  lastModified_lastWeek: boolean = false;
-  lastModified_lastMonth: boolean = false;
-  lastModified_last3Months: boolean = false;
-  lastModified_lastYear: boolean = false;
-  lastModified_customInterval: boolean = false;
-  lastModifiedDate: string = '';
-
-  routeOfAdministration: string = '';
-  diagnosis: string = '';
-  addAdditionalInformation: string = '';
-  selectTimeRange: string = '';
-  selectStartDate: string = '';
   
-  // Add Medicine Modal Table Data
-  medicineTableData = [
-   { checked: false, color: '#00FF00', medicine: 'Panadol', table: '1g', year: '1x3', route: 'PO', annosraja: 99, status: 'If necessary' }
-  ];
-
-  hoveredRowIndex: number | null = null;
-
-  openMedication: boolean = false;
-
-  windowWidth: number = window.innerWidth;
-
-
-  selectOption(selectedValue: string) {
-    const idx = this.selectedTestOrder.indexOf(selectedValue);
-    if (idx > -1) {
-      this.selectedTestOrder = this.selectedTestOrder.filter(v => v !== selectedValue);
-    } else {
-      this.selectedTestOrder = [...this.selectedTestOrder, selectedValue];
-    }
-    this.selectedChange.emit(this.selectedTestOrder);
-  }
-
-  isChecked(selectedValue: string): boolean {
-    return this.selectedTestOrder.includes(selectedValue);
-  }
-
-  @HostListener('document:click', ['$event'])
-  onClickOutside(event: MouseEvent) {
-    const target = event.target as HTMLElement;
-    if (!target.closest('.app-multi-select-dropdown')) {
-      this.isOpen = false;
-    }
-  }
-
-  get tableData() {
-    if (!this.appointments || !Array.isArray(this.appointments)) {
-      return [];
-    }
-
-    let filteredAppointments = this.appointments;
-
-    // Filter by search term
-    if (this.searchTerm) {
-      const searchTermLower = this.searchTerm.toLowerCase();
-      filteredAppointments = filteredAppointments.filter(appointment =>
-        appointment.doctorName.toLowerCase().includes(searchTermLower) ||
-        appointment.eventType.toLowerCase().includes(searchTermLower) ||
-        appointment.doctorDepartment.toLowerCase().includes(searchTermLower) ||
-        appointment.appointmentDateTime.toLowerCase().includes(searchTermLower) ||
-        (appointment.note || '').toLowerCase().includes(searchTermLower)
-      );
-    }
-
-    // Filter by selected date
-    if (this.selectedDate && this.selectedDate !== 'ALL_TIME_RANGES') {
-      const today = new Date();
-
-      switch (this.selectedDate) {
-        case 'LAST_7_DAYS':
-          const sevenDaysAgo = new Date(today.setDate(today.getDate() - 7));
-          filteredAppointments = filteredAppointments.filter(appointment =>
-            new Date(appointment.appointmentDateTime) >= sevenDaysAgo
-          );
-          break;
-        case 'LAST_30_DAYS':
-          const thirtyDaysAgo = new Date(today.setDate(today.getDate() - 30));
-          filteredAppointments = filteredAppointments.filter(appointment =>
-            new Date(appointment.appointmentDateTime) >= thirtyDaysAgo
-          );
-          break;
-        case 'LAST_6_MONTHS':
-          const sixMonthsAgo = new Date(today.setMonth(today.getMonth() - 6));
-          filteredAppointments = filteredAppointments.filter(appointment =>
-            new Date(appointment.appointmentDateTime) >= sixMonthsAgo
-          );
-          break;
-        case 'LAST_YEAR':
-          const oneYearAgo = new Date(today.setFullYear(today.getFullYear() - 1));
-          filteredAppointments = filteredAppointments.filter(appointment =>
-            new Date(appointment.appointmentDateTime) >= oneYearAgo
-          );
-          break;
-      }
-    }
-
-    filteredAppointments.sort((a, b) => {
-      const dateA = new Date(a.appointmentDateTime);
-      const dateB = new Date(b.appointmentDateTime);
-      return dateB.getTime() - dateA.getTime();
-    });
-
-
-    // return filteredAppointments.map(appointment => ({
-    //   doctor: appointment.doctorName || '',
-    //   eventType: appointment.eventType || '',
-    //   doctorDepartment: appointment.doctorDepartment || '',
-    //   appointmentDateTime: appointment.appointmentDateTime ? new Date(appointment.appointmentDateTime).toISOString().split('T')[0] : '',
-    //   note: appointment.note || ''
-    // }));
-    return filteredAppointments;
-  }
-
-  dateOptions = [
-    'ALL_TIME_RANGES',
-    'LAST_7_DAYS',
-    'LAST_30_DAYS',
-    'LAST_6_MONTHS',
-    'LAST_YEAR',
-  ];
+  appointments: PatientAppointment[] = [];
+  openPatientDiag : boolean = false;
+  showMobileMedicalSidebar = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -301,9 +121,7 @@ export class PatientReviewComponent implements OnInit {
     if (this.eventId) {
       this.loadDraftData();
     }
-
     
-
     // Check if there's a shortcut destination in localStorage
     const stDest = localStorage.getItem('shortcut_destination');
     if (stDest) {
@@ -397,7 +215,6 @@ export class PatientReviewComponent implements OnInit {
 
     this.patientService.getDraftData(this.eventId!).subscribe({
       next: (data) => {
-
         this.createVisitNoteData = data?.draft?.createVisitNoteData || this.createVisitNoteData;
         this.createReferralData = data?.draft?.createReferralData || this.createReferralData;
         this.medicationListData = data?.draft?.medicationListData || this.medicationListData;
@@ -422,7 +239,6 @@ export class PatientReviewComponent implements OnInit {
     })
   }
 
-
   private loadAppointments(): void {
     if (!this.patientId) return;
     
@@ -439,64 +255,35 @@ export class PatientReviewComponent implements OnInit {
     });
   }
 
-  calculateAge(birthday: string): number {
-    const birthDate = new Date(birthday);
-    const today = new Date();
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const monthDiff = today.getMonth() - birthDate.getMonth();
+  // right sidebar create certificate
+  showMore = false;
 
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-      age--;
-    }
+  // overlay and sidebar for first card
+  openPatientInfo : boolean = false;
 
-    return age;
+  openPatientInfoSidebar() {
+    this.openPatientInfo = true;
   }
 
-  viewPatientProfile() {
-		if (this.patientId) {
-			this.router.navigate(['/patient-profile', this.patientId]);
-		}
-	}
-
-  onSearchTermChange(value: string) {
-    this.searchTerm = value;
-    console.log('searchTerm updated:', value);
+  closePatientInfoSidebar() {
+    this.openPatientInfo = false;
   }
 
-  onSelectDateChange(value: any) {
-    this.selectedDate = value;
-    console.log('Date changed:', value);
+  openPatientDiagSidebar() {
+    this.openPatientDiag = true;
   }
 
-  onExpandToggle(state: boolean) {
-    this.isExpanded = state;
-    if (state) {
-      this.expandedIndexes = this.appointments.map((_, i) => i);
-    } else {
-      this.expandedIndexes = [];
-    }
+  closePatientDiagSidebar() {
+    this.openPatientDiag = false;
   }
 
-  onExpandedIndexesChange(indexes: number[]) {
-    this.expandedIndexes = indexes;
-    this.isExpanded = indexes.length === this.appointments.length;
-  }
-
-  toggleSidebar() {
-    this.isSidebarOpen = !this.isSidebarOpen;
-  }
-
-  closeSidebar() {
-    this.isSidebarOpen = false;
-  }
-
-  navigateToPatient() {
-    if (this.patientId) {
-      console.log('Navigating to patient:', this.patientId);
-      this.router.navigate(['/patient-review', this.patientId]);
-    }
-  }
-
+  // right sidebar
+  
+  sidebarTitle = '';
+  isRightSidebarOpen: boolean = false;
+  activeSidebarContent: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'medical_certificate_a' | 'medical_certificate_b' | 'medical_certificate_c' | 'travel_reimbursement_form' | 'drivers_license_certificate' | 'examination_treatment_certificate_kela' | 'statement_treatment_fees_kela' | 'medical_certificate_d'| 'test_interactions' | null = null;
+  currentOpenSidebar: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'medical_certificate_a' | 'medical_certificate_b' | 'medical_certificate_c' | 'travel_reimbursement_form' | 'drivers_license_certificate' | 'examination_treatment_certificate_kela' | 'statement_treatment_fees_kela' | 'medical_certificate_d' | 'test_interactions' | null = null;
+  
   openRightSidebar(content: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'medical_certificate_a' | 'medical_certificate_b' | 'medical_certificate_c' | 'travel_reimbursement_form' | 'drivers_license_certificate' | 'examination_treatment_certificate_kela' | 'statement_treatment_fees_kela' | 'medical_certificate_d' | 'test_interactions') {
     this.currentOpenSidebar = content;
     this.activeSidebarContent = content;
@@ -552,6 +339,27 @@ export class PatientReviewComponent implements OnInit {
     }
   }
 
+  setCurrentSidebar(content: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'medical_certificate_a' | 'medical_certificate_b' | 'medical_certificate_c' | 'travel_reimbursement_form' | 'drivers_license_certificate' | 'examination_treatment_certificate_kela' | 'statement_treatment_fees_kela' | 'medical_certificate_d' | 'test_interactions' | null) {
+    if (content) {
+      this.openRightSidebar(content);
+    } else {
+      this.closeRightSidebar();
+    }
+  }
+
+  get rightSidebarWidth(): string {
+
+    if(this.currentOpenSidebar === 'examination_treatment_certificate_kela' || this.currentOpenSidebar === 'statement_treatment_fees_kela') {
+      return 'calc(100vw - 100px)';
+    } else if(this.currentOpenSidebar === null){
+      return '0';
+    } else if(this.windowWidth < 1024) {
+      return '300px';
+    } else {
+      return '612px';
+    }
+  }
+
   closeRightSidebar() {
     if(this.currentOpenSidebar === 'create_visit_text' || 
       this.currentOpenSidebar === 'create_certificate' || 
@@ -570,51 +378,32 @@ export class PatientReviewComponent implements OnInit {
         this.currentOpenSidebar = 'create_certificate';
         this.sidebarTitle = 'CREATE_STATEMENT';
       }
-    
   }
 
-  // Add a method to handle external sidebar opening
-  setCurrentSidebar(content: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'medical_certificate_a' | 'medical_certificate_b' | 'medical_certificate_c' | 'travel_reimbursement_form' | 'drivers_license_certificate' | 'examination_treatment_certificate_kela' | 'statement_treatment_fees_kela' | 'medical_certificate_d' | 'test_interactions' | null) {
-    if (content) {
-      this.openRightSidebar(content);
-    } else {
-      this.closeRightSidebar();
-    }
-  }
-
-  // Add a getter for dynamic right sidebar width
-  get rightSidebarWidth(): string {
-
-      if(this.currentOpenSidebar === 'examination_treatment_certificate_kela' || this.currentOpenSidebar === 'statement_treatment_fees_kela') {
-        return 'calc(100vw - 100px)';
-      } else if(this.currentOpenSidebar === null){
-        return '0';
-      } else if(this.windowWidth < 1024) {
-        return '300px';
-      } else {
-        return '612px';
-      }
+  toggleSidebar() {
+    this.isSidebarOpen = !this.isSidebarOpen;
   }
 
   showLeftSidebar() {
     this.isSidebarOpen = true;
   }
 
-  openPatientInfoSidebar() {
-    this.openPatientInfo = true;
+   // overlay
+   isSidebarOpen: boolean = false;
+
+  closeSidebar() {
+    this.isSidebarOpen = false;
   }
 
-  openPatientDiagSidebar() {
-    this.openPatientDiag = true;
-  }
-
-  closePatientInfoSidebar() {
-    this.openPatientInfo = false;
-  }
-
-  closePatientDiagSidebar() {
-    this.openPatientDiag = false;
-  }
+  // test order mddal
+  showTestOrderModal = false;
+  selectedTestOrder: string[] = [];
+  testOrderOptions: {title: string, value: string, desc: string}[] = [
+    {title: 'Blood test package', value: 'blood_test_package', desc: '(hemoglobin, red blood cells, white blood cells, platelets, cholesterol levels, glucose levels, liver values, kidney values)'},
+    {title: 'Urine test kit', value: 'urine_test_kit', desc: '(urine culture, protein content, gulcose, red blood cells, white blood cells, pH values, density)'},
+    {title: 'Blood pressure package', value: 'blood_pressure_package', desc: '(blood pressure measurement, heart rate, electrocardiogram (EGC), cardiovascular risk assessment)'},
+    {title: 'Abdominal pain package', value: 'abdominal_pain_package', desc: '(liver values, kidney values, abdominal ultrasound, amylase, lipase, C-reactive protein (CRP))'},
+  ]
 
   onOpenTestOrderModal() {
     this.showTestOrderModal = true;
@@ -624,6 +413,109 @@ export class PatientReviewComponent implements OnInit {
     this.showTestOrderModal = false;
   }
 
+  // show previous event
+  public expandedIndexes: number[] = [];
+  public searchTerm: string = '';
+  public selectedDate: string | null = null;
+  public isExpanded: boolean = false;
+  dateOptions = ['ALL_TIME_RANGES', 'LAST_7_DAYS', 'LAST_30_DAYS', 'LAST_6_MONTHS', 'LAST_YEAR'];
+  
+  get tableData() {
+    if (!this.appointments || !Array.isArray(this.appointments)) {
+      return [];
+    }
+
+    let filteredAppointments = this.appointments;
+
+    // Filter by search term
+    if (this.searchTerm) {
+      const searchTermLower = this.searchTerm.toLowerCase();
+      filteredAppointments = filteredAppointments.filter(appointment =>
+        appointment.doctorName.toLowerCase().includes(searchTermLower) ||
+        appointment.eventType.toLowerCase().includes(searchTermLower) ||
+        appointment.doctorDepartment.toLowerCase().includes(searchTermLower) ||
+        appointment.appointmentDateTime.toLowerCase().includes(searchTermLower) ||
+        (appointment.note || '').toLowerCase().includes(searchTermLower)
+      );
+    }
+
+    // Filter by selected date
+    if (this.selectedDate && this.selectedDate !== 'ALL_TIME_RANGES') {
+      const today = new Date();
+
+      switch (this.selectedDate) {
+        case 'LAST_7_DAYS':
+          const sevenDaysAgo = new Date(today.setDate(today.getDate() - 7));
+          filteredAppointments = filteredAppointments.filter(appointment =>
+            new Date(appointment.appointmentDateTime) >= sevenDaysAgo
+          );
+          break;
+        case 'LAST_30_DAYS':
+          const thirtyDaysAgo = new Date(today.setDate(today.getDate() - 30));
+          filteredAppointments = filteredAppointments.filter(appointment =>
+            new Date(appointment.appointmentDateTime) >= thirtyDaysAgo
+          );
+          break;
+        case 'LAST_6_MONTHS':
+          const sixMonthsAgo = new Date(today.setMonth(today.getMonth() - 6));
+          filteredAppointments = filteredAppointments.filter(appointment =>
+            new Date(appointment.appointmentDateTime) >= sixMonthsAgo
+          );
+          break;
+        case 'LAST_YEAR':
+          const oneYearAgo = new Date(today.setFullYear(today.getFullYear() - 1));
+          filteredAppointments = filteredAppointments.filter(appointment =>
+            new Date(appointment.appointmentDateTime) >= oneYearAgo
+          );
+          break;
+      }
+    }
+
+    filteredAppointments.sort((a, b) => {
+      const dateA = new Date(a.appointmentDateTime);
+      const dateB = new Date(b.appointmentDateTime);
+      return dateB.getTime() - dateA.getTime();
+    });
+
+
+    // return filteredAppointments.map(appointment => ({
+    //   doctor: appointment.doctorName || '',
+    //   eventType: appointment.eventType || '',
+    //   doctorDepartment: appointment.doctorDepartment || '',
+    //   appointmentDateTime: appointment.appointmentDateTime ? new Date(appointment.appointmentDateTime).toISOString().split('T')[0] : '',
+    //   note: appointment.note || ''
+    // }));
+    return filteredAppointments;
+  }
+
+  onSearchTermChange(value: string) {
+    this.searchTerm = value;
+    console.log('searchTerm updated:', value);
+  }
+
+  onSelectDateChange(value: any) {
+    this.selectedDate = value;
+    console.log('Date changed:', value);
+  }
+
+  onExpandToggle(state: boolean) {
+    this.isExpanded = state;
+    if (state) {
+      this.expandedIndexes = this.appointments.map((_, i) => i);
+    } else {
+      this.expandedIndexes = [];
+    }
+  }
+
+  onExpandedIndexesChange(indexes: number[]) {
+    this.expandedIndexes = indexes;
+    this.isExpanded = indexes.length === this.appointments.length;
+  }
+
+  // add medicine modal
+
+  showAddMedicineModal = false;
+
   onOpenAddMedicineModal() {
     this.showAddMedicineModal = true;
   }
@@ -632,41 +524,15 @@ export class PatientReviewComponent implements OnInit {
     this.showAddMedicineModal = false;
   }
 
-  openMedicationList() {
-    this.openMedication = !this.openMedication;
-  }
+  // close event modal
+
+  showCloseEventModal = false;
 
   onOpenCloseEventModal() {
     this.showCloseEventModal = true;
     this.showMobileMedicalSidebar = false;
-  }
-
-  onCloseCloseEventModal() {
-    this.showCloseEventModal = false;
-  }
-
-  onConfirmCloseEvent() {
-    // Add your event closing logic here
-    this.showCloseEventModal = false;
-    this.showConfirmCloseEventModal = true;
-  }
-
-  onCloseConfirmCloseEventModal() {
-    this.showConfirmCloseEventModal = false;
-  }
-
-  onSendConfirmCloseEventModal() {
-    this.showConfirmCloseEventModal = false;
-    this.showAlert = true;
-    setTimeout(() => {
-      this.showAlert = false;
-    }, 2000);
-  }
-
-  onDepartmentCodeSelected(code: string) {
-    this.selectedDepartmentCode = code;
-  }
-
+  };
+  
   createVisitNoteData = {
     visitNote: false,
     nursingCall: false,
@@ -1079,6 +945,10 @@ export class PatientReviewComponent implements OnInit {
     specialtyOfPhysicianInTraining: '',
   }
 
+  onCloseCloseEventModal() {
+    this.showCloseEventModal = false;
+  }
+
   onVisitNoteDataChange(updatedData: any) {
     this.createVisitNoteData = { ...updatedData };
   }
@@ -1135,6 +1005,80 @@ export class PatientReviewComponent implements OnInit {
 
   onMedicalDDataChange(updatedData: any) {
     this.medicalDData = { ...updatedData };
+  }
+
+  // confirm close event modal
+  showConfirmCloseEventModal = false;
+
+  onConfirmCloseEvent() {
+    this.showCloseEventModal = false;
+    this.showConfirmCloseEventModal = true;
+  }
+
+  onCloseConfirmCloseEventModal() {
+    this.showConfirmCloseEventModal = false;
+  }
+
+  onSendConfirmCloseEventModal() {
+    this.showConfirmCloseEventModal = false;
+    this.showAlert = true;
+    setTimeout(() => {
+      this.showAlert = false;
+    }, 2000);
+  }
+
+  // alert modal
+  showAlert = false;
+  
+  // department header
+  selectedDepartmentCode: string | null = null;
+
+  onDepartmentCodeSelected(code: string) {
+    this.selectedDepartmentCode = code;
+  }
+
+  navigateToPatient() {
+    if (this.patientId) {
+      console.log('Navigating to patient:', this.patientId);
+      this.router.navigate(['/patient-review', this.patientId]);
+    }
+  }
+
+  // modal outside click
+  isOpen = false;
+
+  @HostListener('document:click', ['$event'])
+  onClickOutside(event: MouseEvent) {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.app-multi-select-dropdown')) {
+      this.isOpen = false;
+    }
+  }
+
+  // sidebar
+  calculateAge(birthday: string): number {
+    const birthDate = new Date(birthday);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+
+    return age;
+  }
+
+  viewPatientProfile() {
+		if (this.patientId) {
+			this.router.navigate(['/patient-profile', this.patientId]);
+		}
+	}
+
+  // medication list right sidebar
+  openMedication: boolean = false;
+  openMedicationList() {
+    this.openMedication = !this.openMedication;
   }
 } 
 
