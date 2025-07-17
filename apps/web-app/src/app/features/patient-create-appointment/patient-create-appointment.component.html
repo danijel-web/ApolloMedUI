@@ -37,7 +37,7 @@
       </div>
     </div>
 
-    <div class="w-full flex flex-col gap-y-2">
+    <div class="w-full flex flex-col gap-y-2" *ngIf="!patientId">
       <label class="block text-sm text-gray-700">Select appointment</label>
       <app-select [options]="previousAppointments" [placeholder]="'Select appointment'"
         [value]="selectedAppointment" (valueChange)="onAppointmentSelect($event)">
