@@ -395,6 +395,10 @@ export class PatientReviewComponent implements OnInit {
     this.isSidebarOpen = false;
   }
 
+  goToCreateNewVisit() {
+    this.router.navigate(['/patient', this.patientId, 'create-appointment']);
+  }
+
   // test order mddal
   showTestOrderModal = false;
   selectedTestOrder: string[] = [];

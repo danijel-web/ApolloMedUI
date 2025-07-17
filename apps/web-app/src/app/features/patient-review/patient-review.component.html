@@ -149,7 +149,7 @@
         <ng-container *ngIf="!eventId">
           <div class="text-[20px] text-[#464646] font-semibold text-center">{{ 'CREATE_NEW_DIAGNOSIS' | translate }}
           </div>
-          <button mat-raised-button color="primary" class="!bg-[#0880EA] !rounded-md !py-2 !text-white">
+          <button mat-raised-button color="primary" class="!bg-[#0880EA] !rounded-md !py-2 !text-white" (click)="goToCreateNewVisit()">
             <p class="py-1">{{ 'CREATE_NEW_VISIT' | translate }}</p>
           </button>
         </ng-container>
