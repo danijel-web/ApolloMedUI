@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, map, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { DUMMY_DOCTORS } from './dummy';
 
 export interface DoctorDto {
   id: number;
@@ -27,8 +28,13 @@ export class DoctorService {
   constructor(private http: HttpClient) {}
 
   getDoctorById(id: string): Observable<DoctorDto> {
-    return this.http.get<ApiResponse<DoctorDto>>(`${this.apiUrl}/${id}`).pipe(
-      map(response => response.data)
-    );
+    const doctor = DUMMY_DOCTORS.find(doc => doc.id.toString() === id);
+    return of(doctor as DoctorDto);
   }
+
+  // getDoctorById(id: string): Observable<DoctorDto> {
+  //   return this.http.get<ApiResponse<DoctorDto>>(`${this.apiUrl}/${id}`).pipe(
+  //     map(response => response.data)
+  //   );
+  // }
 } 

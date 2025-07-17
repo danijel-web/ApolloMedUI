@@ -49,7 +49,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     eventTypeValue = '';
     visitReasonValue = '';
     doctorValue = '';
-    visitDateValue = new Date().toISOString();
+    visitDateValue = this.roundToNextHalfHour(new Date().toISOString());
     noteValue = '';
 
     // Input states
@@ -151,7 +151,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
 
     private loadDoctorData() {
         // For now, using doctor ID 1
-        const doctorId = "7cd4b367-3baa-41d0-641c-08dd9dc5050b";
+        const doctorId = "1";
         this.doctorService.getDoctorById(doctorId).subscribe({
             next: (data) => {
                 console.log('Doctor data:', data);
@@ -243,7 +243,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
             // Clear form for new appointment
             this.eventTypeValue = '';
             this.visitReasonValue = '';
-            this.visitDateValue = new Date().toISOString();
+            this.visitDateValue = this.roundToNextHalfHour(new Date().toISOString());
             this.noteValue = '';
             this.visitForm.patchValue({ status: 'Draft' });
 
@@ -348,7 +348,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     private clearForm() {
         this.eventTypeValue = '';
         this.visitReasonValue = '';
-        this.visitDateValue = new Date().toISOString();
+        this.visitDateValue = this.roundToNextHalfHour(new Date().toISOString());
         this.noteValue = '';
         this.visitForm.patchValue({ status: 'Draft' });
         
@@ -406,7 +406,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
 
         if (this.isFormValid()) {
             // Normalize the date to ISO format
-            const appointmentDateTime = new Date(this.visitDateValue).toISOString();
+            const appointmentDateTime = this.visitDateValue;
 
             const appointmentData: CreateAppointmentDto = {
                 patientId: this.patientInfo?.id || 0,
@@ -510,5 +510,21 @@ export class PatientCreateAppointmentComponent implements OnInit {
                 verticalPosition: 'top'
             }
         );
+    }
+
+    private roundToNextHalfHour(dateString: string): string {
+        const date = new Date(dateString);
+        let minutes = date.getMinutes();
+        if (minutes < 5) {
+            date.setMinutes(0, 0, 0);
+        } else if (minutes < 30) {
+            date.setMinutes(30, 0, 0);
+        } else if (minutes < 35) {
+            date.setMinutes(30, 0, 0);
+        } else {
+            date.setHours(date.getHours() + 1);
+            date.setMinutes(0, 0, 0);
+        }
+        return date.toISOString();
     }
 } 
