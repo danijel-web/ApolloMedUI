@@ -68,7 +68,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     isPatientIdValid = false;
     isEventTypeValid = false;
     isVisitReasonValid = false;
-    isVisitDateValid = false;
+    isVisitDateValid = true;
 
     // Status mapping
     private readonly STATUS_MAP = {
@@ -378,16 +378,25 @@ export class PatientCreateAppointmentComponent implements OnInit {
     }
 
     isFormValid(): boolean {
-        // If an existing appointment is selected, form is always valid
-        if (this.selectedAppointment && this.selectedAppointment !== "Create new") {
-            return true;
-        }
 
-        // For new appointments, check all required fields
-        return this.isEventTypeValid &&
-            this.isVisitReasonValid &&
-            this.isVisitDateValid &&
-            this.visitForm.valid;
+        if(this.patientId) {
+            return this.isEventTypeValid &&
+                this.isVisitReasonValid &&
+                this.isVisitDateValid &&
+                this.visitForm.valid;
+        } else {
+            // If an existing appointment is selected, form is always valid
+            if (this.selectedAppointment && this.selectedAppointment !== "Create new") {
+                return true;
+            }
+
+            // For new appointments, check all required fields
+            return this.isEventTypeValid &&
+                this.isVisitReasonValid &&
+                this.isVisitDateValid &&
+                this.visitForm.valid;
+        }
+        
     }
 
     private getStatusValue(status: string): number {
@@ -421,25 +430,27 @@ export class PatientCreateAppointmentComponent implements OnInit {
             };
 
             console.log('Submitting appointment data:', JSON.stringify(appointmentData));
-            // return;
-            this.appointmentService.createAppointment(appointmentData).subscribe({
-                next: (response) => {
-                    console.log('Appointment creation response:', response);
-                    if (response.success) {
-                        this.showSuccessMessage();
-                        // Navigate back to patient overview after successful creation
-                        setTimeout(() => {
-                            this.router.navigate(['/patient-overview']);
-                        }, 2000);
-                    } else {
-                        this.showErrorMessage({ error: { message: response.message } });
-                    }
-                },
-                error: (error) => {
-                    console.error('Appointment creation error:', error);
-                    this.showErrorMessage(error);
-                }
-            });
+
+            // this.appointmentService.createAppointment(appointmentData).subscribe({
+            //     next: (response) => {
+            //         console.log('Appointment creation response:', response);
+            //         if (response.success) {
+            //             this.showSuccessMessage();
+            //             // Navigate back to patient overview after successful creation
+            //             setTimeout(() => {
+            //                 this.router.navigate(['/patient-overview']);
+            //             }, 2000);
+            //         } else {
+            //             this.showErrorMessage({ error: { message: response.message } });
+            //         }
+            //     },
+            //     error: (error) => {
+            //         console.error('Appointment creation error:', error);
+            //         this.showErrorMessage(error);
+            //     }
+            // });
+            this.router.navigate(['/patient-review', this.patientIdValue, this.visitDateValue.split("T")[0]]);
+
         } else {
             console.log('Form validation failed');
             // Trigger validation messages for all fields
