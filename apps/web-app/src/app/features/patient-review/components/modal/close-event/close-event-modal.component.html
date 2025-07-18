@@ -150,7 +150,7 @@
                                 <tr class="text-[#464646] border-b-[1px] border-[#DFDFDF]">
                                     <td class="modal-td flex-1 py-3 px-6 border-r-[1px] border-[#DFDFDF] align-top">
                                         <div class="text-[14px] font-semibold">{{ 'MEDICATION_START_DATE' | translate }}:</div>
-                                        <div class="text-[18px]">{{ data.medicationStartDate }}</div>
+                                        <div class="text-[18px]">{{ createPrescriptionData?.medicationStartDate }}</div>
                                     </td>
                                     <td class="modal-td flex-1 py-3 px-6 text-[18px] align-top">
                                         <div class="text-[14px] font-semibold">{{ 'PERMANENT_MEDICATION' | translate }}:</div>
@@ -175,7 +175,7 @@
                                 <div class="flex flex-wrap gap-2 text-[15px] text-[#464646] mb-2 flex-col gap-2">
                                     <span><b>{{ 'PACKAGE_SIZE' | translate }}:</b> {{ createPrescriptionData?.packageSize }}</span>
                                     <span><b>{{ 'NUMBER_OF_PACKAGES' | translate }}:</b> {{ createPrescriptionData?.numberOfPackages }}</span>
-                                    <span><b>{{ 'MEDICATION_START_DATE' | translate }}:</b> {{ data.medicationStartDate }}</span>
+                                    <span><b>{{ 'MEDICATION_START_DATE' | translate }}:</b> {{ createPrescriptionData?.medicationStartDate }}</span>
                                     <span><b>{{ 'PERMANENT_MEDICATION' | translate }}:</b> {{ createPrescriptionData?.permanentMedicaion }}</span>
                                     <span><b>{{ 'ITERATION' | translate }}:</b> {{ createPrescriptionData?.iteration }}</span>
                                     <span><b>{{ 'EXPIRATION_DATE' | translate }}:</b> {{ createPrescriptionData?.expirationDate }}</span>
@@ -193,7 +193,28 @@
                                 <tr class="text-[#464646] border-b-[1px] border-[#DFDFDF]">
                                     <td class=" py-3 px-6 text-[#464646] align-top flex flex-col gap-[6px]">
                                         <div class="text-[14px] font-semibold flex-1">{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</div>
-                                        <div class="text-[18px]">{{ data.restrictionsAndScecialMarkings }}</div>
+                                        <div class="text-[18px] flex flex-col gap-2 ml-4">
+                                            <div *ngIf="createPrescriptionData?.medicationSubstitutionProhibition" class="flex items-center">
+                                                <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
+                                                <div>{{ 'MEDICATION_SUBSTITUTION_PROHIBITION' | translate }}</div>
+                                            </div>
+                                            <div *ngIf="createPrescriptionData?.renewProhibited" class="flex items-center">
+                                                <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
+                                                <div>{{ 'RENEWAL_PROHIBITED' | translate }}</div>
+                                            </div>
+                                            <div *ngIf="createPrescriptionData?.doseDispending" class="flex items-center">
+                                                <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
+                                                <div>{{ 'DOSE_DISPENSING' | translate }}</div>
+                                            </div>
+                                            <div *ngIf="createPrescriptionData?.forPurchaseAbroad" class="flex items-center">
+                                                <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
+                                                <div>{{ 'FOR_PURCHASE_ABROAD' | translate }}</div>
+                                            </div>
+                                            <div *ngIf="createPrescriptionData?.medicationUnderCommunicableDiseasesLaw" class="flex items-center">
+                                                <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
+                                                <div>{{ 'MEDICATION_UNDER_COMMUNICABLE_DISEASES_LAW' | translate }}</div>
+                                            </div>
+                                        </div>
                                     </td>
                                 </tr>
                                 <tr class="text-[#464646] ">
@@ -208,7 +229,7 @@
                         <div class="flex flex-col gap-4 lg:hidden">
                             <div class="bg-white rounded-b-lg shadow border border-[#DFDFDF] p-4">
                                 <div class="flex flex-wrap gap-2 text-[15px] text-[#464646] mb-2 w-full flex-col gap-2">
-                                    <span><b>{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</b> {{ data.restrictionsAndScecialMarkings }}</span>
+                                    <!-- <span><b>{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</b> {{ data.restrictionsAndScecialMarkings }}</span> -->
                                     <span><b>{{ 'MESSAGE_TO_PHARMACY' | translate }}:</b> {{ createPrescriptionData?.messageToPharmacy }}</span>
                                 </div>
                             </div>

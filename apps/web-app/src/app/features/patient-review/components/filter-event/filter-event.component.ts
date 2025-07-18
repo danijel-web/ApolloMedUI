@@ -22,6 +22,7 @@ import { AppInputComponent } from '../../../../shared/components/app-input/app-i
 export class FilterEventComponent {
   @Input() selectedDepartmentCode: string = '';
   @Output() close = new EventEmitter<void>();
+  @Output() openMedicationList = new EventEmitter<void>();
   public historySearchTerm: string = '';
   public historySelectedDate: string | null = null;
   public isHistoryExpanded: boolean = false;
@@ -33,6 +34,8 @@ export class FilterEventComponent {
   public filterExpandedIndexes: number[] = [];
   appointments: PatientAppointment[] = [];
   patientId = this.route.snapshot.paramMap.get('patientId');
+  showLabResultsInPreviousEvents = false;
+  showLabResultsInFilterEvents = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -77,6 +80,10 @@ export class FilterEventComponent {
   
   ngOnInit(): void {
     this.loadAppointments();
+  }
+
+  showLabResultsInPreviousEventsClick() {
+    this.showLabResultsInPreviousEvents = !this.showLabResultsInPreviousEvents;
   }
 
   private loadAppointments(): void {
@@ -144,6 +151,11 @@ export class FilterEventComponent {
       );
     }
 
+    // Filter by lab results
+    if(this.showLabResultsInPreviousEvents) {
+      filteredAppointments = filteredAppointments.filter(appointment => appointment.eventType === '3');
+    }
+
     // Filter by selected date
     if (this.historySelectedDate && this.historySelectedDate !== 'ALL_TIME_RANGES') {
       const today = new Date();
@@ -203,6 +215,13 @@ export class FilterEventComponent {
       );
     }
 
+
+
+    // filter by lab results
+    if(this.showLabResultsInFilterEvents) {
+      filteredAppointments = filteredAppointments.filter(appointment => appointment.eventType === '3');
+    }
+
     // Filter by selected date
     if (this.filterSelectedDate && this.filterSelectedDate !== 'ALL_TIME_RANGES') {
       const today = new Date();
@@ -246,6 +265,10 @@ export class FilterEventComponent {
     return data;
   }
 
+  showLabResultsInFilterEventsClick() {
+    this.showLabResultsInFilterEvents = !this.showLabResultsInFilterEvents;
+  }
+
   onHistoryExpandedIndexesChange(indexes: number[]) {
     this.historyExpandedIndexes = indexes;
     this.isHistoryExpanded = indexes.length === this.appointments.length;
@@ -263,5 +286,9 @@ export class FilterEventComponent {
 
   onClose() {
     this.close.emit();
+  }
+
+  openMedicationListClick() {
+    this.openMedicationList.emit();
   }
 } 

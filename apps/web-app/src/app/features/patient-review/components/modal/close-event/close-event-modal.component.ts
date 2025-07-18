@@ -43,8 +43,6 @@ export class CloseEventModalComponent {
   showConfirmModal = false;
 
   data = {
-    medicationStartDate: '123123',
-    restrictionsAndScecialMarkings: '123123',
     assignmentAndPlan: '123123',
   }
 

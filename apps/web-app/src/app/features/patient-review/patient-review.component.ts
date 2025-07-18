@@ -422,6 +422,7 @@ export class PatientReviewComponent implements OnInit {
   public searchTerm: string = '';
   public selectedDate: string | null = null;
   public isExpanded: boolean = false;
+  showLabResult = false;
   dateOptions = ['ALL_TIME_RANGES', 'LAST_7_DAYS', 'LAST_30_DAYS', 'LAST_6_MONTHS', 'LAST_YEAR'];
   
   get tableData() {
@@ -441,6 +442,11 @@ export class PatientReviewComponent implements OnInit {
         appointment.appointmentDateTime.toLowerCase().includes(searchTermLower) ||
         (appointment.note || '').toLowerCase().includes(searchTermLower)
       );
+    }
+
+    // Filter by lab results
+    if(this.showLabResult) {
+      filteredAppointments = filteredAppointments.filter(appointment => appointment.eventType === '3');
     }
 
     // Filter by selected date
@@ -514,6 +520,10 @@ export class PatientReviewComponent implements OnInit {
   onExpandedIndexesChange(indexes: number[]) {
     this.expandedIndexes = indexes;
     this.isExpanded = indexes.length === this.appointments.length;
+  }
+
+  showLabResults() {
+    this.showLabResult = !this.showLabResult;
   }
 
   // add medicine modal
@@ -648,6 +658,7 @@ export class PatientReviewComponent implements OnInit {
     iterationOptions : ['No iteration', 'Determine the number of iterations'],
     iteration : '',
     expirationDate : '',
+    medicationStartDate : '',
     medicationSubstitutionProhibition : false,
     renewProhibited : false,
     doseDispending : false,

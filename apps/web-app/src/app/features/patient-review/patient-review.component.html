@@ -78,7 +78,7 @@
           <span *ngIf="eventId" class="text-[#464646]">&gt; {{ eventId }}</span>
         </p>
         <div *ngIf="selectedDepartmentCode; else showPreviousEvents" class="mt-6">
-          <app-filter-event [selectedDepartmentCode]="selectedDepartmentCode" (close)="selectedDepartmentCode = null"></app-filter-event>
+          <app-filter-event [selectedDepartmentCode]="selectedDepartmentCode" (close)="selectedDepartmentCode = null" (openMedicationList)="openMedicationList()"></app-filter-event>
         </div>
         <ng-template #showPreviousEvents>
           <div class="flex flex-col gap-4 mt-6">
@@ -101,14 +101,14 @@
                   <div class="flex 2xl:flex-row xl:flex-col lg:flex-row flex-col sm:gap-y-2 gap-y-4 gap-x-6">
                     <div class="flex sm:flex-row flex-col gap-x-2 gap-y-2">
                       <button mat-stroked-button
-                        class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">{{
+                        class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]" (click)="showLabResults()">{{
                         'LAB_RESULTS' | translate }}</button>
                       <button mat-stroked-button
                         class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#111320] !h-[32px]">{{
                         'IMAGING_REPORTS' | translate }}</button>
                     </div>
                     <div class="flex sm:flex-row flex-col gap-x-2 gap-y-2">
-                      <button mat-stroked-button
+                      <button mat-stroked-button (click)="openMedicationList()"
                         class="!bg-white !cursor-pointer !rounded-full !border-[1px] !border-[#A5B2C5] !px-3 !py-[6px] !text-[15px] !text-[#464646] !h-[32px]">{{
                         'MEDICATION_LIST' | translate }}</button>
                       <button mat-stroked-button
