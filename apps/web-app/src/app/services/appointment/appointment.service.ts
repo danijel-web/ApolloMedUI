@@ -4,15 +4,16 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 export interface CreateAppointmentDto {
-  patientId: number;
-  doctorId: string;
+  fullName: string;
+  birthDate: string;
+  patientId: string;
   eventType: string;
   visitReason: string;
-  doctorName: string;
-  doctorDepartment: string;
-  status: number;
-  appointmentDateTime: string;
-  note: string;
+  clinicId: number;
+  status: 'Draft' | 'Completed' | 'Approved';
+  practitionerId: string;
+  visitDate: string;
+  notes: string;
 }
 
 export interface ApiResponse<T> {
