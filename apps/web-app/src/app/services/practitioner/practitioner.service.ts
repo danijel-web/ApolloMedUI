@@ -3,13 +3,10 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
-export interface DoctorDto {
-  id: number;
+export interface PractitionerDto {
+  id: string;
   fullName: string;
-  birthday: string;
-  gender: string;
-  level: string;
-  department: string;
+  clinicId: number;
 }
 
 export interface ApiResponse<T> {
@@ -21,13 +18,13 @@ export interface ApiResponse<T> {
 @Injectable({
   providedIn: 'root'
 })
-export class DoctorService {
-  private apiUrl = `${environment.apiBaseUrl}/doctor`;
+export class PractitionerService {
+  private apiUrl = `${environment.apiBaseUrl}/practitioner`;
 
   constructor(private http: HttpClient) {}
 
-  getDoctorById(id: string): Observable<DoctorDto> {
-    return this.http.get<ApiResponse<DoctorDto>>(`${this.apiUrl}/${id}`).pipe(
+  getPractitionerById(id: string): Observable<PractitionerDto> {
+    return this.http.get<ApiResponse<PractitionerDto>>(`${this.apiUrl}/${id}`).pipe(
       map(response => response.data)
     );
   }
