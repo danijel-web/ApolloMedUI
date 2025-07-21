@@ -1,5 +1,5 @@
 import { Component, Output, EventEmitter, Input } from '@angular/core';
-import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
+// import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -17,7 +17,7 @@ import { TranslateModule } from '@ngx-translate/core';
   styleUrls: ['./laboratory-referral.component.css'],
   imports: [
     CommonModule, 
-    AppInputComponent, 
+    // AppInputComponent, 
     AppSelectComponent, 
     FormsModule, 
     MatFormFieldModule, 

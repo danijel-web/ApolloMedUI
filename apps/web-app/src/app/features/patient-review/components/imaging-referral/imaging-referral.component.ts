@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
+// import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppSelectComponent } from '../app-select/app-select.component';
@@ -9,7 +9,7 @@ import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'app-imaging-referral',
   standalone: true,
-  imports: [CommonModule, AppInputComponent, FormsModule, AppSelectComponent, AppMultiSelectComponent, TranslateModule],
+  imports: [CommonModule, FormsModule, AppSelectComponent, AppMultiSelectComponent, TranslateModule],
   templateUrl: './imaging-referral.component.html',
   styleUrls: ['./imaging-referral.component.css']
 })
