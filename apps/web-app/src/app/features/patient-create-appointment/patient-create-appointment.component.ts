@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { PatientService, PatientDto } from '../../services/patient/patient.service';
-import { DoctorService, DoctorDto } from '../../services/doctor/doctor.service';
+import { PractitionerService, PractitionerDto } from '../../services/practitioner/practitioner.service';
 import { AppointmentService, CreateAppointmentDto } from '../../services/appointment/appointment.service';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormsModule } from '@angular/forms';
@@ -34,9 +34,10 @@ export class PatientCreateAppointmentComponent implements OnInit {
     patientId: string;
     isPatientIdSet: boolean = false;
     patientInfo: PatientDto | null = null;
-    doctorInfo: DoctorDto | null = null;
+    practitionerInfo: PractitionerDto | null = null;
     isLoading = true;
     error: string | null = null;
+    loading: boolean = false;
 
     // Form related properties
     visitForm: FormGroup;
@@ -48,7 +49,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     patientIdValue = '';
     eventTypeValue = '';
     visitReasonValue = '';
-    doctorValue = '';
+    practitionerValue = '';
     visitDateValue = this.roundToNextHalfHour(new Date().toISOString());
     noteValue = '';
 
@@ -88,7 +89,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
         private route: ActivatedRoute,
         private router: Router,
         private patientService: PatientService,
-        private doctorService: DoctorService,
+        private practitionerService: PractitionerService,
         private appointmentService: AppointmentService,
         private fb: FormBuilder,
         private snackBar: MatSnackBar
@@ -151,18 +152,18 @@ export class PatientCreateAppointmentComponent implements OnInit {
 
     private loadDoctorData() {
         // For now, using doctor ID 1
-        const doctorId = "1";
-        this.doctorService.getDoctorById(doctorId).subscribe({
+        const PractitionerId = "ED09AECD-D1E1-49C3-9F6E-EC56B5C798AF";
+        this.practitionerService.getPractitionerById(PractitionerId).subscribe({
             next: (data) => {
-                console.log('Doctor data:', data);
-                this.doctorInfo = data;
-                this.doctorValue = data.fullName;
+                console.log('Practitioner data:', data);
+                this.practitionerInfo = data;
+                this.practitionerValue = data.fullName;
                 this.isLoading = false;
             },
             error: (err) => {
-                this.error = 'Failed to load doctor information';
+                this.error = 'Failed to load practitioner information';
                 this.isLoading = false;
-                console.error('Error loading doctor data:', err);
+                console.error('Error loading practitioner data:', err);
             }
         });
     }
@@ -211,7 +212,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     onAppointmentSelect(value: string) {
         this.selectedAppointment = value;
         console.log(this.selectedAppointment);
-        
+
         if (value !== "Create new") {
             // Find the selected appointment data
             const selectedAppointmentData = this.appointmentData.find(app => app.id === value);
@@ -223,7 +224,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
                 this.visitDateValue = selectedAppointmentData.dateTime;
                 this.noteValue = selectedAppointmentData.note;
                 this.visitForm.patchValue({
-                    status: Object.keys(this.STATUS_MAP).find(key => 
+                    status: Object.keys(this.STATUS_MAP).find(key =>
                         this.STATUS_MAP[key as keyof typeof this.STATUS_MAP] === selectedAppointmentData.status
                     ) || 'Draft'
                 });
@@ -284,7 +285,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
         this.patientIdValue = value;
         this.validatePatientId(value);
         console.log(value);
-        
+
         // Clear appointment selection if patient ID is invalid
         if (!this.isPatientIdValid) {
             this.previousAppointments = ["Create new"];
@@ -296,7 +297,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     private validatePatientId(value: string) {
         this.isPatientIdValid = this.patientIdPattern.test(value) && value.length > 0;
         this.patientIdError = this.isPatientIdValid ? '' : 'Please enter a valid patient ID (format: 123456-789A)';
-        
+
         if (this.isPatientIdValid) {
             console.log("load appointments");
             this.loadPreviousAppointments();
@@ -310,7 +311,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     onPatientIdValidation(isValid: boolean) {
         this.isPatientIdValid = isValid;
         this.patientIdError = this.isPatientIdValid ? '' : 'Please enter a valid patient ID (format: 123456-789A)';
-        
+
         if (this.isPatientIdValid) {
             console.log("load appointments");
             this.loadPreviousAppointments();
@@ -351,7 +352,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
         this.visitDateValue = this.roundToNextHalfHour(new Date().toISOString());
         this.noteValue = '';
         this.visitForm.patchValue({ status: 'Draft' });
-        
+
         // Enable inputs
         this.isEventTypeDisabled = false;
         this.isVisitReasonDisabled = false;
@@ -403,53 +404,43 @@ export class PatientCreateAppointmentComponent implements OnInit {
         return this.STATUS_MAP[status as keyof typeof this.STATUS_MAP] || 0;
     }
 
-    submitForm() {
-        console.log('Submit form called');
-
+    submitForm(): void {
         if (this.selectedAppointment && this.selectedAppointment !== 'Create new') {
-            // If an existing appointment is selected, just navigate to patient page
-            console.log('Navigating to patient review with ID:', this.patientIdValue);
             this.router.navigate(['/patient-review', this.patientIdValue, this.selectedAppointment]);
             return;
         }
 
         if (this.isFormValid()) {
-            // Normalize the date to ISO format
-            const appointmentDateTime = this.visitDateValue;
+            this.loading = true;
 
-            const appointmentData: CreateAppointmentDto = {
-                patientId: this.patientInfo?.id || 0,
-                doctorId: "7cd4b367-3baa-41d0-641c-08dd9dc5050b",
-                "doctorName": "Jari Lehtinen",
-                "doctorDepartment": "Cardiology",
+            const payload: CreateAppointmentDto = {
+                fullName: this.patientInfo?.fullName || '',
+                birthDate: this.birthDateValue ? new Date(this.birthDateValue).toISOString() : '',
+                patientId: this.patientIdValue,
                 eventType: this.eventTypeValue,
                 visitReason: this.visitReasonValue,
-                status: this.getStatusValue(this.visitForm.get('status')?.value),
-                appointmentDateTime: appointmentDateTime,
-                note: this.noteValue
+                clinicId: this.practitionerInfo?.clinicId || 0,
+                status: this.visitForm.get('status')?.value || 'Draft',
+                practitionerId: this.practitionerInfo?.id || 'ed09aecd-d1e1-49c3-9f6e-ec56b5c798af',
+                visitDate: this.visitDateValue ? new Date(this.visitDateValue).toISOString() : '',
+                notes: this.noteValue
             };
 
-            console.log('Submitting appointment data:', JSON.stringify(appointmentData));
-
-            // this.appointmentService.createAppointment(appointmentData).subscribe({
-            //     next: (response) => {
-            //         console.log('Appointment creation response:', response);
-            //         if (response.success) {
-            //             this.showSuccessMessage();
-            //             // Navigate back to patient overview after successful creation
-            //             setTimeout(() => {
-            //                 this.router.navigate(['/patient-overview']);
-            //             }, 2000);
-            //         } else {
-            //             this.showErrorMessage({ error: { message: response.message } });
-            //         }
-            //     },
-            //     error: (error) => {
-            //         console.error('Appointment creation error:', error);
-            //         this.showErrorMessage(error);
-            //     }
-            // });
-            this.router.navigate(['/patient-review', this.patientIdValue, this.generateRandomAppointmentId()]);
+            this.patientService.submitVisitEvent(payload).subscribe({
+                next: (res) => {
+                    this.showSuccessMessage();
+                    setTimeout(() => {
+                        this.router.navigate(['/patient-overview']);
+                    }, 2000);
+                },
+                error: (err) => {
+                    this.showErrorMessage(err);
+                    this.loading = false;
+                },
+                complete: () => {
+                    this.loading = false;
+                }
+            });
         } else {
             console.log('Form validation failed');
             // Trigger validation messages for all fields
@@ -458,25 +449,8 @@ export class PatientCreateAppointmentComponent implements OnInit {
             this.onEventTypeChange(this.eventTypeValue);
             this.onVisitReasonChange(this.visitReasonValue);
             this.onVisitDateChange(this.visitDateValue);
-
-            // Show validation errors in snackbar
             this.showValidationErrors();
         }
-    }
-
-    generateRandomAppointmentId(): string {
-        // 6 random digits
-        const digits = Math.floor(100000 + Math.random() * 900000).toString();
-    
-        // 3 random uppercase letters
-        const letters = Array.from({ length: 3 }, () =>
-            String.fromCharCode(65 + Math.floor(Math.random() * 26))
-        ).join('');
-    
-        // 2 random digits
-        const lastDigits = Math.floor(10 + Math.random() * 90).toString();
-    
-        return `${digits}-${letters}-${lastDigits}`;
     }
 
     closeForm() {

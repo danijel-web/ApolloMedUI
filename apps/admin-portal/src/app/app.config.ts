@@ -10,11 +10,14 @@ import { authConfig } from './services/auth/auth-config';
 import { authModuleConfig } from './services/auth/auth-module-config';
 import { storageFactory } from './services/auth/auth-app-initializer.factory';
 import { HttpErrorInterceptor } from '@shared/interceptors/http-error.interceptor'; // Import the shared interceptor
+import { TenantInterceptor, AUTH_CONFIG } from '@shared/interceptors/tenant.interceptor';
+import { environment } from '../environments/environment';
 
 import { importProvidersFrom } from '@angular/core';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideToastr } from 'ngx-toastr';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -39,12 +42,15 @@ export const appConfig: ApplicationConfig = {
       })
     ),
     provideOAuthClient(),
+    provideToastr(),
     AuthService,
     { provide: AuthConfig, useValue: authConfig },
     { provide: OAuthModuleConfig, useValue: authModuleConfig },
     { provide: OAuthStorage, useFactory: storageFactory },
 
-    // Register the HttpErrorInterceptor
+    // Register HTTP Interceptors
+    { provide: AUTH_CONFIG, useValue: { issuer: environment.auth.issuer } },
     { provide: HTTP_INTERCEPTORS, useClass: HttpErrorInterceptor, multi: true },
+    { provide: HTTP_INTERCEPTORS, useClass: TenantInterceptor, multi: true },
   ]
 };

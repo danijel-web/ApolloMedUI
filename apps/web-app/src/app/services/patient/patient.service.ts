@@ -3,6 +3,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { dummyPatients, dummyPatientBriefs, dummyPatientReviews, dummyPatientAppointments, dummyDraftData } from '../../utils/dummy';
+import { Appointment } from '@shared/models/appointment.model';
+import { CreateAppointmentDto } from '../appointment/appointment.service';
 
 export interface Patient {
   id: number;
@@ -197,4 +199,12 @@ export class PatientService {
       observer.complete();
     });
   }
+
+   submitVisitEvent(event: CreateAppointmentDto): Observable<ApiResponse<any>> {
+      const url = `${this.apiUrl}/visit-event`;
+      return this.http.post<ApiResponse<any>>(url, event);
+    }
+    // createAppointment(appointment: CreateAppointmentDto): Observable<ApiResponse<any>> {
+    //     return this.http.post<ApiResponse<any>>(this.apiUrl, appointment);
+    //   }
 } 

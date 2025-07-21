@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth-guard'; // Use relative path
+import { permissionGuard } from '@shared/guards/permission.guard'; // Import permission guard
+import { RoleGuard } from './guards/role.guard'; // Import role guard
 import { HomeComponent } from './features/home/home.component'; // Use relative path
 import { DashboardComponent } from './features/dashboard/dashboard.component'; // Use relative path
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component'; // Use relative path
@@ -10,12 +12,27 @@ import { PatientReviewComponent } from './features/patient-review/patient-review
 import { PatientProfileComponent } from './features/patient-profile/patient-profile.component';
 import { PatientCreateAppointmentComponent } from './features/patient-create-appointment/patient-create-appointment.component';
 import { ShortcutComponent } from './features/shortcut/shortcut.component';
+import { AuthCallbackComponent } from './components/auth-callback/auth-callback.component';
+import { NoAccessComponent } from './features/error-pages/no-access/no-access.component';
+import { InsufficientPermissionsComponent } from './features/error-pages/insufficient-permissions/insufficient-permissions.component';
 
 export const routes: Routes = [
     {
+        path: 'auth-callback',
+        component: AuthCallbackComponent
+    },
+    {
+        path: 'no-access',
+        component: NoAccessComponent
+    },
+    {
+        path: 'insufficient-permissions',
+        component: InsufficientPermissionsComponent
+    },
+    {
         path: '',
         component: MainLayoutComponent,
-        canActivate: [authGuard],
+        canActivate: [authGuard, RoleGuard],
         children: [
             {
                 path: '',
@@ -33,22 +50,32 @@ export const routes: Routes = [
             {
                 path: 'patient-form',
                 component: PatientFormComponent,
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Create'] }
             },
             {
                 path: 'patient-overview',
                 component: PatientOverviewComponent,
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'patient-brief/:patientId',
                 component: PatientBriefComponent,
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'patient-review/:patientId',
                 component: PatientReviewComponent,
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'patient-review/:patientId/:eventId',
                 component: PatientReviewComponent,
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'patient-profile/:patientId',
@@ -57,10 +84,14 @@ export const routes: Routes = [
             {
                 path: 'patient/:patientId/create-appointment',
                 component: PatientCreateAppointmentComponent,
+                canActivate: [permissionGuard],
+                data: { permissions: ['Appointment.Create'] }
             },
             {
                 path: 'patient/create-appointment',
                 component: PatientCreateAppointmentComponent,
+                canActivate: [permissionGuard],
+                data: { permissions: ['Appointment.Create'] }
             },
             {
                 path: 'shortcuts',

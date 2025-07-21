@@ -25,18 +25,20 @@ export const authGuard: CanActivateFn = (
     return authService.isDoneLoading$.pipe(
         filter(isDone => isDone), 
         take(1), 
-        // switchMap(_ => {
-        //     const isLoggedIn = authService.isLoggedIn();
-        //     // console.log(`AuthGuard [Browser]: Auth init done. isLoggedIn: ${isLoggedIn}`);
-        //     if (isLoggedIn) {
-        //         // console.log('AuthGuard [Browser]: User is logged in. Allowing activation.');
-        //         return of(true); 
-        //     } else {
-        //         // console.log('AuthGuard [Browser]: User not logged in after init, redirecting to IDP...');
-        //         authService.login();
-        //         return of(false); 
-        //     }
-        // })
+        switchMap(_ => {
+            const isLoggedIn = authService.isLoggedIn();
+            // console.log(`AuthGuard [Browser]: Auth init done. isLoggedIn: ${isLoggedIn}`);
+            if (isLoggedIn) {
+                // console.log('AuthGuard [Browser]: User is logged in. Allowing activation.');
+                return of(true); 
+            } else {
+                // console.log('AuthGuard [Browser]: User not logged in after init, redirecting to IDP...');
+                // Store the intended URL for redirect after authentication
+                sessionStorage.setItem('auth-redirect-url', state.url);
+                authService.login();
+                return of(false); 
+            }
+        })
     );
 };
 

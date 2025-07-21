@@ -3,8 +3,9 @@
     <!-- Header -->
     <div
       class="flex justify-between items-end font-medium text-[14px] text-[#757575] pb-2 border-b-[1px] border-[#DFDFDF]">
-      <div class="flex sm:flex-row flex-col gap-y-1"><span class="font-semibold">{{ doctorInfo?.fullName }}, </span>
-        <span>{{ doctorInfo?.department }} Department</span></div>
+      <div class="flex sm:flex-row flex-col gap-y-1"><span class="font-semibold">{{ practitionerInfo?.fullName }}, </span>
+        <!-- <span>{{ practitionerInfo?.department }} Department</span> -->
+      </div>
       <div class="flex items-center gap-1">
         <span>29/10/2024 14:49</span>
         <mat-icon class="!text-[16px] !w-4 !h-4 cursor-pointer">edit</mat-icon>
@@ -71,8 +72,8 @@
 
     <div class="w-full flex flex-col gap-y-2">
       <label class="block text-sm text-gray-700">{{ 'DOCTOR' | translate }}:</label>
-      <app-input [placeholder]="'DOCTOR_NAME' | translate" type="text" name="doctor" id="doctor"
-        [value]="doctorInfo?.fullName" [readonly]="true" [disabled]="true">
+      <app-input [placeholder]="'DOCTOR_NAME' | translate" type="text" name="practitioner" id="practitioner"
+        [value]="practitionerInfo?.fullName" [readonly]="true" [disabled]="true">
       </app-input>
     </div>
 

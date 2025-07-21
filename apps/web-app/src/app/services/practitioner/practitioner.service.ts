@@ -4,13 +4,10 @@ import { Observable, map, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { DUMMY_DOCTORS } from './dummy';
 
-export interface DoctorDto {
-  id: number;
+export interface PractitionerDto {
+  id: string;
   fullName: string;
-  birthday: string;
-  gender: string;
-  level: string;
-  department: string;
+  clinicId: number;
 }
 
 export interface ApiResponse<T> {
@@ -22,14 +19,15 @@ export interface ApiResponse<T> {
 @Injectable({
   providedIn: 'root'
 })
-export class DoctorService {
-  private apiUrl = `${environment.apiBaseUrl}/doctor`;
+export class PractitionerService {
+  private apiUrl = `${environment.apiBaseUrl}/practitioner`;
 
   constructor(private http: HttpClient) {}
 
-  getDoctorById(id: string): Observable<DoctorDto> {
-    const doctor = DUMMY_DOCTORS.find(doc => doc.id.toString() === id);
-    return of(doctor as DoctorDto);
+  getPractitionerById(id: string): Observable<PractitionerDto> {
+    return this.http.get<ApiResponse<PractitionerDto>>(`${this.apiUrl}/${id}`).pipe(
+      map(response => response.data)
+    );
   }
 
   // getDoctorById(id: string): Observable<DoctorDto> {
