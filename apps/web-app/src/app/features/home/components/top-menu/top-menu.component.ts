@@ -16,12 +16,12 @@ export class TopMenuComponent {
   constructor(private permissionService: PermissionService){}
 
   topMenu = [
-        { icon: 'visibility', label: 'PATIENT_OVERVIEW', requiredPermission: 'PatientRecord.Read', route: '/patient-overview', value: 'patient-overview' },
-    { icon: 'mark_email_unread', label: 'PATIENT_MESSAGES', badge: 3, route: '/patient-form', requiredPermission: 'Chat.Read', value: 'patient-form' },
-    { icon: 'chat', label: 'DOCTOR_MESSAGES', requiredPermission: 'Chat.Read', value: 'doctor-messages' },
-    { icon: 'schedule', label: 'WORK_HOURS', requiredPermission: 'Appointment.Read', value: 'work-hours'  },
-    { icon: 'calendar_today', label: 'CALENDAR', requiredPermission: 'Appointment.Read', value: 'calendar' },
-    { icon: 'settings', label: 'SETTINGS', value: 'settings'  }, // No permission required
+    { icon: 'visibility', label: 'PATIENT_OVERVIEW', requiredPermission: 'PatientRecord.Read', route: '/patient-overview', value: 'patient-overview' },
+    { icon: 'mark_email_unread', label: 'PATIENT_MESSAGES', badge: 3, route: '/patient-messages', requiredPermission: 'Chat.Read', value: 'patient-form' },
+    { icon: 'chat', label: 'DOCTOR_MESSAGES', badge: 0, route: '/doctor-messages', requiredPermission: 'Chat.Read', value: 'doctor-messages' },
+    { icon: 'schedule', label: 'WORK_HOURS', route: '/work-hours', requiredPermission: 'Appointment.Read', value: 'work-hours'  },
+    { icon: 'calendar_today', label: 'CALENDAR', route: '/calendar', requiredPermission: 'Appointment.Read', value: 'calendar' },
+    { icon: 'settings', label: 'SETTINGS', route: '/settings', value: 'settings'  }, // No permission required
     // Health Portal removed until backend support is available
   ];
 
