@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { DUMMY_DOCTORS } from './dummy';
+// import { DUMMY_DOCTORS } from './dummy';
 
 export interface PractitionerDto {
   id: string;

@@ -430,7 +430,8 @@ export class PatientCreateAppointmentComponent implements OnInit {
                 next: (res) => {
                     this.showSuccessMessage();
                     setTimeout(() => {
-                        this.router.navigate(['/patient-overview']);
+                        // this.router.navigate(['/patient-overview']);
+                        this.router.navigate(['/patient-review', this.patientIdValue, this.generateRandomAppointmentId()]);
                     }, 2000);
                 },
                 error: (err) => {
@@ -451,6 +452,21 @@ export class PatientCreateAppointmentComponent implements OnInit {
             this.onVisitDateChange(this.visitDateValue);
             this.showValidationErrors();
         }
+    }
+
+    generateRandomAppointmentId(): string {
+        // 6 random digits
+        const digits = Math.floor(100000 + Math.random() * 900000).toString();
+    
+        // 3 random uppercase letters
+        const letters = Array.from({ length: 3 }, () =>
+            String.fromCharCode(65 + Math.floor(Math.random() * 26))
+        ).join('');
+    
+        // 2 random digits
+        const lastDigits = Math.floor(10 + Math.random() * 90).toString();
+    
+        return `${digits}-${letters}-${lastDigits}`;
     }
 
     closeForm() {
