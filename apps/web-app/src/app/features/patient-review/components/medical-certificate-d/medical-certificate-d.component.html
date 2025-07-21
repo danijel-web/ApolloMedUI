@@ -3,7 +3,7 @@
         <label class="block text-[20px] font-semibold text-[#464646]">{{ 'FORM_ADDITIONAL_SETTINGS' | translate }}</label>
         <div class="flex flex-col flex-1 gap-2">
             <label class="block text-[18px] text-[#464646]">{{ 'DELAYED_DISPLAY_TO_PATIENT' | translate }}</label>
-            <app-select placeholder="{{ 'SELECT' | translate }}" [options]="delayedPresentationOptions" [(value)]="delayedPresentation"></app-select>
+            <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.delayedDelayedDisplayToPatientOptions" [(value)]="data.delayedDisplayToPatient"></app-select>
         </div>
         <div class="text-[16px] text-[#464646] italic">{{ 'MORE_DETAILED_INFORMATION' | translate }}.</div>
         <div class="text-[16px] text-[#464646]">{{ 'INSTRUCTIONS_FOR_THE_FORM_FILLER' | translate }}.</div>
@@ -14,18 +14,18 @@
         <div class="flex flex-row gap-4 items-center">
             <div class="flex-1">
               <label class="block mb-2 text-[18px] text-[#464646]">{{ 'NAME' | translate }}</label>
-              <app-input [disabled]="true" [value]="name"></app-input>
+              <app-input [disabled]="true" [(value)]="data.name" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
         
         <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-end">
             <div class="flex flex-col gap-2 flex-1">
                 <label class="block text-[18px] text-[#464646]">{{ 'AGE' | translate }}</label>
-                <app-input [disabled]="true" [value]="age"></app-input>
+                <app-input [disabled]="true" [(value)]="data.age" (valueChange)="onFieldChange()"></app-input>
             </div>
             <div class="flex flex-col gap-2 flex-1">
               <label class="block text-[18px] text-[#464646]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
-              <app-input [disabled]="true" [value]="personalIdentificationNumber"></app-input>
+              <app-input [disabled]="true" [(value)]="data.personalId" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
     </div>
@@ -35,30 +35,30 @@
         <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
             <div class="flex flex-col gap-2 flex-1">
               <label class="block text-[18px] text-[#464646]">{{ 'ID' | translate }}</label>
-              <app-input [value]="parentPersonalId"></app-input>
+              <app-input [(value)]="data.parentPersonalId" (valueChange)="onFieldChange()"></app-input>
             </div>
             <div class="flex flex-col gap-2 flex-1">
                 <label class="block text-[18px] text-[#464646]">{{ 'FIRST_NAME' | translate }}</label>
-                <app-input [value]="parentFirstName"></app-input>
+                <app-input [(value)]="data.parentFirstName" (valueChange)="onFieldChange()"></app-input>
             </div>
             <div class="flex flex-col gap-2 flex-1">
                 <label class="block text-[18px] text-[#464646]">{{ 'LAST_NAME' | translate }}</label>
-                <app-input [value]="parentLastName"></app-input>
+                <app-input [(value)]="data.parentLastName" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
         
         <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
             <div class="flex flex-col gap-2 flex-1">
                 <label class="block text-[18px] text-[#464646]">{{ 'ID' | translate }}</label>
-                <app-input [value]="guardianPersonalId"></app-input>
+                <app-input [(value)]="data.guardianPersonalId" (valueChange)="onFieldChange()"></app-input>
             </div>
             <div class="flex flex-col gap-2flex-1">
                 <label class="block mb-2 text-[18px] text-[#464646]">{{ 'FIRST_NAME' | translate }}</label>
-                <app-input [value]="guardianFirstName"></app-input>
+                <app-input [(value)]="data.guardianFirstName" (valueChange)="onFieldChange()"></app-input>
             </div>
             <div class="flex flex-col gap-2 flex-1">
                 <label class="block text-[18px] text-[#464646]">{{ 'LAST_NAME' | translate }}</label>
-                <app-input [value]="guardianLastName"></app-input>
+                <app-input [(value)]="data.guardianLastName" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
     </div>
@@ -82,7 +82,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let diagnosis of diagnoses">
+            <tr *ngFor="let diagnosis of data.diagnoses">
               <td class="px-4 py-2 border-[1px] !border-[#dfdfdf] text-[18px] text-[#464646]">{{ diagnosis.icdText }}</td>
               <td class="px-4 py-2 border-[1px] !border-[#dfdfdf] text-[18px] text-[#464646]">{{ diagnosis.icdCode }}</td>
               <td class="px-4 py-2 border-[1px] !border-[#dfdfdf] text-[18px] text-[#464646]">{{ diagnosis.date | date:'yyyy-MM-dd' }}</td>
@@ -91,7 +91,7 @@
         </table>
         <!-- Card layout for smaller screens -->
         <div class="flex flex-col gap-4 xl:hidden">
-          <div *ngFor="let diagnosis of diagnoses" class="bg-white rounded-[12px] gap-2 shadow-sm border border-[#dfdfdf] p-4">
+          <div *ngFor="let diagnosis of data.diagnoses" class="bg-white rounded-[12px] gap-2 shadow-sm border border-[#dfdfdf] p-4">
             <div><span class="font-semibold">{{ 'ICD_TEXT' | translate }}:</span> {{ diagnosis.icdText }}</div>
             <div><span class="font-semibold">{{ 'ICD_CODE' | translate }}:</span> {{ diagnosis.icdCode }}</div>
             <div><span class="font-semibold">{{ 'DATE_OF_DIAGNOSIS' | translate }}:</span> {{ diagnosis.date | date:'yyyy-MM-dd' }}</div>
@@ -116,7 +116,7 @@
                 </div>
             </div>
         </div>
-        <app-add-diagnosis-modal *ngIf="showAddDiagnosisModal" (close)="closeAddDiagnosisModal()" (addDiagnosis)="onAddDiagnosis($event)"></app-add-diagnosis-modal>
+        <app-add-diagnosis-modal *ngIf="data.showAddDiagnosisModal" (close)="closeAddDiagnosisModal()" (addDiagnosis)="onAddDiagnosis($event)"></app-add-diagnosis-modal>
     </div>
 
     <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
@@ -125,29 +125,29 @@
         <label class="block text-[16px] text-[#464646] italic">{{ 'THE_CHILD_PARENT_OR_GUARDIAN_MAY_RECEIVE_SPECIAL_CARE' | translate }}</label>
         <div class="flex flex-col gap-4">
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="inHospital" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.inHospital" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'IN_HOSPITAL' | translate }}.</label>
             </div>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="outPatientClinic" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.atTheHospitalOutpatientClinic" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'AT_THE_HOSPITAL_OUTPATIENT_CLINIC' | translate }}.</label>
             </div>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="homeCareRelatedHospital" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.inHomeCareRelatedToHospital" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'IN_HOME_CARE_RELATED_TO_HOSPITAL' | translate }}.</label>
             </div>
         </div>
         <div class="flex flex-col gap-4">
             <label class="block text-[18px] text-[#464646]">{{ 'CHILD_TRIAL_PERIOD_AT_SCHOOL_OR_DAYCARE' | translate }}</label>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="homeCareIncludesTrialPeriod" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.inHomeCareIncludingTemporaryTrialPeriod" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'IN_HOME_CARE_INCLUDING_A_TEMPORARY_TRIAL_PERIOD' | translate }}</label>
             </div>
         </div>
         <div class="flex flex-col gap-4">
             <label class="block text-[18px] text-[#464646]">{{ 'CHILD_REHABILITATION' | translate }}</label>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="childRehabilitation" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.parentParticipationInChildRehabilitation" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'PARENTAL_OR_GUARDIAN_PARTICIPATION' | translate }}.</label>
             </div>
         </div>
@@ -158,47 +158,47 @@
         </div>  
         <div class="flex flex-col gap-4">
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="leukemia" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.leukemia" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'LEUKEMIA' | translate }}</label>
             </div>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="malignantTumor" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.malignantTumor" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'MALIGNANT_TUMOR' | translate }}</label>
             </div>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="severeHeartFailure" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.severeHeartFailure" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_HEART_DEFECT' | translate }}</label>
             </div>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="seriousAccident" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.severeAccident" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_ACCIDENT' | translate }}</label>
             </div>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="seriousAccident" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.severeBurnInjury" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_BURN_INJURY' | translate }}</label>
             </div>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="severeMentalDisorder" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.severeMentalHealthDisorder" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_MENTAL_HEALTH_DISORDER' | translate }}</label>
             </div>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="severeIntellectualDisability" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.severeDevelopmentalDisability" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_DEVELOPMENTAL_DISABILITY' | translate }}</label>
             </div>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="severeNeurologicalDisorder" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.severeNeurologicalDisease" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_NEUROLOGICAL_DISEASE_NOT_CLASSIFIED' | translate }}</label>
             </div>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="severeLungDisease" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.severePulmonaryDisease" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_PULMONARY_DISEASE' | translate }}</label>
             </div>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="severeRheumatoidArthritis" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.severeRheumatoidArthritis" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'SEVERE_RHEUMATOID_ARTHRITIS' | translate }}</label>
             </div>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="difficultToControlDiabetes" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.difficultToControlDiabetes" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'DIFFICULT_TO_CONTROL_DIABETES' | translate }} </label>
             </div>
 
@@ -206,14 +206,14 @@
         <div class="flex flex-row gap-4 items-center">
             <div class="flex flex-col gap-2 flex-1">
               <label class="block text-[18px] text-[#464646]">{{ 'THE_CHILD_HAS_A_DISEASE_ILLNESS_OR_INJURY' | translate }}:</label>
-              <app-input [value]="otherInjury"></app-input>
+              <app-input [(value)]="data.theChildHasADiseaseIllnessOrInjury" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
 
         <div class="flex flex-row gap-4 items-center">
             <div class="flex flex-col gap-x-2">
               <label class="block text-[18px] text-[#464646]">{{ 'THE_CHILD_ILLNESS_IS_IN_A_RAPIDLY_PROGRESSING_OR_DEMANDING_TREATMENT_PHASE' | translate }}.</label>
-              <app-input [value]="illnessRapidlyDeveloping"></app-input>
+              <app-input [(value)]="data.theChildIllnessIsRapidlyProgressing" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
     </div>
@@ -226,7 +226,7 @@
             <label class="block text-[18px] text-[#464646]">{{ 'SPECIAL_CARE_REASON' | translate }}</label>
             <label class="block text-[16px] italic text-[#464646]">{{ 'FILL_IN_IF_YOU_KNOW_THAT_SPECIAL_CARE_ALLOWANCE_HAS_ALREADY_BEEN_GRANTED_60_WEEKDAYS' | translate }}.</label>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="specificTherapeuticReason" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.treatmentOfTheChildIllnessHasStartedAnd" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'TREATMENT_OF_THE_CHILD_ILLNESS_HAS_STARTED_AND' | translate }}.</label>
             </div>
         </div>
@@ -235,7 +235,7 @@
             <label class="block text-[18px] text-[#464646]">{{ 'SERIOUS_MEDICAL_REASON' | translate }}</label>
             <label class="block text-[16px] italic text-[#464646]">{{ 'FILL_IN_IF_YOU_KNOW_THAT_SPECIAL_CARE_ALLOWANCE_HAS_ALREADY_BEEN_GRANTED_90_WEEKDAYS' | translate }}.</label>
             <div class="flex flex-row gap-2 items-start">
-                <input type="checkbox" class="mt-[6px]" [(ngModel)]="compellingMedicalReason" />
+                <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.theImplementationOfTheChildCareOrUnexpectedWorsening" (ngModelChange)="onFieldChange()" />
                 <label class="block text-[18px] text-[#464646]">{{ 'THE_IMPLEMENTATION_OF_THE_CHILD_CARE_OR_UNEXPECTED_WORSENING' | translate }}.</label>
             </div>
         </div>
@@ -246,7 +246,7 @@
         <div class="flex flex-col gap-2 flex-1">
             <label class="block text-[18px] text-[#464646]">{{ 'ANY_OTHER_RELEVANT_REMARKS' | translate }}:</label>
             <div class="flex flex-row items-center">
-                <textarea [(ngModel)]="possibleOtherThings" rows="5"
+                <textarea [(ngModel)]="data.anyOtherRelevantRemarks" (ngModelChange)="onFieldChange()" rows="5"
                   class="w-[470px] text-sm bg-white border border-gray-300 rounded-l-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
                 <div class="w-[140px] h-[125px] bg-[#c6ced9] rounded-r-lg text-[#465161] flex items-center justify-center">
                         <div>{{ 'PHRASE' | translate }}</div>
@@ -261,21 +261,21 @@
         <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
             <div class="flex flex-col flex-1 gap-2">
                 <label class="block text-[18px] text-[#464646]">{{ 'CONTACT_PERSON_FIRST_NAME' | translate }}</label>
-                <app-input [value]="contactPersonFirstName"></app-input>
+                <app-input [(value)]="data.contactPersonFirstName" (valueChange)="onFieldChange()"></app-input>
             </div>
             <div class="flex flex-col flex-1 gap-2">
               <label class="block text-[18px] text-[#464646]">{{ 'CONTACT_PERSON_LAST_NAME' | translate }}</label>
-              <app-input [value]="contactPersonLastName"></app-input>
+              <app-input [(value)]="data.contactPersonLastName" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
         <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
             <div class="flex flex-col flex-1 gap-2">
                 <label class="block text-[18px] text-[#464646]">{{ 'CONTACT_PERSON_EMAIL_ADDRESS' | translate }}</label>
-                <app-input [value]="age"></app-input>
+                <app-input [(value)]="data.contactPersonEmailAddress" (valueChange)="onFieldChange()"></app-input>
             </div>
             <div class="flex flex-col flex-1 gap-2">
               <label class="block mb-2 text-[18px] text-[#464646]">{{ 'CONTACT_PERSON_PHONE_NUMBER' | translate }}</label>
-              <app-input [value]="personalIdentificationNumber"></app-input>
+              <app-input [(value)]="data.contactPersonPhoneNumber" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
     </div>
@@ -286,47 +286,47 @@
         <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
             <div class="flex flex-col flex-1 gap-2">
                 <label class="block text-[18px] text-[#464646]">{{ 'PLACE_OF_SIGNATURE' | translate }}</label>
-                <app-input [value]="signaturePlace"></app-input>
+                <app-input [(value)]="data.placeOfSignature" (valueChange)="onFieldChange()"></app-input>
             </div>
             <div class="flex flex-col flex-1 gap-2">
               <label class="block text-[18px] text-[#464646]">{{ 'DATE_OF_SIGNATURE' | translate }}</label>
-              <app-input [disabled]="true" [value]="signingTime"></app-input>
+              <app-input [disabled]="true" [(value)]="data.dateOfSignature" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
         <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
             <div class="flex flex-col flex-1 gap-2">
                 <label class="block text-[18px] text-[#464646]">{{ 'NAME_OF_SIGNER' | translate }}</label>
-                <app-input [disabled]="true" [value]="signatoryName"></app-input>
+                <app-input [disabled]="true" [(value)]="data.nameOfSigner" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
         <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
             <div class="flex flex-col flex-1 gap-2">
                 <label class="block text-[18px] text-[#464646]">{{ 'SIGNER_IDENTIFICATION_CODE' | translate }}</label>
-                <app-input [disabled]="true" [value]="signatoryIdentificationCode"></app-input>
+                <app-input [disabled]="true" [(value)]="data.signerIdentificationCode" (valueChange)="onFieldChange()"></app-input>
             </div>
             <div class="flex flex-col flex-1 gap-2">
               <label class="block text-[18px] text-[#464646]">{{ 'WORKPLACE' | translate }}</label>
-              <app-input [disabled]="true" [value]="post"></app-input>
+              <app-input [disabled]="true" [(value)]="data.workplace" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
         <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
             <div class="flex flex-col flex-1 gap-2">
                 <label class="block text-[18px] text-[#464646]">{{ 'TREATING_UNIT' | translate }}</label>
-                <app-input [disabled]="true" [value]="nursingUnit"></app-input>
+                <app-input [disabled]="true" [(value)]="data.treatingUnit" (valueChange)="onFieldChange()"></app-input>
             </div>
             <div class="flex flex-col flex-1 gap-2">
               <label class="block text-[18px] text-[#464646]">{{ 'WORKPLACE_PHONE_NUMBER' | translate }}</label>
-              <app-input [disabled]="true" [value]="telephoneNumber"></app-input>
+              <app-input [disabled]="true" [(value)]="data.workplacePhoneNumber" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
         <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
             <div class="flex flex-col flex-1 gap-2">
                 <label class="block text-[18px] text-[#464646]">{{ 'PHYSICIAN_SPECIALTY' | translate }}</label>
-                <app-input [disabled]="true" [value]="medicalSpecialty"></app-input>
+                <app-input [disabled]="true" [(value)]="data.physicianSpecialty" (valueChange)="onFieldChange()"></app-input>
             </div>
             <div class="flex flex-col flex-1 gap-2">
               <label class="block text-[18px] text-[#464646]">{{ 'SPECIALTY_OF_PHYSICIAN_IN_TRAINING' | translate }}</label>
-              <app-input [disabled]="true" [value]="specialistDoctorSpecialty"></app-input>
+              <app-input [disabled]="true" [(value)]="data.specialtyOfPhysicianInTraining" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
     </div>

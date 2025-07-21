@@ -1,61 +1,64 @@
-<table class="w-full bg-white border-none rounded-lg">
+<table class="w-full bg-[#f9fafb] border-none rounded-lg">
 	<thead class="">
-		<tr class="bg-white text-left text-[15px] text-[#111320] h-5">
+		<tr class="bg-[#f9fafb] text-left text-[15px] text-[#111320] h-5">
 			<th class="pl-2">
-				<p>Lähettävä lääkäri</p>
+				<p>{{ 'REFERRING_DOCTOR' | translate }}</p>
 			</th>
 			<th class="pl-2 hidden md:table-cell">
-				<p>Tapahtuman tyyppi</p>
+				<p>{{ 'EVENT_TYPE' | translate }}</p>
 			</th>
 			<th class="pl-2 hidden lg:table-cell">
-				<p>Osasto</p>
+				<p>{{ 'DEPARTMENT' | translate }}</p>
 			</th>
 			<th class=" cursor-pointer select-none pl-2" (click)="toggleSort()">
 				<div class="flex items-center gap-1">
 					<span class="flex items-center gap-1">
-						Viimeinen käynti
+						{{ 'LAST_VISIT' | translate }}
 					</span>
-					<mat-icon class="text-base align-middle !text-[15px] !mt-2">{{ sortDirection === 'asc' ?
+					<mat-icon class="transition-transform duration-200 align-middle !text-[15px] !mt-2 !text-[#b7b7b7]"
+					>{{ sortDirection === 'asc' ?
 						'arrow_downward' : 'arrow_upward' }}</mat-icon>
 				</div>
 			</th>
 			<th class="px-4 py-3 w-10"></th>
 		</tr>
 	</thead>
-	<tbody class=" mt-2">
-		<ng-container *ngFor="let row of sortedData; let i = index">
+	<tbody>
+		<ng-container *ngFor="let row of data; let i = index">
 			<tr class="h-3"></tr>
-			<tr class="hover:bg-gray-50 cursor-pointer" (click)="toggleRow(i)">
+			<tr class="hover:bg-gray-50 cursor-pointer bg-white" (click)="toggleRow(i)">
 				<td>
 					<div
 						class="lg:px-3 md:px-2 px-1 py-4 border-l-[1px] border-b-[1px] border-t-[1px] border-[#DFDFDF] rounded-tl-lg"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : 'rounded-bl-lg'">
-						<p class="w-full pr-1 truncate border-r-[1px] border-[#DFDFDF] min-h-6">{{ row.doctor }}</p>
+						<p class="w-full pr-1 pl-3 truncate border-r-[1px] border-[#DFDFDF] min-h-6 text-[#464646] text-[18px]">{{ row.doctorName }}</p>
 					</div>
 				</td>
 				<td class="hidden md:table-cell">
 					<div class="lg:px-3 md:px-2 px-1 py-4 border-b-[1px] border-t-[1px] border-[#DFDFDF]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : ''">
-						<p class="w-full pr-1 truncate border-r-[1px] border-[#DFDFDF] min-h-6">{{ row.eventType }}</p>
+						<p class="w-full pr-1 truncate border-r-[1px] border-[#DFDFDF] min-h-6 text-[#464646] text-[18px]">
+							{{ (row.eventType === '1' ? 'VISIT_NOTE' : row.eventType === '2' ? 'IMAGING' : 'LABORATORY_REFERRAL') | translate }}
+						</p>
 					</div>
 				</td>
 				<td class="hidden lg:table-cell">
 					<div class="lg:px-3 md:px-2 px-1 py-4 h-full border-b-[1px] border-t-[1px] border-[#DFDFDF]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : ''">
-						<p class="w-full h-full pr-1 truncate border-r-[1px] border-[#DFDFDF] min-h-6">{{ row.doctorDepartment }}</p>
+						<p class="w-full h-full pr-1 truncate border-r-[1px] border-[#DFDFDF] min-h-6 text-[#464646] text-[18px]">{{ row.doctorDepartment.split(' ')[0] | translate }} {{ row.doctorDepartment.split(' ')[1] }}</p>
 					</div>
 				</td>
 				<td>
 					<div class="lg:px-3 md:px-2 px-1 py-4 border-b-[1px] border-t-[1px] border-[#DFDFDF]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : ''">
-						<p class="w-full pr-1 truncate min-h-6">{{ row.appointmentDateTime }}</p>
+						<p class="w-full pr-1 truncate min-h-6 text-[#464646] text-[18px]">{{ row.appointmentDateTime.split('T')[0] }}</p>
 					</div>
 				</td>
 				<td>
-					<div class="3xl:px-6 px-2 py-4 border-b-[1px] border-t-[1px] border-r-[1px] border-[#DFDFDF] rounded-tr-lg"
+					<div class="3xl:px-6 px-2 pb-[17px] pt-[18px] border-b-[1px] border-t-[1px] border-r-[1px] border-[#DFDFDF] rounded-tr-lg"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : 'rounded-br-lg'">
 						<div class="h-6">
-							<mat-icon class="transition-transform duration-200 !h-6"
+							<mat-icon class="transition-transform duration-200 !h-[24px] !text-[#464646] !w-[24px]" 
 								[ngClass]="expandedIndexes.includes(i) ? 'rotate-180' : ''">
 								expand_more
 							</mat-icon>
@@ -63,54 +66,13 @@
 					</div>
 				</td>
 			</tr>
-			<tr *ngIf="expandedIndexes.includes(i)" class="bg-gray-50">
+			<tr *ngIf="expandedIndexes.includes(i)" class="bg-white">
 				<td colspan="5">
-					<div class="p-8 rounded-b-lg border-b-[1px] border-r-[1px] border-l-[1px] border-[#DFDFDF] bg-white">
-						{{ row.note }}
-						<div class="py-4">
-							<div class="font-semibold text-[16px] mb-1">Käynnin yhteenveto:</div>
-							<div>
-								Potilas saapui sairaalaan valittaen toistuvaa päänsärkyä, huimausta ja toispuoleista puutumista.
-								Neurologiset tutkimukset osoittavat migreenin ja aivoverenkierron häiriön mahdollisuuden.
-							</div>
-						</div>
-						<hr class="border-[#E2E5E9]">
-
-						<!-- Diagnoosi -->
-						<div class="py-4">
-							<div class="font-semibold text-[16px] mb-1">Diagnoosi:</div>
-							<div>
-								G43.1 – Migreeni auralla<br>
-								I67.9 – Aivoverisuonien toimintahäiriö, tarkemmin määrittelemätön
-							</div>
-						</div>
-						<hr class="border-[#E2E5E9]">
-
-						<!-- Arvio ja Suunnitelma -->
-						<div class="py-4">
-							<div class="font-semibold text-[16px] mb-1">Arvio ja Suunnitelma</div>
-							<ol class="list-decimal ml-5">
-								<li>Aloitetaan estolääkitys:
-									<ul class="list-disc ml-5">
-										<li>Propranololi (Inderal) 20 mg x2 päivässä</li>
-									</ul>
-								</li>
-								<li>Magneettikuvaus ja neurologin jatkokonsultaatio.</li>
-								<li>Fysioterapian aloittaminen huimauksen ja tasapainon hallintaan.</li>
-								<li>Seuranta 3 viikon kuluttua.</li>
-							</ol>
-						</div>
-						<hr class="border-[#E2E5E9]">
-
-						<!-- Lisähuomiot -->
-						<div class="py-4">
-							<div class="font-semibold text-[16px] mb-1">Lisähuomiot:</div>
-							<div>
-								Potilaalle kerrottiin migreenin hallinnasta ja huimauksen oireiden lievityksestä. Ohjeistettiin
-								välttämään laukaisevia tekijöitä.
-							</div>
-						</div>
-					</div>
+					<ng-container [ngSwitch]="row.eventType">
+						<app-visit-note *ngSwitchCase="'1'" [row]="row"></app-visit-note>
+						<app-image *ngSwitchCase="'2'" [row]="row"></app-image>
+						<app-laboratory *ngSwitchCase="'3'" [row]="row"></app-laboratory>
+					</ng-container>
 				</td>
 			</tr>
 		</ng-container>

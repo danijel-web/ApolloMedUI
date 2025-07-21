@@ -3,9 +3,10 @@ import { inject, Injectable } from '@angular/core';
 import { ApiResponse } from '@shared/models/api-response.model';
 import { Appointment } from '@shared/models/appointment.model';
 import { environment } from '@web/environments/environment';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { WorkListItem } from '@shared/models/WorkListItem.model';
 import { PatientVisit } from '@shared/models/PatientVisit.model';
+import { dummyWorkList } from '../../utils/dummy';
 
 @Injectable({
   providedIn: 'root'
@@ -23,11 +24,20 @@ export class PatientService {
     return this.http.post<ApiResponse<any>>(url, event);
   }
 
+  // getWorkList(date?: string): Observable<ApiResponse<WorkListItem[]>> {
+  //   const url = `${this.apiUrl}/Patient/worklist`;
+  //   const options = date ? { params: { date } } : {};
+  //   return this.http.get<ApiResponse<WorkListItem[]>>(url, options);
+  // }
+
   getWorkList(date?: string): Observable<ApiResponse<WorkListItem[]>> {
-    const url = `${this.apiUrl}/Patient/worklist`;
-    const options = date ? { params: { date } } : {};
-    return this.http.get<ApiResponse<WorkListItem[]>>(url, options);
+    return of({
+      success: true,
+      data: dummyWorkList,
+      message: 'Dummy data',
+    });
   }
+
 
   getMonthlyVisitEvents(date: string): Observable<ApiResponse<PatientVisit[]>> {
     return this.http.get<ApiResponse<PatientVisit[]>>(

@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Output, EventEmitter, SimpleChanges, OnChanges, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppSelectComponent } from '../app-select/app-select.component';
@@ -11,66 +11,20 @@ import { TranslateModule } from '@ngx-translate/core';
   standalone: true,
   imports: [CommonModule, FormsModule, AppSelectComponent, AppDatePickerComponent, AppInputComponent, TranslateModule],
   templateUrl: './medical-certificate-a.component.html',
-  styleUrls: ['./medical-certificate-a.component.css']
+  styleUrls: ['./medical-certificate-a.component.css'],
 })
 export class MedicalCertificateAComponent {
+  @Input() data: any;
+  @Output() dataChange = new EventEmitter<any>();
   @Output() closeSidebar = new EventEmitter<void>();
-  delayedDisplayOptions : string [] = [ 'No delay', 'Other' ];
-  delayedDisplay: string = '';
-  sicknessAllowance: boolean = false;
-  possibilityOfContinuingToWork: boolean = false;
-  infectiousDiseaseAllowance: boolean = false;
-  surrenderAllowance: boolean = false;
-  other: boolean = false;
-  personalId: string = '';
-  name: string = '';
-  currentJobTitle: string = '';
-  profession: string = '';
-  mainEmployer: string = '';
-  mostSignificantDisease: string = '';
-  workAccident: boolean = false;
-  trafficAccident: boolean = false;
-  leisureAccident: boolean = false;
-  otherAccident: boolean = false;
-  occupationalDisease: boolean = false;
-  organOrTissueDonation: boolean = false;
-  partialSicknessAllowance: boolean = false;
-  mostSignificantDiseaseOptions: string[] = [
-    'Arthritis',
-    'Asthma',
-    'Cancer',
-    'Diabetes',
-    'Heart disease'];
-  startAbsence: string = '';
-  endAbsence: string = '';
-  startQuarantine: string = '';
-  endQuarantine: string = '';
-  startIsolation: string = '';
-  endIsolation: string = '';
-  startDisability: string = '';
-  endDisability: string = '';
-  dateOnDoctorDiagnosedDisability: string = '';
-  preventPartialSickLeave: string = '';
-  rehabilitationAssessment: string = '';
-  legalRehabilitation: string = '';
-  vocationalRehabilitation: string = '';
-  rehabilitationNeedOptions: string[] = [
-    'Rehabilitation assessment',
-    'Legal rehabilitation',
-    'Vocational rehabilitation'
-  ];
-  rehabilitationNeed: string = '';
-  moreInformation: string = '';
-  place: string = '';
-  time: string = '';
-  nameOfSignatory: string = '';
-  isolationId: string = '';
-  specialty: string = '';
-  telephoneNumber: string = '';
-  placeOfBusiness: string = '';
+
+  onFieldChange() {
+    this.dataChange.emit({ ...this.data });
+  }
 
   onCloseSidebar() {
     this.closeSidebar.emit();
   }
+
 }
  

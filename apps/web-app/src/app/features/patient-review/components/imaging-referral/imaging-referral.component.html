@@ -2,7 +2,12 @@
   <!-- 1. Name input -->
   <div class="flex flex-col gap-4">
     <label class="block text-[20px] font-semibold text-[#464646]">{{ 'IMAGING_REFERRAL' | translate }}</label>
-    <app-select [options]="imagingChoice" [(value)]="selectedImagingChoice" placeholder="{{ 'UNIT_INFORMATION' | translate }}" suffixIcon="edit"></app-select>
+    <app-select 
+    [options]="data.imagingReferralOptions" 
+    [(value)]="data.imagingReferral" 
+    placeholder="{{ 'UNIT_INFORMATION' | translate }}" 
+    (valueChange)="onFieldChange()"
+    suffixIcon="edit"></app-select>
   </div>
 
   <!-- 2. Gender radio group -->
@@ -10,11 +15,11 @@
     <p class="text-[18px] text-[#464646]">{{ 'URGENCY_OF_EXAMINATION' | translate }}:</p>
     <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
       <label class="flex items-center  cursor-pointer text-[18px] text-[#464646]">
-        <input type="radio" [(ngModel)]="urgency_study" name="urgency_study" value="urgent" class="mr-2">
+        <input type="radio" [(ngModel)]="data.urgencyExamination" (ngModelChange)="onFieldChange()" name="urgencyExamination" value="urgent" class="mr-2">
         {{ 'URGENT' | translate }}
       </label>
       <label class="flex items-center  cursor-pointer text-[18px] text-[#464646]">
-        <input type="radio" [(ngModel)]="urgency_study" name="urgency_study" value="normal" class="mr-2">
+        <input type="radio" [(ngModel)]="data.urgencyExamination" (ngModelChange)="onFieldChange()" name="urgencyExamination" value="normal" class="mr-2">
         {{ 'NORMAL_URGENCY' | translate }}
       </label>
     </div>
@@ -23,7 +28,14 @@
   <!-- 3. Diagnosis input -->
   <div class="flex flex-col gap-4">
     <label class="block text-[18px] text-[#464646]">{{ 'SELECT_RADIOLOGICAL_EXAMINATION' | translate }}:</label>
-    <app-multi-select placeholder="{{ 'SEARCH_EXAMINATON' | translate }}" [options]="radiologicalExaminOptions" [selected]="selectedOptions" (selectedChange)="selectedOptions = $event" prefixIcon="search" suffixIcon="mic_none"></app-multi-select>
+    <app-multi-select 
+    placeholder="{{ 'SEARCH_EXAMINATON' | translate }}" 
+    [options]="data.radiologicalExaminationOptions" 
+    [selected]="data.radiologicalExamination" 
+    (selectedChange)="data.radiologicalExamination = $event" 
+    (selectedChange)="onFieldChange()"
+    prefixIcon="search" 
+    suffixIcon="mic_none"></app-multi-select>
   </div>
 
   <!-- 4. Visit type radio group -->
@@ -31,11 +43,11 @@
     <p class="text-[18px] text-[#464646]">{{ 'IS_THE_PATIENT_PREGNANT' | translate }}?</p>
     <div class="flex flex-row gap-4">
       <div class="flex items-center cursor-pointer gap-4">
-        <input type="radio" [(ngModel)]="pregnant" name="pregnant" value="yes">
+        <input type="radio" [(ngModel)]="data.isThePatientPregnant" (ngModelChange)="onFieldChange()" name="isThePatientPregnant" value="yes">
         <label class="text-[18px] text-[#464646]">{{ 'YES' | translate }}</label>
       </div>
       <div class="flex items-center  cursor-pointer gap-4">
-        <input type="radio" [(ngModel)]="pregnant" name="pregnant" value="no">
+        <input type="radio" [(ngModel)]="data.isThePatientPregnant" (ngModelChange)="onFieldChange()" name="isThePatientPregnant" value="no">
         <label class="text-[18px] text-[#464646]">{{ 'NO' | translate }}</label>
       </div>
     </div>
@@ -44,7 +56,12 @@
   <!-- 5. Notes textarea -->
   <div class="flex flex-col gap-2 pb-6 border-b-[1px] border-[#e1e1e1]">
     <label class="block text-[18px] text-[#464646]">{{ 'TEXT' | translate }}</label>
-    <textarea [(ngModel)]="text" placeholder="{{ 'TEXT' | translate }}" rows="5" class=" w-full border border-[#e1e1e1] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none"></textarea>
+    <textarea 
+    [(ngModel)]="data.text" 
+    (ngModelChange)="onFieldChange()"
+    placeholder="{{ 'TEXT' | translate }}" 
+    rows="5" 
+    class=" w-full border border-[#e1e1e1] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none"></textarea>
   </div>
 
   <div class="flex flex-row gap-x-4 items-center justify-end">

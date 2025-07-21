@@ -1,0 +1,12 @@
+<div class="fixed inset-0 z-150 flex items-center justify-center bg-gray-500/30 backdrop-blur-sm">
+  <!-- Modal content -->
+  <div class="relative w-[350px] lg:w-[660px] h-[637px] bg-white rounded-lg shadow-lg p-12">
+    <!-- Close button at top-right corner of modal content -->
+    <button (click)="onClose()" class="absolute top-0 -right-10 bg-white rounded-full p-1 hover:bg-gray-100 flex items-center justify-center cursor-pointer z-160" aria-label="Close modal">
+      <mat-icon class="!text-[#465261] !w-5 !h-5 !mr-[2px] !mb-[2px]">close</mat-icon>
+    </button>
+    <label class="block text-[20px] font-semibold text-[#464646] mb-2">{{ 'TEST_ORDER' | translate }}</label>
+    <label class="block text-[18px] font-semibold text-[#464646] mb-6">{{ 'SELECT_TESTS_FROM_A_LIST' | translate }}</label>
+    <app-multi-select placeholder="" [options]="testOrderOptions" [selected]="selectedTestOrder" (selectedChange)="onSelectedChange($event)" prefixIcon="search" suffixIcon="mic_none"></app-multi-select>
+  </div>
+</div>

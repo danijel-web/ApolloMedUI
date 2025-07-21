@@ -50,7 +50,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     eventTypeValue = '';
     visitReasonValue = '';
     practitionerValue = '';
-    visitDateValue = new Date().toISOString();
+    visitDateValue = this.roundToNextHalfHour(new Date().toISOString());
     noteValue = '';
 
     // Input states
@@ -69,7 +69,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     isPatientIdValid = false;
     isEventTypeValid = false;
     isVisitReasonValid = false;
-    isVisitDateValid = false;
+    isVisitDateValid = true;
 
     // Status mapping
     private readonly STATUS_MAP = {
@@ -244,7 +244,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
             // Clear form for new appointment
             this.eventTypeValue = '';
             this.visitReasonValue = '';
-            this.visitDateValue = new Date().toISOString();
+            this.visitDateValue = this.roundToNextHalfHour(new Date().toISOString());
             this.noteValue = '';
             this.visitForm.patchValue({ status: 'Draft' });
 
@@ -349,7 +349,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     private clearForm() {
         this.eventTypeValue = '';
         this.visitReasonValue = '';
-        this.visitDateValue = new Date().toISOString();
+        this.visitDateValue = this.roundToNextHalfHour(new Date().toISOString());
         this.noteValue = '';
         this.visitForm.patchValue({ status: 'Draft' });
 
@@ -379,16 +379,25 @@ export class PatientCreateAppointmentComponent implements OnInit {
     }
 
     isFormValid(): boolean {
-        // If an existing appointment is selected, form is always valid
-        if (this.selectedAppointment && this.selectedAppointment !== "Create new") {
-            return true;
-        }
 
-        // For new appointments, check all required fields
-        return this.isEventTypeValid &&
-            this.isVisitReasonValid &&
-            this.isVisitDateValid &&
-            this.visitForm.valid;
+        if(this.patientId) {
+            return this.isEventTypeValid &&
+                this.isVisitReasonValid &&
+                this.isVisitDateValid &&
+                this.visitForm.valid;
+        } else {
+            // If an existing appointment is selected, form is always valid
+            if (this.selectedAppointment && this.selectedAppointment !== "Create new") {
+                return true;
+            }
+
+            // For new appointments, check all required fields
+            return this.isEventTypeValid &&
+                this.isVisitReasonValid &&
+                this.isVisitDateValid &&
+                this.visitForm.valid;
+        }
+        
     }
 
     private getStatusValue(status: string): number {
@@ -421,7 +430,8 @@ export class PatientCreateAppointmentComponent implements OnInit {
                 next: (res) => {
                     this.showSuccessMessage();
                     setTimeout(() => {
-                        this.router.navigate(['/patient-overview']);
+                        // this.router.navigate(['/patient-overview']);
+                        this.router.navigate(['/patient-review', this.patientIdValue, this.generateRandomAppointmentId()]);
                     }, 2000);
                 },
                 error: (err) => {
@@ -444,6 +454,20 @@ export class PatientCreateAppointmentComponent implements OnInit {
         }
     }
 
+    generateRandomAppointmentId(): string {
+        // 6 random digits
+        const digits = Math.floor(100000 + Math.random() * 900000).toString();
+    
+        // 3 random uppercase letters
+        const letters = Array.from({ length: 3 }, () =>
+            String.fromCharCode(65 + Math.floor(Math.random() * 26))
+        ).join('');
+    
+        // 2 random digits
+        const lastDigits = Math.floor(10 + Math.random() * 90).toString();
+    
+        return `${digits}-${letters}-${lastDigits}`;
+    }
 
     closeForm() {
         this.router.navigate(['/patient-overview']);
@@ -501,5 +525,21 @@ export class PatientCreateAppointmentComponent implements OnInit {
                 verticalPosition: 'top'
             }
         );
+    }
+
+    private roundToNextHalfHour(dateString: string): string {
+        const date = new Date(dateString);
+        let minutes = date.getMinutes();
+        if (minutes < 5) {
+            date.setMinutes(0, 0, 0);
+        } else if (minutes < 30) {
+            date.setMinutes(30, 0, 0);
+        } else if (minutes < 35) {
+            date.setMinutes(30, 0, 0);
+        } else {
+            date.setHours(date.getHours() + 1);
+            date.setMinutes(0, 0, 0);
+        }
+        return date.toISOString();
     }
 } 

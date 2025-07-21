@@ -1,0 +1,27 @@
+<div class="p-4 sm:p-6 border-r border-b border-l border-[#dfdfdf] rounded-b-[12px] bg-white">
+  <!-- Table for lg and up -->
+
+    <table class="table-fixed w-full">
+      <thead>
+        <tr>
+          <th class="text-left text-[16px] font-semibold text-[#464646] py-2 w-6"></th>
+          <th class="text-left text-[16px] font-semibold text-[#464646] py-2 w-[150px]"></th>
+          <th class="text-left text-[16px] font-semibold text-[#464646] py-2 flex flex-1"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let test of row.testResults; let i = index" class="transition border-b border-[#DFDFDF]" 
+          matTooltip="{{ 'DATE' | translate }}: {{ test.date }}; {{ 'RESULT' | translate }}: {{ test.result }}; {{ 'REFERENCE_VALUE' | translate }}: {{ test.referenceValue }}; {{ 'UNIT' | translate }}: {{ test.unit }}"
+          matTooltipPosition="after"
+        >
+          <td class="text-[#464646] py-2">
+            <div class="flex items-center justify-center">
+              <span class="inline-block w-4 h-4 rounded-full bg-[#C8FFBB]"></span>
+            </div>
+          </td>
+          <td class="text-[16px] text-[#464646] py-2">{{ test.test }}</td>
+          <td class="text-[16px] text-[#464646] py-2"><app-progress-bar [progress]="test.percent"></app-progress-bar></td>
+        </tr>
+      </tbody>
+    </table>
+</div>

@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Output, EventEmitter, SimpleChanges, OnChanges, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
@@ -16,36 +16,15 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class CreatePrescriptionComponent {
   @Output() closeSidebar = new EventEmitter<void>();
-
-  name : string = '';
-  personalId : string = '';
-  identifications : string[] = ['Social Security Number', 'Driver\'s License', 'Passport'];
-  identification : string = '';
-  explanation : string = '';
-  inputField : string = '';
-  radioValue : string = 'disease';
-  reasonForTreatment : string = '';
-  useOfMedicine : string = '';
-  recordingMethods : string[] = ['Text only', 'Standard dose'];
-  selectedRecordingMethod : string = '';
-  dosageInstructions : string = '';
-  packageSize : string = '';
-  numberOfPackages : string = '';
-  startOfMedication : boolean = false;
-  iterations : string[] = ['No iteration', 'Determine the number of iterations'];
-  selectedIteration : string = '';
-  dateTimeValue : string = '';
-  drugSubstitutionBan : boolean = false;
-  renewProhibited : boolean = false;
-  doseDistribution : boolean = false;
-  purchaseAbroad : boolean = false;
-  infectiousDiseasesAct : boolean = false;
-  finalInput : string = '';
-  activeIngredients : string[] = ['Metoprolol Orion     25mg     tabletti', 'Metoprolol Orion     25mg     tabletti'];
-  selectedActiveIngredient : string = '';
-
+  @Output() saveCreatePrescription = new EventEmitter<any>();
+  @Input() data: any;
+  @Output() dataChange = new EventEmitter<any>();
 
   onCloseSidebar() {
     this.closeSidebar.emit();
+  }
+
+  onFieldChange() {
+    this.dataChange.emit(this.data);
   }
 } 

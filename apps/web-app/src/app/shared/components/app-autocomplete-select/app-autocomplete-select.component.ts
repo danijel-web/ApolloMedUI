@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './app-autocomplete-select.component.html',
   styleUrls: ['./app-autocomplete-select.component.css']
 })
-export class AppAutocompleteSelectComponent {
+export class AppAutocompleteSelectComponent implements OnChanges {
   @Input() options: string[] = [];
   @Input() value: string = '';
   @Output() valueChange = new EventEmitter<string>();
@@ -20,6 +20,12 @@ export class AppAutocompleteSelectComponent {
 
   inputValue: string = '';
   showDropdown = false;
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['value'] && changes['value'].currentValue !== this.inputValue) {
+      this.inputValue = changes['value'].currentValue || '';
+    }
+  }
 
   get filteredOptions(): string[] {
     if (!this.inputValue) return this.options;
