@@ -15,8 +15,7 @@ import { ShortcutComponent } from './features/shortcut/shortcut.component';
 import { AuthCallbackComponent } from './components/auth-callback/auth-callback.component';
 import { NoAccessComponent } from './features/error-pages/no-access/no-access.component';
 import { InsufficientPermissionsComponent } from './features/error-pages/insufficient-permissions/insufficient-permissions.component';
-import { PatientMessagesComponent } from './features/home/components/top-menu/components/patient-messages/patient-messages.component';
-import { DoctorMessagesComponent } from './features/home/components/top-menu/components/doctor-messages/doctor-messages.component';
+import { MessageBoxComponent } from './features/home/components/top-menu/components/message-box/message-box.component';
 import { WorkHoursComponent } from './features/home/components/top-menu/components/work-hours/work-hours.component';
 import { CalendarComponent } from './features/home/components/top-menu/components/calendar/calendar.component';
 import { SettingsComponent } from './features/home/components/top-menu/components/settings/settings.component';
@@ -65,14 +64,14 @@ export const routes: Routes = [
                 data: { permissions: ['PatientRecord.Read'] }
             },
             {
-                path: 'patient-messages',
-                component: PatientMessagesComponent,
+                path: 'doctor-messages',
+                component: MessageBoxComponent,
                 canActivate: [permissionGuard],
                 data: { permissions: ['PatientRecord.Read'] }
             },
             {
-                path: 'doctor-messages',
-                component: DoctorMessagesComponent,
+                path: 'patient-messages',
+                component: MessageBoxComponent,
                 canActivate: [permissionGuard],
                 data: { permissions: ['PatientRecord.Read'] }
             },
