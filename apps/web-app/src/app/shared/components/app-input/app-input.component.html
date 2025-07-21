@@ -8,7 +8,7 @@
         </button>
 
     <input [placeholder]="placeholder" [type]="type" [name]="name" [id]="id"
-        class="w-full h-[42px] rounded-sm  shadow-sm placeholder-[#717680] border border-[#E2E5E9] focus:border-gray-400 focus:ring-2 focus:ring-gray-100 bg-white text-[#464646] outline-none transition text-[15px]"
+        class="w-full h-[42px] rounded-sm  shadow-sm placeholder-[#717680] border border-[#E2E5E9] focus:border-gray-400 focus:ring-2 focus:ring-gray-100 bg-white text-[#8c8c8c] outline-none transition text-[15px]"
         [ngClass]="[(readonly || disabled) ? '' : 'shadow-sm', prefixIcon && suffixIcon ? 'pl-10 pr-10' : prefixIcon ? 'pl-10 pr-4' : suffixIcon ? 'pr-10 pl-4' : 'px-4']"
         [readonly]="readonly" [disabled]="disabled" [value]="value || ''" (input)="onInput($event)" />
 

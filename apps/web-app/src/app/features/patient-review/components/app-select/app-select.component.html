@@ -1,5 +1,5 @@
 <div class="relative w-full" (clickOutside)="closeDropdown()">
-    <button type="button" class="w-full border border-gray-300 rounded px-4 py-2 text-left text-gray-700 bg-white focus:outline-none"
+    <button type="button" class="w-full border border-gray-300 rounded px-4 py-2 text-left text-[#465261] bg-white focus:outline-none"
         (click)="toggleDropdown()">
         {{ (value || placeholder) | translate }}
         <ng-container *ngIf="suffixIcon && suffixIcon.length > 0; else defaultSuffixIcon">

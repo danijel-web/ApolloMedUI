@@ -1,5 +1,5 @@
-<div class="flex flex-col gap-8 p-8 border-r border-b border-l border-[#dfdfdf] rounded-b-[12px]">
-  <div class="flex lg:flex-row flex-col gap-4 border-b border-[#DFDFDF] pb-4">
+<div class="flex flex-col gap-8 py-8 px-6 border-r border-b border-l border-[#dfdfdf] rounded-b-[12px]">
+  <div class="flex lg:flex-row flex-col gap-4 border-b border-[#DFDFDF] pb-8">
     <div class="flex flex-col gap-3 lg:w-1/2 border-b border-[#DFDFDF] lg:border-[0px] pb-4 lg:pb-0">
       <div class="text-[20px] font-semibold text-[#111320]">{{ 'REFERRAL' | translate }}</div>
       <div class="flex flex-row gap-2">
@@ -39,15 +39,15 @@
         <div class="text-[18px] text-[#464646] font-semibold">{{ row.imageName }}</div>
       </div>
 
-      <div class="flex md:flex-row gap-2 flex-col">
+      <div class="flex md:flex-row gap-2 flex-col mt-3">
         <div class="flex flex-row items-center cursor-pointer p-2 shadow-sm bg-[#0880EA] transition rounded-[6px] gap-1">
-          <mat-icon class="!text-white !text-[13px] !w-[13px] !h-[13px]">open_in_full</mat-icon>
-          <div class="!text-[13px] text-white">{{ 'OPEN_IMAGE_IN_A_NEW_TAB' | translate }}</div>
+          <mat-icon class="!text-white !text-[13px] !w-[13px] !h-[13px] !font-semibold">open_in_full</mat-icon>
+          <div class="!text-[13px] text-white font-semibold">{{ 'OPEN_IMAGE_IN_A_NEW_TAB' | translate }}</div>
         </div>
 
         <div class="flex flex-row items-center cursor-pointer p-2 shadow-sm bg-[#00447f] transition rounded-[6px] gap-1">
-          <mat-icon class="!text-white !text-[13px] !w-[13px] !h-[13px]">download</mat-icon>
-          <div class="!text-[13px] text-white">{{ 'DOWNLOAD_IMAGE' | translate }}</div>
+          <mat-icon class="!text-white !text-[13px] !w-[13px] !h-[13px] !font-semibold">download</mat-icon>
+          <div class="!text-[13px] text-white font-semibold">{{ 'DOWNLOAD_IMAGE' | translate }}</div>
         </div>
       </div>
     </div>
