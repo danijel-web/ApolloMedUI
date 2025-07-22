@@ -58,7 +58,9 @@ export class MessageBoxComponent implements OnInit {
     const seen = new Set();
     const result: { name: string, message: string, date: string, age: number }[] = [];
     for (const msg of allMessages) {
-      const name = msg.sender.includes('Dr.') ? msg.receiver : msg.sender;
+      const name = this.currentUrl === 'patient'
+        ? (msg.sender.includes('Dr.') ? msg.receiver : msg.sender)
+        : (msg.sender.includes('Dr.') ? msg.sender : msg.receiver);
       const key = name + '|' + msg.createdAt;
       if (!seen.has(key)) {
         seen.add(key);
@@ -131,10 +133,16 @@ export class MessageBoxComponent implements OnInit {
 
   sendTextMessage() {
     if (!this.enteredMessage || !this.selectedSender || !this.selectedUserMessages) return;
+    let sender;
+    if(this.currentUrl === 'patient') {
+      sender = this.selectedUserMessages[0].sender.includes('Dr.') ? this.selectedUserMessages[0].sender : this.selectedUserMessages[0].receiver;
+    } else {
+      sender = this.selectedUserMessages[0].sender.includes('Dr.') ? this.selectedUserMessages[0].receiver : this.selectedUserMessages[0].sender;
+    }
     this.selectedUserMessages.push({
       id: this.selectedUserMessages.length + 1,
       receiver: this.selectedSender,
-      sender: this.selectedUserMessages[0].sender.includes('Dr.') ? this.selectedUserMessages[0].sender : this.selectedUserMessages[0].receiver,
+      sender: sender,
       content: this.enteredMessage,
       createdAt: new Date().toISOString(),
       equipment: 'Web',

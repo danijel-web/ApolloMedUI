@@ -583,7 +583,8 @@
     "SEND_TEXT_MESSAGE": "Lähetä tekstiviesti",
     "TODAY": "Tänään",
     "YEAR_OLD": "vuotta",
-
+    "SELECT_A_DOCTOR_TO_START_CONVERSATION": "Valitse lääkäri aloittaaksesi keskustelun.",
+    
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"
 }

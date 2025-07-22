@@ -583,6 +583,7 @@
     "SEND_TEXT_MESSAGE": "Send text message",
     "TODAY": "Today",
     "YEAR_OLD": "year - old",
+    "SELECT_A_DOCTOR_TO_START_CONVERSATION": "Select a doctor to start conversation.",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

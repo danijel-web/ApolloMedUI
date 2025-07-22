@@ -71,7 +71,8 @@
         <ng-container *ngTemplateOutlet="chatContent"></ng-container>
       </ng-container>
       <ng-template #noSelection>
-        <span class="text-gray-400 flex-1 flex items-center justify-center">{{ 'SELECT_A_PATIENT_TO_START_CONVERSATION' | translate }}</span>
+        <span *ngIf="currentUrl === 'patient'" class="text-gray-400 flex-1 flex items-center justify-center">{{ 'SELECT_A_PATIENT_TO_START_CONVERSATION' | translate }}</span>
+        <span *ngIf="currentUrl === 'doctor'" class="text-gray-400 flex-1 flex items-center justify-center">{{ 'SELECT_A_DOCTOR_TO_START_CONVERSATION' | translate }}</span>
       </ng-template>
     </div>
   </div>
@@ -82,7 +83,8 @@
       <ng-container *ngTemplateOutlet="chatContent"></ng-container>
     </ng-container>
     <ng-template #noSelection>
-      <span class="text-gray-400 flex-1 flex items-center justify-center">{{ 'SELECT_A_PATIENT_TO_START_CONVERSATION' | translate }}</span>
+      <span *ngIf="currentUrl === 'patient'" class="text-gray-400 flex-1 flex items-center justify-center">{{ 'SELECT_A_PATIENT_TO_START_CONVERSATION' | translate }}</span>
+      <span *ngIf="currentUrl === 'doctor'" class="text-gray-400 flex-1 flex items-center justify-center">{{ 'SELECT_A_DOCTOR_TO_START_CONVERSATION' | translate }}</span>
     </ng-template>
   </div>
 
@@ -90,7 +92,7 @@
     <div class="flex flex-row items-center justify-between border-b border-[#D5D7DA] pb-6">
       <div class="flex flex-col gap-[2px]">
         <div class="font-semibold text-[18px] text-[#111320] cursor-pointer">{{ selectedSender }} - 25 - {{ 'YEAR_OLD' | translate }}</div>
-        <div class="text-[11px] font-semibold text-[#465261] py-[2px] px-[6px] bg-[#c6ced9] rounded-full w-fit">{{ 'PATIENT_BIG' | translate }}</div>
+        <div *ngIf="currentUrl === 'patient'" class="text-[11px] font-semibold text-[#465261] py-[2px] px-[6px] bg-[#c6ced9] rounded-full w-fit">{{ 'PATIENT_BIG' | translate }}</div>
       </div>
       <div class="relative flex flex-row items-center gap-4 w-1/3">
         <app-input class="w-full" [(value)]="searchMessage" placeholder="{{ 'SEARCH' | translate }}..." suffixIcon="search"></app-input>

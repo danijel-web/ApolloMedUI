@@ -40,6 +40,16 @@ export const dummyMessages: Message[] = [
             age: 25,
             equipment: '',
             createdAt: '2024-06-01T11:00:00Z'
+        },
+        {
+            id: 5,
+            sender: 'Dr. John',
+            receiver: 'Alice',
+            content: 'Please take rest',
+            isRead: true,
+            age: 25,
+            equipment: '',
+            createdAt: '2024-06-01T11:00:00Z'
         }
     
 ]; 
