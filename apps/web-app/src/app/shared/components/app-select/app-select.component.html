@@ -1,0 +1,25 @@
+<div class="relative w-full" (clickOutside)="closeDropdown()">
+    <button type="button" class="w-full border border-gray-300 rounded px-4 py-2 text-left text-gray-700 bg-white focus:outline-none"
+        (click)="toggleDropdown()">
+        {{ value || placeholder }}
+        <ng-container *ngIf="suffixIcon && suffixIcon.length > 0; else defaultSuffixIcon">
+            <mat-icon class="float-right !text-[#757575]">{{suffixIcon}}</mat-icon>
+        </ng-container>
+        <ng-container *ngIf="prefixIcon && prefixIcon.length > 0; else defaultPrefixIcon">
+            <mat-icon class="float-left !text-[#757575]">{{prefixIcon}}</mat-icon>
+        </ng-container>
+        <ng-template #defaultSuffixIcon>
+            <span class="float-right">&#9662;</span>
+        </ng-template>
+        <ng-template #defaultPrefixIcon>
+            <span class="float-left"></span>
+        </ng-template>
+    </button>
+    <ul *ngIf="isOpen"
+        class="absolute z-10 w-full bg-white border border-gray-300 text-gray-600 rounded mt-1 shadow-lg max-h-60 overflow-auto">
+        <li *ngFor="let option of options" (click)="select(option)" class="px-4 py-2 hover:bg-blue-100 cursor-pointer"
+            [class.bg-blue-50]="option === value">
+            {{ option }}
+        </li>
+    </ul>
+</div>

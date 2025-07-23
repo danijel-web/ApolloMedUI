@@ -597,6 +597,13 @@
     "CURRENT_PASSWORD": "Current password",
     "NEW_PASSWORD": "New password",
     "CONFIRM_NEW_PASSWORD": "Confirm new password",
+    "WORKING_HOURS": "Working hours",
+    "SELECT_USER": "Select user",
+    "SELECT_YEAR": "Select year",
+    "SELECT_MONTH": "Select month",
+    "ADD_AVAILABLE_HOURS_TO_CALENDAR": "Add available hours to calendar",
+    "ADD_NEW_AVAILABILITY": "Add new availability",
+    "DAY": "Day",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

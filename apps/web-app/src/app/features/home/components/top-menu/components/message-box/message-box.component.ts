@@ -121,7 +121,6 @@ export class MessageBoxComponent implements OnInit {
         this.isLoading = false;
       }
     });
-    
   }
 
   selectUser(name: string) {
