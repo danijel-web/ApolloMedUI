@@ -584,6 +584,20 @@
     "TODAY": "Tänään",
     "YEAR_OLD": "vuotta",
     "SELECT_A_DOCTOR_TO_START_CONVERSATION": "Valitse lääkäri aloittaaksesi keskustelun.",
+    "EMPLOYEE_PROFILE": "Työntekijän profiili",
+    "DETAILS": "Tiedot",
+    "PASSWORD": "Salasana",
+    "VRK_NUMBERS": "VRK-numerot",
+    "SK_NUMBERS": "SK-numerot",
+    "SPECIALIZATION": "Erikoistuminen",
+    "CARDIOLOGY": "Kardio",
+    "OTHER_INFORMATION": "Muu tieto",
+    "AVAILABLE_FOR_CONSULTATIONS_ON_WEEKENDS": "Saatavilla viikonloppuisin",
+    "SAVE_CHANGES": "Tallenna muutokset",
+    "CURRENT_PASSWORD": "Nykyinen salasana",
+    "NEW_PASSWORD": "Uusi salasana",
+    "CONFIRM_NEW_PASSWORD": "Vahvista uusi salasana",
+
     
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"
