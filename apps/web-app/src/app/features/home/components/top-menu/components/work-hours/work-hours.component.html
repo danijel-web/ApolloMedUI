@@ -21,7 +21,7 @@
       <div class="flex  items-center" [ngClass]="screenWidth < 800 ? 'gap-2 flex-col' : 'flex-row gap-6'">
         <div class="flex flex-col gap-[10px] cursor-pointer" [ngClass]="screenWidth < 800 ? 'w-full' : 'flex-1'">
           <div class="text-[18px] text-[#414651]">{{ 'SELECT_USER' | translate }}</div>
-          <app-select [options]="userOptions" [(value)]="user" [placeholder]="'Select User'" (valueChange)="setMonthDays()"></app-select>
+          <app-select [options]="userOptions" [(value)]="user" [placeholder]="'SELECT_USER' | translate" (valueChange)="setMonthDays()"></app-select>
         </div>
         <div class="flex flex-col gap-[10px] cursor-pointer" [ngClass]="screenWidth < 800 ? 'w-full' : 'flex-1'">
           <div class="text-[18px] text-[#414651]">{{ 'SELECT_YEAR' | translate }}</div>
@@ -38,7 +38,7 @@
       <div class="py-3 py-4 bg-[#0880ea] rounded-[6px] cursor-pointer">
         <div class="flex flex-row gap-[6px] items-center justify-center text-white">
           <mat-icon>add</mat-icon>
-          <div>Add new availability</div>
+          <div>{{ 'ADD_NEW_AVAILABILITY' | translate }}</div>
         </div>
       </div>
     </div>
@@ -49,7 +49,7 @@
         <thead>
           <tr>
             <th>
-              <div class="w-[80px] font-semibold text-[16px] text-[#111320] py-[6px] text-center bg-white border border-[#D5D7DA] rounded-tl-[8px]">Day</div>
+              <div class="w-[80px] font-semibold text-[16px] text-[#111320] py-[6px] text-center bg-white border border-[#D5D7DA] rounded-tl-[8px]">{{ 'DAY' | translate }}</div>
             </th>
             <th *ngFor="let index of monthDays; let last = last">
               <div class="w-[100px] py-[6px] text-[16px] text-[#111320] text-center bg-white border-t border-b border-r border-[#D5D7DA]" [ngClass]="{ 'rounded-tr-[8px]': last }">{{ index }}</div>

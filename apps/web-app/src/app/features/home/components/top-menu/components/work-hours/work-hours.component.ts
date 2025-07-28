@@ -25,9 +25,9 @@ export class WorkHoursComponent implements OnInit {
   userOptions = ['Alice', 'Bob', 'Charlie'];
   yearOptions = ['2020', '2021', '2022', '2023', '2024', '2025'];
   monthOptions = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  user = 'Alice';
-  year = '2025';
-  month = 'December';
+  user: string;
+  year: string;
+  month: string;
   workHours: any;
 
   monthDays = [...Array(31).keys()].map(i => i + 1);
@@ -55,6 +55,8 @@ export class WorkHoursComponent implements OnInit {
     this.loadWorkHours(this.user, this.year, this.month);
     this.screenWidth = window.innerWidth;
 
+    this.year = new Date().getFullYear() + "";
+    this.month = this.monthOptions[new Date().getMonth()];
   }
 
   @HostListener('window:resize', ['$event'])

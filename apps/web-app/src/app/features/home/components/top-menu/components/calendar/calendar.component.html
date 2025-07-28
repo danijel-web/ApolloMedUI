@@ -19,25 +19,38 @@
         ? 'gap-15'
         : 'gap-4'
   ">
-    <div class="text-[24px] font-semibold text-[#111320]">Calendar</div>
+    <div class="text-[24px] font-semibold text-[#111320]">{{ 'CALENDAR' | translate }}</div>
 
     <div class="flex" [ngClass]="responsiveClasses">
-      <div class="flex " [ngClass]="screenWidth < 870 ? 'flex-col gap-2' : 'flex-row items-center gap-4' ">
-        <div class="text-[18px] text-[#111320]">Select User</div>
+      <div class="flex"
+        [ngClass]="screenWidth < 550
+                      ? 'flex-col gap-2 w-full'
+                      : (screenWidth < 870 && screenWidth > 550
+                          ? 'flex-col gap-2'
+                          : 'flex-row items-center gap-4')">
+            <div class="text-[18px] text-[#111320]">{{ 'SELECT_USER' | translate }}</div>
         <app-select 
-        [ngClass]="screenWidth < 1170 ? 'w-[256px]' : 'w-[360px]'" 
-        [options]="userOptions" 
-        [(value)]="user" 
-        [placeholder]="'Select User'"
-        (valueChange)="loadWorkHistory()"></app-select>
+          [ngClass]="
+            screenWidth < 870
+              ? 'w-full'
+              : (screenWidth < 1170 && screenWidth > 870
+                  ? 'w-[265px]'
+                  : 'w-[360px]'
+                )
+          "
+          [options]="userOptions" 
+          [(value)]="user" 
+          [placeholder]=" 'SELECT_USER' | translate "
+          (valueChange)="loadWorkHistory()">
+        </app-select>
       </div>
-      <div class="flex flex-row gap-[27px] items-center">
-        <mat-icon class="!text-[#414651]">chevron_left</mat-icon>
-        <div class="flex flex-row gap-3">
-          <!-- <div class="flex flex-row text-center text-[#414651]">{{ month }} {{ startDay}}-{{ endDay }}</div> -->
-          <app-date-picker-icon></app-date-picker-icon>
+      <div class="flex flex-row gap-[27px] items-center h-[25px]">
+        <mat-icon class="!text-[#414651]" (click)="goPreviousWeek()">chevron_left</mat-icon>
+        <div class="flex flex-row items-center">
+          <div class="flex flex-row text-[#414651] text-[18px]">{{ selectedMonth | translate }} {{ weekStartDay }}-{{ weekEndDay }}</div>
+          <app-date-picker-icon [(value)] = "selectedDate"  (valueChange)="onDateChange($event)"></app-date-picker-icon>
         </div>
-        <mat-icon class="!text-[#414651]">chevron_right</mat-icon>
+        <mat-icon class="!text-[#414651]" (click)="goNextWeek()">chevron_right</mat-icon>
       </div>
     </div>
     <div class="w-full flex flex-col">
@@ -46,17 +59,17 @@
           class="px-3 py-1"
           [ngClass]="{'border-b-2 border-[#0880ea] border-solid': selectedTab === 1}"
           (click)="selectedTab = 1"
-        >Week</button>
+        >{{ 'WEEK' | translate }}</button>
         <button
           class="px-3 py-1"
           [ngClass]="{'border-b-2 border-[#0880ea] border-solid': selectedTab === 2}"
           (click)="selectedTab = 2"
-        >Month</button>
+        >{{ 'MONTH' | translate }}</button>
         <button
           class="px-3 py-1"
           [ngClass]="{'border-b-2 border-[#0880ea] border-solid': selectedTab === 3}"
           (click)="selectedTab = 3"
-        >Year</button>
+        >{{ 'YEAR' | translate }}</button>
       </div>
       <div *ngIf="selectedTab === 1">
         <div class=" w-full bg-white rounded-lg flex flex-row">
@@ -88,7 +101,7 @@
               <div class="grid grid-cols-6 gap-[44px]">
                 <div *ngFor="let day of weekDays"
                      class="text-center text-[#111320] font-semibold text-[18px] flex items-center justify-center bg-white w-[180px]">
-                  {{ day }}
+                  {{ day | translate }}
                 </div>
               </div>
               <div class="relative grid grid-cols-6 gap-[44px]" style="min-height: 3000px;">

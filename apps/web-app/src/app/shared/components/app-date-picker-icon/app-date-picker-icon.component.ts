@@ -90,5 +90,4 @@ export class AppDatePickerIconComponent implements OnChanges {
     onDateSuffixClick() {
         this.datePicker.open();
     }
-} 
-export class DatepickerCustomIconExample {}
+}
