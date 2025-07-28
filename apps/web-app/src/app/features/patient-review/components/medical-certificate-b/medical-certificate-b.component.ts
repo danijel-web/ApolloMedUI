@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Output, EventEmitter, SimpleChanges, OnChanges, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppSelectComponent } from '../app-select/app-select.component';
@@ -14,119 +14,87 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class MedicalCertificateBComponent {
   @Output() closeSidebar = new EventEmitter<void>();
+  @Output() dataChange = new EventEmitter<any>();
+  @Input() data: any;
 
-  nativeLanguageOptions: string[] = [
-    'Finnish',
-    'Swedish',
-    'Estonian',
-    'Russian',
-    'Other'
-  ];
-  languageOfCommunicationOptions: string[] = [
-    'Finnish',
-    'Swedish',
-    'Estonian',
-    'Russian',
-    'Other'
-  ];
-  name: string = '';
-  age: string = '';
-  personalId: string = '';
-  nativeLanguage: string = '';
-  languageOfCommunication: string = '';
-  delayedDisplayOptions: string[] = [ 'No delay', 'Other' ];
-  delayedDisplay: string = '';
-  knowHealthPersonally: boolean = false;
-  readDocuments: boolean = false;
-  dontKnowHealth: boolean = false;
-  basedOnRemoteConsultation: boolean = false;
-  workAbility: boolean = false;
-  partialSicknessAllowance: boolean = false;
-  sicknessAllowance: boolean = false;
-  rehabilitationAllowance: boolean = false;
-  partialRehabilitationAllowance: boolean = false;
-  workDisabilityAct: boolean = false;
-  occupationalHealthCareStatutoryStatement: boolean = false;
-  otherComprehensiveStatement: boolean = false;
-  otherPurpose: boolean = false;
-  statementForOtherPurposes: boolean = false;
-  includeAttachments: boolean = false;
-  rehabilitationPlan: boolean = false;
-  rehabilitationPlanOther: boolean = false;
-  legalRehabilitation: boolean = false;
-  vocationalRehabilitation: boolean = false;
-  rehabilitationPsychotherapy: boolean = false;
-  youthRehabilitation: boolean = false;
-  rehabilitation: boolean = false;
-  medicines: boolean = false;
-  reimbursementForMedicines: boolean = false;
-  statementIncludesAttachments: boolean = false;
-  time: string = '';
-  place: string = '';
-  personalizationId: string = '';
-  doctorPhoneNumber: string = '';
-  specialty: string = '';
-  specialistSpecialty: string = '';
-  doctorOffice: string = '';
-  treatmentUnit: string = '';
-  doctorName: string = '';
+  onFieldChange() {
+    this.dataChange.emit({ ...this.data });
+  }
 
-  
   onCloseSidebar() {
     this.closeSidebar.emit();
   }
 
   onWorkAbilityChange(event: Event) {
     const checked = (event.target as HTMLInputElement).checked;
-    this.partialSicknessAllowance = checked;
-    this.sicknessAllowance = checked;
-    this.rehabilitationAllowance = checked;
-    this.partialRehabilitationAllowance = checked;
-    this.workDisabilityAct = checked;
-    this.occupationalHealthCareStatutoryStatement = checked;
-    this.otherComprehensiveStatement = checked;
+    this.data.workAbility = checked;
+    this.data.partialSicknessAllowance = checked;
+    this.data.sicknessAllowance = checked;
+    this.data.rehabilitationAllowance = checked;
+    this.data.partialRehabilitationAllowance = checked;
+    this.data.careerPension = checked;
+    this.data.statutoryOccupationalHealthStatement = checked;
+    this.data.otherBoardStatement = checked;
+    this.onFieldChange();
   }
 
   updateWorkAbility() {
-    this.workAbility = this.partialSicknessAllowance &&
-      this.sicknessAllowance &&
-      this.rehabilitationAllowance &&
-      this.partialRehabilitationAllowance &&
-      this.workDisabilityAct &&
-      this.occupationalHealthCareStatutoryStatement &&
-      this.otherComprehensiveStatement;
+    const allChecked =
+      this.data.partialSicknessAllowance &&
+      this.data.sicknessAllowance &&
+      this.data.rehabilitationAllowance &&
+      this.data.partialRehabilitationAllowance &&
+      this.data.careerPension &&
+      this.data.statutoryOccupationalHealthStatement &&
+      this.data.otherBoardStatement;
+    this.data.workAbility = allChecked;
+    this.onFieldChange();
   }
 
   updateRehabilitation() {
-    this.rehabilitation = this.legalRehabilitation &&
-      this.rehabilitationPsychotherapy &&
-      this.vocationalRehabilitation &&
-      this.youthRehabilitation;
+    const allChecked =
+      this.data.medicalRehabilitation &&
+      this.data.rehabilitationPsychotherapy &&
+      this.data.vocationalRehabilitation &&
+      this.data.youngPersonRehabilitation;
+    this.data.rehabilitation = allChecked;
+    this.onFieldChange();
   }
 
   onRehabilitationChange(event: Event) {
     const checked = (event.target as HTMLInputElement).checked;
-    this.legalRehabilitation = checked;
-    this.rehabilitationPsychotherapy = checked;
-    this.vocationalRehabilitation = checked;
-    this.youthRehabilitation = checked;
+    this.data.rehabilitation = checked;
+    this.data.medicalRehabilitation = checked;
+    this.data.rehabilitationPsychotherapy = checked;
+    this.data.vocationalRehabilitation = checked;
+    this.data.youngPersonRehabilitation = checked;
+    this.onFieldChange();
   }
 
   updateMedicines() {
-    this.medicines = this.reimbursementForMedicines;
+    this.data.medications = this.data.reimbursementRightsForMedications;
+    this.onFieldChange();
+
   }
 
-  onReimbursementForMedicinesChange(event: Event) {
+  onMedicationsChange(event: Event) {
     const checked = (event.target as HTMLInputElement).checked;
-      this.reimbursementForMedicines = checked;
+    this.data.reimbursementRightsForMedications = checked;
+    this.data.medications = checked;
+    this.onFieldChange();
+
   }
 
   updateOtherPurpose() {
-    this.otherPurpose = this.statementForOtherPurposes;
+    this.data.otherPurpose = this.data.statementForAnotherPurposes;
+    this.onFieldChange();
   }
 
   onOtherPurposeChange(event: Event) {
     const checked = (event.target as HTMLInputElement).checked;
-    this.statementForOtherPurposes = checked;
+    this.data.statementForAnotherPurposes = checked;
+    this.data.otherPurpose = checked;
+    this.onFieldChange();
   }
+
 } 

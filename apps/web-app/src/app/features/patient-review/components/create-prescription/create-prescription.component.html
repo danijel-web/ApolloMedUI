@@ -4,22 +4,22 @@
     <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'NAME' | translate }}:</label>
-        <app-input [disabled]="true" [value]="name"></app-input>
+        <app-input [disabled]="true" [(value)]="data.name" (valueChange)="onFieldChange()"></app-input>
       </div>
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'PERSONAL_ID' | translate }}:</label>
-        <app-input [disabled]="true" [value]="personalId"></app-input>
+        <app-input [disabled]="true" [(value)]="data.personalId" (valueChange)="onFieldChange()"></app-input>
       </div>
     </div>
   
     <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-end">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'IDENTIFICATION_METHOD' | translate }}:</label>
-        <app-select class="!h-[42px]" placeholder="{{ 'SELECT' | translate }}" [options]="identifications" [value]="identification"></app-select>
+        <app-select class="!h-[42px]" placeholder="{{ 'SELECT' | translate }}" [options]="data.identificationMethodOptions" [(value)]="data.identificationMethod" (valueChange)="onFieldChange()"></app-select>
       </div>
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'ADDITIONAL_EXPLANATION' | translate }}:</label>
-        <app-input [value]="explanation"></app-input>
+        <app-input [(value)]="data.additionalExplanation" (valueChange)="onFieldChange()"></app-input>
       </div>
     </div>
   </div>
@@ -30,35 +30,35 @@
       <label class="block text-[18px] text-[#464646]">{{ 'REASON_FOR_TREATMENT' | translate }}</label>
       <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center justify-between">
         <div class="flex flex-row items-start gap-2">
-          <input type="radio" class="mt-[6px]" [(ngModel)]="radioValue" name="reasonForTreatment" value="disease" />
+          <input type="radio" class="mt-[6px]" [(ngModel)]="data.reasonForTreatment" (ngModelChange)="onFieldChange()" name="reasonForTreatment" value="disease" />
           <label class="text-[18px] text-[#464646]">{{ 'DISEASE_TREATMENT' | translate }}</label>
         </div>
         <div class="flex flex-row items-start gap-2">
-          <input type="radio" class="mt-[6px]" [(ngModel)]="radioValue" name="reasonForTreatment" value="preventive" />
+          <input type="radio" class="mt-[6px]" [(ngModel)]="data.reasonForTreatment" (ngModelChange)="onFieldChange()" name="reasonForTreatment" value="preventive" />
           <label class="text-[18px] text-[#464646]">{{ 'PREVENTIVE_TREATMENT' | translate }}</label>
         </div>
         <div class="flex flex-row items-center gap-2">
-          <input type="radio" [(ngModel)]="radioValue" name="reasonForTreatment" value="other" />
-          <app-input placeholder="{{ 'OTHER' | translate }}" [disabled]="radioValue !== 'other'" [value]="reasonForTreatment"></app-input>
+          <input type="radio" [(ngModel)]="data.reasonForTreatment" (ngModelChange)="onFieldChange()" name="reasonForTreatment" value="other" />
+          <app-input placeholder="{{ 'OTHER' | translate }}" [disabled]="data.reasonForTreatment !== 'other'" [(value)]="data.reasonForTreatmentDesc"></app-input>
         </div>
       </div>
     </div>
     <div class="flex flex-col gap-2">
       <label class="block text-[18px] text-[#464646]">{{ 'ACTIVE_INGREDIENT' | translate }}:</label>
-      <app-autocomplete-select [options]="activeIngredients" [(value)]="selectedActiveIngredient" placeholder="{{ 'ENTER_THE_NAME_OF_THE_ACTIVE_INGREDIENT' | translate }}..." prefixIcon="search" suffixIcon="mic_none"></app-autocomplete-select>
+      <app-autocomplete-select [options]="data.activeIngredientOptions" [(value)]="data.activeIngredient" (valueChange)="onFieldChange()" placeholder="{{ 'ENTER_THE_NAME_OF_THE_ACTIVE_INGREDIENT' | translate }}..." prefixIcon="search" suffixIcon="mic_none"></app-autocomplete-select>
     </div>
     <div class="flex flex-col gap-2">
       <label class="block text-[18px] text-[#464646]">{{ 'PURPOSE_OF_MEDICATION' | translate }}:</label>
-      <app-input [value]="useOfMedicine" placeholder="{{ 'ENTER_THE_PURPOSE_OF_THE_MEDICATION' | translate }}..."></app-input>
+      <app-input [(value)]="data.purposeOfMedication" (valueChange)="onFieldChange()" placeholder="{{ 'ENTER_THE_PURPOSE_OF_THE_MEDICATION' | translate }}..."></app-input>
     </div>
     <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'ENTRY_METHOD' | translate }}:</label>
-        <app-select placeholder="{{ 'SELECT' | translate }}" [options]="recordingMethods" [value]="selectedRecordingMethod"></app-select>
+        <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.entryMethodOptions" [(value)]="data.entryMethod" (valueChange)="onFieldChange()"></app-select>
       </div>
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'DOSAGE_INSTRUCTIONS' | translate }}:</label>
-        <app-input [value]="dosageInstructions"></app-input>
+        <app-input [(value)]="data.dosageInstructions" (valueChange)="onFieldChange()"></app-input>
       </div>
     </div>
   </div>
@@ -68,32 +68,34 @@
     <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'PACKAGE_SIZE' | translate }}:</label>
-        <app-input [value]="packageSize"></app-input>
+        <app-input [(value)]="data.packageSize" (valueChange)="onFieldChange()"></app-input>
       </div>
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'NUMBER_OF_PACKAGES' | translate }}:</label>
-        <app-input [value]="numberOfPackages"></app-input>
+        <app-input [(value)]="data.numberOfPackages" (valueChange)="onFieldChange()"></app-input>
       </div>
     </div>
     <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
       <div class="flex flex-col gap-2 w-full">
-        <label class="block text-[18px] text-[#464646]">{{ 'MEDICATION_START_DATE' | translate }}:</label>
         <div class="flex flex-row items-start gap-2">
-          <input type="checkbox" class="mt-[6px]" [(ngModel)]="startOfMedication" />
+          <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.permanentMedication" (ngModelChange)="onFieldChange()" />
           <label class="block text-[18px] text-[#464646]">{{ 'PERMANENT_MEDICATION' | translate }}</label>
         </div>
       </div>
       <div class="flex flex-col w-full gap-2">
         <label class="block text-[18px] text-[#464646]">{{ 'ITERATION' | translate }}:</label>
-        <app-select placeholder="{{ 'SELECT' | translate }}" [options]="iterations" [value]="selectedIteration"></app-select>
+        <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.iterationOptions" [(value)]="data.iteration" (valueChange)="onFieldChange()"></app-select>
       </div>
     </div>
-    <div class="flex flex-row gap-4">
-      <div class="flex flex-col gap-2 flex-1">
-        <label class="block text-[18px] text-[#464646]">{{ 'EXPIRATION_DATE' | translate }}:</label>
-        <app-date-picker class="!h-[42px]" placeholder="{{ 'SELECT_EXPIRATION_DATE' | translate }}" [(value)]="dateTimeValue"></app-date-picker>
+    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+      <div class="flex flex-col gap-2 w-full">
+        <label class="block text-[18px] text-[#464646]">{{ 'MEDICATION_START_DATE' | translate }}:</label>
+        <app-date-picker class="!h-[42px]" placeholder="{{ 'MEDICATION_START_DATE' | translate }}" [(value)]="data.medicationStartDate" (valueChange)="onFieldChange()"></app-date-picker>
       </div>
-      <div class="flex-1"></div>
+      <div class="flex flex-col gap-2 w-full">
+        <label class="block text-[18px] text-[#464646]">{{ 'EXPIRATION_DATE' | translate }}:</label>
+        <app-date-picker class="!h-[42px]" placeholder="{{ 'SELECT_EXPIRATION_DATE' | translate }}" [(value)]="data.expirationDate" (valueChange)="onFieldChange()"></app-date-picker>
+      </div>
     </div>
   </div>
  
@@ -102,30 +104,30 @@
     <div class="flex flex-col gap-4">
       <label class="block text-[18px] text-[#464646]">{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</label>
       <div class="flex flex-row gap-2 items-start">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="drugSubstitutionBan" />
+        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.medicationSubstitutionProhibition" (ngModelChange)="onFieldChange()" />
         <label class="block text-[18px] text-[#464646]">{{ 'MEDICATION_SUBSTITUTION_PROHIBITION' | translate }}</label>
       </div>
       <div class="flex flex-row gap-2 items-start">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="renewProhibited" />
+        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.renewProhibited" (ngModelChange)="onFieldChange()" />
         <label class="block text-[18px] text-[#464646]">{{ 'RENEWAL_PROHIBITED' | translate }}</label>
       </div>
       <div class="flex flex-row gap-2 items-start">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="doseDistribution" />
+        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.doseDispending" (ngModelChange)="onFieldChange()" />
         <label class="block text-[18px] text-[#464646]">{{ 'DOSE_DISPENSING' | translate }}</label>
       </div>
       <div class="flex flex-row gap-2 items-start">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="purchaseAbroad" />
+        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.forPurchaseAbroad" (ngModelChange)="onFieldChange()" />
         <label class="block text-[18px] text-[#464646]">{{ 'FOR_PURCHASE_ABROAD' | translate }}</label>
       </div>
       <div class="flex flex-row gap-2 items-start">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="infectiousDiseasesAct" />
+        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.medicationUnderCommunicableDiseasesLaw" (ngModelChange)="onFieldChange()" />
         <label class="block text-[18px] text-[#464646]">{{ 'MEDICATION_UNDER_COMMUNICABLE_DISEASES_LAW' | translate }}</label>
       </div>
     </div>
   
     <div class="flex flex-col gap-2">
       <label class="block text-[18px] text-[#464646]">{{ 'MESSAGE_TO_PHARMACY' | translate }}:</label>
-      <app-input [value]="finalInput" placeholder="{{ 'ADDITIONAL_INSTRUCTIONS_FOR_PHARMACY_OPTIONAL' | translate }}"></app-input>
+      <app-input [(value)]="data.messageToPharmacy" (valueChange)="onFieldChange()" placeholder="{{ 'ADDITIONAL_INSTRUCTIONS_FOR_PHARMACY_OPTIONAL' | translate }}"></app-input>
     </div>
   </div>
 
@@ -141,5 +143,5 @@
             <div class="!text-[16px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
         </div>
     </div>
-</div>
+  </div>
 </div> 

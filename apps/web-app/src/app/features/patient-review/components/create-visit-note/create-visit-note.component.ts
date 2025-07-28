@@ -13,34 +13,21 @@ import { TranslateModule } from '@ngx-translate/core';
   styleUrls: ['./create-visit-note.component.css']
 })
 export class CreateVisitNoteComponent {
+  
   @Input() patient: any;
   @Output() closeSidebar = new EventEmitter<void>();
   @Output() openAddMedicineModal = new EventEmitter<void>();
-
-  // Checkbox states and labels
-  visitText = false;
-  interimAssessment = false;
-  finalStatement = false;
-  remoteReception = false;
-  careCall = false;
-  consultationRequest = false;
-  consultationResponse = false;
-
-  reasonForVisit = '';
-  previousInformation = '';
-  currentStatus = '';
-  plan = '';
-  diagnosis = '';
-  procedures = '';
+  @Input() data: any;
+  @Output() dataChange = new EventEmitter<any>();
 
   // For check icon toggling on action buttons
-  takeSourceChecked = false;
-  takeCertificateChecked = false;
+  takeSourceChecked: boolean = false;
+  takeCertificateChecked: boolean = false;
 
   // Default values for textareas
   private defaultValues: { [key: string]: string } = {
     reasonForVisit: 'Chest pain and shortness of breath',
-    previousInformation: 'The patient is a 56-year-old man with a history of hypertension and hyperkolesterolemia. He has smoked for 20 years, quit 5 years age. No previous heart disease.',
+    medicalHistory: 'The patient is a 56-year-old man with a history of hypertension and hyperkolesterolemia. He has smoked for 20 years, quit 5 years age. No previous heart disease.',
     currentStatus: 'The patient complains of a squeezing chest pain that radiates to the left arm. The pain has occurred with exertion for the past week. Breathing is slightly shallow, but there is no obvious shortness of breath.',
     plan: 'The patient is sent for an emergency cardiogram and blood tests(troponins). Follow-up in the ward and, if necessary, an echocardiogram. ASA and nitroglycerin are prescribed.',
     action: 'Troponin-T'
@@ -51,8 +38,9 @@ export class CreateVisitNoteComponent {
   }
 
   onTextareaFocus(field: string) {
-    if (this[field] === '') {
-      this[field] = this.defaultValues[field] || '';
+    if (this.data && (this.data[field] === undefined || this.data[field] === '')) {
+      this.data[field] = this.defaultValues[field] || '';
+      this.onFieldChange(); // emit change if needed
     }
   }
 
@@ -67,5 +55,10 @@ export class CreateVisitNoteComponent {
   // Add medicine modal event
   onAddMedicineClick() {
     this.openAddMedicineModal.emit();
+  }
+
+  // When any field changes, emit the new data:
+  onFieldChange() {
+    this.dataChange.emit({ ...this.data });
   }
 } 

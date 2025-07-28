@@ -25,3 +25,13 @@
   transition: background 0.2s;
 }
 
+.filter-buttons {
+  display: flex;
+  flex-direction: row; 
+}
+
+@media (max-width: 1700px) {
+  .filter-buttons {
+    flex-direction: column;
+  }
+}
