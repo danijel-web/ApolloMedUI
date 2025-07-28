@@ -4,13 +4,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { AppInputComponent } from '../app-input/app-input.component';
 import { MatNativeDateModule } from '@angular/material/core';
 
 @Component({
     selector: 'app-date-picker-icon',
     standalone: true,
-    imports: [MatDatepickerModule, MatFormFieldModule, MatInputModule, MatIconModule, FormsModule, AppInputComponent, ReactiveFormsModule, MatNativeDateModule],
+    imports: [MatDatepickerModule, MatFormFieldModule, MatInputModule, MatIconModule, FormsModule, ReactiveFormsModule, MatNativeDateModule],
     templateUrl: './app-date-picker-icon.component.html',
     styleUrls: ['./app-date-picker-icon.component.css']
 })

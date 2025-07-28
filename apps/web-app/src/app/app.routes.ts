@@ -15,10 +15,10 @@ import { ShortcutComponent } from './features/shortcut/shortcut.component';
 import { AuthCallbackComponent } from './components/auth-callback/auth-callback.component';
 import { NoAccessComponent } from './features/error-pages/no-access/no-access.component';
 import { InsufficientPermissionsComponent } from './features/error-pages/insufficient-permissions/insufficient-permissions.component';
-import { MessageBoxComponent } from './features/home/components/top-menu/components/message-box/message-box.component';
-import { WorkHoursComponent } from './features/home/components/top-menu/components/work-hours/work-hours.component';
-import { CalendarComponent } from './features/home/components/top-menu/components/calendar/calendar.component';
-import { SettingsComponent } from './features/home/components/top-menu/components/settings/settings.component';
+import { MessageBoxComponent } from './features/message-box/message-box.component';
+import { WorkHoursComponent } from './features/work-hours/work-hours.component';
+import { CalendarComponent } from './features/calendar/calendar.component';
+import { SettingsComponent } from './features/settings/settings.component';
 
 export const routes: Routes = [
     {

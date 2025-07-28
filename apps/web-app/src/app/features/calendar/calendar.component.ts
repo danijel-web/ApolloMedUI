@@ -3,16 +3,17 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
-import { AppSelectComponent } from '../../../../../../shared/components/app-select/app-select.component';
-import { AppDatePickerIconComponent } from '../../../../../../shared/components/app-date-picker-icon/app-date-picker-icon.component';
+import { AppSelectComponent } from '../../shared/components/app-select/app-select.component';
+import { AppDatePickerIconComponent } from '../../shared/components/app-date-picker-icon/app-date-picker-icon.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { WorkHistoryService } from '../../../../../../services/workHistory/workHistory.service';
+import { WorkHistoryService } from '../../services/workHistory/workHistory.service';
+import { TopMenuComponent } from '../home/components/top-menu/top-menu.component';
 
 @Component({
   selector: 'app-calendar',
   templateUrl: './calendar.component.html',
   styleUrls: ['./calendar.component.css'],
-  imports: [CommonModule, FormsModule, TranslateModule, MatIconModule, AppSelectComponent, AppDatePickerIconComponent, MatProgressSpinnerModule],
+  imports: [CommonModule, FormsModule, TranslateModule, MatIconModule, AppSelectComponent, AppDatePickerIconComponent, MatProgressSpinnerModule, TopMenuComponent],
   providers: [WorkHistoryService],
   standalone: true
 })

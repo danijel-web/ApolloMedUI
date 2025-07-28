@@ -1,17 +1,18 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
-import { AppInputComponent} from '../../../../../../shared/components/app-input/app-input.component';
+import { AppInputComponent} from '../../shared/components/app-input/app-input.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CommonModule } from '@angular/common';
 import  { FormsModule } from '@angular/forms';
-import { MessageService } from '../../../../../../services/message/message.service';
+import { MessageService } from '../../services/message/message.service';
 import { MatIconModule } from '@angular/material/icon';
+import { TopMenuComponent } from '../home/components/top-menu/top-menu.component';
 
 @Component({
   selector: 'app-message-box',
   templateUrl: './message-box.component.html',
-  imports: [TranslateModule, AppInputComponent, MatProgressSpinnerModule, CommonModule, FormsModule, MatIconModule],
+  imports: [TranslateModule, AppInputComponent, MatProgressSpinnerModule, CommonModule, FormsModule, MatIconModule, TopMenuComponent],
   styleUrls: ['./message-box.component.css']
 })
 export class MessageBoxComponent implements OnInit {

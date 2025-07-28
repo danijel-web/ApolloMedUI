@@ -2,13 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { AppInputComponent } from '../../../../../../shared/components/app-input/app-input.component';
+import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
+import { TopMenuComponent } from '../home/components/top-menu/top-menu.component';
 
 @Component({
   selector: 'app-settings',
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.css'],
-  imports: [TranslateModule, CommonModule, FormsModule, AppInputComponent]
+  imports: [TranslateModule, CommonModule, FormsModule, AppInputComponent, TopMenuComponent]
 })
 export class SettingsComponent implements OnInit {
   constructor() { }

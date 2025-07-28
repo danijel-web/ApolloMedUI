@@ -1,18 +1,18 @@
 import { Component, OnInit, HostListener } from '@angular/core';
-import { AppSelectComponent } from '../../../../../../shared/components/app-select/app-select.component';
+import { AppSelectComponent } from '../../shared/components/app-select/app-select.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
-import { WorkHoursService } from '../../../../../../services/workHour/workHours.service';
+import { WorkHoursService } from '../../services/workHour/workHours.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-
+import { TopMenuComponent } from '../home/components/top-menu/top-menu.component';
 
 @Component({
   selector: 'app-work-hours',
   templateUrl: './work-hours.component.html',
   styleUrls: ['./work-hours.component.css'],
-  imports: [AppSelectComponent, FormsModule, CommonModule, TranslateModule, MatIconModule, MatProgressSpinnerModule]
+  imports: [AppSelectComponent, FormsModule, CommonModule, TranslateModule, MatIconModule, MatProgressSpinnerModule, TopMenuComponent]
 })
 export class WorkHoursComponent implements OnInit {
   constructor(
