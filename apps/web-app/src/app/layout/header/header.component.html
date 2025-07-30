@@ -1,7 +1,7 @@
 <mat-toolbar class="bg-white shadow-sm h-16 !pl-6 !pr-10 flex justify-between items-center !w-full">
 
   <div class="flex items-center gap-2">
-    <a [routerLink]="['/home']" class="cursor-pointer">
+    <a [routerLink]="['/home']" class="cursor-pointer" (click)="logoClick()">
       <img src="/assets/logos/logo-web-dark.png" alt="ApolloMed Logo" class="hidden lg:block h-10 w-44 rounded-full" />
       <img src="/assets/logos/logo-web-dark-sm.png" alt="ApolloMed Logo" class="block lg:hidden h-10 w-10 rounded-full" />
     </a>

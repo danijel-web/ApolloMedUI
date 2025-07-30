@@ -15,6 +15,10 @@ import { ShortcutComponent } from './features/shortcut/shortcut.component';
 import { AuthCallbackComponent } from './components/auth-callback/auth-callback.component';
 import { NoAccessComponent } from './features/error-pages/no-access/no-access.component';
 import { InsufficientPermissionsComponent } from './features/error-pages/insufficient-permissions/insufficient-permissions.component';
+import { MessageBoxComponent } from './features/message-box/message-box.component';
+import { WorkHoursComponent } from './features/work-hours/work-hours.component';
+import { CalendarComponent } from './features/calendar/calendar.component';
+import { SettingsComponent } from './features/settings/settings.component';
 
 export const routes: Routes = [
     {
@@ -56,6 +60,36 @@ export const routes: Routes = [
             {
                 path: 'patient-overview',
                 component: PatientOverviewComponent,
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Read'] }
+            },
+            {
+                path: 'doctor-messages',
+                component: MessageBoxComponent,
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Read'] }
+            },
+            {
+                path: 'patient-messages',
+                component: MessageBoxComponent,
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Read'] }
+            },
+            {
+                path: 'work-hours',
+                component: WorkHoursComponent,
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Read'] }
+            },
+            {
+                path: 'calendar',
+                component: CalendarComponent,
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Read'] }
+            },
+            {
+                path: 'settings',
+                component: SettingsComponent,
                 canActivate: [permissionGuard],
                 data: { permissions: ['PatientRecord.Read'] }
             },
