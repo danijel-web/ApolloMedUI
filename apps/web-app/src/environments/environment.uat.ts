@@ -4,7 +4,7 @@ export const environment = {
   multiTenant: {
     enabled: true,
     strategy: 'subdomain' as const,
-    hostDomains: ['localhost:4200', 'localhost:2200'], // Both apps are host domains in dev
+    hostDomains: ['apollomed-uat-webapp-gvb5g4h2ebfzbeet.eastus2-01.azurewebsites.net', 'apollomed-uat-web-admin-eeb2fphzb2f9gfef.eastus2-01.azurewebsites.net'], // Both apps are host domains in dev
     appType: 'web-app' as const
   },
   auth: {
