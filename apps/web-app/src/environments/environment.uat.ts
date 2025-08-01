@@ -1,13 +1,11 @@
 export const environment = {
   production: true,
   apiBaseUrl: 'https://apollomed-uat-web-api-gve8gmcqcwewc4em.eastus2-01.azurewebsites.net/api',
-  domains: {
-    webApp: 'uat.apollomed.com',
-    adminApp: 'uat-admin.apollomed.com',
-    tenantSuffix: '.uat.apollomed.com',
-    devWebApp: 'localhost:4200',
-    devAdminApp: 'localhost:2200',
-    devTenantSuffix: 'localhost'
+  multiTenant: {
+    enabled: true,
+    strategy: 'subdomain' as const,
+    hostDomains: ['localhost:4200', 'localhost:2200'], // Both apps are host domains in dev
+    appType: 'web-app' as const
   },
   auth: {
     issuer: 'https://apollomed-uat-idp-bwbsbtfphvcbe3as.eastus2-01.azurewebsites.net',
