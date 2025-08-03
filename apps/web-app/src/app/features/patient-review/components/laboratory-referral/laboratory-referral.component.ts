@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, Input, SimpleChanges, OnChanges } from '@angular/core';
+import { Component, Output, EventEmitter, Input } from '@angular/core';
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';

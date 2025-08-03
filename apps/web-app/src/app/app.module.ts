@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
-import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -14,17 +13,16 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 import { AppComponent } from './app.component';
 import { routes } from './app.routes';
-import { CreatePatientAppointmentComponent } from './features/create-patient-appointment/create-patient-appointment.component';
+import { PatientCreateAppointmentComponent } from './features/patient-create-appointment/patient-create-appointment.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    CreatePatientAppointmentComponent
+    PatientCreateAppointmentComponent
   ],
   imports: [
     BrowserModule,
     RouterModule.forRoot(routes),
-    HttpClientModule,
     ReactiveFormsModule,
     MatButtonModule,
     MatIconModule,

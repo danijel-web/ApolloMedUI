@@ -59,4 +59,10 @@ export class HeaderComponent {
   goToSettings(): void {
     console.log('Navigating to settings...');
   }
+
+  logoClick() {
+    localStorage.setItem('lastMenuValue', '');
+    localStorage.setItem('menuShow', 'true');
+    localStorage.setItem('iconShow', 'false');
+  }
 }

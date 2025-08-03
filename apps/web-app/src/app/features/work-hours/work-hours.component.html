@@ -1,0 +1,77 @@
+<app-top-menu></app-top-menu>
+
+<div class="flex flex-col gap-[29px] 2xl:px-45 xl:px-25 lg:px-15 px-5 py-8">
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="w-full text-center">
+    <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
+    <p class="mt-2 text-gray-600">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="w-full text-center text-red-600">
+    {{ error }}
+  </div>
+
+  <div 
+  *ngIf="!isLoading && !error" 
+  class="flex w-full" 
+  [ngClass]="screenWidth < 1024 && screenWidth > 800 ? 'gap-2 flex-row' : 'gap-10 flex-row'"
+  [ngClass]="screenWidth < 800 ? 'gap-2 flex-col' : 'gap-10 flex-row'">
+    <div class="flex flex-col gap-6 px-8 py-6 bg-white rounded-[12px] border border-[#D5D7DA] w-full">
+      <div class="font-semibold text-[24px] text-[#111320]">{{ 'WORKING_HOURS' | translate }}</div>
+      <div class="flex  items-center" [ngClass]="screenWidth < 800 ? 'gap-2 flex-col' : 'flex-row gap-6'">
+        <div class="flex flex-col gap-[10px] cursor-pointer" [ngClass]="screenWidth < 800 ? 'w-full' : 'flex-1'">
+          <div class="text-[18px] text-[#414651]">{{ 'SELECT_USER' | translate }}</div>
+          <app-select [options]="userOptions" [(value)]="user" [placeholder]="'SELECT_USER' | translate" (valueChange)="setMonthDays()"></app-select>
+        </div>
+        <div class="flex flex-col gap-[10px] cursor-pointer" [ngClass]="screenWidth < 800 ? 'w-full' : 'flex-1'">
+          <div class="text-[18px] text-[#414651]">{{ 'SELECT_YEAR' | translate }}</div>
+          <app-select [options]="yearOptions" [(value)]="year" [placeholder]="'Select year'" (valueChange)="setMonthDays()"></app-select>
+        </div>
+        <div class="flex flex-col gap-[10px] cursor-pointer" [ngClass]="screenWidth < 800 ? 'w-full' : 'flex-1'">
+          <div class="text-[18px] text-[#414651]">{{ 'SELECT_MONTH' | translate }}</div>
+          <app-select [options]="monthOptions" [(value)]="month" [placeholder]="'Select month'" (valueChange)="setMonthDays()"></app-select>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col gap-[21px] py-[32px] bg-white rounded-[12px] border border-[#D5D7DA]" [ngClass]="screenWidth < 1100 ? 'px-5' : 'px-15'">
+      <div class="text-[20px] font-semibold text-[#111320] text-center">{{ 'ADD_AVAILABLE_HOURS_TO_CALENDAR' | translate }}</div>
+      <div class="py-3 py-4 bg-[#0880ea] rounded-[6px] cursor-pointer">
+        <div class="flex flex-row gap-[6px] items-center justify-center text-white">
+          <mat-icon>add</mat-icon>
+          <div>{{ 'ADD_NEW_AVAILABILITY' | translate }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="!isLoading && !error">
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>
+              <div class="w-[80px] font-semibold text-[16px] text-[#111320] py-[6px] text-center bg-white border border-[#D5D7DA] rounded-tl-[8px]">{{ 'DAY' | translate }}</div>
+            </th>
+            <th *ngFor="let index of monthDays; let last = last">
+              <div class="w-[100px] py-[6px] text-[16px] text-[#111320] text-center bg-white border-t border-b border-r border-[#D5D7DA]" [ngClass]="{ 'rounded-tr-[8px]': last }">{{ index }}</div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let time of times; let lastTime = last; let i = index" [ngStyle]="{ 'background': (i % 2 === 1) ? 'white' : '#f6f6f6'}">
+            <td>
+              <div class="font-semibold text-[16px] text-[#111320] h-[35px] text-center border-l border-r border-b border-[#D5D7DA] flex items-center justify-center bg-white" [ngClass]="{ 'rounded-bl-[8px]': lastTime }">{{ time }}</div>
+            </td>
+            <td *ngFor="let index of monthDays; let lastMonthDay = last">
+              <div class="border-b border-r border-[#D5D7DA] h-[35px]"
+                   [ngClass]="{ 'rounded-br-[8px]': lastTime && lastMonthDay }"
+                   [ngStyle]="{ 'background': isWorkHourActive(index, time) ? '#66B5FF' : '' }">
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>  
