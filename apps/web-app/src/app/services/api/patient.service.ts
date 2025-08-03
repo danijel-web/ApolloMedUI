@@ -24,19 +24,19 @@ export class PatientService {
     return this.http.post<ApiResponse<any>>(url, event);
   }
 
-  // getWorkList(date?: string): Observable<ApiResponse<WorkListItem[]>> {
-  //   const url = `${this.apiUrl}/Patient/worklist`;
-  //   const options = date ? { params: { date } } : {};
-  //   return this.http.get<ApiResponse<WorkListItem[]>>(url, options);
-  // }
-
   getWorkList(date?: string): Observable<ApiResponse<WorkListItem[]>> {
-    return of({
-      success: true,
-      data: dummyWorkList,
-      message: 'Dummy data',
-    });
+    const url = `${this.apiUrl}/Patient/worklist`;
+    const options = date ? { params: { date } } : {};
+    return this.http.get<ApiResponse<WorkListItem[]>>(url, options);
   }
+
+  // getWorkList(date?: string): Observable<ApiResponse<WorkListItem[]>> {
+  //   return of({
+  //     success: true,
+  //     data: dummyWorkList,
+  //     message: 'Dummy data',
+  //   });
+  // }
 
 
   getMonthlyVisitEvents(date: string): Observable<ApiResponse<PatientVisit[]>> {
