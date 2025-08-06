@@ -152,7 +152,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
 
     private loadDoctorData() {
         // For now, using doctor ID 1
-        const PractitionerId = "ED09AECD-D1E1-49C3-9F6E-EC56B5C798AF";
+        const PractitionerId = "FC7D1FB4-671A-4517-B0CF-5EF15FAAE595";
         this.practitionerService.getPractitionerById(PractitionerId).subscribe({
             next: (data) => {
                 console.log('Practitioner data:', data);
