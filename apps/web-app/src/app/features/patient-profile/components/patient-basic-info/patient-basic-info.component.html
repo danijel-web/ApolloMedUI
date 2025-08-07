@@ -17,7 +17,7 @@
 			</div>
 			<div>
 				<label class="block mb-1">Zip code:</label>
-				<app-input [(value)]="zipCode" placeholder="Enter zip code"></app-input>
+				<app-input [(value)]="zipCode" placeholder="Enter zip code" [validationPattern]="zipCodePattern" [errorMessage]="'Invalid zip code'"></app-input>
 			</div>
 			<div>
 				<label class="block mb-1">Country:</label>
@@ -55,11 +55,11 @@
 			<div class="font-semibold mb-2">Contact information</div>
 			<div>
 				<label class="block mb-1">Phone:</label>
-				<app-input [(value)]="phone" placeholder="Enter phone number"></app-input>
+				<app-input [(value)]="phone" placeholder="Enter phone number" [validationPattern]="phonePattern" [errorMessage]="'Invalid phone number'"></app-input>
 			</div>
 			<div>
 				<label class="block mb-1">Email:</label>
-				<app-input [(value)]="email" placeholder="Enter email address"></app-input>
+				<app-input [(value)]="email" placeholder="Enter email address" [validationPattern]="emailPattern" [errorMessage]="'Invalid email address'"></app-input>
 				<!-- Add contact information button and additional contact input -->
 				<div class="flex items-center gap-2 mt-2">
 					<div

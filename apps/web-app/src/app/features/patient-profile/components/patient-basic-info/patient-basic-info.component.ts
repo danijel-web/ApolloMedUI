@@ -66,6 +66,10 @@ export class PatientBasicInfoComponent {
   isLoading: boolean = false;
   error: string | null = null;
 
+  phonePattern = /^\+?[0-9]{7,15}$/;
+  zipCodePattern = /^[0-9]{5}$/; // Adjust if your zip code format is different
+  emailPattern = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
+
   ngOnInit(): void {
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.patientService.getPatientInfo(this.patient.id).subscribe({
@@ -87,6 +91,7 @@ export class PatientBasicInfoComponent {
         this.showAdditionalContact = this.patientInfo.primaryContactViewModel.relation ? true : false;
         this.additionalContactPerson = this.patientInfo.primaryContactViewModel.contactName;
         this.showAdditionalContactPerson = this.patientInfo.primaryContactViewModel.contactName ? true : false;
+        
         this.isLoading = false;
       },
       error: (error) => {
