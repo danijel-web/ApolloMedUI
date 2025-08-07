@@ -1,9 +1,12 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { AppSelectComponent } from '../../../patient-review/components/app-select/app-select.component';
 import { MatIconModule } from '@angular/material/icon';
+import { ActivatedRoute, Router } from '@angular/router';
+import { PatientService } from "../../../../services/patient/patient.service";
+import { NotificationService } from '@shared/services/notification.service';
 
 @Component({
   selector: 'app-patient-basic-info',
@@ -14,14 +17,21 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class PatientBasicInfoComponent {
   @Input() patient: any;
+
+  constructor(
+    private patientService: PatientService,
+    private notificationService: NotificationService,
+    private route: ActivatedRoute
+  ) {}
+  
+  patientInfo: any;
+  patientId: string;
   streetAddress: string = '';
   zipCode: string = '';
   country: string = '';
   phone: string = '';
   email: string = '';
   homeType: string = '';
-  homeOptions = ['House', 'Apartment', 'Other'];
-  countryOptions = ['USA', 'Canada', 'Other'];
   language: string = '';
   serviceLanguage: string = '';
   citizenship: string = '';
@@ -41,6 +51,8 @@ export class PatientBasicInfoComponent {
   additionalContactPerson: string = '';
   isAddContactPersonHovered: boolean = false;
 
+  homeOptions = ['House', 'Apartment', 'Other'];
+  countryOptions = ['USA', 'Canada', 'Other'];
   languageOptions = ['Finnish', 'Swedish', 'English', 'Other'];
   serviceLanguageOptions = ['Finnish', 'Swedish', 'English', 'Other'];
   citizenshipOptions = ['Finland', 'Sweden', 'Estonia', 'Other'];
@@ -50,4 +62,75 @@ export class PatientBasicInfoComponent {
   employedOptions = ['Yes', 'No'];
   residentOfCareHomeOptions = ['Yes', 'No'];
   researchPatientOptions = ['Yes', 'No'];
+
+  isLoading: boolean = false;
+  error: string | null = null;
+
+  ngOnInit(): void {
+    this.patientId = this.route.snapshot.paramMap.get('patientId');
+    this.patientService.getPatientInfo(this.patient.id).subscribe({
+      next: (data) => {
+        this.patientInfo = data;
+        
+        this.streetAddress = this.patientInfo.addressViewModel.streetAddress;
+        this.zipCode = this.patientInfo.addressViewModel.zipCode;
+        this.country = this.patientInfo.addressViewModel.country;
+        this.phone = this.patientInfo.primaryContactViewModel.phoneNumber;
+        this.email = this.patientInfo.primaryContactViewModel.email;
+        this.homeType = this.patientInfo.homeMunicipality;
+        this.language = this.patientInfo.language;
+        this.serviceLanguage = this.patientInfo.serviceLanguage;
+        this.citizenship = this.patientInfo.city;
+        this.additionalAddress = this.patientInfo.addressViewModel.addressType;
+        this.showAdditionalAddress = this.patientInfo.addressViewModel.addressType ? true : false;
+        this.additionalContact = this.patientInfo.primaryContactViewModel.relation;
+        this.showAdditionalContact = this.patientInfo.primaryContactViewModel.relation ? true : false;
+        this.additionalContactPerson = this.patientInfo.primaryContactViewModel.contactName;
+        this.showAdditionalContactPerson = this.patientInfo.primaryContactViewModel.contactName ? true : false;
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Error loading patient personal information:', error);
+        this.error = 'Failed to load patient personal information. Please try again later.';
+        this.isLoading = false;
+      }
+    });
+  }
+
+  savePatientInfo() {
+    let patientInfo = {
+      id: this.patient.id,
+      fullName: this.patient.fullName,
+      patientId: this.patientId,
+      birthday: this.patient.birthday,
+      gender: this.patient.gender,
+      phoneNumber: this.phone,
+      city: this.citizenship,
+      language: this.language,
+      homeMunicipality: this.homeType,
+      serviceLanguage: this.serviceLanguage,
+      addressViewModel: {
+        streetAddress: this.streetAddress, 
+        zipCode: this.zipCode,
+        country: this.country,
+        addressType: this.additionalAddress,
+      },
+      primaryContactViewModel: {
+        contactName: this.additionalContactPerson,
+        phoneNumber: this.patient.phoneNumber,
+        email: this.patient.email,
+        relation: this.additionalContact      
+      }
+    }
+    this.patientService.savePatientInfo(patientInfo).subscribe({
+      next: (data) => {
+        console.log("result data", data);
+        this.notificationService.showSuccess('Patient information updated successfully!');
+      },
+      error: (error) => {
+        console.error('Error saving patient personal information:', error);
+        this.notificationService.showError('Failed to update patient information!');
+      }
+    });
+  }
 } 

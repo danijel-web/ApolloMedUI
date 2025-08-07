@@ -97,62 +97,51 @@ interface ApiResponse<T> {
   providedIn: 'root'
 })
 export class PatientService {
-  private apiUrl = `${environment.apiBaseUrl}/patient`;
+  private apiUrl = `${environment.apiBaseUrl}/Patient`;
 
   constructor(private http: HttpClient) {}
 
+  getPatientInfo(patientId: string): Observable<any> {
+    return this.http.get<ApiResponse<any>>(`${this.apiUrl}/basic-info/${patientId}`).pipe(
+      map(response => response.data || {})
+    );
+  }
+
   getPatients(searchTerm?: string, sortBy?: string, desc?: boolean): Observable<Patient[]> {
-    // Return dummy data for now
-    let patients = dummyPatients;
+    let params = new HttpParams();
+    
     if (searchTerm) {
-      patients = patients.filter(p =>
-        p.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        p.patientId.toLowerCase().includes(searchTerm.toLowerCase())
-      );
+      params = params.set('searchTerm', searchTerm);
     }
-    // Optionally add sorting here if needed
-    return new Observable(observer => {
-      observer.next(patients);
-      observer.complete();
-    });
+    
+    if (sortBy) {
+      params = params.set('sortBy', sortBy);
+      if (desc) {
+        params = params.set('desc', 'true');
+      }
+    }
+
+    return this.http.get<ApiResponse<Patient[]>>(`${this.apiUrl}/list`, { params }).pipe(
+      map(response => response.data || [])
+    );
   }
 
-  // getPatients(searchTerm?: string, sortBy?: string, desc?: boolean): Observable<Patient[]> {
-  //   console.log('getPatients', searchTerm, sortBy, desc);
-  //   let params = new HttpParams();
-    
-  //   if (searchTerm) {
-  //     params = params.set('searchTerm', searchTerm);
-  //   }
-    
-  //   if (sortBy) {
-  //     params = params.set('sortBy', sortBy);
-  //     if (desc) {
-  //       params = params.set('desc', 'true');
-  //     }
-  //   }
-
-  //   return this.http.get<ApiResponse<Patient[]>>(`${this.apiUrl}/list-with-visits`, { params }).pipe(
-  //     map(response => response.data || [])
-  //   );
+  // getPatientDetails(patientId: string): Observable<PatientDetails> {
+  //   return this.http.get<PatientDetails>(`${this.apiUrl}/by-patient-id/${patientId}`);
   // }
 
-  getPatientDetails(patientId: string): Observable<PatientDetails> {
-    return this.http.get<PatientDetails>(`${this.apiUrl}/by-patient-id/${patientId}`);
+  getPatientBrief(patientId: string): Observable<PatientBrief> {
+    return this.http.get<ApiResponse<PatientBrief>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
+      map(response => response.data)
+    );
   }
-
-  // getPatientBrief(patientId: string): Observable<PatientBrief> {
-  //   return this.http.get<ApiResponse<PatientBrief>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
-  //     map(response => response.data)
-  //   );
+  // getPatientBrief(patientId: string): Observable<PatientBrief | undefined> {
+  //   const brief = dummyPatientBriefs.find(p => p.patientId === patientId);
+  //   return new Observable(observer => {
+  //     observer.next(brief);
+  //     observer.complete();
+  //   });
   // }
-  getPatientBrief(patientId: string): Observable<PatientBrief | undefined> {
-    const brief = dummyPatientBriefs.find(p => p.patientId === patientId);
-    return new Observable(observer => {
-      observer.next(brief);
-      observer.complete();
-    });
-  }
 
   // getPatientReview(patientId: string): Observable<PatientDto> {
   //   return this.http.get<ApiResponse<PatientDto>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
@@ -200,11 +189,16 @@ export class PatientService {
     });
   }
 
-   submitVisitEvent(event: CreateAppointmentDto): Observable<ApiResponse<any>> {
-      const url = `${this.apiUrl}/visit-event`;
-      return this.http.post<ApiResponse<any>>(url, event);
-    }
-    // createAppointment(appointment: CreateAppointmentDto): Observable<ApiResponse<any>> {
-    //     return this.http.post<ApiResponse<any>>(this.apiUrl, appointment);
-    //   }
+  submitVisitEvent(event: CreateAppointmentDto): Observable<ApiResponse<any>> {
+    const url = `${this.apiUrl}/visit-event`;
+    return this.http.post<ApiResponse<any>>(url, event);
+  }
+  // createAppointment(appointment: CreateAppointmentDto): Observable<ApiResponse<any>> {
+  //     return this.http.post<ApiResponse<any>>(this.apiUrl, appointment);
+  //   }
+
+  savePatientInfo(patientInfo: any): Observable<ApiResponse<any>> {
+    const url = `${this.apiUrl}/basic-info`;
+    return this.http.put<ApiResponse<any>>(url, patientInfo);
+  }
 } 

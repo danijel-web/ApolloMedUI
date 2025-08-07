@@ -102,10 +102,9 @@ export class PatientProfileComponent implements OnInit {
     this.isLoading = true;
     this.error = null;
 
-    this.patientService.getPatientReview(this.patientId!).subscribe({
+    this.patientService.getPatientBrief(this.patientId!).subscribe({
       next: (data) => {
         this.patient = data;
-        console.log("patient:patient:", this.patient);
         this.loadAppointments();
         this.isLoading = false;
       },
