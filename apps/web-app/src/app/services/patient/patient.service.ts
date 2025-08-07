@@ -221,4 +221,34 @@ export class PatientService {
   savePatientOrganizations(organizations: any): Observable<ApiResponse<any>> {
     return this.http.post<ApiResponse<any>>(`${this.apiUrl}/organization`, organizations);
   }
+
+  getPatientDisclusures(patientId: string): Observable<any> {
+    return this.http.get<ApiResponse<any>>(`${this.apiUrl}/disclosure/${patientId}`).pipe(
+      map(response => response.data)
+    );
+  }
+
+  getPatientConsents(patientId: string): Observable<any> {
+    return this.http.get<ApiResponse<any>>(`${this.apiUrl}/consent/${patientId}`).pipe(
+      map(response => response.data)
+    );
+  }
+
+  getPatientEmailConsents(patientId: string): Observable<any> {
+    return this.http.get<ApiResponse<any>>(`${this.apiUrl}/sms-email-consent/${patientId}`).pipe(
+      map(response => response.data)
+    );
+  }
+
+  savePatientDisclusures(disclusures: any): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/disclosure`, disclusures);
+  }
+
+  savePatientConsents(consents: any): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/consent`, consents);
+  }
+
+  savePatientEmailConsents(emailConsents: any): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/sms-email-consent`, emailConsents);
+  }
 } 
