@@ -75,7 +75,7 @@
               <app-patient-basic-info [patient]="patient"></app-patient-basic-info>
             </div>
             <div *ngSwitchCase="1">
-                <app-contacts-organizations />
+                <app-contacts-organizations [patient]="patient" />
             </div>
             <div *ngSwitchCase="2">
                 <app-disclusures-consents />

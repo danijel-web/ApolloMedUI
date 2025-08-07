@@ -75,22 +75,23 @@ export class PatientBasicInfoComponent {
     this.patientService.getPatientInfo(this.patient.id).subscribe({
       next: (data) => {
         this.patientInfo = data;
+        console.log("patient-info", this.patientInfo);
         
-        this.streetAddress = this.patientInfo.addressViewModel.streetAddress;
-        this.zipCode = this.patientInfo.addressViewModel.zipCode;
-        this.country = this.patientInfo.addressViewModel.country;
-        this.phone = this.patientInfo.primaryContactViewModel.phoneNumber;
-        this.email = this.patientInfo.primaryContactViewModel.email;
+        this.streetAddress = this.patientInfo.addressViewModel?.streetAddress;
+        this.zipCode = this.patientInfo.addressViewModel?.zipCode;
+        this.country = this.patientInfo.addressViewModel?.country;
+        this.phone = this.patientInfo.primaryContactViewModel?.phoneNumber;
+        this.email = this.patientInfo.primaryContactViewModel?.email;
         this.homeType = this.patientInfo.homeMunicipality;
         this.language = this.patientInfo.language;
         this.serviceLanguage = this.patientInfo.serviceLanguage;
         this.citizenship = this.patientInfo.city;
-        this.additionalAddress = this.patientInfo.addressViewModel.addressType;
-        this.showAdditionalAddress = this.patientInfo.addressViewModel.addressType ? true : false;
-        this.additionalContact = this.patientInfo.primaryContactViewModel.relation;
-        this.showAdditionalContact = this.patientInfo.primaryContactViewModel.relation ? true : false;
-        this.additionalContactPerson = this.patientInfo.primaryContactViewModel.contactName;
-        this.showAdditionalContactPerson = this.patientInfo.primaryContactViewModel.contactName ? true : false;
+        this.additionalAddress = this.patientInfo.addressViewModel?.addressType;
+        this.showAdditionalAddress = this.patientInfo.addressViewModel?.addressType ? true : false;
+        this.additionalContact = this.patientInfo.primaryContactViewModel?.relation;
+        this.showAdditionalContact = this.patientInfo.primaryContactViewModel?.relation ? true : false;
+        this.additionalContactPerson = this.patientInfo.primaryContactViewModel?.contactName;
+        this.showAdditionalContactPerson = this.patientInfo.primaryContactViewModel?.contactName ? true : false;
         
         this.isLoading = false;
       },
