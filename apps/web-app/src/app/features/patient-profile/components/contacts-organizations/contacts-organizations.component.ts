@@ -6,6 +6,7 @@ import { AppInputComponent } from '../../../../shared/components/app-input/app-i
 import { PatientService } from '../../../../services/patient/patient.service';
 import { NotificationService } from '@shared/services/notification.service';
 import { ActivatedRoute } from '@angular/router';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-contacts-organizations',
@@ -39,15 +40,15 @@ export class ContactsOrganizationsComponent {
     zipCode: '',
     city: '',
     phoneNumber: '',
-    disclosure: true,
+    disclosureOfInformation: false,
     payer: false
   };
 
   showAddOrganizationModal = false;
   newOrganization = {
-    name: '',
+    organizationName: '',
     address: '',
-    phone: '',
+    phoneNumber: '',
     email: ''
   };
 
@@ -59,15 +60,15 @@ export class ContactsOrganizationsComponent {
   streetAddressPattern = /.+/;
   zipCodePattern = /^[0-9]{5}$/;
   cityPattern = /.+/;
+  personalIdNumberPattern = /^[0-9]{6}[-+A][0-9]{3}[A-Z0-9]$/;
+  personalIdNumberErrorMessage = '';
+  emailErrorMessage = '';
 
   // Validation patterns for organization
   orgNamePattern = /.+/;
   orgAddressPattern = /.+/;
   orgPhonePattern = /^\+?[0-9]{7,15}$/;
   orgEmailPattern = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
-  personalIdNumberPattern = /^[0-9]{6}[-+A][0-9]{3}[A-Z0-9]$/;
-  personalIdNumberErrorMessage = '';
-  emailErrorMessage = '';
 
   // Show error state for each field
   showError = {
@@ -83,11 +84,13 @@ export class ContactsOrganizationsComponent {
 
   // Show error state for organization fields
   orgShowError = {
-    name: false,
+    organizationName: false,
     address: false,
-    phone: false,
+    phoneNumber: false,
     email: false
   };
+
+  editIndex: number | null = null;
 
   ngOnInit(): void {
     this.patientService.getPatientContacts(this.patient.id).subscribe({
@@ -98,6 +101,17 @@ export class ContactsOrganizationsComponent {
       error: (error) => {
         console.error('Error loading contact persons information:', error);
         this.error = 'Failed to load contact persons information. Please try again later.';
+      }
+    });
+
+    this.patientService.getPatientOrganizations(this.patient.id).subscribe({
+      next: (data) => {
+        console.log("organization-data", data);
+        this.organizations = data;
+      },
+      error: (error) => {
+        console.error('Error loading Organizations information:', error);
+        this.error = 'Failed to load Organizations information. Please try again later.';
       }
     });
   }
@@ -114,7 +128,7 @@ export class ContactsOrganizationsComponent {
       zipCode: '',
       city: '',
       phoneNumber: '',
-      disclosure: true,
+      disclosureOfInformation: true,
       payer: false
     };
     this.showError = {
@@ -131,26 +145,28 @@ export class ContactsOrganizationsComponent {
 
   closeAddModal() {
     this.showAddModal = false;
+    this.editIndex = null;
   }
 
   openAddOrganizationModal() {
     this.showAddOrganizationModal = true;
     this.newOrganization = {
-      name: '',
+      organizationName: '',
       address: '',
-      phone: '',
+      phoneNumber: '',
       email: ''
     };
     this.orgShowError = {
-      name: false,
+      organizationName: false,
       address: false,
-      phone: false,
+      phoneNumber: false,
       email: false
     };
   }
 
   closeAddOrganizationModal() {
     this.showAddOrganizationModal = false;
+    this.editIndex = null;
   }
 
   saveNewContact() {
@@ -214,57 +230,87 @@ export class ContactsOrganizationsComponent {
       city: this.newContact['city'],
       phoneNumber: this.newContact['phoneNumber'],
       email: this.newContact['email'],
-      disclosureOfInformation: this.newContact['disclosure'],
+      disclosureOfInformation: this.newContact['disclosureOfInformation'],
       isPayer: this.newContact['payer']
     }
-    this.patientService.savePatientContacts(contactInfo).subscribe({
-      next: (data) => {
-        this.notificationService.showSuccess('Contact information updated successfully!');
-        this.contactPersons.push(data.data);
-      },
-      error: (error) => {
-        console.error('Error loading contact persons information:', error);
-        this.error = 'Failed to load contact persons information. Please try again later.';
-      }
-    });
+    if (this.editIndex !== null && this.editIndex > -1) {
+      this.contactPersons[this.editIndex] = { ...this.contactPersons[this.editIndex], ...contactInfo };
+      this.editIndex = null;
+    } else {
+      this.contactPersons.push(contactInfo);
+    }
     this.closeAddModal();
   }
 
   saveNewOrganization() {
     // Validate fields
-    const validName = this.orgNamePattern.test(this.newOrganization.name || '');
+    const validName = this.orgNamePattern.test(this.newOrganization.organizationName || '');
     const validAddress = this.orgAddressPattern.test(this.newOrganization.address || '');
-    const validPhone = this.orgPhonePattern.test(this.newOrganization.phone || '');
+    const validPhone = this.orgPhonePattern.test(this.newOrganization.phoneNumber || '');
     const validEmail = this.orgEmailPattern.test(this.newOrganization.email || '');
-    this.orgShowError.name = !validName;
+    this.orgShowError.organizationName = !validName;
     this.orgShowError.address = !validAddress;
-    this.orgShowError.phone = !validPhone;
+    this.orgShowError.phoneNumber = !validPhone;
     this.orgShowError.email = !validEmail;
     if (!validName || !validAddress || !validPhone || !validEmail) {
       return;
     }
-    // Add new organization to the organizations array
-    this.organizations.push({
-      name: this.newOrganization.name,
+    const orgInfo = {
+      patientId: this.patient.id,
+      organizationName: this.newOrganization.organizationName,
       address: this.newOrganization.address,
-      phone: this.newOrganization.phone,
+      phoneNumber: this.newOrganization.phoneNumber,
       email: this.newOrganization.email
-    });
+    };
+    if (this.editIndex !== null && this.editIndex > -1) {
+      this.organizations[this.editIndex] = { ...this.organizations[this.editIndex], ...orgInfo };
+      this.editIndex = null;
+    } else {
+      this.organizations.push(orgInfo);
+    }
     this.closeAddOrganizationModal();
   }
 
   removeContactPerson(id: string): void {
-    this.patientService.deletePatientContacts(id).subscribe({
-      next: (data) => {
-        this.notificationService.showSuccess('Contact information deleted successfully!');
-        this.contactPersons = this.contactPersons.filter(person => person.id !== id);
+    this.contactPersons = this.contactPersons.filter(person => person.id !== id);
+  }
+
+  editContactPerson(person: any): void {
+    this.showAddModal = true;
+    this.editIndex = this.contactPersons.findIndex(p => p === person);
+    this.newContact = {
+      personalIdNumber: person.personalIdNumber || '',
+      fullName: person.fullName || '',
+      email: person.email || '',
+      relationship: person.relationship || '',
+      isPrimary: person.isPrimaryContact || false,
+      streetAddress: person.streetAddress || '',
+      zipCode: person.zipCode || '',
+      city: person.city || '',
+      phoneNumber: person.phoneNumber || '',
+      disclosureOfInformation: person.disclosureOfInformation ?? true,
+      payer: person.isPayer || false
+    };
+  }
+
+  editContactOrganization(org: any): void {
+    this.showAddOrganizationModal = true;
+    this.editIndex = this.organizations.findIndex(o => o === org);
+    this.newOrganization = { ...org };
+  }
+
+  saveContactsOrganizations() {
+    forkJoin([
+      this.patientService.savePatientContacts(this.contactPersons),
+      this.patientService.savePatientOrganizations(this.organizations)
+    ]).subscribe({
+      next: ([contactResult, organizationResult]) => {
+        this.notificationService.showSuccess('Contacts and organizations saved successfully');
       },
       error: (error) => {
-        console.error('Error deleting contact persons information:', error);
-        this.error = 'Failed to delete contact persons information. Please try again later.';
+        console.error('Error saving contacts or organizations:', error);
+        this.error = 'Failed to save contacts or organizations. Please try again later.';
       }
     });
   }
-
-
 } 

@@ -202,19 +202,23 @@ export class PatientService {
     return this.http.put<ApiResponse<any>>(url, patientInfo);
   }
 
-  savePatientContacts(contactInfo: any): Observable<ApiResponse<any>> {
-    const url = `${this.apiUrl}/person`;
-    return this.http.post<ApiResponse<any>>(url, contactInfo);
-  }
-
   getPatientContacts(patientId: string): Observable<any> {
     return this.http.get<ApiResponse<any>>(`${this.apiUrl}/persons/${patientId}`).pipe(
       map(response => response.data)
     );
   }
 
-  deletePatientContacts(id: string): Observable<ApiResponse<any>> {
-    const url = `${this.apiUrl}/person/${id}`;
-    return this.http.delete<ApiResponse<any>>(url);
+  getPatientOrganizations(patientId: string): Observable<any> {
+    return this.http.get<ApiResponse<any>>(`${this.apiUrl}/organizations/${patientId}`).pipe(
+      map(response => response.data)
+    );
+  }
+
+  savePatientContacts(contacts: any): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/person`, contacts);
+  }
+
+  savePatientOrganizations(organizations: any): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/organization`, organizations);
   }
 } 
