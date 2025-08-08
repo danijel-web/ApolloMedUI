@@ -90,7 +90,7 @@
               <app-client-groups />
             </div>
             <div *ngSwitchCase="6">
-              <app-prohibitions />
+              <app-prohibitions [patient]="patient" />
             </div>
             <div *ngSwitchCase="7">
               <app-prescription-related-restrictions />
