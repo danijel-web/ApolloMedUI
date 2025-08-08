@@ -2,7 +2,7 @@
   <div>
     <p class="text-[20px] font-medium">Living will</p>
     <div class="mt-4 max-w-[600px]">
-      <app-input [(value)]="livingWill"
+      <app-input [(value)]="livingWillText"
         placeholder="The patient does not have a living will. Record it here."></app-input>
     </div>
   </div>
@@ -28,7 +28,7 @@
   <div class="mt-12">
     <div class="w-full h-[1px] bg-gray-200 my-4"></div>
     <div class="flex justify-start gap-4">
-      <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button">
+      <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button" (click)="save()">
         Save
       </button>
       <button class="px-6 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400 transition" type="button">

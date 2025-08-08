@@ -251,4 +251,12 @@ export class PatientService {
   savePatientEmailConsents(emailConsents: any): Observable<ApiResponse<any>> {
     return this.http.post<ApiResponse<any>>(`${this.apiUrl}/sms-email-consent`, emailConsents);
   }
-} 
+
+  savePatientExpressionsOfWill(expressionsOfWill: any): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${this.apiUrl}`, expressionsOfWill);
+  }
+
+  getPatientExpressionsOfWill(patientId: string): Observable<ApiResponse<any>> {
+    return this.http.get<ApiResponse<any>>(`${this.apiUrl}/expressions/${patientId}`);
+  }
+}
