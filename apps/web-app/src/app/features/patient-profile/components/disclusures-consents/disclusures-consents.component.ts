@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { PatientService } from '../../../../services/patient/patient.service';
 import { NotificationService } from '@shared/services/notification.service';
 import { forkJoin } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-disclusures-consents',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslateModule],
   templateUrl: './disclusures-consents.component.html',
   styleUrls: ['./disclusures-consents.component.css']
 })

@@ -5,10 +5,11 @@ import { AppInputComponent } from '../../../../shared/components/app-input/app-i
 import { AppSelectComponent } from '../../../patient-review/components/app-select/app-select.component';
 import { MatIconModule } from '@angular/material/icon';
 import { dummyClientGroups, ClientGroup } from '../../../../utils/dummy';
+import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'app-client-groups',
   standalone: true,
-  imports: [CommonModule, FormsModule, AppInputComponent, AppSelectComponent, MatIconModule],
+  imports: [CommonModule, FormsModule, AppInputComponent, AppSelectComponent, MatIconModule, TranslateModule],
   templateUrl: './client-groups.component.html',
   styleUrls: ['./client-groups.component.css']
 })

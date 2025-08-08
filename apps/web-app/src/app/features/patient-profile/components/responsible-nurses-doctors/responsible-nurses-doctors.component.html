@@ -1,13 +1,12 @@
 <div class=" w-full h-full">
   <div class=" flex flex-col gap-y-2">
-    <p class="text-[20px] font-medium">Responsible doctors and nurses</p>
-    <p class="text-gray-800 text-sm font-medium">No responsible doctor or nurse has been assigned to the patient.
-    </p>
+    <p class="text-[20px] font-medium">{{ 'RESPONSIBLE_DOCTOR_AND_NURSES' | translate }}</p>
+    <p class="text-gray-800 text-sm font-medium">{{ 'NO_RESPONSIBLE_DOCTOR_OR_NURSE_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS' | translate }}</p>
     <div
       class="inline-flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-white bg-[#00447F] transition px-2 py-1 rounded-sm w-fit"
       (click)="openAddModal()">
       <mat-icon class="text-base !text-[12px] !w-3 !h-3">add</mat-icon>
-      Add
+      {{ 'ADD' | translate }}
     </div>
 
     <!-- Table of responsible nurses and doctors -->
@@ -17,20 +16,19 @@
         <table class="min-w-full bg-white border border-gray-300 shadow-sm hidden xl:table">
           <thead>
             <tr class="bg-[#E2E5E9] text-[#111320] text-xs font-semibold">
-              <th class="px-4 py-2 text-left">Avatar</th>
-              <th class="px-4 py-2 text-left">Name</th>
-              <th class="px-4 py-2 text-left">Role</th>
-              <th class="px-4 py-2 text-left">Phone</th>
-              <th class="px-4 py-2 text-left">Email</th>
+              <th class="px-4 py-2 text-left"></th>
+              <th class="px-4 py-2 text-left">{{ 'NAME' | translate }}</th>
+              <th class="px-4 py-2 text-left">{{ 'ROLE' | translate }}</th>
+              <th class="px-4 py-2 text-left">{{ 'PHONE' | translate }}</th>
+              <th class="px-4 py-2 text-left">{{ 'EMAIL' | translate }}</th>
               <th class="px-2 py-2"></th>
             </tr>
           </thead>
           <tbody>
             <tr *ngFor="let person of responsibleList; let i = index" class="border-t border-gray-200 text-sm">
               <td class="px-4 py-2">
-                <img *ngIf="person.avatar" [src]="person.avatar" alt="avatar" class="w-10 h-10 rounded-md object-cover" />
-                <div *ngIf="!person.avatar" class="w-10 h-10 rounded-md bg-gray-200 flex items-center justify-center text-gray-400">
-                  <mat-icon>person</mat-icon>
+                <div class="bg-[#d9dde2] rounded-[6px]">
+                  <mat-icon class="!text-[#6f777e]" style="font-size: 2.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
                 </div>
               </td>
               <td class="px-4 py-2">{{ person.name }}</td>
@@ -53,9 +51,8 @@
       <div class="flex flex-col gap-4 xl:hidden mt-4">
         <div *ngFor="let person of responsibleList; let i = index" class="bg-white border border-gray-300 rounded-lg shadow-sm p-4 flex flex-col gap-2">
           <div class="flex items-center gap-3 mb-2">
-            <img *ngIf="person.avatar" [src]="person.avatar" alt="avatar" class="w-10 h-10 rounded-md object-cover" />
-            <div *ngIf="!person.avatar" class="w-10 h-10 rounded-md bg-gray-200 flex items-center justify-center text-gray-400">
-              <mat-icon>person</mat-icon>
+            <div class="bg-[#d9dde2] rounded-[6px]">
+              <mat-icon class="!text-[#6f777e]" style="font-size: 2.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
             </div>
             <div>
               <div class="font-medium text-base">{{ person.name }}</div>
@@ -65,8 +62,8 @@
               <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
             </button>
           </div>
-          <div class="text-sm"><span class="font-semibold">Phone:</span> {{ person.phone }}</div>
-          <div class="text-sm"><span class="font-semibold">Email:</span> {{ person.email }}</div>
+          <div class="text-sm"><span class="font-semibold">{{ 'PHONE' | translate }}:</span> {{ person.phone }}</div>
+          <div class="text-sm"><span class="font-semibold">{{ 'EMAIL' | translate }}:</span> {{ person.email }}</div>
         </div>
       </div>
     </div>
@@ -75,10 +72,10 @@
     <div class="w-full h-[1px] bg-gray-200 my-4"></div>
     <div class="flex justify-start gap-4">
       <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button">
-        Save
+        {{ 'SAVE' | translate }}
       </button>
       <button class="px-6 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400 transition" type="button">
-        Close
+        {{ 'CLOSE' | translate }}
       </button>
     </div>
   </div>
@@ -89,7 +86,7 @@
       <button class="absolute top-2 right-2 text-gray-400 hover:text-gray-600" (click)="closeAddModal()">
         <mat-icon>close</mat-icon>
       </button>
-      <h2 class="text-lg font-semibold mb-4">Add Responsible Doctor/Nurse</h2>
+      <h2 class="text-lg font-semibold mb-4">{{ 'ADD_RESPONSIBLE_DOCTOR/NURSES' | translate }}</h2>
       <form (ngSubmit)="saveNewResponsible()" autocomplete="off">
         <div class="mb-3 flex flex-col items-center justify-center">
           <app-image-picker
@@ -102,9 +99,9 @@
           <span *ngIf="!validation.avatar" class="text-red-500 text-xs mt-2 text-center w-full">Avatar image is required</span>
         </div>
         <div class="mb-3">
-          <label class="block text-sm mb-1">Name</label>
+          <label class="block text-sm mb-1">{{ 'NAME' | translate }}</label>
           <app-input
-            placeholder="Enter name"
+            placeholder="{{'ENTER_FULL_NAME' | translate}}"
             name="resName"
             [value]="newResponsible.name"
             (valueChange)="newResponsible.name = $event"
@@ -114,19 +111,19 @@
           ></app-input>
         </div>
         <div class="mb-3">
-          <label class="block text-sm mb-1">Role</label>
+          <label class="block text-sm mb-1">{{ 'ROLE' | translate }}</label>
           <app-select
             [options]="['Doctor', 'Nurse']"
-            [placeholder]="'Select role'"
+            [placeholder]=" 'SELECT_ROLE' | translate"
             [value]="newResponsible.role"
             (valueChange)="newResponsible.role = $event"
             name="resRole"
           ></app-select>
         </div>
         <div class="mb-3">
-          <label class="block text-sm mb-1">Phone</label>
+          <label class="block text-sm mb-1">{{ 'PHONE' | translate }}</label>
           <app-input
-            placeholder="Enter phone"
+            placeholder="{{'ENTER_PHONE_NUMBER' | translate}}"
             name="resPhone"
             [value]="newResponsible.phone"
             (valueChange)="newResponsible.phone = $event"
@@ -136,9 +133,9 @@
           ></app-input>
         </div>
         <div class="mb-3">
-          <label class="block text-sm mb-1">Email</label>
+          <label class="block text-sm mb-1">{{ 'EMAIL' | translate }}</label>
           <app-input
-            placeholder="Enter email"
+            placeholder="{{'ENTER_EMAIL' | translate}}"
             name="resEmail"
             [value]="newResponsible.email"
             (valueChange)="newResponsible.email = $event"
@@ -149,8 +146,8 @@
           ></app-input>
         </div>
         <div class="flex justify-end gap-2 mt-4">
-          <button type="button" class="px-4 py-2 bg-gray-300 rounded" (click)="closeAddModal()">Cancel</button>
-          <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded" [disabled]="!validation.name || !validation.phone || !validation.email || !validation.avatar">Save</button>
+          <button type="button" class="px-4 py-2 bg-gray-300 rounded" (click)="closeAddModal()">{{ 'CANCEL' | translate }}</button>
+          <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded" [disabled]="!validation.name || !validation.phone || !validation.email || !validation.avatar">{{ 'SAVE' | translate }}</button>
         </div>
       </form>
     </div>

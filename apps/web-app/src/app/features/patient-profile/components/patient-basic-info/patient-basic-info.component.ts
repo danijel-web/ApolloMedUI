@@ -7,11 +7,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PatientService } from "../../../../services/patient/patient.service";
 import { NotificationService } from '@shared/services/notification.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-patient-basic-info',
   standalone: true,
-  imports: [CommonModule, FormsModule, AppInputComponent, AppSelectComponent, MatIconModule],
+  imports: [CommonModule, FormsModule, AppInputComponent, AppSelectComponent, MatIconModule, TranslateModule],
   templateUrl: './patient-basic-info.component.html',
   styleUrls: ['./patient-basic-info.component.css']
 })

@@ -6,7 +6,6 @@ import { PatientService } from '../../../../services/patient/patient.service';
 import { NotificationService } from '@shared/services/notification.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
-
 @Component({
   selector: 'app-prohibitions',
   standalone: true,

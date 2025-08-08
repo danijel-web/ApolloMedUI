@@ -7,11 +7,12 @@ import { PatientService } from '../../../../services/patient/patient.service';
 import { NotificationService } from '@shared/services/notification.service';
 import { ActivatedRoute } from '@angular/router';
 import { forkJoin } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-contacts-organizations',
   standalone: true,
-  imports: [CommonModule, MatIconModule, FormsModule, AppInputComponent],
+  imports: [CommonModule, MatIconModule, FormsModule, AppInputComponent, TranslateModule],
   templateUrl: './contacts-organizations.component.html',
   styleUrls: ['./contacts-organizations.component.css']
 })

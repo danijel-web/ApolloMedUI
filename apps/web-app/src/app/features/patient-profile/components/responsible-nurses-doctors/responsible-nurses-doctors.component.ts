@@ -5,11 +5,11 @@ import { FormsModule } from '@angular/forms';
 import { AppImagePickerComponent } from '../../../../shared/components/app-image-picker/app-image-picker.component';
 import { AppSelectComponent } from '../../../patient-review/components/app-select/app-select.component';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
-
+import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'app-responsible-nurses-doctors',
   standalone: true,
-  imports: [CommonModule, MatIconModule, FormsModule, AppImagePickerComponent, AppSelectComponent, AppInputComponent],
+  imports: [CommonModule, MatIconModule, FormsModule, AppImagePickerComponent, AppSelectComponent, AppInputComponent, TranslateModule],
   templateUrl: './responsible-nurses-doctors.component.html',
   styleUrls: ['./responsible-nurses-doctors.component.css']
 })

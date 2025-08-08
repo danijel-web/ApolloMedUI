@@ -4,10 +4,11 @@ import { FormsModule } from '@angular/forms';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { PatientService } from '../../../../services/patient/patient.service';
 import { NotificationService } from '@shared/services/notification.service';
+import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'app-expressions-of-will',
   standalone: true,
-  imports: [CommonModule, FormsModule, AppInputComponent],
+  imports: [CommonModule, FormsModule, AppInputComponent, TranslateModule],
   templateUrl: './expressions-of-will.component.html',
   styleUrls: ['./expressions-of-will.component.css']
 })
@@ -27,7 +28,16 @@ export class ExpressionsOfWillComponent {
     this.patientService.getPatientExpressionsOfWill(this.patient.id).subscribe({
       next: (data) => {
         this.livingWillText = data.data?.livingWillText;
-        this.organDonationPreference = data.data?.organDonationPreference == 1 ? "not-expressed" : data.data?.organDonationPreference == 2 ? "not-donate" : "donate";;
+        const pref = data.data?.organDonationPreference;
+        if (pref === 1 || pref === '1') {
+          this.organDonationPreference = 'not-expressed';
+        } else if (pref === 2 || pref === '2') {
+          this.organDonationPreference = 'not-donate';
+        } else if (pref === 3 || pref === '3') {
+          this.organDonationPreference = 'donate';
+        } else {
+          this.organDonationPreference = 'not-expressed'; // fallback/default
+        }
       },
       error: (error) => {
         console.error('Error loading expressions of will information:', error);
