@@ -267,4 +267,13 @@ export class PatientService {
   getPatientProhibitions(patientId: string): Observable<ApiResponse<any>> {
     return this.http.get<ApiResponse<any>>(`${this.apiUrl}/prohibition/${patientId}`);
   }
+
+  savePatientPrescriptionRelatedRestrictions(prescriptionRelatedRestrictions: any): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/prescription-restriction`, prescriptionRelatedRestrictions);
+  }
+
+  getPatientPrescriptionRelatedRestrictions(patientId: string): Observable<ApiResponse<any>> {
+    return this.http.get<ApiResponse<any>>(`${this.apiUrl}/prescription-restriction/${patientId}`);
+  }
+  
 }

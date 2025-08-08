@@ -93,7 +93,7 @@
               <app-prohibitions [patient]="patient" />
             </div>
             <div *ngSwitchCase="7">
-              <app-prescription-related-restrictions />
+              <app-prescription-related-restrictions [patient]="patient" />
             </div>
             <div *ngSwitchCase="8">
               <app-other-info />
