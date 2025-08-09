@@ -1,4 +1,15 @@
-<div class="flex flex-col gap-12">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="w-full text-center">
+    <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
+    <p class="mt-2 text-gray-600">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="w-full text-center text-red-600">
+    {{ error }}
+  </div>
+
+<div *ngIf="!isLoading && !error" class="flex flex-col gap-12">
 	<div class="flex flex-col xl:flex-row gap-8 xl:gap-0 w-full">
 		<div class="flex flex-1 flex-col">
 			<label class="font-medium mb-1">{{ 'HOME_MUNICIPALITY' | translate }}:</label>

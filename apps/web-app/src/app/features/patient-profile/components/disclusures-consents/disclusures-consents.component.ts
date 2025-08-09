@@ -5,11 +5,12 @@ import { PatientService } from '../../../../services/patient/patient.service';
 import { NotificationService } from '@shared/services/notification.service';
 import { forkJoin } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-disclusures-consents',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslateModule],
+  imports: [CommonModule, FormsModule, TranslateModule, MatProgressSpinnerModule],
   templateUrl: './disclusures-consents.component.html',
   styleUrls: ['./disclusures-consents.component.css']
 })
@@ -20,7 +21,7 @@ export class DisclusuresConsentsComponent {
   ) {}
 
   error: string | null = null;
-
+  isLoading: boolean = false;
   @Input() patient: any;
   informedAboutNPDR: boolean = false;
   informedToGuardian: boolean = false;
@@ -36,43 +37,34 @@ export class DisclusuresConsentsComponent {
   reminderConsentDate: string = "2017-09-01 10:00:00";
 
   ngOnInit(): void {
-    this.patientService.getPatientDisclusures(this.patient.id).subscribe({
-      next: (data) => {
-        console.log("disclusures-data", data);
-        this.informedAboutNPDR = data.informedAboutNPDR;
-        this.informedToGuardian = data.informedToGuardian;
-      },
-      error: (error) => {
-        console.error('Error loading disclusures information:', error);
-        this.error = 'Failed to load disclusures information. Please try again later.';
-      }
-    });
+    this.isLoading = true;
+    this.error = null;
 
-    this.patientService.getPatientConsents(this.patient.id).subscribe({
-      next: (data) => {
-        console.log("consents-data", data);
-        this.betweenProviders = data.betweenProviders;
-        this.approvalDate = data.approvalDate;
-        this.approvedBy = data.approvedBy;
-        this.visibilityOfData = data.visibilityOfData;
+    forkJoin({
+      disclusures: this.patientService.getPatientDisclusures(this.patient.id),
+      consents: this.patientService.getPatientConsents(this.patient.id),
+      emailConsents: this.patientService.getPatientEmailConsents(this.patient.id)
+    }).subscribe({
+      next: ({ disclusures, consents, emailConsents }) => {
+        // Disclusures
+        this.informedAboutNPDR = disclusures.informedAboutNPDR;
+        this.informedToGuardian = disclusures.informedToGuardian;
+        // Consents
+        this.betweenProviders = consents.betweenProviders;
+        this.approvalDate = consents.approvalDate;
+        this.approvedBy = consents.approvedBy;
+        this.visibilityOfData = consents.visibilityOfData;
+        // Email Consents
+        this.remindersBySms = emailConsents.remindersBySms;
+        this.healthInfoBySms = emailConsents.healthInfoBySms;
+        this.sendingEmails = emailConsents.sendEmails;
+        this.reminderConsentDate = emailConsents.reminderConsentDate;
+        this.isLoading = false;
       },
       error: (error) => {
-        console.error('Error loading consents information:', error);
-        this.error = 'Failed to load consents information. Please try again later.';
-      }
-    });
-
-    this.patientService.getPatientEmailConsents(this.patient.id).subscribe({
-      next: (data) => {
-        console.log("email-consents-data", data);
-        this.remindersBySms = data.remindersBySms;
-        this.healthInfoBySms = data.healthInfoBySms;
-        this.sendingEmails = data.sendEmails;
-        this.reminderConsentDate = data.reminderConsentDate;
-      },
-      error: (error) => {
-        console.error('Error loading email consents information:', error);
-        this.error = 'Failed to load email consents information. Please try again later.';
+        console.error('Error loading disclosures/consents/email consents:', error);
+        this.error = 'Failed to load disclosures, consents, or email consents. Please try again later.';
+        this.isLoading = false;
       }
     });
   }

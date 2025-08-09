@@ -5,10 +5,12 @@ import { AppInputComponent } from '../../../../shared/components/app-input/app-i
 import { PatientService } from '../../../../services/patient/patient.service';
 import { NotificationService } from '@shared/services/notification.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+
 @Component({
   selector: 'app-expressions-of-will',
   standalone: true,
-  imports: [CommonModule, FormsModule, AppInputComponent, TranslateModule],
+  imports: [CommonModule, FormsModule, AppInputComponent, TranslateModule, MatProgressSpinnerModule],
   templateUrl: './expressions-of-will.component.html',
   styleUrls: ['./expressions-of-will.component.css']
 })
@@ -23,8 +25,12 @@ export class ExpressionsOfWillComponent {
   ) {}
 
   error: string | null = null;
+  isLoading: boolean = false;
 
   ngOnInit(): void {
+    this.isLoading = true;
+    this.error = null;
+
     this.patientService.getPatientExpressionsOfWill(this.patient.id).subscribe({
       next: (data) => {
         this.livingWillText = data.data?.livingWillText;
@@ -38,10 +44,14 @@ export class ExpressionsOfWillComponent {
         } else {
           this.organDonationPreference = 'not-expressed'; // fallback/default
         }
+
+        this.isLoading = false;
+
       },
       error: (error) => {
         console.error('Error loading expressions of will information:', error);
         this.error = 'Failed to load expressions of will information. Please try again later.';
+        this.isLoading = false;
       }
     });
   }

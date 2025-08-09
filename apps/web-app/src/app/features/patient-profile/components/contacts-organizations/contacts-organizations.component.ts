@@ -25,10 +25,12 @@ export class ContactsOrganizationsComponent {
   ) {}
 
   @Input() patient: any;
+  patientId: string;
   contactPersons: any[] = [];
   organizations: any[] = [];
+  
   error: string | null = null;
-  patientId: string;
+  isLoading: boolean = false;
 
   showAddModal = false;
   newContact: Partial<any> = {
@@ -94,25 +96,22 @@ export class ContactsOrganizationsComponent {
   editIndex: number | null = null;
 
   ngOnInit(): void {
-    this.patientService.getPatientContacts(this.patient.id).subscribe({
-      next: (data) => {
-        console.log("contact-data", data);
-        this.contactPersons = data;
-      },
-      error: (error) => {
-        console.error('Error loading contact persons information:', error);
-        this.error = 'Failed to load contact persons information. Please try again later.';
-      }
-    });
+    this.isLoading = true;
+    this.error = null;
 
-    this.patientService.getPatientOrganizations(this.patient.id).subscribe({
-      next: (data) => {
-        console.log("organization-data", data);
-        this.organizations = data;
+    forkJoin({
+      contacts: this.patientService.getPatientContacts(this.patient.id),
+      organizations: this.patientService.getPatientOrganizations(this.patient.id)
+    }).subscribe({
+      next: ({ contacts, organizations }) => {
+        this.contactPersons = contacts;
+        this.organizations = organizations;
+        this.isLoading = false;
       },
       error: (error) => {
-        console.error('Error loading Organizations information:', error);
-        this.error = 'Failed to load Organizations information. Please try again later.';
+        console.error('Error loading contact persons or organizations information:', error);
+        this.error = 'Failed to load contact persons or organizations information. Please try again later.';
+        this.isLoading = false;
       }
     });
   }

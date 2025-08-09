@@ -8,11 +8,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { PatientService } from "../../../../services/patient/patient.service";
 import { NotificationService } from '@shared/services/notification.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-patient-basic-info',
   standalone: true,
-  imports: [CommonModule, FormsModule, AppInputComponent, AppSelectComponent, MatIconModule, TranslateModule],
+  imports: [CommonModule, FormsModule, AppInputComponent, AppSelectComponent, MatIconModule, TranslateModule, MatProgressSpinnerModule],
   templateUrl: './patient-basic-info.component.html',
   styleUrls: ['./patient-basic-info.component.css']
 })
@@ -72,6 +73,9 @@ export class PatientBasicInfoComponent {
   emailPattern = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
 
   ngOnInit(): void {
+    this.isLoading = true;
+    this.error = null;
+
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.patientService.getPatientInfo(this.patient.id).subscribe({
       next: (data) => {
