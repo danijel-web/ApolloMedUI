@@ -195,7 +195,7 @@
             name="fullName"
             placeholder="{{ 'ENTER_FULL_NAME' | translate }}"
             [validationPattern]="namePattern"
-            [errorMessage]="'Full Name is required'"
+            [errorMessage]="'FULL_NAME_IS_REQUIRED' | translate"
             [showError]="showError.fullName"
           ></app-input>
         </div>
@@ -207,7 +207,7 @@
             name="email"
             placeholder="{{ 'ENTER_EMAIL' | translate }}"
             [validationPattern]="emailPattern"
-            [errorMessage]="emailErrorMessage"
+            [errorMessage]="emailErrorMessage | translate"
             [showError]="showError.email"
           ></app-input>
         </div>
@@ -219,7 +219,7 @@
             name="personalIdNumber"
             placeholder="{{ 'ENTER_PERSONAL_ID_NUMBER' | translate }}"
             [validationPattern]="personalIdNumberPattern"
-            [errorMessage]="personalIdNumberErrorMessage"
+            [errorMessage]="personalIdNumberErrorMessage | translate"
             [showError]="showError.personalIdNumber"
           ></app-input>
         </div>
@@ -231,7 +231,7 @@
             name="relationship"
             placeholder="{{ 'ENTER_RELATIONSHIP' | translate }}"
             [validationPattern]="relationshipPattern"
-            [errorMessage]="'Relationship is required'"
+            [errorMessage]="'RELATIONSHIP_IS_REQUIRED' | translate"
             [showError]="showError.relationship"
           ></app-input>
         </div>
@@ -243,7 +243,7 @@
             name="streetAddress"
             placeholder="{{ 'ENTER_STREET_ADDRESS' | translate }}"
             [validationPattern]="streetAddressPattern"
-            [errorMessage]="'Street Address is required'"
+            [errorMessage]="'STREET_ADDRESS_IS_REQUIRED' | translate"
             [showError]="showError.streetAddress"
           ></app-input>
         </div>
@@ -255,7 +255,7 @@
             name="zipCode"
             placeholder="{{ 'ENTER_ZIPCODE' | translate }}"
             [validationPattern]="zipCodePattern"
-            [errorMessage]="'Invalid zip code'"
+            [errorMessage]="zipCodeErrorMessage | translate"
             [showError]="showError.zipCode"
           ></app-input>
         </div>
@@ -267,7 +267,7 @@
             name="city"
             placeholder="{{ 'ENTER_CITY' | translate }}"
             [validationPattern]="cityPattern"
-            [errorMessage]="'Invalid city'"
+            [errorMessage]="'CITY_IS_REQUIRED' | translate"
             [showError]="showError.city"
           ></app-input>
         </div>
@@ -279,7 +279,7 @@
             name="phoneNumber"
             placeholder="{{ 'ENTER_PHONE_NUMBER' | translate }}"
             [validationPattern]="phoneNumberPattern"
-            [errorMessage]="'Invalid phone number'"
+            [errorMessage]="phoneNumberErrorMessage | translate"
             [showError]="showError.phoneNumber"
           ></app-input>
         </div>
@@ -319,7 +319,7 @@
             name="orgName"
             placeholder="{{ 'ENTER_ORGANIZATION_NAME' | translate }}"
             [validationPattern]="orgNamePattern"
-            [errorMessage]="'Organization name is required'"
+            [errorMessage]="'ORGANIZATION_NAME_IS_REQUIRED' | translate"
             [showError]="orgShowError.organizationName"
           ></app-input>
         </div>
@@ -331,7 +331,7 @@
             name="orgAddress"
             placeholder="{{ 'ENTER_ADDRESS' | translate }}"
             [validationPattern]="orgAddressPattern"
-            [errorMessage]="'Address is required'"
+            [errorMessage]="'ADDRESS_IS_REQUIRED' | translate"
             [showError]="orgShowError.address"
           ></app-input>
         </div>
@@ -343,7 +343,7 @@
             name="orgPhone"
             placeholder="{{ 'ENTER_PHONE_NUMBER' | translate }}"
             [validationPattern]="orgPhonePattern"
-            [errorMessage]="'Invalid phone number'"
+            [errorMessage]="phoneNumberErrorMessage | translate"
             [showError]="orgShowError.phoneNumber"
           ></app-input>
         </div>
@@ -355,7 +355,7 @@
             name="orgEmail"
             placeholder="{{ 'ENTER_EMAIL' | translate }}"
             [validationPattern]="orgEmailPattern"
-            [errorMessage]="'Invalid email address'"
+            [errorMessage]="emailErrorMessage | translate"
             [showError]="orgShowError.email"
           ></app-input>
         </div>

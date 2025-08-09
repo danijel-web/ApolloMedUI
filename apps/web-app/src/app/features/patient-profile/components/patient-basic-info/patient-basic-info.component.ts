@@ -72,6 +72,12 @@ export class PatientBasicInfoComponent {
   zipCodePattern = /^[0-9]{5}$/; // Adjust if your zip code format is different
   emailPattern = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
 
+  showError = {
+    zipCode: false
+  };
+
+  zipCodeErrorMessage = '';
+
   ngOnInit(): void {
     this.isLoading = true;
     this.error = null;
@@ -109,6 +115,25 @@ export class PatientBasicInfoComponent {
   }
 
   savePatientInfo() {
+    // ZipCode validation
+    const zipCodeValue = this.zipCode || '';
+    if (!zipCodeValue) {
+      this.showError.zipCode = false;
+      this.zipCodeErrorMessage = 'Zip code is required';
+    } else if (!this.zipCodePattern.test(zipCodeValue)) {
+      this.showError.zipCode = false;
+      this.zipCodeErrorMessage = 'Invalid input';
+    } else {
+      this.showError.zipCode = true;
+      this.zipCodeErrorMessage = '';
+    }
+
+    
+
+    if (!this.showError.zipCode) {
+      return;
+    }
+
     let patientInfo = {
       id: this.patient.id,
       fullName: this.patient.fullName,

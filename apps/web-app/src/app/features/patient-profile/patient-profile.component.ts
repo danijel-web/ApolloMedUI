@@ -66,15 +66,15 @@ export class PatientProfileComponent implements OnInit {
 
   // Tab menu state
   menuItems = [
-    "Patient's basic information",
-    'Contacts and organizations',
-    'Disclusures and consents',
-    'Expressions of will',
-    'Responsible nurses and doctors',
-    'Client groups',
-    'Prohibitions',
-    'Prescription-related restrictions',
-    'Other information'
+    "PATIENT_BASIC_INFORMATION",
+    "CONTACTS_AND_ORGANIZATIONS",
+    "DISCLOSURES_AND_CONSENTS",
+    "EXPRESSIONS_OF_WILL",
+    "RESPONSIBLE_NURSES_AND_DOCTORS",
+    "CLIENT_GROUPS",
+    "PROHIBITIONS",
+    "PRESCRIPTION_RELATED_RESTRICTIONS",
+    "OTHER_INFORMATION"
   ];
   selectedMenuIndex = 0;
 

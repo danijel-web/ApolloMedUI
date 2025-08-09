@@ -827,9 +827,10 @@
     "ACCESS_INFORMATION": "Kulkutiedot",
     "THE_PATIENT_NEEDS_A_COMPANION_FOR_THE_APPOINTMENT": "Potilas tarvitsee saattajan vastaanotolle",
     "THE_PATIENT_USES_A_WHEELCHAIR_OR_REQUIRES_ACCESSIBLE_ACCESS": "Potilas käyttää pyörätuolia tai tarvitsee esteettömän kulun",
-
-
-
+    "CHECK": "Tarkista",
+    "INVALID_INPUT": "Virheellinen syöte",
+    "ZIPCODE_IS_REQUIRED": "Postinumero on pakollinen",
+    "PERSONAL_ID_NUMBER_IS_REQUIRED": "Henkilötunnus on pakollinen",
 
     "ADD_DIAGNOSIS": "Lisää diagnosi",
     "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"

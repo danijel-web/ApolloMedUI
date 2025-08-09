@@ -624,7 +624,7 @@
     "OCTOBER": "October",
     "NOVEMBER": "November",
     "DECEMBER": "December",
-    "PATIENT_BASIC_INFORMATION": "Patient basic information",
+    "PATIENT_BASIC_INFORMATION": "Patient's basic information",
     "PRE_MESSAGE": "Pre-message",
     "PRE_MESSAGE_DESCRIPTION": "Hello doctor, thank you for accepting the appointment. I need help with new symptoms I started experiencing last week.",
     "GENERAL_MEDICINE": "General medicine",
@@ -827,8 +827,10 @@
     "ACCESS_INFORMATION": "Access information",
     "THE_PATIENT_NEEDS_A_COMPANION_FOR_THE_APPOINTMENT": "The patient needs a companion for the appointment",
     "THE_PATIENT_USES_A_WHEELCHAIR_OR_REQUIRES_ACCESSIBLE_ACCESS": "The patient uses a wheelchair or requires accessible access",
-
-
+    "CHECK": "Check",
+    "INVALID_INPUT": "Invalid input",
+    "ZIPCODE_IS_REQUIRED": "Zipcode is required",
+    "PERSONAL_ID_NUMBER_IS_REQUIRED": "Personal Id Number is required",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

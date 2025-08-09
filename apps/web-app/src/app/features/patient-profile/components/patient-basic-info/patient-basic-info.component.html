@@ -28,7 +28,14 @@
 			</div>
 			<div>
 				<label class="block mb-1">{{ 'ZIP_CODE' | translate }}:</label>
-				<app-input [(value)]="zipCode" placeholder="{{ 'ENTER_ZIPCODE' | translate }}" [validationPattern]="zipCodePattern" [errorMessage]="'Invalid zip code'"></app-input>
+				<app-input 
+				[(value)]="zipCode" 
+				(valueChange)="zipCode = $event"
+				placeholder="{{ 'ENTER_ZIPCODE' | translate }}" 
+				[validationPattern]="zipCodePattern" 
+				[errorMessage]="zipCodeErrorMessage"
+				[showError]="showError.zipCode"
+				></app-input>
 			</div>
 			<div>
 				<label class="block mb-1">{{ 'COUNTRY' | translate }}:</label>

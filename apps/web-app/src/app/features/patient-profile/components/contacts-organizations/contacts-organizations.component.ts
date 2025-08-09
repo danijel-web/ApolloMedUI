@@ -8,11 +8,12 @@ import { NotificationService } from '@shared/services/notification.service';
 import { ActivatedRoute } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-contacts-organizations',
   standalone: true,
-  imports: [CommonModule, MatIconModule, FormsModule, AppInputComponent, TranslateModule],
+  imports: [CommonModule, MatIconModule, FormsModule, AppInputComponent, TranslateModule, MatProgressSpinnerModule],
   templateUrl: './contacts-organizations.component.html',
   styleUrls: ['./contacts-organizations.component.css']
 })
@@ -66,6 +67,8 @@ export class ContactsOrganizationsComponent {
   personalIdNumberPattern = /^[0-9]{6}[-+A][0-9]{3}[A-Z0-9]$/;
   personalIdNumberErrorMessage = '';
   emailErrorMessage = '';
+  zipCodeErrorMessage = '';
+  phoneNumberErrorMessage = '';
 
   // Validation patterns for organization
   orgNamePattern = /.+/;
@@ -177,11 +180,11 @@ export class ContactsOrganizationsComponent {
     let validEmail = true;
     if (!emailValue) {
       this.showError.email = true;
-      this.emailErrorMessage = 'Email is required';
+      this.emailErrorMessage = 'EMAIL_IS_REQUIRED';
       validEmail = false;
     } else if (!this.emailPattern.test(emailValue)) {
       this.showError.email = true;
-      this.emailErrorMessage = 'Invalid input';
+      this.emailErrorMessage = 'INVALID_INPUT';
       validEmail = false;
     } else {
       this.showError.email = false;
@@ -193,30 +196,63 @@ export class ContactsOrganizationsComponent {
     let validPersonalIdNumber = true;
     if (!personalIdNumberValue) {
       this.showError.personalIdNumber = true;
-      this.personalIdNumberErrorMessage = 'Value is required';
+      this.personalIdNumberErrorMessage = 'PERSONAL_ID_NUMBER_IS_REQUIRED';
       validPersonalIdNumber = false;
     } else if (!this.personalIdNumberPattern.test(personalIdNumberValue)) {
       this.showError.personalIdNumber = true;
-      this.personalIdNumberErrorMessage = 'Invalid input';
+      this.personalIdNumberErrorMessage = 'INVALID_INPUT';
       validPersonalIdNumber = false;
     } else {
       this.showError.personalIdNumber = false;
       this.personalIdNumberErrorMessage = '';
       validPersonalIdNumber = true;
     }
-    const validZipCode = this.zipCodePattern.test(this.newContact['zipCode'] || '');
+
+   // zipcode validation
+   const zipCodeValue = this.newContact['zipCode'] || '';
+   let validZipCode = true;
+   if (!zipCodeValue) {
+     this.showError.zipCode = true;
+     this.zipCodeErrorMessage = 'ZIPCODE_IS_REQUIRED';
+     validZipCode = false;
+   } else if (!this.zipCodePattern.test(zipCodeValue)) {
+     this.showError.zipCode = true;
+     this.zipCodeErrorMessage = 'INVALID_INPUT';
+     validZipCode = false;
+   } else {
+     this.showError.zipCode = false;
+     this.zipCodeErrorMessage = '';
+     validZipCode = true;
+   }
+
+    // phone number validation
+    const phoneNumberValue = this.newContact['phoneNumber'] || '';
+    let validPhoneNumber = true;
+    if (!phoneNumberValue) {
+      this.showError.phoneNumber = true;
+      this.phoneNumberErrorMessage = 'PHONE_NUMBER_IS_REQUIRED';
+      validPhoneNumber = false;
+    } else if (!this.phoneNumberPattern.test(phoneNumberValue)) {
+      this.showError.phoneNumber = true;
+      this.phoneNumberErrorMessage = 'INVALID_INPUT';
+      validPhoneNumber = false;
+    } else {
+      this.showError.phoneNumber = false;
+      this.phoneNumberErrorMessage = '';
+      validPhoneNumber = true;
+    }
+
     const validCity = this.cityPattern.test(this.newContact['city'] || '');
-    const validPhone = this.phoneNumberPattern.test(this.newContact['phoneNumber'] || '');
     const validRelationship = this.relationshipPattern.test(this.newContact['relationship'] || '');
     const validStreetAddress = this.streetAddressPattern.test(this.newContact['streetAddress'] || '');
     this.showError.fullName = !validFullName;
     this.showError.zipCode = !validZipCode;
     this.showError.city = !validCity;
-    this.showError.phoneNumber = !validPhone;
+    this.showError.phoneNumber = !validPhoneNumber;
     this.showError.relationship = !validRelationship;
     this.showError.streetAddress = !validStreetAddress;
 
-    if (!validFullName || !validPersonalIdNumber || !validRelationship || !validStreetAddress || !validZipCode || !validCity || !validPhone  || !validEmail) {
+    if (!validFullName || !validPersonalIdNumber || !validRelationship || !validStreetAddress || !validZipCode || !validCity || !validPhoneNumber  || !validEmail) {
       return;
     }
     let contactInfo = {
@@ -243,16 +279,47 @@ export class ContactsOrganizationsComponent {
   }
 
   saveNewOrganization() {
+    // Email validation
+    const emailValue = this.newOrganization['email'] || '';
+    let validEmail = true;
+    if (!emailValue) {
+      this.showError.email = true;
+      this.emailErrorMessage = 'EMAIL_IS_REQUIRED';
+      validEmail = false;
+    } else if (!this.emailPattern.test(emailValue)) {
+      this.showError.email = true;
+      this.emailErrorMessage = 'INVALID_INPUT';
+      validEmail = false;
+    } else {
+      this.showError.email = false;
+      this.emailErrorMessage = '';
+      validEmail = true;
+    }
+
+    // phone number validation
+    const phoneNumberValue = this.newOrganization['phoneNumber'] || '';
+    let validPhoneNumber = true;
+        if (!phoneNumberValue) {
+          this.showError.phoneNumber = true;
+          this.phoneNumberErrorMessage = 'PHONE_NUMBER_IS_REQUIRED';
+          validPhoneNumber = false;
+        } else if (!this.phoneNumberPattern.test(phoneNumberValue)) {
+          this.showError.phoneNumber = true;
+          this.phoneNumberErrorMessage = 'INVALID_INPUT';
+          validPhoneNumber = false;
+        } else {
+          this.showError.phoneNumber = false;
+          this.phoneNumberErrorMessage = '';
+          validPhoneNumber = true;
+        }
     // Validate fields
     const validName = this.orgNamePattern.test(this.newOrganization.organizationName || '');
     const validAddress = this.orgAddressPattern.test(this.newOrganization.address || '');
-    const validPhone = this.orgPhonePattern.test(this.newOrganization.phoneNumber || '');
-    const validEmail = this.orgEmailPattern.test(this.newOrganization.email || '');
     this.orgShowError.organizationName = !validName;
     this.orgShowError.address = !validAddress;
-    this.orgShowError.phoneNumber = !validPhone;
+    this.orgShowError.phoneNumber = !validPhoneNumber;
     this.orgShowError.email = !validEmail;
-    if (!validName || !validAddress || !validPhone || !validEmail) {
+    if (!validName || !validAddress || !validPhoneNumber || !validEmail) {
       return;
     }
     const orgInfo = {
