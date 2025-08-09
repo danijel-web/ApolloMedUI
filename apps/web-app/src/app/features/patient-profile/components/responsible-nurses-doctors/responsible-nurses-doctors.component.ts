@@ -1,98 +1,104 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
-import { AppImagePickerComponent } from '../../../../shared/components/app-image-picker/app-image-picker.component';
 import { AppSelectComponent } from '../../../patient-review/components/app-select/app-select.component';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
+import { PatientService } from '../../../../services/patient/patient.service';
+import { NotificationService } from '@shared/services/notification.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 @Component({
   selector: 'app-responsible-nurses-doctors',
   standalone: true,
-  imports: [CommonModule, MatIconModule, FormsModule, AppImagePickerComponent, AppSelectComponent, AppInputComponent, TranslateModule],
+  imports: [CommonModule, MatIconModule, FormsModule, AppSelectComponent, AppInputComponent, TranslateModule, MatProgressSpinnerModule],
   templateUrl: './responsible-nurses-doctors.component.html',
   styleUrls: ['./responsible-nurses-doctors.component.css']
 })
 export class ResponsibleNursesDoctorsComponent {
+  constructor(
+    private patientService: PatientService,
+    private notificationService: NotificationService
+  ) {}
+
   @Input() patient: any;
 
   showAddModal = false;
   newResponsible = {
-    name: '',
+    practitionerName: '',
     role: 'Doctor',
-    phone: '',
-    email: '',
-    avatar: ''
   };
 
-  responsibleList: { name: string; role: string; phone: string; email: string; avatar: string }[] = [];
+  responsibleList: any[] = [];
 
   // Validation patterns
   namePattern = /.+/;
-  phonePattern = /^\+?[0-9]{7,15}$/;
-  emailPattern = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
 
   // Validation state
   validation = {
-    name: true,
-    phone: true,
-    email: true,
-    avatar: true
+    practitionerName: true,
   };
 
   showError = {
-    name: false,
-    phone: false,
-    email: false
+    practitionerName: false,
   };
+
+  ngOnInit(): void {
+    this.isLoading = true;
+    this.error = null;
+
+    this.patientService.getPatientResponsibleNursesDoctors(this.patient.id).subscribe({
+      next: (data) => {
+        console.log("responsible-nurses-doctors-data", data.data);
+        this.responsibleList = data.data;
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Error loading responsible nurses and doctors information:', error);
+        this.error = 'Failed to load responsible nurses and doctors information. Please try again later.';
+        this.isLoading = false;
+      }
+    });
+  }
 
   openAddModal() {
     this.showAddModal = true;
     this.newResponsible = {
-      name: '',
+      practitionerName: '',
       role: 'Doctor',
-      phone: '',
-      email: '',
-      avatar: ''
     };
     this.validation = {
-      name: true,
-      phone: true,
-      email: true,
-      avatar: true
+      practitionerName: true
     };
     this.showError = {
-      name: false,
-      phone: false,
-      email: false
+      practitionerName: false
     };
   }
+
+  error: string | null = null;
+  isLoading: boolean = false;
 
   closeAddModal() {
     this.showAddModal = false;
   }
 
   saveNewResponsible() {
+
     // Validate fields
-    this.validation.name = this.namePattern.test(this.newResponsible.name);
-    this.validation.phone = this.phonePattern.test(this.newResponsible.phone);
-    this.validation.email = this.emailPattern.test(this.newResponsible.email);
-    this.validation.avatar = !!this.newResponsible.avatar;
+    this.validation.practitionerName = this.namePattern.test(this.newResponsible.practitionerName);
 
     // Set showError for each field if invalid
-    this.showError.name = !this.validation.name;
-    this.showError.phone = !this.validation.phone;
-    this.showError.email = !this.validation.email;
+    this.showError.practitionerName = !this.validation.practitionerName;
 
-    if (!this.validation.name || !this.validation.phone || !this.validation.email || !this.validation.avatar) {
+    if (!this.validation.practitionerName) {
       return;
     }
+
     this.responsibleList.push({
-      name: this.newResponsible.name,
+      id: this.patient.id,
+      practitionerName: this.newResponsible.practitionerName,
       role: this.newResponsible.role,
-      phone: this.newResponsible.phone,
-      email: this.newResponsible.email,
-      avatar: this.newResponsible.avatar
+      assignedOn: new Date().toISOString()
     });
     this.closeAddModal();
   }
@@ -101,12 +107,16 @@ export class ResponsibleNursesDoctorsComponent {
     this.responsibleList.splice(index, 1);
   }
 
-  onNewResponsibleImageSelected(file: File) {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      this.newResponsible.avatar = e.target?.result as string;
-      this.validation.avatar = !!this.newResponsible.avatar;
-    };
-    reader.readAsDataURL(file);
+  save() {
+    this.patientService.savePatientResponsibleNursesDoctors(this.responsibleList).subscribe({
+      next: (data) => {
+        console.log("responsible-nurses-doctors-data", data);
+        this.notificationService.showSuccess('Responsible nurses and doctors saved successfully');
+      },
+      error: (error) => {
+        console.error('Error loading expressions of will information:', error);
+        this.error = 'Failed to load expressions of will information. Please try again later.';
+      }
+    });
   }
 } 

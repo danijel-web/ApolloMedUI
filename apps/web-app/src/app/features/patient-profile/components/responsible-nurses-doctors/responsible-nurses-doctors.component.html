@@ -1,7 +1,85 @@
-<div class=" w-full h-full">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="w-full text-center">
+    <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
+    <p class="mt-2 text-gray-600">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="w-full text-center text-red-600">
+    {{ error }}
+  </div>
+
+<div  *ngIf="!isLoading && !error" class=" w-full h-full">
   <div class=" flex flex-col gap-y-2">
     <p class="text-[20px] font-medium">{{ 'RESPONSIBLE_DOCTOR_AND_NURSES' | translate }}</p>
-    <p class="text-gray-800 text-sm font-medium">{{ 'NO_RESPONSIBLE_DOCTOR_OR_NURSE_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS' | translate }}</p>
+
+    <ng-container *ngIf="responsibleList.length === 0; else responsibleListTable">
+      <p class="text-gray-800 text-sm font-medium">{{ 'NO_RESPONSIBLE_DOCTOR_OR_NURSE_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS' | translate }}</p>
+    </ng-container>
+    <ng-template #responsibleListTable>
+      <!-- Table of responsible nurses and doctors -->
+      <div class="overflow-x-auto">
+        <!-- Table for xl and up -->
+        <ng-container *ngIf="responsibleList.length > 0; else noResponsible">
+          <table class="min-w-full bg-white border border-gray-300 shadow-sm hidden xl:table">
+            <thead>
+              <tr class="bg-[#E2E5E9] text-[#111320] text-xs font-semibold">
+                <th class="px-4 py-2 text-left w-[50px]"></th>
+                <th class="px-4 py-2 text-left">{{ 'NAME' | translate }}</th>
+                <th class="px-4 py-2 text-left">{{ 'ROLE' | translate }}</th>
+                <th class="px-2 py-2"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let person of responsibleList; let i = index" class="border-t border-gray-200 text-sm">
+                <td class="px-4 py-2">
+                  <div class="bg-[#d9dde2] rounded-[6px]">
+                    <mat-icon class="!text-[#6f777e]" style="font-size: 2.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
+                  </div>
+                </td>
+                <td class="px-4 py-2">{{ person.practitionerName }}</td>
+                <td class="px-4 py-2">{{ person.role }}</td>
+                <td class="px-2 py-2">
+                  <button class="text-gray-500 hover:text-gray-700 cursor-pointer">
+                    <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
+                  </button>
+                  <button class="text-gray-500 hover:text-gray-700" (click)="removeResponsible(i)">
+                    <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </ng-container>
+        <ng-template #noResponsible>
+          <div class="hidden xl:block text-center text-gray-400 py-8"></div>
+        </ng-template>
+        <!-- Card view for < xl screens -->
+        <div class="flex flex-col gap-4 xl:hidden mt-4">
+          <div *ngFor="let person of responsibleList; let i = index" class="bg-white border border-gray-300 rounded-lg shadow-sm p-4 flex flex-col gap-2">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="bg-[#d9dde2] rounded-[6px]">
+                <mat-icon class="!text-[#6f777e]" style="font-size: 2.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
+              </div>
+              <div>
+                <div class="font-medium text-base">{{ person.practitionerName }}</div>
+                <div class="text-xs text-gray-500">{{ person.role }}</div>
+              </div>
+              
+              <div class="ml-auto flex flex-row gap-2 items-center">
+                <button class="text-gray-500 hover:text-gray-700 cursor-pointer">
+                  <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
+                </button>
+                <button class="ml-auto text-gray-500 hover:text-gray-700" (click)="removeResponsible(i)">
+                  <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+
     <div
       class="inline-flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-white bg-[#00447F] transition px-2 py-1 rounded-sm w-fit"
       (click)="openAddModal()">
@@ -9,69 +87,12 @@
       {{ 'ADD' | translate }}
     </div>
 
-    <!-- Table of responsible nurses and doctors -->
-    <div class="overflow-x-auto">
-      <!-- Table for xl and up -->
-      <ng-container *ngIf="responsibleList.length > 0; else noResponsible">
-        <table class="min-w-full bg-white border border-gray-300 shadow-sm hidden xl:table">
-          <thead>
-            <tr class="bg-[#E2E5E9] text-[#111320] text-xs font-semibold">
-              <th class="px-4 py-2 text-left"></th>
-              <th class="px-4 py-2 text-left">{{ 'NAME' | translate }}</th>
-              <th class="px-4 py-2 text-left">{{ 'ROLE' | translate }}</th>
-              <th class="px-4 py-2 text-left">{{ 'PHONE' | translate }}</th>
-              <th class="px-4 py-2 text-left">{{ 'EMAIL' | translate }}</th>
-              <th class="px-2 py-2"></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let person of responsibleList; let i = index" class="border-t border-gray-200 text-sm">
-              <td class="px-4 py-2">
-                <div class="bg-[#d9dde2] rounded-[6px]">
-                  <mat-icon class="!text-[#6f777e]" style="font-size: 2.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
-                </div>
-              </td>
-              <td class="px-4 py-2">{{ person.name }}</td>
-              <td class="px-4 py-2">{{ person.role }}</td>
-              <td class="px-4 py-2">{{ person.phone }}</td>
-              <td class="px-4 py-2">{{ person.email }}</td>
-              <td class="px-2 py-2">
-                <button class="text-gray-500 hover:text-gray-700" (click)="removeResponsible(i)">
-                  <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </ng-container>
-      <ng-template #noResponsible>
-        <div class="hidden xl:block text-center text-gray-400 py-8"></div>
-      </ng-template>
-      <!-- Card view for < xl screens -->
-      <div class="flex flex-col gap-4 xl:hidden mt-4">
-        <div *ngFor="let person of responsibleList; let i = index" class="bg-white border border-gray-300 rounded-lg shadow-sm p-4 flex flex-col gap-2">
-          <div class="flex items-center gap-3 mb-2">
-            <div class="bg-[#d9dde2] rounded-[6px]">
-              <mat-icon class="!text-[#6f777e]" style="font-size: 2.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
-            </div>
-            <div>
-              <div class="font-medium text-base">{{ person.name }}</div>
-              <div class="text-xs text-gray-500">{{ person.role }}</div>
-            </div>
-            <button class="ml-auto text-gray-500 hover:text-gray-700" (click)="removeResponsible(i)">
-              <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
-            </button>
-          </div>
-          <div class="text-sm"><span class="font-semibold">{{ 'PHONE' | translate }}:</span> {{ person.phone }}</div>
-          <div class="text-sm"><span class="font-semibold">{{ 'EMAIL' | translate }}:</span> {{ person.email }}</div>
-        </div>
-      </div>
-    </div>
+
   </div>
   <div class="w-full mt-12">
     <div class="w-full h-[1px] bg-gray-200 my-4"></div>
     <div class="flex justify-start gap-4">
-      <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button">
+      <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button" (click)="save()">
         {{ 'SAVE' | translate }}
       </button>
       <button class="px-6 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400 transition" type="button">
@@ -88,26 +109,16 @@
       </button>
       <h2 class="text-lg font-semibold mb-4">{{ 'ADD_RESPONSIBLE_DOCTOR/NURSES' | translate }}</h2>
       <form (ngSubmit)="saveNewResponsible()" autocomplete="off">
-        <div class="mb-3 flex flex-col items-center justify-center">
-          <app-image-picker
-            [imageUrl]="newResponsible.avatar"
-            (imageSelected)="onNewResponsibleImageSelected($event)"
-            size="large"
-            shape="rounded"
-            placeholder=""
-          ></app-image-picker>
-          <span *ngIf="!validation.avatar" class="text-red-500 text-xs mt-2 text-center w-full">Avatar image is required</span>
-        </div>
         <div class="mb-3">
           <label class="block text-sm mb-1">{{ 'NAME' | translate }}</label>
           <app-input
             placeholder="{{'ENTER_FULL_NAME' | translate}}"
             name="resName"
-            [value]="newResponsible.name"
-            (valueChange)="newResponsible.name = $event"
+            [value]="newResponsible.practitionerName"
+            (valueChange)="newResponsible.practitionerName = $event"
             [validationPattern]="namePattern"
-            [errorMessage]="'Name is required'"
-            [showError]="showError.name"
+            [errorMessage]="'NAME_IS_REQUIRED' | translate"
+            [showError]="showError.practitionerName"
           ></app-input>
         </div>
         <div class="mb-3">
@@ -120,34 +131,9 @@
             name="resRole"
           ></app-select>
         </div>
-        <div class="mb-3">
-          <label class="block text-sm mb-1">{{ 'PHONE' | translate }}</label>
-          <app-input
-            placeholder="{{'ENTER_PHONE_NUMBER' | translate}}"
-            name="resPhone"
-            [value]="newResponsible.phone"
-            (valueChange)="newResponsible.phone = $event"
-            [validationPattern]="phonePattern"
-            [errorMessage]="'Invalid phone number'"
-            [showError]="showError.phone"
-          ></app-input>
-        </div>
-        <div class="mb-3">
-          <label class="block text-sm mb-1">{{ 'EMAIL' | translate }}</label>
-          <app-input
-            placeholder="{{'ENTER_EMAIL' | translate}}"
-            name="resEmail"
-            [value]="newResponsible.email"
-            (valueChange)="newResponsible.email = $event"
-            type="email"
-            [validationPattern]="emailPattern"
-            [errorMessage]="'Invalid email address'"
-            [showError]="showError.email"
-          ></app-input>
-        </div>
         <div class="flex justify-end gap-2 mt-4">
           <button type="button" class="px-4 py-2 bg-gray-300 rounded" (click)="closeAddModal()">{{ 'CANCEL' | translate }}</button>
-          <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded" [disabled]="!validation.name || !validation.phone || !validation.email || !validation.avatar">{{ 'SAVE' | translate }}</button>
+          <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">{{ 'SAVE' | translate }}</button>
         </div>
       </form>
     </div>

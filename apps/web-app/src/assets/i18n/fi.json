@@ -831,6 +831,7 @@
     "INVALID_INPUT": "Virheellinen syöte",
     "ZIPCODE_IS_REQUIRED": "Postinumero on pakollinen",
     "PERSONAL_ID_NUMBER_IS_REQUIRED": "Henkilötunnus on pakollinen",
+    "NAME_IS_REQUIRED": "Nimi on pakollinen",
 
     "ADD_DIAGNOSIS": "Lisää diagnosi",
     "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"

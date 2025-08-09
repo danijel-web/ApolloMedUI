@@ -47,18 +47,18 @@ export class DisclusuresConsentsComponent {
     }).subscribe({
       next: ({ disclusures, consents, emailConsents }) => {
         // Disclusures
-        this.informedAboutNPDR = disclusures.informedAboutNPDR;
-        this.informedToGuardian = disclusures.informedToGuardian;
+        this.informedAboutNPDR = disclusures?.informedAboutNPDR;
+        this.informedToGuardian = disclusures?.informedToGuardian;
         // Consents
-        this.betweenProviders = consents.betweenProviders;
-        this.approvalDate = consents.approvalDate;
-        this.approvedBy = consents.approvedBy;
-        this.visibilityOfData = consents.visibilityOfData;
+        this.betweenProviders = consents?.betweenProviders;
+        this.approvalDate = consents?.approvalDate;
+        this.approvedBy = consents?.approvedBy;
+        this.visibilityOfData = consents?.visibilityOfData;
         // Email Consents
-        this.remindersBySms = emailConsents.remindersBySms;
-        this.healthInfoBySms = emailConsents.healthInfoBySms;
-        this.sendingEmails = emailConsents.sendEmails;
-        this.reminderConsentDate = emailConsents.reminderConsentDate;
+        this.remindersBySms = emailConsents?.remindersBySms;
+        this.healthInfoBySms = emailConsents?.healthInfoBySms;
+        this.sendingEmails = emailConsents?.sendEmails;
+        this.reminderConsentDate = emailConsents?.reminderConsentDate;
         this.isLoading = false;
       },
       error: (error) => {

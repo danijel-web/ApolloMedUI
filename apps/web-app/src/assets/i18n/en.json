@@ -831,6 +831,7 @@
     "INVALID_INPUT": "Invalid input",
     "ZIPCODE_IS_REQUIRED": "Zipcode is required",
     "PERSONAL_ID_NUMBER_IS_REQUIRED": "Personal Id Number is required",
+    "NAME_IS_REQUIRED": "Name is required",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"
