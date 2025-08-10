@@ -111,7 +111,7 @@
               <label class="block text-sm mb-1">{{ 'CATEGORY' | translate }}</label>
               <app-select
                 [options]="filterOptions"
-                [placeholder]="'Select category'"
+                [placeholder]="'SELECT_CATEGORY' | translate"
                 [value]="newGroup.category"
                 (valueChange)="onCategoryChange($event)"
                 name="category"

@@ -837,6 +837,11 @@
     "ADDED_BY_IS_REQUIRED": "Added By is required",
     "NOTES_ARE_REQUIRED": "Notes are required",
     "RELATED_SERVICES_ARE_REQUIRED": "Related service are required",
+    "HOME_MUNICIPALITY_IS_REQUIRED": "Home municipality is required",
+    "COUNTRY_IS_REQUIRED": "Country is required",
+    "LANGUAGE_IS_REQUIRED": "Language is required",
+    "SERVICE_LANGUAGE_IS_REQUIRED": "Service language is required",
+    "CITIZENSHIP_IS_REQUIRED": "Citizenship is required",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

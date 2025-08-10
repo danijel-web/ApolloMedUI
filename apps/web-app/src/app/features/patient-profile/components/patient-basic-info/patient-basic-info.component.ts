@@ -71,12 +71,23 @@ export class PatientBasicInfoComponent {
   phonePattern = /^\+?[0-9]{7,15}$/;
   zipCodePattern = /^[0-9]{5}$/; // Adjust if your zip code format is different
   emailPattern = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
-
-  showError = {
-    zipCode: false
-  };
+  streetAddressPattern = /.+/;
 
   zipCodeErrorMessage = '';
+  emailErrorMessage = '';
+  phoneErrorMessage = '';
+
+  homeShowError = {
+    zipCode: false,
+    email: false,
+    phone: false,
+    streetAddress: false,
+    homeType: false,
+    country: false,
+    language: false,
+    serviceLanguage: false,
+    citizenship: false
+  };
 
   ngOnInit(): void {
     this.isLoading = true;
@@ -90,13 +101,13 @@ export class PatientBasicInfoComponent {
         
         this.streetAddress = this.patientInfo.addressViewModel?.streetAddress;
         this.zipCode = this.patientInfo.addressViewModel?.zipCode;
-        this.country = this.patientInfo.addressViewModel?.country;
         this.phone = this.patientInfo.primaryContactViewModel?.phoneNumber;
         this.email = this.patientInfo.primaryContactViewModel?.email;
-        this.homeType = this.patientInfo.homeMunicipality;
-        this.language = this.patientInfo.language;
-        this.serviceLanguage = this.patientInfo.serviceLanguage;
-        this.citizenship = this.patientInfo.city;
+        this.homeType = this.patientInfo.homeMunicipality ? this.patientInfo.homeMunicipality : '';
+        this.country = this.patientInfo.addressViewModel?.country ? this.patientInfo.addressViewModel?.country : '';
+        this.language = this.patientInfo.language ? this.patientInfo.language : '';
+        this.serviceLanguage = this.patientInfo.serviceLanguage ? this.patientInfo.serviceLanguage : '';
+        this.citizenship = this.patientInfo.city ? this.patientInfo.city : '';
         this.additionalAddress = this.patientInfo.addressViewModel?.addressType;
         this.showAdditionalAddress = this.patientInfo.addressViewModel?.addressType ? true : false;
         this.additionalContact = this.patientInfo.primaryContactViewModel?.relation;
@@ -115,24 +126,81 @@ export class PatientBasicInfoComponent {
   }
 
   savePatientInfo() {
-    // ZipCode validation
-    const zipCodeValue = this.zipCode || '';
-    if (!zipCodeValue) {
-      this.showError.zipCode = false;
-      this.zipCodeErrorMessage = 'Zip code is required';
-    } else if (!this.zipCodePattern.test(zipCodeValue)) {
-      this.showError.zipCode = false;
-      this.zipCodeErrorMessage = 'Invalid input';
-    } else {
-      this.showError.zipCode = true;
-      this.zipCodeErrorMessage = '';
-    }
+   // zipcode validation
+   const zipCodeValue = this.zipCode || '';
+   let validZipCode = true;
+   if (!zipCodeValue) {
+     this.homeShowError.zipCode = true;
+     this.zipCodeErrorMessage = 'ZIPCODE_IS_REQUIRED';
+     validZipCode = false;
+   } else if (!this.zipCodePattern.test(zipCodeValue)) {
+     this.homeShowError.zipCode = true;
+     this.zipCodeErrorMessage = 'INVALID_INPUT';
+     validZipCode = false;
+   } else {
+     this.homeShowError.zipCode = false;
+     this.zipCodeErrorMessage = '';
+     validZipCode = true;
+   }
 
-    
+   this.homeShowError.zipCode = !validZipCode;
 
-    if (!this.showError.zipCode) {
-      return;
-    }
+   // email validation
+   const emailValue = this.email || '';
+   let validEmail = true;
+   if (!emailValue) {
+     this.homeShowError.email = true;
+     this.emailErrorMessage = 'EMAIL_IS_REQUIRED';
+     validEmail = false;
+   } else if (!this.emailPattern.test(emailValue)) {
+     this.homeShowError.email = true;
+     this.emailErrorMessage = 'INVALID_INPUT';
+     validEmail = false;
+   } else {
+     this.homeShowError.email = false;
+     this.emailErrorMessage = '';
+     validEmail = true;
+   }
+
+   this.homeShowError.email = !validEmail;
+
+   // phone validation
+   const phoneValue = this.phone || '';
+   let validPhone = true;
+   if (!phoneValue) {
+     this.homeShowError.phone = true;
+     this.phoneErrorMessage = 'PHONE_NUMBER_IS_REQUIRED';
+     validPhone = false;
+   } else if (!this.phonePattern.test(phoneValue)) {
+     this.homeShowError.phone = true;
+     this.phoneErrorMessage = 'INVALID_INPUT';
+     validPhone = false;
+   } else {
+     this.homeShowError.phone = false;
+     this.phoneErrorMessage = '';
+     validPhone = true;
+   }
+
+   this.homeShowError.phone = !validPhone;
+
+   const validStreetAddress = this.streetAddressPattern.test(this.streetAddress || '');
+   const validHomeType = this.homeType !== '';
+   const validCountry = this.country !== '';
+   const validLanguage = this.language !== '';
+   const validServiceLanguage = this.serviceLanguage !== '';
+   const validCitizenship = this.citizenship !== '';
+
+   this.homeShowError.streetAddress = !validStreetAddress;
+   this.homeShowError.homeType = !validHomeType;
+   this.homeShowError.country = !validCountry;
+   this.homeShowError.language = !validLanguage;
+   this.homeShowError.serviceLanguage = !validServiceLanguage;
+   this.homeShowError.citizenship = !validCitizenship;
+
+
+   if(!validZipCode || !validEmail || !validPhone || !validStreetAddress || !validHomeType || !validCountry || !validLanguage || !validServiceLanguage || !validCitizenship) {
+    return;
+   }
 
     let patientInfo = {
       id: this.patient.id,
@@ -168,5 +236,40 @@ export class PatientBasicInfoComponent {
         this.notificationService.showError('Failed to update patient information!');
       }
     });
+  }
+
+  onHomeTypeChange(value: string) {
+    this.homeType = value;
+    if (value) {
+      this.homeShowError.homeType = false;
+    }
+  }
+
+  onCountryChange(value: string) {
+    this.country = value;
+    if (value) {
+      this.homeShowError.country = false;
+    }
+  }
+
+  onLanguageChange(value: string) {
+    this.language = value;
+    if (value) {
+      this.homeShowError.language = false;
+    }
+  }
+
+  onServiceLanguageChange(value: string) {
+    this.serviceLanguage = value;
+    if (value) {
+      this.homeShowError.serviceLanguage = false;
+    }
+  }
+
+  onCitizenshipChange(value: string) {
+    this.citizenship = value;
+    if (value) {
+      this.homeShowError.citizenship = false;
+    }
   }
 } 

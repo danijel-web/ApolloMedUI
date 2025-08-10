@@ -837,6 +837,11 @@
     "ADDED_BY_IS_REQUIRED": "Lisätty on pakollinen",
     "NOTES_ARE_REQUIRED": "Merkinnät ovat pakollisia",
     "RELATED_SERVICES_ARE_REQUIRED": "Liittyvät palvelut ovat pakollisia",
+    "HOME_MUNICIPALITY_IS_REQUIRED": "Kotikaupunki on pakollinen",
+    "COUNTRY_IS_REQUIRED": "Maa on pakollinen",
+    "LANGUAGE_IS_REQUIRED": "Kieli on pakollinen",
+    "SERVICE_LANGUAGE_IS_REQUIRED": "Asiointikieli on pakollinen",
+    "CITIZENSHIP_IS_REQUIRED": "Kansalaisuus on pakollinen",
 
     "ADD_DIAGNOSIS": "Lisää diagnosi",
     "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"

@@ -13,7 +13,14 @@
 	<div class="flex flex-col xl:flex-row gap-8 xl:gap-0 w-full">
 		<div class="flex flex-1 flex-col">
 			<label class="font-medium mb-1">{{ 'HOME_MUNICIPALITY' | translate }}:</label>
-			<app-select [options]="homeOptions" [placeholder]="'SELECT_HOME_MUNICIPALITY' | translate " [(value)]="homeType"></app-select>
+			<app-select
+                [options]="homeOptions"
+                [placeholder]="'SELECT_HOME_MUNICIPALITY' | translate "
+                [value]="homeType"
+                (valueChange)="onHomeTypeChange($event)"
+                name="homeType"
+              ></app-select>
+              <span *ngIf="homeShowError.homeType" class="text-red-500 text-xs mt-1">{{ 'HOME_MUNICIPALITY_IS_REQUIRED' | translate }}</span>
 		</div>
 		<div class="flex-1"></div>
 	</div>
@@ -24,22 +31,38 @@
 			<div class="font-semibold mb-2">{{ 'PERMANENT_ADDRESS' | translate }}</div>
 			<div>
 				<label class="block mb-1">{{ 'STREET_ADDRESS' | translate }}:</label>
-				<app-input [(value)]="streetAddress" placeholder="{{ 'ENTER_STREET_AND_ADDRESS' | translate }}"></app-input>
+				<app-input
+					[(value)]="streetAddress"
+					(valueChange)="streetAddress = $event"
+					name="streetAddress"
+					placeholder="{{ 'ENTER_STREET_AND_ADDRESS' | translate }}"
+					[validationPattern]="streetAddressPattern"
+					[errorMessage]="'STREET_ADDRESS_IS_REQUIRED' | translate"
+					[showError]="homeShowError.streetAddress"
+				></app-input>
 			</div>
 			<div>
 				<label class="block mb-1">{{ 'ZIP_CODE' | translate }}:</label>
-				<app-input 
-				[(value)]="zipCode" 
-				(valueChange)="zipCode = $event"
-				placeholder="{{ 'ENTER_ZIPCODE' | translate }}" 
-				[validationPattern]="zipCodePattern" 
-				[errorMessage]="zipCodeErrorMessage"
-				[showError]="showError.zipCode"
+				<app-input
+					[(value)]="zipCode"
+					(valueChange)="zipCode = $event"
+					name="zipCode"
+					placeholder="{{ 'ENTER_ZIPCODE' | translate }}"
+					[validationPattern]="zipCodePattern"
+					[errorMessage]="zipCodeErrorMessage | translate"
+					[showError]="homeShowError.zipCode"
 				></app-input>
 			</div>
 			<div>
 				<label class="block mb-1">{{ 'COUNTRY' | translate }}:</label>
-				<app-select [options]="countryOptions" [placeholder]="'SELECT_COUNTRY' | translate " [(value)]="country"></app-select>
+				<app-select
+					[options]="countryOptions"
+					[placeholder]="'SELECT_COUNTRY' | translate "
+					[value]="country"
+					(valueChange)="onCountryChange($event)"
+					name="country"
+				></app-select>
+				<span *ngIf="homeShowError.country" class="text-red-500 text-xs mt-1">{{ 'COUNTRY_IS_REQUIRED' | translate }}</span>
 				<!-- Add address button and additional address input -->
 				<div class="flex items-center gap-2 mt-2">
 					<div
@@ -73,11 +96,27 @@
 			<div class="font-semibold mb-2">{{ 'CONTACT_INFORMATION' | translate }}</div>
 			<div>
 				<label class="block mb-1">{{ 'PHONE' | translate }}:</label>
-				<app-input [(value)]="phone" placeholder="{{ 'ENTER_PHONE_NUMBER' | translate }}" [validationPattern]="phonePattern" [errorMessage]="'Invalid phone number'"></app-input>
+				<app-input
+					[(value)]="phone"
+					(valueChange)="phone = $event"
+					name="phone"
+					placeholder="{{ 'ENTER_PHONE_NUMBER' | translate }}"
+					[validationPattern]="phonePattern"
+					[errorMessage]="phoneErrorMessage | translate"
+					[showError]="homeShowError.phone"
+				></app-input>
 			</div>
 			<div>
 				<label class="block mb-1">{{ 'E_MAIL' | translate }}:</label>
-				<app-input [(value)]="email" placeholder="{{ 'ENTER_EMAIL_ADDRESS' | translate }}" [validationPattern]="emailPattern" [errorMessage]="'Invalid email address'"></app-input>
+				<app-input
+					[(value)]="email"
+					(valueChange)="email = $event"
+					name="email"
+					placeholder="{{ 'ENTER_EMAIL' | translate }}"
+					[validationPattern]="emailPattern"
+					[errorMessage]="emailErrorMessage | translate"
+					[showError]="homeShowError.email"
+				></app-input>
 				<!-- Add contact information button and additional contact input -->
 				<div class="flex items-center gap-2 mt-2">
 					<div
@@ -116,27 +155,44 @@
 				<div class="font-semibold mb-2">{{ 'LANGUAGE_AND_CITIZENSHIP' | translate }}</div>
 				<div>
 					<label class="block mb-1">{{ 'LANGUAGE' | translate }}:</label>
-					<app-select [options]="languageOptions" [placeholder]="'SELECT_LANGUAGE' | translate " [(value)]="language"></app-select>
+					<app-select
+						[options]="languageOptions"
+						[placeholder]="'SELECT_LANGUAGE' | translate "
+						[value]="language"
+						(valueChange)="onLanguageChange($event)"
+						name="language"
+					></app-select>
+					<span *ngIf="homeShowError.language" class="text-red-500 text-xs mt-1">{{ 'LANGUAGE_IS_REQUIRED' | translate }}</span>
 				</div>
 				<div>
 					<label class="block mb-1">{{ 'SERVICE_LANGUAGE' | translate }}:</label>
-					<app-select [options]="serviceLanguageOptions" [placeholder]="'SELECT_SERVICE_LANGUAGE' | translate "
-						[(value)]="serviceLanguage"></app-select>
+					<app-select
+						[options]="serviceLanguageOptions"
+						[placeholder]="'SELECT_SERVICE_LANGUAGE' | translate "
+						[value]="serviceLanguage"
+						(valueChange)="onServiceLanguageChange($event)"
+						name="serviceLanguage"
+					></app-select>
+					<span *ngIf="homeShowError.serviceLanguage" class="text-red-500 text-xs mt-1">{{ 'SERVICE_LANGUAGE_IS_REQUIRED' | translate }}</span>
 				</div>
 				<div>
 					<label class="block mb-1">{{ 'CITIZENSHIP' | translate }}:</label>
-					<app-select [options]="citizenshipOptions" [placeholder]="'SELECT_CITIZENSHIP' | translate "
-						[(value)]="citizenship"></app-select>
+					<app-select
+						[options]="citizenshipOptions"
+						[placeholder]="'SELECT_CITIZENSHIP' | translate "
+						[value]="citizenship"
+						(valueChange)="onCitizenshipChange($event)"
+						name="citizenship"
+					></app-select>
+					<span *ngIf="homeShowError.citizenship" class="text-red-500 text-xs mt-1">{{ 'CITIZENSHIP_IS_REQUIRED' | translate }}</span>
 				</div>
 				<div>
 					<label class="block mb-1">{{ 'INQUIRIES_ABOUT_THE_RIGHT_TO_TREATMENT' | translate }}:</label>
-					<app-select [options]="rightToTreatmentOptions" [placeholder]="'SELECT_OPTION' | translate "
-						[(value)]="rightToTreatment"></app-select>
+					<app-select [options]="rightToTreatmentOptions" [placeholder]="'SELECT_OPTION' | translate " [(value)]="rightToTreatment"></app-select>
 				</div>
 				<div>
 					<label class="block mb-1">{{ 'INTERPRETING_LANGUAGE' | translate }}:</label>
-					<app-select [options]="interpretingLanguageOptions" [placeholder]="'SELECT_INTERPRETING_LANGUAGE' | translate "
-						[(value)]="interpretingLanguage"></app-select>
+					<app-select [options]="interpretingLanguageOptions" [placeholder]="'SELECT_INTERPRETING_LANGUAGE' | translate " [(value)]="interpretingLanguage"></app-select>
 				</div>
 			</div>
 			<div class="flex-1 flex flex-col gap-4 mt-10">
