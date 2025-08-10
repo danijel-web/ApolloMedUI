@@ -832,6 +832,11 @@
     "ZIPCODE_IS_REQUIRED": "Postinumero on pakollinen",
     "PERSONAL_ID_NUMBER_IS_REQUIRED": "Henkilötunnus on pakollinen",
     "NAME_IS_REQUIRED": "Nimi on pakollinen",
+    "NO_CLIENT_GROUP_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS": "Potilaalle ei ole lisätty asiakasryhmiä",
+    "ENDING_DATE_IS_REQUIRED": "Päättyy on pakollinen",
+    "ADDED_BY_IS_REQUIRED": "Lisätty on pakollinen",
+    "NOTES_ARE_REQUIRED": "Merkinnät ovat pakollisia",
+    "RELATED_SERVICES_ARE_REQUIRED": "Liittyvät palvelut ovat pakollisia",
 
     "ADD_DIAGNOSIS": "Lisää diagnosi",
     "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"

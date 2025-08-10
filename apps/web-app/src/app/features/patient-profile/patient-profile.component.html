@@ -87,7 +87,7 @@
               <app-responsible-nurses-doctors [patient]="patient" />
             </div>
             <div *ngSwitchCase="5">
-              <app-client-groups />
+              <app-client-groups [patient]="patient" />
             </div>
             <div *ngSwitchCase="6">
               <app-prohibitions [patient]="patient" />

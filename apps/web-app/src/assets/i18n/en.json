@@ -832,6 +832,11 @@
     "ZIPCODE_IS_REQUIRED": "Zipcode is required",
     "PERSONAL_ID_NUMBER_IS_REQUIRED": "Personal Id Number is required",
     "NAME_IS_REQUIRED": "Name is required",
+    "NO_CLIENT_GROUP_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS": "No client group has been assigned to the patients.",
+    "ENDING_DATE_IS_REQUIRED": "Ending date is required",
+    "ADDED_BY_IS_REQUIRED": "Added By is required",
+    "NOTES_ARE_REQUIRED": "Notes are required",
+    "RELATED_SERVICES_ARE_REQUIRED": "Related service are required",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

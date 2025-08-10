@@ -1,4 +1,15 @@
-<div class="w-full h-full">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="w-full text-center">
+    <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
+    <p class="mt-2 text-gray-600">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="w-full text-center text-red-600">
+    {{ error }}
+  </div>
+
+<div *ngIf="!isLoading && !error" class="w-full h-full">
   <div class=" w-full flex flex-row gap-x-6">
     <div class=" flex flex-1 flex-col">
       <div class=" w-full">
@@ -8,70 +19,69 @@
           {{ 'THE_GROUP_MAY_AFFECT_THE_ORGANIZATION_OF_CARE_AND_THE_PATIENT_INFORMATION' | translate }}.
         </p>
       </div>
-      <div class="flex flex-col sm:flex-row gap-y-2 sm:gap-x-6 justify-start mt-6">
-        <div class="w-full sm:w-64">
-          <app-input [(value)]="searchTerm" placeholder="{{ 'SEARCH_CLIENT_GROUP' | translate }}..." suffixIcon="search"></app-input>
-        </div>
-        <div class="w-full sm:w-48">
-          <app-select [options]="filterOptions" [placeholder]=" 'FILTER' | translate " [(value)]="selectedFilter"></app-select>
-        </div>
-      </div>
-      <!-- Client groups table -->
-      <div class="overflow-x-auto mt-6">
-        <!-- Table for lg and up -->
-        <table class="min-w-full bg-white border border-gray-300 shadow-sm hidden lg:table">
-          <thead>
-            <tr class="bg-[#E2E5E9] text-[#111320] text-xs font-semibold">
-              <th class="px-4 py-2 text-left w-16"></th>
-              <th class="px-4 py-2 text-left">{{ 'GROUP_NAME' | translate }}</th>
-              <th class="px-4 py-2 text-left">{{ 'CATEGORY' | translate }}</th>
-              <th class="px-4 py-2 text-left">{{ 'STARTING' | translate }}</th>
-              <th class="px-4 py-2 text-left">{{ 'ENDING' | translate }}</th>
-              <th class="px-4 py-2 text-left">{{ 'STATUS' | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let group of filteredClientGroups" class="border-t border-gray-200 text-sm cursor-pointer hover:bg-blue-50" (click)="selectGroup(group)">
-              <td class="px-4 py-2">
-                <div class="w-3 h-3 rounded-full"
-                  [ngClass]="group.status === 'Active' ? 'bg-[#C8FFBB]' : 'bg-[#D5D5D5]'"
-                ></div>
-              </td>
-              <td class="px-4 py-2 font-medium">{{ group.groupName }}</td>
-              <td class="px-4 py-2">{{ group.category }}</td>
-              <td class="px-4 py-2">{{ group.startingDate }}</td>
-              <td class="px-4 py-2">{{ group.endingDate || '-' }}</td>
-              <td class="px-4 py-2">{{ group.status }}</td>
-            </tr>
-          </tbody>
-        </table>
-        <!-- Card view for < lg screens -->
-        <div class="flex flex-col gap-4 lg:hidden mt-4">
-          <div *ngFor="let group of filteredClientGroups" class="group bg-white border border-gray-300 rounded-lg shadow-sm p-4 flex flex-col gap-2 relative">
-            <div class="flex items-center gap-3 mb-2">
-              <div class="w-3 h-3 rounded-full mr-2" [ngClass]="group.status === 'Active' ? 'bg-[#C8FFBB]' : 'bg-[#D5D5D5]'" ></div>
-              <div class="font-medium text-base">{{ group.groupName }}</div>
-              <div class="ml-auto text-xs px-2 py-1 rounded" [ngClass]="group.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-500'">{{ group.status }}</div>
-            </div>
-            <div class="text-sm"><span class="font-semibold">{{ 'CATEGORY' | translate }}:</span> {{ group.category }}</div>
-            <div class="text-sm"><span class="font-semibold">{{ 'STARTING' | translate }}:</span> {{ group.startingDate }}</div>
-            <div class="text-sm"><span class="font-semibold">{{ 'ENDING' | translate }}:</span> {{ group.endingDate || '-' }}</div>
-            <div class="text-sm"><span class="font-semibold">{{ 'ADDED_BY' | translate }}:</span> {{ group.addedBy }}</div>
-            <div class="text-sm"><span class="font-semibold">{{ 'NOTES' | translate }}:</span> {{ group.notes }}</div>
-            <div class="text-sm"><span class="font-semibold">{{ 'RELATED_SERVICES' | translate }}:</span> {{ group.relatedServices }}</div>
-            <div class="flex justify-between gap-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-0 right-0 bottom-4 px-4">
-              <button class="cursor-pointer inline-flex flex-row items-center gap-x-1 text-[12px] text-white bg-[#00447F] transition px-2 py-1 rounded-sm" (click)="openAddGroupModal(true)">
-                <mat-icon class="text-base !text-[12px] !w-3 !h-3">edit</mat-icon>
-                {{ 'EDIT_GROUP' | translate }}
-              </button>
-              <button class="cursor-pointer inline-flex flex-row items-center gap-x-1 text-[12px] text-[#00447F] bg-[#E2E5E9] transition px-2 py-1 rounded-sm" (click)="removeSelectedGroup()">
-                <mat-icon class="text-base !text-[12px] !w-3 !h-3">delete</mat-icon>
-                {{ 'REMOVE_FROM_GROUP' | translate }}
-              </button>
+
+      <ng-container *ngIf="clientGroups.length === 0; else clientGroupsTable">
+        <p class="text-gray-800 text-sm font-medium mt-10">{{ 'NO_CLIENT_GROUP_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS' | translate }}</p>
+      </ng-container>
+      <ng-template #clientGroupsTable>
+        <!-- Client groups table -->
+        <div class="overflow-x-auto mt-6">
+          <!-- Table for lg and up -->
+          <table class="min-w-full bg-white border border-gray-300 shadow-sm hidden lg:table">
+            <thead>
+              <tr class="bg-[#E2E5E9] text-[#111320] text-xs font-semibold">
+                <th class="px-4 py-2 text-left w-16"></th>
+                <th class="px-4 py-2 text-left">{{ 'GROUP_NAME' | translate }}</th>
+                <th class="px-4 py-2 text-left">{{ 'CATEGORY' | translate }}</th>
+                <th class="px-4 py-2 text-left">{{ 'STARTING' | translate }}</th>
+                <th class="px-4 py-2 text-left">{{ 'ENDING' | translate }}</th>
+                <th class="px-4 py-2 text-left">{{ 'STATUS' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let group of filteredClientGroups" class="border-t border-gray-200 text-sm cursor-pointer hover:bg-blue-50" (click)="selectGroup(group)">
+                <td class="px-4 py-2">
+                  <div class="w-3 h-3 rounded-full"
+                    [ngClass]="group.status === 'Active' ? 'bg-[#C8FFBB]' : 'bg-[#D5D5D5]'"
+                  ></div>
+                </td>
+                <td class="px-4 py-2 font-medium">{{ group.groupName }}</td>
+                <td class="px-4 py-2">{{ group.category }}</td>
+                <td class="px-4 py-2">{{ group.startDate }}</td>
+                <td class="px-4 py-2">{{ group.endDate || '-' }}</td>
+                <td class="px-4 py-2">{{ group.status }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <!-- Card view for < lg screens -->
+          <div class="flex flex-col gap-4 lg:hidden mt-4">
+            <div *ngFor="let group of filteredClientGroups" class="group bg-white border border-gray-300 rounded-lg shadow-sm p-4 flex flex-col gap-2 relative">
+              <div class="flex items-center gap-3 mb-2">
+                <div class="w-3 h-3 rounded-full mr-2" [ngClass]="group.status === 'Active' ? 'bg-[#C8FFBB]' : 'bg-[#D5D5D5]'" ></div>
+                <div class="font-medium text-base">{{ group.groupName }}</div>
+                <div class="ml-auto text-xs px-2 py-1 rounded" [ngClass]="group.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-500'">{{ group.status }}</div>
+              </div>
+              <div class="text-sm"><span class="font-semibold">{{ 'CATEGORY' | translate }}:</span> {{ group.category }}</div>
+              <div class="text-sm"><span class="font-semibold">{{ 'STARTING' | translate }}:</span> {{ group.startDate }}</div>
+              <div class="text-sm"><span class="font-semibold">{{ 'ENDING' | translate }}:</span> {{ group.endDate || '-' }}</div>
+              <div class="text-sm"><span class="font-semibold">{{ 'ADDED_BY' | translate }}:</span> {{ group.addedBy }}</div>
+              <div class="text-sm"><span class="font-semibold">{{ 'NOTES' | translate }}:</span> {{ group.notes }}</div>
+              <div class="text-sm"><span class="font-semibold">{{ 'RELATED_SERVICES' | translate }}:</span> {{ group.relatedServices }}</div>
+              <div class="flex justify-between gap-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-0 right-0 bottom-4 px-4">
+                <button class="cursor-pointer inline-flex flex-row items-center gap-x-1 text-[12px] text-white bg-[#00447F] transition px-2 py-1 rounded-sm" (click)="openAddGroupModal(true)">
+                  <mat-icon class="text-base !text-[12px] !w-3 !h-3">edit</mat-icon>
+                  {{ 'EDIT_GROUP' | translate }}
+                </button>
+                <button class="cursor-pointer inline-flex flex-row items-center gap-x-1 text-[12px] text-[#00447F] bg-[#E2E5E9] transition px-2 py-1 rounded-sm" (click)="removeSelectedGroup()">
+                  <mat-icon class="text-base !text-[12px] !w-3 !h-3">delete</mat-icon>
+                  {{ 'REMOVE_FROM_GROUP' | translate }}
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </ng-template>
+      
       <div
         class="inline-flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-white bg-[#00447F] transition px-2 py-1 rounded-sm w-fit mt-3"
         (click)="openAddGroupModal()">
@@ -93,7 +103,7 @@
                 (valueChange)="newGroup.groupName = $event"
                 name="groupName"
                 placeholder="{{ 'ENTER_GROUP_NAME' | translate }}"
-                [errorMessage]="'Group name is required'"
+                [errorMessage]="'GROUP_NAME_IS_REQUIRED' | translate"
                 [showError]="groupShowError.groupName"
               ></app-input>
             </div>
@@ -106,26 +116,31 @@
                 (valueChange)="onCategoryChange($event)"
                 name="category"
               ></app-select>
-              <span *ngIf="groupShowError.category" class="text-red-500 text-xs mt-1">Category is required</span>
+              <span *ngIf="groupShowError.category" class="text-red-500 text-xs mt-1">{{ 'CATEGORY_IS_REQUIRED' | translate }}</span>
             </div>
             <div class="mb-3">
               <label class="block text-sm mb-1">{{ 'STARTING_DATE' | translate }}</label>
               <app-input
-                [value]="newGroup.startingDate"
-                (valueChange)="newGroup.startingDate = $event"
-                name="startingDate"
+                [(value)]="newGroup['startDate']"
+                (valueChange)="newGroup['startDate'] = $event"
+                name="startDate"
                 placeholder="{{ 'ENTER_STARTING_DATE' | translate }}"
-                [errorMessage]="'Starting date is required'"
-                [showError]="groupShowError.startingDate"
+                [validationPattern]="datePattern"
+                [errorMessage]="startDateErrorMessage | translate"
+                [showError]="groupShowError.startDate"
               ></app-input>
+
             </div>
             <div class="mb-3">
               <label class="block text-sm mb-1">{{ 'ENDING_DATE' | translate }}</label>
               <app-input
-                [value]="newGroup.endingDate"
-                (valueChange)="newGroup.endingDate = $event"
-                name="endingDate"
-                placeholder="{{ 'ENTER_ENDING_DATE' | translate }} ({{ 'OPTIONAL' | translate }})"
+                [(value)]="newGroup['endDate']"
+                (valueChange)="newGroup['endDate'] = $event"
+                name="endDate"
+                placeholder="{{ 'ENTER_ENDING_DATE' | translate }}"
+                [validationPattern]="datePattern"
+                [errorMessage]="endDateErrorMessage | translate"
+                [showError]="groupShowError.endDate"
               ></app-input>
             </div>
             <div class="mb-3">
@@ -144,7 +159,9 @@
                 [value]="newGroup.addedBy"
                 (valueChange)="newGroup.addedBy = $event"
                 name="addedBy"
-                placeholder="{{ 'ENTER_ADDED_BY' | translate }} ({{ 'OPTIONAL' | translate }})"
+                placeholder="{{ 'ENTER_ADDED_BY' | translate }}"
+                [errorMessage]="'ADDED_BY_IS_REQUIRED' | translate"
+                [showError]="groupShowError.addedBy"
               ></app-input>
             </div>
             <div class="mb-3">
@@ -153,7 +170,9 @@
                 [value]="newGroup.notes"
                 (valueChange)="newGroup.notes = $event"
                 name="notes"
-                placeholder="{{ 'ENTER_NOTES' | translate }} ({{ 'OPTIONAL' | translate }})"
+                placeholder="{{ 'ENTER_NOTES' | translate }}"
+                [errorMessage]="'NOTES_ARE_REQUIRED' | translate"
+                [showError]="groupShowError.notes"
               ></app-input>
             </div>
             <div class="mb-3">
@@ -162,12 +181,14 @@
                 [value]="newGroup.relatedServices"
                 (valueChange)="newGroup.relatedServices = $event"
                 name="relatedServices"
-                placeholder="{{ 'ENTER_RELATED_SERVICES' | translate }} ({{ 'OPTIONAL' | translate }})"
+                placeholder="{{ 'ENTER_RELATED_SERVICES' | translate }}"
+                [errorMessage]="'RELATED_SERVICES_ARE_REQUIRED' | translate"
+                [showError]="groupShowError.relatedServices"
               ></app-input>
             </div>
             <div class="flex justify-end gap-2 mt-4">
               <button type="button" class="px-4 py-2 bg-gray-300 rounded" (click)="closeAddGroupModal()">{{ 'CANCEL' | translate }}</button>
-              <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded" [disabled]="groupShowError.groupName || groupShowError.category || groupShowError.startingDate">{{ 'SAVE' | translate }}</button>
+              <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">{{ 'SAVE' | translate }}</button>
             </div>
           </form>
         </div>
@@ -190,7 +211,7 @@
           </div>
           <div class="mb-5 ml-4">
             <div class="text-[#464646] text-[15px] mb-1">{{ 'DATE_ADDED' | translate }}</div>
-            <div class="text-[#464646] text-[18px]">{{ selectedGroup.startingDate }}</div>
+            <div class="text-[#464646] text-[18px]">{{ selectedGroup.startDate }}</div>
           </div>
           <div class="mb-5 ml-4">
             <div class="text-[#464646] text-[15px] mb-1">{{ 'NOTES' | translate }}</div>
@@ -215,7 +236,7 @@
     <div class="w-full h-[1px] bg-gray-200 my-4"></div>
     <div class="flex justify-start gap-4">
 
-      <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button">
+      <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button" (click)="save()">
         {{ 'SAVE' | translate }}
       </button>
       <button class="px-6 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400 transition" type="button">
