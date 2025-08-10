@@ -95,7 +95,8 @@ export class ResponsibleNursesDoctorsComponent {
     }
 
     this.responsibleList.push({
-      id: this.patient.id,
+      partitionerId: "partitionerId",
+      patientId: this.patient.id,
       practitionerName: this.newResponsible.practitionerName,
       role: this.newResponsible.role,
       assignedOn: new Date().toISOString()
