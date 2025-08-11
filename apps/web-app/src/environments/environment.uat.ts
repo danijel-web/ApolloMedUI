@@ -1,18 +1,21 @@
 export const environment = {
   production: true,
-  apiBaseUrl: 'https://apollomed-uat-web-api-gve8gmcqcwewc4em.eastus2-01.azurewebsites.net/api',
+  apiBaseUrl: 'https://api.beta-apollomed.com/api',
   multiTenant: {
     enabled: true,
     strategy: 'subdomain' as const,
-    hostDomains: ['apollomed-uat-webapp-gvb5g4h2ebfzbeet.eastus2-01.azurewebsites.net', 'apollomed-uat-web-admin-eeb2fphzb2f9gfef.eastus2-01.azurewebsites.net'], // Both apps are host domains in dev
+    hostDomains: [
+      'uat.beta-apollomed.com',
+      'admin-uat.beta-apollomed.com'
+    ], // Both apps are host domains in UAT
     appType: 'web-app' as const
   },
   auth: {
-    issuer: 'https://apollomed-uat-idp-bwbsbtfphvcbe3as.eastus2-01.azurewebsites.net',
-    redirectUri: 'https://apollomed-uat-webapp-gvb5g4h2ebfzbeet.eastus2-01.azurewebsites.net/',
+    issuer: 'https://idp.beta-apollomed.com',
+    redirectUri: 'https://uat.beta-apollomed.com/',
     clientId: 'apollo-med-web-client',
     responseType: 'code',
     scope: 'openid profile apollomed_identity apollomed-core-api',
-    allowedUrls: ['https://apollomed-uat-web-api-gve8gmcqcwewc4em.eastus2-01.azurewebsites.net/api']
+    allowedUrls: ['https://api.beta-apollomed.com/api']
   }
 };
