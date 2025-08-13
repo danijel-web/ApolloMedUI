@@ -842,6 +842,7 @@
     "LANGUAGE_IS_REQUIRED": "Language is required",
     "SERVICE_LANGUAGE_IS_REQUIRED": "Service language is required",
     "CITIZENSHIP_IS_REQUIRED": "Citizenship is required",
+    "INPUT_ROLE": "Input role",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

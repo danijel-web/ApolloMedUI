@@ -26,10 +26,12 @@ export class ResponsibleNursesDoctorsComponent {
   showAddModal = false;
   newResponsible = {
     practitionerName: '',
-    role: 'Doctor',
+    role: '',
   };
 
   responsibleList: any[] = [];
+  practitioners: any[] = [];
+  practitionerNames: any[] = [];
 
   // Validation patterns
   namePattern = /.+/;
@@ -47,10 +49,24 @@ export class ResponsibleNursesDoctorsComponent {
     this.isLoading = true;
     this.error = null;
 
+    this.patientService.getPractitioners().subscribe({
+      next: (data) => {
+        console.log("practitioners-data", data.data);
+        this.practitionerNames = data.data.map((item: any) => item.fullName);
+        this.practitioners = data.data;
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Error loading responsible nurses and doctors information:', error);
+        this.error = 'Failed to load responsible nurses and doctors information. Please try again later.';
+        this.isLoading = false;
+      }
+    });
+
     this.patientService.getPatientResponsibleNursesDoctors(this.patient.id).subscribe({
       next: (data) => {
         console.log("responsible-nurses-doctors-data", data.data);
-        this.responsibleList = data.data;
+        this.responsibleList = data.data ? data.data : [];
         this.isLoading = false;
       },
       error: (error) => {
@@ -65,7 +81,7 @@ export class ResponsibleNursesDoctorsComponent {
     this.showAddModal = true;
     this.newResponsible = {
       practitionerName: '',
-      role: 'Doctor',
+      role: '',
     };
     this.validation = {
       practitionerName: true
@@ -83,19 +99,15 @@ export class ResponsibleNursesDoctorsComponent {
   }
 
   saveNewResponsible() {
+   const validPractitionerName = this.newResponsible.practitionerName !== '';
+   this.showError.practitionerName = !validPractitionerName;
 
-    // Validate fields
-    this.validation.practitionerName = this.namePattern.test(this.newResponsible.practitionerName);
-
-    // Set showError for each field if invalid
-    this.showError.practitionerName = !this.validation.practitionerName;
-
-    if (!this.validation.practitionerName) {
+    if (!validPractitionerName) {
       return;
     }
 
     this.responsibleList.push({
-      partitionerId: "partitionerId",
+      practitionerId: this.practitioners.find(p => p.fullName === this.newResponsible.practitionerName)?.practitionerId,
       patientId: this.patient.id,
       practitionerName: this.newResponsible.practitionerName,
       role: this.newResponsible.role,
@@ -119,5 +131,13 @@ export class ResponsibleNursesDoctorsComponent {
         this.error = 'Failed to load expressions of will information. Please try again later.';
       }
     });
+  }
+
+  onPractitionerNameChange(value: string) {
+    this.newResponsible.practitionerName = value;
+    this.newResponsible.role = value.includes('Dr') ? 'Doctor' : 'Nurse';
+    if (value) {
+      this.showError.practitionerName = false;
+    }
   }
 } 

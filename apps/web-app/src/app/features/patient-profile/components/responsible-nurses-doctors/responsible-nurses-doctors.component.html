@@ -111,25 +111,25 @@
       <form (ngSubmit)="saveNewResponsible()" autocomplete="off">
         <div class="mb-3">
           <label class="block text-sm mb-1">{{ 'NAME' | translate }}</label>
-          <app-input
-            placeholder="{{'ENTER_FULL_NAME' | translate}}"
-            name="resName"
+          <app-select
+            [options]="practitionerNames"
+            [placeholder]=" 'ENTER_FULL_NAME' | translate"
             [value]="newResponsible.practitionerName"
-            (valueChange)="newResponsible.practitionerName = $event"
-            [validationPattern]="namePattern"
-            [errorMessage]="'NAME_IS_REQUIRED' | translate"
-            [showError]="showError.practitionerName"
-          ></app-input>
+            (valueChange)="onPractitionerNameChange($event)"
+            name="resName"
+          ></app-select>
+					<span *ngIf="showError.practitionerName" class="text-red-500 text-xs mt-1">{{ 'NAME_IS_REQUIRED' | translate }}</span>
+
         </div>
         <div class="mb-3">
           <label class="block text-sm mb-1">{{ 'ROLE' | translate }}</label>
-          <app-select
-            [options]="['Doctor', 'Nurse']"
-            [placeholder]=" 'SELECT_ROLE' | translate"
-            [value]="newResponsible.role"
+          <app-input
+            [(value)]="newResponsible.role"
             (valueChange)="newResponsible.role = $event"
             name="resRole"
-          ></app-select>
+            placeholder="{{ 'INPUT_ROLE' | translate }}"
+            [disabled]="true"
+          ></app-input>
         </div>
         <div class="flex justify-end gap-2 mt-4">
           <button type="button" class="px-4 py-2 bg-gray-300 rounded" (click)="closeAddModal()">{{ 'CANCEL' | translate }}</button>

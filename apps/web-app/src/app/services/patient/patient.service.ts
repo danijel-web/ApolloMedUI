@@ -215,11 +215,11 @@ export class PatientService {
   }
 
   savePatientContacts(contacts: any): Observable<ApiResponse<any>> {
-    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/person`, contacts);
+    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/persons/bulk`, contacts);
   }
 
   savePatientOrganizations(organizations: any): Observable<ApiResponse<any>> {
-    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/organization`, organizations);
+    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/organizations/bulk`, organizations);
   }
 
   getPatientDisclusures(patientId: string): Observable<any> {
@@ -284,12 +284,16 @@ export class PatientService {
     return this.http.get<ApiResponse<any>>(`${this.apiUrl}/other-info/${patientId}`);
   }
 
+  getPractitioners(): Observable<ApiResponse<any>> {
+    return this.http.get<ApiResponse<any>>(`${environment.apiBaseUrl}/Practitioner/list`);
+  }
+
   savePatientResponsibleNursesDoctors(responsibleNursesDoctors: any): Observable<ApiResponse<any>> {
-    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/clinician`, responsibleNursesDoctors);
+    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/clinicians/bulk`, responsibleNursesDoctors);
   }
 
   getPatientResponsibleNursesDoctors(patientId: string): Observable<ApiResponse<any>> {
-    return this.http.get<ApiResponse<any>>(`${this.apiUrl}/clinician/${patientId}`);
+    return this.http.get<ApiResponse<any>>(`${this.apiUrl}/clinicians/list/${patientId}`);
   }
 
   getPatientClientGroups(patientId: string): Observable<ApiResponse<any>> {
@@ -297,7 +301,7 @@ export class PatientService {
   }
 
   savePatientClientGroups(clientGroups: any): Observable<ApiResponse<any>> {
-    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/client-groups`, clientGroups);
+    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/client-groups/bulk`, clientGroups);
   }
   
 }

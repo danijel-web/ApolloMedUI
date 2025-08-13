@@ -842,7 +842,8 @@
     "LANGUAGE_IS_REQUIRED": "Kieli on pakollinen",
     "SERVICE_LANGUAGE_IS_REQUIRED": "Asiointikieli on pakollinen",
     "CITIZENSHIP_IS_REQUIRED": "Kansalaisuus on pakollinen",
-
+    "INPUT_ROLE": "Syötä asema",
+    
     "ADD_DIAGNOSIS": "Lisää diagnosi",
     "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"
 }
