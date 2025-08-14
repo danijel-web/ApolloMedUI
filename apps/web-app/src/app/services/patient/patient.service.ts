@@ -296,6 +296,10 @@ export class PatientService {
     return this.http.get<ApiResponse<any>>(`${this.apiUrl}/clinicians/list/${patientId}`);
   }
 
+  getClientGroupId(temp: any): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${this.apiUrl}/client-groups/resolve`, temp);
+  }
+
   getPatientClientGroups(patientId: string): Observable<ApiResponse<any>> {
     return this.http.get<ApiResponse<any>>(`${this.apiUrl}/client-groups/${patientId}`);
   }

@@ -203,13 +203,27 @@ export class ClientGroupsComponent {
         this.selectedGroup = this.clientGroups[idx];
       }
     } else {
+      let temp = {
+        groupName: this.newGroup.groupName,
+        category: this.newGroup.category
+      }
 
-      this.clientGroups.push({
-        patientId: this.patient.id,
-        clientGroupId: "clientGroupId",
-        ...this.newGroup,
-
+      this.patientService.getClientGroupId(temp).subscribe({
+        next: (data) => {
+          console.log("client-groups-id", data.data.clientGroupId);
+          this.clientGroups.push({
+            patientId: this.patient.id,
+            clientGroupId: data.data.clientGroupId,
+            ...this.newGroup
+          });
+        },
+        error: (error) => {
+          console.error('Error getting client groups id:', error);
+          this.error = 'Failed to get client groups id. Please try again later.';
+        }
       });
+
+      
     }
     this.closeAddGroupModal();
   }

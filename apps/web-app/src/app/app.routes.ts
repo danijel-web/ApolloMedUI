@@ -60,8 +60,8 @@ export const routes: Routes = [
             {
                 path: 'patient-overview',
                 component: PatientOverviewComponent,
-                // canActivate: [permissionGuard],
-                // data: { permissions: ['PatientRecord.Read'] }
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'doctor-messages',
@@ -96,20 +96,20 @@ export const routes: Routes = [
             {
                 path: 'patient-brief/:patientId',
                 component: PatientBriefComponent,
-                // canActivate: [permissionGuard],
-                // data: { permissions: ['PatientRecord.Read'] }
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'patient-review/:patientId',
                 component: PatientReviewComponent,
-                // canActivate: [permissionGuard],
-                // data: { permissions: ['PatientRecord.Read'] }
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'patient-review/:patientId/:eventId',
                 component: PatientReviewComponent,
-                // canActivate: [permissionGuard],
-                // data: { permissions: ['PatientRecord.Read'] }
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'patient-profile/:patientId',

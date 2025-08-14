@@ -47,8 +47,8 @@
                 </td>
                 <td class="px-4 py-2 font-medium">{{ group.groupName }}</td>
                 <td class="px-4 py-2">{{ group.category }}</td>
-                <td class="px-4 py-2">{{ group.startDate }}</td>
-                <td class="px-4 py-2">{{ group.endDate || '-' }}</td>
+                <td class="px-4 py-2">{{ group.startDate.split('T')[0] }}</td>
+                <td class="px-4 py-2">{{ group.endDate ? (group.endDate.split('T')[0]) : '-' }}</td>
                 <td class="px-4 py-2">{{ group.status }}</td>
               </tr>
             </tbody>
@@ -62,8 +62,8 @@
                 <div class="ml-auto text-xs px-2 py-1 rounded" [ngClass]="group.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-500'">{{ group.status }}</div>
               </div>
               <div class="text-sm"><span class="font-semibold">{{ 'CATEGORY' | translate }}:</span> {{ group.category }}</div>
-              <div class="text-sm"><span class="font-semibold">{{ 'STARTING' | translate }}:</span> {{ group.startDate }}</div>
-              <div class="text-sm"><span class="font-semibold">{{ 'ENDING' | translate }}:</span> {{ group.endDate || '-' }}</div>
+              <div class="text-sm"><span class="font-semibold">{{ 'STARTING' | translate }}:</span> {{ group.startDate.split('T')[0] }}</div>
+              <div class="text-sm"><span class="font-semibold">{{ 'ENDING' | translate }}:</span> {{ group.endDate ? (group.endDate.split('T')[0]) : '-' }}</div>
               <div class="text-sm"><span class="font-semibold">{{ 'ADDED_BY' | translate }}:</span> {{ group.addedBy }}</div>
               <div class="text-sm"><span class="font-semibold">{{ 'NOTES' | translate }}:</span> {{ group.notes }}</div>
               <div class="text-sm"><span class="font-semibold">{{ 'RELATED_SERVICES' | translate }}:</span> {{ group.relatedServices }}</div>
@@ -121,7 +121,7 @@
             <div class="mb-3">
               <label class="block text-sm mb-1">{{ 'STARTING_DATE' | translate }}</label>
               <app-input
-                [(value)]="newGroup['startDate']"
+                [(value)]="newGroup['startDate'].split('T')[0]"
                 (valueChange)="newGroup['startDate'] = $event"
                 name="startDate"
                 placeholder="{{ 'ENTER_STARTING_DATE' | translate }}"
@@ -134,7 +134,7 @@
             <div class="mb-3">
               <label class="block text-sm mb-1">{{ 'ENDING_DATE' | translate }}</label>
               <app-input
-                [(value)]="newGroup['endDate']"
+                [(value)]="newGroup['endDate'].split('T')[0]"
                 (valueChange)="newGroup['endDate'] = $event"
                 name="endDate"
                 placeholder="{{ 'ENTER_ENDING_DATE' | translate }}"
@@ -211,7 +211,7 @@
           </div>
           <div class="mb-5 ml-4">
             <div class="text-[#464646] text-[15px] mb-1">{{ 'DATE_ADDED' | translate }}</div>
-            <div class="text-[#464646] text-[18px]">{{ selectedGroup.startDate }}</div>
+            <div class="text-[#464646] text-[18px]">{{ selectedGroup.startDate.split('T')[0] }}</div>
           </div>
           <div class="mb-5 ml-4">
             <div class="text-[#464646] text-[15px] mb-1">{{ 'NOTES' | translate }}</div>
