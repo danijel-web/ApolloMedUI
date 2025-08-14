@@ -44,7 +44,7 @@
             [value]="patient.risksOfInfection"></app-diagnosis-info>
           <app-diagnosis-info [label]="'HEIGHT' | translate" [value]="patient.height + ' cm'"></app-diagnosis-info>
           <app-diagnosis-info [label]="'WEIGHT' | translate" [value]="patient.weight + ' kg'"></app-diagnosis-info>
-          <app-diagnosis-info [label]="'BMI' | translate" [value]="patient.bmi.toString()"></app-diagnosis-info>
+          <app-diagnosis-info [label]="'BMI' | translate" [value]="patient.bmi?.toString()"></app-diagnosis-info>
         </div>
       </mat-card>
     </div>
@@ -444,7 +444,7 @@
         [value]="patient?.risksOfInfection"></app-diagnosis-info>
       <app-diagnosis-info [label]="'HEIGHT' | translate" [value]="patient?.height + ' cm'"></app-diagnosis-info>
       <app-diagnosis-info [label]="'WEIGHT' | translate" [value]="patient?.weight + ' kg'"></app-diagnosis-info>
-      <app-diagnosis-info [label]="'BMI' | translate" [value]="patient?.bmi.toString()"></app-diagnosis-info>
+      <app-diagnosis-info [label]="'BMI' | translate" [value]="patient?.bmi?.toString()"></app-diagnosis-info>
     </div>
   </div>
 

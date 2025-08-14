@@ -37,7 +37,7 @@ export class CalendarComponent implements OnInit {
   selectedTab: number = 1;
   times: string[] = ['8 AM', '9 AM', '10 AM', '11 AM', '12 PM', '1 PM', '2 PM', '3 PM', '4 PM', '5 PM', '6 PM', '7 PM', '8 PM'];
   weekDays: string[] = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
-  months = ["JANUARY", "FRBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUEST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+  months = ["JANUARY", "FRBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
 
   year: string = new Date().getFullYear() + "";
   month: string;
@@ -74,16 +74,20 @@ export class CalendarComponent implements OnInit {
   loadWorkHistoryByWeek(user: string, year: string, month: string, startDay: string, endDay: string) {
     this.isLoading = true;
     this.error = null;
+    this.selectedEvent = null;
+    this.timeLineShow = false; // Hide the timeline when data is reloaded
 
     this.workHistoryService.loadHistoryByWeek(user, year, month, startDay, endDay).subscribe({
       next: (data) => {
         this.workHistoryByWeek = data;
         this.isLoading = false;
+
       },
       error: (error) => {
         console.error('Error loading work history:', error);
         this.error = 'Failed to load work history data. Please try again later.';
         this.isLoading = false;
+        this.timeLineShow = false;
       }
     });
   }
@@ -120,12 +124,18 @@ export class CalendarComponent implements OnInit {
   }
 
   get clickHistory() {
-    const [hourStr, minStr] = this.selectedEvent.startTime.split(':');
-    const hour = parseInt(hourStr, 10);
-    const min = parseInt(minStr, 10) || 0;
-    this.timeLineHeight = Math.round((hour - 8) * 225 + min / 60 * 225 + 245);
-    this.timeLineShow = true;
-    return this.timeLineHeight;
+    if(this.selectedEvent) {
+      const [hourStr, minStr] = this.selectedEvent.startTime.split(':');
+      const hour = parseInt(hourStr, 10);
+      const min = parseInt(minStr, 10) || 0;
+      this.timeLineHeight = Math.round((hour - 8) * 225 + min / 60 * 225 + 245);
+      this.timeLineShow = true;
+      return this.timeLineHeight;
+    } else {
+      this.timeLineShow = false;
+      return null;
+    }
+    
   }
 
   get responsiveClasses(): string {
@@ -200,6 +210,7 @@ export class CalendarComponent implements OnInit {
     const dd = String(newDate.getDate()).padStart(2, '0');
     const yyyy = newDate.getFullYear();
     this.selectedDate = `${mm}/${dd}/${yyyy}`; // This will trigger your setter or onDateChange logic
+    this.timeLineShow = false;
   }
 
   goNextWeek() {
@@ -210,6 +221,7 @@ export class CalendarComponent implements OnInit {
     const dd = String(newDate.getDate()).padStart(2, '0');
     const yyyy = newDate.getFullYear();
     this.selectedDate = `${mm}/${dd}/${yyyy}`; // This will trigger your setter or onDateChange logic
+    this.timeLineShow = false;
   }
 } 
 

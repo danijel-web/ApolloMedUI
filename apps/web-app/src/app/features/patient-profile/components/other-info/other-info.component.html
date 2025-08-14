@@ -1,49 +1,60 @@
-<div class="w-full h-full">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="w-full text-center">
+    <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
+    <p class="mt-2 text-gray-600">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="w-full text-center text-red-600">
+    {{ error }}
+  </div>
+
+<div *ngIf="!isLoading && !error" class="w-full h-full">
   <div>
-    <p class="text-[20px] font-medium text-[#111320]">Other information</p>
+    <p class="text-[20px] font-medium text-[#111320]">{{ 'OTHER_INFORMATION' | translate }}</p>
     <p class="text-[#414651] text-[18px] font-medium mt-2">
-      Additional information related to the patient that does not belong to other categories.
+      {{ 'ADDITIONAL_INFORMATION_RELATED_TO_THE_PATIENT_THAT_DOES_NOT_BELONG_TO_OTHER_CATEGORIES' | translate }}.
     </p>
   </div>
 
   <div class="mt-10">
-    <p class="text-[16px] text-[#111320] font-semibold mb-3">Notes</p>
+    <p class="text-[16px] text-[#111320] font-semibold mb-3">{{ 'NOTES' | translate }}</p>
     <div class="max-w-[600px]">
-      <app-input [(value)]="addtionalInfo" placeholder="Enter any addtional information..."></app-input>
+      <app-input [(value)]="additionalNotes" placeholder="{{ 'ENTER_ANY_ADDITIONAL_INFORMATION' | translate }}..."></app-input>
     </div>
   </div>
 
   <div class="mt-8">
-    <p class="text-[16px] text-[#111320] font-semibold mb-4">Special arrangements</p>
+    <p class="text-[16px] text-[#111320] font-semibold mb-4">{{ 'SPECIAL_ARRANGEMENTS' | translate }}</p>
     <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651] mb-4">
-      <input type="checkbox" [(ngModel)]="specialArrangements" class="mr-2">
-      The patient requires special arrangements at the appointment.
+      <input type="checkbox" [(ngModel)]="needsSpecialArrangements" class="mr-2">
+      {{ 'THE_PATIENT_REQUIRES_SPECIAL_ARRANGEMENTS_AT_THE_APPOINTMENT' | translate }}.
     </label>
     <div class="mt-4 max-w-[600px]">
-      <app-input [(value)]="specialArrangementsInfo" placeholder="Write details..."></app-input>
+      <app-input [(value)]="specialArrangementsDetails" placeholder="{{ 'WRITE_DETAILS' | translate }}..."></app-input>
     </div>
   </div>
 
   <div class="mt-8">
-    <p class="text-[16px] text-[#111320] font-semibold mb-4">Access information</p>
+    <p class="text-[16px] text-[#111320] font-semibold mb-4">{{ 'ACCESS_INFORMATION' | translate }}</p>
     <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651] mb-3">
-      <input type="checkbox" [(ngModel)]="accessInformation" class="mr-2">
-      The patient needs a companion for the appointment.
+      <input type="checkbox" [(ngModel)]="needsCompanion" class="mr-2">
+      {{ 'THE_PATIENT_NEEDS_A_COMPANION_FOR_THE_APPOINTMENT' | translate }}.
     </label>
     <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
-      <input type="checkbox" [(ngModel)]="patientUsesWheelchair" class="mr-2">
-      The patient uses a wheelchair or requires accessible access.
+      <input type="checkbox" [(ngModel)]="needsWheelchairOrAccessAid" class="mr-2">
+      {{ 'THE_PATIENT_USES_A_WHEELCHAIR_OR_REQUIRES_ACCESSIBLE_ACCESS' | translate }}.
     </label>
   </div>
 
   <div class="mt-12">
     <div class="w-full h-[1px] bg-gray-200 my-4"></div>
     <div class="flex justify-start gap-4">
-      <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button">
-        Save
+      <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button" (click)="save()">
+        {{ 'SAVE' | translate }}
       </button>
       <button class="px-6 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400 transition" type="button">
-        Close
+        {{ 'CLOSE' | translate }}
       </button>
     </div>
   </div>

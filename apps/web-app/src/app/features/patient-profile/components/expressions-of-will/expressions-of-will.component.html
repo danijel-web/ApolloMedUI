@@ -1,26 +1,37 @@
-<div class="w-full h-full">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="w-full text-center">
+    <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
+    <p class="mt-2 text-gray-600">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="w-full text-center text-red-600">
+    {{ error }}
+  </div>
+
+<div *ngIf="!isLoading && !error" class="w-full h-full">
   <div>
-    <p class="text-[20px] font-medium">Living will</p>
+    <p class="text-[20px] font-medium">{{ 'LIVING_WILL' | translate }}</p>
     <div class="mt-4 max-w-[600px]">
-      <app-input [(value)]="livingWill"
-        placeholder="The patient does not have a living will. Record it here."></app-input>
+      <app-input [(value)]="livingWillText"
+        placeholder="{{ 'THE_PATIENT_DOES_NOT_HAVE_A_LIVING_WILL' | translate }}"></app-input>
     </div>
   </div>
   <div class="mt-12">
-    <p class="text-[20px] font-medium">Organ donation will</p>
+    <p class="text-[20px] font-medium">{{ 'ORGAN_DONATION_WILL' | translate }}</p>
     <div class="mt-4 max-w-[600px]">
       <div class="space-y-3">
         <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
           <input type="radio" [(ngModel)]="organDonationPreference" value="not-expressed" class="mr-2">
-          The patient has not expressed their organ donation preference
+          {{ 'THE_PATIENT_HAS_NOT_EXPRESSED_THEIR_ORGAN_DONATION_PREFERENCE' | translate }}
         </label>
         <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
           <input type="radio" [(ngModel)]="organDonationPreference" value="not-donate" class="mr-2">
-          The patient does not wish to donate their organs.
+          {{ 'THE_PATIENT_DOES_NOT_WISH_TO_DONATE_THEIR_ORGANS' | translate }}
         </label>
         <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
           <input type="radio" [(ngModel)]="organDonationPreference" value="donate" class="mr-2">
-          The patient wishes to donate their organs.
+          {{ 'THE_PATIENT_WISHES_TO_DONATE_THEIR_ORGANS' | translate }}
         </label>
       </div>
     </div>
@@ -28,11 +39,11 @@
   <div class="mt-12">
     <div class="w-full h-[1px] bg-gray-200 my-4"></div>
     <div class="flex justify-start gap-4">
-      <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button">
-        Save
+      <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button" (click)="save()">
+        {{ 'SAVE' | translate }}
       </button>
       <button class="px-6 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400 transition" type="button">
-        Close
+        {{ 'CLOSE' | translate }}
       </button>
     </div>
   </div>
