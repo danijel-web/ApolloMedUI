@@ -35,7 +35,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     isPatientIdSet: boolean = false;
     patientInfo: PatientDto | null = null;
     practitionerInfo: PractitionerDto | null = null;
-    isLoading = true;
+    isLoading = false;
     error: string | null = null;
     loading: boolean = false;
 
@@ -45,6 +45,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     patientIdPattern = /^\d{6}-\d{3}[A-Z]$/;
 
     // Form control values
+    fullNameValue = '';
     birthDateValue = '';
     patientIdValue = '';
     eventTypeValue = '';
@@ -65,6 +66,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     appointmentData: any[] = [];
 
     // Validation states
+    isFullNameValid = false;
     isBirthDateValid = false;
     isPatientIdValid = false;
     isEventTypeValid = false;
@@ -79,11 +81,21 @@ export class PatientCreateAppointmentComponent implements OnInit {
     };
 
     // Error messages
+    fullNameError = '';
     birthDateError = '';
     patientIdError = '';
     eventTypeError = '';
     visitReasonError = '';
     visitDateError = '';
+
+    showError = {
+        birthDate: false,
+        patientId: false,
+        eventType: false,
+        visitReason: false,
+        visitDate: false,
+        fullName: false
+    };
 
     constructor(
         private route: ActivatedRoute,
@@ -138,6 +150,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
             next: (data) => {
                 this.patientInfo = data;
                 this.birthDateValue = this.formatDate(data.birthday);
+                this.fullNameValue = data.fullName;
                 this.patientIdValue = data.patientId;
                 this.loadDoctorData();
                 this.loadPreviousAppointments();
@@ -151,6 +164,8 @@ export class PatientCreateAppointmentComponent implements OnInit {
     }
 
     private loadDoctorData() {
+        this.isLoading = true;
+        this.error = '';
         // For now, using doctor ID 1
         const PractitionerId = "FC7D1FB4-671A-4517-B0CF-5EF15FAAE595";
         this.practitionerService.getPractitionerById(PractitionerId).subscribe({
@@ -264,10 +279,14 @@ export class PatientCreateAppointmentComponent implements OnInit {
     // Form event handlers
     onFullNameChange(value: string) {
         // Read-only field, no action needed
+        this.fullNameValue = value;
+        this.validateFullName(value);
     }
 
-    onFullNameValidation(isValid: boolean) {
-        // Read-only field, no validation needed
+    private validateFullName(value: string) {
+        this.isFullNameValid = value.trim().length > 0;
+        this.fullNameError = this.isFullNameValid ? '' : 'FULL_NAME_IS_REQUIRED';
+        this.showError.fullName = !this.isFullNameValid;
     }
 
     onBirthDateChange(value: string) {
@@ -277,8 +296,17 @@ export class PatientCreateAppointmentComponent implements OnInit {
 
     private validateBirthDate(value: string) {
         const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
-        this.isBirthDateValid = dateRegex.test(value) && value.length > 0;
-        this.birthDateError = this.isBirthDateValid ? '' : 'Please enter a valid date in YYYY-MM-DD format';
+        if (!value) {
+            this.isBirthDateValid = false;
+            this.birthDateError = 'BIRTHDATE_IS_REQUIRED';
+        } else if (!dateRegex.test(value)) {
+            this.isBirthDateValid = false;
+            this.birthDateError = 'INVALID_INPUT';
+        } else {
+            this.isBirthDateValid = true;
+            this.birthDateError = '';
+        }
+        this.showError.birthDate = !this.isBirthDateValid;
     }
 
     onPatientIdChange(value: string) {
@@ -295,32 +323,27 @@ export class PatientCreateAppointmentComponent implements OnInit {
     }
 
     private validatePatientId(value: string) {
-        this.isPatientIdValid = this.patientIdPattern.test(value) && value.length > 0;
-        this.patientIdError = this.isPatientIdValid ? '' : 'Please enter a valid patient ID (format: 123456-789A)';
-
-        if (this.isPatientIdValid) {
-            console.log("load appointments");
-            this.loadPreviousAppointments();
+        if (!value) {
+            this.isPatientIdValid = false;
+            this.patientIdError = 'PATIENT_ID_IS_REQUIRED';
+        } else if (!this.patientIdPattern.test(value)) {
+            this.isPatientIdValid = false;
+            this.patientIdError = 'INVALID_INPUT';
         } else {
-            this.previousAppointments = ["Create new"];
-            this.selectedAppointment = "Create new";
-            this.clearForm();
+            this.isPatientIdValid = true;
+            this.patientIdError = '';
         }
-    }
-
-    onPatientIdValidation(isValid: boolean) {
-        this.isPatientIdValid = isValid;
-        this.patientIdError = this.isPatientIdValid ? '' : 'Please enter a valid patient ID (format: 123456-789A)';
+        this.showError.patientId = !this.isPatientIdValid;
 
         if (this.isPatientIdValid) {
             console.log("load appointments");
             this.loadPreviousAppointments();
-            this.loadPatientInfo();
+            // this.loadPatientInfo();
         } else {
             this.previousAppointments = ["Create new"];
             this.selectedAppointment = "Create new";
             this.clearForm();
-            this.clearPatientInfo();
+            // this.clearPatientInfo();
         }
     }
 
@@ -363,19 +386,22 @@ export class PatientCreateAppointmentComponent implements OnInit {
     onEventTypeChange(value: string) {
         this.eventTypeValue = value;
         this.isEventTypeValid = value.trim().length > 0;
-        this.eventTypeError = this.isEventTypeValid ? '' : 'Event type is required';
+        this.eventTypeError = this.isEventTypeValid ? '' : 'EVENT_TYPE_IS_REQUIRED';
+        this.showError.eventType = !this.isEventTypeValid;
     }
 
     onVisitReasonChange(value: string) {
         this.visitReasonValue = value;
         this.isVisitReasonValid = value.trim().length > 0;
-        this.visitReasonError = this.isVisitReasonValid ? '' : 'Visit reason is required';
+        this.visitReasonError = this.isVisitReasonValid ? '' : 'VISIT_REASON_IS_REQUIRED';
+        this.showError.visitReason = !this.isVisitReasonValid;
     }
 
     onVisitDateChange(value: string) {
         this.visitDateValue = value;
         this.isVisitDateValid = value.length > 0;
-        this.visitDateError = this.isVisitDateValid ? '' : 'Visit date is required';
+        this.visitDateError = this.isVisitDateValid ? '' : 'VISIT_DATE_IS_REQUIRED';
+        this.showError.visitDate = !this.isVisitDateValid;
     }
 
     isFormValid(): boolean {
@@ -411,6 +437,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
         }
 
         if (this.isFormValid()) {
+            console.log("form is valid");
             this.loading = true;
 
             const payload: CreateAppointmentDto = {
@@ -445,12 +472,12 @@ export class PatientCreateAppointmentComponent implements OnInit {
         } else {
             console.log('Form validation failed');
             // Trigger validation messages for all fields
+            this.validateFullName(this.fullNameValue);
             this.validateBirthDate(this.birthDateValue);
             this.validatePatientId(this.patientIdValue);
             this.onEventTypeChange(this.eventTypeValue);
             this.onVisitReasonChange(this.visitReasonValue);
             this.onVisitDateChange(this.visitDateValue);
-            this.showValidationErrors();
         }
     }
 
@@ -473,32 +500,6 @@ export class PatientCreateAppointmentComponent implements OnInit {
         this.router.navigate(['/patient-overview']);
     }
 
-    private showValidationErrors() {
-        const errors = [];
-
-        if (!this.isEventTypeValid) {
-            errors.push('Event Type is required');
-        }
-        if (!this.isVisitReasonValid) {
-            errors.push('Visit Reason is required');
-        }
-        if (!this.isVisitDateValid) {
-            errors.push('Visit Date is required');
-        }
-
-        if (errors.length > 0) {
-            this.snackBar.open(
-                'Please fix the following errors:\n' + errors.join('\n'),
-                'Close',
-                {
-                    duration: 5000,
-                    panelClass: ['error-snackbar'],
-                    horizontalPosition: 'center',
-                    verticalPosition: 'top'
-                }
-            );
-        }
-    }
 
     private showSuccessMessage() {
         this.snackBar.open(

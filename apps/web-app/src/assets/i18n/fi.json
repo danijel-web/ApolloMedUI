@@ -843,6 +843,12 @@
     "SERVICE_LANGUAGE_IS_REQUIRED": "Asiointikieli on pakollinen",
     "CITIZENSHIP_IS_REQUIRED": "Kansalaisuus on pakollinen",
     "INPUT_ROLE": "Syötä asema",
+    "BIRTHDATE_IS_REQUIRED": "Sukupuoli on pakollinen",
+    "EVENT_TYPE_IS_REQUIRED": "Tapahtumatyyppi on pakollinen",
+    "VISIT_REASON_IS_REQUIRED": "Vierailun syy on pakollinen",
+    "VISIT_DATE_IS_REQUIRED": "Vierailupäivä on pakollinen",
+    "PATIENT_ID_IS_REQUIRED": "Potilastunnus on pakollinen",
+    
     
     "ADD_DIAGNOSIS": "Lisää diagnosi",
     "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"

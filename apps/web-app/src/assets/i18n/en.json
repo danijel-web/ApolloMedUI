@@ -843,6 +843,11 @@
     "SERVICE_LANGUAGE_IS_REQUIRED": "Service language is required",
     "CITIZENSHIP_IS_REQUIRED": "Citizenship is required",
     "INPUT_ROLE": "Input role",
+    "BIRTHDATE_IS_REQUIRED": "Birthdate is required",
+    "EVENT_TYPE_IS_REQUIRED": "Event type is required",
+    "VISIT_REASON_IS_REQUIRED": "Visit reason is required",
+    "VISIT_DATE_IS_REQUIRED": "Visit date is required",
+    "PATIENT_ID_IS_REQUIRED": "Patient ID is required",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"
