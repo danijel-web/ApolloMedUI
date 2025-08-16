@@ -35,10 +35,10 @@ export class ProhibitionsComponent {
     this.patientService.getPatientProhibitions(this.patient.id).subscribe({
       next: (data) => {
         console.log("prohibitions-data", data);
-        this.prohibitDisclosureToOtherUnits = data.data?.prohibitDisclosureToOtherUnits;
-        this.refusesCertainTreatments = data.data?.refusesCertainTreatments;
-        this.treatmentRefusalDetails = data.data?.treatmentRefusalDetails;
-        this.prohibitAddressSharing = data.data?.prohibitAddressSharing;
+        this.prohibitDisclosureToOtherUnits = data.data[0]?.prohibitDisclosureToOtherUnits;
+        this.refusesCertainTreatments = data.data[0]?.refusesCertainTreatments;
+        this.treatmentRefusalDetails = data.data[0]?.treatmentRefusalDetails;
+        this.prohibitAddressSharing = data.data[0]?.prohibitAddressSharing;
         this.isLoading = false;
       },
       error: (error) => {

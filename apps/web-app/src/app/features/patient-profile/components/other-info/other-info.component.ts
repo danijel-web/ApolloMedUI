@@ -36,11 +36,11 @@ export class OtherInfoComponent {
     this.patientService.getPatientOtherInfo(this.patient.id).subscribe({
       next: (data) => {
         console.log("other-info-data", data);
-        this.additionalNotes = data.data?.additionalNotes;
-        this.needsSpecialArrangements = data.data?.needsSpecialArrangements;
-        this.specialArrangementsDetails = data.data?.specialArrangementsDetails;
-        this.needsCompanion = data.data?.needsCompanion;
-        this.needsWheelchairOrAccessAid = data.data?.needsWheelchairOrAccessAid;
+        this.additionalNotes = data.data[0]?.additionalNotes;
+        this.needsSpecialArrangements = data.data[0]?.needsSpecialArrangements;
+        this.specialArrangementsDetails = data.data[0]?.specialArrangementsDetails;
+        this.needsCompanion = data.data[0]?.needsCompanion;
+        this.needsWheelchairOrAccessAid = data.data[0]?.needsWheelchairOrAccessAid;
         this.isLoading = false;
       },
       error: (error) => {

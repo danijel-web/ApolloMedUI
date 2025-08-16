@@ -51,14 +51,14 @@ export class DisclusuresConsentsComponent {
         this.informedToGuardian = disclusures?.informedToGuardian;
         // Consents
         this.betweenProviders = consents?.betweenProviders;
-        this.approvalDate = consents?.approvalDate;
-        this.approvedBy = consents?.approvedBy;
+        this.approvalDate = consents?.approvalDate ? consents?.approvalDate : this.approvalDate;
+        this.approvedBy = consents?.approvedBy ? consents?.approvedBy : this.approvedBy;
         this.visibilityOfData = consents?.visibilityOfData;
         // Email Consents
         this.remindersBySms = emailConsents?.remindersBySms;
         this.healthInfoBySms = emailConsents?.healthInfoBySms;
         this.sendingEmails = emailConsents?.sendEmails;
-        this.reminderConsentDate = emailConsents?.reminderConsentDate;
+        this.reminderConsentDate = emailConsents?.reminderConsentDate ? emailConsents?.reminderConsentDate : this.reminderConsentDate;
         this.isLoading = false;
       },
       error: (error) => {
