@@ -1095,5 +1095,16 @@ export class PatientReviewComponent implements OnInit {
   openMedicationList() {
     this.openMedication = !this.openMedication;
   }
+
+  get dontShowMedicationListWidth(): string {
+    if (this.currentOpenSidebar !== null) {
+      if (this.windowWidth > 1024) {
+        return `calc(100vw - 645px)`;
+      } else {
+        return `calc(100vw - 333px)`;
+      }
+    }
+    return '100%';
+  }
 } 
 

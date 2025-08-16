@@ -68,7 +68,8 @@
       />
     </div>
     <ng-template #dontShowMedicationList>
-      <div class="flex-1 flex flex-col overflow-hidden px-6">
+      <div class=" flex flex-col overflow-hidden px-6"
+           [ngStyle]="{ width: dontShowMedicationListWidth }">
         <app-department-h-bar class="w-full relative" (specialtyClick)="onDepartmentCodeSelected($event)" [selectedCode]="selectedDepartmentCode"></app-department-h-bar>
         
         <p class="text-[15px] text-[#464646] mt-10">
@@ -212,7 +213,7 @@
   </div>
 
   <!-- Right Sidebar -->
-  <div class="fixed top-0 right-0 h-full bg-white shadow-lg border-l-[1px] border-[#DFDFDF] z-100 transform transition-transform duration-300 ease-in-out"
+  <div class="fixed top-[65px] right-0 h-full bg-white shadow-lg border-l-[1px] border-[#DFDFDF] z-100 transform transition-transform duration-300 ease-in-out"
     [class.translate-x-0]="currentOpenSidebar !== null"
     [class.translate-x-full]="currentOpenSidebar === null"
     [ngStyle]="{ width: rightSidebarWidth }">
