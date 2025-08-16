@@ -8,10 +8,10 @@
   </div>
 
   <p class="text-[15px] text-[#464646] mt-4">
-    {{ 'PATIENT_VIEW' | translate }} &gt;
+    {{ 'PATIENT_DISPLAY' | translate }} &gt;
     <a class="cursor-pointer hover:text-[#464646] hover:underline" (click)="navigateToPatient()">{{ patient.fullName
       }}</a>
-    <span *ngIf="eventId" class="text-[#464646]"> &gt; {{ eventId }}</span>
+    <span *ngIf="eventId" class="text-[#464646]"> &gt; {{ 'EVENT_ID' | translate }}: {{ eventId }}</span>
   </p>
 
   <p class="text-[24px] text-[#343434] font-semibold mt-6">{{ 'MEDICATION_LIST' | translate }}</p>

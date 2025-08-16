@@ -848,8 +848,9 @@
     "VISIT_REASON_IS_REQUIRED": "Vierailun syy on pakollinen",
     "VISIT_DATE_IS_REQUIRED": "Vierailupäivä on pakollinen",
     "PATIENT_ID_IS_REQUIRED": "Potilastunnus on pakollinen",
-    
-    
+    "PATIENT_DISPLAY": "Potilasnäyttö",
+    "EVENT_ID": "Tapahtumatunnus",
+
     "ADD_DIAGNOSIS": "Lisää diagnosi",
     "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"
 }

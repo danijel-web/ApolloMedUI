@@ -72,10 +72,10 @@
         <app-department-h-bar class="w-full relative" (specialtyClick)="onDepartmentCodeSelected($event)" [selectedCode]="selectedDepartmentCode"></app-department-h-bar>
         
         <p class="text-[15px] text-[#464646] mt-10">
-          {{ 'PATIENT_VIEW' | translate }} &gt;
+          {{ 'PATIENT_DISPLAY' | translate }} &gt;
           <a class="cursor-pointer hover:text-[#0880EA] hover:underline" (click)="navigateToPatient()">{{ patient.fullName
             }}</a>
-          <span *ngIf="eventId" class="text-[#464646]">&gt; {{ eventId }}</span>
+          <span *ngIf="eventId" class="text-[#464646]">&gt; {{ 'EVENT_ID' | translate }}: {{ eventId }}</span>
         </p>
         <div *ngIf="selectedDepartmentCode; else showPreviousEvents" class="mt-6">
           <app-filter-event [selectedDepartmentCode]="selectedDepartmentCode" (close)="selectedDepartmentCode = null" (openMedicationList)="openMedicationList()"></app-filter-event>
