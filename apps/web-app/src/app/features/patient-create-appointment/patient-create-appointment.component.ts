@@ -146,8 +146,9 @@ export class PatientCreateAppointmentComponent implements OnInit {
         }
 
         // Load patient data
-        this.patientService.getPatientReview(this.patientId).subscribe({
+        this.patientService.getPatientBrief(this.patientId).subscribe({
             next: (data) => {
+                console.log("patient info:", data);
                 this.patientInfo = data;
                 this.birthDateValue = this.formatDate(data.birthday);
                 this.fullNameValue = data.fullName;
