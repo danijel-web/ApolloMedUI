@@ -24,6 +24,14 @@ export class CreateVisitNoteComponent {
   takeSourceChecked: boolean = false;
   takeCertificateChecked: boolean = false;
 
+  // Error state for required fields
+  reasonForVisitError: boolean = false;
+  medicalHistoryError: boolean = false;
+  currentStatusError: boolean = false;
+  planError: boolean = false;
+  proceduresError: boolean = false;
+  diagnosisError: boolean = false;
+
   onCloseSidebar() {
     this.closeSidebar.emit();
   }
@@ -44,5 +52,19 @@ export class CreateVisitNoteComponent {
   // When any field changes, emit the new data:
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
+  }
+
+  onSaveClick() {
+    this.reasonForVisitError = !this.data.reasonForVisit || this.data.reasonForVisit.trim() === '';
+    this.medicalHistoryError = !this.data.medicalHistory || this.data.medicalHistory.trim() === '';
+    this.currentStatusError = !this.data.currentStatus || this.data.currentStatus.trim() === '';
+    this.planError = !this.data.plan || this.data.plan.trim() === '';
+    this.proceduresError = !this.data.procedures || this.data.procedures.trim() === '';
+    this.diagnosisError = !this.data.diagnosis || this.data.diagnosis.trim() === '';
+    // Optionally, prevent save if any error
+    if (this.reasonForVisitError || this.medicalHistoryError || this.currentStatusError || this.planError || this.proceduresError || this.diagnosisError) {
+      return;
+    }
+    console.log('Save action is gone');
   }
 } 
