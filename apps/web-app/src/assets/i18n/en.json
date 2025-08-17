@@ -850,7 +850,6 @@
     "PATIENT_ID_IS_REQUIRED": "Patient ID is required",
     "PATIENT_DISPLAY": "Patient Display",
     "EVENT_ID": "Event ID",
-    "FIELD_IS_REQUIRED": "Field is required",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

@@ -39,7 +39,7 @@
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.reasonForVisit" (ngModelChange)="onFieldChange()" rows="3" class="w-full border border-gray-300 rounded px-4 pr-10 focus:outline-none focus:border-blue-400 resize-none"></textarea>
-      <div *ngIf="reasonForVisitError" class="text-red-500 text-sm">{{ 'FIELD_IS_REQUIRED' | translate }}</div>
+      <div *ngIf="reasonForVisitError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div class="relative">
       <label class="block mb-2 text-[18px] text-[#464646]">{{ 'MEDICAL_HISTORY' | translate }}:</label>
@@ -47,7 +47,7 @@
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.medicalHistory" (ngModelChange)="onFieldChange()" rows="3" class="w-full border border-gray-300 rounded px-4 pr-10 focus:outline-none focus:border-blue-400 resize-none"></textarea>
-      <div *ngIf="medicalHistoryError" class="text-red-500 text-sm">{{ 'FIELD_IS_REQUIRED' | translate }}</div>
+      <div *ngIf="medicalHistoryError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div class="relative">
       <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PLAN' | translate }}:</label>
@@ -55,7 +55,7 @@
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.currentStatus" (ngModelChange)="onFieldChange()" rows="3" class="w-full border border-gray-300 rounded px-4 pr-10 focus:outline-none focus:border-blue-400 resize-none"></textarea>
-      <div *ngIf="currentStatusError" class="text-red-500 text-sm">{{ 'FIELD_IS_REQUIRED' | translate }}</div>
+      <div *ngIf="currentStatusError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div class="relative">
       <label class="block mb-2 text-[18px] text-[#464646]">{{ 'CURRENT_STATUS' | translate }}:</label>
@@ -63,7 +63,7 @@
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.plan" (ngModelChange)="onFieldChange()" rows="3" class="w-full border border-gray-300 rounded px-4 pr-10 focus:outline-none focus:border-blue-400 resize-none"></textarea>
-      <div *ngIf="planError" class="text-red-500 text-sm">{{ 'FIELD_IS_REQUIRED' | translate }}</div>
+      <div *ngIf="planError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
     <div class="relative">
@@ -75,7 +75,7 @@
         prefixIcon="search" 
         suffixIcon="mic_none"
       ></app-input>
-      <div *ngIf="diagnosisError" class="text-red-500 text-sm">{{ 'FIELD_IS_REQUIRED' | translate }}</div>
+      <div *ngIf="diagnosisError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
     <div class="relative">
@@ -84,7 +84,7 @@
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.procedures" (ngModelChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 pr-10 focus:outline-none focus:border-blue-400 resize-none"></textarea>
-      <div *ngIf="proceduresError" class="text-red-500 text-sm">{{ 'FIELD_IS_REQUIRED' | translate }}</div>
+      <div *ngIf="proceduresError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
     <div class="flex flex-row gap-x-2">

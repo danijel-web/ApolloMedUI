@@ -4,7 +4,7 @@
         <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[#464646]">{{'DELAYED_DISPLAY_TO_PATIENT' | translate}}</label>
             <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.delayedDisplayOptions" [(value)]="data.delayedDisplay" (valueChange)="onFieldChange()"></app-select>
-            <div *ngIf="delayedDisplayError" class="text-red-500 text-sm mt-2">{{ 'FIELD_IS_REQUIRED' | translate }}</div>
+            <div *ngIf="delayedDisplayError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="text-[16px] italic text-[#464646]">{{ 'MORE_DETAILED_INFORMATION_ABOUT_BENEFITS' | translate }}</div>
     </div>
@@ -30,12 +30,12 @@
             <div class="flex flex-col flex-1">
                 <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PATIENT_NATIVE_LANGUAGE' | translate }}</label>
                 <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.patientNativeLanguageOptions" [(value)]="data.patientNativeLanguage" (valueChange)="onFieldChange()"></app-select>
-                <div *ngIf="patientNativeLanguageError" class="text-red-500 text-sm mt-2">{{ 'FIELD_IS_REQUIRED' | translate }}</div>
+                <div *ngIf="patientNativeLanguageError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
             <div class="flex flex-col flex-1">
               <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PATIENT_SERVICE_LANGUAGE' | translate }}</label>
               <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.patientServiceLanguageOptions" [(value)]="data.patientServiceLanguage" (valueChange)="onFieldChange()"></app-select>
-              <div *ngIf="patientServiceLanguageError" class="text-red-500 text-sm mt-2">{{ 'FIELD_IS_REQUIRED' | translate }}</div>
+              <div *ngIf="patientServiceLanguageError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
         </div>
     </div>
@@ -169,7 +169,7 @@
                 <div class="flex flex-col flex-1">
                   <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PLACE' | translate }}</label>
                   <app-input  [(value)]="data.place" (valueChange)="onFieldChange()"></app-input>
-                  <div *ngIf="placeError" class="text-red-500 text-sm mt-2">{{ 'FIELD_IS_REQUIRED' | translate }}</div>
+                  <div *ngIf="placeError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
             </div>
             <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4 items-center">

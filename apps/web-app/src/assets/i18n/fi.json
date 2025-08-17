@@ -850,7 +850,6 @@
     "PATIENT_ID_IS_REQUIRED": "Potilastunnus on pakollinen",
     "PATIENT_DISPLAY": "Potilasnäyttö",
     "EVENT_ID": "Tapahtumatunnus",
-    "FIELD_IS_REQUIRED": "Kenttä on pakollinen",
     
     "ADD_DIAGNOSIS": "Lisää diagnosi",
     "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"
