@@ -17,6 +17,29 @@ export class CreateReferralComponent {
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
 
+  referingInstitutionError = false;
+  dateError = false;
+  dateOfReferralReceiptError = false;
+  nameAndAddressOfReceivingHospitalError = false;
+  specialtyToWhichReferredError = false;
+  personalIdError = false;
+  patientLastAndFirstNamesError = false;
+  occupationError = false;
+  patientStreetAddressError = false;
+  postalCodeError = false;
+  postalCityError = false;
+  homeMunicipalityError = false;
+  phoneNumberHomeError = false;
+  phoneNumberWorkError = false;
+  diagnosisOrCardinalSymptomError = false;
+  medicalHisoryCurrentIllnessError = false;
+  referringPhysicianSignatureError = false;
+  referringPhysicianAddressError = false;
+  careLevelGroupError = false;
+  chiefPhysicianApprovalError = false;
+  hospitalError = false;
+  phoneNumberError = false;
+  patientBringsAttachesOtherDescError = false;
 
   onCloseSidebar() {
     this.closeSidebar.emit();
@@ -24,6 +47,62 @@ export class CreateReferralComponent {
 
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
+  }
+
+  onSaveClick() {
+    this.referingInstitutionError = !this.data.referingInstitution;
+    this.dateError = !this.data.date;
+    this.dateOfReferralReceiptError = !this.data.dateOfReferralReceipt;
+    this.nameAndAddressOfReceivingHospitalError = !this.data.nameAndAddressOfReceivingHospital;
+    this.specialtyToWhichReferredError = !this.data.specialtyToWhichReferred;
+    this.personalIdError = !this.data.personalId;
+    this.patientLastAndFirstNamesError = !this.data.patientLastAndFirstNames;
+    this.occupationError = !this.data.occupation;
+    this.patientStreetAddressError = !this.data.patientStreetAddress;
+    this.postalCodeError = !this.data.postalCode;
+    this.postalCityError = !this.data.postalCity;
+    this.homeMunicipalityError = !this.data.homeMunicipality;
+    this.phoneNumberHomeError = !this.data.phoneNumberHome;
+    this.phoneNumberWorkError = !this.data.phoneNumberWork;
+    this.diagnosisOrCardinalSymptomError = !this.data.diagnosisOrCardinalSymptom;
+    this.medicalHisoryCurrentIllnessError = !this.data.medicalHisoryCurrentIllness;
+    this.referringPhysicianSignatureError = !this.data.referringPhysicianSignature;
+    this.referringPhysicianAddressError = !this.data.referringPhysicianAddress;
+    this.careLevelGroupError = !this.data.careLevelGroup;
+    this.chiefPhysicianApprovalError = !this.data.chiefPhysicianApproval;
+    this.hospitalError = !this.data.hospital;
+    this.phoneNumberError = !this.data.phoneNumber;
+    this.patientBringsAttachesOtherDescError = this.data.patientBringsAttaches === 'other' && (!this.data.patientBringsAttachesOtherDesc || this.data.patientBringsAttachesOtherDesc.trim() === '');
+
+
+    if (
+      this.referingInstitutionError ||
+      this.dateError ||
+      this.dateOfReferralReceiptError ||
+      this.nameAndAddressOfReceivingHospitalError ||
+      this.specialtyToWhichReferredError ||
+      this.personalIdError ||
+      this.patientLastAndFirstNamesError ||
+      this.occupationError ||
+      this.patientStreetAddressError ||
+      this.postalCodeError ||
+      this.postalCityError ||
+      this.homeMunicipalityError ||
+      this.phoneNumberHomeError ||
+      this.phoneNumberWorkError ||
+      this.diagnosisOrCardinalSymptomError ||
+      this.medicalHisoryCurrentIllnessError ||
+      this.referringPhysicianSignatureError ||
+      this.referringPhysicianAddressError ||
+      this.careLevelGroupError ||
+      this.chiefPhysicianApprovalError ||
+      this.hospitalError ||
+      this.phoneNumberError ||
+      this.patientBringsAttachesOtherDescError
+    ) {
+      return;
+    }
+    this.saveCreateReferral.emit({ ...this.data });
   }
 
 } 

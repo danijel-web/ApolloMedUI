@@ -570,8 +570,8 @@ export class PatientReviewComponent implements OnInit {
 
   createReferralData = {
     referingInstitution : '',
-    date : '',
-    dateOfReferralReceipt : '',
+    date : new Date().toISOString().split('T')[0],
+    dateOfReferralReceipt : new Date().toISOString().split('T')[0],
     nameAndAddressOfReceivingHospital : '',
     urgencyClassification : '',
     specialtyToWhichReferred : '',
