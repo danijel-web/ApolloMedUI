@@ -16,12 +16,68 @@ export class StatementTreatmentKelaComponent {
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
 
- 
+  patientNameError = false;
+  personalIdError = false;
+  nameOfTheExaminingUnit1Error = false;
+  totalCostsError = false;
+  totalReimbursementsError = false;
+  nameOfTheExaminingUnit2Error = false;
+  patientCoPaymentShareError = false;
+  placeAndTimeSignatureError = false;
+  placeAndTheTimeNameError = false;
+  firstItemCol1Error = false;
+  firstItemCol2Error = false;
+  firstItemCol3Error = false;
+  firstItemCol4Error = false;
+  firstItemCol5Error = false;
+
+  private isEmpty(value: any): boolean {
+    return value === undefined || value === null || (typeof value === 'string' && value.trim() === '');
+  }
+
   onCloseSidebar() {
     this.closeSidebar.emit();
   }
 
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
+  }
+
+  onSaveClick() {
+    this.patientNameError = this.isEmpty(this.data.patientName);
+    this.personalIdError = this.isEmpty(this.data.personalId);
+    this.nameOfTheExaminingUnit1Error = this.isEmpty(this.data.nameOfTheExaminingUnit1);
+    this.totalCostsError = this.isEmpty(this.data.totalCosts);
+    this.totalReimbursementsError = this.isEmpty(this.data.totalReimbursements);
+    this.nameOfTheExaminingUnit2Error = this.isEmpty(this.data.nameOfTheExaminingUnit2);
+    this.patientCoPaymentShareError = this.isEmpty(this.data.patientCoPaymentShare);
+    this.placeAndTimeSignatureError = this.isEmpty(this.data.placeAndTimeSignature);
+    this.placeAndTheTimeNameError = this.isEmpty(this.data.placeAndTheTimeName);
+
+    this.firstItemCol1Error = this.isEmpty(this.data.fiveData[0].col1);
+    this.firstItemCol2Error = this.isEmpty(this.data.fiveData[0].col2);
+    this.firstItemCol3Error = this.isEmpty(this.data.fiveData[0].col3);
+    this.firstItemCol4Error = this.isEmpty(this.data.fiveData[0].col4);
+    this.firstItemCol5Error = this.isEmpty(this.data.fiveData[0].col5);
+
+    if (
+      this.patientNameError ||
+      this.personalIdError ||
+      this.nameOfTheExaminingUnit1Error ||
+      this.totalCostsError ||
+      this.totalReimbursementsError ||
+      this.nameOfTheExaminingUnit2Error ||
+      this.patientCoPaymentShareError ||
+      this.placeAndTimeSignatureError ||
+      this.placeAndTheTimeNameError ||
+      this.firstItemCol1Error ||
+      this.firstItemCol2Error ||
+      this.firstItemCol3Error ||
+      this.firstItemCol4Error ||
+      this.firstItemCol5Error
+    ) {
+      return;
+    }
+
   }
 } 
