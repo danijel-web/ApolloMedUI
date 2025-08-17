@@ -216,10 +216,10 @@
   </div>
 
   <!-- Right Sidebar -->
-  <div class="fixed top-[65px] right-0 h-full bg-white shadow-lg border-l-[1px] border-[#DFDFDF] z-100 transform transition-transform duration-300 ease-in-out"
+  <div class="fixed top-[65px] right-0 bg-white shadow-lg border-l-[1px] border-[#DFDFDF] z-100 transform transition-transform duration-300 ease-in-out"
     [class.translate-x-0]="currentOpenSidebar !== null"
     [class.translate-x-full]="currentOpenSidebar === null"
-    [ngStyle]="{ width: rightSidebarWidth }">
+    [ngStyle]="{ width: rightSidebarWidth, height: rightSidebarHeight }">
     <div class="h-full flex flex-col">
       <div class="p-2 flex items-center bg-[#F2F4F7]">
         <mat-icon (click)="closeRightSidebar()" class="!rotate-180 !cursor-pointer">arrow_forward</mat-icon>

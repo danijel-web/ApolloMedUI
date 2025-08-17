@@ -360,6 +360,11 @@ export class PatientReviewComponent implements OnInit {
     }
   }
 
+
+  get rightSidebarHeight(): string {
+    return 'calc(100vh - 65px)';
+  }
+
   closeRightSidebar() {
     if(this.currentOpenSidebar === 'create_visit_text' || 
       this.currentOpenSidebar === 'create_certificate' || 
@@ -742,15 +747,15 @@ export class PatientReviewComponent implements OnInit {
     otherAccident: false,
     suspectedOccupationalDisease: false,
     organOrTissueDonation: false,
-    startAbsenceFromWork: '',
-    endAbsenceFromWork: '',
-    startQuarantine: '',
-    endQuarantine: '',
-    startIsolation: '',
-    endIsolation: '',
-    startUnableToWork: '',
-    endUnableToWork: '',
-    dateWhenTheDoctorDiagnosed: '',
+    startAbsenceFromWork: new Date().toISOString().split('T')[0],
+    endAbsenceFromWork: new Date().toISOString().split('T')[0],
+    startQuarantine: new Date().toISOString().split('T')[0],
+    endQuarantine: new Date().toISOString().split('T')[0],
+    startIsolation: new Date().toISOString().split('T')[0],
+    endIsolation: new Date().toISOString().split('T')[0],
+    startUnableToWork: new Date().toISOString().split('T')[0],
+    endUnableToWork: new Date().toISOString().split('T')[0],
+    dateWhenTheDoctorDiagnosed: new Date().toISOString().split('T')[0],
     partTimeWork_40_60: '',
     rehabilitationNeed: '',
     rehabilitationNeedOptions: ['Rehabilitation assessment', 'Legal rehabilitation', 'Vocational rehabilitation'],
@@ -759,7 +764,7 @@ export class PatientReviewComponent implements OnInit {
     forVocationalRehabilitation: false,
     additionalInformation: '',
     place: '',
-    time: '',
+    time: new Date().toISOString().split('T')[0],
     nameOfSinger: '',
     identificationCode: '',
     specialty: '',
