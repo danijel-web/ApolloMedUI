@@ -961,7 +961,7 @@ export class PatientReviewComponent implements OnInit {
     contactPersonEmailAddress: '',
     contactPersonPhoneNumber: '',
     placeOfSignature: '',
-    dateOfSignature: '',
+    dateOfSignature: new Date().toISOString().split('T')[0],
     nameOfSigner: '',
     signerIdentificationCode: '',
     workplace: '',

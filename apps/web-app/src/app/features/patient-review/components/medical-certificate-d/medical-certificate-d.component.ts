@@ -20,6 +20,22 @@ export class MedicalCertificateDComponent {
 
   showAddDiagnosisModal = false;
 
+  delayedDisplayError = false;
+  parentPersonalIdError = false;
+  parentFirstNameError = false;
+  parentLastNameError = false;
+  guardianPersonalIdError = false;
+  guardianFirstNameError = false;
+  guardianLastNameError = false;
+  theChildHasADiseaseIllnessOrInjuryError = false;
+  theChildIllnessIsRapidlyProgressingError = false;
+  anyOtherRelevantRemarksError = false;
+  contactPersonFirstNameError = false;
+  contactPersonLastNameError = false;
+  contactPersonEmailAddressError = false;
+  contactPersonPhoneNumberError = false;
+  placeOfSignatureError = false;
+
 
  
   onCloseSidebar() {
@@ -56,5 +72,44 @@ export class MedicalCertificateDComponent {
 
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
+  }
+
+  onSaveClick() {
+    this.delayedDisplayError = !this.data.delayedDisplayToPatient;
+    this.parentPersonalIdError = !this.data.parentPersonalId;
+    this.parentFirstNameError = !this.data.parentFirstName;
+    this.parentLastNameError = !this.data.parentLastName;
+    this.guardianPersonalIdError = !this.data.guardianPersonalId;
+    this.guardianFirstNameError = !this.data.guardianFirstName;
+    this.guardianLastNameError = !this.data.guardianLastName;
+    this.theChildHasADiseaseIllnessOrInjuryError = !this.data.theChildHasADiseaseIllnessOrInjury;
+    this.theChildIllnessIsRapidlyProgressingError = !this.data.theChildIllnessIsRapidlyProgressing;
+    this.anyOtherRelevantRemarksError = !this.data.anyOtherRelevantRemarks;
+    this.contactPersonFirstNameError = !this.data.contactPersonFirstName;
+    this.contactPersonLastNameError = !this.data.contactPersonLastName;
+    this.contactPersonEmailAddressError = !this.data.contactPersonEmailAddress;
+    this.contactPersonPhoneNumberError = !this.data.contactPersonPhoneNumber;
+    this.placeOfSignatureError = !this.data.placeOfSignature;
+
+    if (
+      this.delayedDisplayError ||
+      this.parentPersonalIdError ||
+      this.parentFirstNameError ||
+      this.parentLastNameError ||
+      this.guardianPersonalIdError ||
+      this.guardianFirstNameError ||
+      this.guardianLastNameError ||
+      this.theChildHasADiseaseIllnessOrInjuryError ||
+      this.theChildIllnessIsRapidlyProgressingError ||
+      this.anyOtherRelevantRemarksError ||
+      this.contactPersonFirstNameError ||
+      this.contactPersonLastNameError ||
+      this.contactPersonEmailAddressError ||
+      this.contactPersonPhoneNumberError ||
+      this.placeOfSignatureError
+    ) {
+      return;
+    }
+
   }
  } 
