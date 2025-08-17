@@ -880,7 +880,7 @@ export class PatientReviewComponent implements OnInit {
     personalId: '',
     theMatterConcerns: 'diseaseTreatment',
     fiveData: [
-      { col1: '', col2: '', col3: '', col4: '', col5: '' },
+      { col1: '', col2: '', col3: new Date().toISOString().split('T')[0], col4: '', col5: '' },
       { col1: '', col2: '', col3: '', col4: '', col5: '' },
       { col1: '', col2: '', col3: '', col4: '', col5: '' },
       { col1: '', col2: '', col3: '', col4: '', col5: '' },

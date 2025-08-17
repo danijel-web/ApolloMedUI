@@ -3,10 +3,12 @@
     <div class="xl:w-3/4 w-full">
       <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PATIENT_NAME' | translate }}</label>
       <app-input [(value)]="data.patientName" (valueChange)="onFieldChange()"></app-input>
+      <div *ngIf="patientNameError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div class="xl:w-1/4 w-full">
       <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
       <app-input [(value)]="data.personalId" (valueChange)="onFieldChange()"></app-input>
+      <div *ngIf="personalIdError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
   </div>
 
@@ -48,45 +50,78 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let row of data.fiveData">
-            <td class="px-2 py-2 border border-gray-200"><app-input [(value)]="row.col1" (valueChange)="onFieldChange()" /></td>
-            <td class="px-2 py-2 border border-gray-200"><app-input [(value)]="row.col2" (valueChange)="onFieldChange()" /></td>
-            <td class="px-2 py-2 border border-gray-200"><app-input [(value)]="row.col3" (valueChange)="onFieldChange()" /></td>
-            <td class="px-2 py-2 border border-gray-200"><app-input [(value)]="row.col4" (valueChange)="onFieldChange()" /></td>
-            <td class="px-2 py-2 border border-gray-200"><app-input [(value)]="row.col5" (valueChange)="onFieldChange()" /></td>
+          <tr *ngFor="let row of data.fiveData; let i = index">
+            <td class="px-2 py-2 border border-gray-200">
+              <app-input [(value)]="row.col1" (valueChange)="onFieldChange()" />
+              <div *ngIf="i === 0 && firstItemCol1Error" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            </td>
+            <td class="px-2 py-2 border border-gray-200">
+              <app-input [(value)]="row.col2" (valueChange)="onFieldChange()" />
+              <div *ngIf="i === 0 && firstItemCol2Error" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            </td>
+            <td class="px-2 py-2 border border-gray-200">
+              <app-input [(value)]="row.col3" (valueChange)="onFieldChange()" />
+              <div *ngIf="i === 0 && firstItemCol3Error" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            </td>
+            <td class="px-2 py-2 border border-gray-200">
+              <app-input [(value)]="row.col4" (valueChange)="onFieldChange()" />
+              <div *ngIf="i === 0 && firstItemCol4Error" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            </td>
+            <td class="px-2 py-2 border border-gray-200">
+              <app-input [(value)]="row.col5" (valueChange)="onFieldChange()" />
+              <div *ngIf="i === 0 && firstItemCol5Error" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            </td>
           </tr>
           <!-- Summary/info rows for xl and up -->
           <tr>
             <td class="px-2 py-2 border border-gray-200 align-top text-[18px] font-semibold text-[#464646]" style="vertical-align: top;">{{ 'NAME_OF_THE_EXAMINING_UNIT' | translate }}</td>
             <td class="px-2 py-2 border border-gray-200" colspan="2">
               <label class="text-[18px] text-[#464646]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
-              <textarea [(ngModel)]="data.nameOfTheExaminingUnit1" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+              <div>
+                <textarea [(ngModel)]="data.nameOfTheExaminingUnit1" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                <div *ngIf="nameOfTheExaminingUnit1Error" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+              </div>
             </td>
             <td class="px-2 py-2 border border-gray-200">
               <label class="text-[18px] text-[#464646]">{{ 'TOTAL_COSTS' | translate }}</label>
-              <textarea [(ngModel)]="data.totalCosts" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+              <div>
+                <textarea [(ngModel)]="data.totalCosts" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                <div *ngIf="totalCostsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+              </div>
             </td>
             <td class="px-2 py-2 border border-gray-200">
               <label class="text-[18px] text-[#464646]">{{ 'TOTAL_REIMBURSEMENTS' | translate }}</label>
-              <textarea [(ngModel)]="data.totalReimbursements" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+              <div>
+                <textarea [(ngModel)]="data.totalReimbursements" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                <div *ngIf="totalReimbursementsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+              </div>
             </td>
           </tr>
           <tr>
               <td class="px-2 py-2 border border-gray-200 align-top text-[18px] font-semibold text-[#464646]" style="vertical-align: top;">{{ 'ADDITIONAL_INFORMATION' | translate }}</td>
               <td class="px-2 py-2 border border-gray-200" colspan="2">
                 <label class="text-[18px] text-[#464646]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
-                <textarea [(ngModel)]="data.nameOfTheExaminingUnit2" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                <div>
+                  <textarea [(ngModel)]="data.nameOfTheExaminingUnit2" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                  <div *ngIf="nameOfTheExaminingUnit2Error" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                </div>
               </td>
               <td class="px-2 py-2 border border-gray-200" colspan="2">
                 <label class="text-[18px] text-[#464646]">{{ 'PATIENT_CO_PAYMENT_SHARE' | translate }}</label>
-                <textarea [(ngModel)]="data.patientCoPaymentShare" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                <div>
+                  <textarea [(ngModel)]="data.patientCoPaymentShare" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                  <div *ngIf="patientCoPaymentShareError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                </div>
               </td>
             </tr>
             <tr>
               <td class="px-2 py-2 border border-gray-200 align-top text-[18px] font-semibold text-[#464646]" style="vertical-align: top;">{{ 'SIGNATURE_OF_THE_PHYSICIAN_OR_DENTIST' | translate }}</td>
               <td class="px-2 py-2 border border-gray-200" colspan="2">
                 <label class="text-[18px] text-[#464646]">{{ 'PLACE_AND_TIME_SIGNATURE_OF_THE_PHYSICIAN' | translate }}</label>
-                <textarea [(ngModel)]="data.placeAndTimeSignature" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                <div>
+                  <textarea [(ngModel)]="data.placeAndTimeSignature" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                  <div *ngIf="placeAndTimeSignatureError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                </div>
               </td>
               <td class="px-2 py-2 border border-gray-200 align-top text-[18px] text-[#464646]" style="vertical-align: top;" colspan="2">
                 <label class="text-[18px] text-[#464646]">{{ 'PHYSICIAN_OR_DENTIST_WORKPLACE' | translate }}</label>
@@ -104,41 +139,76 @@
               <td class="px-2 py-2 border border-gray-200 align-top text-[18px] font-semibold text-[#464646]" style="vertical-align: top;">{{ 'SIGNATURE_OF_THE_PERSON_WHO_TOOK' | translate }}</td>
               <td class="px-2 py-2 border border-gray-200" colspan="4">
                 <label class="text-[18px] text-[#464646]">{{ 'PLACE_AND_TIME_NAME_AND_REGISTRATION_NUMBER' | translate }}</label>
-                <textarea [(ngModel)]="data.placeAndTheTimeName" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                <div>
+                  <textarea [(ngModel)]="data.placeAndTheTimeName" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                  <div *ngIf="placeAndTheTimeNameError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                </div>
               </td>
             </tr>
         </tbody>
       </table>
       <!-- Card layout for smaller screens -->
       <div class="flex flex-col gap-4 xl:hidden mt-4">
-        <div *ngFor="let row of data.fiveData" class="bg-white rounded-lg shadow border border-gray-200 p-4">
-          <div class="mb-2"><span class="font-semibold">{{ 'CODE' | translate }}:</span> <app-input [(value)]="row.col1" (valueChange)="onFieldChange()" /></div>
-          <div class="mb-2"><span class="font-semibold">{{ 'EXAMINATION_OR_TREATMENT_PROCEDURE' | translate }}:</span> <app-input [(value)]="row.col2" (valueChange)="onFieldChange()"  /></div>
-          <div class="mb-2"><span class="font-semibold">{{ 'DATE_OF_VISIT' | translate }}:</span> <app-input [(value)]="row.col3" (valueChange)="onFieldChange()" /></div>
-          <div class="mb-2"><span class="font-semibold">{{ 'COST' | translate }}:</span> <app-input [(value)]="row.col4" (valueChange)="onFieldChange()" /></div>
-          <div class="mb-2"><span class="font-semibold">{{ 'REIMBURSEMENT' | translate }}:</span> <app-input [(value)]="row.col5" (valueChange)="onFieldChange()" /></div>
+        <div *ngFor="let row of data.fiveData; let i = index" class="bg-white rounded-lg shadow border border-gray-200 p-4">
+          <div class="mb-2">
+            <span class="font-semibold">{{ 'CODE' | translate }}:</span> 
+            <app-input [(value)]="row.col1" (valueChange)="onFieldChange()" />
+            <div *ngIf="i === 0 && firstItemCol1Error" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          </div>
+          <div class="mb-2">
+            <span class="font-semibold">{{ 'EXAMINATION_OR_TREATMENT_PROCEDURE' | translate }}:</span> 
+            <app-input [(value)]="row.col2" (valueChange)="onFieldChange()" />
+            <div *ngIf="i === 0 && firstItemCol2Error" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          </div>
+          <div class="mb-2">
+            <span class="font-semibold">{{ 'DATE_OF_VISIT' | translate }}:</span> 
+            <app-input [(value)]="row.col3" (valueChange)="onFieldChange()" />
+            <div *ngIf="i === 0 && firstItemCol3Error" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          </div>
+          <div class="mb-2">
+            <span class="font-semibold">{{ 'COST' | translate }}:</span> 
+            <app-input [(value)]="row.col4" (valueChange)="onFieldChange()" />
+            <div *ngIf="i === 0 && firstItemCol4Error" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          </div>
+          <div class="mb-2">
+            <span class="font-semibold">{{ 'REIMBURSEMENT' | translate }}:</span> 
+            <app-input [(value)]="row.col5" (valueChange)="onFieldChange()" />
+            <div *ngIf="i === 0 && firstItemCol5Error" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          </div>
         </div>
         <!-- Summary/info cards for smaller screens -->
         <div class="bg-white rounded-lg shadow border border-gray-200 p-4">
           <div class="mb-2 font-semibold">{{ 'NAME_OF_THE_EXAMINING_UNIT' | translate }}</div>
           <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
-            <textarea [(ngModel)]="data.nameOfTheExaminingUnit1" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea></div>
+            <textarea [(ngModel)]="data.nameOfTheExaminingUnit1" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            <div *ngIf="nameOfTheExaminingUnit1Error" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          </div>
           <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'TOTAL_COSTS' | translate }}</label>
-            <textarea [(ngModel)]="data.totalCosts" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea></div>
+            <textarea [(ngModel)]="data.totalCosts" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            <div *ngIf="totalCostsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          </div>
           <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'TOTAL_REIMBURSEMENTS' | translate }}</label>
-            <textarea [(ngModel)]="data.totalReimbursements" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea></div>
+            <textarea [(ngModel)]="data.totalReimbursements" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            <div *ngIf="totalReimbursementsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          </div>
         </div>
         <div class="bg-white rounded-lg shadow border border-gray-200 p-4">
           <div class="mb-2 font-semibold">{{ 'ADDITIONAL_INFORMATION' | translate }}</div>
           <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
-            <textarea [(ngModel)]="data.nameOfTheExaminingUnit2" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea></div>
+            <textarea [(ngModel)]="data.nameOfTheExaminingUnit2" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            <div *ngIf="nameOfTheExaminingUnit2Error" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          </div>
           <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'PATIENT_CO_PAYMENT_SHARE' | translate }}</label>
-            <textarea [(ngModel)]="data.patientCoPaymentShare" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea></div>
+            <textarea [(ngModel)]="data.patientCoPaymentShare" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-2 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            <div *ngIf="patientCoPaymentShareError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          </div>
         </div>
         <div class="bg-white rounded-lg shadow border border-gray-200 p-4">
           <div class="mb-2 font-semibold">{{ 'SIGNATURE_OF_THE_PHYSICIAN_OR_DENTIST' | translate }}</div>
           <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'PLACE_AND_TIME_SIGNATURE_OF_THE_PHYSICIAN' | translate }}</label>
-            <textarea [(ngModel)]="data.placeAndTimeSignature" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea></div>
+            <textarea [(ngModel)]="data.placeAndTimeSignature" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            <div *ngIf="placeAndTimeSignatureError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          </div>
           <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'PHYSICIAN_OR_DENTIST_WORKPLACE' | translate }}</label>
           <div class="flex items-start gap-2 mt-4">
             <input type="radio" class="mt-[6px]" [(ngModel)]="data.physicianOrDentistWorkplace" (ngModalChange)="onFieldChange()" value="privateHealthcare" />
@@ -153,12 +223,14 @@
       <div class="bg-white rounded-lg shadow border border-gray-200 p-4">
         <div class="mb-2 font-semibold">{{ 'SIGNATURE_OF_THE_PERSON_WHO_TOOK' | translate }}</div>
         <div class="mb-2"><label class="text-[18px] text-[#464646]">{{ 'PLACE_AND_TIME_NAME_AND_REGISTRATION_NUMBER' | translate }}</label>
-          <textarea [(ngModel)]="data.placeAndTheTimeName" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea></div>
+          <textarea [(ngModel)]="data.placeAndTheTimeName" (ngModalChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+          <div *ngIf="placeAndTheTimeNameError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+        </div>
       </div>
   </div>
     
   <div class="flex flex-row mt-6 gap-x-4 items-center justify-end">
-    <div>
+    <div (click)="onSaveClick()">
       <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]">
         <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
       </div>
