@@ -17,6 +17,11 @@ export class MedicalCertificateBComponent {
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
 
+  delayedDisplayError = false;
+  patientNativeLanguageError = false;
+  patientServiceLanguageError = false;
+  placeError = false;
+
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
   }
@@ -95,6 +100,22 @@ export class MedicalCertificateBComponent {
     this.data.statementForAnotherPurposes = checked;
     this.data.otherPurpose = checked;
     this.onFieldChange();
+  }
+
+  onSaveClick() {
+    this.delayedDisplayError = !this.data.delayedDisplay;
+    this.patientNativeLanguageError = !this.data.patientNativeLanguage;
+    this.patientServiceLanguageError = !this.data.patientServiceLanguage;
+    this.placeError = !this.data.place || this.data.place.trim() === '';
+    if (
+      this.delayedDisplayError ||
+      this.patientNativeLanguageError ||
+      this.patientServiceLanguageError ||
+      this.placeError
+    ) {
+      return;
+    }
+    // Save logic here
   }
 
 } 

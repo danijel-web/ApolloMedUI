@@ -805,7 +805,7 @@ export class PatientReviewComponent implements OnInit {
     statementForAnotherPurposes: false,
     attachmentsToTheStatement: false,
     doctorName: '',
-    date: '',
+    date: new Date().toISOString().split('T')[0],
     place: '',
     identificationCode: '',
     doctorOfficePhone: '',
