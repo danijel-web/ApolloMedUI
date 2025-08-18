@@ -24,6 +24,14 @@ export class AddMedicineModalComponent implements OnChanges {
   identificationMethodOptions: string[] = ['Personal identification Number', 'Driver\'s license', 'Passport'];
   additionalExplanation: string = '';
 
+  identificationMethodError: boolean = false;
+  additionalExplanationError: boolean = false;
+  medicineError: boolean = false;
+  tabletError: boolean = false;
+  doseError: boolean = false;
+  routeError: boolean = false;
+  statusError: boolean = false;
+
   medicineOptions: string[] = [
     'Aspirin',
     'Paracetamol',
@@ -41,6 +49,8 @@ export class AddMedicineModalComponent implements OnChanges {
   color: string = '#0880EA';
   annosraja: number = 50;
   checked: boolean = false;
+
+  doseErrorMessage: string = '';
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['editMedicine'] && this.editMedicine) {
@@ -73,7 +83,43 @@ export class AddMedicineModalComponent implements OnChanges {
     this.close.emit();
   }
 
+  isValidNumber(input: string) {
+    const num = Number(input);
+    return !isNaN(num) && num >= 1 && num <= 99;
+  }
+
   save() {
+    this.identificationMethodError = !this.identificationMethod || this.identificationMethod.trim() === '';
+    this.additionalExplanationError = !this.additionalExplanation || this.additionalExplanation.trim() === '';
+    this.medicineError = !this.medicine || this.medicine.trim() === '';
+    this.tabletError = !this.tablet || this.tablet.trim() === '';
+    
+    if (!this.dose) {
+      this.doseError = true;
+      this.doseErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidNumber(this.dose)) {
+      this.doseError = true;
+      this.doseErrorMessage = 'VALUE_MUST_BE_BETWEEN_1_AND_99';
+    } else {
+      this.doseError = false;
+      this.doseErrorMessage = '';
+    }
+
+    this.routeError = !this.route || this.route.trim() === '';
+    this.statusError = !this.status || this.status.trim() === '';
+
+    if (
+      this.identificationMethodError ||
+      this.additionalExplanationError ||
+      this.medicineError ||
+      this.tabletError ||
+      this.doseError ||
+      this.routeError ||
+      this.statusError
+    ) {
+      return;
+    }
+
     this.saveMedicine.emit({
       medicine: this.medicine,
       tablet: this.tablet,

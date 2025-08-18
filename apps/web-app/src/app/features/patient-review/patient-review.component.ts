@@ -629,14 +629,14 @@ export class PatientReviewComponent implements OnInit {
     lastModified_last6Months: false,
     lastModified_lastYear: false,
     lastModified_customInterval: false,
-    lastModifiedDate: '',
+    lastModifiedDate: new Date().toISOString().split('T')[0],
     routeOfAdministration: '',
     diagnosis: '',
     addAdditionalInformation: '',
-    selectTimeRange: '',
-    startDate: '',
+    selectTimeRange: new Date().toISOString().split('T')[0],
+    startDate: new Date().toISOString().split('T')[0],
     medicineTableData: [
-      { identificationMethod: 'Social Security Number', additionalExplanation: 'asd', checked: false, color: '#00FF00', medicine: 'Panadol', table: '1g', year: '1x3', route: 'PO', annosraja: 99, status: 'If necessary' }
+      { identificationMethod: 'Social Security Number', additionalExplanation: 'asd', checked: false, color: '#00FF00', medicine: 'Panadol', tablet: '1g', year: '1x3', route: 'PO', annosraja: 99, status: 'If necessary' }
     ],
     prescriptions: [
       { patientName: 'John Doe', drug: 'Aspirin', quantity: 30, quality: '500mg', numberOfPackages: 2, deadline: '2024-07-31', validityPeriod: '6 months', alert: 'Expiring soon', alertType: 1 }

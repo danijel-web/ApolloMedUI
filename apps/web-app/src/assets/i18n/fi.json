@@ -850,6 +850,8 @@
     "PATIENT_ID_IS_REQUIRED": "Potilastunnus on pakollinen",
     "PATIENT_DISPLAY": "Potilasnäyttö",
     "EVENT_ID": "Tapahtumatunnus",
+    "VALUE_MUST_BE_BETWEEN_1_AND_99": "Arvo on pakollinen ja se on välillä 1-99",
+    "WRITE_THE_NAME_OF_THE_INGREDIENT...": "Kirjoita aineen nimi...",
     
     "ADD_DIAGNOSIS": "Lisää diagnosi",
     "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"

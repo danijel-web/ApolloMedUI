@@ -149,6 +149,7 @@
               <label class="block text-[15px] text-[#464646]">{{ 'LAST_YEAR' | translate }}</label>
             </div>
             <app-date-picker [(value)]="data.lastModifiedDate" placeholder="{{ 'CUSTOM_TIME_RANGE' | translate }}" (valueChange)="onFieldChange()"></app-date-picker>
+            <div *ngIf="lastModifiedDateError" class="text-red-500 text-xs">{{ lastModifiedDateErrorMessage | translate }}</div>
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:flex xl:flex-row items-end mt-6 gap-6">
@@ -156,26 +157,31 @@
             <label class="block text-[15px] font-semibold text-[#464646]">{{ 'BY_DIAGNOSIS' | translate }}</label>
             <label class="block text-[15px] text-[#323232]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</label>
             <app-input [(value)]="data.routeOfAdministration" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-input>
+            <div *ngIf="routeOfAdministrationError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
             <label class="block text-[15px] font-semibold text-[#464646]">&nbsp;</label>
             <label class="block text-[15px] text-[#323232]">{{ 'DIAGNOSIS' | translate }}</label>
             <app-input [(value)]="data.diagnosis" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-input>
+            <div *ngIf="diagnosisError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
             <label class="block text-[15px] font-semibold text-[#464646]">{{ 'IF_NEEDED' | translate }}</label>
             <label class="block text-[15px] text-[#323232]">{{ 'ADD_ADDITIONAL_INFORMATION' | translate }}</label>
             <app-input [(value)]="data.addAdditionalInformation" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-input>
+            <div *ngIf="addAdditionalInformationError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
             <label class="block text-[15px] font-semibold text-[#464646]">&nbsp;</label>
             <label class="block text-[15px] text-[#323232]">{{ 'SELECT_TIME_RANGE_IF_NEEDED' | translate }}</label>
             <app-date-picker plceholder="" [(value)]="data.selectTimeRange" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-date-picker>
+            <div *ngIf="selectTimeRangeError" class="text-red-500 text-xs">{{ selectTimeRangeErrorMessage | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
             <label class="block text-[15px] font-semibold text-[#464646]">{{ 'SELECT_TIME' | translate }}</label>
             <label class="block text-[15px] text-[#323232]">{{ 'SELECT_START_DATE' | translate }}</label>
             <app-date-picker plceholder="" [(value)]="data.startDate" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-date-picker>
+            <div *ngIf="startDateError" class="text-red-500 text-xs">{{ startDateErrorMessage | translate }}</div>
           </div>
         </div>
       </div>
@@ -264,7 +270,7 @@
         </div>
       </div>
     <div class="flex flex-row items-center justify-start mt-4 gap-3">
-      <button class="bg-[#0880EA] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold cursor-pointer">{{ 'SAVE' | translate }}</button>
+      <button class="bg-[#0880EA] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold cursor-pointer" (click)="onSaveClick()">{{ 'SAVE' | translate }}</button>
       <button class="bg-[#00447F] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold cursor-pointer" (click)="onTestInteractions()">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
       <button class="bg-[#C6CED9] text-white px-3 shadow-sm py-1 rounded-[6px] font-semibold flex flex-row items-center gap-1 cursor-pointer">
         <mat-icon class="!text-[13px] !w-[13px] !h-[13px] !text-[#465261]">print</mat-icon>
