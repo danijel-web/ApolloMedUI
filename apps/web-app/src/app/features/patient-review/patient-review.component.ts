@@ -678,7 +678,7 @@ export class PatientReviewComponent implements OnInit {
     sampleCollectionOptions: ['Outpatient laboratory A', 'Emergency laboratory'],
     sampleCollection: '',
     referralType: 'single',
-    sampleCollectionTime: '',
+    sampleCollectionTime: new Date().toISOString().split('T')[0],
     additionalInformation: '',
     selectedTestOrder: [], // <-- add this line
   };

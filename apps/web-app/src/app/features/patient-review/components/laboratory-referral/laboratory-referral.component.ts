@@ -39,6 +39,11 @@ export class LaboratoryReferralComponent {
   @Input() selectedTestOrder: string[] = [];
   @Output() selectedTestOrderChange = new EventEmitter<string[]>();
   @Input() testOrderOptions: any[] = [];
+  laboratoryTestError = false;
+  sampleCollectionError = false;
+  sampleCollectionTimeError = false;
+  additionalInformationError = false;
+  selectedTestOrderError = false;
 
 
   onCloseSidebar() {
@@ -62,6 +67,25 @@ export class LaboratoryReferralComponent {
   getTestOrderTitle(value: string): string {
     const found = this.testOrderOptions.find(option => option.value === value);
     return found ? found.title : value;
+  }
+
+  onSaveClick() {
+    this.laboratoryTestError = !this.data.laboratoryTest || this.data.laboratoryTest === '';
+    this.sampleCollectionError = !this.data.sampleCollection || this.data.sampleCollection === '';
+    this.sampleCollectionTimeError = !this.data.sampleCollectionTime || this.data.sampleCollectionTime === '';
+    this.additionalInformationError = !this.data.additionalInformation || this.data.additionalInformation.trim() === '';
+    this.selectedTestOrderError = !this.data.selectedTestOrder || !Array.isArray(this.data.selectedTestOrder) || this.data.selectedTestOrder.length === 0;
+
+    if (
+      this.laboratoryTestError ||
+      this.sampleCollectionError ||
+      this.sampleCollectionTimeError ||
+      this.additionalInformationError ||
+      this.selectedTestOrderError
+    ) {
+      return;
+    }
+    // Save logic here
   }
 
 
