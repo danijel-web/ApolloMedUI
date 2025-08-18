@@ -37,7 +37,7 @@
             <div class="flex flex-col gap-2 flex-1">
               <label class="block text-[18px] text-[#464646]">{{ 'ID' | translate }}</label>
               <app-input [(value)]="data.parentPersonalId" (valueChange)="onFieldChange()"></app-input>
-              <div *ngIf="parentPersonalIdError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+              <div *ngIf="parentPersonalIdError" class="text-red-500 text-sm">{{ parentPersonalIdErrorMessage | translate }}</div>
             </div>
             <div class="flex flex-col gap-2 flex-1">
                 <label class="block text-[18px] text-[#464646]">{{ 'FIRST_NAME' | translate }}</label>
@@ -55,7 +55,7 @@
             <div class="flex flex-col gap-2 flex-1">
                 <label class="block text-[18px] text-[#464646]">{{ 'ID' | translate }}</label>
                 <app-input [(value)]="data.guardianPersonalId" (valueChange)="onFieldChange()"></app-input>
-                <div *ngIf="guardianPersonalIdError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                <div *ngIf="guardianPersonalIdError" class="text-red-500 text-sm">{{ guardianPersonalIdErrorMessage | translate }}</div>
             </div>
             <div class="flex flex-col gap-2 flex-1">
                 <label class="block mb-2 text-[18px] text-[#464646]">{{ 'FIRST_NAME' | translate }}</label>

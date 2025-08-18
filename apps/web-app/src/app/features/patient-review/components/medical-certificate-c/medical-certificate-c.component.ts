@@ -58,6 +58,7 @@ export class MedicalCertificateCComponent {
   signDateErrorMessage = '';
   dayNurseErrorMessage = '';
   dateErrorMessage = '';
+  personalIdErrorMessage = '';
 
   onCloseSidebar() {
     this.closeSidebar.emit();
@@ -72,8 +73,22 @@ export class MedicalCertificateCComponent {
     return !isNaN(date.getTime());
   }
 
+  isSevenDigitNumber(input: string) {
+    return /^\d{7}$/.test(input);
+  }
+
   onSaveClick() {
-    this.personalIdError = !this.data.personalId || this.data.personalId.trim() === '';
+    if (!this.data.personalId) {
+      this.personalIdError = true;
+      this.personalIdErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isSevenDigitNumber(this.data.personalId)) {
+      this.personalIdError = true;
+      this.personalIdErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.personalIdError = false;
+      this.personalIdErrorMessage = '';
+    }
+
     this.lastAndFirstNameError = !this.data.lastAndFirstName || this.data.lastAndFirstName.trim() === '';
     this.streetAddressError = !this.data.streetAddress || this.data.streetAddress.trim() === '';
     this.postalCodeError = !this.data.postalCode || this.data.postalCode.trim() === '';

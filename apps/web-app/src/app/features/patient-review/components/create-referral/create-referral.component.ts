@@ -48,6 +48,7 @@ export class CreateReferralComponent {
   phoneNumberHomeErrorMessage = '';
   phoneNumberWorkErrorMessage = '';
   phoneNumberErrorMessage = '';
+  personalIdErrorMessage = '';
 
   onCloseSidebar() {
     this.closeSidebar.emit();
@@ -60,6 +61,10 @@ export class CreateReferralComponent {
   isValidDate(input: string) {
     const date = new Date(input);
     return !isNaN(date.getTime());
+  }
+
+  isSevenDigitNumber(input: string) {
+    return /^\d{7}$/.test(input);
   }
 
   onSaveClick() {
@@ -89,7 +94,18 @@ export class CreateReferralComponent {
 
     this.nameAndAddressOfReceivingHospitalError = !this.data.nameAndAddressOfReceivingHospital;
     this.specialtyToWhichReferredError = !this.data.specialtyToWhichReferred;
-    this.personalIdError = !this.data.personalId;
+    
+    if (!this.data.personalId) {
+      this.personalIdError = true;
+      this.personalIdErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isSevenDigitNumber(this.data.personalId)) {
+      this.personalIdError = true;
+      this.personalIdErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.personalIdError = false;
+      this.personalIdErrorMessage = '';
+    }
+
     this.patientLastAndFirstNamesError = !this.data.patientLastAndFirstNames;
     this.occupationError = !this.data.occupation;
     this.patientStreetAddressError = !this.data.patientStreetAddress;

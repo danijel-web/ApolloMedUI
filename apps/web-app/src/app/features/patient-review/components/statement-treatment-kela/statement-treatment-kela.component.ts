@@ -30,6 +30,8 @@ export class StatementTreatmentKelaComponent {
   firstItemCol4Error = false;
   firstItemCol5Error = false;
 
+  personalIdErrorMessage = '';
+
   private isEmpty(value: any): boolean {
     return value === undefined || value === null || (typeof value === 'string' && value.trim() === '');
   }
@@ -86,13 +88,23 @@ export class StatementTreatmentKelaComponent {
       }
     }
   }
+
+  isSevenDigitNumber(input: string) {
+    return /^\d{7}$/.test(input);
+  }
   
   onSaveClick() {
     this.patientNameError = this.isEmpty(this.data.patientName);
-    this.personalIdError = this.isEmpty(this.data.personalId);
-    this.nameOfTheExaminingUnit1Error = this.isEmpty(this.data.nameOfTheExaminingUnit1);
-    this.totalCostsError = this.isEmpty(this.data.totalCosts);
-    this.totalReimbursementsError = this.isEmpty(this.data.totalReimbursements);
+    if (!this.data.personalId) {
+      this.personalIdError = true;
+      this.personalIdErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isSevenDigitNumber(this.data.personalId)) {
+      this.personalIdError = true;
+      this.personalIdErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.personalIdError = false;
+      this.personalIdErrorMessage = '';
+    }
     this.nameOfTheExaminingUnit2Error = this.isEmpty(this.data.nameOfTheExaminingUnit2);
     this.patientCoPaymentShareError = this.isEmpty(this.data.patientCoPaymentShare);
     this.placeAndTimeSignatureError = this.isEmpty(this.data.placeAndTimeSignature);

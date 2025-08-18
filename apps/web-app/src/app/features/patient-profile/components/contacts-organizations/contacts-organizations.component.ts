@@ -64,7 +64,7 @@ export class ContactsOrganizationsComponent {
   streetAddressPattern = /.+/;
   zipCodePattern = /^[0-9]{5}$/;
   cityPattern = /.+/;
-  personalIdNumberPattern = /^[0-9]{6}[-+A][0-9]{3}[A-Z0-9]$/;
+  personalIdNumberPattern = /^[0-9]{7}$/;
   personalIdNumberErrorMessage = '';
   emailErrorMessage = '';
   zipCodeErrorMessage = '';

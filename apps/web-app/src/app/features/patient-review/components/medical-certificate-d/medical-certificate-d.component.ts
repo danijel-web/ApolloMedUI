@@ -38,6 +38,8 @@ export class MedicalCertificateDComponent {
 
   contactPersonEmailAddressErrorMessage = '';
   contactPersonPhoneNumberErrorMessage = '';
+  parentPersonalIdErrorMessage = '';
+  guardianPersonalIdErrorMessage = '';
 
 
   emailPattern = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
@@ -80,14 +82,38 @@ export class MedicalCertificateDComponent {
     this.dataChange.emit({ ...this.data });
   }
 
+  isSevenDigitNumber(input: string) {
+    return /^\d{7}$/.test(input);
+  }
+
   onSaveClick() {
     this.delayedDisplayError = !this.data.delayedDisplayToPatient;
-    this.parentPersonalIdError = !this.data.parentPersonalId;
+    if (!this.data.parentPersonalId) {
+      this.parentPersonalIdError = true;
+      this.parentPersonalIdErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isSevenDigitNumber(this.data.parentPersonalId)) {
+      this.parentPersonalIdError = true;
+      this.parentPersonalIdErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.parentPersonalIdError = false;
+      this.parentPersonalIdErrorMessage = '';
+    }
     this.parentFirstNameError = !this.data.parentFirstName;
     this.parentLastNameError = !this.data.parentLastName;
-    this.guardianPersonalIdError = !this.data.guardianPersonalId;
+
+    if (!this.data.guardianPersonalId) {
+      this.guardianPersonalIdError = true;
+      this.guardianPersonalIdErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isSevenDigitNumber(this.data.guardianPersonalId)) {
+      this.guardianPersonalIdError = true;
+      this.guardianPersonalIdErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.guardianPersonalIdError = false;
+      this.guardianPersonalIdErrorMessage = '';
+    }
     this.guardianFirstNameError = !this.data.guardianFirstName;
     this.guardianLastNameError = !this.data.guardianLastName;
+
     this.theChildHasADiseaseIllnessOrInjuryError = !this.data.theChildHasADiseaseIllnessOrInjury;
     this.theChildIllnessIsRapidlyProgressingError = !this.data.theChildIllnessIsRapidlyProgressing;
     this.anyOtherRelevantRemarksError = !this.data.anyOtherRelevantRemarks;

@@ -60,7 +60,7 @@
     <div class="flex flex-col gap-2">
       <label class="block text-[18px] text-[#464646]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
       <app-input [(value)]="data.personalId" (valueChange)="onFieldChange()"></app-input>
-      <div *ngIf="personalIdError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+      <div *ngIf="personalIdError" class="text-red-500 text-sm">{{ personalIdErrorMessage | translate }}</div>
     </div>
   
     <div class="flex flex-col gap-2">
