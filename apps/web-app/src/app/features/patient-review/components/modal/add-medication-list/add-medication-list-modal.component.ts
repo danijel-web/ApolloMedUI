@@ -54,13 +54,24 @@ export class AddMedicationListModalComponent {
     lastModified_last3Months: boolean = false;
     lastModified_lastYear: boolean = false;
     lastModified_customInterval: boolean = false;
-    lastModifiedDate: string = '';
+    lastModifiedDate: string = new Date().toISOString().split('T')[0];
   
     routeOfAdministration: string = '';
     diagnosis: string = '';
     addAdditionalInformation: string = '';
-    selectTimeRange: string = '';
-    selectStartDate: string = '';
+    selectTimeRange: string = new Date().toISOString().split('T')[0];
+    selectStartDate: string = new Date().toISOString().split('T')[0];
+
+    routeOfAdministrationError: boolean = false;
+    diagnosisError: boolean = false;
+    addAdditionalInformationError: boolean = false;
+    selectTimeRangeError: boolean = false;
+    selectStartDateError: boolean = false;
+    lastModifiedDateError: boolean = false;
+
+    lastModifiedDateErrorMessage = '';
+    selectTimeRangeErrorMessage = '';
+    selectStartDateErrorMessage = '';
     
     // Add Medicine Modal Table Data
     medicineTableData = [
@@ -72,4 +83,60 @@ export class AddMedicationListModalComponent {
     closeAddMedicineModal() {
         this.close.emit();
     }
+
+    isValidDate(input: string) {
+      const date = new Date(input);
+      return !isNaN(date.getTime());
+    }
+
+    onSaveClick() {
+      this.routeOfAdministrationError = !this.routeOfAdministration || this.routeOfAdministration.trim() === '';
+      this.diagnosisError = !this.diagnosis || this.diagnosis.trim() === '';
+      this.addAdditionalInformationError = !this.addAdditionalInformation || this.addAdditionalInformation.trim() === '';
+
+      if (!this.lastModifiedDate) {
+        this.lastModifiedDateError = true;
+        this.lastModifiedDateErrorMessage = 'VALUE_IS_REQUIRED';
+      } else if (!this.isValidDate(this.lastModifiedDate)) {
+        this.lastModifiedDateError = true;
+        this.lastModifiedDateErrorMessage = 'INVALID_INPUT';
+      } else {
+        this.lastModifiedDateError = false;
+        this.lastModifiedDateErrorMessage = '';
+      }
+  
+      if (!this.selectStartDate) {
+        this.selectStartDateError = true;
+        this.selectStartDateErrorMessage = 'VALUE_IS_REQUIRED';
+      } else if (!this.isValidDate(this.selectStartDate)) {
+        this.selectStartDateError = true;
+        this.selectStartDateErrorMessage = 'INVALID_INPUT';
+      } else {
+        this.selectStartDateError = false;
+        this.selectStartDateErrorMessage = '';
+      }
+      
+      if (!this.selectTimeRange) {
+        this.selectTimeRangeError = true;
+        this.selectTimeRangeErrorMessage = 'VALUE_IS_REQUIRED';
+      } else if (!this.isValidDate(this.selectTimeRange)) {
+        this.selectTimeRangeError = true;
+        this.selectTimeRangeErrorMessage = 'INVALID_INPUT';
+      } else {
+        this.selectTimeRangeError = false;
+        this.selectTimeRangeErrorMessage = '';
+      }
+
+      if (
+        this.lastModifiedDateError ||
+        this.routeOfAdministrationError ||
+        this.diagnosisError ||
+        this.addAdditionalInformationError ||
+        this.selectTimeRangeError ||
+        this.selectStartDateError
+      ) {
+        return;
+      }
+      console.log('onSaveClick');
+  }
 }
