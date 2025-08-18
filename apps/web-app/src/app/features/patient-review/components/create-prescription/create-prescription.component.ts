@@ -20,11 +20,59 @@ export class CreatePrescriptionComponent {
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
 
+  identificationMethodError = false;
+  additionalExplanationError = false;
+  activeIngredientError = false;
+  purposeOfMedicationError = false;
+  entryMethodError = false;
+  dosageInstructionsError = false;
+  packageSizeError = false;
+  numberOfPackagesError = false;
+  iterationError = false;
+  medicationStartDateError = false;
+  expirationDateError = false;
+  messageToPharmacyError = false;
+  reasonForTreatmentDescError = false;
+
   onCloseSidebar() {
     this.closeSidebar.emit();
   }
 
   onFieldChange() {
     this.dataChange.emit(this.data);
+  }
+
+  onSave() {
+    this.identificationMethodError = !this.data.identificationMethod || this.data.identificationMethod.toString().trim() === '';
+    this.additionalExplanationError = !this.data.additionalExplanation || this.data.additionalExplanation.toString().trim() === '';
+    this.activeIngredientError = !this.data.activeIngredient || this.data.activeIngredient.toString().trim() === '';
+    this.purposeOfMedicationError = !this.data.purposeOfMedication || this.data.purposeOfMedication.toString().trim() === '';
+    this.entryMethodError = !this.data.entryMethod || this.data.entryMethod.toString().trim() === '';
+    this.dosageInstructionsError = !this.data.dosageInstructions || this.data.dosageInstructions.toString().trim() === '';
+    this.packageSizeError = !this.data.packageSize || this.data.packageSize.toString().trim() === '';
+    this.numberOfPackagesError = !this.data.numberOfPackages || this.data.numberOfPackages.toString().trim() === '';
+    this.iterationError = !this.data.iteration || this.data.iteration.toString().trim() === '';
+    this.medicationStartDateError = !this.data.medicationStartDate || this.data.medicationStartDate.toString().trim() === '';
+    this.expirationDateError = !this.data.expirationDate || this.data.expirationDate.toString().trim() === '';
+    this.messageToPharmacyError = !this.data.messageToPharmacy || this.data.messageToPharmacy.toString().trim() === '';
+    this.reasonForTreatmentDescError = this.data.reasonForTreatment === 'other' && (!this.data.reasonForTreatmentDesc || this.data.reasonForTreatmentDesc.toString().trim() === '');
+
+    if (
+      this.identificationMethodError ||
+      this.additionalExplanationError ||
+      this.activeIngredientError ||
+      this.purposeOfMedicationError ||
+      this.entryMethodError ||
+      this.dosageInstructionsError ||
+      this.packageSizeError ||
+      this.numberOfPackagesError ||
+      this.iterationError ||
+      this.medicationStartDateError ||
+      this.expirationDateError ||
+      this.messageToPharmacyError
+    ) {
+      return;
+    }
+    this.saveCreatePrescription.emit(this.data);
   }
 } 
