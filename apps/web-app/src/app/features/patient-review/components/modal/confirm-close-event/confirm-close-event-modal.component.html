@@ -12,10 +12,12 @@
         <div class="flex flex-col gap-2">
           <div class="text-[18px] text-[#464646]">{{ 'VISIT_CODE' | translate }}</div>
           <app-input [(value)]="visitCode" class="w-full"></app-input>
+          <div *ngIf="visitCodeError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col gap-2">
           <div class="text-[18px] text-[#464646]">{{ 'PROCEDURE_CODE' | translate }}:</div>
           <app-input [(value)]="procedureCode" class="w-full"></app-input>
+          <div *ngIf="procedureCodeError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
       </div>
 
@@ -23,26 +25,31 @@
         <div class="flex flex-col gap-2">
           <div class="text-[18px] text-[#464646]">{{ 'WHO_PAYS' | translate }}</div>
           <app-select placeholder="{{ 'SELECT' | translate }}" [options]="payers" [(value)]="selectedPayer"></app-select>
+          <div *ngIf="selectedPayerError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col gap-2">
           <div class="text-[18px] text-[#464646]">{{ 'CHOOSE_SERVICE' | translate }}</div>
           <app-input [(value)]="chooseService" class="w-full"></app-input>
+          <div *ngIf="chooseServiceError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
 
         <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
           <div class="flex flex-col gap-2 w-full">
             <label class="block text-[18px] text-[#464646]">{{ 'SERVICE_DURATION' | translate }}</label>
-            <app-input [(value)]="payer"></app-input>
+            <app-input [(value)]="serviceDuration"></app-input>
+            <div *ngIf="serviceDurationError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col gap-2 w-full">
             <label class="block text-[18px] text-[#464646]">{{ 'PRICE' | translate }}:</label>
             <app-input [(value)]="price"></app-input>
+            <div *ngIf="priceError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
         </div>
 
         <div class="flex flex-col gap-2">
           <div class="text-[18px] text-[#464646]">{{ 'PAYER' | translate }}</div>
           <app-input [(value)]="payer" class="w-full"></app-input>
+          <div *ngIf="payerError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
       </div>
 

@@ -31,11 +31,38 @@ export class ConfirmCloseEventModalComponent {
   price: string = '';
   payer: string = '';
 
+  visitCodeError = false;
+  procedureCodeError = false;
+  selectedPayerError = false;
+  chooseServiceError = false;
+  serviceDurationError = false;
+  priceError = false;
+  payerError = false;
+
   onClose() {
     this.closeConfirmModal.emit();
   }
 
   onConfirm() {
+    this.visitCodeError = !this.visitCode;
+    this.procedureCodeError = !this.procedureCode;
+    this.selectedPayerError = !this.selectedPayer;
+    this.chooseServiceError = !this.chooseService;
+    this.serviceDurationError = !this.serviceDuration;
+    this.priceError = !this.price;
+    this.payerError = !this.payer;
+
+    if (
+      this.visitCodeError ||
+      this.procedureCodeError ||
+      this.selectedPayerError ||
+      this.chooseServiceError ||
+      this.serviceDurationError ||
+      this.priceError ||
+      this.payerError
+    ) {
+      return;
+    }
     // Remove from dummyWorkList
     const workListIndex = dummyWorkList.findIndex(w => w.appointmentId === this.eventId);
     if (workListIndex !== -1) {
