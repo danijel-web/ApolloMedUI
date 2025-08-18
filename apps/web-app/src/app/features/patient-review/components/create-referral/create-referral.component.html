@@ -7,7 +7,7 @@
                 class="w-full bg-white shadow-sm border-[#DFDFDF] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
       <div *ngIf="referingInstitutionError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
-    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'DATE' | translate }}</label>
         <app-input [(value)]="data.date" (valueChange)="onFieldChange()"></app-input>
@@ -81,14 +81,14 @@
       <div *ngIf="patientStreetAddressError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     
-    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'POSTAL_CODE' | translate }}</label>
         <app-input [(value)]="data.postalCode" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="postalCodeError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
       <div class="flex flex-col gap-2 w-full">
-        <label class="block mb-2 text-[18px] text-[#464646]">{{ 'POSTAL_CITY' | translate }}</label>
+        <label class="block text-[18px] text-[#464646]">{{ 'POSTAL_CITY' | translate }}</label>
         <app-input [(value)]="data.postalCity" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="postalCityError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
@@ -100,7 +100,7 @@
       <div *ngIf="homeMunicipalityError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
-    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4  items-center">
+    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'PHONE_NUMBER_HOME' | translate }}</label>
         <app-input [(value)]="data.phoneNumberHome" (valueChange)="onFieldChange()"></app-input>

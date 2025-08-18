@@ -69,9 +69,9 @@ export class AddMedicationListModalComponent {
     selectStartDateError: boolean = false;
     lastModifiedDateError: boolean = false;
 
-    lastModifiedDateErrorMessage = '';
-    selectTimeRangeErrorMessage = '';
-    selectStartDateErrorMessage = '';
+    lastModifiedDateErrorMessage = 'VALUE_IS_REQUIRED';
+    selectTimeRangeErrorMessage = 'VALUE_IS_REQUIRED';
+    selectStartDateErrorMessage = 'VALUE_IS_REQUIRED';
     
     // Add Medicine Modal Table Data
     medicineTableData = [
@@ -102,7 +102,7 @@ export class AddMedicationListModalComponent {
         this.lastModifiedDateErrorMessage = 'INVALID_INPUT';
       } else {
         this.lastModifiedDateError = false;
-        this.lastModifiedDateErrorMessage = '';
+        this.lastModifiedDateErrorMessage = 'VALUE_IS_REQUIRED';
       }
   
       if (!this.selectStartDate) {
@@ -113,7 +113,7 @@ export class AddMedicationListModalComponent {
         this.selectStartDateErrorMessage = 'INVALID_INPUT';
       } else {
         this.selectStartDateError = false;
-        this.selectStartDateErrorMessage = '';
+        this.selectStartDateErrorMessage = 'VALUE_IS_REQUIRED';
       }
       
       if (!this.selectTimeRange) {
@@ -124,7 +124,7 @@ export class AddMedicationListModalComponent {
         this.selectTimeRangeErrorMessage = 'INVALID_INPUT';
       } else {
         this.selectTimeRangeError = false;
-        this.selectTimeRangeErrorMessage = '';
+        this.selectTimeRangeErrorMessage = 'VALUE_IS_REQUIRED';
       }
 
       if (

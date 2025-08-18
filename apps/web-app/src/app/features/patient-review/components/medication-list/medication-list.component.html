@@ -157,31 +157,31 @@
             <label class="block text-[15px] font-semibold text-[#464646]">{{ 'BY_DIAGNOSIS' | translate }}</label>
             <label class="block text-[15px] text-[#323232]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</label>
             <app-input [(value)]="data.routeOfAdministration" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-input>
-            <div *ngIf="routeOfAdministrationError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            <div [ngClass]="routeOfAdministrationError ? 'text-red-500 text-xs' : 'text-[#f2f4f7] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
             <label class="block text-[15px] font-semibold text-[#464646]">&nbsp;</label>
             <label class="block text-[15px] text-[#323232]">{{ 'DIAGNOSIS' | translate }}</label>
             <app-input [(value)]="data.diagnosis" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-input>
-            <div *ngIf="diagnosisError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            <div [ngClass]="diagnosisError ? 'text-red-500 text-xs' : 'text-[#f2f4f7] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
             <label class="block text-[15px] font-semibold text-[#464646]">{{ 'IF_NEEDED' | translate }}</label>
             <label class="block text-[15px] text-[#323232]">{{ 'ADD_ADDITIONAL_INFORMATION' | translate }}</label>
             <app-input [(value)]="data.addAdditionalInformation" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-input>
-            <div *ngIf="addAdditionalInformationError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            <div [ngClass]="addAdditionalInformationError ? 'text-red-500 text-xs' : 'text-[#f2f4f7] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
             <label class="block text-[15px] font-semibold text-[#464646]">&nbsp;</label>
             <label class="block text-[15px] text-[#323232]">{{ 'SELECT_TIME_RANGE_IF_NEEDED' | translate }}</label>
             <app-date-picker plceholder="" [(value)]="data.selectTimeRange" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-date-picker>
-            <div *ngIf="selectTimeRangeError" class="text-red-500 text-xs">{{ selectTimeRangeErrorMessage | translate }}</div>
+            <div [ngClass]="selectTimeRangeError ? 'text-red-500 text-xs' : 'text-[#f2f4f7] text-xs'">{{ selectTimeRangeErrorMessage | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
             <label class="block text-[15px] font-semibold text-[#464646]">{{ 'SELECT_TIME' | translate }}</label>
             <label class="block text-[15px] text-[#323232]">{{ 'SELECT_START_DATE' | translate }}</label>
             <app-date-picker plceholder="" [(value)]="data.startDate" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-date-picker>
-            <div *ngIf="startDateError" class="text-red-500 text-xs">{{ startDateErrorMessage | translate }}</div>
+            <div [ngClass]="startDateError ? 'text-red-500 text-xs' : 'text-[#f2f4f7] text-xs'">{{ startDateErrorMessage | translate }}</div>
           </div>
         </div>
       </div>

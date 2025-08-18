@@ -57,9 +57,9 @@ export class MedicationListComponent implements OnInit {
   startDateError = false;
   lastModifiedDateError = false;
 
-  lastModifiedDateErrorMessage = '';
-  selectTimeRangeErrorMessage = '';
-  startDateErrorMessage = '';
+  lastModifiedDateErrorMessage = 'VALUE_IS_REQUIRED';
+  selectTimeRangeErrorMessage = 'VALUE_IS_REQUIRED';
+  startDateErrorMessage = 'VALUE_IS_REQUIRED';
 
   ngOnInit(): void {
     this.patientId = this.route.snapshot.paramMap.get('patientId');
@@ -129,7 +129,7 @@ export class MedicationListComponent implements OnInit {
       this.lastModifiedDateErrorMessage = 'INVALID_INPUT';
     } else {
       this.lastModifiedDateError = false;
-      this.lastModifiedDateErrorMessage = '';
+      this.lastModifiedDateErrorMessage = 'VALUE_IS_REQUIRED';
     }
 
     if (!this.data.startDate) {
@@ -140,7 +140,7 @@ export class MedicationListComponent implements OnInit {
       this.startDateErrorMessage = 'INVALID_INPUT';
     } else {
       this.startDateError = false;
-      this.startDateErrorMessage = '';
+      this.startDateErrorMessage = 'VALUE_IS_REQUIRED';
     }
     
     if (!this.data.selectTimeRange) {
@@ -151,7 +151,7 @@ export class MedicationListComponent implements OnInit {
       this.selectTimeRangeErrorMessage = 'INVALID_INPUT';
     } else {
       this.selectTimeRangeError = false;
-      this.selectTimeRangeErrorMessage = '';
+      this.selectTimeRangeErrorMessage = 'VALUE_IS_REQUIRED';
     }
 
     if (

@@ -12,7 +12,7 @@
       </div>
     </div>
   
-    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-end">
+    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'IDENTIFICATION_METHOD' | translate }}:</label>
         <app-select class="!h-[42px]" placeholder="{{ 'SELECT' | translate }}" [options]="data.identificationMethodOptions" [(value)]="data.identificationMethod" (valueChange)="onFieldChange()"></app-select>
@@ -58,7 +58,7 @@
       <app-input [(value)]="data.purposeOfMedication" (valueChange)="onFieldChange()" placeholder="{{ 'ENTER_THE_PURPOSE_OF_THE_MEDICATION' | translate }}..."></app-input>
       <div *ngIf="purposeOfMedicationError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
-    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'ENTRY_METHOD' | translate }}:</label>
         <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.entryMethodOptions" [(value)]="data.entryMethod" (valueChange)="onFieldChange()"></app-select>
@@ -74,7 +74,7 @@
 
   <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
     <label class="block text-[18px] font-semibold text-[#464646]">{{ 'MEDICATION_QUANTITY_AND_ADDITIONAL_INFORMATION' | translate }}</label>
-    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'PACKAGE_SIZE' | translate }}:</label>
         <app-input [(value)]="data.packageSize" (valueChange)="onFieldChange()"></app-input>
@@ -99,7 +99,7 @@
         <div *ngIf="iterationError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
     </div>
-    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'MEDICATION_START_DATE' | translate }}:</label>
         <app-date-picker class="!h-[42px]" placeholder="{{ 'MEDICATION_START_DATE' | translate }}" [(value)]="data.medicationStartDate" (valueChange)="onFieldChange()"></app-date-picker>

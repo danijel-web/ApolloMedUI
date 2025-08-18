@@ -24,7 +24,7 @@
             <app-input [disabled]="true"[(value)]="patient.patientId"></app-input>
           </div>
         </div>
-        <div class="md:flex grid grid-cols-1 md:flex-row gap-4 items-end">
+        <div class="md:flex grid grid-cols-1 md:flex-row gap-4">
           <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[#464646]">{{ 'IDENTIFICATION_METHOD' | translate }}:</label>
             <app-select placeholder="{{ 'SELECT' | translate }}" [options]="identificationMethodOptions" [(value)]="identificationMethod"></app-select>
@@ -53,7 +53,7 @@
             <div *ngIf="medicineError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
         </div>
-        <div class="md:flex grid grid-cols-1 md:flex-row gap-4 items-center">
+        <div class="md:flex grid grid-cols-1 md:flex-row gap-4">
           <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[#464646]">{{ 'TABLET' | translate }}:</label>
             <app-input [(value)]="tablet"></app-input>
@@ -65,7 +65,7 @@
             <div *ngIf="doseError" class="text-red-500 text-sm mt-2">{{ doseErrorMessage | translate }}</div>
           </div>
         </div>
-        <div class="md:flex grid grid-cols-1 md:flex-row gap-4 items-end">
+        <div class="md:flex grid grid-cols-1 md:flex-row gap-4">
           <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[#464646]">{{ 'ROUTE' | translate }}:</label>
             <app-input [(value)]="route"></app-input>

@@ -26,7 +26,7 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4 items-end">
+        <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4">
             <div class="flex flex-col flex-1">
                 <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PATIENT_NATIVE_LANGUAGE' | translate }}</label>
                 <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.patientNativeLanguageOptions" [(value)]="data.patientNativeLanguage" (valueChange)="onFieldChange()"></app-select>
@@ -161,7 +161,7 @@
                 <label class="block mb-2 text-[18px] text-[#464646]">{{ 'DOCTOR_NAME' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.doctorName" (valueChange)="onFieldChange()"></app-input>
             </div>
-            <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4 items-center ">
+            <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4">
                 <div class="flex flex-col flex-1">
                     <label class="block mb-2 text-[18px] text-[#464646]">{{ 'DATE' | translate }}</label>                    
                     <app-input [disabled]="true" [(value)]="data.date" (valueChange)="onFieldChange()"></app-input>
