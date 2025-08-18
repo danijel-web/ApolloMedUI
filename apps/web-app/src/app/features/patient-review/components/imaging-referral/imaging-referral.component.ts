@@ -16,6 +16,9 @@ export class ImagingReferralComponent {
   @Output() closeSidebar = new EventEmitter<void>();
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
+  imagingReferralError = false;
+  radiologicalExaminationError = false;
+  textError = false;
 
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
@@ -23,6 +26,16 @@ export class ImagingReferralComponent {
   
   onCloseSidebar() {
     this.closeSidebar.emit();
+  }
+
+  onSaveClick() {
+    this.imagingReferralError = !this.data.imagingReferral || this.data.imagingReferral === '';
+    this.radiologicalExaminationError = !this.data.radiologicalExamination || this.data.radiologicalExamination.length === 0;
+    this.textError = !this.data.text || this.data.text.trim() === '';
+    if (this.imagingReferralError || this.radiologicalExaminationError || this.textError) {
+      return;
+    }
+    // Save logic here
   }
 
 }
