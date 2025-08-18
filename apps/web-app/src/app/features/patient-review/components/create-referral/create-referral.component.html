@@ -104,12 +104,12 @@
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'PHONE_NUMBER_HOME' | translate }}</label>
         <app-input [(value)]="data.phoneNumberHome" (valueChange)="onFieldChange()"></app-input>
-        <div *ngIf="phoneNumberHomeError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+        <div *ngIf="phoneNumberHomeError" class="text-red-500 text-sm">{{ phoneNumberHomeErrorMessage | translate }}</div>
       </div>
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'PHONE_NUMBER_WORK' | translate }}</label>
         <app-input [(value)]="data.phoneNumberWork" (valueChange)="onFieldChange()"></app-input>
-        <div *ngIf="phoneNumberWorkError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+        <div *ngIf="phoneNumberWorkError" class="text-red-500 text-sm">{{ phoneNumberWorkErrorMessage | translate }}</div>
       </div>
     </div>
 
@@ -250,7 +250,7 @@
     <div class="flex flex-col border-[1px] border-[#e1e1e1]  gap-2 p-4">
       <label class="block text-[18px] text-[#464646]">{{ 'PHONE_NUMBER' | translate }}</label>
       <app-input [(value)]="data.phoneNumber" (valueChange)="onFieldChange()"></app-input>
-      <div *ngIf="phoneNumberError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+      <div *ngIf="phoneNumberError" class="text-red-500 text-sm">{{ phoneNumberErrorMessage | translate }}</div>
     </div>
   </div>
 

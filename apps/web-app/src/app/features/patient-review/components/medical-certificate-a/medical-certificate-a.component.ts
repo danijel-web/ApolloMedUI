@@ -18,6 +18,8 @@ export class MedicalCertificateAComponent {
   @Output() dataChange = new EventEmitter<any>();
   @Output() closeSidebar = new EventEmitter<void>();
 
+  phoneNumberPattern = /^\+?[0-9]{7,15}$/;
+
   // Error state for required fields
   delayedDisplayError = false;
   currentJobRoleError = false;
@@ -48,7 +50,8 @@ export class MedicalCertificateAComponent {
   startUnableToWorkErrorMessage = '';
   endUnableToWorkErrorMessage = '';
   dateWhenTheDoctorDiagnosedErrorMessage = '';
-  
+  telephoneNumberErrorMessage = '';
+
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
   }
@@ -171,7 +174,18 @@ export class MedicalCertificateAComponent {
     this.rehabilitationNeedError = !this.data.rehabilitationNeed;
     this.additionalInformationError = !this.data.additionalInformation || this.data.additionalInformation.trim() === '';
     this.placeError = !this.data.place || this.data.place.trim() === '';
-    this.telephoneNumberError = !this.data.telephoneNumber || this.data.telephoneNumber.trim() === '';
+
+    if (!this.data.telephoneNumber) {
+      this.telephoneNumberError = true;
+      this.telephoneNumberErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.phoneNumberPattern.test(this.data.telephoneNumber)) {
+      this.telephoneNumberError = true;
+      this.telephoneNumberErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.telephoneNumberError = false;
+      this.telephoneNumberErrorMessage = '';
+    } 
+
     if (
       this.delayedDisplayError ||
       this.currentJobRoleError ||

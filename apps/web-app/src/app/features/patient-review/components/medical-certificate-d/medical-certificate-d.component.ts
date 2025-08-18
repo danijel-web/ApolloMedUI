@@ -36,6 +36,12 @@ export class MedicalCertificateDComponent {
   contactPersonPhoneNumberError = false;
   placeOfSignatureError = false;
 
+  contactPersonEmailAddressErrorMessage = '';
+  contactPersonPhoneNumberErrorMessage = '';
+
+
+  emailPattern = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
+  phoneNumberPattern = /^\+?[0-9]{7,15}$/;
 
  
   onCloseSidebar() {
@@ -87,8 +93,29 @@ export class MedicalCertificateDComponent {
     this.anyOtherRelevantRemarksError = !this.data.anyOtherRelevantRemarks;
     this.contactPersonFirstNameError = !this.data.contactPersonFirstName;
     this.contactPersonLastNameError = !this.data.contactPersonLastName;
-    this.contactPersonEmailAddressError = !this.data.contactPersonEmailAddress;
-    this.contactPersonPhoneNumberError = !this.data.contactPersonPhoneNumber;
+    
+    if (!this.data.contactPersonEmailAddress) {
+      this.contactPersonEmailAddressError = true;
+      this.contactPersonEmailAddressErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.emailPattern.test(this.data.contactPersonEmailAddress)) {
+      this.contactPersonEmailAddressError = true;
+      this.contactPersonEmailAddressErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.contactPersonEmailAddressError = false;
+      this.contactPersonEmailAddressErrorMessage = '';
+    }
+
+    if (!this.data.contactPersonPhoneNumber) {
+      this.contactPersonPhoneNumberError = true;  
+      this.contactPersonPhoneNumberErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.phoneNumberPattern.test(this.data.contactPersonPhoneNumber)) {
+      this.contactPersonPhoneNumberError = true;
+      this.contactPersonPhoneNumberErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.contactPersonPhoneNumberError = false;
+      this.contactPersonPhoneNumberErrorMessage = '';
+    }
+
     this.placeOfSignatureError = !this.data.placeOfSignature;
 
     if (

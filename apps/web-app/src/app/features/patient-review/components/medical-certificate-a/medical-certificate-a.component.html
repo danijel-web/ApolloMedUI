@@ -257,7 +257,7 @@
                 <div class="flex flex-col flex-1">
                   <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PHONE_NUMBER' | translate }}</label>
                   <app-input [(value)]="data.telephoneNumber" (valueChange)="onFieldChange()"></app-input>
-                  <div *ngIf="telephoneNumberError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                  <div *ngIf="telephoneNumberError" class="text-red-500 text-sm mt-2">{{ telephoneNumberErrorMessage | translate }}</div>
                 </div>
             </div>
     

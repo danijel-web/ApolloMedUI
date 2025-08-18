@@ -17,6 +17,8 @@ export class CreateReferralComponent {
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
 
+  phoneNumberPattern = /^\+?[0-9]{7,15}$/;
+
   referingInstitutionError = false;
   dateError = false;
   dateOfReferralReceiptError = false;
@@ -43,6 +45,9 @@ export class CreateReferralComponent {
 
   dateErrorMessage = '';
   dateOfReferralReceiptErrorMessage = '';
+  phoneNumberHomeErrorMessage = '';
+  phoneNumberWorkErrorMessage = '';
+  phoneNumberErrorMessage = '';
 
   onCloseSidebar() {
     this.closeSidebar.emit();
@@ -91,8 +96,29 @@ export class CreateReferralComponent {
     this.postalCodeError = !this.data.postalCode;
     this.postalCityError = !this.data.postalCity;
     this.homeMunicipalityError = !this.data.homeMunicipality;
-    this.phoneNumberHomeError = !this.data.phoneNumberHome;
-    this.phoneNumberWorkError = !this.data.phoneNumberWork;
+    
+    if (!this.data.phoneNumberHome) {
+      this.phoneNumberHomeError = true;
+      this.phoneNumberHomeErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.phoneNumberPattern.test(this.data.phoneNumberHome)) {
+      this.phoneNumberHomeError = true;
+      this.phoneNumberHomeErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.phoneNumberHomeError = false;
+      this.phoneNumberHomeErrorMessage = '';
+    }
+
+    if (!this.data.phoneNumberWork) {
+      this.phoneNumberWorkError = true;
+      this.phoneNumberWorkErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.phoneNumberPattern.test(this.data.phoneNumberWork)) {
+      this.phoneNumberWorkError = true;
+      this.phoneNumberWorkErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.phoneNumberWorkError = false;
+      this.phoneNumberWorkErrorMessage = '';
+    }
+
     this.diagnosisOrCardinalSymptomError = !this.data.diagnosisOrCardinalSymptom;
     this.medicalHisoryCurrentIllnessError = !this.data.medicalHisoryCurrentIllness;
     this.referringPhysicianSignatureError = !this.data.referringPhysicianSignature;
@@ -100,7 +126,18 @@ export class CreateReferralComponent {
     this.careLevelGroupError = !this.data.careLevelGroup;
     this.chiefPhysicianApprovalError = !this.data.chiefPhysicianApproval;
     this.hospitalError = !this.data.hospital;
-    this.phoneNumberError = !this.data.phoneNumber;
+    
+    if (!this.data.phoneNumber) {
+      this.phoneNumberError = true;
+      this.phoneNumberErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.phoneNumberPattern.test(this.data.phoneNumber)) {
+      this.phoneNumberError = true;
+      this.phoneNumberErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.phoneNumberError = false;
+      this.phoneNumberErrorMessage = '';
+    }
+
     this.patientBringsAttachesOtherDescError = this.data.patientBringsAttaches === 'other' && (!this.data.patientBringsAttachesOtherDesc || this.data.patientBringsAttachesOtherDesc.trim() === '');
 
 

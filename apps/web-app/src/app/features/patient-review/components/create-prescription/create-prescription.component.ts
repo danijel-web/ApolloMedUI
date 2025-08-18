@@ -36,6 +36,7 @@ export class CreatePrescriptionComponent {
 
   expirationDateErrorMessage = '';
   medicationStartDateErrorMessage = '';
+  numberOfPackagesErrorMessage = '';
 
   onCloseSidebar() {
     this.closeSidebar.emit();
@@ -50,6 +51,11 @@ export class CreatePrescriptionComponent {
     return !isNaN(date.getTime());
   }
 
+  isValidNumber(input: string) {
+    const num = Number(input);
+    return !isNaN(num) && num >= 1 && num <= 99;
+  }
+
   onSave() {
     this.identificationMethodError = !this.data.identificationMethod || this.data.identificationMethod.toString().trim() === '';
     this.additionalExplanationError = !this.data.additionalExplanation || this.data.additionalExplanation.toString().trim() === '';
@@ -58,7 +64,18 @@ export class CreatePrescriptionComponent {
     this.entryMethodError = !this.data.entryMethod || this.data.entryMethod.toString().trim() === '';
     this.dosageInstructionsError = !this.data.dosageInstructions || this.data.dosageInstructions.toString().trim() === '';
     this.packageSizeError = !this.data.packageSize || this.data.packageSize.toString().trim() === '';
-    this.numberOfPackagesError = !this.data.numberOfPackages || this.data.numberOfPackages.toString().trim() === '';
+    
+    if (!this.data.numberOfPackages) {
+      this.numberOfPackagesError = true;
+      this.numberOfPackagesErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidNumber(this.data.numberOfPackages)) {
+      this.numberOfPackagesError = true;
+      this.numberOfPackagesErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.numberOfPackagesError = false;
+      this.numberOfPackagesErrorMessage = '';
+    }
+
     this.iterationError = !this.data.iteration || this.data.iteration.toString().trim() === '';
     
     if (!this.data.medicationStartDate) {

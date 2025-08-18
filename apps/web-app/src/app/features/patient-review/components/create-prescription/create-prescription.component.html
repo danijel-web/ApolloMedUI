@@ -83,7 +83,7 @@
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'NUMBER_OF_PACKAGES' | translate }}:</label>
         <app-input [(value)]="data.numberOfPackages" (valueChange)="onFieldChange()"></app-input>
-        <div *ngIf="numberOfPackagesError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+        <div *ngIf="numberOfPackagesError" class="text-red-500 text-xs">{{ numberOfPackagesErrorMessage | translate }}</div>
       </div>
     </div>
     <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
