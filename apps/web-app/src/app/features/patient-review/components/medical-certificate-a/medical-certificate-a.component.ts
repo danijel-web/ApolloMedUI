@@ -39,6 +39,16 @@ export class MedicalCertificateAComponent {
   placeError = false;
   telephoneNumberError = false;
 
+  startAbsenceFromWorkErrorMessage = '';
+  endAbsenceFromWorkErrorMessage = '';
+  startQuarantineErrorMessage = '';
+  endQuarantineErrorMessage = '';
+  startIsolationErrorMessage = '';
+  endIsolationErrorMessage = '';
+  startUnableToWorkErrorMessage = '';
+  endUnableToWorkErrorMessage = '';
+  dateWhenTheDoctorDiagnosedErrorMessage = '';
+  
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
   }
@@ -47,21 +57,116 @@ export class MedicalCertificateAComponent {
     this.closeSidebar.emit();
   }
 
+  isValidDate(input: string) {
+    const date = new Date(input);
+    return !isNaN(date.getTime());
+  }
+
   onSaveClick() {
     this.delayedDisplayError = !this.data.delayedDisplay;
     this.currentJobRoleError = !this.data.currentJobRole || this.data.currentJobRole.trim() === '';
     this.occupationError = !this.data.occupation || this.data.occupation.trim() === '';
     this.primaryEmployerError = !this.data.primaryEmployer || this.data.primaryEmployer.trim() === '';
     this.mainIllnessInjuryError = !this.data.mainIllnessInjury;
-    this.startAbsenceFromWorkError = !this.data.startAbsenceFromWork || this.data.startAbsenceFromWork.trim() === '';
-    this.endAbsenceFromWorkError = !this.data.endAbsenceFromWork || this.data.endAbsenceFromWork.trim() === '';
-    this.startQuarantineError = !this.data.startQuarantine || this.data.startQuarantine.trim() === '';
-    this.endQuarantineError = !this.data.endQuarantine || this.data.endQuarantine.trim() === '';
-    this.startIsolationError = !this.data.startIsolation || this.data.startIsolation.trim() === '';
-    this.endIsolationError = !this.data.endIsolation || this.data.endIsolation.trim() === '';
-    this.startUnableToWorkError = !this.data.startUnableToWork;
-    this.endUnableToWorkError = !this.data.endUnableToWork;
-    this.dateWhenTheDoctorDiagnosedError = !this.data.dateWhenTheDoctorDiagnosed;
+    if (!this.data.startAbsenceFromWork) {
+      this.startAbsenceFromWorkError = true;
+      this.startAbsenceFromWorkErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.startAbsenceFromWork)) {
+      this.startAbsenceFromWorkError = true;
+      this.startAbsenceFromWorkErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.startAbsenceFromWorkError = false;
+      this.startAbsenceFromWorkErrorMessage = '';
+    }
+
+    if (!this.data.endAbsenceFromWork) {
+      this.endAbsenceFromWorkError = true;
+      this.endAbsenceFromWorkErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.endAbsenceFromWork)) {
+      this.endAbsenceFromWorkError = true;
+      this.endAbsenceFromWorkErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.endAbsenceFromWorkError = false;
+      this.endAbsenceFromWorkErrorMessage = '';
+    }
+
+    if (!this.data.startQuarantine) {
+      this.startQuarantineError = true;
+      this.startQuarantineErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.startQuarantine)) {
+      this.startQuarantineError = true;
+      this.startQuarantineErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.startQuarantineError = false;
+      this.startQuarantineErrorMessage = '';
+    }
+
+    if (!this.data.endQuarantine) { 
+      this.endQuarantineError = true;
+      this.endQuarantineErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.endQuarantine)) {
+      this.endQuarantineError = true;
+      this.endQuarantineErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.endQuarantineError = false;
+      this.endQuarantineErrorMessage = '';
+    }
+
+    if (!this.data.startIsolation) {  
+      this.startIsolationError = true;
+      this.startIsolationErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.startIsolation)) {
+      this.startIsolationError = true;
+      this.startIsolationErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.startIsolationError = false;
+      this.startIsolationErrorMessage = '';
+    }
+
+    if (!this.data.endIsolation) {
+      this.endIsolationError = true;
+      this.endIsolationErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.endIsolation)) {
+      this.endIsolationError = true;
+      this.endIsolationErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.endIsolationError = false;
+      this.endIsolationErrorMessage = '';
+    }
+
+    if (!this.data.startUnableToWork) { 
+      this.startUnableToWorkError = true;
+      this.startUnableToWorkErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.startUnableToWork)) {
+      this.startUnableToWorkError = true;
+      this.startUnableToWorkErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.startUnableToWorkError = false;
+      this.startUnableToWorkErrorMessage = '';
+    }
+
+    if (!this.data.endUnableToWork) { 
+      this.endUnableToWorkError = true;
+      this.endUnableToWorkErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.endUnableToWork)) {
+      this.endUnableToWorkError = true;
+      this.endUnableToWorkErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.endUnableToWorkError = false;
+      this.endUnableToWorkErrorMessage = '';
+    }
+
+    if (!this.data.dateWhenTheDoctorDiagnosed) {
+      this.dateWhenTheDoctorDiagnosedError = true;
+      this.dateWhenTheDoctorDiagnosedErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.dateWhenTheDoctorDiagnosed)) {
+      this.dateWhenTheDoctorDiagnosedError = true;
+      this.dateWhenTheDoctorDiagnosedErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.dateWhenTheDoctorDiagnosedError = false;
+      this.dateWhenTheDoctorDiagnosedErrorMessage = '';
+    }
+
     this.partTimeWork_40_60Error = !this.data.partTimeWork_40_60 || this.data.partTimeWork_40_60.trim() === '';
     this.rehabilitationNeedError = !this.data.rehabilitationNeed;
     this.additionalInformationError = !this.data.additionalInformation || this.data.additionalInformation.trim() === '';

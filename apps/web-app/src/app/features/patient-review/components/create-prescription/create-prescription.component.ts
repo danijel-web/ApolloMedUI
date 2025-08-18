@@ -34,12 +34,20 @@ export class CreatePrescriptionComponent {
   messageToPharmacyError = false;
   reasonForTreatmentDescError = false;
 
+  expirationDateErrorMessage = '';
+  medicationStartDateErrorMessage = '';
+
   onCloseSidebar() {
     this.closeSidebar.emit();
   }
 
   onFieldChange() {
     this.dataChange.emit(this.data);
+  }
+
+  isValidDate(input: string) {
+    const date = new Date(input);
+    return !isNaN(date.getTime());
   }
 
   onSave() {
@@ -52,8 +60,29 @@ export class CreatePrescriptionComponent {
     this.packageSizeError = !this.data.packageSize || this.data.packageSize.toString().trim() === '';
     this.numberOfPackagesError = !this.data.numberOfPackages || this.data.numberOfPackages.toString().trim() === '';
     this.iterationError = !this.data.iteration || this.data.iteration.toString().trim() === '';
-    this.medicationStartDateError = !this.data.medicationStartDate || this.data.medicationStartDate.toString().trim() === '';
-    this.expirationDateError = !this.data.expirationDate || this.data.expirationDate.toString().trim() === '';
+    
+    if (!this.data.medicationStartDate) {
+      this.medicationStartDateError = true;
+      this.medicationStartDateErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.medicationStartDate)) {
+      this.medicationStartDateError = true;
+      this.medicationStartDateErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.medicationStartDateError = false;
+      this.medicationStartDateErrorMessage = '';
+    }
+
+    if (!this.data.expirationDate) {
+      this.expirationDateError = true;
+      this.expirationDateErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.expirationDate)) {
+      this.expirationDateError = true;
+      this.expirationDateErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.expirationDateError = false;
+      this.expirationDateErrorMessage = '';
+    }
+
     this.messageToPharmacyError = !this.data.messageToPharmacy || this.data.messageToPharmacy.toString().trim() === '';
     this.reasonForTreatmentDescError = this.data.reasonForTreatment === 'other' && (!this.data.reasonForTreatmentDesc || this.data.reasonForTreatmentDesc.toString().trim() === '');
 

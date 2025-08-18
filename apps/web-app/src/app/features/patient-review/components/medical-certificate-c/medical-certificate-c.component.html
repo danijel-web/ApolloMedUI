@@ -139,7 +139,7 @@
                     </div>
                     <div class="flex-1">
                         <app-input [(value)]="data.date" (valueChange)="onFieldChange()"></app-input>
-                        <div *ngIf="dateError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                        <div *ngIf="dateError" class="text-red-500 text-sm mt-2">{{ dateErrorMessage | translate }}</div>
                     </div>
                 </div>
             </div>
@@ -449,7 +449,7 @@
                 <div class="flex flex-col gap-2 flex-1">
                     <label class="block text-[18px] text-[#464646]">{{ 'DATE' | translate }}</label>
                     <app-input [(value)]="data.signDate" (valueChange)="onFieldChange()"></app-input>
-                    <div *ngIf="signDateError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                    <div *ngIf="signDateError" class="text-red-500 text-sm">{{ signDateErrorMessage | translate }}</div>
                 </div>
                 <div class="flex flex-col gap-2 flex-1">
                     <label class="block text-[18px] text-[#464646]">{{ 'DOCTOR' | translate }}</label>
@@ -461,7 +461,7 @@
                 <div class="flex flex-col gap-2 flex-1">
                     <label class="block text-[18px] text-[#464646]">{{ 'DATE' | translate }}</label>
                     <app-input [(value)]="data.dayNurse" (valueChange)="onFieldChange()"></app-input>
-                    <div *ngIf="dayNurseError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                    <div *ngIf="dayNurseError" class="text-red-500 text-sm">{{ dayNurseErrorMessage | translate }}</div>
                 </div>
                 <div class="flex flex-col gap-2 flex-1">
                     <label class="block text-[18px] text-[#464646]">{{ 'PUBLIC_HEALTH_NURSE/NURSE' | translate }}</label>

@@ -48,6 +48,7 @@
             placeholder="{{ 'SELECT_SAMPLE_COLLECTION_TIME' | translate }}" 
             [(value)]="data.sampleCollectionTime" 
             (valueChange)="onFieldChange()"></app-date-picker>
+            <div *ngIf="sampleCollectionTimeError" class="text-red-500 text-sm mt-2">{{ 'INVALID_INPUT' | translate }}</div>
         </div>
       </div>
       <div class="flex-1"></div>

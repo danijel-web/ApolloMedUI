@@ -114,12 +114,12 @@
                 <div class="lg:flex grid grid-cols-1 lg:flex-row gap-2 items-center">
                     <div class="flex-1">
                         <app-input [(value)]="data.startAbsenceFromWork" (valueChange)="onFieldChange()"></app-input>
-                        <div *ngIf="startAbsenceFromWorkError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                        <div *ngIf="startAbsenceFromWorkError" class="text-red-500 text-sm mt-2">{{ startAbsenceFromWorkErrorMessage | translate }}</div>
                     </div>
                     <div class="flex justify-center"><p>~</p></div>
                     <div class="flex-1">
                         <app-input [(value)]="data.endAbsenceFromWork" (valueChange)="onFieldChange()"></app-input>
-                        <div *ngIf="endAbsenceFromWorkError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                        <div *ngIf="endAbsenceFromWorkError" class="text-red-500 text-sm mt-2">{{ endAbsenceFromWorkErrorMessage | translate }}</div>
                     </div>
                 </div>
             </div>
@@ -128,12 +128,12 @@
                 <div class="lg:flex grid grid-cols-1 lg:flex-row gap-2 items-center">
                     <div class="flex-1">
                         <app-input [(value)]="data.startQuarantine" (valueChange)="onFieldChange()"></app-input>
-                        <div *ngIf="startQuarantineError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                        <div *ngIf="startQuarantineError" class="text-red-500 text-sm mt-2">{{ startQuarantineErrorMessage | translate }}</div>
                     </div>
                     <div class="flex justify-center"><p>~</p></div>
                     <div class="flex-1">
                         <app-input [(value)]="data.endQuarantine" (valueChange)="onFieldChange()"></app-input>
-                        <div *ngIf="endQuarantineError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                        <div *ngIf="endQuarantineError" class="text-red-500 text-sm mt-2">{{ endQuarantineErrorMessage | translate }}</div>
                     </div>
                 </div>
             </div>
@@ -142,12 +142,12 @@
                 <div class="lg:flex grid grid-cols-1 lg:flex-row gap-2 items-center">
                     <div class="flex-1">
                         <app-input [(value)]="data.startIsolation" (valueChange)="onFieldChange()"></app-input>
-                        <div *ngIf="startIsolationError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                        <div *ngIf="startIsolationError" class="text-red-500 text-sm mt-2">{{ startIsolationErrorMessage | translate }}</div>
                     </div>
                     <div class="flex justify-center"><p>~</p></div>
                     <div class="flex-1">
                         <app-input [(value)]="data.endIsolation" (valueChange)="onFieldChange()"></app-input>
-                        <div *ngIf="endIsolationError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                        <div *ngIf="endIsolationError" class="text-red-500 text-sm mt-2">{{ endIsolationErrorMessage | translate }}</div>
                     </div>
                 </div>
             </div>
@@ -161,12 +161,12 @@
             <div class="lg:flex grid grid-cols-1 lg:flex-row gap-2 items-center">
                 <div class="flex-1 h-[42px]">
                     <app-date-picker placeholder="" [(value)]="data.startUnableToWork" (valueChange)="onFieldChange()"></app-date-picker>
-                    <div *ngIf="startUnableToWorkError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                    <div *ngIf="startUnableToWorkError" class="text-red-500 text-sm mt-2">{{ startUnableToWorkErrorMessage | translate }}</div>
                 </div>
                 <div class="flex justify-center"><p>~</p></div>
                 <div class="flex-1 h-[42px]">
                     <app-date-picker placeholder="" [(value)]="data.endUnableToWork" (valueChange)="onFieldChange()"></app-date-picker>
-                    <div *ngIf="endUnableToWorkError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                    <div *ngIf="endUnableToWorkError" class="text-red-500 text-sm mt-2">{{ endUnableToWorkErrorMessage | translate }}</div>
                 </div>
             </div>
         </div>
@@ -174,7 +174,7 @@
             <label class="block text-[18px] mb-2 text-[#464646]">{{ 'DATE_WHE_THE_DOCTOR_DIAGNOSED' | translate }}</label>
             <div class="h-[42px] flex-1">
                 <app-date-picker placeholder="" [(value)]="data.dateWhenTheDoctorDiagnosed" (valueChange)="onFieldChange()"></app-date-picker>
-                <div *ngIf="dateWhenTheDoctorDiagnosedError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                <div *ngIf="dateWhenTheDoctorDiagnosedError" class="text-red-500 text-sm mt-2">{{ dateWhenTheDoctorDiagnosedErrorMessage | translate }}</div>
             </div>
         </div>
         <div>

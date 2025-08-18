@@ -42,7 +42,7 @@ export class LaboratoryReferralComponent {
   laboratoryTestError = false;
   sampleCollectionError = false;
   selectedTestOrderError = false;
-
+  sampleCollectionTimeError = false;
 
   onCloseSidebar() {
     this.closeSidebar.emit();
@@ -67,15 +67,22 @@ export class LaboratoryReferralComponent {
     return found ? found.title : value;
   }
 
+  isValidDate(input: string) {
+    const date = new Date(input);
+    return !isNaN(date.getTime());
+  }
+
   onSaveClick() {
     this.laboratoryTestError = !this.data.laboratoryTest || this.data.laboratoryTest === '';
     this.sampleCollectionError = !this.data.sampleCollection || this.data.sampleCollection === '';
     this.selectedTestOrderError = !this.data.selectedTestOrder || !Array.isArray(this.data.selectedTestOrder) || this.data.selectedTestOrder.length === 0;
+    this.sampleCollectionTimeError = this.data.sampleCollectionTime && !this.isValidDate(this.data.sampleCollectionTime);
 
     if (
       this.laboratoryTestError ||
       this.sampleCollectionError ||
-      this.selectedTestOrderError
+      this.selectedTestOrderError ||
+      this.sampleCollectionTimeError
     ) {
       return;
     }

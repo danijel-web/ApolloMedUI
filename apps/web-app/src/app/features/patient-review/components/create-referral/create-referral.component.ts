@@ -41,6 +41,9 @@ export class CreateReferralComponent {
   phoneNumberError = false;
   patientBringsAttachesOtherDescError = false;
 
+  dateErrorMessage = '';
+  dateOfReferralReceiptErrorMessage = '';
+
   onCloseSidebar() {
     this.closeSidebar.emit();
   }
@@ -49,10 +52,36 @@ export class CreateReferralComponent {
     this.dataChange.emit({ ...this.data });
   }
 
+  isValidDate(input: string) {
+    const date = new Date(input);
+    return !isNaN(date.getTime());
+  }
+
   onSaveClick() {
     this.referingInstitutionError = !this.data.referingInstitution;
-    this.dateError = !this.data.date;
-    this.dateOfReferralReceiptError = !this.data.dateOfReferralReceipt;
+
+    if (!this.data.date) {
+      this.dateError = true;
+      this.dateErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.date)) {
+      this.dateError = true;
+      this.dateErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.dateError = false;
+      this.dateErrorMessage = '';
+    }
+
+    if (!this.data.dateOfReferralReceipt) {
+      this.dateOfReferralReceiptError = true;
+      this.dateOfReferralReceiptErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.dateOfReferralReceipt)) {
+      this.dateOfReferralReceiptError = true;
+      this.dateOfReferralReceiptErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.dateOfReferralReceiptError = false;
+      this.dateOfReferralReceiptErrorMessage = '';
+    }
+
     this.nameAndAddressOfReceivingHospitalError = !this.data.nameAndAddressOfReceivingHospital;
     this.specialtyToWhichReferredError = !this.data.specialtyToWhichReferred;
     this.personalIdError = !this.data.personalId;

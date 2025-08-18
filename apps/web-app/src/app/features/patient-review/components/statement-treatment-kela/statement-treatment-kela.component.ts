@@ -27,7 +27,6 @@ export class StatementTreatmentKelaComponent {
   placeAndTheTimeNameError = false;
   firstItemCol1Error = false;
   firstItemCol2Error = false;
-  firstItemCol3Error = false;
   firstItemCol4Error = false;
   firstItemCol5Error = false;
 
@@ -43,6 +42,51 @@ export class StatementTreatmentKelaComponent {
     this.dataChange.emit({ ...this.data });
   }
 
+  isValidDate(input: string) {
+    const date = new Date(input);
+    return !isNaN(date.getTime());
+  }
+
+  checkDateError(index: number, value: string) {
+    if (index === 0) {
+      if (this.isEmpty(value)) {
+        return true;
+      } else if (!this.isValidDate(value)) {
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      if (this.isEmpty(value)) {
+        return false;
+      } else if (!this.isValidDate(value)) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+  }
+
+  showDateErrorMessage(index: number, value: string) {
+    if (index === 0) {
+      if (this.isEmpty(value)) {
+        return 'VALUE_IS_REQUIRED';
+      } else if (!this.isValidDate(value)) {
+        return 'INVALID_INPUT';
+      } else {
+        return '';
+      }
+    } else {
+      if (this.isEmpty(value)) {
+        return '';
+      } else if (!this.isValidDate(value)) {
+        return 'INVALID_INPUT';
+      } else {
+        return '';
+      }
+    }
+  }
+  
   onSaveClick() {
     this.patientNameError = this.isEmpty(this.data.patientName);
     this.personalIdError = this.isEmpty(this.data.personalId);
@@ -56,7 +100,6 @@ export class StatementTreatmentKelaComponent {
 
     this.firstItemCol1Error = this.isEmpty(this.data.fiveData[0].col1);
     this.firstItemCol2Error = this.isEmpty(this.data.fiveData[0].col2);
-    this.firstItemCol3Error = this.isEmpty(this.data.fiveData[0].col3);
     this.firstItemCol4Error = this.isEmpty(this.data.fiveData[0].col4);
     this.firstItemCol5Error = this.isEmpty(this.data.fiveData[0].col5);
 
@@ -72,7 +115,6 @@ export class StatementTreatmentKelaComponent {
       this.placeAndTheTimeNameError ||
       this.firstItemCol1Error ||
       this.firstItemCol2Error ||
-      this.firstItemCol3Error ||
       this.firstItemCol4Error ||
       this.firstItemCol5Error
     ) {

@@ -61,7 +61,7 @@
             </td>
             <td class="px-2 py-2 border border-gray-200">
               <app-input [(value)]="row.col3" (valueChange)="onFieldChange()" />
-              <div *ngIf="i === 0 && firstItemCol3Error" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+              <div *ngIf="checkDateError(i, row.col3)" class="text-red-500 text-sm mt-2">{{ showDateErrorMessage(i, row.col3) | translate }}</div>
             </td>
             <td class="px-2 py-2 border border-gray-200">
               <app-input [(value)]="row.col4" (valueChange)="onFieldChange()" />
@@ -163,7 +163,7 @@
           <div class="mb-2">
             <span class="font-semibold">{{ 'DATE_OF_VISIT' | translate }}:</span> 
             <app-input [(value)]="row.col3" (valueChange)="onFieldChange()" />
-            <div *ngIf="i === 0 && firstItemCol3Error" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            <div *ngIf="checkDateError(i, row.col3)" class="text-red-500 text-sm mt-2">{{ showDateErrorMessage(i, row.col3) | translate }}</div>
           </div>
           <div class="mb-2">
             <span class="font-semibold">{{ 'COST' | translate }}:</span> 

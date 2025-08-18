@@ -11,12 +11,12 @@
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'DATE' | translate }}</label>
         <app-input [(value)]="data.date" (valueChange)="onFieldChange()"></app-input>
-        <div *ngIf="dateError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+        <div *ngIf="dateError" class="text-red-500 text-sm">{{ dateErrorMessage | translate }}</div>
       </div>
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'DATE_OF_REFERRAL_RECEIPT' | translate }}</label>
         <app-input [(value)]="data.dateOfReferralReceipt" (valueChange)="onFieldChange()"></app-input>
-        <div *ngIf="dateOfReferralReceiptError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+        <div *ngIf="dateOfReferralReceiptError" class="text-red-500 text-sm">{{ dateOfReferralReceiptErrorMessage | translate }}</div>
       </div>
     </div>
   </div>

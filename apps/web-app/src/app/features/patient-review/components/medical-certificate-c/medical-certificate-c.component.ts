@@ -55,12 +55,21 @@ export class MedicalCertificateCComponent {
   greaterStrainAndDependencyFor16DescError = false;
   doesTheCareAndRehabilitationDescError = false;
 
+  signDateErrorMessage = '';
+  dayNurseErrorMessage = '';
+  dateErrorMessage = '';
+
   onCloseSidebar() {
     this.closeSidebar.emit();
   }
 
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
+  }
+
+  isValidDate(input: string) {
+    const date = new Date(input);
+    return !isNaN(date.getTime());
   }
 
   onSaveClick() {
@@ -76,7 +85,18 @@ export class MedicalCertificateCComponent {
     this.currentSymptomsError = !this.data.currentSymptoms || this.data.currentSymptoms.trim() === '';
     this.clinicalError = !this.data.clinical || this.data.clinical.trim() === '';
     this.examinationError = !this.data.examination || this.data.examination.trim() === '';
-    this.dateError = !this.data.date || this.data.date.trim() === '';
+
+    if (!this.data.date) {
+      this.dateError = true;
+      this.dateErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.date)) {
+      this.dateError = true;
+      this.dateErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.dateError = false;
+      this.dateErrorMessage = '';
+    }
+
     this.weightError = !this.data.weight || this.data.weight.trim() === '';
     this.heightError = !this.data.height || this.data.height.trim() === '';
     this.mentalStateAndMemoryError = !this.data.mentalStateAndMemory || this.data.mentalStateAndMemory.trim() === '';
@@ -93,9 +113,31 @@ export class MedicalCertificateCComponent {
     this.careAndExaminationsPerformedError = !this.data.careAndExaminationsPerformed || this.data.careAndExaminationsPerformed.trim() === '';
     this.medicationsInUseError = !this.data.medicationsInUse || this.data.medicationsInUse.trim() === '';
     this.additionalInformationError = !this.data.additionalInformation || this.data.additionalInformation.trim() === '';
-    this.signDateError = !this.data.signDate || this.data.signDate.trim() === '';
+    
+    if (!this.data.signDate) {
+      this.signDateError = true;
+      this.signDateErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.signDate)) {
+      this.signDateError = true;
+      this.signDateErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.signDateError = false;
+      this.signDateErrorMessage = '';
+    }
+
     this.doctorError = !this.data.doctor || this.data.doctor.trim() === '';
-    this.dayNurseError = !this.data.dayNurse || this.data.dayNurse.trim() === '';
+    
+    if (!this.data.dayNurse) {
+      this.dayNurseError = true;
+      this.dayNurseErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.dayNurse)) {
+      this.dayNurseError = true;
+      this.dayNurseErrorMessage = 'INVALID_INPUT';
+    } else { 
+      this.dayNurseError = false;
+      this.dayNurseErrorMessage = '';
+    }
+
     this.publicHealthNurseError = !this.data.publicHealthNurse || this.data.publicHealthNurse.trim() === '';
     this.healthcareUnitWhereError = !this.data.healthcareUnitWhere || this.data.healthcareUnitWhere.trim() === '';
     this.hasFunctionalCapacityDescError = this.data.hasFunctionalCapacity === 'yes' && (!this.data.hasFunctionalCapacityDesc || this.data.hasFunctionalCapacityDesc.trim() === '');
