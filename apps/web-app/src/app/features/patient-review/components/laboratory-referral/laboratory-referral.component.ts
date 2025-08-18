@@ -86,7 +86,7 @@ export class LaboratoryReferralComponent {
     ) {
       return;
     }
-    // Save logic here
+    console.log("save action go")
   }
 
 

@@ -184,7 +184,7 @@ export class CreateReferralComponent {
     ) {
       return;
     }
-    this.saveCreateReferral.emit({ ...this.data });
+    console.log("save action go")
   }
 
 } 

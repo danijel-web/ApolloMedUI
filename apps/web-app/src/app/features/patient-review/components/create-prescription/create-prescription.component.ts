@@ -115,10 +115,11 @@ export class CreatePrescriptionComponent {
       this.iterationError ||
       this.medicationStartDateError ||
       this.expirationDateError ||
-      this.messageToPharmacyError
+      this.messageToPharmacyError ||
+      this.reasonForTreatmentDescError
     ) {
       return;
     }
-    this.saveCreatePrescription.emit(this.data);
+   console.log("save action go")
   }
 } 

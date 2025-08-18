@@ -86,7 +86,7 @@ export class TestInteractionsComponent {
     this.medicalHistoryError = !this.data.medicalHistory || this.data.medicalHistory.trim() === '';
     this.currentStatusError = !this.data.currentStatus || this.data.currentStatus.trim() === '';
     this.planError = !this.data.plan || this.data.plan.trim() === '';
-    this.diagnosisDescError = !this.data.diagnosisDesc || this.data.diagnosisDesc.trim() === '';
+    this.diagnosisDescError = this.data.diagnosis && (!this.data.diagnosisDesc || this.data.diagnosisDesc.trim() === '');
     this.proceduresError = !this.data.procedures || this.data.procedures.trim() === '';
 
     if (
@@ -106,6 +106,6 @@ export class TestInteractionsComponent {
     ) {
       return;
     }
-    // Save logic here
+    console.log("save action go")
   }
 } 

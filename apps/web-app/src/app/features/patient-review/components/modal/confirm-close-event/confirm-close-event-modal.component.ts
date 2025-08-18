@@ -63,6 +63,8 @@ export class ConfirmCloseEventModalComponent {
     ) {
       return;
     }
+
+    console.log("save action go")
     // Remove from dummyWorkList
     const workListIndex = dummyWorkList.findIndex(w => w.appointmentId === this.eventId);
     if (workListIndex !== -1) {

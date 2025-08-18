@@ -137,6 +137,6 @@ export class ExaminationTreatmentKelaComponent {
     ) {
       return;
     }
-
+    console.log("save action go")
   }
 } 

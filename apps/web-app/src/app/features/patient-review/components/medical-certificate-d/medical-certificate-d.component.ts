@@ -163,6 +163,6 @@ export class MedicalCertificateDComponent {
     ) {
       return;
     }
-
+    console.log("save action go")
   }
  } 

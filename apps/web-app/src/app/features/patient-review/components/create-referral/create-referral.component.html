@@ -182,9 +182,11 @@
         <input type="radio" class="mt-[6px]" [(ngModel)]="data.patientBringsAttaches" name="patientBringsAttaches" value="labResults" (ngModelChange)="onFieldChange()" />
         <label class="text-[18px] text-[#464646]">{{ 'LAB_RESULTS' | translate }}</label>
       </div>
-      <div class="flex items-center gap-2">
-        <input type="radio" [(ngModel)]="data.patientBringsAttaches" name="patientBringsAttaches" value="other" (ngModelChange)="onFieldChange()" />
-        <label class="text-[18px] text-[#464646]">{{ 'OTHER' | translate }}</label>
+      <div class="flex gap-2 align-top">
+        <div class="flex gap-2 items-center h-fit mt-2">
+          <input type="radio" [(ngModel)]="data.patientBringsAttaches" name="patientBringsAttaches" value="other" (ngModelChange)="onFieldChange()" />
+          <label class="text-[18px] text-[#464646]">{{ 'OTHER' | translate }}</label>
+        </div>
         <div>
           <app-input [disabled]="data.patientBringsAttaches !== 'other'" [(value)]="data.patientBringsAttachesOtherDesc" (valueChange)="onFieldChange()"></app-input>
           <div *ngIf="patientBringsAttachesOtherDescError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>

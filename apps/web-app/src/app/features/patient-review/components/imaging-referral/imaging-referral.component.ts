@@ -35,7 +35,7 @@ export class ImagingReferralComponent {
     if (this.imagingReferralError || this.radiologicalExaminationError || this.textError) {
       return;
     }
-    // Save logic here
+    console.log("save action go")
   }
 
 }

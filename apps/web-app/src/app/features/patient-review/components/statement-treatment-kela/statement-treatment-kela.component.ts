@@ -132,6 +132,6 @@ export class StatementTreatmentKelaComponent {
     ) {
       return;
     }
-
+    console.log("save action go")
   }
 } 

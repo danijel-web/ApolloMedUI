@@ -117,9 +117,6 @@ export class MedicationListComponent implements OnInit {
     this.routeOfAdministrationError = !this.data.routeOfAdministration || this.data.routeOfAdministration.trim() === '';
     this.diagnosisError = !this.data.diagnosis || this.data.diagnosis.trim() === '';
     this.addAdditionalInformationError = !this.data.addAdditionalInformation || this.data.addAdditionalInformation.trim() === '';
-    this.selectTimeRangeError = !this.data.selectTimeRange;
-    this.startDateError = !this.data.startDate;
-    this.lastModifiedDateError = !this.data.lastModifiedDate;
 
     if (!this.data.lastModifiedDate) {
       this.lastModifiedDateError = true;
@@ -164,7 +161,7 @@ export class MedicationListComponent implements OnInit {
     ) {
       return;
     }
-    this.dataChange.emit(this.data);
+    console.log("save action go")
   }
 
 } 

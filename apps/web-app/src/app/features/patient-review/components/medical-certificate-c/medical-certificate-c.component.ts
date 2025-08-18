@@ -204,6 +204,7 @@ export class MedicalCertificateCComponent {
     ) {
       return;
     }
+    console.log("save action go")
     // Save logic here
   }
 } 

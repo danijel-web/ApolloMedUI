@@ -209,7 +209,7 @@ export class MedicalCertificateAComponent {
     ) {
       return;
     }
-    console.log(this.data);
+    console.log("save action go");
   }
 
 }
