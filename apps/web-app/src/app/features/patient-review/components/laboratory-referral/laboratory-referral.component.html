@@ -48,7 +48,6 @@
             placeholder="{{ 'SELECT_SAMPLE_COLLECTION_TIME' | translate }}" 
             [(value)]="data.sampleCollectionTime" 
             (valueChange)="onFieldChange()"></app-date-picker>
-          <div *ngIf="sampleCollectionTimeError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
       </div>
       <div class="flex-1"></div>
@@ -61,7 +60,6 @@
       placeholder="{{ 'ADDITIONAL_INFORMATION' | translate }}..." 
       rows="5" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" 
       (ngModelChange)="onFieldChange()"></textarea>
-      <div *ngIf="additionalInformationError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
   </div>
 
