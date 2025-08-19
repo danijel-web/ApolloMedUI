@@ -29,7 +29,7 @@ import { PatientService, PatientDto, PatientAppointment } from '../../services/p
 import { CommonModule } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SharedUiModule } from '../../shared/angular-material.module';
-import { TranslateModule } from '@ngx-translate/core';
+import { _, TranslateModule } from '@ngx-translate/core';
 import { TravelReimbursementFormComponent } from './components/travel-reimbursement-form/travel-reimbursement-form.component';
 import { DrivesLicenseCertificateComponent } from './components/drives-license-certificate/drives-license-certificate.component';
 import { ExaminationTreatmentKelaComponent } from './components/examination-treatment-kela/examination-treatment-kela.component';
@@ -1112,12 +1112,20 @@ export class PatientReviewComponent implements OnInit {
   get dontShowMedicationListWidth(): string {
     if (this.currentOpenSidebar !== null) {
       if (this.windowWidth > 1024) {
-        return `calc(100vw - 645px)`;
+        return `calc(100vw - 642px)`;
       } else {
-        return `calc(100vw - 333px)`;
+        return `calc(100vw - 330px)`;
+      }
+    } else {
+      if(this.windowWidth > 1536) {
+        return `calc(100vw - 707px)`
+      } else if(this.windowWidth > 1280) {
+        return `calc(100vw - 607px)`
+      } else {
+        return '100%'
       }
     }
-    return '100%';
   }
+
 } 
 
