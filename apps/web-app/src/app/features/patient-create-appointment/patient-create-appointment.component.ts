@@ -460,7 +460,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
                     setTimeout(() => {
                         // this.router.navigate(['/patient-overview']);
                         this.router.navigate(['/patient-review', this.patientIdValue, this.generateRandomAppointmentId()]);
-                    }, 2000);
+                    }, 500);
                 },
                 error: (err) => {
                     this.showErrorMessage(err);
