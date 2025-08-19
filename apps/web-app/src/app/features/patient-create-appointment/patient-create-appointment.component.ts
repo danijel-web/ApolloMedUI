@@ -456,10 +456,11 @@ export class PatientCreateAppointmentComponent implements OnInit {
 
             this.patientService.submitVisitEvent(payload).subscribe({
                 next: (res) => {
+                    console.log("save result", res)
                     this.showSuccessMessage();
                     setTimeout(() => {
                         // this.router.navigate(['/patient-overview']);
-                        this.router.navigate(['/patient-review', this.patientIdValue, this.generateRandomAppointmentId()]);
+                        this.router.navigate(['/patient-review', this.patientIdValue, res.data]);
                     }, 500);
                 },
                 error: (err) => {
@@ -480,21 +481,6 @@ export class PatientCreateAppointmentComponent implements OnInit {
             this.onVisitReasonChange(this.visitReasonValue);
             this.onVisitDateChange(this.visitDateValue);
         }
-    }
-
-    generateRandomAppointmentId(): string {
-        // 6 random digits
-        const digits = Math.floor(100000 + Math.random() * 900000).toString();
-    
-        // 3 random uppercase letters
-        const letters = Array.from({ length: 3 }, () =>
-            String.fromCharCode(65 + Math.floor(Math.random() * 26))
-        ).join('');
-    
-        // 2 random digits
-        const lastDigits = Math.floor(10 + Math.random() * 90).toString();
-    
-        return `${digits}-${letters}-${lastDigits}`;
     }
 
     closeForm() {
