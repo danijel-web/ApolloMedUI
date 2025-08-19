@@ -852,6 +852,7 @@
     "EVENT_ID": "Event ID",
     "VALUE_MUST_BE_BETWEEN_1_AND_99": "Value must be between 1 and 99",
     "WRITE_THE_NAME_OF_THE_INGREDIENT...": "Write the name of the ingredient...",
+    "CREATE_NEW_APPOINTMENT": "Create a new appointment",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

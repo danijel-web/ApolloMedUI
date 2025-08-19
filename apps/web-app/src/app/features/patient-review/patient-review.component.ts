@@ -1099,7 +1099,7 @@ export class PatientReviewComponent implements OnInit {
 
   viewPatientProfile() {
 		if (this.patientId) {
-			this.router.navigate(['/patient-profile', this.patientId]);
+			this.eventId ? this.router.navigate(['/patient-profile', this.patientId, this.eventId]) : this.router.navigate(['/patient-profile', this.patientId]);
 		}
 	}
 

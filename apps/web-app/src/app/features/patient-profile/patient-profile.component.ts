@@ -58,6 +58,7 @@ import { OtherInfoComponent } from './components/other-info/other-info.component
 })
 export class PatientProfileComponent implements OnInit {
   patientId: string | null = null;
+  eventId: string | null = null;
   patient: PatientDto | null = null;
   isLoading: boolean = false;
   error: string | null = null;
@@ -90,6 +91,7 @@ export class PatientProfileComponent implements OnInit {
 
   ngOnInit(): void {
     this.patientId = this.route.snapshot.paramMap.get('patientId');
+    this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     if (this.patientId) {
       this.loadPatientData();
     } else {
@@ -135,7 +137,7 @@ export class PatientProfileComponent implements OnInit {
 
   viewPatientReview () {
 		if (this.patientId) {
-			this.router.navigate(['/patient-review', this.patientId]);
+			this.eventId ? this.router.navigate(['/patient-review', this.patientId, this.eventId]) : this.router.navigate(['/patient-review', this.patientId]);
 		}
 	}
 

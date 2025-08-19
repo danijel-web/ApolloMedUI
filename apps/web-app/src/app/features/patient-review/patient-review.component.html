@@ -152,11 +152,11 @@
 
     <div class="overflow-y-auto w-[280px] pb-10 hide-scrollbar !hidden xl:!block" [ngStyle]="{ height: eventId ? 'calc(100vh - 96px)' : '192px' }">
       <mat-card class="!rounded-lg !shadow-none !hidden xl:!block !flex !flex-shrink-0 !w-[280px] items-center !bg-white !border-[#DFDFDF] !border-[1px]">
-        <div class="w-full px-6 h-full flex flex-col gap-4 items-center" [ngClass]="{'justify-center': !eventId, 'justify-start py-6': eventId}">
+        <div class="w-full px-6 h-full flex flex-col gap-4 items-center" [ngClass]="{'justify-center py-8': !eventId, 'justify-start py-6': eventId}">
           <ng-container *ngIf="!eventId">
             <div class="text-[20px] text-[#464646] font-semibold text-center">{{ 'CREATE_NEW_DIAGNOSIS' | translate }}</div>
             <button mat-raised-button color="primary" class="!bg-[#0880EA] !rounded-md !py-2 !text-white" (click)="goToCreateNewVisit()">
-              <p class="py-1">{{ 'CREATE_NEW_VISIT' | translate }}</p>
+              <p class="py-1">{{ 'CREATE_NEW_APPOINTMENT' | translate }}</p>
             </button>
           </ng-container>
           <ng-container *ngIf="eventId">
