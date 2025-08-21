@@ -30,6 +30,12 @@ export class PatientService {
     return this.http.get<ApiResponse<WorkListItem[]>>(url, options);
   }
 
+   closeVisitByAppointmentId(appointmentId: string) {
+    debugger
+    return this.http.post<void>(`${this.apiUrl}/Patient/close-event/${appointmentId}`, {});
+  }
+
+
   // getWorkList(date?: string): Observable<ApiResponse<WorkListItem[]>> {
   //   return of({
   //     success: true,

@@ -5,10 +5,12 @@
         <!-- Header -->
 
         <div class="flex items-center justify-between px-5 py-3 border-b">
-            <div class="flex items-center gap-2 text-sm text-gray-700 font-medium">
-                <mat-icon>arrow_back</mat-icon>
+            <div class="flex items-center gap-2 text-sm text-gray-700 font-medium cursor-pointer"
+                (click)="close.emit()">
+                <mat-icon class="cursor-pointer">arrow_back</mat-icon>
                 <span>Notes</span>
             </div>
+
             <button class="text-sm text-blue-600 hover:underline hover:cursor-pointer" (click)="saveNote()"
                 [disabled]="loading">
                 <ng-container *ngIf="!loading; else loadingTpl">Add Note</ng-container>
