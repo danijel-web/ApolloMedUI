@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
@@ -18,8 +18,19 @@ export class AccordianTableComponent {
   @Input() expandedIndexes: number[] = [];
   @Output() expandedIndexesChange = new EventEmitter<number[]>();
   sortDirection: 'asc' | 'desc' = 'asc';
+  screenWidth: number;
+
   constructor() {
     // console.log("tableData", this.data);
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
   }
 
 

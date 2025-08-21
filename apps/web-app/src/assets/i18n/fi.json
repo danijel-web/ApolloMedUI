@@ -92,7 +92,7 @@
   "Shoutcuts": "Pikakuvakkeet",
   "Appointments": "Ajanvaraukset",
   "Medications": "Lääkkeet",
-  "QUICK_LINKS": "Pikapainikkeet",
+  "QUICK_ACTIONS": "Pikapainikkeet",
   "CREATE_VISIT_NOTE": "Luo käyntiteksti",
   "CREATE_STATEMENT": "Luo todistus",
   "CREATE_REFERRAL": "Tee lähete",
@@ -853,6 +853,8 @@
     "VALUE_MUST_BE_BETWEEN_1_AND_99": "Arvo on pakollinen ja se on välillä 1-99",
     "WRITE_THE_NAME_OF_THE_INGREDIENT...": "Kirjoita aineen nimi...",
     "CREATE_NEW_APPOINTMENT": "Luo uusi käynti",
+    "MESSAGE" : "Viesti",
+    "VIDEO_CALL": "Videopuhelu",
 
     "ADD_DIAGNOSIS": "Lisää diagnosi",
     "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"

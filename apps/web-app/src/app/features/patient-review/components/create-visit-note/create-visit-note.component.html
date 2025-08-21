@@ -1,6 +1,6 @@
 <div>
   <p class="text-[18px] text-[#464646] mb-4">{{ 'SELECT_TYPE_OF_VISIT_NOTE' | translate }}:</p>
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-y-4">
+  <div class="grid grid-cols-1 gap-y-4" [ngClass]="{'grid-cols-2': screenWidth >= 1300}">
     <label class="flex items-center cursor-pointer text-[18px] text-[#464646]">
       <input type="checkbox" [(ngModel)]="data.visitNote" (ngModelChange)="onFieldChange()" class="mr-2">
       {{ 'VISIT_NOTE' | translate }}
@@ -88,16 +88,17 @@
     </div>
 
     <div class="flex flex-row gap-x-2">
-      <div class="w-full lg:w-auto flex flex-row items-center cursor-pointer gap-x-2 p-2 shadow-sm bg-[#00447f] transition rounded-[5px] border-[1px] border-[#EBEBEB]"
+      <div [ngClass]="screenWidth >= 1300 ? 'w-fit' : 'w-full'" class="flex flex-row items-center cursor-pointer gap-x-2 p-2 shadow-sm bg-[#00447f] transition rounded-[5px] border-[1px] border-[#EBEBEB]"
       (click)="onAddMedicineClick()">
         <mat-icon class="!text-white !text-[16px] !w-[16px] !h-[16px]">add</mat-icon>
         <div class="!text-[16px] text-white">{{ 'ADD_MEDICATION_LIST' | translate }}</div>
       </div>
     </div>
 
-    <div class="flex flex-row gap-x-6 items-center border-t-[1px] border-b-[1px] lg:py-6 border-[#EBEBEB]">
+    <div class="flex flex-row gap-x-6 items-center border-t-[1px] border-b-[1px] border-[#EBEBEB]"
+     [ngClass]="{'py-6': screenWidth >= 1300}">
       <div>{{ 'EXPORT' | translate }}: </div>
-      <div class="flex flex-col lg:flex-row gap-3 lg:items-center">
+      <div class="flex flex-col gap-3" [ngClass]="{'flex-row items-center': screenWidth >= 1300}">
         <div class="flex flex-row items-center cursor-pointer gap-x-2 p-2 shadow-sm bg-[#00447f] transition rounded-[5px] border-[1px] border-[#EBEBEB]" (click)="toggleTakeSource()">
           <mat-icon class="!text-white !text-[20px] !w-[20px] !h-[20px]" *ngIf="!takeSourceChecked">upgrade</mat-icon>
           <mat-icon class="!text-white !text-[20px] !w-[20px] !h-[20px]" *ngIf="takeSourceChecked">check</mat-icon>

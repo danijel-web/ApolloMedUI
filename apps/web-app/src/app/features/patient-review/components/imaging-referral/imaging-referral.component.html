@@ -16,7 +16,7 @@
   <!-- 2. Gender radio group -->
   <div class="flex flex-col gap-4">
     <p class="text-[18px] text-[#464646]">{{ 'URGENCY_OF_EXAMINATION' | translate }}:</p>
-    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
+    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
       <label class="flex items-center  cursor-pointer text-[18px] text-[#464646]">
         <input type="radio" [(ngModel)]="data.urgencyExamination" (ngModelChange)="onFieldChange()" name="urgencyExamination" value="urgent" class="mr-2">
         {{ 'URGENT' | translate }}

@@ -19,7 +19,7 @@
             </div>
         </div>
         
-        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-end">
+        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-end' : 'grid grid-cols-1 gap-4 items-end'">
             <div class="flex flex-col gap-2 flex-1">
                 <label class="block text-[18px] text-[#464646]">{{ 'AGE' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.age" (valueChange)="onFieldChange()"></app-input>
@@ -33,7 +33,7 @@
 
     <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
         <label class="block text-[20px] font-semibold text-[#464646]">2 {{ 'INFORMATION_ABOUT_THE_PARENT' | translate }}</label>
-        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
+        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
             <div class="flex flex-col gap-2 flex-1">
               <label class="block text-[18px] text-[#464646]">{{ 'ID' | translate }}</label>
               <app-input [(value)]="data.parentPersonalId" (valueChange)="onFieldChange()"></app-input>
@@ -51,7 +51,7 @@
             </div>
         </div>
         
-        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
+        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
             <div class="flex flex-col gap-2 flex-1">
                 <label class="block text-[18px] text-[#464646]">{{ 'ID' | translate }}</label>
                 <app-input [(value)]="data.guardianPersonalId" (valueChange)="onFieldChange()"></app-input>
@@ -256,8 +256,8 @@
             <label class="block text-[18px] text-[#464646]">{{ 'ANY_OTHER_RELEVANT_REMARKS' | translate }}:</label>
             <div class="flex flex-row">
                 <div>
-                    <textarea [(ngModel)]="data.anyOtherRelevantRemarks" (ngModelChange)="onFieldChange()" rows="5"
-                        class="w-[470px] text-sm bg-white border border-gray-300 rounded-l-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+                    <textarea [(ngModel)]="data.anyOtherRelevantRemarks" (ngModelChange)="onFieldChange()" rows="5" [ngClass]="screenWidth >= 1300 ? 'w-[470px]' : 'w-[200px]'"
+                        class="text-sm bg-white border border-gray-300 rounded-l-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
                     <div *ngIf="anyOtherRelevantRemarksError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
                 
@@ -271,7 +271,7 @@
     <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
         <label class="block text-[20px] font-semibold text-[#464646]">7 {{ 'CONTACT_PERSON' | translate }}</label>
         <label class="block text-[18px] text-[#464646]">{{ 'PERSON_TO_CONTACT_FOR_FURTHER_INFORMATION' | translate }}:</label>
-        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
+        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
             <div class="flex flex-col flex-1 gap-2">
                 <label class="block text-[18px] text-[#464646]">{{ 'CONTACT_PERSON_FIRST_NAME' | translate }}</label>
                 <app-input [(value)]="data.contactPersonFirstName" (valueChange)="onFieldChange()"></app-input>
@@ -283,7 +283,7 @@
               <div *ngIf="contactPersonLastNameError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
         </div>
-        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
+        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
             <div class="flex flex-col flex-1 gap-2">
                 <label class="block text-[18px] text-[#464646]">{{ 'CONTACT_PERSON_EMAIL_ADDRESS' | translate }}</label>
                 <app-input [(value)]="data.contactPersonEmailAddress" (valueChange)="onFieldChange()"></app-input>
@@ -300,7 +300,7 @@
     <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
         <label class="block text-[20px] font-semibold text-[#464646]">8 {{ 'SIGNATURE' | translate }}</label>
         <label class="block text-[18px] text-[#464646]">{{ 'I_HEREBY_CERTIFY_THE_ABOVE_TRUTHFULLY_AND_CONSCIENTIOUSLY' | translate }}</label>
-        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
+        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
             <div class="flex flex-col flex-1 gap-2">
                 <label class="block text-[18px] text-[#464646]">{{ 'PLACE_OF_SIGNATURE' | translate }}</label>
                 <app-input [(value)]="data.placeOfSignature" (valueChange)="onFieldChange()"></app-input>
@@ -311,13 +311,13 @@
               <app-input [disabled]="true" [(value)]="data.dateOfSignature" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
-        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center' : 'grid grid-cols-1 gap-4 items-center'">
             <div class="flex flex-col flex-1 gap-2">
                 <label class="block text-[18px] text-[#464646]">{{ 'NAME_OF_SIGNER' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.nameOfSigner" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
-        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center' : 'grid grid-cols-1 gap-4 items-center'">
             <div class="flex flex-col flex-1 gap-2">
                 <label class="block text-[18px] text-[#464646]">{{ 'SIGNER_IDENTIFICATION_CODE' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.signerIdentificationCode" (valueChange)="onFieldChange()"></app-input>
@@ -327,7 +327,7 @@
               <app-input [disabled]="true" [(value)]="data.workplace" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
-        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center' : 'grid grid-cols-1 gap-4 items-center'">
             <div class="flex flex-col flex-1 gap-2">
                 <label class="block text-[18px] text-[#464646]">{{ 'TREATING_UNIT' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.treatingUnit" (valueChange)="onFieldChange()"></app-input>
@@ -337,7 +337,7 @@
               <app-input [disabled]="true" [(value)]="data.workplacePhoneNumber" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
-        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center' : 'grid grid-cols-1 gap-4 items-center'">
             <div class="flex flex-col flex-1 gap-2">
                 <label class="block text-[18px] text-[#464646]">{{ 'PHYSICIAN_SPECIALTY' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.physicianSpecialty" (valueChange)="onFieldChange()"></app-input>

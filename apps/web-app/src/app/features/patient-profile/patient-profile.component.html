@@ -1,4 +1,4 @@
-<div class="w-full h-full px-[8px] sm:px-[16px] md:px-[32px] lg:px-[64px] xl:px-[100px] 2xl:px-[140px] py-4 sm:py-6 md:py-8">
+<div class="px-[8px] sm:px-[16px] md:px-[32px] lg:px-[64px] xl:px-[100px] 2xl:px-[140px] py-4 sm:py-6 md:py-8">
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
     <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
@@ -11,65 +11,65 @@
   </div>
 
   <!-- Patient Data -->
-  <div *ngIf="!isLoading && !error && patient" class="w-full h-full">
+  <div *ngIf="!isLoading && !error && patient" class="w-full">
     <div class="rounded-[12px] border-[1px] border-[#DFDFDF] bg-white max-w-screen-xl mx-auto">
       <div class="px-4 sm:px-6 py-4 sm:py-5 flex flex-row justify-between items-start xl:items-center bg-[#E2E5E9] rounded-t-[12px] gap-4">
-        <div class="text-[20px]">{{ 'PATIENT_BASIC_INFORMATION' | translate }}</div>
-        <div class="flex items-center cursor-pointer self-end xl:self-auto" (click)="viewPatientReview()">
+        <div class="text-[20px] leading-[27px]">{{ 'PATIENT_BASIC_INFORMATION' | translate }}</div>
+        <div class="flex items-center cursor-pointer self-end xl:self-auto leading-[21px]" (click)="viewPatientReview()">
           <div class="mr-[6px] text-[16px]">{{ 'CLOSE' | translate }}</div>
           <mat-icon>close</mat-icon>
         </div>
       </div>
-      <div class="p-2 sm:p-4 md:p-6 lg:p-8 xl:p-10 2xl:p-12 flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-6 xl:gap-8 border-b-[#D5D7DA] border-b-[1px] bg-white">
-      <div class="flex flex-col sm:flex-row items-center w-full md:w-auto">
-        <app-image-picker [imageUrl]="patientImageUrl" placeholder="Patient Photo" size="large" shape="circle"
-          (imageSelected)="onImageSelected($event)" (imageRemoved)="onImageRemoved()">
-        </app-image-picker>
-        <div class="mt-3 sm:mt-0 sm:ml-4 md:ml-6">
-          <div class="text-[16px] sm:text-[18px] md:text-[20px] xl:text-[22px] 2xl:text-[24px] text-[#111320] font-bold">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} v, {{ patient.gender }}</div>
-          <div class="mt-2 text-[#414651] text-[14px] flex justify-center sm:justify-start sm:text-[16px] md:text-[18px]">{{ patient.fullName }}</div>
-          <div class="mt-2 text-[#414651] text-[14px] flex justify-center sm:justify-start sm:text-[16px] md:text-[18px]">{{ patient.patientId }}</div>
-        </div>
-      </div>
-      <div class="flex flex-row items-center justify-between sm:items-start w-full md:w-auto">
-        <div class="flex flex-col gap-y-2">
-          <div class="flex items-center gap-x-2">
-            <div class="text-[#111320] w-20 sm:w-24 text-[14px] sm:text-[16px]">{{ 'EDITED' | translate }}</div>
-            <div class="text-[#717680] text-[14px] sm:text-[16px]">11.03.2022 09:34</div>
+      <div class="p-2 sm:p-4 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-6 xl:gap-8 border-b-[#D5D7DA] border-b-[1px] bg-white">
+        <div class="flex flex-col sm:flex-row items-center w-full md:w-auto">
+          <div class="bg-[#d9dde2] rounded-[6px]">
+            <mat-icon class="!text-[#6f777e]" style="font-size: 5.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
           </div>
-          <div class="flex items-center gap-x-2">
-            <div class="text-[#111320] w-20 sm:w-24 text-[14px] sm:text-[16px]">{{ 'VRK_UPDATE' | translate }}</div>
-            <div class="text-[#717680] text-[14px] sm:text-[16px]">03.17.2020 14:42</div>
-          </div>
-          <div class="flex items-center gap-x-2">
-            <div class="text-[#111320] w-20 sm:w-24 text-[14px] sm:text-[16px]">{{ 'CHECKED' | translate }}</div>
-            <div class="text-[#717680] text-[14px] sm:text-[16px]">09.15.2018 17:04</div>
+          <div class="mt-3 sm:mt-0 sm:ml-4 md:ml-6">
+            <div class="text-[16px] sm:text-[18px] md:text-[20px] xl:text-[22px] 2xl:text-[24px] text-[#111320] font-bold leading-[27px]">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} v, {{ patient.gender }}</div>
+            <div class="mt-2 text-[#414651] text-[14px] flex justify-center sm:justify-start sm:text-[16px] md:text-[18px] leading-6">{{ patient.fullName }}</div>
+            <div class="mt-2 text-[#414651] text-[14px] flex justify-center sm:justify-start sm:text-[16px] md:text-[18px] leading-6">{{ patient.patientId }}</div>
           </div>
         </div>
-        <div class="flex mt-2 ml-6 sm:mt-0">
-          <div class="!bg-[#CEE7FE] !rounded-[8px] px-4 sm:px-5 py-1 text-[#1E3E6E] text-[13px] sm:text-[15px]">{{ 'CHECKED' | translate }}</div>
+        <div class="flex flex-row items-center justify-between sm:items-start w-full md:w-auto">
+          <div class="flex flex-col gap-y-2">
+            <div class="flex items-center gap-x-2 leading-[21px]">
+              <div class="text-[#111320] w-20 sm:w-24 text-[14px] sm:text-[16px]">{{ 'EDITED' | translate }}</div>
+              <div class="text-[#717680] text-[14px] sm:text-[16px]">11.03.2022 09:34</div>
+            </div>
+            <div class="flex items-center gap-x-2 leading-[21px]">
+              <div class="text-[#111320] w-20 sm:w-24 text-[14px] sm:text-[16px]">{{ 'VRK_UPDATE' | translate }}</div>
+              <div class="text-[#717680] text-[14px] sm:text-[16px]">03.17.2020 14:42</div>
+            </div>
+            <div class="flex items-center gap-x-2 leading-[21px]">
+              <div class="text-[#111320] w-20 sm:w-24 text-[14px] sm:text-[16px]">{{ 'CHECKED' | translate }}</div>
+              <div class="text-[#717680] text-[14px] sm:text-[16px]">09.15.2018 17:04</div>
+            </div>
+          </div>
+          <div class="flex mt-2 ml-6 sm:mt-0">
+            <div class="!bg-[#CEE7FE] !rounded-[8px] px-4 sm:px-5 py-1 text-[#1E3E6E] text-[13px] sm:text-[15px]">{{ 'CHECKED' | translate }}</div>
+          </div>
         </div>
       </div>
-      </div>
-      <div class="flex flex-col xl:flex-row h-auto xl:h-[480px] !rounded-b-[12px]">
+      <div class="flex flex-col xl:flex-row !rounded-b-[12px] h-[600px]">
         <!-- Left vertical menu -->
         <div class="w-full xl:w-72 bg-gray-50 py-4 sm:py-6 flex flex-row xl:flex-col rounded-b-[12px] overflow-x-auto flex-nowrap gap-2 xl:gap-0">
           <ng-container *ngFor="let item of menuItems; let i = index">
             <div
-              class="flex flex-row items-center gap-x-2 px-4 py-2 mx-1 xl:mx-0 my-1 rounded-lg shadow-sm bg-white min-w-max text-[16px] font-medium transition-colors focus:outline-none cursor-pointer select-none border border-gray-200 xl:border-0 xl:bg-transparent xl:shadow-none xl:rounded-l-lg xl:rounded-lg-0"
+              class="flex flex-row items-center gap-x-[15px] mx-1 xl:mx-0 xl:py-2 h-[37px] rounded-lg shadow-sm bg-white min-w-max text-[16px] font-medium transition-colors focus:outline-none cursor-pointer select-none border border-gray-200 xl:border-0 xl:bg-transparent xl:shadow-none xl:rounded-l-lg xl:rounded-lg-0"
               [ngClass]="{
                 'text-gray-900': selectedMenuIndex === i,
                 'text-gray-600 hover:bg-gray-100': selectedMenuIndex !== i
               }"
               (click)="selectMenu(i)">
-              <div *ngIf="selectedMenuIndex == i" class="w-2 h-full bg-[#66B5FF] rounded-r-[6px] xl:block hidden"></div>
+              <div *ngIf="selectedMenuIndex == i" class="w-2 h-[37px] bg-[#66B5FF] rounded-r-[6px] xl:block hidden"></div>
               <div *ngIf="selectedMenuIndex != i" class="w-2 xl:block hidden"></div>
-              <p>{{item | translate}}</p>
+              <p class="leading-[21px] font-[16px]">{{item | translate}}</p>
             </div>
           </ng-container>
         </div>
         <!-- Right content area -->
-        <div class="flex-1 p-2 sm:p-4 md:p-6 overflow-y-auto bg-white rounded-b-[12px]">
+        <div class="flex-1 p-2 sm:p-4 md:p-6 overflow-y-auto bg-white rounded-b-[12px] hide-scrollbar">
           <ng-container [ngSwitch]="selectedMenuIndex">
             <div *ngSwitchCase="0">
               <app-patient-basic-info [patient]="patient"></app-patient-basic-info>

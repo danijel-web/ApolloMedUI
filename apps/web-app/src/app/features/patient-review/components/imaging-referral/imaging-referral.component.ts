@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppSelectComponent } from '../app-select/app-select.component';
@@ -19,6 +19,7 @@ export class ImagingReferralComponent {
   imagingReferralError = false;
   radiologicalExaminationError = false;
   textError = false;
+  screenWidth: number;
 
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
@@ -38,4 +39,12 @@ export class ImagingReferralComponent {
     console.log("save action go")
   }
 
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
 }

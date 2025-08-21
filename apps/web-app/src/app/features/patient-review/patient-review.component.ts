@@ -103,6 +103,8 @@ export class PatientReviewComponent implements OnInit {
   openPatientDiag : boolean = false;
   showMobileMedicalSidebar = false;
 
+  screenWidth: number;
+
   constructor(
     private route: ActivatedRoute,
     private patientService: PatientService,
@@ -355,10 +357,30 @@ export class PatientReviewComponent implements OnInit {
       return 'calc(100vw - 100px)';
     } else if(this.currentOpenSidebar === null){
       return '0';
-    } else if(this.windowWidth < 1024) {
+    } else if(this.windowWidth < 1300) {
       return '300px';
     } else {
       return '612px';
+    }
+  }
+
+  get dontShowMedicationListWidth(): string {
+    if (this.currentOpenSidebar !== null) {
+      if (this.windowWidth > 1300) {
+        return `calc(100vw - 642px)`;
+      } else if(this.windowWidth < 1275) {
+        return `calc(100vw - 330px)`;
+      } else {
+        return `calc(100vw - 305px)`;
+      }
+    } else {
+      if(this.windowWidth > 1536) {
+        return `calc(100vw - 707px)`
+      } else if(this.windowWidth > 1280) {
+        return `calc(100vw - 607px)`
+      } else {
+        return '100%'
+      }
     }
   }
 
@@ -1076,6 +1098,7 @@ export class PatientReviewComponent implements OnInit {
   isOpen = false;
 
   @HostListener('document:click', ['$event'])
+  
   onClickOutside(event: MouseEvent) {
     const target = event.target as HTMLElement;
     if (!target.closest('.app-multi-select-dropdown')) {
@@ -1097,6 +1120,16 @@ export class PatientReviewComponent implements OnInit {
     return age;
   }
 
+  calculateTime(time: string): string {
+    const date = new Date(time);
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+    const hour = date.getHours();
+    const min = date.getMinutes();
+    return day + '/' + month + '/' + year + ' ' + hour + ':' + min;
+  }
+
   viewPatientProfile() {
 		if (this.patientId) {
 			this.eventId ? this.router.navigate(['/patient-profile', this.patientId, this.eventId]) : this.router.navigate(['/patient-profile', this.patientId]);
@@ -1109,23 +1142,7 @@ export class PatientReviewComponent implements OnInit {
     this.openMedication = !this.openMedication;
   }
 
-  get dontShowMedicationListWidth(): string {
-    if (this.currentOpenSidebar !== null) {
-      if (this.windowWidth > 1024) {
-        return `calc(100vw - 642px)`;
-      } else {
-        return `calc(100vw - 330px)`;
-      }
-    } else {
-      if(this.windowWidth > 1536) {
-        return `calc(100vw - 707px)`
-      } else if(this.windowWidth > 1280) {
-        return `calc(100vw - 607px)`
-      } else {
-        return '100%'
-      }
-    }
-  }
+  
 
 } 
 

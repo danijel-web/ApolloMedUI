@@ -10,7 +10,7 @@
       
     </div>
 
-    <div class="lg:flex lg:flex-row grid grid-cols-1 gap-4 items-center">
+    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center' : 'grid grid-cols-1 gap-4 items-center'">
       <!-- Select component -->
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'SAMPLE_COLLECTION_SITE' | translate }}:</label>
@@ -78,11 +78,11 @@
   <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
     <div class="font-semibold text-[18px] text-[#464646]">{{ 'SUMMARY' | translate }}</div>
     <div class="flex flex-col gap-2">
-      <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2">
+      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
         <div class="w-[200px] text-[#5d5d5d]">{{ 'PATIENT' | translate }}:</div>
         <div class="text-[#464646]"> {{ patient?.fullName }}</div>
       </div>
-      <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2">
+      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
         <div class="w-[200px] text-[#5d5d5d]">{{ 'ORDERED_TESTS' | translate }}:</div> 
         <div class="text-[#464646]">
           <ng-container *ngIf="data.selectedTestOrder?.length; else noTests">
@@ -98,24 +98,24 @@
           </ng-template>
         </div>
       </div>
-      <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2">
+      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
         <div class="w-[200px] text-[#5d5d5d]">{{ 'PRIORITY' | translate }}:</div>
         <div class="text-[#464646]"></div>
       </div>
-      <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2">
+      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
         <div class="w-[200px] text-[#5d5d5d]">{{ 'INSTRUCTIONS' | translate }}:</div>
         <div class="text-[#464646]"></div>
       </div>
     </div>
   </div>
 
-  <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center justify-between">
+  <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center justify-between' : 'grid grid-cols-1 gap-4 items-center justify-between'">
     <div class="flex flex-row gap-2 items-center">
       <mat-icon class="!text-[#464646]">edit</mat-icon>
       <div class="text-[#464646]">{{ 'SAVE_DRAFT' | translate }}</div>
     </div>
 
-    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2 items-center justify-end">
+    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2 items-center justify-end' : 'grid grid-cols-1 gap-2 items-center justify-end'">
       <div (click)="onSaveClick()">
         <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]">
           <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>

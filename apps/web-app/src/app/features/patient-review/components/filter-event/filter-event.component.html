@@ -1,7 +1,7 @@
 <div class="flex flex-row gap-8">
   <div class="flex flex-col gap-6 w-1/2 hidden lg:flex ">
     <div class="flex flex-row justify-between items-center">
-      <p class="text-[24px] text-[#343434] font-semibold">{{ 'PREVIOUS_EVENTS' | translate }}</p>
+      <p class="text-[24px] text-[#343434] font-semibold leading-8">{{ 'PREVIOUS_EVENTS' | translate }}</p>
       <button class="text-gray-400 hover:text-gray-600" (click)="onClose()">
         <mat-icon>close</mat-icon>
       </button>
@@ -15,8 +15,8 @@
         placeholder="{{ 'SELECT' | translate }}" [(value)]="historySelectedDate"
           (valueChange)="onHistorySelectDateChange($event)"></app-select>
       </div>
-      <div class="w-full mt-6 flex flex-col gap-y-[6px]">
-        <div class="flex items-center justify-between">
+      <div class="w-full mt-6 flex flex-col">
+        <div class="flex items-center justify-between leading-5">
           <p class="text-[15px] text-[#111320] font-semibold">{{ 'FILTER' | translate }}:</p>
           <app-expand-toggle-button [expanded]="isHistoryExpanded"
               (expandedChange)="onHistoryExpandToggle($event)"></app-expand-toggle-button>
@@ -50,7 +50,7 @@
             </div>
           </div>
         </div>
-        <div class="mt-4">
+        <div class="mt-8">
           <app-accordian-table [data]="tableData" [expandedIndexes]="historyExpandedIndexes"
             (expandedIndexesChange)="onHistoryExpandedIndexesChange($event)">
           </app-accordian-table>
@@ -61,7 +61,7 @@
 
   <div class="flex flex-col gap-6 w-full lg:w-1/2">
     <div class="flex flex-row justify-between items-center">
-      <p class="text-[24px] text-[#343434] font-semibold">{{ tableTitle(selectedDepartmentCode) | translate }} ({{ selectedDepartmentCode }})</p>
+      <p class="text-[24px] text-[#343434] font-semibold leading-8">{{ tableTitle(selectedDepartmentCode) | translate }} ({{ selectedDepartmentCode }})</p>
       <button class="text-gray-400 hover:text-gray-600" (click)="onClose()">
         <mat-icon>close</mat-icon>
       </button>
@@ -75,8 +75,8 @@
         placeholder="{{ 'SELECT' | translate }}" [(value)]="filterSelectedDate"
           (valueChange)="onFilterSelectDateChange($event)"></app-select>
       </div>
-      <div class="w-full mt-6 flex flex-col gap-y-[6px]">
-        <div class="flex items-center justify-between">
+      <div class="w-full mt-6 flex flex-col">
+        <div class="flex items-center justify-between leading-5">
           <p class="text-[15px] text-[#111320] font-semibold">{{ 'FILTER' | translate }}:</p>
           <app-expand-toggle-button [expanded]="isFilterExpanded"
               (expandedChange)="onFilterExpandToggle($event)"></app-expand-toggle-button>
@@ -110,7 +110,7 @@
             </div>
           </div>
         </div>
-        <div class="mt-4">
+        <div class="mt-8">
           <app-accordian-table [data]="filterTableData" [expandedIndexes]="filterExpandedIndexes"
             (expandedIndexesChange)="onFilterExpandedIndexesChange($event)">
           </app-accordian-table>

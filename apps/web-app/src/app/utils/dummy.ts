@@ -120,7 +120,7 @@ export const dummyPatients: Patient[] = [
   {
     id: 1,
     fullName: 'John Doe',
-    patientId: '123456-789A',
+    patientId: '987654-123A',
     birthday: '1990-01-01',
     gender: 'Male',
     lastVisitDate: '2023-01-01'
@@ -139,10 +139,10 @@ export const dummyPatientBriefs: import('../services/patient/patient.service').P
   {
     id: 1,
     fullName: 'John Doe',
-    patientId: '123456-789A',
+    patientId: '987654-123A',
     birthday: '1990-01-01',
     gender: 'Male',
-    phoneNumber: '123456-789A',
+    phoneNumber: '987654-123A',
     city: 'Anytown',
     language: 'en',
     isActive: true,
@@ -188,10 +188,10 @@ export const dummyPatientReviews: import('../services/patient/patient.service').
   {
     id: 1,
     fullName: 'John Doe',
-    patientId: '123456-789A',
+    patientId: '987654-123A',
     birthday: '1990-01-01',
     gender: 'Male',
-    phoneNumber: '123456-789A',
+    phoneNumber: '987654-123A',
     city: 'Anytown',
     language: 'en',
     isActive: true,
@@ -234,7 +234,7 @@ export const dummyPatientReviews: import('../services/patient/patient.service').
 export const dummyPatientAppointments: any[] = [
   {
     id: 1,
-    patientId: '123456-789A',
+    patientId: '987654-123A',
     doctorName: 'Dr. Alice Smith',
     doctorDepartment: 'CARDIOLOGY (KAR)',
     eventType: '1',
@@ -246,7 +246,7 @@ export const dummyPatientAppointments: any[] = [
   },
   {
     id: 2,
-    patientId: '123456-789A',
+    patientId: '987654-123A',
     doctorName: 'Dr. Marja Lahtinen',
     doctorDepartment: 'NEUROLOGY (NEU)',
     eventType: '2',
@@ -265,7 +265,7 @@ export const dummyPatientAppointments: any[] = [
   },
   {
     id: 3,
-    patientId: '123456-789A',
+    patientId: '987654-123A',
     doctorName: 'Dr. Sari Nieminen',
     doctorDepartment: 'RADIOLOGY (RAD)',
     eventType: '3',
@@ -299,7 +299,7 @@ export const dummyPatientAppointments: any[] = [
   },
   {
     id: 4,
-    patientId: '123456-789A',
+    patientId: '987654-123A',
     doctorName: 'Dr. Pella Salonen',
     doctorDepartment: 'SURGERY (KIR)',
     eventType: '1',

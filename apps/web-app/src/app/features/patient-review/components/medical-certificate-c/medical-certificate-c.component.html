@@ -2,7 +2,7 @@
     <div class="flex flex-col border-b-[1px] border-[#e1e1e1] gap-6 pb-6">
         <label class="block text-[20px] font-semibold text-[#464646]">1 {{ 'PERSONAL_INFORMATION' | translate }}</label>
         <div class="flex flex-col gap-4">
-            <div class="lg:flex lg:flex-row grid grid-clos-1 gap-4">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
                 <div class="flex-1">
                   <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
                   <app-input [(value)]="data.personalId" (valueChange)="onFieldChange()"></app-input>
@@ -21,7 +21,7 @@
                   <div *ngIf="streetAddressError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
             </div>
-            <div class="lg:flex lg:flex-row grid grid-clos-1 gap-4 ">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
                 <div class="flex-1">
                   <label class="block mb-2 text-[18px] text-[#464646]">{{ 'POSTAL_CODE' | translate }}</label>
                   <app-input [(value)]="data.postalCode" (valueChange)="onFieldChange()"></app-input>
@@ -33,7 +33,7 @@
                   <div *ngIf="postalCityError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
             </div>
-            <div class="lg:flex lg:flex-row items-center grid grid-clos-1 gap-4">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row items-center gap-4' : 'grid grid-cols-1 items-center gap-4'">
                 <div class="flex-1">
                   <label class="block mb-2 text-[18px] text-[#464646]">{{ 'NAME_AND_ADDRESS_OF_GUARDIAN' | translate }}</label>
                   <app-input [(value)]="data.nameAddressOfGuardian" (valueChange)="onFieldChange()"></app-input>
@@ -126,9 +126,9 @@
     <div class="flex flex-col border-b-[1px] border-[#e1e1e1] gap-6 pb-6">
         <label class="block text-[20px] font-semibold text-[#464646]">5 {{ 'EXAMINATION' | translate }} - {{ 'OBSERVATIONS' | translate }}</label>
         <div class="flex flex-col gap-4">
-            <div class="lg:flex lg:flex-row gap-4 items-center grid grid-clos-1 gap-2">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center gap-2' : 'grid grid-cols-1 gap-2 items-center'">
                 <div class="flex-1 text-[18px] text-[#464646]">{{ 'CLINICAL' | translate }} {{ 'EXAMINATION' | translate }}; {{ 'DATE' | translate }}</div>
-                <div class="flex flex-row gap-2">
+                <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
                     <div class="flex-1">
                         <app-input [(value)]="data.clinical" (valueChange)="onFieldChange()"></app-input>
                         <div *ngIf="clinicalError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
@@ -143,7 +143,7 @@
                     </div>
                 </div>
             </div>
-            <div class="lg:flex lg:flex-row gap-4 grid grid-clos-1 gap-2">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
                 <div class="flex-1 flex flex-row gap-2">
                   <label class="block text-[18px] text-[#464646] mt-2">{{ 'WEIGHT' | translate }}</label>
                   <div>
@@ -314,13 +314,13 @@
                     <label class="text-[18px] text-[#464646]">{{ 'NO' | translate }}</label>
                 </div>
             </div>
-            <div class="lg:flex lg:flex-row grid grid-clos-1 gap-2">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row items-center gap-2' : 'grid grid-cols-1 gap-2 items-center'">
                 <div class="flex flex-row items-center gap-2 mt-2 h-fit ">
                     <input type="radio" [(ngModel)]="data.hasFunctionalCapacityDeclined" (ngModalChange)="onFieldChange()" name="hasFunctionalCapacityDeclined" value="temporarily" />
                     <label class="text-[18px] text-[#464646]">{{ 'TEMPORARILY' | translate }}</label>
                 </div>
                 <div>
-                    <div class="flex flex-row gap-2 items-center">
+                    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row items-center gap-2' : 'grid grid-cols-1 gap-2 items-center'">
                         <div class="flex-1">
                             <app-input [(value)]="data.hasFunctionalCapacityDeclinedDesc1" [disabled]="data.hasFunctionalCapacityDeclined !== 'temporarily'" />
                         </div>
@@ -352,13 +352,13 @@
                     <label class="text-[18px] text-[#464646]">{{ 'NO' | translate }}</label>
                 </div>
             </div>
-            <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2">
+            <div  [ngClass]="screenWidth >= 1300 ? 'flex flex-row items-center gap-2' : 'grid grid-cols-1 gap-2 items-center'">
                 <div class="flex items-center gap-2 mt-2 h-fit">
                     <input type="radio" [(ngModel)]="data.greaterStrainAndDependencyFor16" (ngModalChange)="onFieldChange()" name="greaterStrainAndDependencyFor16" value="temporarily" />
                     <label class="text-[18px] text-[#464646]">{{ 'TEMPORARILY' | translate }}</label>
                 </div>
                 <div>
-                    <div class="flex flex-row gap-2 items-center">
+                    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row items-center gap-2' : 'grid grid-cols-1 gap-2 items-center'">
                         <div class="flex-1">
                             <app-input [(value)]="data.greaterStrainAndDependencyFor16Desc1" [disabled]="data.greaterStrainAndDependencyFor16 !== 'temporarily'" />
                         </div>
@@ -445,7 +445,7 @@
         <label class="block text-[20px] font-semibold text-[#464646]">11 {{ 'SIGNATURE' | translate }}</label>
         <label class="block text-[18px] font-semibold text-[#464646]">{{ 'I_HEREBY_CERTIFY_THE_ABOVE_TRUTHFULLY_AND_CONSCIENTIOUSLY' | translate }}</label>
         <div class="flex flex-col gap-4">
-            <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
+            <div  [ngClass]="screenWidth >= 1300 ? 'flex flex-row items-center gap-2' : 'grid grid-cols-1 gap-2 items-center'">
                 <div class="flex flex-col gap-2 flex-1">
                     <label class="block text-[18px] text-[#464646]">{{ 'DATE' | translate }}</label>
                     <app-input [(value)]="data.signDate" (valueChange)="onFieldChange()"></app-input>
@@ -457,7 +457,7 @@
                     <div *ngIf="doctorError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
             </div>
-            <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
+            <div  [ngClass]="screenWidth >= 1300 ? 'flex flex-row items-center gap-2' : 'grid grid-cols-1 gap-2 items-center'">
                 <div class="flex flex-col gap-2 flex-1">
                     <label class="block text-[18px] text-[#464646]">{{ 'DATE' | translate }}</label>
                     <app-input [(value)]="data.dayNurse" (valueChange)="onFieldChange()"></app-input>
@@ -481,7 +481,7 @@
         <label class="block text-[20px] font-semibold text-[#464646]">12 {{ 'APPLICANT_CONSENT' | translate }}</label>
         <div class="flex flex-col gap-4">
             <label class="block text-[18px] text-[#464646]">{{'DOES_THE_APPLICANT_CONSENT' | translate}}?</label>
-            <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
+            <div  [ngClass]="screenWidth >= 1300 ? 'flex flex-row items-center justify-start gap-2' : 'grid grid-cols-1 gap-2 items-center'">
                 <div class="flex items-center gap-2">
                     <input type="radio" [(ngModel)]="data.applicantAgree" (ngModalChange)="onFieldChange()" name="applicantAgree" value="yes" />
                     <label class="text-[18px] text-[#464646]">{{ 'CONSENTS' | translate }}</label>

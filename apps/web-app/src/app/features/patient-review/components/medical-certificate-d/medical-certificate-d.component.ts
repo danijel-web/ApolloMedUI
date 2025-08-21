@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, Input, OnChanges, SimpleChanges, OnInit } from '@angular/core';
+import { Component, Output, EventEmitter, Input, OnChanges, SimpleChanges, OnInit, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppSelectComponent } from '../app-select/app-select.component';
@@ -44,6 +44,17 @@ export class MedicalCertificateDComponent {
 
   emailPattern = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
   phoneNumberPattern = /^\+?[0-9]{7,15}$/;
+
+  screenWidth: number;
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
 
  
   onCloseSidebar() {

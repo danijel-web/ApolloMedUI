@@ -11,19 +11,19 @@
 
 <div  *ngIf="!isLoading && !error" class=" w-full h-full">
   <div class=" flex flex-col gap-y-2">
-    <p class="text-[20px] font-medium">{{ 'RESPONSIBLE_DOCTOR_AND_NURSES' | translate }}</p>
+    <p class="text-[20px] font-semibold leading-[27px] text-[111320]">{{ 'RESPONSIBLE_DOCTOR_AND_NURSES' | translate }}</p>
 
     <ng-container *ngIf="responsibleList.length === 0; else responsibleListTable">
-      <p class="text-gray-800 text-sm font-medium">{{ 'NO_RESPONSIBLE_DOCTOR_OR_NURSE_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS' | translate }}</p>
+      <p class="text-[#414651] text-[16px] leading-[24px] mt-[10px]">{{ 'NO_RESPONSIBLE_DOCTOR_OR_NURSE_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS' | translate }}</p>
     </ng-container>
     <ng-template #responsibleListTable>
       <!-- Table of responsible nurses and doctors -->
       <div class="overflow-x-auto">
         <!-- Table for xl and up -->
         <ng-container *ngIf="responsibleList.length > 0; else noResponsible">
-          <table class="min-w-full bg-white border border-gray-300 shadow-sm hidden xl:table">
+          <table class="min-w-full bg-white border border-[#d5d7da] shadow-sm hidden xl:table">
             <thead>
-              <tr class="bg-[#E2E5E9] text-[#111320] text-xs font-semibold">
+              <tr class="bg-[#E2E5E9] text-[#111320] text-[16px] font-semibold leading-[21px]">
                 <th class="px-4 py-2 text-left w-[50px]"></th>
                 <th class="px-4 py-2 text-left">{{ 'NAME' | translate }}</th>
                 <th class="px-4 py-2 text-left">{{ 'ROLE' | translate }}</th>
@@ -31,15 +31,15 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let person of responsibleList; let i = index" class="border-t border-gray-200 text-sm">
+              <tr *ngFor="let person of responsibleList; let i = index" class="border-t border-gray-200 text-sm h-18">
                 <td class="px-4 py-2">
                   <div class="bg-[#d9dde2] rounded-[6px]">
                     <mat-icon class="!text-[#6f777e]" style="font-size: 2.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
                   </div>
                 </td>
-                <td class="px-4 py-2">{{ person.practitionerName }}</td>
-                <td class="px-4 py-2">{{ person.role }}</td>
-                <td class="px-2 py-2">
+                <td class="px-4 py-2 text-[16px] text-[#414651] leading-[21px]">{{ person.practitionerName }}</td>
+                <td class="px-4 py-2 text-[16px] text-[#414651] leading-[21px]">{{ person.role }}</td>
+                <td class="px-2 py-2 pt-1">
                   <button class="text-gray-500 hover:text-gray-700 cursor-pointer">
                     <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
                   </button>
@@ -56,7 +56,7 @@
         </ng-template>
         <!-- Card view for < xl screens -->
         <div class="flex flex-col gap-4 xl:hidden mt-4">
-          <div *ngFor="let person of responsibleList; let i = index" class="bg-white border border-gray-300 rounded-lg shadow-sm p-4 flex flex-col gap-2">
+          <div *ngFor="let person of responsibleList; let i = index" class="bg-white border border-gray-300 rounded-lg shadow-sm p-4 flex flex-col mb-2">
             <div class="flex items-center gap-3 mb-2">
               <div class="bg-[#d9dde2] rounded-[6px]">
                 <mat-icon class="!text-[#6f777e]" style="font-size: 2.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
@@ -81,7 +81,7 @@
     </ng-template>
 
     <div
-      class="inline-flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-white bg-[#00447F] transition px-2 py-1 rounded-sm w-fit"
+      class="mt-4 inline-flex flex-row items-center cursor-pointer gap-x-1 text-[13px] font-semibold text-white bg-[#00447F] transition px-2 py-1 rounded-[6px] w-fit"
       (click)="openAddModal()">
       <mat-icon class="text-base !text-[12px] !w-3 !h-3">add</mat-icon>
       {{ 'ADD' | translate }}
@@ -92,10 +92,10 @@
   <div class="w-full mt-12">
     <div class="w-full h-[1px] bg-gray-200 my-4"></div>
     <div class="flex justify-start gap-4">
-      <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button" (click)="save()">
+      <button class="px-6 py-2 bg-[#0880EA] font-semibold text-white rounded hover:bg-blue-700 transition" type="button" (click)="save()">
         {{ 'SAVE' | translate }}
       </button>
-      <button class="px-6 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400 transition" type="button">
+      <button class="px-6 py-2 bg-[#C6CED9] font-semibold text-gray-800 rounded hover:bg-gray-400 transition" type="button">
         {{ 'CLOSE' | translate }}
       </button>
     </div>

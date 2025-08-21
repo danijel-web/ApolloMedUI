@@ -247,7 +247,7 @@
 
     <div class="flex flex-col gap-6">
       <div class="text-[18px] text-[#464646]">{{ 'MEDICATION_LIST' | translate }}</div>
-      <div class="hidden lg:block">
+      <div [ngClass]="screenWidth > 1300 ? 'block' : 'hidden'">
         <table class="min-w-full divide-y divide-[#e1e1e1]">
           <tbody>
             <tr *ngFor="let medication of data.medicationList">
@@ -260,7 +260,7 @@
           </tbody>
         </table>
       </div>
-      <div class="block lg:hidden">
+      <div [ngClass]="screenWidth > 1300 ? 'hidden' : 'block'">
         <div class="bg-white rounded-lg shadow border border-[#DFDFDF] p-4 mb-2" *ngFor="let medication of data.medicationList">
           <div class="flex flex-col gap-1">
             <div><span class="font-semibold">{{ 'MEDICATION' | translate }}:</span> Emconcor</div>
@@ -281,9 +281,10 @@
       </div>
     </div>
 
-    <div class="flex flex-row gap-x-6 items-center border-t-[1px] border-b-[1px] py-2 lg:py-6 border-[#EBEBEB]">
+    <div class="flex flex-row gap-x-6 items-center border-t-[1px] border-b-[1px] border-[#EBEBEB]"
+     [ngClass]="{'py-6': screenWidth >= 1300}">
       <div>{{ 'EXPORT' | translate }}: </div>
-      <div class="flex flex-col lg:flex-row gap-3 lg:items-center">
+      <div class="flex flex-col gap-3" [ngClass]="{'flex-row items-center': screenWidth >= 1300}">
         <div class="flex flex-row items-center cursor-pointer gap-x-2 p-2 shadow-sm bg-[#00447f] transition rounded-[5px] border-[1px] border-[#EBEBEB]" (click)="toggleTakeSource()">
           <mat-icon class="!text-white !text-[20px] !w-[20px] !h-[20px]" *ngIf="!takeSourceChecked">upgrade</mat-icon>
           <mat-icon class="!text-white !text-[20px] !w-[20px] !h-[20px]" *ngIf="takeSourceChecked">check</mat-icon>

@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, Input } from '@angular/core';
+import { Component, Output, EventEmitter, Input, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
@@ -49,6 +49,8 @@ export class CreateReferralComponent {
   phoneNumberWorkErrorMessage = '';
   phoneNumberErrorMessage = '';
   personalIdErrorMessage = '';
+
+  screenWidth: number;
 
   onCloseSidebar() {
     this.closeSidebar.emit();
@@ -185,6 +187,15 @@ export class CreateReferralComponent {
       return;
     }
     console.log("save action go")
+  }
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
   }
 
 } 

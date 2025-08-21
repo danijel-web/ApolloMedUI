@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, Input } from '@angular/core';
+import { Component, Output, EventEmitter, Input, HostListener } from '@angular/core';
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -43,6 +43,16 @@ export class LaboratoryReferralComponent {
   sampleCollectionError = false;
   selectedTestOrderError = false;
   sampleCollectionTimeError = false;
+  screenWidth: number;
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
 
   onCloseSidebar() {
     this.closeSidebar.emit();

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, SimpleChanges, OnChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, SimpleChanges, OnChanges, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -18,7 +18,7 @@ export class TestInteractionsComponent {
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
   
-
+  screenWidth: number;
   // For check icon toggling on action buttons
   takeSourceChecked = false;
   takeCertificateChecked = false;
@@ -46,6 +46,15 @@ export class TestInteractionsComponent {
     plan: 'The patient is sent for an emergency cardiogram and blood tests(troponins). Follow-up in the ward and, if necessary, an echocardiogram. ASA and nitroglycerin are prescribed.',
     action: 'Troponin-T'
   };
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
 
   onCloseSidebar() {
     this.closeSidebar.emit();

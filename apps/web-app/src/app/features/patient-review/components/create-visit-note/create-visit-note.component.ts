@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -19,6 +19,7 @@ export class CreateVisitNoteComponent {
   @Output() openAddMedicineModal = new EventEmitter<void>();
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
+  screenWidth: number;
 
   // For check icon toggling on action buttons
   takeSourceChecked: boolean = false;
@@ -31,6 +32,16 @@ export class CreateVisitNoteComponent {
   planError: boolean = false;
   proceduresError: boolean = false;
   diagnosisError: boolean = false;
+
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
 
   onCloseSidebar() {
     this.closeSidebar.emit();

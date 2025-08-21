@@ -10,7 +10,7 @@ import { ProgressBarComponent } from '../../../../../shared/components/progress-
 @Component({
   selector: 'app-add-medication-list-modal',
   templateUrl: './add-medication-list-modal.component.html',
-  styleUrls: [],
+  styleUrls: ['./add-medication-list-modal.component.css'],
   imports: [
     CommonModule,
     FormsModule,

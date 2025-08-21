@@ -11,31 +11,31 @@
 
 <div *ngIf="!isLoading && !error" class="w-full h-full">
   <div>
-    <p class="text-[20px] font-medium text-[#111320]">{{ 'PRESCRIPTION_RELATED_RESTRICTIONS' | translate }}</p>
-    <p class="text-[#414651] text-[18px] font-medium mt-2">
+    <p class="text-[20px] font-semibold text-[#111320] leading-[27px]">{{ 'PRESCRIPTION_RELATED_RESTRICTIONS' | translate }}</p>
+    <p class="text-[#414651] text-[18px] font-semibold mt-[10px]">
       {{ 'RESTRICTIONS_CONCERNING_THE_PATIENT_MEDICATION_AND_PRESCRIPTIONS' | translate }}.
     </p>
   </div>
 
   <div class="mt-10">
-    <p class="text-[16px] text-[#111320] font-semibold mb-4">{{ 'MEDICATION_SUBSTITUTION_PROHIBITION' | translate }}</p>
-    <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
+    <p class="text-[16px] leading-[21px] text-[#111320] font-semibold mb-4">{{ 'MEDICATION_SUBSTITUTION_PROHIBITION' | translate }}</p>
+    <label class="flex items-center cursor-pointer text-[16px] leading-[21px] text-[#414651]">
       <input type="checkbox" [(ngModel)]="medicationSubstitutionProhibited" class="mr-2">
       {{ 'THE_PATIENT_DOES_NOT_ALLOW_THE_PRESCRIBED_MEDICATION_TO_BE_SUBSTITUTED_AT_THE_PHARMACY' | translate }}.
     </label>
   </div>
 
   <div class="mt-8">
-    <p class="text-[16px] text-[#111320] font-semibold mb-4">{{ 'PRESCRIPTION_RENEWAL_PROHIBITION' | translate }}</p>
-    <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651] mb-4">
+    <p class="text-[16px] leading-[21px] text-[#111320] font-semibold mb-4">{{ 'PRESCRIPTION_RENEWAL_PROHIBITION' | translate }}</p>
+    <label class="flex items-center cursor-pointer text-[16px] leading-[21px] text-[#414651] mb-4">
       <input type="checkbox" [(ngModel)]="prescriptionRenewalProhibited" class="mr-2">
       {{ 'THE_PATIENT_DOES_NOT_ALLOW_PRESCRIPTION_RENEWAL_WITHOUT_A_NEW_DOCTOR_VISIT' | translate }}.
     </label>
   </div>
 
   <div class="mt-8">
-    <p class="text-[16px] text-[#111320] font-semibold mb-4">{{ 'DOSE_DISPENSING_PROHIBITION' | translate }}</p>
-    <label class="flex items-center text-sm cursor-pointer text-[16px] text-[#414651]">
+    <p class="text-[16px] leading-[21px] text-[#111320] font-semibold mb-4">{{ 'DOSE_DISPENSING_PROHIBITION' | translate }}</p>
+    <label class="flex items-center cursor-pointer text-[16px] leading-[21px] text-[#414651]">
       <input type="checkbox" [(ngModel)]="doseDispensingProhibited" class="mr-2">
       {{ 'THE_PATIENT_DOES_NOT_ALLOW_DOSE_DISPENSING_OF_THEIR_MEDICATIONS_AT_THE_PHARMACY' | translate }}.
     </label>
@@ -44,10 +44,10 @@
   <div class="mt-12">
     <div class="w-full h-[1px] bg-gray-200 my-4"></div>
     <div class="flex justify-start gap-4">
-      <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" type="button" (click)="save()">
+      <button class="px-6 py-2 bg-[#0880EA] font-semibold text-white rounded hover:bg-blue-700 transition" type="button" (click)="save()">
         {{ 'SAVE' | translate }}
       </button>
-      <button class="px-6 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400 transition" type="button">
+      <button class="px-6 py-2 bg-[#C6CED9] font-semibold text-gray-800 rounded hover:bg-gray-400 transition" type="button">
         {{ 'CLOSE' | translate }}
       </button>
     </div>

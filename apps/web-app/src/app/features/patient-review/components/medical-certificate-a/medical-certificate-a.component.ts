@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, SimpleChanges, OnChanges, Input } from '@angular/core';
+import { Component, Output, EventEmitter, SimpleChanges, OnChanges, Input, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppSelectComponent } from '../app-select/app-select.component';
@@ -52,6 +52,8 @@ export class MedicalCertificateAComponent {
   dateWhenTheDoctorDiagnosedErrorMessage = '';
   telephoneNumberErrorMessage = '';
 
+  screenWidth: number;
+
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
   }
@@ -63,6 +65,15 @@ export class MedicalCertificateAComponent {
   isValidDate(input: string) {
     const date = new Date(input);
     return !isNaN(date.getTime());
+  }
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
   }
 
   onSaveClick() {

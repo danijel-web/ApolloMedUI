@@ -15,7 +15,7 @@
             <label class="block mb-2 text-[18px] text-[#464646]">{{'NAME' | translate}}</label>
             <app-input [disabled]="true" [(value)]="data.name" (valueChange)="onFieldChange()"></app-input>
         </div>
-        <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4 items-center">
+        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center' : 'grid grid-cols-1 gap-4 items-center'">
             <div class="flex flex-col flex-1">
                 <label class="block mb-2 text-[18px] text-[#464646]">{{'AGE' | translate}}</label>
                 <app-input [disabled]="true" [(value)]="data.age" (valueChange)="onFieldChange()"></app-input>
@@ -26,7 +26,7 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4">
+        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
             <div class="flex flex-col flex-1">
                 <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PATIENT_NATIVE_LANGUAGE' | translate }}</label>
                 <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.patientNativeLanguageOptions" [(value)]="data.patientNativeLanguage" (valueChange)="onFieldChange()"></app-select>
@@ -161,7 +161,7 @@
                 <label class="block mb-2 text-[18px] text-[#464646]">{{ 'DOCTOR_NAME' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.doctorName" (valueChange)="onFieldChange()"></app-input>
             </div>
-            <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
                 <div class="flex flex-col flex-1">
                     <label class="block mb-2 text-[18px] text-[#464646]">{{ 'DATE' | translate }}</label>                    
                     <app-input [disabled]="true" [(value)]="data.date" (valueChange)="onFieldChange()"></app-input>
@@ -172,7 +172,7 @@
                   <div *ngIf="placeError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
             </div>
-            <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4 items-center">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center' : 'grid grid-cols-1 gap-4 items-center'">
                 <div class="flex flex-col flex-1">
                     <label class="block mb-2 text-[18px] text-[#464646]">{{ 'IDENTIFICATION_CODE' | translate }}</label>
                     <app-input [disabled]="true" [(value)]="data.identificationCode" (valueChange)="onFieldChange()"></app-input>
@@ -182,7 +182,7 @@
                 <app-input [disabled]="true" [(value)]="data.doctorOfficePhone" (valueChange)="onFieldChange()"></app-input>
                 </div>
             </div>
-            <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4 items-end">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-end' : 'grid grid-cols-1 gap-4 items-end'">
                 <div class="flex flex-col flex-1">
                     <label class="block mb-2 text-[18px] text-[#464646]">{{ 'SPECIALTY' | translate }}</label>
                     <app-input [disabled]="true" [(value)]="data.specialty" (valueChange)="onFieldChange()"></app-input>
@@ -192,13 +192,13 @@
                   <app-input [disabled]="true" [(value)]="data.specialtyOfThePhysician" (valueChange)="onFieldChange()"></app-input>
                 </div>
             </div>
-            <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4 items-center">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center' : 'grid grid-cols-1 gap-4 items-center'">
                 <div class="flex flex-col flex-1">
                     <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PHYSICIAN_WORKPLACE' | translate }}</label>
                     <app-input [disabled]="true" [(value)]="data.physicianWorkPlace" (valueChange)="onFieldChange()"></app-input>
                 </div>
             </div>
-            <div class="grid grid-cols-1 lg:flex lg:flex-rowgap-4 items-center">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-rowgap-4 items-center' : 'grid grid-cols-1 gap-4 items-center'">
                 <div class="flex flex-col flex-1">
                     <label class="block mb-2 text-[18px] text-[#464646]">{{ 'TREATING_UNIT' | translate }}</label>
                     <app-input [disabled]="true" [(value)]="data.treatingUnit" (valueChange)="onFieldChange()"></app-input>

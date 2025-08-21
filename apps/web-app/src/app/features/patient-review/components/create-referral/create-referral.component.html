@@ -7,7 +7,7 @@
                 class="w-full bg-white shadow-sm border-[#DFDFDF] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
       <div *ngIf="referingInstitutionError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
-    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
+    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'DATE' | translate }}</label>
         <app-input [(value)]="data.date" (valueChange)="onFieldChange()"></app-input>
@@ -35,7 +35,7 @@
     </div>
     <div class="flex flex-col gap-2">
       <label class="block text-[18px] text-[#464646]">{{ 'URGENCY_CLASSIFICATION_BY_REFERRING_PHYSICIAN' | translate }}</label>
-      <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center justify-start">
+      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center justify-start' : 'grid grid-cols-1 gap-4 items-center justify-start'">
         <div class="flex items-center gap-2">
           <input type="radio" [(ngModel)]="data.urgencyClassification" name="urgencyClassification" value="onCall" (ngModelChange)="onFieldChange()" />
           <label class="text-[18px] text-[#464646]">{{ 'ON_CALL' | translate }}</label>
@@ -81,7 +81,7 @@
       <div *ngIf="patientStreetAddressError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     
-    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
+    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'POSTAL_CODE' | translate }}</label>
         <app-input [(value)]="data.postalCode" (valueChange)="onFieldChange()"></app-input>
@@ -100,7 +100,7 @@
       <div *ngIf="homeMunicipalityError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
-    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
+    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
       <div class="flex flex-col gap-2 w-full">
         <label class="block text-[18px] text-[#464646]">{{ 'PHONE_NUMBER_HOME' | translate }}</label>
         <app-input [(value)]="data.phoneNumberHome" (valueChange)="onFieldChange()"></app-input>
@@ -115,7 +115,7 @@
 
     <div class="flex flex-col gap-2">
       <label class="block text-[18px] text-[#464646]">{{ 'EMPLOYMENT_STATUS' | translate }}</label>
-      <div class="lg:flex grid flex-row grid-cols-1 gap-4 items-center justify-start">
+      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center justify-start' : 'grid grid-cols-1 gap-4 items-center justify-start'">
         <div class="flex items-center gap-2">
           <input type="radio" [(ngModel)]="data.employmentStatus" name="employed" value="yesAtWork" (ngModelChange)="onFieldChange()" />
           <label class="text-[18px] text-[#464646]">{{ 'EMPLOYED' | translate }}</label>
@@ -173,7 +173,7 @@
 
   <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
     <label class="block text-[18px] text-[#464646]">{{ 'PATIENT_BRINGS_ATTACHES' | translate }}</label>
-    <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2 items-center justify-between">
+    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2 items-center justify-between' : 'grid grid-cols-1 gap-2 items-center justify-between'">
       <div class="flex items-start gap-2">
         <input type="radio" class="mt-[6px]" [(ngModel)]="data.patientBringsAttaches" name="patientBringsAttaches" value="x-rays/reports" (ngModelChange)="onFieldChange()" />
         <label class="text-[18px] text-[#464646]">{{ 'X_RAY_IMAGES_REPORTS' | translate }}</label>
@@ -233,12 +233,12 @@
     <table class="min-w-full divide-y divide-[#e1e1e1]">
       <tbody>
         <tr>
-          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{ 'URGENCY_CLASSIFICATION' | translate }}</td>
-          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{ 'TARGET_TREATMENT_TIME' | translate }}</td>
+          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top break-all">{{ 'URGENCY_CLASSIFICATION' | translate }}</td>
+          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top break-all">{{ 'TARGET_TREATMENT_TIME' | translate }}</td>
         </tr>
         <tr>
-          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{ 'SPECIALIZED_HOSPITAL_CARE_LEVEL_GROUP' | translate }}</td>
-          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{ 'DATE_AND_PHYSICIAN_SIGNATURE' | translate }}</td>
+          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top break-all">{{ 'SPECIALIZED_HOSPITAL_CARE_LEVEL_GROUP' | translate }}</td>
+          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top break-all">{{ 'DATE_AND_PHYSICIAN_SIGNATURE' | translate }}</td>
         </tr>
       </tbody>
     </table>

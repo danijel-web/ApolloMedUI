@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, SimpleChanges, OnChanges, Input } from '@angular/core';
+import { Component, Output, EventEmitter, SimpleChanges, OnChanges, Input, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppSelectComponent } from '../app-select/app-select.component';
@@ -21,6 +21,16 @@ export class MedicalCertificateBComponent {
   patientNativeLanguageError = false;
   patientServiceLanguageError = false;
   placeError = false;
+  screenWidth: number;
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
 
   onFieldChange() {
     this.dataChange.emit({ ...this.data });

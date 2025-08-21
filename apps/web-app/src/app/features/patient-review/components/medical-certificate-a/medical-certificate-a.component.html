@@ -39,7 +39,7 @@
 
     <div class="flex flex-col border-b-[1px] border-[#e1e1e1] gap-6 pb-6">
         <label class="block text-[20px] font-semibold text-[#464646]">1 {{ 'PERSONAL_INFORMATION' | translate }}</label>
-        <div class="lg:flex grid grid-cols-1 lg:flex-row gap-4 items-center">
+        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center' : 'grid grid-cols-1 gap-4 items-center'">
             <div class="flex-1">
               <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
               <app-input [disabled]="true" [(value)]="data.personalId" (valueChange)="onFieldChange()"></app-input>
@@ -50,7 +50,7 @@
             </div>
         </div>
         
-        <div class="lg:flex grid grid-cols-1 lg:flex-row gap-4">
+        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
             <div class="flex flex-col flex-1">
                 <label class="block mb-2 text-[18px] text-[#464646]">{{ 'CURRENT_JOB_ROLE' | translate }}</label>
                 <app-input [(value)]="data.currentJobRole" (valueChange)="onFieldChange()"></app-input>
@@ -111,7 +111,7 @@
             <label class="block text-[18px] font-semibold text-[#464646]">{{ 'THE_CASE_CONCERNS_AN_INFECTIOUS' | translate }}</label>
             <div>
                 <label class="block text-[18px] mb-2 text-[#464646]">{{ 'ABSENC_FROM_WOWRK' | translate }}</label>
-                <div class="lg:flex grid grid-cols-1 lg:flex-row gap-2">
+                <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
                     <div class="flex-1">
                         <app-input [(value)]="data.startAbsenceFromWork" (valueChange)="onFieldChange()"></app-input>
                         <div *ngIf="startAbsenceFromWorkError" class="text-red-500 text-sm mt-2">{{ startAbsenceFromWorkErrorMessage | translate }}</div>
@@ -125,7 +125,7 @@
             </div>
             <div>
                 <label class="block text-[18px] mb-2 text-[#464646]">{{ 'QUARANTINE' | translate }}</label>
-                <div class="lg:flex grid grid-cols-1 lg:flex-row gap-2">
+                <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
                     <div class="flex-1">
                         <app-input [(value)]="data.startQuarantine" (valueChange)="onFieldChange()"></app-input>
                         <div *ngIf="startQuarantineError" class="text-red-500 text-sm mt-2">{{ startQuarantineErrorMessage | translate }}</div>
@@ -139,7 +139,7 @@
             </div>
             <div >
                 <label class="block text-[18px] mb-2 text-[#464646]">{{ 'ISOLATION' | translate }}</label>
-                <div class="lg:flex grid grid-cols-1 lg:flex-row gap-2">
+                <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
                     <div class="flex-1">
                         <app-input [(value)]="data.startIsolation" (valueChange)="onFieldChange()"></app-input>
                         <div *ngIf="startIsolationError" class="text-red-500 text-sm mt-2">{{ startIsolationErrorMessage | translate }}</div>
@@ -158,7 +158,7 @@
         <label class="block text-[20px] font-semibold text-[#464646]">3 {{ 'PERIOD_OF_INCAPACITY' | translate }}</label>
         <div>
             <label class="block text-[18px] mb-2 text-[#464646]">{{ 'I_CONSIDER_THE_EXAMINEE_UNABLE_TO_WORK' | translate }}</label>
-            <div class="lg:flex grid grid-cols-1 lg:flex-row gap-2">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
                 <div class="flex-1">
                     <app-date-picker placeholder="" [(value)]="data.startUnableToWork" (valueChange)="onFieldChange()"></app-date-picker>
                     <div *ngIf="startUnableToWorkError" class="text-red-500 text-sm mt-2">{{ startUnableToWorkErrorMessage | translate }}</div>
@@ -226,7 +226,7 @@
         <label class="block text-[20px] font-semibold text-[#464646]">7 {{ 'SIGNATURE' | translate }}</label>
         <label class="block text-[18px] text-[#464646]">{{ 'I_HEREBY_CERTIFY_THE_ABOVE_TRUTHFULLY_AND_CONSCIENTIOUSLY' | translate }}</label>
         <div class="flex flex-col gap-4">
-            <div class=" grid grid-cols-1 lg:flex lg:flex-row gap-4">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
                 <div class="flex-1">
                   <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PLACE' | translate }}</label>
                   <app-input [(value)]="data.place" (valueChange)="onFieldChange()"></app-input>
@@ -238,7 +238,7 @@
                 </div>
             </div>
             
-            <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4 items-center">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center' : 'grid grid-cols-1 gap-4 items-center'">
                 <div class="flex flex-col flex-1">
                     <label class="block mb-2 text-[18px] text-[#464646]">{{ 'NAME_OF_SIGNER' | translate }}</label>
                     <app-input [disabled]="true" [(value)]="data.nameOfSinger" (valueChange)="onFieldChange()"></app-input>
@@ -249,7 +249,7 @@
                 </div>
             </div>
     
-            <div class="grid grid-cols-1 lg:flex lg:flex-row gap-4">
+            <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
                 <div class="flex flex-col flex-1">
                     <label class="block mb-2 text-[18px] text-[#464646]">{{ 'SPECIALTY' | translate }}</label>
                     <app-input [disabled]="true" [(value)]="data.specialty" (valueChange)="onFieldChange()"></app-input>

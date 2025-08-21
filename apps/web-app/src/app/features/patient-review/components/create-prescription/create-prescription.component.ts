@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, SimpleChanges, OnChanges, Input, OnInit } from '@angular/core';
+import { Component, Output, EventEmitter, SimpleChanges, OnChanges, Input, OnInit, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
@@ -14,7 +14,7 @@ import { TranslateModule } from '@ngx-translate/core';
   templateUrl: './create-prescription.component.html',
   styleUrls: ['./create-prescription.component.css']
 })
-export class CreatePrescriptionComponent {
+export class CreatePrescriptionComponent implements OnInit {
   @Output() closeSidebar = new EventEmitter<void>();
   @Output() saveCreatePrescription = new EventEmitter<any>();
   @Input() data: any;
@@ -37,6 +37,8 @@ export class CreatePrescriptionComponent {
   expirationDateErrorMessage = '';
   medicationStartDateErrorMessage = '';
   numberOfPackagesErrorMessage = '';
+
+  screenWidth: number;
 
   onCloseSidebar() {
     this.closeSidebar.emit();
@@ -121,5 +123,14 @@ export class CreatePrescriptionComponent {
       return;
     }
    console.log("save action go")
+  }
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
   }
 } 
