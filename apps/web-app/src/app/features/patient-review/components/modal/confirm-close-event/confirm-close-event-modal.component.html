@@ -11,7 +11,7 @@
       <div class="flex flex-col gap-6 pb-6 broder-b border-[#DFDFDF]">
         <div class="flex flex-col gap-2">
           <div class="text-[18px] text-[#464646]">{{ 'VISIT_CODE' | translate }}</div>
-          <app-input [(value)]="visitCode" class="w-full"></app-input>
+          <app-input [disabled]="true" [(value)]="visitCode" class="w-full"></app-input>
           <div *ngIf="visitCodeError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col gap-2">
@@ -29,19 +29,25 @@
         </div>
         <div class="flex flex-col gap-2">
           <div class="text-[18px] text-[#464646]">{{ 'CHOOSE_SERVICE' | translate }}</div>
-          <app-input [(value)]="chooseService" class="w-full"></app-input>
+          <app-select 
+            placeholder="{{ 'SELECT' | translate }}" 
+            [options]="services" 
+            [(value)]="chooseService" 
+            (valueChange)="onServiceSelected($event)"
+            class="w-full"
+          ></app-select>
           <div *ngIf="chooseServiceError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
 
         <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
           <div class="flex flex-col gap-2 w-full">
             <label class="block text-[18px] text-[#464646]">{{ 'SERVICE_DURATION' | translate }}</label>
-            <app-input [(value)]="serviceDuration"></app-input>
+            <app-input [disabled]="true" [(value)]="serviceDuration"></app-input>
             <div *ngIf="serviceDurationError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col gap-2 w-full">
             <label class="block text-[18px] text-[#464646]">{{ 'PRICE' | translate }}:</label>
-            <app-input [(value)]="price"></app-input>
+            <app-input [disabled]="true" [(value)]="price"></app-input>
             <div *ngIf="priceError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
         </div>

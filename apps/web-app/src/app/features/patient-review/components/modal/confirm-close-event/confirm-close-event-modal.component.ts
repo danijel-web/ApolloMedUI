@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, Input } from '@angular/core';
+import { Component, EventEmitter, Output, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
@@ -15,10 +15,11 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [CommonModule, TranslateModule, MatIconModule, FormsModule, AppInputComponent, AppSelectComponent]
 })
-export class ConfirmCloseEventModalComponent {
+export class ConfirmCloseEventModalComponent implements OnInit {
   @Output() closeConfirmModal = new EventEmitter<void>();
   @Output() sendConfirmModal = new EventEmitter<void>();
   @Input() eventId: string;
+  @Input() procedures: string;
 
   constructor(private router: Router) {}
 
@@ -26,6 +27,7 @@ export class ConfirmCloseEventModalComponent {
   procedureCode: string = '';
   payers: string[] = ['Kela', 'Patient'];
   selectedPayer: string = '';
+  services: string[] = ['Service 1', 'Service 2', 'Service 3']
   chooseService: string = '';
   serviceDuration: string = '';
   price: string = '';
@@ -39,8 +41,24 @@ export class ConfirmCloseEventModalComponent {
   priceError = false;
   payerError = false;
 
+  ngOnInit(): void {
+    this.visitCode = this.eventId;
+    this.procedureCode = this.procedures;
+  }
+
   onClose() {
     this.closeConfirmModal.emit();
+  }
+
+  onServiceSelected(selectedValue: any) {
+    const temp = [
+      { service: "Service 1", serviceDuration: "Duration 1", price: "Price 1" },
+      { service: "Service 2", serviceDuration: "Duration 2", price: "Price 2" },
+      { service: "Service 3", serviceDuration: "Duration 3", price: "Price 3" }
+    ]
+
+    this.serviceDuration = temp.filter(item => item.service === selectedValue)[0].serviceDuration;
+    this.price = temp.filter(item => item.service === selectedValue)[0].price;
   }
 
   onConfirm() {
