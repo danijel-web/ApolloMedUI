@@ -855,6 +855,13 @@
     "CREATE_NEW_APPOINTMENT": "Luo uusi käynti",
     "MESSAGE" : "Viesti",
     "VIDEO_CALL": "Videopuhelu",
+    "SEARCH_KEYWORDS": "Hae avainsanoja",
+    "NO_TASKS_AT_THE_MOMENT": "Ei tehtäviä tällä hetkellä",
+    "TODAYS_LIST": "Tämän päivän lista",
+    "NEW_NOTE": "Uusi muistiinpano",
+    "WRITE_SOMETHING": "Kirjoita jotain",
+    "ASSIGN_TO_PATIENT": "Määritä potilaalle",
+    "SEARCH_BY_PATIENT_NAME_OR_ID": "Hae potilaan nimellä tai tunnuksella",
 
     "ADD_DIAGNOSIS": "Lisää diagnosi",
     "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"

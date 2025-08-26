@@ -6,6 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslationService } from '@shared/services/translation.service';
 import { RouterLink } from '@angular/router';
+import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
 
 @Component({
   selector: 'app-header',
@@ -15,7 +16,8 @@ import { RouterLink } from '@angular/router';
     SharedUiModule,
     TranslateModule,
     MatMenuModule,
-    RouterLink
+    RouterLink,
+    AppInputComponent
   ],
   templateUrl: './header.component.html'
 })

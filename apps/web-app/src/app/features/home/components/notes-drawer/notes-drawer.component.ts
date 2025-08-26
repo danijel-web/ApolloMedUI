@@ -4,13 +4,15 @@ import { PatientService } from 'apps/web-app/src/app/services/api/patient.servic
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { TranslateModule } from '@ngx-translate/core';
+import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 
 @Component({
   selector: 'app-notes-drawer',
   standalone: true,
   templateUrl: './notes-drawer.component.html',
   styleUrls: ['./notes-drawer.component.css'],
-  imports: [SharedUiModule, FormsModule]
+  imports: [SharedUiModule, FormsModule, TranslateModule, AppInputComponent]
 })
 export class NotesDrawerComponent {
 
@@ -22,6 +24,10 @@ export class NotesDrawerComponent {
   @Output() noteAdded = new EventEmitter<string>();
   loading = false;
   notesText = '';
+
+  assignPatient = false;
+
+  assignedPatientName = '';
 
   constructor(private patientService: PatientService, private snackBar: MatSnackBar) { }
 

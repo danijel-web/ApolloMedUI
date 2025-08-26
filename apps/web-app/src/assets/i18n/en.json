@@ -855,6 +855,13 @@
     "CREATE_NEW_APPOINTMENT": "Create a new appointment",
     "MESSAGE" : "Message",
     "VIDEO_CALL": "Video call",
+    "SEARCH_KEYWORDS": "Search keywords",
+    "NO_TASKS_AT_THE_MOMENT": "No tasks at the moment",
+    "TODAYS_LIST": "Today's list",
+    "NEW_NOTE": "New note",
+    "WRITE_SOMETHING": "Write something",
+    "ASSIGN_TO_PATIENT": "Assign to patient",
+    "SEARCH_BY_PATIENT_NAME_OR_ID": "Search by patient name or ID",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"
