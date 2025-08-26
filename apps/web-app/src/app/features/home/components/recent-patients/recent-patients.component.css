@@ -7,3 +7,19 @@
     -ms-overflow-style: none;  /* IE and Edge */
     scrollbar-width: none;     /* Firefox */
   }
+
+/* Show test data only on hover */
+.test-on-hover {
+  display: none;
+}
+li:hover .test-on-hover {
+  display: block;
+}
+
+/* Hide the divider when not hovered */
+.hover-show-test {
+  display: none;
+}
+li:hover .hover-show-test {
+  display: block;
+}

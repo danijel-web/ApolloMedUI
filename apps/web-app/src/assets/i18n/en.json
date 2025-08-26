@@ -862,6 +862,7 @@
     "WRITE_SOMETHING": "Write something",
     "ASSIGN_TO_PATIENT": "Assign to patient",
     "SEARCH_BY_PATIENT_NAME_OR_ID": "Search by patient name or ID",
+    "NO_PATIENT": "No patient",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"
