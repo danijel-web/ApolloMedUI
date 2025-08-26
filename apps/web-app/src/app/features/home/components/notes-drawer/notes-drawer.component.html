@@ -1,20 +1,20 @@
-<div class="h-[calc(100vh-382px)]" (click)="close.emit()">
+<div class="h-[calc(100vh-340px)] p-6" (click)="close.emit()">
     <div class="bg-white h-full rounded-xl shadow-xl border border-gray-200 flex flex-col" (click)="$event.stopPropagation()">
 
         <!-- Header -->
-        <div class="flex items-center justify-between p-4 border-b border-[#D5D7DA]">
-            <div class="flex items-center text-[20px] leading-[27px] text-[#111320] gap-2">
+        <div class="flex items-center justify-between p-3 border-b border-[#D5D7DA]">
+            <div class="flex items-center  gap-2">
                 <mat-icon (click)="close.emit()" class="cursor-pointer">chevron_left</mat-icon>
-                <span class="mr-4">Notes</span>
-                <app-input *ngIf="assignPatient" [(value)]="assignedPatientName" placeholder="{{ 'SEARCH_BY_PATIENT_NAME_OR_ID' | translate }}..."></app-input>
-                <div class="flex flex-row gap-1 p-2 text-[#003C6F] bg-[#E5ECF2] rounded-[8px] cursor-pointer w-[200px]" (click)="assignPatient = !assignPatient">
-                    <mat-icon class="min-w-[20px] text-[#111320]">person_edit</mat-icon>
-                    <div class="text-[15px] font-semibold leading-[24px] ml-1">{{ 'ASSIGN_TO_PATIENT' | translate }}</div>
+                <span class="mr-4 text-[20px] leading-[27px] text-[#111320]">Notes</span>
+                <app-input class="!h-[35px]" *ngIf="assignPatient" [(value)]="assignedPatientName" placeholder="{{ 'SEARCH_BY_PATIENT_NAME_OR_ID' | translate }}..."></app-input>
+                <div class="flex flex-row gap-1 px-3 pt-[7px] pb-2 text-[#003C6F] bg-[#E5ECF2] rounded-[8px] cursor-pointer w-fit" (click)="assignPatient = !assignPatient">
+                    <mat-icon class="!w-[16px] !h-[16px] !text-[16px] text-[#111320] mt-[2px]">person_edit</mat-icon>
+                    <div class="text-[15px] font-semibold leading-[20px] ml-1">{{ 'ASSIGN_TO_PATIENT' | translate }}</div>
                 </div>
             </div>
-            <div class="flex gap-4">
-                <mat-icon class="min-w-[20px] text-[#111320]">search</mat-icon>
-                <mat-icon class="min-w-[20px] text-[#111320]">delete</mat-icon>
+            <div class="flex gap-4 mr-2">
+                <mat-icon class="!w-[20px] !h-[20px] !text-[20px] !text-[#717680]">search</mat-icon>
+                <mat-icon class="!w-[20px] !h-[20px] !text-[20px] !text-[#717680]">delete</mat-icon>
             </div>
             <ng-template #loadingTpl>
                 <mat-spinner diameter="20"></mat-spinner>
@@ -24,18 +24,18 @@
         <!-- Body -->
         <div class="flex-1 px-7 py-5">
             <p class="text-[24px] leading-[32px] font-semibold text-[#D5D7DA] mb-2">{{ 'NEW_NOTE' | translate }}</p>
-            <textarea [(ngModel)]="notesText" placeholder="{{ 'WRITE_SOMETHING' | translate }}..." rows="8"
-                class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
+            <textarea [(ngModel)]="notesText" placeholder="{{ 'WRITE_SOMETHING' | translate }}..." [rows]="rows"
+                class="w-full text-[16px] leading-[21px] bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:ring focus:ring-blue-100"></textarea>
         </div>
 
         <div class="flex items-center justify-between p-4 bg-[#F2F4F7]">
             <div class="flex flex-row gap-4">
-                <mat-icon class="min-w-[24px]">check_box</mat-icon>
-                <mat-icon class="min-w-[24px]">text_format</mat-icon>
-                <mat-icon class="min-w-[24px]">edit</mat-icon>
-                <mat-icon class="min-w-[24px]">fullscreen</mat-icon>
-                <mat-icon class="min-w-[24px] ml-7">undo</mat-icon>
-                <mat-icon class="min-w-[24px] !text-[#D5D7DA]">redo</mat-icon>
+                <mat-icon class="!w-[24px] !h-[24px] !text-[24px] !text-[#111320]">check_box</mat-icon>
+                <mat-icon class="!w-[24px] !h-[24px] !text-[24px] !text-[#111320]">text_format</mat-icon>
+                <mat-icon class="!w-[24px] !h-[24px] !text-[24px] !text-[#111320]">edit</mat-icon>
+                <mat-icon class="!w-[24px] !h-[24px] !text-[24px] !text-[#111320]">fullscreen</mat-icon>
+                <mat-icon class="!w-[24px] !h-[24px] !text-[24px] !text-[#111320] ml-7">undo</mat-icon>
+                <mat-icon class="!w-[24px] !h-[24px] !text-[24px] !text-[#D5D7DA]">redo</mat-icon>
             </div>
             
         </div>
