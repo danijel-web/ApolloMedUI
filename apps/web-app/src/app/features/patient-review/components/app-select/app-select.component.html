@@ -1,4 +1,4 @@
-<div class="relative w-full" (clickOutside)="closeDropdown()">
+<div class="relative w-full"  style="box-shadow: 0px 3px 6px #32323214;" (clickOutside)="closeDropdown()">
     <button type="button" class="w-full border border-gray-300 rounded px-4 py-2 text-left text-[#465261] bg-white focus:outline-none"
         (click)="toggleDropdown()">
         {{ (value || placeholder) | translate }}
@@ -16,7 +16,7 @@
         </ng-template>
     </button>
     <ul *ngIf="isOpen"
-        class="absolute z-10 w-full bg-white border border-gray-300 text-gray-600 rounded mt-1 shadow-lg max-h-60 overflow-auto">
+        class="absolute z-10 w-full bg-white border border-gray-300 text-gray-600 rounded mt-1 max-h-60 overflow-auto" style="box-shadow: 0px 3px 12px #32323214;">
         <li *ngFor="let option of options" (click)="select(option)" class="px-4 py-2 hover:bg-blue-100 cursor-pointer"
             [class.bg-blue-50]="option === value">
             {{ option | translate }}

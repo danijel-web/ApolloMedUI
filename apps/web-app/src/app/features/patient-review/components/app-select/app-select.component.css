@@ -1,1 +1,4 @@
-/* Custom styles for app-select component can be added here if needed */ 
+/* Custom styles for app-select component can be added here if needed */
+.app-select-root {
+  box-shadow: 0px 3px 6px #32323214;
+} 

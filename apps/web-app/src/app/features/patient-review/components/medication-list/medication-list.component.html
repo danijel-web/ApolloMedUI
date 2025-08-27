@@ -1,6 +1,6 @@
 <div class="px-6">
   <div class="flex flex-row">
-    <div class="flex flex-row items-center cursor-pointer p-2 gap-[6px] shadow-sm transition bg-white rounded-[6px] border-[1px] border-[#F6F6F6]"
+    <div class="flex flex-row items-center cursor-pointer p-2 gap-[6px] transition bg-white rounded-[6px] border-[1px] border-[#F6F6F6]" style="box-shadow: 0px 3px 6px #32323214;"
       (click)="closeMedicationList()">
       <mat-icon class="!text-[15px] !w-[15px] !h-[15px] !text-[#465261]">arrow_back</mat-icon>
       <div class="!text-[15px] text-[#465261]">{{ 'BACK' | translate }}</div>
@@ -18,10 +18,10 @@
   <div class="mt-6 bg-white border border-[#DFDFDF] rounded-[12px] p-6">
     
     <div class="lg:flex grid grid-cols-1 md:grid-cols-2 lg:flex-row items-center justify-start gap-3 mb-6">
-      <button class="bg-[#C6CED9] text-[#465261] px-4 py-3 shadow-sm rounded-[6px] text-[15px] font-semibold cursor-pointer" (click)="showAddDrugModal = true">{{ 'NEW_MEDICINE' | translate }}</button>
-      <button class="bg-[#C6CED9] text-[#465261] px-4 py-3 shadow-sm rounded-[6px] text-[15px] font-semibold cursor-pointer" (click)="showApplyPrescriptionCenterModal = true">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</button>
-      <button class="bg-[#C6CED9] text-[#465261] px-4 py-3 shadow-sm rounded-[6px] text-[15px] font-semibold cursor-pointer" (click)="showRetrieveMedicationsModal = true">{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</button>
-      <button class="bg-[#A5B2C5] text-[#111320] px-4 py-3 shadow-sm rounded-[6px] text-[15px] font-semibold cursor-pointer" (click)="onTestInteractions()">{{ 'TEST_INTERACTIONS' | translate }}</button>
+      <button class="bg-[#C6CED9] text-[#465261] px-4 py-3 rounded-[6px] text-[15px] font-semibold cursor-pointer" style="box-shadow: 0px 3px 6px #32323214;" (click)="showAddDrugModal = true">{{ 'NEW_MEDICINE' | translate }}</button>
+      <button class="bg-[#C6CED9] text-[#465261] px-4 py-3 rounded-[6px] text-[15px] font-semibold cursor-pointer" style="box-shadow: 0px 3px 6px #32323214;"  (click)="showApplyPrescriptionCenterModal = true">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</button>
+      <button class="bg-[#C6CED9] text-[#465261] px-4 py-3 rounded-[6px] text-[15px] font-semibold cursor-pointer" style="box-shadow: 0px 3px 6px #32323214;"  (click)="showRetrieveMedicationsModal = true">{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</button>
+      <button class="bg-[#A5B2C5] text-[#111320] px-4 py-3 rounded-[6px] text-[15px] font-semibold cursor-pointer" style="box-shadow: 0px 3px 6px #32323214;"  (click)="onTestInteractions()">{{ 'TEST_INTERACTIONS' | translate }}</button>
     </div>
       <!-- Add your form fields here -->
       <div class="bg-[#F2F4F7] rounded-[12px] border-[1px] border-[#DFDFDF] p-3">
@@ -228,16 +228,16 @@
                 <div class="flex flex-row items-center justify-between">
                   <ng-container *ngIf="hoveredRowIndex === i; else emptyButtons">
                     <div class="flex flex-row gap-2 w-full">
-                      <button class="bg-[#0880EA] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold" (click)="onEditMedicine(row, i)">{{ 'CHANGE' | translate }}</button>
-                      <button class="bg-[#00447F] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
-                      <button class="bg-[#C6CED9] text-[#00265E] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
+                      <button class="bg-[#0880EA] text-white px-3 py-1 rounded-[6px] text-[13px] font-semibold" (click)="onEditMedicine(row, i)" style="box-shadow: 0px 1px 2px #4646461A;">{{ 'CHANGE' | translate }}</button>
+                      <button class="bg-[#00447F] text-white px-3 py-1 rounded-[6px] text-[13px] font-semibold"  style="box-shadow: 0px 1px 2px #4646461A;">{{ 'STOP' | translate }}</button>
+                      <button class="bg-[#C6CED9] text-[#00265E] px-3 py-1 rounded-[6px] text-[13px] font-semibold"  style="box-shadow: 0px 1px 2px #4646461A;">{{ 'RECIPE' | translate }}</button>
                     </div>
                   </ng-container>
                   <ng-template #emptyButtons>
                     <div class="flex flex-row gap-2 w-full" style="visibility: hidden;">
-                      <button class="px-3 py-1 rounded-[6px] text-[13px] font-semibold">{{ 'CHANGE' | translate }}</button>
-                      <button class="px-3 py-1 rounded-[6px] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
-                      <button class="px-3 py-1 rounded-[6px] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
+                      <button class="px-3 py-1 rounded-[6px] text-[13px] font-semibold"  style="box-shadow: 0px 1px 2px #4646461A;">{{ 'CHANGE' | translate }}</button>
+                      <button class="px-3 py-1 rounded-[6px] text-[13px] font-semibold"  style="box-shadow: 0px 1px 2px #4646461A;">{{ 'STOP' | translate }}</button>
+                      <button class="px-3 py-1 rounded-[6px] text-[13px] font-semibold"  style="box-shadow: 0px 1px 2px #4646461A;">{{ 'RECIPE' | translate }}</button>
                     </div>
                   </ng-template>
                 </div>
@@ -262,17 +262,17 @@
             <div class="gap-2 text-[18px] text-[#464646] w-full"><span class="font-semibold">{{ 'DOSE_LIMIT' | translate }}:</span><app-progress-bar [progress]="row.annosraja"></app-progress-bar></div>
 
             <div class="flex flex-row gap-2 mt-2">
-              <button class="bg-[#0880EA] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold" (click)="onEditMedicine(row, i)">{{ 'CHANGE' | translate }}</button>
-              <button class="bg-[#00447F] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
-              <button class="bg-[#C6CED9] text-[#00265E] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
+              <button class="bg-[#0880EA] text-white px-3 py-1 rounded-[6px] text-[13px] font-semibold" style="box-shadow: 0px 1px 2px #4646461A;" (click)="onEditMedicine(row, i)">{{ 'CHANGE' | translate }}</button>
+              <button class="bg-[#00447F] text-white px-3 py-1 rounded-[6px] text-[13px] font-semibold" style="box-shadow: 0px 1px 2px #4646461A;">{{ 'STOP' | translate }}</button>
+              <button class="bg-[#C6CED9] text-[#00265E] px-3 py-1 rounded-[6px] text-[13px] font-semibold" style="box-shadow: 0px 1px 2px #4646461A;">{{ 'RECIPE' | translate }}</button>
             </div>
           </div>
         </div>
       </div>
     <div class="flex flex-row items-center justify-start mt-4 gap-3">
-      <button class="bg-[#0880EA] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold cursor-pointer" (click)="onSaveClick()">{{ 'SAVE' | translate }}</button>
-      <button class="bg-[#00447F] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold cursor-pointer" (click)="onTestInteractions()">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
-      <button class="bg-[#C6CED9] text-white px-3 shadow-sm py-1 rounded-[6px] font-semibold flex flex-row items-center gap-1 cursor-pointer">
+      <button class="bg-[#0880EA] text-white px-3 py-1 rounded-[6px] text-[13px] font-semibold cursor-pointer" style="box-shadow: 0px 1px 2px #4646461A;" (click)="onSaveClick()">{{ 'SAVE' | translate }}</button>
+      <button class="bg-[#00447F] text-white px-3 py-1 rounded-[6px] text-[13px] font-semibold cursor-pointer" style="box-shadow: 0px 1px 2px #4646461A;" (click)="onTestInteractions()">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
+      <button class="bg-[#C6CED9] text-white px-3 py-1 rounded-[6px] font-semibold flex flex-row items-center gap-1 cursor-pointer" style="box-shadow: 0px 1px 2px #4646461A;">
         <mat-icon class="!text-[13px] !w-[13px] !h-[13px] !text-[#465261]">print</mat-icon>
         <p class="text-[13px] text-[#465261]">{{ 'PRINT' | translate }}</p>
       </button>

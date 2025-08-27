@@ -39,15 +39,17 @@
           
           <!-- Button group for sm and up, hidden on <sm, show on hover -->
           <div class="hidden sm:flex items-center gap-[10px] flex-shrink-0 ml-2 worklist-action-group">
-            <button class="text-white bg-[#00447F] hover:bg-[#0056b3] text-[13px] leading-[17px] font-semibold rounded-[6px] px-2.5 pt-[5px] pb-[6px] font-semibold">
+            <button class="text-white worklist-action-btn bg-[#00447F] hover:bg-[#0056b3] text-[13px] leading-[17px] font-semibold rounded-[6px] px-2.5 pt-[5px] pb-[6px] font-semibold cursor-pointer" 
+          >
               {{ item.type === 'Remote Appointment' ? ('START_REMOTE' | translate) : ('START_VISIT' | translate) }}
             </button>
             <button
-              class="text-white bg-[#0880EA] px-2.5 py-1 text-[13px] leading-[17px] font-semibold rounded-[6px] cursor-pointer px-2.5 pt-[5px] pb-[6px] font-semibold"
+              class="text-white bg-[#0880EA] worklist-action-btn px-2.5 py-1 text-[13px] leading-[17px] font-semibold rounded-[6px] cursor-pointer px-2.5 pt-[5px] pb-[6px] font-semibold"
               (click)="viewPatient(item)">
               {{ 'OPEN_PATIENT' | translate }}
             </button>
-            <button class="text-white bg-[#66B5FF] px-2.5 py-1 text-[13px] leading-[17px] font-semibold rounded-[6px] cursor-pointer px-2.5 pt-[5px] pb-[6px] font-semibold">
+            <button class="text-white worklist-action-btn bg-[#66B5FF] px-2.5 py-1 text-[13px] leading-[17px] font-semibold rounded-[6px] cursor-pointer px-2.5 pt-[5px] pb-[6px] font-semibold" 
+          >
               {{ 'MESSAGES' | translate }}
             </button>
             <div class="ml-5 icon-hover-hide" (click)="item.notes?.length > 0 && (item.showNotes = !item.showNotes)"
@@ -59,15 +61,18 @@
           </div>
           <!-- Button group for <sm, hidden by default, show on hover -->
           <div class="flex sm:hidden items-center gap-[10px] flex-shrink-0 ml-2 worklist-action-group-mobile">
-            <button class="text-white bg-[#00447F] hover:bg-[#0056b3] text-[13px] leading-[17px] font-semibold rounded-[6px] px-2.5 py-1 font-semibold">
+            <button class="text-white worklist-action-btn bg-[#00447F] hover:bg-[#0056b3] text-[13px] leading-[17px] font-semibold rounded-[6px] px-2.5 py-1 font-semibold cursor-pointer" 
+          >
               {{ item.type === 'Remote Appointment' ? ('START_REMOTE' | translate) : ('START_VISIT' | translate) }}
             </button>
             <button
-              class="text-white bg-[#0880EA] px-2.5 py-1 text-[13px] leading-[17px] font-semibold rounded-[6px] cursor-pointer"
+              class="text-white bg-[#0880EA] px-2.5 py-1 text-[13px] leading-[17px] font-semibold rounded-[6px] cursor-pointer worklist-action-btn"
+            
               (click)="viewPatient(item)">
               {{ 'OPEN_PATIENT' | translate }}
             </button>
-            <button class="text-white bg-[#66B5FF] px-2.5 py-1 text-[13px] leading-[17px] font-semibold rounded-[6px] cursor-pointer">
+            <button class="text-white worklist-action-btn bg-[#66B5FF] px-2.5 py-1 text-[13px] leading-[17px] font-semibold rounded-[6px] cursor-pointer" 
+          >
               {{ 'MESSAGES' | translate }}
             </button>
             <div class="ml-5" (click)="item.notes?.length > 0 && (item.showNotes = !item.showNotes)"

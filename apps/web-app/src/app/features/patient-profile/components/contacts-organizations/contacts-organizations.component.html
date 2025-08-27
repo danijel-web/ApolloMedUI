@@ -13,7 +13,7 @@
   <p class="text-[20px] font-semibold text-[#111320] leading-[27px]">{{ 'CONTACT_PERSONS' | translate }}</p>
   <div class="flex items-center gap-4 mt-4">
     <div
-      class="flex flex-row items-center cursor-pointer gap-x-1 text-[13px] font-semibold text-white bg-[#00447F] transition px-2 py-1 rounded-sm"
+      class="flex flex-row items-center cursor-pointer gap-x-1 text-[13px] font-semibold text-white bg-[#00447F] transition px-2 py-1 rounded-sm"  style="box-shadow: 0px 1px 2px #4646461A;"
       (click)="openAddContactModal()">
       <mat-icon class="text-base !text-[12px] !w-3 !h-3">add</mat-icon>
       {{ 'ADD' | translate }}
@@ -27,10 +27,10 @@
   <ng-template #contactPersonsTable>
     <div class="overflow-x-auto mt-8">
       <!-- Table for xl and up -->
-      <table class="min-w-full bg-white border border-[#d5d7da] shadow-sm hidden xl:table">
+      <table class="min-w-full bg-white border border-[#c6ced9] hidden xl:table" style="box-shadow: 0px 3px 20px #46464614;">
         <thead>
           <tr class="bg-[#E2E5E9] text-[#111320] text-[16px] font-semibold leading-[21px]">
-            <th class="px-4 py-2 text-left">{{ 'CONTACT_PERSON' | translate }}</th>
+            <th class="px-4 py-2 text-left"><div class="rounded-[12px]">{{ 'CONTACT_PERSON' | translate }}</div></th>
             <th class="px-4 py-2 text-left">{{ 'ADDRESS' | translate }}</th>
             <th class="px-4 py-2 text-left">{{ 'CONTACT_INFORMATION' | translate }}</th>
             <th class="px-4 py-2 text-left">{{ 'DISCLOSURE_OF_INFORMATION' | translate }}</th>
@@ -107,7 +107,7 @@
     <p class="text-[20px] font-semibold text-[#111320] leading-[27px]">{{ 'ORGANIZATIONS' | translate }}</p>
     <div class="flex items-center gap-4 mt-4">
       <div
-        class="flex flex-row items-center cursor-pointer gap-x-1 text-[13px] font-semibold text-white bg-[#00447F] transition px-2 py-1 rounded-sm"
+        class="flex flex-row items-center cursor-pointer gap-x-1 text-[13px] font-semibold text-white bg-[#00447F] transition px-2 py-1 rounded-sm" style="box-shadow: 0px 1px 2px #4646461A;"
         (click)="openAddOrganizationModal()">
         <mat-icon class="text-base !text-[12px] !w-3 !h-3">add</mat-icon>
         {{ 'ADD' | translate }}
@@ -120,7 +120,7 @@
     <ng-template #orgTable>
       <!-- Table for xl and up -->
       <div class="overflow-x-auto mt-8">
-        <table class="min-w-full bg-white border border-[#d5d7da] shadow-sm hidden xl:table">
+        <table class="min-w-full bg-white border border-[#c6ced9] hidden xl:table" style="box-shadow: 0px 3px 20px #46464614;">
           <thead>
             <tr class="bg-[#E2E5E9] text-[#111320] text-[16px] font-semibold leading-[21px]">
               <th class="px-4 py-2 text-left">{{ 'NAME' | translate }}</th>
@@ -172,10 +172,10 @@
   <!-- Divider and buttons at the bottom -->
   <div class="w-full h-[1px] bg-gray-200 my-4"></div>
   <div class="flex justify-start gap-4">
-    <button class="px-6 py-2 bg-[#0880ea] font-semibold text-white rounded hover:bg-blue-700 transition" type="button" (click)="saveContactsOrganizations()">
+    <button class="px-6 py-2 bg-[#0880ea] font-semibold text-white rounded hover:bg-blue-700 transition" type="button" (click)="saveContactsOrganizations()" style="box-shadow: 0px 1px 2px #4646461A;">
       {{ 'SAVE' | translate }}
     </button>
-    <button class="px-6 py-2 bg-[#C6CED9] font-semibold text-gray-800 rounded hover:bg-gray-400 transition" type="button">
+    <button class="px-6 py-2 bg-[#C6CED9] font-semibold text-gray-800 rounded hover:bg-gray-400 transition" type="button" style="box-shadow: 0px 1px 2px #4646461A;">
       {{ 'CLOSE' | translate }}
     </button>
   </div>

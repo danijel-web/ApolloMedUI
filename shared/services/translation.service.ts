@@ -46,7 +46,9 @@ export class TranslationService {
   }
 
   getCurrentFlag(): string {
+    console.log("selectedLang", this.selectedLang)
     const selected = this.supportedLanguages.find(lang => lang.code === this.selectedLang);
+    console.log("selected", selected);
     return selected ? selected.flag : this.supportedLanguages[0].flag;
   }
 

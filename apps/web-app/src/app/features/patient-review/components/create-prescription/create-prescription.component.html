@@ -1,25 +1,25 @@
 <div class="flex flex-col gap-6">
   <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
-    <label class="block text-[20px] font-semibold text-[#464646]">{{ 'PATIENT_INFORMATION' | translate }}</label>
+    <label class="block text-[20px] leading-[27px] font-semibold text-[#464646]">{{ 'PATIENT_INFORMATION' | translate }}</label>
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row grid-cols-1 gap-4 items-center' : 'grid grid-cols-1 gap-4 items-center'">
-      <div class="flex flex-col gap-2 w-full">
-        <label class="block text-[18px] text-[#464646]">{{ 'NAME' | translate }}:</label>
+      <div class="flex flex-col gap-[10px] w-full">
+        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'NAME' | translate }}:</label>
         <app-input [disabled]="true" [(value)]="data.name" (valueChange)="onFieldChange()"></app-input>
       </div>
-      <div class="flex flex-col gap-2 w-full">
-        <label class="block text-[18px] text-[#464646]">{{ 'PERSONAL_ID' | translate }}:</label>
+      <div class="flex flex-col gap-[10px] w-full">
+        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'PERSONAL_ID' | translate }}:</label>
         <app-input [disabled]="true" [(value)]="data.personalId" (valueChange)="onFieldChange()"></app-input>
       </div>
     </div>
   
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
-      <div class="flex flex-col gap-2 w-full">
-        <label class="block text-[18px] text-[#464646]">{{ 'IDENTIFICATION_METHOD' | translate }}:</label>
+      <div class="flex flex-col gap-[10px] w-full">
+        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'IDENTIFICATION_METHOD' | translate }}:</label>
         <app-select class="!h-[42px]" placeholder="{{ 'SELECT' | translate }}" [options]="data.identificationMethodOptions" [(value)]="data.identificationMethod" (valueChange)="onFieldChange()"></app-select>
         <div *ngIf="identificationMethodError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
-      <div class="flex flex-col gap-2 w-full">
-        <label class="block text-[18px] text-[#464646]">{{ 'ADDITIONAL_EXPLANATION' | translate }}:</label>
+      <div class="flex flex-col gap-[10px] w-full">
+        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'ADDITIONAL_EXPLANATION' | translate }}:</label>
         <app-input [(value)]="data.additionalExplanation" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="additionalExplanationError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
@@ -27,17 +27,17 @@
   </div>
   
   <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
-    <label class="block text-[18px] font-semibold text-[#464646]">{{ 'TREATMENT_INFORMATION' | translate }}</label>
-    <div class="flex flex-col gap-4">
-      <label class="block text-[18px] text-[#464646]">{{ 'REASON_FOR_TREATMENT' | translate }}</label>
+    <label class="block text-[18px] leading-[24px] font-semibold text-[#464646]">{{ 'TREATMENT_INFORMATION' | translate }}</label>
+    <div class="flex flex-col gap-[19px]">
+      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'REASON_FOR_TREATMENT' | translate }}</label>
       <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center justify-between' : 'grid grid-cols-1 gap-4 items-center justify-between'">
         <div class="flex flex-row items-start gap-2">
           <input type="radio" class="mt-[6px]" [(ngModel)]="data.reasonForTreatment" (ngModelChange)="onFieldChange()" name="reasonForTreatment" value="disease" />
-          <label class="text-[18px] text-[#464646]">{{ 'DISEASE_TREATMENT' | translate }}</label>
+          <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'DISEASE_TREATMENT' | translate }}</label>
         </div>
         <div class="flex flex-row items-start gap-2">
           <input type="radio" class="mt-[6px]" [(ngModel)]="data.reasonForTreatment" (ngModelChange)="onFieldChange()" name="reasonForTreatment" value="preventive" />
-          <label class="text-[18px] text-[#464646]">{{ 'PREVENTIVE_TREATMENT' | translate }}</label>
+          <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'PREVENTIVE_TREATMENT' | translate }}</label>
         </div>
         <div class="flex flex-row gap-2">
           <input type="radio" class="mt-4 h-fit" [(ngModel)]="data.reasonForTreatment" (ngModelChange)="onFieldChange()" name="reasonForTreatment" value="other" />
@@ -48,24 +48,24 @@
         </div>
       </div>
     </div>
-    <div class="flex flex-col gap-2">
-      <label class="block text-[18px] text-[#464646]">{{ 'ACTIVE_INGREDIENT' | translate }}:</label>
+    <div class="flex flex-col gap-[10px]">
+      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'ACTIVE_INGREDIENT' | translate }}:</label>
       <app-autocomplete-select [options]="data.activeIngredientOptions" [(value)]="data.activeIngredient" (valueChange)="onFieldChange()" placeholder="{{ 'ENTER_THE_NAME_OF_THE_ACTIVE_INGREDIENT' | translate }}..." prefixIcon="search" suffixIcon="mic_none"></app-autocomplete-select>
       <div *ngIf="activeIngredientError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
-    <div class="flex flex-col gap-2">
-      <label class="block text-[18px] text-[#464646]">{{ 'PURPOSE_OF_MEDICATION' | translate }}:</label>
+    <div class="flex flex-col gap-[10px] mt-2">
+      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'PURPOSE_OF_MEDICATION' | translate }}:</label>
       <app-input [(value)]="data.purposeOfMedication" (valueChange)="onFieldChange()" placeholder="{{ 'ENTER_THE_PURPOSE_OF_THE_MEDICATION' | translate }}..."></app-input>
       <div *ngIf="purposeOfMedicationError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
-      <div class="flex flex-col gap-2 w-full">
-        <label class="block text-[18px] text-[#464646]">{{ 'ENTRY_METHOD' | translate }}:</label>
+      <div class="flex flex-col gap-[10px] w-full">
+        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'ENTRY_METHOD' | translate }}:</label>
         <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.entryMethodOptions" [(value)]="data.entryMethod" (valueChange)="onFieldChange()"></app-select>
         <div *ngIf="entryMethodError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
-      <div class="flex flex-col gap-2 w-full">
-        <label class="block text-[18px] text-[#464646]">{{ 'DOSAGE_INSTRUCTIONS' | translate }}:</label>
+      <div class="flex flex-col gap-[10px] w-full">
+        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'DOSAGE_INSTRUCTIONS' | translate }}:</label>
         <app-input [(value)]="data.dosageInstructions" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="dosageInstructionsError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
@@ -73,15 +73,15 @@
   </div>
 
   <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
-    <label class="block text-[18px] font-semibold text-[#464646]">{{ 'MEDICATION_QUANTITY_AND_ADDITIONAL_INFORMATION' | translate }}</label>
+    <label class="block text-[18px] leading-[24px] font-semibold text-[#464646]">{{ 'MEDICATION_QUANTITY_AND_ADDITIONAL_INFORMATION' | translate }}</label>
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
-      <div class="flex flex-col gap-2 w-full">
-        <label class="block text-[18px] text-[#464646]">{{ 'PACKAGE_SIZE' | translate }}:</label>
+      <div class="flex flex-col gap-[10px] w-full">
+        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'PACKAGE_SIZE' | translate }}:</label>
         <app-input [(value)]="data.packageSize" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="packageSizeError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
-      <div class="flex flex-col gap-2 w-full">
-        <label class="block text-[18px] text-[#464646]">{{ 'NUMBER_OF_PACKAGES' | translate }}:</label>
+      <div class="flex flex-col gap-[10px] w-full">
+        <label class="block text-[18px] ledading-[24px] text-[#464646]">{{ 'NUMBER_OF_PACKAGES' | translate }}:</label>
         <app-input [(value)]="data.numberOfPackages" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="numberOfPackagesError" class="text-red-500 text-xs">{{ numberOfPackagesErrorMessage | translate }}</div>
       </div>
@@ -90,23 +90,23 @@
       <div class="flex flex-col gap-2 w-full">
         <div class="flex flex-row items-start gap-2">
           <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.permanentMedication" (ngModelChange)="onFieldChange()" />
-          <label class="block text-[18px] text-[#464646]">{{ 'PERMANENT_MEDICATION' | translate }}</label>
+          <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'PERMANENT_MEDICATION' | translate }}</label>
         </div>
       </div>
-      <div class="flex flex-col w-full gap-2">
-        <label class="block text-[18px] text-[#464646]">{{ 'ITERATION' | translate }}:</label>
+      <div class="flex flex-col w-full gap-[10px]">
+        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'ITERATION' | translate }}:</label>
         <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.iterationOptions" [(value)]="data.iteration" (valueChange)="onFieldChange()"></app-select>
         <div *ngIf="iterationError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
     </div>
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
-      <div class="flex flex-col gap-2 w-full">
-        <label class="block text-[18px] text-[#464646]">{{ 'MEDICATION_START_DATE' | translate }}:</label>
+      <div class="flex flex-col gap-[10px] w-full">
+        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'MEDICATION_START_DATE' | translate }}:</label>
         <app-date-picker class="!h-[42px]" placeholder="{{ 'MEDICATION_START_DATE' | translate }}" [(value)]="data.medicationStartDate" (valueChange)="onFieldChange()"></app-date-picker>
         <div *ngIf="medicationStartDateError" class="text-red-500 text-xs">{{ medicationStartDateErrorMessage | translate }}</div>
       </div>
-      <div class="flex flex-col gap-2 w-full">
-        <label class="block text-[18px] text-[#464646]">{{ 'EXPIRATION_DATE' | translate }}:</label>
+      <div class="flex flex-col gap-[10px] w-full">
+        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'EXPIRATION_DATE' | translate }}:</label>
         <app-date-picker class="!h-[42px]" placeholder="{{ 'SELECT_EXPIRATION_DATE' | translate }}" [(value)]="data.expirationDate" (valueChange)="onFieldChange()"></app-date-picker>
         <div *ngIf="expirationDateError" class="text-red-500 text-xs">{{ expirationDateErrorMessage | translate }}</div>
       </div>
@@ -114,9 +114,9 @@
   </div>
  
   <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
-    <label class="block text-[18px] font-semibold text-[#464646]">{{ 'OTHER_NOTES' | translate }}</label>
+    <label class="block text-[18px] leading-[24px] font-semibold text-[#464646]">{{ 'OTHER_NOTES' | translate }}</label>
     <div class="flex flex-col gap-4">
-      <label class="block text-[18px] text-[#464646]">{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</label>
+      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</label>
       <div class="flex flex-row gap-2 items-start">
         <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.medicationSubstitutionProhibition" (ngModelChange)="onFieldChange()" />
         <label class="block text-[18px] text-[#464646]">{{ 'MEDICATION_SUBSTITUTION_PROHIBITION' | translate }}</label>
@@ -139,24 +139,25 @@
       </div>
     </div>
   
-    <div class="flex flex-col gap-2">
-      <label class="block text-[18px] text-[#464646]">{{ 'MESSAGE_TO_PHARMACY' | translate }}:</label>
+    <div class="flex flex-col gap-[10px]">
+      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'MESSAGE_TO_PHARMACY' | translate }}:</label>
       <app-input [(value)]="data.messageToPharmacy" (valueChange)="onFieldChange()" placeholder="{{ 'ADDITIONAL_INSTRUCTIONS_FOR_PHARMACY_OPTIONAL' | translate }}"></app-input>
       <div *ngIf="messageToPharmacyError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
   </div>
 
-  <div class="flex flex-row gap-x-4 items-center justify-end">
+  <div class="flex flex-row gap-x-4 items-center justify-end mb-5">
     <div>
-        <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]"
+        <div class=" p-4 w-full flex flex-row items-center justify-center  cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]"
+        style="box-shadow: 0px 1px 2px #4646461A;"
             (click)="onSave()">
-            <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+            <div class="!text-[16px] leading-[21px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
         </div>
     </div>
     <div>
-        <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]"
+        <div class=" p-4 w-full flex flex-row items-center justify-center  cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;"
             (click)="onCloseSidebar()">
-            <div class="!text-[16px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
+            <div class="!text-[16px] leading-[21px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
         </div>
     </div>
   </div>
