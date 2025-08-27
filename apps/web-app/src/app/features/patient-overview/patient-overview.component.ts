@@ -50,7 +50,7 @@ export class PatientOverviewComponent implements OnInit {
   private searchSubject = new Subject<string>();
 
   async ngOnInit(): Promise<void> {
-    this.titleService.setTitle('Apollo Med | Patient Overview');
+    this.titleService.setTitle('ApolloMed | Patient Overview');
 
     if (isPlatformBrowser(this.platformId)) {
       await this.authService.initializeAuth();

@@ -863,6 +863,14 @@
     "ASSIGN_TO_PATIENT": "Assign to patient",
     "SEARCH_BY_PATIENT_NAME_OR_ID": "Search by patient name or ID",
     "NO_PATIENT": "No patient",
+    "Statement": "Statement",
+    "Certificate": "Certificate",
+    "Referral": "Referral",
+    "Medication": "Medication",
+    "Settings": "Settings",
+    "Test3": "Test3",
+    "Test": "Test",
+    "MANAGE_SHORTCUTS": "Manage Shortcuts",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

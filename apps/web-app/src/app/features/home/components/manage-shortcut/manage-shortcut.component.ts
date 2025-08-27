@@ -10,6 +10,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { FormsModule } from '@angular/forms';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { ShortcutService } from 'apps/web-app/src/app/services/shortcut/shortcut.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 interface Action {
   icon: string;
@@ -30,7 +31,8 @@ interface Action {
     MatIconModule,
     MatCardModule,
     MatCheckboxModule,
-    FormsModule
+    FormsModule,
+    TranslateModule
   ],
   templateUrl: './manage-shortcut.component.html',
   styleUrls: ['./manage-shortcut.component.css']

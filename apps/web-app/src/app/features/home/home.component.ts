@@ -47,7 +47,7 @@ export class HomeComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
 
-    this.titleService.setTitle('Apollo Med | Client');
+    this.titleService.setTitle('ApolloMed | Client');
 
     if (isPlatformBrowser(this.platformId)) {
 

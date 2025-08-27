@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
@@ -22,7 +22,7 @@ import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
 })
 export class WorkListComponent implements OnInit {
   workList: WorkListItem[] = [];
-  worklistDisplayDate = new Date();
+  worklistDisplayDate: Date = new Date();
 
   userNotes: UserNote[] = [];
   selectedUserId: string = '';
@@ -49,13 +49,21 @@ export class WorkListComponent implements OnInit {
     this.selectDay = btn.select;
   }
 
+  // Patient notes drawer state
+  selectedPatient: WorkListItem | null = null;
+  notesDrawerVisible = false;
+
+  // Doctor notes drawer state
+  doctorNotesDrawerVisible = false;
+  editingNote: UserNote | null = null;
+
   constructor(
     private patientService: PatientService,
     private dialog: MatDialog,
     private router: Router,
     private userNotesService: UserNotesService,
     private homeService: HomeService
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.loadWorkList();
@@ -65,10 +73,15 @@ export class WorkListComponent implements OnInit {
     });
   }
 
+  private startOfDay(d: Date): Date {
+    const x = new Date(d);
+    x.setHours(0, 0, 0, 0);
+    return x;
+  }
+
   loadDoctorNotes(userId: string) {
     this.userNotesService.getUserNotes(userId).subscribe({
       next: (res) => {
-        console.log('Doctor notes loaded:', res);
         this.userNotes = res
           .filter(item => item.note && item.note.trim().length > 0)
           .map(item => ({
@@ -78,36 +91,40 @@ export class WorkListComponent implements OnInit {
             createdDate: item.createdDate || ''
           }));
       },
-      error: (err) => {
-        console.error('Failed to load doctor notes', err);
-      }
+      error: (err) => console.error('Failed to load doctor notes', err)
     });
   }
 
-  loadWorkList(offset: number = 0) {
-    const targetDate = new Date();
-    targetDate.toUTCString();
-    targetDate.setDate(targetDate.getDate() + offset);
-    this.worklistDisplayDate = targetDate;
-    this.patientService.getWorkList(this.worklistDisplayDate.toUTCString()).subscribe({
+  loadWorkList(delta: number = 0) {
+    debugger;
+    if (delta !== 0) {
+      const d = new Date(this.worklistDisplayDate);
+      d.setDate(d.getDate() + delta);
+      this.worklistDisplayDate = d;
+    }
+
+    const iso = this.startOfDay(this.worklistDisplayDate).toISOString();
+
+    this.patientService.getWorkList(iso).subscribe({
       next: (res) => {
-        this.workList = res.data.map(item => ({
+        this.workList = (res?.data ?? []).map(item => ({
           ...item,
           currentNoteIndex: 0,
           showNotes: false
         }));
       },
-      error: (err) => {
-        console.error('Failed to load work list', err);
-      }
+      error: (err) => console.error('Failed to load work list', err)
     });
   }
 
+  /** Returns a date relative to the currently displayed day for header labels (yesterday/tomorrow) */
+  getLabelDate(offset: number): Date {
+    const d = new Date(this.worklistDisplayDate);
+    d.setDate(d.getDate() + offset);
+    return d;
+  }
+
   // Patient Notes Drawer Section
-
-  selectedPatient: WorkListItem | null = null;
-  notesDrawerVisible = false;
-
   openNotes(item: WorkListItem) {
     this.selectedPatient = item;
     this.notesDrawerVisible = true;
@@ -122,25 +139,29 @@ export class WorkListComponent implements OnInit {
       if (!this.selectedPatient.notes) {
         this.selectedPatient.notes = [];
       }
-
       const newNote: AppointmentNote = {
         comment,
-        createdDate: new Date().toISOString(),
+        createdDate: new Date().toISOString()
       };
-
       this.selectedPatient.notes.push(newNote);
       this.selectedPatient.showNotes = true;
     }
   }
 
   // Calendar Section
-
   openCalendar() {
-    const today = new Date().toISOString();
-    this.patientService.getMonthlyVisitEvents(today).subscribe(res => {
-      this.dialog.open(CalendarDialogComponent, {
+    const todayIso = new Date().toISOString();
+    this.patientService.getMonthlyVisitEvents(todayIso).subscribe(res => {
+      const ref = this.dialog.open(CalendarDialogComponent, {
         data: { appointments: res.data },
-        width: '950px',
+        width: '950px'
+      });
+
+      ref.afterClosed().subscribe(result => {
+        if (result?.date) {
+          this.worklistDisplayDate = this.startOfDay(new Date(result.date));
+          this.loadWorkList(0);
+        }
       });
     });
   }
@@ -150,10 +171,6 @@ export class WorkListComponent implements OnInit {
   }
 
   // Doctor Notes Drawer Section
-
-  doctorNotesDrawerVisible = false;
-  editingNote: UserNote | null = null;
-
   openDoctorNotesDrawer() {
     this.editingNote = null;
     this.doctorNotesDrawerVisible = true;
@@ -180,4 +197,7 @@ export class WorkListComponent implements OnInit {
     }
     this.doctorNotesDrawerVisible = false;
   }
+
+  // ngFor trackBy
+  trackByAppointment = (_: number, item: WorkListItem) => item.appointmentId;
 }

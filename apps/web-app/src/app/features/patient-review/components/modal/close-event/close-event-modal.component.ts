@@ -47,8 +47,12 @@ export class CloseEventModalComponent {
   }
 
   confirmCloseEvent() {
-    this.confirmCloseEventModal.emit();
-  }
+  const id = (this.eventId ?? this.eventId)!;
+  this.patientService.closeVisitByAppointmentId(id).subscribe({
+    next: () => this.confirmCloseEventModal.emit(),  // let parent continue its UX flow
+    error: (err) => console.error('Failed to close visit', err)
+  });
+}
 
   cancelCloseEvent() {
     this.closeCloseEventModal.emit();

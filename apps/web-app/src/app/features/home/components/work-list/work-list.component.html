@@ -144,7 +144,6 @@
       <mat-icon class="text-[#414651] !mr-0">add</mat-icon>
     </button>
 
-    <!-- Existing Notes -->
     <ng-container *ngIf="userNotes.length > 0; else noNotes">
       <div *ngFor="let item of userNotes" class="flex items-center gap-3">
         <div class="flex justify-center items-center w-16 h-16 rounded-[12px] border border-[#d1d5db] bg-white">
@@ -153,7 +152,6 @@
       </div>
     </ng-container>
 
-    <!-- Empty state -->
     <ng-template #noNotes>
       <div class="text-gray-400 text-sm">Empty Notes</div>
     </ng-template>
@@ -166,3 +164,8 @@
   (close)="closeNotesDrawer()"
   >
 </app-notes-drawer>
+<!-- Doctor Notes Drawer -->
+<!-- <app-doctor-notes-drawer *ngIf="doctorNotesDrawerVisible" [visible]="doctorNotesDrawerVisible" [userId]="selectedUserId"
+  [editingNote]="editingNote" (close)="closeDoctorNotesDrawer()" (noteAdded)="onDoctorNoteAdded($event)"
+  (noteEdited)="onDoctorNoteEdited($event)">
+</app-doctor-notes-drawer> -->
