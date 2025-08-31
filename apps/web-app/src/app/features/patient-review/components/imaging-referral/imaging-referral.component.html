@@ -1,7 +1,7 @@
 <div class="flex flex-col gap-6">
   <!-- 1. Name input -->
   <div class="flex flex-col gap-[14px]">
-    <label class="block text-[20px] leading-[27px] font-semibold text-[#464646]">{{ 'IMAGING_REFERRAL' | translate }}</label>
+    <label class="block text-[20px] leading-[27px] font-semibold text-[var(--color-content_5)]">{{ 'IMAGING_REFERRAL' | translate }}</label>
     <div>
       <app-select 
         [options]="data.imagingReferralOptions" 
@@ -15,13 +15,13 @@
 
   <!-- 2. Gender radio group -->
   <div class="flex flex-col gap-[19px] mt-2">
-    <p class="text-[18px] leading-[24px] text-[#464646]">{{ 'URGENCY_OF_EXAMINATION' | translate }}:</p>
+    <p class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'URGENCY_OF_EXAMINATION' | translate }}:</p>
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
-      <label class="flex items-center  cursor-pointer text-[18px] leading-[24px] text-[#464646]">
+      <label class="flex items-center  cursor-pointer text-[18px] leading-[24px] text-[var(--color-content_5)]">
         <input type="radio" [(ngModel)]="data.urgencyExamination" (ngModelChange)="onFieldChange()" name="urgencyExamination" value="urgent" class="mr-2">
         {{ 'URGENT' | translate }}
       </label>
-      <label class="flex items-center  cursor-pointer text-[18px] leading-[24px] text-[#464646]">
+      <label class="flex items-center  cursor-pointer text-[18px] leading-[24px] text-[var(--color-content_5)]">
         <input type="radio" [(ngModel)]="data.urgencyExamination" (ngModelChange)="onFieldChange()" name="urgencyExamination" value="normal" class="mr-2">
         {{ 'NORMAL_URGENCY' | translate }}
       </label>
@@ -30,7 +30,7 @@
 
   <!-- 3. Diagnosis input -->
   <div class="flex flex-col gap-[10px]">
-    <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'SELECT_RADIOLOGICAL_EXAMINATION' | translate }}:</label>
+    <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'SELECT_RADIOLOGICAL_EXAMINATION' | translate }}:</label>
     <div>
       <app-multi-select 
         placeholder="{{ 'SEARCH_EXAMINATON' | translate }}" 
@@ -46,42 +46,42 @@
 
   <!-- 4. Visit type radio group -->
   <div class="flex flex-col gap-[19px]">
-    <p class="text-[18px] leading-[24px] text-[#464646]">{{ 'IS_THE_PATIENT_PREGNANT' | translate }}?</p>
+    <p class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'IS_THE_PATIENT_PREGNANT' | translate }}?</p>
     <div class="flex flex-row gap-4">
       <div class="flex items-center cursor-pointer gap-2">
         <input type="radio" [(ngModel)]="data.isThePatientPregnant" (ngModelChange)="onFieldChange()" name="isThePatientPregnant" value="yes">
-        <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'YES' | translate }}</label>
+        <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'YES' | translate }}</label>
       </div>
       <div class="flex items-center  cursor-pointer gap-2">
         <input type="radio" [(ngModel)]="data.isThePatientPregnant" (ngModelChange)="onFieldChange()" name="isThePatientPregnant" value="no">
-        <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'NO' | translate }}</label>
+        <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'NO' | translate }}</label>
       </div>
     </div>
   </div>
 
   <!-- 5. Notes textarea -->
-  <div class="flex flex-col gap-[10px] pb-6 border-b-[1px] border-[#e1e1e1]">
-    <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'TEXT' | translate }}</label>
+  <div class="flex flex-col gap-[10px] pb-6 border-b-[1px] border-[var(--color-content_72)]">
+    <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'TEXT' | translate }}</label>
     <textarea 
     [(ngModel)]="data.text" 
     (ngModelChange)="onFieldChange()"
     placeholder="{{ 'TEXT' | translate }}" 
     rows="5" 
     style="box-shadow: 0px 3px 6px #32323214;"
-    class=" w-full border border-[#dfdfdf] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none"></textarea>
+    class=" w-full border border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-[var(--color-primary)] resize-none"></textarea>
     <div *ngIf="textError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
   </div>
 
   <div class="flex flex-row gap-4 items-center justify-end">
     <div (click)="onSaveClick()">
-        <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;">
-            <div class="!text-[16px] leading-[21px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+        <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-primary)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;">
+            <div class="!text-[16px] leading-[21px] text-white flex text-center items-center">{{ 'SAVE' | translate }}</div>
         </div>
     </div>
     <div>
-        <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;"
+        <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-gray)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;"
             (click)="onCloseSidebar()">
-            <div class="!text-[16px] leading-[21px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
+            <div class="!text-[16px] leading-[21px] text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
         </div>
     </div>
 </div>

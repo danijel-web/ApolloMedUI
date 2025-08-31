@@ -271,14 +271,14 @@
 
     <div class="flex flex-row gap-x-4 items-center justify-end mb-5">
         <div (click)="onSaveClick()">
-            <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;">
-                <div class="!text-[16px] leading-[21px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+            <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-primary)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;">
+                <div class="!text-[16px] leading-[21px] text-white flex text-center items-center">{{ 'SAVE' | translate }}</div>
             </div>
         </div>
         <div>
-            <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;"
+            <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-gray)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;"
                 (click)="onCloseSidebar()">
-                <div class="!text-[16px] leading-[21px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
+                <div class="!text-[16px] leading-[21px] text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
             </div>
         </div>
     </div>

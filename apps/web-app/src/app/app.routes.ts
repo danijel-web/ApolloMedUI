@@ -54,62 +54,62 @@ export const routes: Routes = [
             {
                 path: 'patient-form',
                 component: PatientFormComponent,
-                canActivate: [permissionGuard],
-                data: { permissions: ['PatientRecord.Create'] }
+                // canActivate: [permissionGuard],
+                // data: { permissions: ['PatientRecord.Create'] }
             },
             {
                 path: 'patient-overview',
                 component: PatientOverviewComponent,
-                canActivate: [permissionGuard],
-                data: { permissions: ['PatientRecord.Read'] }
+                // canActivate: [permissionGuard],
+                // data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'doctor-messages',
                 component: MessageBoxComponent,
-                canActivate: [permissionGuard],
-                data: { permissions: ['PatientRecord.Read'] }
+                // canActivate: [permissionGuard],
+                // data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'patient-messages',
                 component: MessageBoxComponent,
-                canActivate: [permissionGuard],
-                data: { permissions: ['PatientRecord.Read'] }
+                // canActivate: [permissionGuard],
+                // data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'work-hours',
                 component: WorkHoursComponent,
-                canActivate: [permissionGuard],
-                data: { permissions: ['PatientRecord.Read'] }
+                // canActivate: [permissionGuard],
+                // data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'calendar',
                 component: CalendarComponent,
-                canActivate: [permissionGuard],
-                data: { permissions: ['PatientRecord.Read'] }
+                // canActivate: [permissionGuard],
+                // data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'settings',
                 component: SettingsComponent,
-                canActivate: [permissionGuard],
-                data: { permissions: ['PatientRecord.Read'] }
+                // canActivate: [permissionGuard],
+                // data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'patient-brief/:patientId',
                 component: PatientBriefComponent,
-                canActivate: [permissionGuard],
-                data: { permissions: ['PatientRecord.Read'] }
+                // canActivate: [permissionGuard],
+                // data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'patient-review/:patientId',
                 component: PatientReviewComponent,
-                canActivate: [permissionGuard],
-                data: { permissions: ['PatientRecord.Read'] }
+                // canActivate: [permissionGuard],
+                // data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'patient-review/:patientId/:eventId',
                 component: PatientReviewComponent,
-                canActivate: [permissionGuard],
-                data: { permissions: ['PatientRecord.Read'] }
+                // canActivate: [permissionGuard],
+                // data: { permissions: ['PatientRecord.Read'] }
             },
             {
                 path: 'patient-profile/:patientId',
@@ -122,14 +122,14 @@ export const routes: Routes = [
             {
                 path: 'patient/:patientId/create-appointment',
                 component: PatientCreateAppointmentComponent,
-                canActivate: [permissionGuard],
-                data: { permissions: ['Appointment.Create'] }
+                // canActivate: [permissionGuard],
+                // data: { permissions: ['Appointment.Create'] }
             },
             {
                 path: 'patient/create-appointment',
                 component: PatientCreateAppointmentComponent,
-                canActivate: [permissionGuard],
-                data: { permissions: ['Appointment.Create'] }
+                // canActivate: [permissionGuard],
+                // data: { permissions: ['Appointment.Create'] }
             },
             {
                 path: 'shortcuts',

@@ -1,6 +1,329 @@
-@import "tailwindcss";
 
+@import "tailwindcss";
 /* You can add global styles to this file, and also import other style files */
+
+  .text_10 { font-size: 10px; }
+  .text_12 { font-size: 12px; }
+  .text_13 { font-size: 13px; }
+  .text_14 { font-size: 14px; }
+  .text_15 { font-size: 15px; }
+  .text_16 { font-size: 16px; }
+  .text_17 { font-size: 17px; }
+  .text_18 { font-size: 18px; }
+  .text_20 { font-size: 20px; }
+  .text_24 { font-size: 24px; }
+  .text_32 { font-size: 32px; }
+  .text_40 { font-size: 40px; }
+  .text_112 { font-size: 112px; }
+
+  .leading_16 { line-height: 16px; }
+  .leading_17 { line-height: 17px; }
+  .leading_19 { line-height: 19px; }
+  .leading_20 { line-height: 20px; }
+  .leading_21 { line-height: 21px; }
+  .leading_22 { line-height: 22px; }
+  .leading_24 { line-height: 24px; }
+  .leading_27 { line-height: 27px; }
+  .leading_32 { line-height: 32px; }
+  .leading_43 { line-height: 43px; }
+
+  .mb_-2 { margin-bottom: -2px; }
+  .mb_0 { margin-bottom: 0px; }
+  .mb_2 { margin-bottom: 2px; }
+  .mb_4 { margin-bottom: 4px; }
+  .mb_8 { margin-bottom: 8px; }
+  .mb_10 { margin-bottom: 10px; }
+  .mb_12 { margin-bottom: 12px; }
+  .mb_15 { margin-bottom: 15px; }
+  .mb_16 { margin-bottom: 16px; }
+  .mb_20 { margin-bottom: 20px; }
+  .mb_24 { margin-bottom: 24px; }
+  .mb_40 { margin-bottom: 40px; }
+  .mb_42 { margin-bottom: 42px; }
+    
+  .ml_4 { margin-left: 4px; }
+  .ml_6 { margin-left: 6px; }
+  .ml_8 { margin-left: 8px; }
+  .ml_12 { margin-left: 12px; }
+  .ml_16 { margin-left: 16px; }
+  .ml_20 { margin-left: 20px; }
+  .ml_24 { margin-left: 24px; }
+  .ml_28 { margin-left: 28px; }
+  .ml_32 { margin-left: 32px; }
+  .ml_64 { margin-left: 64px; }
+  .ml_auto { margin-left: auto; }
+
+  .mr_0 { margin-right: 0px; }
+  .mr_2 { margin-right: 2px; }
+  .mr_6 { margin-right: 6px; }
+  .mr_8 { margin-right: 8px; }
+  .mr_11 { margin-right: 11px; }
+  .mr_16 { margin-right: 16px; }
+  .mr_21 { margin-right: 21px; }
+
+  .mt_0 { margin-top: 0px; }
+  .mt_2 { margin-top: 2px; }
+  .mt_3 { margin-top: 3px; }
+  .mt_4 { margin-top: 4px; }
+  .mt_6 { margin-top: 6px; }
+  .mt_8 { margin-top: 8px; }
+  .mt_10 { margin-top: 10px; }
+  .mt_12 { margin-top: 12px; }
+  .mt_14 { margin-top: 14px; }
+  .mt_16 { margin-top: 16px; }
+  .mt_17 { margin-top: 17px; }
+  .mt_21 { margin-top: 21px; }
+  .mt_22 { margin-top: 22px; }
+  .mt_24 { margin-top: 24px; }
+  .mt_25 { margin-top: 25px; }
+  .mt_29 { margin-top: 29px; }
+  .mt_32 { margin-top: 32px; }
+  .mt_34 { margin-top: 34px; }
+  .mt_36 { margin-top: 36px; }
+  .mt_40 { margin-top: 40px; }
+  .mt_47 { margin-top: 47px; }
+  .mt_48 { margin-top: 48px; }
+  .mt_100 { margin-top: 100px; }
+  .mt_128 { margin-top: 128px; }
+
+  .m_0 { margin: 0px;}
+  .m_16 { margin: 16px;}
+  .m_24 { margin: 24px;}
+
+  .mx_0 { margin-left: 0px; margin-right: 0px; }
+  .mx_4 { margin-left: 4px; margin-right: 4px; }
+  .mx_8 { margin-left: 8px; margin-right: 8px; }
+  .mx_12 { margin-left: 12px; margin-right: 12px; }
+  .mx_20 { margin-left: 20px; margin-right: 20px; }
+  .mx_24 { margin-left: 24px; margin-right: 24px; }
+  .mx_32 { margin-left: 32px; margin-right: 32px; }
+  .mx_40 { margin-left: 40px; margin-right: 40px; }
+  .mx_auto { margin-left: auto; margin-right: auto; }
+
+  .my_12 { margin-top: 12px; margin-bottom: 12px; }
+  .my_16 { margin-top: 16px; margin-bottom: 16px; }
+  .my_24 { margin-top: 24px; margin-bottom: 24px; }
+
+  .p_0 { padding: 0px; }
+  .p_4 { padding: 4px; }
+  .p_6 { padding: 6px; }
+  .p_8 { padding: 8px; }
+  .p_11 { padding: 11px; }
+  .p_12 { padding: 12px; }
+  .p_16 { padding: 16px; }
+  .p_24 { padding: 24px; }
+  .p_32 { padding: 32px; }
+  .p_48 { padding: 48px; }
+
+  .pb_0 { padding-bottom: 0px; }
+  .pb_3 { padding-bottom: 3px; }
+  .pb_4 { padding-bottom: 4px; }
+  .pb_6 { padding-bottom: 6px; }
+  .pb_7 { padding-bottom: 7px; }
+  .pb_8 { padding-bottom: 8px; }
+  .pb_9 { padding-bottom: 9px; }
+  .pb_10 { padding-bottom: 10px; }
+  .pb_13 { padding-bottom: 13px; }
+  .pb_15 { padding-bottom: 15px; }
+  .pb_16 { padding-bottom: 16px; }
+  .pb_22 { padding-bottom: 22px; }
+  .pb_24 { padding-bottom: 24px; }
+  .pb_25 { padding-bottom: 25px; }
+  .pb_29 { padding-bottom: 29px; }
+  .pb_32 { padding-bottom: 32px; }
+  .pb_40 { padding-bottom: 40px; }
+  .pb_48 { padding-bottom: 48px; }
+
+  .pr_4 { padding-right: 4px; }
+  .pr_8 { padding-right: 8px; }
+  .pr_16 { padding-right: 16px; }
+  .pr_21 { padding-right: 21px; }
+  .pr_23 { padding-right: 23px; }
+  .pr_24 { padding-right: 24px; }
+  .pr_28 { padding-right: 28px; }
+  .pr_32 { padding-right: 32px; }
+  .pr_40 { padding-right: 40px; }
+
+  .pl_6 { padding-left: 6px; }
+  .pl_8 { padding-left: 8px; }
+  .pl_10 { padding-left: 10px; }
+  .pl_12 { padding-left: 12px; }
+  .pl_16 { padding-left: 16px; }
+  .pl_24 { padding-left: 24px; }
+  .pl_40 { padding-left: 40px; }
+
+  .pt_3 { padding-top: 3px; }
+  .pt_4 { padding-top: 4px; }
+  .pt_5 { padding-top: 5px; }
+  .pt_7 { padding-top: 7px; }
+  .pt_8 { padding-top: 8px; }
+  .pt_9 { padding-top: 9px; }
+  .pt_10 { padding-top: 10px; }
+  .pt_11 { padding-top: 11px; }
+  .pt_12 { padding-top: 12px; }
+  .pt_16 { padding-top: 16px; }
+  .pt_17 { padding-top: 17px; }
+  .pt_18 { padding-top: 18px; }
+  .pt_24 { padding-top: 24px; }
+  .pt_25 { padding-top: 25px; }
+  .pt_27 { padding-top: 27px; }
+  .pt_32 { padding-top: 32px; }
+  .pt_40 { padding-top: 40px; }
+  .pt_53 { padding-top: 53px; }
+
+  .py_2 { padding-top: 2px; padding-bottom: 2px; }
+  .py_4 { padding-top: 4px; padding-bottom: 4px; }
+  .py_8 { padding-top: 8px; padding-bottom: 8px; }
+  .py_11 { padding-top: 11px; padding-bottom: 11px; }
+  .py_12 { padding-top: 12px; padding-bottom: 12px; }
+  .py_16 { padding-top: 16px; padding-bottom: 16px; }
+  .py_17 { padding-top: 17px; padding-bottom: 17px; }
+  .py_19 { padding-top: 19px; padding-bottom: 19px; }
+  .py_20 { padding-top: 20px; padding-bottom: 20px; }
+  .py_24 { padding-top: 24px; padding-bottom: 24px; }
+  .py_32 { padding-top: 32px; padding-bottom: 32px; }
+  .py_40 { padding-top: 40px; padding-bottom: 40px; }
+  .py_56 { padding-top: 56px; padding-bottom: 56px; }
+
+  .px_2 { padding-left: 2px; padding-right: 2px; }
+  .px_4 { padding-left: 4px; padding-right: 4px; }
+  .px_6 { padding-left: 6px; padding-right: 6px; }
+  .px_8 { padding-left: 8px; padding-right: 8px; }
+  .px_10 { padding-left: 10px; padding-right: 10px; }
+  .px_12 { padding-left: 12px; padding-right: 12px; }
+  .px_13 { padding-left: 13px; padding-right: 13px; }
+  .px_14 { padding-left: 14px; padding-right: 14px; }
+  .px_16 { padding-left: 16px; padding-right: 16px; }
+  .px_18 { padding-left: 18px; padding-right: 18px; }
+  .px_20 { padding-left: 20px; padding-right: 20px; }
+  .px_24 { padding-left: 24px; padding-right: 24px; }
+  .px_28 { padding-left: 28px; padding-right: 28px; }
+  .px_32 { padding-left: 32px; padding-right: 32px; }
+  .px_40 { padding-left: 40px; padding-right: 40px; }
+  .px_60 { padding-left: 60px; padding-right: 60px; }
+  .px_64 { padding-left: 64px; padding-right: 64px; }
+  .px_72 { padding-left: 72px; padding-right: 72px; }
+  .px_80 { padding-left: 80px; padding-right: 80px; }
+  .px_100 { padding-left: 100px; padding-right: 100px; }
+  .px_140 { padding-left: 140px; padding-right: 140px; }
+  .px_160 { padding-left: 160px; padding-right: 160px; }
+  .px_180 { padding-left: 180px; padding-right: 180px; }
+
+
+  .rounded_0 { border-radius: 0px; }
+  .rounded_2 { border-radius: 2px; }
+  .rounded_5 { border-radius: 5px; }
+  .rounded_6 { border-radius: 6px; }
+  .rounded_8 { border-radius: 8px; }
+  .rounded_10 { border-radius: 10px; }
+  .rounded_12 { border-radius: 12px; }
+  .rounded_16 { border-radius: 16px; }
+  .rounded_28 { border-radius: 28px; }
+  .rounded_32 { border-radius: 32px; }
+  .rounded_full { border-radius: 100%; }
+
+  .rounded_tr_0 { border-top-right-radius: 0px; }
+  .rounded_tr_8 { border-top-right-radius: 8px; }
+  .rounded_tr_12 { border-top-right-radius: 12px; }
+  .rounded_t_12 { border-top-left-radius: 12px; border-top-right-radius: 12px; }
+
+  .rounded_tl_0 { border-top-left-radius: 0px; }
+  .rounded_tl_8 { border-top-left-radius: 8px; }
+  .rounded_tl_12 { border-top-left-radius: 12px; }
+
+  .rounded_tb_12 { border-top-left-radius: 12px; }
+
+  .rounded_l_6 { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+  .rounded_l_8 { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+
+  .rounded_r_6 { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
+  .rounded_r_8 { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+
+  .rounded_b_8 { border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; }
+  .rounded_b_12 { border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
+
+  .rounded_bl_8 { border-bottom-left-radius: 8px; }
+  .rounded_bl_12 { border-bottom-left-radius: 12px; }
+
+  .rounded_br_8 { border-bottom-right-radius: 8px; }
+  .rounded_br_12 { border-bottom-right-radius: 12px; }
+
+  .font_normal { font-weight: 400; }
+  .font_medium { font-weight: 500; }
+  .font_semi { font-weight: 600; }
+  .font_bold { font-weight: 700; }
+
+  .gap_0 { gap: 0px; }
+  .gap_2 { gap: 2px; }
+  .gap_4 { gap: 4px; }
+  .gap_5 { gap: 5px; }
+  .gap_6 { gap: 6px; }
+  .gap_7 { gap: 7px; }
+  .gap_8 { gap: 8px; }
+  .gap_12 { gap: 12px; }
+  .gap_10 { gap: 10px; }
+  .gap_14 { gap: 14px; }
+  .gap_16 { gap: 16px; }
+  .gap_18 { gap: 18px; }
+  .gap_19 { gap: 19px; }
+  .gap_20 { gap: 20px; }
+  .gap_24 { gap: 24px; }
+  .gap_25 { gap: 25px; }
+  .gap_29 { gap: 29px; }
+  .gap_32 { gap: 32px; }
+  .gap_40 { gap: 40px; }
+  .gap_44 { gap: 44px; }
+  .gap_52 { gap: 52px; }
+
+  .gap_x_4 { column-gap: 4px; }
+  .gap_x_6 { column-gap: 6px; }
+  .gap_x_8 { column-gap: 8px; }
+  .gap_x_15 { column-gap: 15px; }
+  .gap_x_16 { column-gap: 16px; }
+  .gap_x_24 { column-gap: 24px; }
+  .gap_x_56 { column-gap: 56px; }
+
+  .gap_y_0 { row-gap: 0px; }
+  .gap_y_4 { row-gap: 4px; }
+  .gap_y_8 { row-gap: 8px; }
+  .gap_y_16 { row-gap: 16px; }
+  .gap_y_24 { row-gap: 24px; }
+
+  .h_1 { height: 1px; }
+  .h_2 { height: 2px; }
+  .h_10 { height: 10px; }
+  .h_11 { height: 11px; }
+  .h_12 { height: 12px; }
+  .h_13 { height: 13px; }
+  .h_14 { height: 14px; }
+  .h_15 { height: 15px; }
+  .h_16 { height: 16px; }
+  .h_18 { height: 18px; }
+  .h_20 { height: 20px; }
+  .h_24 { height: 24px; }
+  .h_25 { height: 25px; }
+  .h_27 { height: 27px; }
+  .h_35 { height: 35px; }
+  .h_37 { height: 37px; }
+  .h_38 { height: 38px; }
+  .h_40 { height: 40px; }
+  .h_42 { height: 42px; }
+  .h_56 { height: 56px; }
+  .h_64 { height: 64px; }
+  .h_125 { height: 125px; }
+  .h_200 { height: 200px; }
+  .h_221 { height: 221px; }
+  .h_270 { height: 270px; }
+  .h_280 { height: 280px; }
+  .h_360 { height: 360px; }
+
+  .max_h_192 { max-height: 192px; }
+  .max_h_240 { max-height: 240px; }
+
+  .min_h_0 { min-height: 0px; }
+  .min_h_24 { min-height: 24px; }
+  .min_h_200 { min-height: 200px; }
+  .min_h_360 { min-height: 360px; }
 
 /* styles.css or login.css */
 
@@ -317,6 +640,26 @@ body {
 
 .note-button {
   cursor: pointer;
+}
+
+.btn-shadow {
+  box-shadow: 0px 1px 2px #4646461A;
+}
+
+.tab-shadow {
+  box-shadow: 1px 1px 4px #0000001C;
+}
+
+.form-shadow {
+  box-shadow: 0px 3px 6px #32323214;
+}
+
+.table-shadow {
+  box-shadow: 0px 3px 20px #46464614;
+}
+
+.note-shadow {
+  box-shadow: 0px 3px 20px #00000029;
 }
 
 ::ng-deep .mat-snack-bar-container.bg-green-600 {

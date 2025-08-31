@@ -96,7 +96,6 @@ export class WorkListComponent implements OnInit {
   }
 
   loadWorkList(delta: number = 0) {
-    debugger;
     if (delta !== 0) {
       const d = new Date(this.worklistDisplayDate);
       d.setDate(d.getDate() + delta);

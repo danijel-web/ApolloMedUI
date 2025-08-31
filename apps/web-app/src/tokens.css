@@ -1,0 +1,85 @@
+
+/* Design Tokens: colors, typography, spacing, radius, container
+   - Colors: from your project list
+   - Responsive sizes: swapped via media queries at md (768px) and lg (1024px)
+   - Components should only use var(--token) via Tailwind utilities or CSS
+*/
+
+:root {
+    /* Colors */
+    --color-primary: #0880EA;
+    --color-gray: #C6CED9;
+    --color-title: #111320;
+    --color-content_1: #414651;
+    --color-content_2: #717680;
+    --color-content_3: #003C6F;
+    --color-content_4: #D5D7DA;
+    --color-content_5: #464646;
+    --color-content_6: #1E3E6E;
+    --color-content_7: #323232;
+    --color-content_8: #99A0AE;
+    --color-content_9: #465261;
+    --color-content_10: #F6F6F6;
+    --color-content_11: #757575;
+    --color-content_12: #00447F;
+    --color-content_13: #6f777e;
+    --color-content_14: #00265E;
+    --color-content_15: #8c8c8c;
+    --color-content_16: #717680;
+    --color-content_17: #66afef;
+    --color-content_18: #618aaf;
+    --color-content_19: #9ecefc;
+    --color-content_20: #a9bed2;
+    --color-content_21: #f6b1c0;
+    --color-content_22: #343434;
+    --color-content_23: #b6b6b6;
+    --color-content_24: #FFA500;
+    --color-content_25: #4CAF50;
+    --color-content_26: #5B9BD5;
+    --color-content_27: #F7A8B8;
+    --color-content_28: #F1C40F;
+    --color-content_29: #7F8C8D;
+    --color-content_30: #8E735B;
+    --color-content_31: #E74C3C;
+    --color-content_32: #2ECC71;
+    --color-content_33: #a2a2a2;
+    --color-content_34: #707070;
+    --color-content_35: #f2f4f7;
+    --color-content_36: #f6c845;
+    --color-content_37: #d5452f;
+    --color-content_38: #DBDEE2;
+    --color-content_39: #DFDFDF;
+    --color-content_40: #E2E5E9;
+    --color-content_41: #EBEBEB;
+    --color-content_42: #DADADA;
+    --color-content_43: #A5B2C5;
+    --color-content_44: #C6C6C6;
+    --color-content_45: #F6F6F6;
+    --color-content_46: #EFEFEF;
+    --color-content_47: #66B5FF;
+    --color-content_48: #E5ECF2;
+    --color-content_49: #E6EAF0;
+    --color-content_50: #CEE7FE;
+    --color-content_51: #D6D9DD;
+    --color-content_52: #2599ff;
+    --color-content_53: #F5F7FA;
+    --color-content_54: #09599E;
+    --color-content_55: #d9dde2;
+    --color-content_56: #C8FFBB;
+    --color-content_57: #D5D5D5;
+    --color-content_58: #f9fafb;
+    --color-content_59: #F8F8F8;
+    --color-content_60: #A5B2C5;
+    --color-content_61: #cdcecf;
+    --color-content_62: #b5bec9;
+    --color-content_63: #dc3545;
+    --color-content_64: #bb2d3b;
+    --color-content_65: #0769C5;
+    --color-content_66: #F7F8FA;
+    --color-content_67: #f7f9fc;
+    --color-content_68: #5f6b7c;
+    --color-content_70: #BAC0C7;
+    --color-content_69: #c2c2c2;
+    --color-content_71: #f0f7fd;
+    --color-content_72: #E1E1E1;
+  }

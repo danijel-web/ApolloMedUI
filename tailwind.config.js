@@ -10,7 +10,7 @@ module.exports = {
       fontFamily: {
         // Adds a custom font family called 'segoe'
         'segoe': ['"Segoe UI"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-      },
+      }
     },
   },
 }
