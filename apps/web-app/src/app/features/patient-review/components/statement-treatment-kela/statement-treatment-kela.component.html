@@ -78,21 +78,24 @@
             <td class="px-3 py-[11px] border border-[var(--color-content_39)] align-top" colspan="2">
               <label class="text-[18px] text-[var(--color-content_5)] mb-[10px]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
               <div>
-                <textarea [(ngModel)]="data.nameOfTheExaminingUnit1" (ngModalChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;" class="w-full border  border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                <textarea [(ngModel)]="data.nameOfTheExaminingUnit1" (ngModalChange)="onFieldChange()" rows="5" 
+                 class="form-shadow w-full border border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
                 <div *ngIf="nameOfTheExaminingUnit1Error" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
               </div>
             </td>
             <td class="px-3 py-[11px] border border-[var(--color-content_39)] align-top">
               <label class="text-[18px] leading-[24px] text-[var(--color-content_5)] mb-[10px]">{{ 'TOTAL_COSTS' | translate }}</label>
               <div>
-                <textarea [(ngModel)]="data.totalCosts" (ngModalChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;" class="w-full border  border-[var(--color-content_39)] rounded px-3 py-[11px] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                <textarea [(ngModel)]="data.totalCosts" (ngModalChange)="onFieldChange()" rows="5" 
+                 class="form-shadow w-full border border-[var(--color-content_39)] rounded px-3 py-[11px] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
                 <div *ngIf="totalCostsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
               </div>
             </td>
             <td class="px-3 py-[11px] border border-[var(--color-content_39)] align-top">
               <label class="text-[18px] leading-[24px] text-[var(--color-content_5)] mb-[10px]">{{ 'TOTAL_REIMBURSEMENTS' | translate }}</label>
               <div>
-                <textarea [(ngModel)]="data.totalReimbursements" (ngModalChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;" class="w-full border  border-[var(--color-content_39)] rounded px-3 py-[11px] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                <textarea [(ngModel)]="data.totalReimbursements" (ngModalChange)="onFieldChange()" rows="5" 
+                 class="form-shadow w-full border border-[var(--color-content_39)] rounded px-3 py-[11px] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
                 <div *ngIf="totalReimbursementsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
               </div>
             </td>
@@ -102,14 +105,16 @@
               <td class="px-3 py-[11px] border border-[var(--color-content_39)] align-top" colspan="2">
                 <label class="text-[18px] leading-[24px] text-[var(--color-content_5)] mb-[10px]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
                 <div>
-                  <textarea [(ngModel)]="data.nameOfTheExaminingUnit2" (ngModalChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;" class="w-full border  border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                  <textarea [(ngModel)]="data.nameOfTheExaminingUnit2" (ngModalChange)="onFieldChange()" rows="5" 
+                   class="form-shadow w-full border border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
                   <div *ngIf="nameOfTheExaminingUnit2Error" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
               </td>
               <td class="px-3 py-[11px] border border-[var(--color-content_39)] align-top" colspan="2">
                 <label class="text-[18px] leading-[24px] text-[var(--color-content_5)] mb-[10px]">{{ 'PATIENT_CO_PAYMENT_SHARE' | translate }}</label>
                 <div>
-                  <textarea [(ngModel)]="data.patientCoPaymentShare" (ngModalChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;" class="w-full border  border-[var(--color-content_39)] rounded px-3 py-[11px] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                  <textarea [(ngModel)]="data.patientCoPaymentShare" (ngModalChange)="onFieldChange()" rows="5" 
+                   class="form-shadow w-full border border-[var(--color-content_39)] rounded px-3 py-[11px] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
                   <div *ngIf="patientCoPaymentShareError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
               </td>
@@ -119,7 +124,8 @@
               <td class="px-3 py-[11px] border border-[var(--color-content_39)] align-top" colspan="2">
                 <label class="text-[18px]  leading-[24px] text-[var(--color-content_5)] mb-[10px]">{{ 'PLACE_AND_TIME_SIGNATURE_OF_THE_PHYSICIAN' | translate }}</label>
                 <div>
-                  <textarea [(ngModel)]="data.placeAndTimeSignature" (ngModalChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;" class="w-full border  border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                  <textarea [(ngModel)]="data.placeAndTimeSignature" (ngModalChange)="onFieldChange()" rows="5" 
+                   class="form-shadow w-full border border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
                   <div *ngIf="placeAndTimeSignatureError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
               </td>
@@ -140,7 +146,8 @@
               <td class="px-3 py-[11px] border border-[var(--color-content_39)]" colspan="4">
                 <label class="text-[18px]  leading-[24px] text-[var(--color-content_5)] align-top mb-[10px]">{{ 'PLACE_AND_TIME_NAME_AND_REGISTRATION_NUMBER' | translate }}</label>
                 <div>
-                  <textarea [(ngModel)]="data.placeAndTheTimeName" (ngModalChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;" class="w-full border  border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+                  <textarea [(ngModel)]="data.placeAndTheTimeName" (ngModalChange)="onFieldChange()" rows="5" 
+                   class="form-shadow w-full border border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
                   <div *ngIf="placeAndTheTimeNameError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
               </td>
@@ -180,33 +187,39 @@
         <div class="bg-[var(--color-content_73)] rounded-lg shadow border border-[var(--color-content_39)] p-4">
           <div class="mb-2 font-semibold">{{ 'NAME_OF_THE_EXAMINING_UNIT' | translate }}</div>
           <div class="mb-2"><label class="text-[18px]  leading-[24px] text-[var(--color-content_5)]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
-            <textarea [(ngModel)]="data.nameOfTheExaminingUnit1" (ngModalChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;" class="w-full border  border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            <textarea [(ngModel)]="data.nameOfTheExaminingUnit1" (ngModalChange)="onFieldChange()" rows="5" 
+             class="form-shadow w-full border border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
             <div *ngIf="nameOfTheExaminingUnit1Error" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="mb-2"><label class="text-[18px]  leading-[24px] text-[var(--color-content_5)]">{{ 'TOTAL_COSTS' | translate }}</label>
-            <textarea [(ngModel)]="data.totalCosts" (ngModalChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;" class="w-full border  border-[var(--color-content_39)] rounded px-3 py-[11px] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            <textarea [(ngModel)]="data.totalCosts" (ngModalChange)="onFieldChange()" rows="5" 
+             class="form-shadow w-full border border-[var(--color-content_39)] rounded px-3 py-[11px] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
             <div *ngIf="totalCostsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="mb-2"><label class="text-[18px]  leading-[24px] text-[var(--color-content_5)]">{{ 'TOTAL_REIMBURSEMENTS' | translate }}</label>
-            <textarea [(ngModel)]="data.totalReimbursements" (ngModalChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;" class="w-full border  border-[var(--color-content_39)] rounded px-3 py-[11px] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            <textarea [(ngModel)]="data.totalReimbursements" (ngModalChange)="onFieldChange()" rows="5" 
+             class="form-shadow w-full border border-[var(--color-content_39)] rounded px-3 py-[11px] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
             <div *ngIf="totalReimbursementsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
         </div>
         <div class="bg-[var(--color-content_73)] rounded-lg shadow border border-[var(--color-content_39)] p-4">
           <div class="mb-2 font-semibold">{{ 'ADDITIONAL_INFORMATION' | translate }}</div>
           <div class="mb-2"><label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
-            <textarea [(ngModel)]="data.nameOfTheExaminingUnit2" (ngModalChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;" class="w-full border  border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            <textarea [(ngModel)]="data.nameOfTheExaminingUnit2" (ngModalChange)="onFieldChange()" rows="5" 
+             class="form-shadow w-full border border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
             <div *ngIf="nameOfTheExaminingUnit2Error" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="mb-2"><label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PATIENT_CO_PAYMENT_SHARE' | translate }}</label>
-            <textarea [(ngModel)]="data.patientCoPaymentShare" (ngModalChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;" class="w-full border  border-[var(--color-content_39)] rounded px-3 py-[11px] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            <textarea [(ngModel)]="data.patientCoPaymentShare" (ngModalChange)="onFieldChange()" rows="5" 
+             class="form-shadow w-full border border-[var(--color-content_39)] rounded px-3 py-[11px] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
             <div *ngIf="patientCoPaymentShareError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
         </div>
         <div class="bg-[var(--color-content_73)] rounded-lg shadow border border-[var(--color-content_39)] p-4">
           <div class="mb-2 font-semibold">{{ 'SIGNATURE_OF_THE_PHYSICIAN_OR_DENTIST' | translate }}</div>
           <div class="mb-2"><label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PLACE_AND_TIME_SIGNATURE_OF_THE_PHYSICIAN' | translate }}</label>
-            <textarea [(ngModel)]="data.placeAndTimeSignature" (ngModalChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;" class="w-full border  border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+            <textarea [(ngModel)]="data.placeAndTimeSignature" (ngModalChange)="onFieldChange()" rows="5" 
+             class="form-shadow w-full border border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
             <div *ngIf="placeAndTimeSignatureError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="mb-2"><label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PHYSICIAN_OR_DENTIST_WORKPLACE' | translate }}</label>
@@ -223,7 +236,8 @@
       <div class="bg-[var(--color-content_73)] rounded-lg shadow border border-[var(--color-content_39)] p-4">
         <div class="mb-2 font-semibold">{{ 'SIGNATURE_OF_THE_PERSON_WHO_TOOK' | translate }}</div>
         <div class="mb-2"><label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PLACE_AND_TIME_NAME_AND_REGISTRATION_NUMBER' | translate }}</label>
-          <textarea [(ngModel)]="data.placeAndTheTimeName" (ngModalChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;" class="w-full border  border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+          <textarea [(ngModel)]="data.placeAndTheTimeName" (ngModalChange)="onFieldChange()" rows="5" 
+           class="form-shadow w-full border border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
           <div *ngIf="placeAndTheTimeNameError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
       </div>
@@ -231,12 +245,12 @@
     
   <div class="flex flex-row mt-6 gap-x-4 items-center justify-end">
     <div (click)="onSaveClick()">
-      <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px var(--color-content_5)1A;">
+      <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[6px]  btn-shadow ">
         <div class="!text-[16px] leading-[21px]  text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
       </div>
     </div>
     <div>
-      <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px var(--color-content_5)1A;"
+      <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[6px] btn-shadow "
           (click)="onCloseSidebar()">
         <div class="!text-[16px]  leading-[21px] text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
       </div>

@@ -98,7 +98,30 @@
     --color-content_91: #f9f9f9;
     --color-content_92: #66717f;
 
-
-
-
-  }
+    /* font size */
+    --fs_10: 10px;
+    --fs_12: 12px;
+    --fs_13: 13px;
+    --fs_14: 14px;
+    --fs_15: 15px;
+    --fs_16: 16px;
+    --fs_17: 17px;
+    --fs_18: 18px;
+    --fs_20: 20px;
+    --fs_24: 24px;
+    --fs_32: 32px;
+    --fs_40: 40px;
+    --fs_112: 112px;
+  
+    /* line height */
+    --lh_16: 16px;
+    --lh_17: 17px;
+    --lh_19: 19px;
+    --lh_20: 20px;
+    --lh_21: 21px;
+    --lh_22: 22px;
+    --lh_24: 24px;
+    --lh_27: 27px;
+    --lh_32: 32px;
+    --lh_43: 43px;
+}

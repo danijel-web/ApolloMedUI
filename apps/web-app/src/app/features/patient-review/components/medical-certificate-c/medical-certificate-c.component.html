@@ -48,9 +48,9 @@
         <div class="flex flex-row gap-4 items-center">
             <div class="flex-1">
               <label class="block mb-[10px] text-[18px] leading-[27px] text-[var(--color-content_5)]">{{ 'DISEASES_AFFECTING_FUNCTIONAL' | translate }}</label>
-              <textarea [(ngModel)]="data.diseasesAffectingFunctional" rows="5" style="box-shadow: 0px 3px 6px #32323214;"
+              <textarea [(ngModel)]="data.diseasesAffectingFunctional" rows="5" 
                (ngModelChange)="onFieldChange()"
-                class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+                class="form-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
               <div *ngIf="diseasesAffectingFunctionalError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
         </div>
@@ -72,9 +72,9 @@
                     </div>
                 </div>
                 <div>
-                    <textarea [(ngModel)]="data.hasFunctionalCapacityDesc" rows="5" style="box-shadow: 0px 3px 6px #32323214;"
+                    <textarea [(ngModel)]="data.hasFunctionalCapacityDesc" rows="5" 
                      [disabled]="data.hasFunctionalCapacity === 'no'" (ngModelChange)="onFieldChange()"
-                        class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400  focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+                        class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400  focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
                     <div *ngIf="hasFunctionalCapacityDescError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
                 
@@ -92,9 +92,9 @@
                     </div>
                 </div>
                 <div>
-                    <textarea [(ngModel)]="data.doesTheCareSupervisionDesc" rows="5" style="box-shadow: 0px 3px 6px #32323214;"
+                    <textarea [(ngModel)]="data.doesTheCareSupervisionDesc" rows="5" 
                      [disabled]="data.doesTheCareSupervision === 'no'" (ngModelChange)="onFieldChange()"
-                    class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+                    class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
                     <div *ngIf="doesTheCareSupervisionDescError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
             </div>
@@ -106,25 +106,25 @@
 
         <div class="flex-1">
             <label class="block text-[18px] mb-[10px] leading-[24px] text-[var(--color-content_5)]">{{ 'ONSET_AND_PROGRESSION_OF_THE_DISEASE' | translate }}</label>
-            <textarea [(ngModel)]="data.onsetAndProgressionOfDisease" rows="5" style="box-shadow: 0px 3px 6px #32323214;"
+            <textarea [(ngModel)]="data.onsetAndProgressionOfDisease" rows="5" 
              (ngModelChange)="onFieldChange()"
-            class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+            class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="onsetAndProgressionOfDiseaseError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
     
         <div class="flex-1">
             <label class="block text-[18px] mb-[10px] leading-[24px] text-[var(--color-content_5)]">{{ 'PREVIOUS_EXAMINATIONS_TREATMENTS' | translate }}</label>
-            <textarea [(ngModel)]="data.previousExaminationsTreatments" rows="5" style="box-shadow: 0px 3px 6px #32323214;"
+            <textarea [(ngModel)]="data.previousExaminationsTreatments" rows="5" 
              (ngModelChange)="onFieldChange()"
-            class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+            class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="previousExaminationsTreatmentsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
     
         <div class="flex-1">
             <label class="block text-[18px] mb-[10px] leading-[24px] text-[var(--color-content_5)]">{{ 'CURRENT_SYMPTOMS' | translate }}</label>
-            <textarea [(ngModel)]="data.currentSymptoms" rows="5" style="box-shadow: 0px 3px 6px #32323214;"
+            <textarea [(ngModel)]="data.currentSymptoms" rows="5" 
              (ngModelChange)="onFieldChange()"
-            class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+            class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="currentSymptomsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
     </div>
@@ -170,16 +170,16 @@
         </div>
         <div class="flex-1">
             <label class="block text-[18px] leading-[24px] mb-[10px] text-[var(--color-content_5)]">{{ 'MENTAL_STATE_AND_MEMORY' | translate }}</label>
-            <textarea [(ngModel)]="data.mentalStateAndMemory" rows="5" style="box-shadow: 0px 3px 6px #32323214;"
+            <textarea [(ngModel)]="data.mentalStateAndMemory" rows="5" 
              (ngModalChange)="onFieldChange()"
-              class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+              class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="mentalStateAndMemoryError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex-1">
             <label class="block text-[18px] leading-[24px] mb-[10px] text-[var(--color-content_5)]">{{ 'RESULT_OF_FUNCTIONAL_CAPACITY_ASSESSMENT' | translate }}</label>
-            <textarea [(ngModel)]="data.resultOfFunctionalCapacityAssessment" rows="5" style="box-shadow: 0px 3px 6px #32323214;"
+            <textarea [(ngModel)]="data.resultOfFunctionalCapacityAssessment" rows="5" 
              (ngModalChange)="onFieldChange()"
-              class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+              class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="resultOfFunctionalCapacityAssessmentError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>   
     </div>
@@ -193,50 +193,50 @@
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'DESCRIBE_THE_ABILITY_TO_MANAGE_THE_FOLLOWING_ACTIVITIES' | translate }}:</label>
         <div class="flex flex-col gap-[10px]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'MOVING_INDOORS_OR_OUTDOORS' | translate }}</label>
-            <textarea [(ngModel)]="data.movingAroundIndoors" rows="5" style="box-shadow: 0px 3px 6px #32323214;" (ngModalChange)="onFieldChange()"
-            class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+            <textarea [(ngModel)]="data.movingAroundIndoors" rows="5"  (ngModalChange)="onFieldChange()"
+            class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="movingAroundIndoorsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col gap-[10px]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'DRESSING' | translate }}</label>
-            <textarea [(ngModel)]="data.dressing" rows="5" style="box-shadow: 0px 3px 6px #32323214;" (ngModalChange)="onFieldChange()"
-            class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+            <textarea [(ngModel)]="data.dressing" rows="5"  (ngModalChange)="onFieldChange()"
+            class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="dressingError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col gap-[10px]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PERSONAL_HYGIENE_WASHING' | translate }}</label>
-            <textarea [(ngModel)]="data.personalHygieneWashing" rows="5" style="box-shadow: 0px 3px 6px #32323214;" (ngModalChange)="onFieldChange()"
-            class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+            <textarea [(ngModel)]="data.personalHygieneWashing" rows="5"  (ngModalChange)="onFieldChange()"
+            class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="personalHygieneWashingError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col gap-[10px]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'EATING' | translate }}, {{ 'COOKING' | translate }}</label>
-            <textarea [(ngModel)]="data.eatingCooking" rows="5" style="box-shadow: 0px 3px 6px #32323214;" (ngModalChange)="onFieldChange()"
-            class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+            <textarea [(ngModel)]="data.eatingCooking" rows="5"  (ngModalChange)="onFieldChange()"
+            class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="eatingCookingError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col gap-[10px]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'INTERACTION_WITH_OTHER_PEOPLE_SPEAKING' | translate }}</label>
-            <textarea [(ngModel)]="data.intrectingWithOtherPeople" rows="5" style="box-shadow: 0px 3px 6px #32323214;" (ngModalChange)="onFieldChange()"
-            class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+            <textarea [(ngModel)]="data.intrectingWithOtherPeople" rows="5"  (ngModalChange)="onFieldChange()"
+            class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="intrectingWithOtherPeopleError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col gap-[10px]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'MANAGING_PERSONAL_AFFAIRS_MEMORY_VISION_HEARING'| translate }}</label>
-            <textarea [(ngModel)]="data.managingPersonalAffairsMemoryVisionHearing" rows="5" style="box-shadow: 0px 3px 6px #32323214;" (ngModalChange)="onFieldChange()"
-            class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+            <textarea [(ngModel)]="data.managingPersonalAffairsMemoryVisionHearing" rows="5"  (ngModalChange)="onFieldChange()"
+            class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="managingPersonalAffairsMemoryVisionHearingError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col gap-[10px]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'TAKING_MEDICATIONS_NURSING_CARE_OXYGEN' | translate }}</label>
-            <textarea [(ngModel)]="data.takingMedications" rows="5" style="box-shadow: 0px 3px 6px #32323214;" (ngModalChange)="onFieldChange()"
-            class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+            <textarea [(ngModel)]="data.takingMedications" rows="5"  (ngModalChange)="onFieldChange()"
+            class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="takingMedicationsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col gap-[10px]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'CLEANING_LAUNDRY_ERRANDS_OUTSIDE_THE_HOME' | translate }}</label>
-            <textarea [(ngModel)]="data.cleaningLaundryErrandsOutsideTheHome" rows="5" style="box-shadow: 0px 3px 6px #32323214;" (ngModalChange)="onFieldChange()"
-            class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+            <textarea [(ngModel)]="data.cleaningLaundryErrandsOutsideTheHome" rows="5"  (ngModalChange)="onFieldChange()"
+            class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="cleaningLaundryErrandsOutsideTheHomeError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
     </div>
@@ -267,8 +267,8 @@
                 <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'OTHER_SPECIFY' | translate }}</label>
             </div>
             <div>
-                <textarea [(ngModel)]="data.needAssistiveDevicesDesc" rows="5" style="box-shadow: 0px 3px 6px #32323214;" (ngModalChange)="onFieldChange()"
-                    class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+                <textarea [(ngModel)]="data.needAssistiveDevicesDesc" rows="5"  (ngModalChange)="onFieldChange()"
+                    class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
                 <div *ngIf="needAssistiveDevicesDescError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
             
@@ -296,14 +296,14 @@
         </div>
         <div class="flex flex-col gap-[10px]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]"> - {{ 'CARE_AND_EXAMINATIONS_PERFORMED' | translate }}</label>
-            <textarea [(ngModel)]="data.careAndExaminationsPerformed" rows="5" style="box-shadow: 0px 3px 6px #32323214;" (ngModalchange)="onFieldChange()"
-            class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+            <textarea [(ngModel)]="data.careAndExaminationsPerformed" rows="5"  (ngModalchange)="onFieldChange()"
+            class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="careAndExaminationsPerformedError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div> 
         <div class="flex flex-col gap-[10px]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'MEDICATIONS_IN_USE' | translate }}</label>
-            <textarea [(ngModel)]="data.medicationsInUse" rows="5" style="box-shadow: 0px 3px 6px #32323214;" (ngModalChange)="onFieldChange()"
-            class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+            <textarea [(ngModel)]="data.medicationsInUse" rows="5"  (ngModalChange)="onFieldChange()"
+            class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="medicationsInUseError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>   
     </div>
@@ -399,8 +399,8 @@
                 </div>
             </div>
             <div>
-                <textarea [(ngModel)]="data.doesTheCareAndRehabilitationDesc" rows="5" style="box-shadow: 0px 3px 6px #32323214;" [disabled]="data.doesTheCareAndRehabilitation === 'no'"
-                class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+                <textarea [(ngModel)]="data.doesTheCareAndRehabilitationDesc" rows="5"  [disabled]="data.doesTheCareAndRehabilitation === 'no'"
+                class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
                 <div *ngIf="doesTheCareAndRehabilitationDescError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
         </div>
@@ -443,8 +443,8 @@
     <div class="flex flex-col border-b-[1px] border-[var(--color-content_72)] gap-4 pb-6">
         <label class="block text-[18px] leading-[24px] font-semibold text-[var(--color-content_5)]">10 {{ 'ADDITIONAL_INFORMATION' | translate }}</label>
         <div>
-            <textarea [(ngModel)]="data.additionalInformation" rows="5" style="box-shadow: 0px 3px 6px #32323214;" (ngModalChange)="onFieldChange()"
-                class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+            <textarea [(ngModel)]="data.additionalInformation" rows="5"  (ngModalChange)="onFieldChange()"
+                class="box-shadow w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
             <div *ngIf="additionalInformationError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
     </div>
@@ -504,12 +504,12 @@
 
     <div class="flex flex-row gap-x-4 items-center justify-end  mb-5">
         <div (click)="onSaveClick()">
-            <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px var(--color-content_5)1A;">
+            <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[6px] btn-shadow " >
                 <div class="!text-[16px] leading-[21px] text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
             </div>
         </div>
         <div>
-            <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px var(--color-content_5)1A;"
+            <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[6px] btn-shadow " 
                 (click)="onCloseSidebar()">
                 <div class="!text-[16px] leading-[21px] text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
             </div>

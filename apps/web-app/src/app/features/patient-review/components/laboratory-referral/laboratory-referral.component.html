@@ -60,8 +60,7 @@
       [(ngModel)]="data.additionalInformation" 
       placeholder="{{ 'ADDITIONAL_INFORMATION' | translate }}..." 
       rows="5"
-      style="box-shadow: 0px 3px 6px #32323214;"
-       class="w-full border border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" 
+       class=" box-shadow w-full border border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" 
       (ngModelChange)="onFieldChange()"></textarea>
     </div>
   </div>
@@ -119,17 +118,17 @@
 
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2 items-center justify-end' : 'grid grid-cols-1 gap-2 items-center justify-end'">
       <div (click)="onSaveClick()">
-        <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px var(--color-content_5)1A;">
+        <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[6px]">
           <div class="!text-[16px] leading-[21px] text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
         </div>
       </div>
       <div>
-          <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px var(--color-content_5)1A;">
+          <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[6px]">
               <div class="!text-[16px] leading-[21px] text-[var(--color-content_73)] flex text-center items-center">{{ 'EXPORT_VISIT_NOTE' | translate }}</div>
           </div>
       </div>
       <div>
-          <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px var(--color-content_5)1A;"
+          <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[6px]"
               (click)="onCloseSidebar()">
               <div class="!text-[16px] leading-[21px] text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
           </div>

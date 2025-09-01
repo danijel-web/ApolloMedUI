@@ -7,7 +7,7 @@
                     <mat-icon class="!text-[var(--color-content_7)] cursor-pointer">{{ expanded ? 'expand_less' : 'expand_more' }}</mat-icon>
                     <div class="text-[var(--color-content_7)] text-[18px] flex flex-row gap-2">{{ 'PATIENT_NAME' | translate }}: <p class="font-semibold">{{ data.patientName }}</p></div>
                 </div>
-                <button class="text-[var(--color-content_73)] text-[16px] bg-[var(--color-content_74)] rounded-[6px] px-4 py-2 cursor-pointer" (click)="onButtonClick()" style="box-shadow: 0px 1px 2px #46464614;">{{ 'ACTIVATE_TO_MEDICATION_LIST' | translate }}</button>
+                <button class="text-[var(--color-content_73)] text-[16px] bg-[var(--color-content_74)] rounded-[6px] px-4 py-2 cursor-pointer btn-shadow" (click)="onButtonClick()" >{{ 'ACTIVATE_TO_MEDICATION_LIST' | translate }}</button>
             </div>
             <div *ngIf="expanded" class="flex flex-1 flex-col gap-2">
                 <div class="text-[var(--color-content_7)] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'MEDICINE' | translate }}: <p class="font-semibold">{{ data.drug }}</p></div>
