@@ -36,6 +36,7 @@ export class MedicationListComponent implements OnInit {
   @Output() testInteractions = new EventEmitter<void>();
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
+  @Input() dontShowMedicationListWidth: string;
 
   constructor(private router: Router, private route: ActivatedRoute) {}
 

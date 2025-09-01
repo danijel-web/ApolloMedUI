@@ -2,8 +2,30 @@
 @import "tailwindcss";
 /* You can add global styles to this file, and also import other style files */
 
+  .text_10 { font-size: 10px; }
+  .text_12 { font-size: 12px; }
+  .text_13 { font-size: 13px; }
+  .text_14 { font-size: 14px; }
+  .text_15 { font-size: 15px; }
+  .text_16 { font-size: 16px; }
+  .text_17 { font-size: 17px; }
+  .text_18 { font-size: 18px; }
+  .text_20 { font-size: 20px; }
+  .text_24 { font-size: 24px; }
+  .text_32 { font-size: 32px; }
+  .text_40 { font-size: 40px; }
+  .text_112 { font-size: 112px; }
 
- 
+  .leading_16 { line-height: 16px; }
+  .leading_17 { line-height: 17px; }
+  .leading_19 { line-height: 19px; }
+  .leading_20 { line-height: 20px; }
+  .leading_21 { line-height: 21px; }
+  .leading_22 { line-height: 22px; }
+  .leading_24 { line-height: 24px; }
+  .leading_27 { line-height: 27px; }
+  .leading_32 { line-height: 32px; }
+  .leading_43 { line-height: 43px; }
 
   .mb_-2 { margin-bottom: -2px; }
   .mb_0 { margin-bottom: 0px; }
@@ -188,43 +210,6 @@
   .px_180 { padding-left: 180px; padding-right: 180px; }
 
 
-  .rounded_0 { border-radius: 0px; }
-  .rounded_2 { border-radius: 2px; }
-  .rounded_5 { border-radius: 5px; }
-  .rounded_6 { border-radius: 6px; }
-  .rounded_8 { border-radius: 8px; }
-  .rounded_10 { border-radius: 10px; }
-  .rounded_12 { border-radius: 12px; }
-  .rounded_16 { border-radius: 16px; }
-  .rounded_28 { border-radius: 28px; }
-  .rounded_32 { border-radius: 32px; }
-  .rounded_full { border-radius: 100%; }
-
-  .rounded_tr_0 { border-top-right-radius: 0px; }
-  .rounded_tr_8 { border-top-right-radius: 8px; }
-  .rounded_tr_12 { border-top-right-radius: 12px; }
-  .rounded_t_12 { border-top-left-radius: 12px; border-top-right-radius: 12px; }
-
-  .rounded_tl_0 { border-top-left-radius: 0px; }
-  .rounded_tl_8 { border-top-left-radius: 8px; }
-  .rounded_tl_12 { border-top-left-radius: 12px; }
-
-  .rounded_tb_12 { border-top-left-radius: 12px; }
-
-  .rounded_l_6 { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
-  .rounded_l_8 { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
-
-  .rounded_r_6 { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
-  .rounded_r_8 { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
-
-  .rounded_b_8 { border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; }
-  .rounded_b_12 { border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
-
-  .rounded_bl_8 { border-bottom-left-radius: 8px; }
-  .rounded_bl_12 { border-bottom-left-radius: 12px; }
-
-  .rounded_br_8 { border-bottom-right-radius: 8px; }
-  .rounded_br_12 { border-bottom-right-radius: 12px; }
 
   .font_normal { font-weight: 400; }
   .font_medium { font-weight: 500; }

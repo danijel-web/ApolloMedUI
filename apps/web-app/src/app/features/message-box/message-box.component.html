@@ -16,7 +16,7 @@
   <!-- Floating Button for Mobile (screen < 1024px) -->
   <div class="xl:hidden fixed bottom-6 left-6 z-50">
     <button
-      class="w-14 h-14 z-50 bg-[var(--color-content_74)] cursor-pointer text-[var(--color-content_73)] rounded-full p-4 shadow-lg hover:bg-[var(--color-content_65)] transition-colors duration-200"
+      class="w-14 h-14 z-50 bg-[var(--color-content_74)] cursor-pointer text-[var(--color-content_73)] rounded-[var(--rounded_full)] p-4 shadow-lg hover:bg-[var(--color-content_65)] transition-colors duration-200"
       *ngIf="screenWidth < 1024 && !showUserList"
       (click)="toggleUserList()"
       aria-label="Show user list"
@@ -26,7 +26,7 @@
     </div> 
 
   <!-- Mobile User List Overlay (screen < 1024px) -->
-  <div *ngIf="screenWidth < 1024 && showUserList" class="fixed z-40 top-0 left-0 w-[300px] h-full bg-[var(--color-content_73)] overflow-y-auto p-4 border border-[var(--color-content_4)] rounded-tr-[12px] rounded-tb-[12px]">
+  <div *ngIf="screenWidth < 1024 && showUserList" class="fixed z-40 top-0 left-0 w-[300px] h-full bg-[var(--color-content_73)] overflow-y-auto p-4 border border-[var(--color-content_4)] rounded-tr-[var(--rounded_12)] rounded-tb-[var(--rounded_12)]">
     <div class="flex justify-between items-center mb-4 p-4">
       <div class="font-[24px] font-semibold text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
       <button (click)="toggleUserList()" aria-label="Close user list">
@@ -42,14 +42,14 @@
         </div>
         <div class="relative">
           <div class="text-[14px] text-[var(--color-content_1)]" [ngClass]="{ 'blur-[3px]': selectedSender !== user.name }">{{ user.message }}</div>
-          <div class="absolute right-0 top-0 bg-[var(--color-content_52)] text-[var(--color-content_73)] text-[13px] px-[6px] rounded-full">2</div>
+          <div class="absolute right-0 top-0 bg-[var(--color-content_52)] text-[var(--color-content_73)] text-[13px] px-[6px] rounded-[var(--rounded_full)]">2</div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Desktop user List Sidebar (screen >= 1024px) -->
-  <div *ngIf="!isLoading && !error && messages.length > 0 && screenWidth >= 1024" class="rounded-[12px] bg-[var(--color-content_73)] px-6 py-4 flex flex-col w-1/4 border border-[var(--color-content_4)] h-full min-h-0 lg:min-w-[300px] min-w-[200px]">
+  <div *ngIf="!isLoading && !error && messages.length > 0 && screenWidth >= 1024" class="rounded-[var(--rounded_12)] bg-[var(--color-content_73)] px-6 py-4 flex flex-col w-1/4 border border-[var(--color-content_4)] h-full min-h-0 lg:min-w-[300px] min-w-[200px]">
     <div class="font-[24px] font-semibold text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
     <app-input class="mt-4" [(value)]="searchTerm" placeholder="{{ 'SEARCH_FOR_A_PATIENT_OR_DOCTOR_CONVERSATION' | translate }}" suffixIcon="search"></app-input>
     <div *ngFor="let user of userList">
@@ -60,7 +60,7 @@
         </div>
         <div class="relative">
           <div class="text-[14px] text-[var(--color-content_1)]" [ngClass]="{ 'blur-[3px]': selectedSender !== user.name }">{{ user.message }}</div>
-          <div class="absolute right-0 top-0 bg-[var(--color-content_52)] text-[var(--color-content_73)] text-[13px] px-[6px] rounded-full">2</div>
+          <div class="absolute right-0 top-0 bg-[var(--color-content_52)] text-[var(--color-content_73)] text-[13px] px-[6px] rounded-[var(--rounded_full)]">2</div>
         </div>
       </div>
     </div>
@@ -68,7 +68,7 @@
 
   <!-- Chat Component for Mobile (centered, full width) -->
   <div *ngIf="screenWidth < 1024" class="flex justify-center items-center h-full p-6 w-full">
-    <div class="rounded-[12px] bg-[var(--color-content_73)] w-full border border-[var(--color-content_4)] flex flex-col justify-between p-6 h-full min-h-0 relative">
+    <div class="rounded-[var(--rounded_12)] bg-[var(--color-content_73)] w-full border border-[var(--color-content_4)] flex flex-col justify-between p-6 h-full min-h-0 relative">
       <ng-container *ngIf="selectedSender; else noSelection">
         <ng-container *ngTemplateOutlet="chatContent"></ng-container>
       </ng-container>
@@ -80,7 +80,7 @@
   </div>
 
   <!-- Chat Component for Desktop (original) -->
-  <div *ngIf="screenWidth >= 1024" class="rounded-[12px] bg-[var(--color-content_73)] w-3/4 border border-[var(--color-content_4)] flex flex-col justify-between p-6 h-full min-h-0 relative">
+  <div *ngIf="screenWidth >= 1024" class="rounded-[var(--rounded_12)] bg-[var(--color-content_73)] w-3/4 border border-[var(--color-content_4)] flex flex-col justify-between p-6 h-full min-h-0 relative">
     <ng-container *ngIf="selectedSender; else noSelection">
       <ng-container *ngTemplateOutlet="chatContent"></ng-container>
     </ng-container>
@@ -94,12 +94,12 @@
     <div class="flex flex-row items-center justify-between border-b border-[var(--color-content_4)] pb-6">
       <div class="flex flex-col gap-[2px]">
         <div class="font-semibold text-[18px] text-[var(--color-content_76)] cursor-pointer">{{ selectedSender }} - 25 - {{ 'YEAR_OLD' | translate }}</div>
-        <div *ngIf="currentUrl === 'patient'" class="text-[11px] font-semibold text-[var(--color-content_9)] py-[2px] px-[6px] bg-[var(--color-content_75)] rounded-full w-fit">{{ 'PATIENT_BIG' | translate }}</div>
+        <div *ngIf="currentUrl === 'patient'" class="text-[11px] font-semibold text-[var(--color-content_9)] py-[2px] px-[6px] bg-[var(--color-content_75)] rounded-[var(--rounded_10)] w-fit">{{ 'PATIENT_BIG' | translate }}</div>
       </div>
       <div class="relative flex flex-row items-center gap-4 w-1/3">
         <app-input class="w-full" [(value)]="searchMessage" placeholder="{{ 'SEARCH' | translate }}..." suffixIcon="search"></app-input>
         <mat-icon class="!text-[var(--color-content_9)] cursor-pointer" (click)="toggleOptionsMenu()">more_vert</mat-icon>
-        <div *ngIf="showOptionsMenu" class="absolute right-6 top-0 bg-[var(--color-content_73)] border border-[var(--color-content_4)] rounded-[10px] z-10 flex flex-col gap-4 p-4">
+        <div *ngIf="showOptionsMenu" class="absolute right-6 top-0 bg-[var(--color-content_73)] border border-[var(--color-content_4)] rounded-[var(--rounded_10)] z-10 flex flex-col gap-4 p-4">
           <div class="flex flex-row items-center gap-2">
             <input type="checkbox" [(ngModel)]="isDumbfound">
             <div class="text-[16px] text-[var(--color-content_1)]">{{ 'DUMBFOUND' | translate }}</div>
@@ -125,20 +125,20 @@
         <div class="flex flex-row items-center justify-between" *ngIf="msg.sender === selectedSender">
           <div class="flex flex-col gap-[6px] w-2/3">
             <div class="text-[13px] text-[var(--color-content_2)]"> {{ msg.sender }} &#8226; {{ msg.createdAt | date:'shortTime' }} &#8226; {{ 'SENT_VIA' | translate }} {{ msg.equipment }}</div>
-            <div class="p-4 text-[16px] text-[var(--color-content_1)] rounded-tl-[0] rounded-tr-[12px] rounded-bl-[12px] rounded-br-[12px] bg-[var(--color-content_35)]">{{ msg.content }}</div>
+            <div class="p-4 text-[16px] text-[var(--color-content_1)] rounded-tl-[var(--rounded_0)] rounded-tr-[var(--rounded_12)] rounded-bl-[var(--rounded_12)] rounded-br-[var(--rounded_12)] bg-[var(--color-content_35)]">{{ msg.content }}</div>
           </div>
           <div class="w-1/3"> </div>
         </div>
         <div class="flex flex-row items-center justify-between" *ngIf="msg.sender !== selectedSender">
           <div class="w-1/3"> </div>
           <div class="flex flex-col gap-[6px] w-2/3">
-            <div class="p-4 text-[16px] text-[var(--color-content_73)] rounded-tl-[12px] rounded-tr-[0] rounded-bl-[12px] rounded-br-[12px] bg-[var(--color-content_74)] text-end">{{ msg.content }}</div>
+            <div class="p-4 text-[16px] text-[var(--color-content_73)] rounded-tl-[var(--rounded_12)] rounded-tr-[var(--rounded_0)] rounded-bl-[var(--rounded_12)] rounded-br-[var(--rounded_12)] bg-[var(--color-content_74)] text-end">{{ msg.content }}</div>
             <div class="text-[13px] text-[var(--color-content_2)]">{{ 'YOU' | translate }} &#8226; {{ msg.createdAt | date:'shortTime' }}</div>
           </div>
         </div>
       </ng-container>
     </div>
-    <div class="flex flex-col gap-2 p-4 border border-[var(--color-content_4)] rounded-[10px] bg-[var(--color-content_53)]">
+    <div class="flex flex-col gap-2 p-4 border border-[var(--color-content_4)] rounded-[var(--rounded_10)] bg-[var(--color-content_53)]">
       <app-input [(value)]="enteredMessage" placeholder="{{ 'WRITE_MESSAGE' | translate }}..."></app-input>
       <div class="flex" [ngClass]="screenWidth < 770 ? 'flex-col gap-2' : 'flex-row gap-0 items-center justify-between'">
         <div class="flex flex-row items-center" [ngClass]="screenWidth < 770 ? 'justify-evenly' : 'gap-[10px]'">
@@ -156,9 +156,9 @@
                 'flex-row justify-evenly w-full': screenWidth >= 550 && screenWidth < 770,
                 'flex-row gap-[10px]': screenWidth >= 770
               }">
-            <div class="bg-[var(--color-content_54)] text-[var(--color-content_10)] px-3 py-1 rounded-[6px] text-[14px] cursor-pointer" [ngClass]="screenWidth < 550 ? 'w-full text-center' : ''">{{ 'SEND_EMAIL' | translate }}</div>
-            <div class="bg-[var(--color-content_74)] text-[var(--color-content_10)] px-3 py-1 rounded-[6px] text-[14px] cursor-pointer" (click)="sendTextMessage()" [ngClass]="screenWidth < 550 ? 'w-full text-center' : ''">{{ 'SEND_TEXT_MESSAGE' | translate }}</div>
-            <div class="bg-[var(--color-content_52)] text-[var(--color-content_10)] px-4 py-1 rounded-[6px] text-[14px] cursor-pointer" [ngClass]="screenWidth < 550 ? 'w-full text-center' : ''">{{ 'SEND' | translate }}</div>
+            <div class="bg-[var(--color-content_54)] text-[var(--color-content_10)] px-3 py-1 rounded-[var(--rounded_6)] text-[14px] cursor-pointer" [ngClass]="screenWidth < 550 ? 'w-full text-center' : ''">{{ 'SEND_EMAIL' | translate }}</div>
+            <div class="bg-[var(--color-content_74)] text-[var(--color-content_10)] px-3 py-1 rounded-[var(--rounded_6)] text-[14px] cursor-pointer" (click)="sendTextMessage()" [ngClass]="screenWidth < 550 ? 'w-full text-center' : ''">{{ 'SEND_TEXT_MESSAGE' | translate }}</div>
+            <div class="bg-[var(--color-content_52)] text-[var(--color-content_10)] px-4 py-1 rounded-[var(--rounded_6)] text-[14px] cursor-pointer" [ngClass]="screenWidth < 550 ? 'w-full text-center' : ''">{{ 'SEND' | translate }}</div>
           </div>
       </div>
     </div>

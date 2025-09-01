@@ -1,5 +1,5 @@
 <form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="md:mx-10 mx-5">
-  <div class="max-w-2xl mx-auto px-8 py-6 bg-[var(--color-content_73)] rounded-xl shadow-md my-6 flex flex-col gap-y-6">
+  <div class="max-w-2xl mx-auto px-8 py-6 bg-[var(--color-content_73)] [var(--rounded_16)] shadow-md my-6 flex flex-col gap-y-6">
     <!-- Header -->
     <div
       class="flex justify-between items-end font-semibold text-[14px] leading-[19px] text-[var(--color-content_11)] pb-2 border-b-[1px] border-[var(--color-content_39)]">
@@ -98,7 +98,7 @@
       <label class="block text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'ADDITIONAL_NOTES' | translate }}:</label>
       <div class="relative">
         <textarea matInput rows="3"
-          class="form-shadow w-full pl-2 py-2 pr-6 rounded-sm  placeholder-[var(--color-content_2)] border border-[var(--color-content_39)]  focus:border-gray-400 focus:ring-2 focus:ring-gray-100 bg-[var(--color-content_73)] text-[var(--color-content_5)] outline-none transition text-[15px]"
+          class="form-shadow w-full pl-2 py-2 pr-6 rounded-[var(--rounded_4)]  placeholder-[var(--color-content_2)] border border-[var(--color-content_39)]  focus:border-gray-400 focus:ring-2 focus:ring-gray-100 bg-[var(--color-content_73)] text-[var(--color-content_5)] outline-none transition text-[15px]"
           [(ngModel)]="noteValue" [ngModelOptions]="{standalone: true}"
           [readonly]="isNoteDisabled" [disabled]="isNoteDisabled">
         </textarea>
@@ -109,12 +109,12 @@
 
     <div class="flex justify-end gap-3">
       <button mat-raised-button color="primary" type="button"
-        class="!bg-[var(--color-content_74)] !rounded-md !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_65)]"
+        class="!bg-[var(--color-content_74)] !rounded-[var(--rounded_6)] !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_65)]"
         (click)="submitForm()">
         <p class="py-1">{{ (selectedAppointment && selectedAppointment !== 'Create new' ? 'CONTINUE' : 'CREATE_EVENT') | translate }}</p>
       </button>
       <button mat-raised-button type="button" (click)="closeForm()"
-        class="!bg-[var(--color-content_75)] !rounded-md !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_62)]">
+        class="!bg-[var(--color-content_75)] !rounded-[var(--rounded_6)] !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_62)]">
         <p class="py-1">{{ 'CLOSE' | translate }}</p>
       </button>
     </div>

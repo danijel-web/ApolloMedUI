@@ -1,6 +1,6 @@
 <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm z-100">
-    <div class="bg-[var(--color-content_73)] rounded-[12px] relative flex flex-col w-[330px] sm:w-[500px] md:w-[700px] xl:w-[1210px] max-w-full max-h-[90vh] h-[700px] xl:h-[894px] p-0">
-        <div class="flex-shrink-0 px-6 pt-6 pb-4 rounded-t-[12px] bg-[var(--color-content_73)] z-10 sticky top-0 cursor-pointer">
+    <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] relative flex flex-col w-[330px] sm:w-[500px] md:w-[700px] xl:w-[1210px] max-w-full max-h-[90vh] h-[700px] xl:h-[894px] p-0">
+        <div class="flex-shrink-0 px-6 pt-6 pb-4 rounded-t-[var(--rounded_12)] bg-[var(--color-content_73)] z-10 sticky top-0 cursor-pointer">
           <button (click)="cancelCloseEvent()" class="absolute top-2 right-2 text-gray-400 hover:text-gray-600">
             <mat-icon>close</mat-icon>
           </button>
@@ -15,9 +15,9 @@
             <!-- visit note -->
             <div class="mt-12 pb-10 flex flex-col gap-6 border-b border-[var(--color-content_90)]">
               <div class="text-[24px] leading-[32px] font-semibold text-[var(--color-content_76)]">{{ 'VISIT_NOTE' | translate }}</div>
-              <div class="border border-[var(--color-content_44)] rounded-[12px] flex flex-col gap-6">
+              <div class="border border-[var(--color-content_44)] rounded-[var(--rounded_12)] flex flex-col gap-6">
                 <div class="flex flex-col">
-                  <div class="text-[20px] leading-[27px] text-[var(--color-content_76)] pt-[11px] pb-[10px] pl-[24px] rounded-t-[12px] bg-[var(--color-content_35)]">{{ 'VISIT_SUMMARY' | translate }}</div>
+                  <div class="text-[20px] leading-[27px] text-[var(--color-content_76)] pt-[11px] pb-[10px] pl-[24px] rounded-t-[var(--rounded_12)] bg-[var(--color-content_35)]">{{ 'VISIT_SUMMARY' | translate }}</div>
                   <div class="text-[18px] leading-[24px] text-[var(--color-content_5)] px-6 pt-3 pb-16">{{ createVisitNoteData?.reasonForVisit }}</div>
                 </div>
                 <div class="flex flex-col">
@@ -40,12 +40,12 @@
            <!-- hospital referral --> 
             <div class="mt-12 pb-8 flex flex-col gap-6 border-b border-[var(--color-content_90)]">
                 <div class="text-[24px] leading-[32px] font-semibold text-[var(--color-content_76)]">{{ 'HOSPITAL_REFERRAL' | translate }}</div>
-                <div class="border border-[var(--color-content_90)] rounded-[12px] flex flex-col">
+                <div class="border border-[var(--color-content_90)] rounded-[var(--rounded_12)] flex flex-col">
 
                     <div class="flex flex-col">
-                        <div class="text-[20px] leading-[27px] text-[var(--color-content_76)] pt-[11px] pb-[10px] pl-[24px] rounded-t-[12px] bg-[var(--color-content_35)]">{{ 'PATIENT_INFORMATION' | translate }}</div>
+                        <div class="text-[20px] leading-[27px] text-[var(--color-content_76)] pt-[11px] pb-[10px] pl-[24px] rounded-t-[var(--rounded_12)] bg-[var(--color-content_35)]">{{ 'PATIENT_INFORMATION' | translate }}</div>
                         
-                        <table class="min-w-full divide-y divide-[var(--color-content_39)] !rounded-[12px] hidden lg:table">
+                        <table class="min-w-full divide-y divide-[var(--color-content_39)] !rounded-[var(--rounded_12)] hidden lg:table">
                             <tbody>
                                 <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
                                     <td class="modal-td py-3 px-6 border-r-[1px] border-[var(--color-content_39)] align-top">
@@ -86,7 +86,7 @@
                     <div class="flex flex-col">
                         <div class="text-[20px] leading-[27px] text-[var(--color-content_76)] pt-[11px] pb-[10px] pl-[24px] bg-[var(--color-content_35)]">{{ 'TREATMENT_INFORMATION' | translate }}</div>
                         
-                        <table class="min-w-full divide-y divide-[var(--color-content_39)] !rounded-[12px] hidden lg:table">
+                        <table class="min-w-full divide-y divide-[var(--color-content_39)] !rounded-[var(--rounded_12)] hidden lg:table">
                             <tbody>
                                 <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
                                     <td class="modal-td py-3 px-6 border-r-[1px] border-[var(--color-content_39)] align-top">
@@ -135,7 +135,7 @@
                     <div class="flex flex-col">
                         <div class="text-[20px] leading-[27px] text-[var(--color-content_76)] pt-[11px] pb-[10px] pl-[24px] bg-[var(--color-content_35)]">{{ 'MEDICATION_QUANTITY_AND_ADDITIONAL_INFORMATION' | translate }}</div>
                         
-                        <table class="min-w-full divide-y divide-[var(--color-content_39)] !rounded-[12px] hidden lg:table">
+                        <table class="min-w-full divide-y divide-[var(--color-content_39)] !rounded-[var(--rounded_12)] hidden lg:table">
                             <tbody>
                                 <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
                                     <td class="modal-td flex-1 py-3 px-6 border-r-[1px] border-[var(--color-content_39)] align-top">
@@ -188,7 +188,7 @@
                     <div class="flex flex-col">
                         <div class="text-[20px] leading-[27px] text-[var(--color-content_76)] pt-[11px] pb-[10px] pl-[24px] bg-[var(--color-content_35)]">{{ 'OTHER_NOTES' | translate }}</div>
                         
-                        <table class="min-w-full divide-y divide-[var(--color-content_39)] !rounded-[12px] hidden lg:table">
+                        <table class="min-w-full divide-y divide-[var(--color-content_39)] !rounded-[var(--rounded_12)] hidden lg:table">
                             <tbody>
                                 <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
                                     <td class=" py-3 px-6 text-[var(--color-content_5)] align-top flex flex-col gap-[6px]">
@@ -227,7 +227,7 @@
                         </table>
                        
                         <div class="flex flex-col gap-4 lg:hidden">
-                            <div class="bg-[var(--color-content_73)] rounded-b-lg shadow border border-[var(--color-content_39)] p-4">
+                            <div class="bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-4">
                                 <div class="flex flex-wrap gap-2 text-[15px] text-[var(--color-content_5)] mb-2 w-full flex-col gap-2">
                                     <!-- <span><b>{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</b> {{ data.restrictionsAndScecialMarkings }}</span> -->
                                     <span><b>{{ 'MESSAGE_TO_PHARMACY' | translate }}:</b> {{ createPrescriptionData?.messageToPharmacy }}</span>
@@ -241,19 +241,19 @@
             <!-- buttons -->
             <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2 items-center justify-end mt-8">
                 <div>
-                  <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[6px] btn-shadow"
+                  <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[var(--rounded_6)] btn-shadow"
                     (click)="confirmCloseEvent()">
                     <div class="!text-[16px] leading-[21px] text-[var(--color-content_73)] flex text-center items-center">{{ 'CLOSE_VISIT' | translate }}</div>
                   </div>
                 </div>
                 <div>
-                    <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_12)] transition py-[12px] rounded-[6px] btn-shadow"
+                    <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_12)] transition py-[12px] rounded-[var(--rounded_6)] btn-shadow"
                     (click)="saveAsDraft()">
                         <div class="!text-[16px] leading-[21px] text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE_AS_DRAFT' | translate }}</div>
                     </div>
                 </div>
                 <div>
-                    <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[6px] btn-shadow"
+                    <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[var(--rounded_6)] btn-shadow"
                         (click)="cancelCloseEvent()">
                         <div class="!text-[16px] leading-[21px] text-[var(--color-content_9)] flex text-center items-center">{{ 'CANCEL' | translate }}</div> 
                     </div>

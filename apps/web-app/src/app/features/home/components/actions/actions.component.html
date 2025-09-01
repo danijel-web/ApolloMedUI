@@ -1,8 +1,8 @@
-<div class="lg:grid xl:grid-cols-4 lg:grid-cols-3 sm:flex sm:flex-row grid grid-cols-4 gap-4 border border-[var(--color-content_38)] rounded-[12px] p-4 bg-[var(--color-content_73)]">
+<div class="lg:grid xl:grid-cols-4 lg:grid-cols-3 sm:flex sm:flex-row grid grid-cols-4 gap-4 border border-[var(--color-content_38)] rounded-[var(--rounded_12)] p-4 bg-[var(--color-content_73)]">
   <ng-container *ngFor="let action of actions">
     <ng-container *ngIf="action.isActive">
       <div class="flex flex-col items-center gap-[10px]">
-        <div class="bg-[var(--color-content_40)] p-4 rounded-[12px] w-16 h-16 cursor-pointer"
+        <div class="bg-[var(--color-content_40)] p-4 rounded-[var(--rounded_12)] w-16 h-16 cursor-pointer"
           (click)="navigateTo(action.destination)">
           <mat-icon class="!text-[32px] !text-gray-800 text-[var(--color-content_68)] !w-8 !h-8">{{ action.icon }}</mat-icon>
         </div>
@@ -12,7 +12,7 @@
   </ng-container>
   <!-- <div *ngIf="actions.length > 0" >Add shortcuts</div> -->
   <div class="flex flex-col items-center gap-y-1">
-    <div class="bg-[var(--color-content_40)] p-4 rounded-[12px] w-16 h-16 cursor-pointer" (click)="navigateTo('shortcuts')">
+    <div class="bg-[var(--color-content_40)] p-4 rounded-[var(--rounded_12)] w-16 h-16 cursor-pointer" (click)="navigateTo('shortcuts')">
       <mat-icon class="!text-[32px] !text-gray-800 text-[var(--color-content_68)] !w-8 !h-8">add</mat-icon>
     </div>
     <!-- <span class="text-xs mt-1 h-4"></span> -->

@@ -1,5 +1,5 @@
 <div class="h-[calc(100vh-340px)] p-6" (click)="close.emit()">
-    <div class="bg-[var(--color-content_73)] h-full rounded-xl shadow-xl border border-[var(--color-content_16)] flex flex-col" (click)="$event.stopPropagation()">
+    <div class="bg-[var(--color-content_73)] h-full rounded-[var(--rounded_16)] shadow-xl border border-[var(--color-content_16)] flex flex-col" (click)="$event.stopPropagation()">
 
         <!-- Header -->
         <div class="flex items-center justify-between p-3 border-b border-[var(--color-content_4)]">
@@ -7,7 +7,7 @@
                 <mat-icon (click)="close.emit()" class="cursor-pointer">chevron_left</mat-icon>
                 <span class="mr-4 text-[20px] leading-[27px] text-[var(--color-content_76)]">Notes</span>
                 <app-input class="!h-[35px]" *ngIf="assignPatient" [(value)]="assignedPatientName" placeholder="{{ 'SEARCH_BY_PATIENT_NAME_OR_ID' | translate }}..."></app-input>
-                <div class="flex flex-row gap-1 px-3 pt-[7px] pb-2 text-[var(--color-content_3)] bg-[var(--color-content_48)] rounded-[8px] cursor-pointer w-fit" (click)="assignPatient = !assignPatient">
+                <div class="flex flex-row gap-1 px-3 pt-[7px] pb-2 text-[var(--color-content_3)] bg-[var(--color-content_48)] rounded-[var(--rounded_8)] cursor-pointer w-fit" (click)="assignPatient = !assignPatient">
                     <mat-icon class="!w-[16px] !h-[16px] !text-[16px] text-[var(--color-content_76)] mt-[2px]">person_edit</mat-icon>
                     <div class="text-[15px] font-semibold leading-[20px] ml-1">{{ 'ASSIGN_TO_PATIENT' | translate }}</div>
                 </div>
@@ -26,7 +26,7 @@
             <p class="text-[24px] leading-[32px] font-semibold text-[var(--color-content_4)] mb-2">{{ 'NEW_NOTE' | translate }}</p>
             <textarea 
             [rows]="rows" 
-            class="w-full text-[16px] leading-[21px] bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 form-shadow focus:outline-none  focus:border-gray-400 focus:ring-2 focus:ring-gray-100"
+            class="w-full text-[16px] leading-[21px] bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] p-3 resize-none placeholder-gray-400 form-shadow focus:outline-none  focus:border-gray-400 focus:ring-2 focus:ring-gray-100"
             [(ngModel)]="notesText" 
             placeholder="{{ 'WRITE_SOMETHING' | translate }}..." 
             ></textarea>

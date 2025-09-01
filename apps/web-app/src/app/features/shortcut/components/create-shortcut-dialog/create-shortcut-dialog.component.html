@@ -38,11 +38,11 @@
 
 	<div class="flex justify-end gap-2 mt-6">
 		<button mat-raised-button type="button" (click)="onCancel()"
-			class="!bg-[var(--color-content_75)] !rounded-md !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_62)]">
+			class="!bg-[var(--color-content_75)] !rounded-rounded-[var(--rounded_10)] !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_62)]">
 			<p class="py-1">Cancel</p>
 		</button>
 		<button mat-raised-button color="primary" type="button"
-			class="!bg-[var(--color-content_74)] !rounded-md !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_65)]"
+			class="!bg-[var(--color-content_74)] !rounded-rounded-[var(--rounded_10)] !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_65)]"
 			[disabled]="!isFormValid()" [ngClass]="{'opacity-50 cursor-not-allowed': !isFormValid()}" (click)="createShortcut()">
 			<p class="py-1">{{ isEditMode ? 'Save' : 'Create Shortcut' }}</p>
 		</button>

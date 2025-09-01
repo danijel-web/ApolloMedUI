@@ -1,9 +1,9 @@
 <div class="modal-overlay">
-  <div class="relative w-[300px] md:w-[628px] min-h-[200px] rounded-[12px] bg-[var(--color-content_73)] p-8 flex flex-col gap-8 max-h-[90vh]">
+  <div class="relative w-[300px] md:w-[628px] min-h-[200px] rounded-[var(--rounded_12)] bg-[var(--color-content_73)] p-8 flex flex-col gap-8 max-h-[90vh]">
     <div class="flex flex-col gap-[5px]">
       <div class="text-[24px] leading-[32px] text-[var(--color-content_76)] font-semibold">{{ 'BEFORE_CLOSING_VISIT' | translate }}</div>
       <div class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PREVIEW_BEFORE_CLOSING' | translate }}</div>
-      <button class="absolute top-0 right-0 text-gray-800 rounded-full w-10 p-2 hover:bg-gray-100 flex flex-row items-center gap-1 cursor-pointer z-160" aria-label="Close modal" (click)="onClose()">
+      <button class="absolute top-0 right-0 text-gray-800 rounded-[var(--rounded_full)] w-10 p-2 hover:bg-gray-100 flex flex-row items-center gap-1 cursor-pointer z-160" aria-label="Close modal" (click)="onClose()">
         <mat-icon class="!text-[var(--color-content_22)] !w-5 !h-5">close</mat-icon>
       </button>
     </div>
@@ -61,7 +61,7 @@
 
       <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2 items-center justify-end">
         <div>
-          <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[6px] btn-shadow " 
+          <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[var(--rounded_6)] btn-shadow " 
             (click)="onConfirm()">
             <div class="!text-[16px] leading-[21px] text-[var(--color-content_73)] flex text-center items-center">{{ 'SEND' | translate }}</div>
           </div>

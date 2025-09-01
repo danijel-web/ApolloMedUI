@@ -41,7 +41,7 @@
             <tbody>
               <tr *ngFor="let group of filteredClientGroups" class="border-t border-[var(--color-content_16)] text-sm h-18 cursor-pointer hover:bg-blue-50" (click)="selectGroup(group)">
                 <td class="px-4 py-2">
-                  <div class="w-3 h-3 rounded-full"
+                  <div class="w-3 h-3 rounded-[var(--rounded_full)]"
                     [ngClass]="group.status === 'Active' ? 'bg-[var(--color-content_56)]' : 'bg-[var(--color-content_57)]'"
                   ></div>
                 </td>
@@ -55,9 +55,9 @@
           </table>
           <!-- Card view for < xl screens -->
           <div class="flex flex-col gap-4 lg:hidden mt-4">
-            <div *ngFor="let group of filteredClientGroups" class="group bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg shadow-sm p-4 flex flex-col mb-2 relative">
+            <div *ngFor="let group of filteredClientGroups" class="group bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] shadow-sm p-4 flex flex-col mb-2 relative">
               <div class="flex items-center gap-3 mb-2">
-                <div class="w-3 h-3 rounded-full mr-2" [ngClass]="group.status === 'Active' ? 'bg-[var(--color-content_56)]' : 'bg-[var(--color-content_57)]'" ></div>
+                <div class="w-3 h-3 rounded-[var(--rounded_full)] mr-2" [ngClass]="group.status === 'Active' ? 'bg-[var(--color-content_56)]' : 'bg-[var(--color-content_57)]'" ></div>
                 <div class="font-medium text-base">{{ group.groupName }}</div>
                 <div class="ml-auto text-xs px-2 py-1 rounded" [ngClass]="group.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-[var(--color-content_16)] text-gray-500'">{{ group.status }}</div>
               </div>
@@ -68,11 +68,11 @@
               <div class="text-sm"><span class="font-semibold">{{ 'NOTES' | translate }}:</span> {{ group.notes }}</div>
               <div class="text-sm"><span class="font-semibold">{{ 'RELATED_SERVICES' | translate }}:</span> {{ group.relatedServices }}</div>
               <div class="flex justify-between gap-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-0 right-0 bottom-4 px-4">
-                <button class="cursor-pointer inline-flex flex-row items-center gap-x-1 text-[12px] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-sm" (click)="openAddGroupModal(true)">
+                <button class="cursor-pointer inline-flex flex-row items-center gap-x-1 text-[12px] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-[var(--rounded_4)]" (click)="openAddGroupModal(true)">
                   <mat-icon class="text-base !text-[12px] !w-3 !h-3">edit</mat-icon>
                   {{ 'EDIT_GROUP' | translate }}
                 </button>
-                <button class="cursor-pointer inline-flex flex-row items-center gap-x-1 text-[12px] text-[var(--color-content_12)] bg-[var(--color-content_40)] transition px-2 py-1 rounded-sm" (click)="removeSelectedGroup()">
+                <button class="cursor-pointer inline-flex flex-row items-center gap-x-1 text-[12px] text-[var(--color-content_12)] bg-[var(--color-content_40)] transition px-2 py-1 rounded-[var(--rounded_4)]" (click)="removeSelectedGroup()">
                   <mat-icon class="text-base !text-[12px] !w-3 !h-3">delete</mat-icon>
                   {{ 'REMOVE_FROM_GROUP' | translate }}
                 </button>
@@ -83,14 +83,14 @@
       </ng-template>
       
       <div
-        class="inline-flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-sm w-fit mt-3 btn-shadow"
+        class="inline-flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-[var(--rounded_4)] w-fit mt-3 btn-shadow"
         (click)="openAddGroupModal()">
         <mat-icon class="text-base !text-[12px] !w-3 !h-3">add</mat-icon>
         {{ 'ADD_A_NEW_CLIENT_GROUP' | translate }}
       </div>
       <!-- Add Client Group Modal -->
       <div *ngIf="showAddGroupModal" class="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-content_73)]/30 backdrop-blur-sm">
-        <div class="bg-[var(--color-content_73)] rounded-lg shadow-lg p-6 w-full max-w-md relative">
+        <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-6 w-full max-w-md relative">
           <button class="absolute top-2 right-2 text-gray-400 hover:text-gray-600" (click)="closeAddGroupModal()">
             <mat-icon>close</mat-icon>
           </button>
@@ -195,7 +195,7 @@
       </div>
     </div>
     <div class="hidden xl:block">
-      <div class="w-[220px] 2xl:w-[296px] border-[1px] border-[var(--color-content_16)] rounded-lg">
+      <div class="w-[220px] 2xl:w-[296px] border-[1px] border-[var(--color-content_16)] rounded-[var(--rounded_12)]">
         <ng-container *ngIf="selectedGroup; else noGroupSelected">
           <div class="mb-5 ml-4 mt-4">
             <div class="text-[var(--color-content_5)] text-[15px] mb-1">{{ 'GROUP_NAME' | translate }}</div>
@@ -222,8 +222,8 @@
             <div class="text-[var(--color-content_5)] text-[18px]">{{ selectedGroup.relatedServices }}</div>
           </div>
           <div class="border-t-[1px] border-[var(--color-content_16)] p-3 flex justify-between">
-            <div class="cursor-pointer inline-flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-sm btn-shadow" (click)="openAddGroupModal(true)">{{ 'EDIT_GROUP' | translate }}</div>
-            <div class="cursor-pointer inline-flex flex-row items-center cursor-pointer text-[12px] text-[var(--color-content_12)] bg-[var(--color-content_40)] transition px-2 py-1 rounded-sm btn-shadow" (click)="removeSelectedGroup()">{{ 'REMOVE_FROM_GROUP' | translate }}</div>
+            <div class="cursor-pointer inline-flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-[var(--rounded_4)] btn-shadow" (click)="openAddGroupModal(true)">{{ 'EDIT_GROUP' | translate }}</div>
+            <div class="cursor-pointer inline-flex flex-row items-center cursor-pointer text-[12px] text-[var(--color-content_12)] bg-[var(--color-content_40)] transition px-2 py-1 rounded-[var(--rounded_4)] btn-shadow" (click)="removeSelectedGroup()">{{ 'REMOVE_FROM_GROUP' | translate }}</div>
           </div>
         </ng-container>
         <ng-template #noGroupSelected>

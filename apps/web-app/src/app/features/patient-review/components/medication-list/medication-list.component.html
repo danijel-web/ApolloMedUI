@@ -1,6 +1,6 @@
-<div class="px-6">
+<div class="px-6" [ngStyle]="{ width: dontShowMedicationListWidth }">
   <div class="flex flex-row">
-    <div class="flex flex-row items-center cursor-pointer p-2 gap-[6px] transition bg-[var(--color-content_73)] rounded-[6px] border-[1px] border-[var(--color-content_10)] btn-shadow "
+    <div class="flex flex-row items-center cursor-pointer p-2 gap-[6px] transition bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_10)] btn-shadow "
       (click)="closeMedicationList()">
       <mat-icon class="!text-[15px] !w-[15px] !h-[15px] !text-[var(--color-content_9)]">arrow_back</mat-icon>
       <div class="!text-[15px] text-[var(--color-content_9)]">{{ 'BACK' | translate }}</div>
@@ -15,16 +15,16 @@
   </p>
 
   <p class="text-[24px] text-[var(--color-content_22)] font-semibold mt-6">{{ 'MEDICATION_LIST' | translate }}</p>
-  <div class="mt-6 bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[12px] p-6">
+  <div class="mt-6 bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] p-6">
     
     <div class="lg:flex grid grid-cols-1 md:grid-cols-2 lg:flex-row items-center justify-start gap-3 mb-6">
-      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-4 py-3 rounded-[6px] text-[15px] font-semibold cursor-pointer" (click)="showAddDrugModal = true">{{ 'NEW_MEDICINE' | translate }}</button>
-      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-4 py-3 rounded-[6px] text-[15px] font-semibold cursor-pointer"  (click)="showApplyPrescriptionCenterModal = true">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</button>
-      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-4 py-3 rounded-[6px] text-[15px] font-semibold cursor-pointer"  (click)="showRetrieveMedicationsModal = true">{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</button>
-      <button class="btn-shadow bg-[var(--color-content_43)] text-[var(--color-content_76)] px-4 py-3 rounded-[6px] text-[15px] font-semibold cursor-pointer"  (click)="onTestInteractions()">{{ 'TEST_INTERACTIONS' | translate }}</button>
+      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-4 py-3 rounded-[var(--rounded_6)] text-[15px] font-semibold cursor-pointer" (click)="showAddDrugModal = true">{{ 'NEW_MEDICINE' | translate }}</button>
+      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-4 py-3 rounded-[var(--rounded_6)] text-[15px] font-semibold cursor-pointer"  (click)="showApplyPrescriptionCenterModal = true">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</button>
+      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-4 py-3 rounded-[var(--rounded_6)] text-[15px] font-semibold cursor-pointer"  (click)="showRetrieveMedicationsModal = true">{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</button>
+      <button class="btn-shadow bg-[var(--color-content_43)] text-[var(--color-content_76)] px-4 py-3 rounded-[var(--rounded_6)] text-[15px] font-semibold cursor-pointer"  (click)="onTestInteractions()">{{ 'TEST_INTERACTIONS' | translate }}</button>
     </div>
       <!-- Add your form fields here -->
-      <div class="bg-[var(--color-content_35)] rounded-[12px] border-[1px] border-[var(--color-content_39)] p-3">
+      <div class="bg-[var(--color-content_35)] rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] p-3">
         <div class="flex flex-row items-center gap-1 mb-3">
           <mat-icon class="!text-[var(--color-content_34)] text-[15px]">present_to_all</mat-icon>
           <div class="text-[15px] text-[var(--color-content_34)]">{{ 'SORT' | translate }}</div>
@@ -185,7 +185,7 @@
           </div>
         </div>
       </div>
-      <div class="rounded-[12px] border-[1px] border-[var(--color-content_39)] p-2 xl:p-0 mt-6 overflow-x-auto">
+      <div class="rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] p-2 xl:p-0 mt-6 overflow-x-auto">
         <!-- Table for large screens -->
         <table class="min-w-full divide-y divide-[var(--color-content_39)] hidden lg:table">
           <thead>
@@ -208,7 +208,7 @@
               <!-- Color -->
               <td class="p-2 border-[1px] border-[var(--color-content_39)] text-[var(--color-content_5)]">
                 <div class="flex items-center justify-center">
-                  <span class="inline-block w-4 h-4 rounded-full" [style.background]="row.color"></span>
+                  <span class="inline-block w-4 h-4 rounded-[var(--rounded_full)]" [style.background]="row.color"></span>
                 </div>
               </td>
               <!-- Laake -->
@@ -228,16 +228,16 @@
                 <div class="flex flex-row items-center justify-between">
                   <ng-container *ngIf="hoveredRowIndex === i; else emptyButtons">
                     <div class="flex flex-row gap-2 w-full">
-                      <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 py-1 rounded-[6px] text-[13px] font-semibold btn-shadow " (click)="onEditMedicine(row, i)">{{ 'CHANGE' | translate }}</button>
-                      <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 py-1 rounded-[6px] text-[13px] font-semibold btn-shadow " >{{ 'STOP' | translate }}</button>
-                      <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-3 py-1 rounded-[6px] text-[13px] font-semibold btn-shadow " >{{ 'RECIPE' | translate }}</button>
+                      <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " (click)="onEditMedicine(row, i)">{{ 'CHANGE' | translate }}</button>
+                      <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " >{{ 'STOP' | translate }}</button>
+                      <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " >{{ 'RECIPE' | translate }}</button>
                     </div>
                   </ng-container>
                   <ng-template #emptyButtons>
                     <div class="flex flex-row gap-2 w-full" style="visibility: hidden;">
-                      <button class="px-3 py-1 rounded-[6px] text-[13px] font-semibold btn-shadow " >{{ 'CHANGE' | translate }}</button>
-                      <button class="px-3 py-1 rounded-[6px] text-[13px] font-semibold btn-shadow " >{{ 'STOP' | translate }}</button>
-                      <button class="px-3 py-1 rounded-[6px] text-[13px] font-semibold btn-shadow " >{{ 'RECIPE' | translate }}</button>
+                      <button class="px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " >{{ 'CHANGE' | translate }}</button>
+                      <button class="px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " >{{ 'STOP' | translate }}</button>
+                      <button class="px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " >{{ 'RECIPE' | translate }}</button>
                     </div>
                   </ng-template>
                 </div>
@@ -247,10 +247,10 @@
         </table>
         <!-- Card layout for small screens -->
         <div class="flex flex-col gap-4 lg:hidden">
-          <div *ngFor="let row of data.medicineTableData; let i = index" class="bg-[var(--color-content_73)] rounded-lg shadow border border-[var(--color-content_39)] p-4">
+          <div *ngFor="let row of data.medicineTableData; let i = index" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-4">
             <div class="flex items-center gap-2 mb-2">
               <input type="checkbox" [(ngModel)]="row.checked" />
-              <span class="inline-block w-4 h-4 rounded-full" [style.background]="row.color"></span>
+              <span class="inline-block w-4 h-4 rounded-[var(--rounded_full)]" [style.background]="row.color"></span>
               <span class="font-semibold text-lg">{{ row.medicine }}</span>
             </div>
             <div class="flex flex-wrap gap-2 text-[15px] text-[var(--color-content_5)] mb-2">
@@ -262,17 +262,17 @@
             <div class="gap-2 text-[18px] text-[var(--color-content_5)] w-full"><span class="font-semibold">{{ 'DOSE_LIMIT' | translate }}:</span><app-progress-bar [progress]="row.annosraja"></app-progress-bar></div>
 
             <div class="flex flex-row gap-2 mt-2">
-              <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 py-1 rounded-[6px] text-[13px] font-semibold btn-shadow "  (click)="onEditMedicine(row, i)">{{ 'CHANGE' | translate }}</button>
-              <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 py-1 rounded-[6px] text-[13px] font-semibold btn-shadow " >{{ 'STOP' | translate }}</button>
-              <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-3 py-1 rounded-[6px] text-[13px] font-semibold btn-shadow " >{{ 'RECIPE' | translate }}</button>
+              <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow "  (click)="onEditMedicine(row, i)">{{ 'CHANGE' | translate }}</button>
+              <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " >{{ 'STOP' | translate }}</button>
+              <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " >{{ 'RECIPE' | translate }}</button>
             </div>
           </div>
         </div>
       </div>
     <div class="flex flex-row items-center justify-start mt-4 gap-3">
-      <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 py-1 rounded-[6px] text-[13px] font-semibold cursor-pointer btn-shadow "  (click)="onSaveClick()">{{ 'SAVE' | translate }}</button>
-      <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 py-1 rounded-[6px] text-[13px] font-semibold cursor-pointer btn-shadow "  (click)="onTestInteractions()">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
-      <button class="bg-[var(--color-content_75)] text-[var(--color-content_73)] px-3 py-1 rounded-[6px] font-semibold flex flex-row items-center gap-1 cursor-pointer btn-shadow " >
+      <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold cursor-pointer btn-shadow "  (click)="onSaveClick()">{{ 'SAVE' | translate }}</button>
+      <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold cursor-pointer btn-shadow "  (click)="onTestInteractions()">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
+      <button class="bg-[var(--color-content_75)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] font-semibold flex flex-row items-center gap-1 cursor-pointer btn-shadow " >
         <mat-icon class="!text-[13px] !w-[13px] !h-[13px] !text-[var(--color-content_9)]">print</mat-icon>
         <p class="text-[13px] text-[var(--color-content_9)]">{{ 'PRINT' | translate }}</p>
       </button>

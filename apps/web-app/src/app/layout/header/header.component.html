@@ -2,13 +2,13 @@
 
   <div class="flex items-center gap-2">
     <a [routerLink]="['/home']" class="cursor-pointer" (click)="logoClick()">
-      <img src="/assets/logos/logo-web-dark.png" alt="ApolloMed Logo" class="hidden lg:block h-10 w-44 rounded-full" />
-      <img src="/assets/logos/logo-web-dark-sm.png" alt="ApolloMed Logo" class="block lg:hidden h-10 w-10 rounded-full" />
+      <img src="/assets/logos/logo-web-dark.png" alt="ApolloMed Logo" class="hidden lg:block h-10 w-44" />
+      <img src="/assets/logos/logo-web-dark-sm.png" alt="ApolloMed Logo" class="block lg:hidden h-10 w-10 rounded-[var(--rounded_full)]" />
     </a>
   </div>
 
   <div class="flex justify-center lg:w-[480px] md:w-[320px] sm:w-[240px] w-[160px]">
-    <!-- <div class="bg-gray-100 border border-[var(--color-content_39)] rounded-full flex items-center px-4 py-1 w-full max-w-md shadow-sm relative">
+    <!-- <div class="bg-gray-100 border border-[var(--color-content_39)] rounded-[var(--rounded_full)] flex items-center px-4 py-1 w-full max-w-md shadow-sm relative">
       <input type="text" placeholder="Hae avainsanoja..."
         class="w-full outline-none bg-transparent text-sm text-gray-700 pr-8 !placeholder-truncate" />
       <button class="p-0 h-6 w-6 absolute right-1">
@@ -20,16 +20,16 @@
 
   <div class="flex flex-row items-center sm:gap-3 gap-1">
     <!-- 🔥 Language Dropdown Button with Flag -->
-    <button mat-icon-button [matMenuTriggerFor]="languageMenu" class="w-6 h-6bg-gray-100 hover:bg-[var(--color-content_16)] rounded-full">
-      <img [src]="currentFlag" alt="Lang" class="h-6 w-6 rounded-full" />
+    <button mat-icon-button [matMenuTriggerFor]="languageMenu" class="w-6 h-6bg-gray-100 hover:bg-[var(--color-content_16)] rounded-[var(--rounded_full)]">
+      <img [src]="currentFlag" alt="Lang" class="h-6 w-6 rounded-[var(--rounded_full)]" />
     </button>
 
-    <mat-menu #languageMenu="matMenu" class="min-w-[180px] py-2 px-1 rounded-lg shadow-lg">
+    <mat-menu #languageMenu="matMenu" class="min-w-[180px] py-2 px-1 rounded-[var(--rounded_12)] shadow-lg">
       <button mat-menu-item *ngFor="let lang of languages" (click)="switchLanguage(lang.code)"
-        class="group flex items-center justify-between w-full rounded-md px-3 py-2 transition duration-150 ease-in-out hover:bg-gray-100 focus:outline-none">
+        class="group flex items-center justify-between w-full rounded-rounded-[var(--rounded_10)] px-3 py-2 transition duration-150 ease-in-out hover:bg-gray-100 focus:outline-none">
 
         <div class="flex items-center gap-3">
-          <img [src]="lang.flag" alt="{{ lang.label }}" class="h-5 w-5 rounded-full shadow-sm" />
+          <img [src]="lang.flag" alt="{{ lang.label }}" class="h-5 w-5 rounded-[var(--rounded_full)] shadow-sm" />
           <span class="text-sm font-medium text-gray-800 group-hover:text-blue-600">{{ lang.label }}</span>
         </div>
 
@@ -39,12 +39,12 @@
     </mat-menu>
 
     <!-- Notifications -->
-    <button mat-icon-button class="bg-gray-100 hover:bg-[var(--color-content_16)] rounded-full p-1">
+    <button mat-icon-button class="bg-gray-100 hover:bg-[var(--color-content_16)] rounded-[var(--rounded_full)] p-1">
       <mat-icon>notifications_none</mat-icon>
     </button>
 
     <!-- User Profile Dropdown -->
-    <button mat-icon-button class="bg-gray-100 hover:bg-[var(--color-content_16)] rounded-full p-1" [matMenuTriggerFor]="userMenu">
+    <button mat-icon-button class="bg-gray-100 hover:bg-[var(--color-content_16)] rounded-[var(--rounded_full)] p-1" [matMenuTriggerFor]="userMenu">
       <mat-icon>account_circle</mat-icon>
       <mat-icon>arrow_drop_down</mat-icon>
     </button>

@@ -68,7 +68,7 @@
   <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
     <div class="text-[20px] leading-[27px] text-[var(--color-content_5)] font-semibold">{{ 'LAB_TEST_ORDER' | translate }}</div>
     <div class="flex">
-      <div class="flex flex-row items-center justify-start shadow-sm cursor-pointer bg-[var(--color-content_12)] transition gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[10px] rounded-[6px]"
+      <div class="flex flex-row items-center justify-start shadow-sm cursor-pointer bg-[var(--color-content_12)] transition gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[10px] rounded-[var(--rounded_6)]"
           (click)="onOpenTestOrderModal()">
         <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]">add</mat-icon>
         <div class="!text-[13px] leading-[17px] text-[var(--color-content_73)] text-center">{{ 'SELECT_TESTS_FROM_LIST' | translate }}</div>
@@ -118,17 +118,17 @@
 
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2 items-center justify-end' : 'grid grid-cols-1 gap-2 items-center justify-end'">
       <div (click)="onSaveClick()">
-        <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[6px]">
+        <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[var(--rounded_6)]">
           <div class="!text-[16px] leading-[21px] text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
         </div>
       </div>
       <div>
-          <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[6px]">
+          <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_12)] transition py-[12px] rounded-[var(--rounded_6)]">
               <div class="!text-[16px] leading-[21px] text-[var(--color-content_73)] flex text-center items-center">{{ 'EXPORT_VISIT_NOTE' | translate }}</div>
           </div>
       </div>
       <div>
-          <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[6px]"
+          <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[var(--rounded_6)]"
               (click)="onCloseSidebar()">
               <div class="!text-[16px] leading-[21px] text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
           </div>

@@ -1,6 +1,6 @@
 <div class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">
-    <div class="bg-[var(--color-content_73)] rounded-[12px] relative flex flex-col w-[330px] sm:w-[500px] md:w-[700px] xl:w-[1210px] max-w-full max-h-[90vh] h-[700px] xl:h-[894px] p-0">
-      <div class="flex-shrink-0 px-6 pt-6 pb-4 rounded-t-[12px] bg-[var(--color-content_73)] z-10 sticky top-0">
+    <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] relative flex flex-col w-[330px] sm:w-[500px] md:w-[700px] xl:w-[1210px] max-w-full max-h-[90vh] h-[700px] xl:h-[894px] p-0">
+      <div class="flex-shrink-0 px-6 pt-6 pb-4 rounded-t-[[var(--rounded_12)]] bg-[var(--color-content_73)] z-10 sticky top-0">
         <button (click)="closeAddMedicineModal()" class="absolute top-2 right-2 text-gray-400 hover:text-gray-600">
           <mat-icon>close</mat-icon>
         </button>
@@ -8,7 +8,7 @@
       </div>
       <div class="flex-1 overflow-y-auto hide-scrollbar px-6 pb-6">
         <!-- Add your form fields here -->
-        <div class="bg-[var(--color-content_35)] rounded-[12px] border-[1px] border-[var(--color-content_39)] p-3">
+        <div class="bg-[var(--color-content_35)] rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] p-3">
           <div class="flex flex-row items-center gap-1 mb-3">
             <mat-icon class="!text-[var(--color-content_34)] text-[15px]">present_to_all</mat-icon>
             <div class="text-[15px] text-[var(--color-content_34)]">{{ 'SORT' | translate }}</div>
@@ -169,7 +169,7 @@
             </div>
           </div>
         </div>
-        <div class="rounded-[12px] border-[1px] border-[var(--color-content_39)] p-2 xl:p-0 mt-6 overflow-x-auto">
+        <div class="rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] p-2 xl:p-0 mt-6 overflow-x-auto">
           <!-- Table for large screens -->
           <table class="min-w-full divide-y divide-[var(--color-content_39)] hidden xl:table">
             <thead>
@@ -199,7 +199,7 @@
                 <!-- Color -->
                 <td class="p-2 border-[1px] border-[var(--color-content_39)] text-[var(--color-content_5)]">
                   <div class="flex items-center justify-center">
-                    <span class="inline-block w-4 h-4 rounded-full" [style.background]="row.color"></span>
+                    <span class="inline-block w-4 h-4 rounded-[var(--rounded_full)]" [style.background]="row.color"></span>
                   </div>
                 </td>
                 <!-- Laake -->
@@ -219,16 +219,16 @@
                   <div class="flex flex-row items-center justify-between">
                     <ng-container *ngIf="hoveredRowIndex === i; else emptyButtons">
                       <div class="flex flex-row gap-2 w-full">
-                        <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'CHANGE' | translate }}</button>
-                        <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
-                        <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
+                        <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold">{{ 'CHANGE' | translate }}</button>
+                        <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
+                        <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-3 shadow-sm py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
                       </div>
                     </ng-container>
                     <ng-template #emptyButtons>
                       <div class="flex flex-row gap-2 w-full" style="visibility: hidden;">
-                        <button class="px-3 py-1 rounded-[6px] text-[13px] font-semibold">{{ 'CHANGE' | translate }}</button>
-                        <button class="px-3 py-1 rounded-[6px] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
-                        <button class="px-3 py-1 rounded-[6px] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
+                        <button class="px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold">{{ 'CHANGE' | translate }}</button>
+                        <button class="px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
+                        <button class="px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
                       </div>
                     </ng-template>
                   </div>
@@ -238,10 +238,10 @@
           </table>
           <!-- Card layout for small screens -->
           <div class="flex flex-col gap-4 xl:hidden">
-            <div *ngFor="let row of medicineTableData; let i = index" class="bg-[var(--color-content_73)] rounded-lg shadow border border-[var(--color-content_39)] p-4">
+            <div *ngFor="let row of medicineTableData; let i = index" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-4">
               <div class="flex items-center gap-2 mb-2">
                 <input type="checkbox" [(ngModel)]="row.checked" />
-                <span class="inline-block w-4 h-4 rounded-full" [style.background]="row.color"></span>
+                <span class="inline-block w-4 h-4 rounded-[var(--rounded_full)]" [style.background]="row.color"></span>
                 <span class="font-semibold text-lg">{{ row.medicine }}</span>
               </div>
               <div class="flex flex-wrap gap-2 text-[15px] text-[var(--color-content_5)] mb-2">
@@ -255,15 +255,15 @@
                 <app-progress-bar [progress]="row.annosraja"></app-progress-bar>
               </div>
               <div class="flex flex-row gap-2 mt-2">
-                <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'CHANGE' | translate }}</button>
-                <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
-                <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
+                <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold">{{ 'CHANGE' | translate }}</button>
+                <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
+                <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-3 shadow-sm py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
               </div>
             </div>
           </div>
         </div>
         <div class="flex flex-row items-center justify-start mt-4">
-          <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
+          <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
         </div>
       </div>
     </div>

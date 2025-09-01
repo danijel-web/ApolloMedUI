@@ -1,6 +1,6 @@
 <div class="2xl:px-45 xl:px-25 lg:px-15 px-5 mt-8">
   <div
-    class="bg-[var(--color-content_49)] rounded-[12px] shadow-sm gap-8 flex flex-col items-center justify-center"
+    class="bg-[var(--color-content_49)] rounded-[var(--rounded_12)] shadow-sm gap-8 flex flex-col items-center justify-center"
     [ngClass]="iconShow ? 'py-[19px]' : 'sm:pt-10 sm:pb-8 py-2'"
   >
     <div
@@ -17,14 +17,14 @@
           (click)="topMenuClick(item)"
         >
           <div
-            class="flex flex-col items-center text-[var(--color-content_68)] cursor-pointer lg:w-[130px] w-[90px]"
+            class="flex flex-col items-center  cursor-pointer lg:w-[130px] w-[90px]"
             [class.text-gray-400]="activeMenuValue === item.value"
           >
-            <div class="relative rounded-[12px] px-3 pb-2 pt-[9px] shadow-sm" style="background: linear-gradient(to bottom, var(--color-content_40), var(--color-content_70));">
-              <mat-icon class="!text-[40px] !w-[40px] !h-[40px] rounded-[12px]">{{ item.icon }}</mat-icon>
-              <span *ngIf="item.badge" class="absolute -top-1 -right-1 bg-blue-600 text-[var(--color-content_73)] text-[10px] rounded-full px-1">{{ item.badge }}</span>
+            <div class="relative rounded-[var(--rounded_12)] px-3 pb-2 pt-[9px]" style="background: linear-gradient(to bottom, var(--color-content_40), var(--color-content_70));">
+              <mat-icon class="!text-[40px] !w-[40px] !h-[40px] rounded-[var(--rounded_12)] !text-[var(--color-content_68)]">{{ item.icon }}</mat-icon>
+              <span *ngIf="item.badge" class="absolute -top-1 -right-1 bg-blue-600 text-[var(--color-content_73)] text-[10px] rounded-[var(--rounded_full)] px-1">{{ item.badge }}</span>
             </div>
-            <span class="mt-[10px] text-[15px] text-[var(--color-content_76)] leading-[20px] text-center">{{ item.label | translate }}</span>
+            <span class="mt-[10px] text-[15px] text-[var(--color-content_76)]  text-center">{{ item.label | translate }}</span>
           </div>
         </a>
       </ng-container>

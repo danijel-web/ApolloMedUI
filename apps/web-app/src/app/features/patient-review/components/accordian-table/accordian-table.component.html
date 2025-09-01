@@ -1,4 +1,4 @@
-<table class="w-full bg-[var(--color-content_58)] border-none rounded-lg">
+<table class="w-full bg-[var(--color-content_58)] border-none rounded-[var(--rounded_12)]">
 	<thead class="">
 		<tr class="bg-[var(--color-content_58)] text-left text-[15px] text-[var(--color-content_76)] h-5">
 			<th class="">
@@ -29,8 +29,8 @@
 			<tr class="hover:bg-gray-50 cursor-pointer bg-[var(--color-content_73)]" (click)="toggleRow(i)">
 				<td>
 					<div
-						class="lg:px-3 md:px-2 px-1 py-4 border-l-[1px] border-b-[1px] border-t-[1px] border-[var(--color-content_39)] rounded-tl-lg"
-						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'rounded-bl-lg'">
+						class="lg:px-3 md:px-2 px-1 py-4 border-l-[1px] border-b-[1px] border-t-[1px] border-[var(--color-content_39)] rounded-tl-[var(--rounded_12)]"
+						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'rounded-bl-[var(--rounded_12)]'">
 						<p class="w-full pr-1 pl-3 truncate border-r-[1px] border-[var(--color-content_39)] min-h-6 text-[var(--color-content_5)] text-[18px] leading-6">{{ row.doctorName }}</p>
 					</div>
 				</td>
@@ -55,8 +55,8 @@
 					</div>
 				</td>
 				<td>
-					<div class="3xl:px-6 px-2 pb-[15px] pt-[17px] border-b-[1px] border-t-[1px] border-r-[1px] border-[var(--color-content_39)] rounded-tr-lg"
-						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'rounded-br-lg'">
+					<div class="3xl:px-6 px-2 pb-[15px] pt-[17px] border-b-[1px] border-t-[1px] border-r-[1px] border-[var(--color-content_39)] rounded-tr-[var(--rounded_12)]"
+						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'rounded-br-[var(--rounded_12)]'">
 						<div class="h-6">
 							<mat-icon class="transition-transform duration-200 !h-[24px] !text-[var(--color-content_5)] !w-[24px]" 
 								[ngClass]="expandedIndexes.includes(i) ? 'rotate-180' : ''">

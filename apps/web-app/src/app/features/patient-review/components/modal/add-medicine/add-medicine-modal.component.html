@@ -1,10 +1,10 @@
 <div class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">
-  <div class="relative w-[300px] md:w-[628px] min-h-[200px] rounded-[12px] bg-[var(--color-content_73)]">
-    <div class="px-8 py-4 bg-[var(--color-content_35)] rounded-t-[12px] border border-[var(--color-content_39)]">
+  <div class="relative w-[300px] md:w-[628px] min-h-[200px] rounded-[var(--rounded_12)] bg-[var(--color-content_73)]">
+    <div class="px-8 py-4 bg-[var(--color-content_35)] rounded-t-[var(--rounded_12)] border border-[var(--color-content_39)]">
       <div class="text-[var(--color-content_22)] text-[24px] font-semibold">{{ 'PRESCRIBE_NEW_MEDICATION' | translate }}</div>
       <div class="text-[var(--color-content_22)] text-[18px] mt-1">{{ 'FILL_IN_THE_FORM_BELOW_TO_PRESCRIBE_A_NEW_MEDICATION' | translate }}.</div>
     </div>
-    <div class="px-8 py-4 bg-[var(--color-content_73)] rounded-b-[12px] border border-[var(--color-content_39)] max-h-[calc(90vh-160px)] overflow-y-auto hode-scrollbar">
+    <div class="px-8 py-4 bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)] border border-[var(--color-content_39)] max-h-[calc(90vh-160px)] overflow-y-auto hode-scrollbar">
       <div class="flex flex-row items-center justify-between border-b-[1px] border-[var(--color-content_39)] pb-2">
         <span class="text-[14px] text-[var(--color-content_11)] font-semibold">{{ patient?.fullName }}, {{ patient?.city }}</span>
         <div class="flex flex-row items-center gap-2">
@@ -81,12 +81,12 @@
 
       <div class="flex flex-row gap-2 items-center justify-end mt-4">
         <div>
-          <div class="p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[6px] btn-shadow" (click)="save()">
+          <div class="p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[var(--rounded_6)] btn-shadow" (click)="save()">
             <div class="!text-[16px] text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
           </div>
         </div>
         <div>
-          <div class="p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[6px] btn-shadow"
+          <div class="p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[var(--rounded_6)] btn-shadow"
                 (click)="closeModal()">
             <div class="!text-[16px] text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
           </div>
