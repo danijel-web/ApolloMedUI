@@ -7,7 +7,7 @@ import { CalendarDialogComponent } from '../calendar-dialog/calendar-dialog.comp
 import { MatDialog } from '@angular/material/dialog';
 import { NotesDrawerComponent } from '../notes-drawer/notes-drawer.component';
 import { Router } from '@angular/router';
-import { DoctorNotesDrawerComponent } from '../doctor-notes-drawer/doctor-notes-drawer.component';
+// import { DoctorNotesDrawerComponent } from '../doctor-notes-drawer/doctor-notes-drawer.component';
 import { UserNote } from 'apps/web-app/src/app/services/api/user-notes.service';
 import { UserNotesService } from 'apps/web-app/src/app/services/api/user-notes.service';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -16,21 +16,38 @@ import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
 @Component({
   selector: 'app-work-list',
   standalone: true,
-  imports: [
-    TranslateModule,
-    SharedUiModule,
-    NotesDrawerComponent,
-    DoctorNotesDrawerComponent,
-    MatTooltipModule
-  ],
-  templateUrl: './work-list.component.html'
+  imports: [TranslateModule, SharedUiModule, NotesDrawerComponent, MatTooltipModule],
+  templateUrl: './work-list.component.html',
+  styleUrl: './work-list.component.css'
 })
 export class WorkListComponent implements OnInit {
   workList: WorkListItem[] = [];
   worklistDisplayDate: Date = new Date();
 
   userNotes: UserNote[] = [];
-  selectedUserId = '';
+  selectedUserId: string = '';
+  navConfig = {
+    yesterday: [
+      null,
+      { label: 'TODAYS_LIST', icon: 'chevron_right', select: 'today', delta: 0 }
+    ],
+    today: [
+      { label: 'YESTERDAYS_LIST', icon: 'chevron_left', select: 'yesterday', delta: -1 },
+      { label: 'TOMORROWS_LIST', icon: 'chevron_right', select: 'tomorrow', delta: 1 }
+    ],
+    tomorrow: [
+      { label: 'TODAYS_LIST', icon: 'chevron_left', select: 'today', delta: 0 },
+      null
+    ]
+  };
+  
+  selectDay = 'today';
+  
+  navigate(btn) {
+    if (!btn) return;
+    this.loadWorkList(btn.delta);
+    this.selectDay = btn.select;
+  }
 
   // Patient notes drawer state
   selectedPatient: WorkListItem | null = null;

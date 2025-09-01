@@ -116,6 +116,10 @@ export const routes: Routes = [
                 component: PatientProfileComponent,
             },
             {
+                path: 'patient-profile/:patientId/:eventId',
+                component: PatientProfileComponent,
+            },
+            {
                 path: 'patient/:patientId/create-appointment',
                 component: PatientCreateAppointmentComponent,
                 canActivate: [permissionGuard],

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppSelectComponent } from '../app-select/app-select.component';
@@ -16,6 +16,10 @@ export class ImagingReferralComponent {
   @Output() closeSidebar = new EventEmitter<void>();
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
+  imagingReferralError = false;
+  radiologicalExaminationError = false;
+  textError = false;
+  screenWidth: number;
 
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
@@ -25,4 +29,22 @@ export class ImagingReferralComponent {
     this.closeSidebar.emit();
   }
 
+  onSaveClick() {
+    this.imagingReferralError = !this.data.imagingReferral || this.data.imagingReferral === '';
+    this.radiologicalExaminationError = !this.data.radiologicalExamination || this.data.radiologicalExamination.length === 0;
+    this.textError = !this.data.text || this.data.text.trim() === '';
+    if (this.imagingReferralError || this.radiologicalExaminationError || this.textError) {
+      return;
+    }
+    console.log("save action go")
+  }
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
 }

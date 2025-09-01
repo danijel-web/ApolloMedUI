@@ -16,12 +16,122 @@ export class StatementTreatmentKelaComponent {
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
 
- 
+  patientNameError = false;
+  personalIdError = false;
+  nameOfTheExaminingUnit1Error = false;
+  totalCostsError = false;
+  totalReimbursementsError = false;
+  nameOfTheExaminingUnit2Error = false;
+  patientCoPaymentShareError = false;
+  placeAndTimeSignatureError = false;
+  placeAndTheTimeNameError = false;
+  firstItemCol1Error = false;
+  firstItemCol2Error = false;
+  firstItemCol4Error = false;
+  firstItemCol5Error = false;
+
+  personalIdErrorMessage = '';
+
+  private isEmpty(value: any): boolean {
+    return value === undefined || value === null || (typeof value === 'string' && value.trim() === '');
+  }
+
   onCloseSidebar() {
     this.closeSidebar.emit();
   }
 
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
+  }
+
+  isValidDate(input: string) {
+    const date = new Date(input);
+    return !isNaN(date.getTime());
+  }
+
+  checkDateError(index: number, value: string) {
+    if (index === 0) {
+      if (this.isEmpty(value)) {
+        return true;
+      } else if (!this.isValidDate(value)) {
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      if (this.isEmpty(value)) {
+        return false;
+      } else if (!this.isValidDate(value)) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+  }
+
+  showDateErrorMessage(index: number, value: string) {
+    if (index === 0) {
+      if (this.isEmpty(value)) {
+        return 'VALUE_IS_REQUIRED';
+      } else if (!this.isValidDate(value)) {
+        return 'INVALID_INPUT';
+      } else {
+        return '';
+      }
+    } else {
+      if (this.isEmpty(value)) {
+        return '';
+      } else if (!this.isValidDate(value)) {
+        return 'INVALID_INPUT';
+      } else {
+        return '';
+      }
+    }
+  }
+
+  isSevenDigitNumber(input: string) {
+    return /^\d{7}$/.test(input);
+  }
+  
+  onSaveClick() {
+    this.patientNameError = this.isEmpty(this.data.patientName);
+    if (!this.data.personalId) {
+      this.personalIdError = true;
+      this.personalIdErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isSevenDigitNumber(this.data.personalId)) {
+      this.personalIdError = true;
+      this.personalIdErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.personalIdError = false;
+      this.personalIdErrorMessage = '';
+    }
+    this.nameOfTheExaminingUnit2Error = this.isEmpty(this.data.nameOfTheExaminingUnit2);
+    this.patientCoPaymentShareError = this.isEmpty(this.data.patientCoPaymentShare);
+    this.placeAndTimeSignatureError = this.isEmpty(this.data.placeAndTimeSignature);
+    this.placeAndTheTimeNameError = this.isEmpty(this.data.placeAndTheTimeName);
+
+    this.firstItemCol1Error = this.isEmpty(this.data.fiveData[0].col1);
+    this.firstItemCol2Error = this.isEmpty(this.data.fiveData[0].col2);
+    this.firstItemCol4Error = this.isEmpty(this.data.fiveData[0].col4);
+    this.firstItemCol5Error = this.isEmpty(this.data.fiveData[0].col5);
+
+    if (
+      this.patientNameError ||
+      this.personalIdError ||
+      this.nameOfTheExaminingUnit1Error ||
+      this.totalCostsError ||
+      this.totalReimbursementsError ||
+      this.nameOfTheExaminingUnit2Error ||
+      this.patientCoPaymentShareError ||
+      this.placeAndTimeSignatureError ||
+      this.placeAndTheTimeNameError ||
+      this.firstItemCol1Error ||
+      this.firstItemCol2Error ||
+      this.firstItemCol4Error ||
+      this.firstItemCol5Error
+    ) {
+      return;
+    }
+    console.log("save action go")
   }
 } 

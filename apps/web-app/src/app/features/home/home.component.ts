@@ -11,7 +11,6 @@ import { AuthService } from '../../services/auth/auth.service';
 import { Title } from '@angular/platform-browser';
 import { LanguageService } from '@shared/services/language.service';
 import { ActionsComponent } from './components/actions/actions.component';
-// import { NotesComponent } from './components/notes/notes.component';
 import { TopMenuComponent } from './components/top-menu/top-menu.component';
 import { WorkListComponent } from './components/work-list/work-list.component';
 import { RecentPatientsComponent } from './components/recent-patients/recent-patients.component';
@@ -25,7 +24,6 @@ import { RecentPatientsComponent } from './components/recent-patients/recent-pat
     TranslateModule,
     FormsModule,
     ActionsComponent,
-    // NotesComponent,
     WorkListComponent,
     TopMenuComponent,
     RecentPatientsComponent

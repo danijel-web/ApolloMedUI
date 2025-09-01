@@ -1,70 +1,70 @@
 <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm z-100">
     <div class="bg-white rounded-[12px] relative flex flex-col w-[330px] sm:w-[500px] md:w-[700px] xl:w-[1210px] max-w-full max-h-[90vh] h-[700px] xl:h-[894px] p-0">
-        <div class="flex-shrink-0 px-6 pt-6 pb-4 rounded-t-[12px] bg-white z-10 sticky top-0">
+        <div class="flex-shrink-0 px-6 pt-6 pb-4 rounded-t-[12px] bg-white z-10 sticky top-0 cursor-pointer">
           <button (click)="cancelCloseEvent()" class="absolute top-2 right-2 text-gray-400 hover:text-gray-600">
             <mat-icon>close</mat-icon>
           </button>
         </div>
-        <div class="flex flex-col overflow-y-auto lg:px-20 lg:py-10 px-4 py-4">
+        <div class="flex flex-col overflow-y-auto hide-scrollbar lg:px-20 lg:py-14 px-4 py-4">
             <!-- header -->
-            <div class="flex flex-col gap-1 pb-10 border-b border-[#c6c6c6]">
-              <div class="flex text-[24px] font-semibold text-[#111320]">{{ 'ARE_YOU_SURE_YOU_WANT_TO_CLOSE_THIS_VISIT' | translate }}</div>
-              <div class="flex text-[18px] text-[#464646]">{{ 'PREVIEW_BEFORE_CLOSING' | translate }}</div>
+            <div class="flex flex-col gap-[5px] pb-10 border-b border-[#e8e8e8]">
+              <div class="flex text-[24px] leading-[32px] font-semibold text-[#111320]">{{ 'ARE_YOU_SURE_YOU_WANT_TO_CLOSE_THIS_VISIT' | translate }}</div>
+              <div class="flex text-[18px] leading-[24px] text-[#464646]">{{ 'PREVIEW_BEFORE_CLOSING' | translate }}</div>
             </div>
 
             <!-- visit note -->
-            <div class="mt-12 pb-8 flex flex-col gap-6 border-b border-[#c6c6c6]">
-              <div class="text-[24px] font-semibold text-[#111320]">{{ 'VISIT_NOTE' | translate }}</div>
+            <div class="mt-12 pb-10 flex flex-col gap-6 border-b border-[#e8e8e8]">
+              <div class="text-[24px] leading-[32px] font-semibold text-[#111320]">{{ 'VISIT_NOTE' | translate }}</div>
               <div class="border border-[#c6c6c6] rounded-[12px] flex flex-col gap-6">
                 <div class="flex flex-col">
-                  <div class="text-[20px] text-[#111320] p-3 rounded-t-[12px] bg-[#F2F4F7]">{{ 'VISIT_SUMMARY' | translate }}</div>
-                  <div class="text-[18px] text-[#464646] px-6 pt-3 pb-16">{{ createVisitNoteData?.reasonForVisit }}</div>
+                  <div class="text-[20px] leading-[27px] text-[#111320] pt-[11px] pb-[10px] pl-[24px] rounded-t-[12px] bg-[#F2F4F7]">{{ 'VISIT_SUMMARY' | translate }}</div>
+                  <div class="text-[18px] leading-[24px] text-[#464646] px-6 pt-3 pb-16">{{ createVisitNoteData?.reasonForVisit }}</div>
                 </div>
                 <div class="flex flex-col">
-                    <div class="text-[20px] text-[#111320] p-3 bg-[#F2F4F7]">{{ 'DIAGNOSIS_1' | translate }}:</div>
-                    <div class="text-[18px] text-[#464646] px-6 pt-3 pb-8">{{ createVisitNoteData?.diagnosis }}</div>
+                    <div class="text-[20px] leading-[27px] text-[#111320] pt-[11px] pb-[10px] pl-[24px] bg-[#F2F4F7]">{{ 'DIAGNOSIS_1' | translate }}:</div>
+                    <div class="text-[18px] leading-[24px] text-[#464646] px-6 pt-3 pb-8">{{ createVisitNoteData?.diagnosis }}</div>
                 </div>
                 <div class="flex flex-col">
-                    <div class="text-[20px] text-[#111320] p-3 bg-[#F2F4F7]">{{ 'ASSIGNMENT_AND_PLAN' | translate }}:</div>
-                    <div class="text-[18px] text-[#464646] px-6 pt-3 pb-8">
-                        <div class="text-[18px] text-[#464646]">{{ data.assignmentAndPlan }}</div>
+                    <div class="text-[20px] leading-[27px] text-[#111320] pt-[11px] pb-[10px] pl-[24px] bg-[#F2F4F7]">{{ 'ASSIGNMENT_AND_PLAN' | translate }}:</div>
+                    <div class="text-[18px] leading-[24px] text-[#464646] px-6 pt-3 pb-8">
+                        <div class="text-[18px] leading-[24px] text-[#464646]">{{ data.assignmentAndPlan }}</div>
                     </div>
                 </div>
                 <div class="flex flex-col">
-                    <div class="text-[20px] text-[#111320] p-3 bg-[#F2F4F7]">{{ 'ADDITIONAL_NOTES' | translate }}:</div>
-                    <div class="text-[18px] text-[#464646] px-6 pt-3 pb-8">{{ laboratoryReferralData?.additionalInformation }}</div>
+                    <div class="text-[20px] leading-[27px] text-[#111320] pt-[11px] pb-[10px] pl-[24px] bg-[#F2F4F7]">{{ 'ADDITIONAL_NOTES' | translate }}:</div>
+                    <div class="text-[18px] leading-[24px] text-[#464646] px-6 pt-3 pb-8">{{ laboratoryReferralData?.additionalInformation }}</div>
                 </div>
               </div>
             </div>
 
            <!-- hospital referral --> 
-            <div class="mt-12 pb-8 flex flex-col gap-6 border-b border-[#c6c6c6]">
-                <div class="text-[24px] font-semibold text-[#111320]">{{ 'HOSPITAL_REFERRAL' | translate }}</div>
-                <div class="border border-[#c6c6c6] rounded-[12px] flex flex-col">
+            <div class="mt-12 pb-8 flex flex-col gap-6 border-b border-[#e8e8e8]">
+                <div class="text-[24px] leading-[32px] font-semibold text-[#111320]">{{ 'HOSPITAL_REFERRAL' | translate }}</div>
+                <div class="border border-[#e8e8e8] rounded-[12px] flex flex-col">
 
                     <div class="flex flex-col">
-                        <div class="text-[20px] text-[#111320] p-3 rounded-t-[12px] bg-[#F2F4F7]">{{ 'PATIENT_INFORMATION' | translate }}</div>
+                        <div class="text-[20px] leading-[27px] text-[#111320] pt-[11px] pb-[10px] pl-[24px] rounded-t-[12px] bg-[#F2F4F7]">{{ 'PATIENT_INFORMATION' | translate }}</div>
                         
                         <table class="min-w-full divide-y divide-[#DFDFDF] !rounded-[12px] hidden lg:table">
                             <tbody>
                                 <tr class="text-[#464646] border-b-[1px] border-[#DFDFDF]">
                                     <td class="modal-td py-3 px-6 border-r-[1px] border-[#DFDFDF] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'NAME' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createReferralData?.name }}</div>
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'NAME' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px]  mt-2">{{ createReferralData?.name }}</div>
                                     </td>
-                                    <td class="modal-td py-3 px-6 text-[18px] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createReferralData?.personalId }}</div>
+                                    <td class="modal-td py-3 px-6 text-[18px] leading-[24px] align-top">
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px]  mt-2">{{ createReferralData?.personalId }}</div>
                                     </td>
                                 </tr>
                                 <tr class="text-[#464646]">
                                     <td class="modal-td py-3 px-6 border-r-[1px] border-[#DFDFDF] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'IDENTIFICATION_METHOD' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createReferralData?.identificationMethod }}</div>
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'IDENTIFICATION_METHOD' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px] mt-2">{{ createReferralData?.identificationMethod }}</div>
                                     </td>
                                     <td class="modal-td py-3 px-6 text-[18px] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'ADDITIONAL_EXPLANATION_FOR_IDENTIFICATION' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createReferralData?.additionalExplanation }}</div>
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'ADDITIONAL_EXPLANATION_FOR_IDENTIFICATION' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px] mt-2">{{ createReferralData?.additionalExplanation }}</div>
                                     </td>
                                 </tr>
                             </tbody>
@@ -84,35 +84,35 @@
 
                     
                     <div class="flex flex-col">
-                        <div class="text-[20px] text-[#111320] p-3 bg-[#F2F4F7]">{{ 'TREATMENT_INFORMATION' | translate }}</div>
+                        <div class="text-[20px] leading-[27px] text-[#111320] pt-[11px] pb-[10px] pl-[24px] bg-[#F2F4F7]">{{ 'TREATMENT_INFORMATION' | translate }}</div>
                         
                         <table class="min-w-full divide-y divide-[#DFDFDF] !rounded-[12px] hidden lg:table">
                             <tbody>
                                 <tr class="text-[#464646] border-b-[1px] border-[#DFDFDF]">
                                     <td class="modal-td py-3 px-6 border-r-[1px] border-[#DFDFDF] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'REASON_FOR_TREATMENT' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createPrescriptionData?.reasonForTreatment === 'other' ? createPrescriptionData?.reasonForTreatmentDesc : createPrescriptionData?.reasonForTreatment }}</div>
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'REASON_FOR_TREATMENT' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.reasonForTreatment === 'other' ? createPrescriptionData?.reasonForTreatmentDesc : createPrescriptionData?.reasonForTreatment }}</div>
                                     </td>
-                                    <td class="modal-td py-3 px-6 text-[18px] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'ACTIVE_INGREDIENT' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createPrescriptionData?.activeIngredient }}</div>
+                                    <td class="modal-td py-3 px-6 text-[18px] leading-[24px] align-top">
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'ACTIVE_INGREDIENT' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.activeIngredient }}</div>
                                     </td>
                                 </tr>
                                 <tr class="text-[#464646] border-b-[1px] border-[#DFDFDF]">
                                     <td class="modal-td py-3 px-6 align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'PURPOSE_OF_MEDICATION' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createPrescriptionData?.purposeOfMedication }}</div>
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'PURPOSE_OF_MEDICATION' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.purposeOfMedication }}</div>
                                     </td>
                                     <td class="modal-td py-3 px-6 align-top"></td>
                                 </tr>
                                 <tr class="text-[#464646]">
                                     <td class="modal-td flex-1 py-3 px-6 border-r-[1px] border-[#DFDFDF] text-[14px] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'ENTRY_METHOD' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createPrescriptionData?.entryMethod }}</div>
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'ENTRY_METHOD' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.entryMethod }}</div>
                                     </td>
                                     <td class="modal-td flex-1 py-3 px-6 text-[18px] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'DOSAGE_INSTRUCTIONS' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createPrescriptionData?.dosageInstructions }}</div>
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'DOSAGE_INSTRUCTIONS' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px]  mt-2">{{ createPrescriptionData?.dosageInstructions }}</div>
                                     </td>
                                 </tr>
                             </tbody>
@@ -133,38 +133,38 @@
 
                      
                     <div class="flex flex-col">
-                        <div class="text-[20px] text-[#111320] p-3 bg-[#F2F4F7]">{{ 'MEDICATION_QUANTITY_AND_ADDITIONAL_INFORMATION' | translate }}</div>
+                        <div class="text-[20px] leading-[27px] text-[#111320] pt-[11px] pb-[10px] pl-[24px] bg-[#F2F4F7]">{{ 'MEDICATION_QUANTITY_AND_ADDITIONAL_INFORMATION' | translate }}</div>
                         
                         <table class="min-w-full divide-y divide-[#DFDFDF] !rounded-[12px] hidden lg:table">
                             <tbody>
                                 <tr class="text-[#464646] border-b-[1px] border-[#DFDFDF]">
                                     <td class="modal-td flex-1 py-3 px-6 border-r-[1px] border-[#DFDFDF] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'PACKAGE_SIZE' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createPrescriptionData?.packageSize }}</div>
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'PACKAGE_SIZE' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.packageSize }}</div>
                                     </td>
                                     <td class="modal-td flex-1 py-3 px-6 text-[18px] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'NUMBER_OF_PACKAGES' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createPrescriptionData?.numberOfPackages }}</div>
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'NUMBER_OF_PACKAGES' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.numberOfPackages }}</div>
                                     </td>
                                 </tr>
                                 <tr class="text-[#464646] border-b-[1px] border-[#DFDFDF]">
                                     <td class="modal-td flex-1 py-3 px-6 border-r-[1px] border-[#DFDFDF] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'MEDICATION_START_DATE' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createPrescriptionData?.medicationStartDate }}</div>
+                                        <div class="text-[14px]  leading-[19px] font-semibold">{{ 'MEDICATION_START_DATE' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.medicationStartDate }}</div>
                                     </td>
                                     <td class="modal-td flex-1 py-3 px-6 text-[18px] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'PERMANENT_MEDICATION' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createPrescriptionData?.permanentMedication }}</div>
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'PERMANENT_MEDICATION' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px] mt-2 ">{{ createPrescriptionData?.permanentMedication }}</div>
                                     </td>
                                 </tr>
                                 <tr class="text-[#464646]">
                                     <td class="modal-td flex-1 py-3 px-6 border-r-[1px] border-[#DFDFDF] text-[14px] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'ITERATION' | translate }}:</div>
-                                        <div class="text-[18px]">{{createPrescriptionData?.iteration }}</div>
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'ITERATION' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px] mt-2">{{createPrescriptionData?.iteration }}</div>
                                     </td>
                                     <td class="modal-td flex-1 py-3 px-6 text-[18px] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'EXPIRATION_DATE' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createPrescriptionData?.expirationDate }}</div>
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'EXPIRATION_DATE' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.expirationDate }}</div>
                                     </td>
                                 </tr>
                             </tbody>
@@ -186,14 +186,14 @@
 
                     
                     <div class="flex flex-col">
-                        <div class="text-[20px] text-[#111320] p-3 bg-[#F2F4F7]">{{ 'OTHER_NOTES' | translate }}</div>
+                        <div class="text-[20px] leading-[27px] text-[#111320] pt-[11px] pb-[10px] pl-[24px] bg-[#F2F4F7]">{{ 'OTHER_NOTES' | translate }}</div>
                         
                         <table class="min-w-full divide-y divide-[#DFDFDF] !rounded-[12px] hidden lg:table">
                             <tbody>
                                 <tr class="text-[#464646] border-b-[1px] border-[#DFDFDF]">
                                     <td class=" py-3 px-6 text-[#464646] align-top flex flex-col gap-[6px]">
-                                        <div class="text-[14px] font-semibold flex-1">{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</div>
-                                        <div class="text-[18px] flex flex-col gap-2 ml-4">
+                                        <div class="text-[14px] leading-[19px] font-semibold flex-1">{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px] flex flex-col gap-2 ml-4 mt-2">
                                             <div *ngIf="createPrescriptionData?.medicationSubstitutionProhibition" class="flex items-center">
                                                 <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
                                                 <div>{{ 'MEDICATION_SUBSTITUTION_PROHIBITION' | translate }}</div>
@@ -218,9 +218,9 @@
                                     </td>
                                 </tr>
                                 <tr class="text-[#464646] ">
-                                    <td class=" py-3 px-6 text-[18px] align-top">
-                                        <div class="text-[14px] font-semibold">{{ 'MESSAGE_TO_PHARMACY' | translate }}:</div>
-                                        <div class="text-[18px]">{{ createPrescriptionData?.messageToPharmacy }}</div>
+                                    <td class=" py-3 px-6 text-[18px] leading-[24px] align-top">
+                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'MESSAGE_TO_PHARMACY' | translate }}:</div>
+                                        <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.messageToPharmacy }}</div>
                                     </td>
                                 </tr>
                             </tbody>
@@ -241,21 +241,21 @@
             <!-- buttons -->
             <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2 items-center justify-end mt-8">
                 <div>
-                  <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]"
+                  <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;"
                     (click)="confirmCloseEvent()">
-                    <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'CLOSE_VISIT' | translate }}</div>
+                    <div class="!text-[16px] leading-[21px] text-[#f0f7fd] flex text-center items-center">{{ 'CLOSE_VISIT' | translate }}</div>
                   </div>
                 </div>
                 <div>
-                    <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#00447f] transition py-[12px] rounded-[6px]" 
+                    <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#00447f] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;"
                     (click)="saveAsDraft()">
-                        <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE_AS_DRAFT' | translate }}</div>
+                        <div class="!text-[16px] leading-[21px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE_AS_DRAFT' | translate }}</div>
                     </div>
                 </div>
                 <div>
-                    <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]"
+                    <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;"
                         (click)="cancelCloseEvent()">
-                        <div class="!text-[16px] text-[#66717f] flex text-center items-center">{{ 'CANCEL' | translate }}</div>
+                        <div class="!text-[16px] leading-[21px] text-[#66717f] flex text-center items-center">{{ 'CANCEL' | translate }}</div> 
                     </div>
                 </div>
             </div>

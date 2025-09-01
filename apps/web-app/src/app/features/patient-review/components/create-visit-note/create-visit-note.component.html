@@ -1,7 +1,7 @@
 <div>
-  <p class="text-[18px] text-[#464646] mb-4">{{ 'SELECT_TYPE_OF_VISIT_NOTE' | translate }}:</p>
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-y-4">
-    <label class="flex items-center cursor-pointer text-[18px] text-[#464646]">
+  <p class="text-[18px] text-[#464646] mb-4 leading-[24px]">{{ 'SELECT_TYPE_OF_VISIT_NOTE' | translate }}:</p>
+  <div class="grid grid-cols-1 gap-y-4" [ngClass]="{'grid-cols-2': screenWidth >= 1300}">
+    <label class="flex items-center cursor-pointer text-[18px] leading-[24px] text-[#464646]">
       <input type="checkbox" [(ngModel)]="data.visitNote" (ngModelChange)="onFieldChange()" class="mr-2">
       {{ 'VISIT_NOTE' | translate }}
     </label>
@@ -32,39 +32,56 @@
   </div>
 
   <!-- New 4 input components in one column -->
-  <div class="flex flex-col gap-6 mt-7">
+  <div class="flex flex-col gap-6 mt-[29px]">
     <div class="relative">
-      <label class="block mb-2 text-[18px] text-[#464646]">{{ 'REASON_FOR_VISIT' | translate }}:</label>
+      <label class="block mb-[10px] text-[18px] text-[#464646] leading-[24px]">{{ 'REASON_FOR_VISIT' | translate }}:</label>
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="data.reasonForVisit" (ngModelChange)="onFieldChange()" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('reasonForVisit')"></textarea>
+      <textarea [(ngModel)]="data.reasonForVisit" (ngModelChange)="onFieldChange()" rows="3" style="box-shadow: 0px 3px 6px #32323214;" 
+      class="w-full border border-[#dfdfdf] rounded px-[13px] pr-7 focus:outline-none focus:border-blue-400 resize-none" style="box-shadow: 0px 3px 6px #32323214;"></textarea>
+      <div *ngIf="reasonForVisitError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div class="relative">
-      <label class="block mb-2 text-[18px] text-[#464646]">{{ 'MEDICAL_HISTORY' | translate }}:</label>
+      <label class="block mb-[10px] text-[18px] text-[#464646] leading-[24px]">{{ 'MEDICAL_HISTORY' | translate }}:</label>
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="data.medicalHistory" (ngModelChange)="onFieldChange()" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('medicalHistory')"></textarea>
+      <textarea [(ngModel)]="data.medicalHistory" (ngModelChange)="onFieldChange()" rows="3" style="box-shadow: 0px 3px 6px #32323214;" 
+      class="w-full border border-[#dfdfdf] rounded px-[13px] pr-7 focus:outline-none focus:border-blue-400 resize-none" style="box-shadow: 0px 3px 6px #32323214;"></textarea>
+      <div *ngIf="medicalHistoryError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
+    
     <div class="relative">
-      <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PLAN' | translate }}:</label>
+      <label class="block mb-[10px] text-[18px] text-[#464646] leading-[24px]">{{ 'CURRENT_STATUS' | translate }}:</label>
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="data.currentStatus" (ngModelChange)="onFieldChange()" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('currentStatus')"></textarea>
-    </div>
-    <div class="relative">
-      <label class="block mb-2 text-[18px] text-[#464646]">{{ 'CURRENT_STATUS' | translate }}:</label>
-      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
-        <mat-icon>mic_none</mat-icon>
-      </span>
-      <textarea [(ngModel)]="data.plan" (ngModelChange)="onFieldChange()" rows="3" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('plan')"></textarea>
+      <textarea [(ngModel)]="data.plan" (ngModelChange)="onFieldChange()" rows="3" style="box-shadow: 0px 3px 6px #32323214;"
+       class="w-full border border-[#dfdfdf] rounded px-[13px] pr-7 focus:outline-none focus:border-blue-400 resize-none" style="box-shadow: 0px 3px 6px #32323214;"></textarea>
+      <div *ngIf="planError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
     <div class="relative">
-      <label class="block mb-2 text-[18px] text-[#464646]">{{ 'DIAGNOSIS' | translate }} ({{ 'ICD_CODE' | translate }})</label>
-      <app-input [(value)]="data.diagnosis" (valueChange)="onFieldChange()" placeholder="{{ 'SEARCH_BY_CODE_OR_NAME' | translate }}" prefixIcon="search" suffixIcon="mic_none"></app-input>
+      <label class="block mb-[10px] text-[18px] text-[#464646] leading-[24px]">{{ 'PLAN' | translate }}:</label>
+      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
+        <mat-icon>mic_none</mat-icon>
+      </span>
+      <textarea [(ngModel)]="data.currentStatus" (ngModelChange)="onFieldChange()" rows="3" style="box-shadow: 0px 3px 6px #32323214;"
+       class="w-full border border-[#dfdfdf] rounded px-[13px] pr-7 focus:outline-none focus:border-blue-400 resize-none" style="box-shadow: 0px 3px 6px #32323214;"></textarea>
+      <div *ngIf="currentStatusError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+    </div>
+
+    <div class="relative">
+      <label class="block mb-[10px] text-[18px] text-[#464646] leading-[24px]">{{ 'DIAGNOSIS' | translate }} ({{ 'ICD_CODE' | translate }})</label>
+      <app-input 
+        [(value)]="data.diagnosis" 
+        (valueChange)="onFieldChange()" 
+        placeholder="{{ 'SEARCH_BY_CODE_OR_NAME' | translate }}" 
+        prefixIcon="search" 
+        suffixIcon="mic_none"
+      ></app-input>
+      <div *ngIf="diagnosisError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
     <div class="relative">
@@ -72,43 +89,50 @@
       <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="data.procedures" (ngModelChange)="onFieldChange()" rows="5" class="w-full border border-gray-300 rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" (focus)="onTextareaFocus('action')"></textarea>
+      <textarea [(ngModel)]="data.procedures" (ngModelChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;"
+       class="w-full border border-[#dfdfdf] rounded px-[13px] pr-7 focus:outline-none focus:border-blue-400 resize-none" style="box-shadow: 0px 3px 6px #32323214;"></textarea>
+      <div *ngIf="proceduresError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
     <div class="flex flex-row gap-x-2">
-      <div class="w-full lg:w-auto flex flex-row items-center cursor-pointer gap-x-2 p-2 shadow-sm bg-[#00447f] transition rounded-[5px] border-[1px] border-[#EBEBEB]"
-      (click)="onAddMedicineClick()">
-        <mat-icon class="!text-white !text-[16px] !w-[16px] !h-[16px]">add</mat-icon>
-        <div class="!text-[16px] text-white">{{ 'ADD_MEDICATION_LIST' | translate }}</div>
+      <div [ngClass]="screenWidth >= 1300 ? 'w-fit' : 'w-full'" class="flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[10px] rounded-[6px] bg-[#00447f] transition rounded-[6px] border-[1px] border-[#EBEBEB]"
+      (click)="onAddMedicineClick()" style="box-shadow: 0px 1px 2px #4646461A;">
+        <mat-icon class="!text-white !text-[12px] !w-[12px] !h-[12px]">add</mat-icon>
+        <div class="!text-[13px] leading-[17px] text-white">{{ 'ADD_MEDICATION_LIST' | translate }}</div>
       </div>
     </div>
 
-    <div class="flex flex-row gap-x-6 items-center border-t-[1px] border-b-[1px] py-2 lg:py-6 border-[#EBEBEB]">
+    <div class="flex flex-row gap-x-6 items-center border-t-[1px] border-b-[1px] border-[#EBEBEB]"
+     [ngClass]="{'py-6': screenWidth >= 1300}">
       <div>{{ 'EXPORT' | translate }}: </div>
-      <div class="flex flex-col lg:flex-row gap-3 lg:items-center">
-        <div class="flex flex-row items-center cursor-pointer gap-x-2 p-2 shadow-sm bg-[#00447f] transition rounded-[5px] border-[1px] border-[#EBEBEB]" (click)="toggleTakeSource()">
-          <mat-icon class="!text-white !text-[20px] !w-[20px] !h-[20px]" *ngIf="!takeSourceChecked">upgrade</mat-icon>
-          <mat-icon class="!text-white !text-[20px] !w-[20px] !h-[20px]" *ngIf="takeSourceChecked">check</mat-icon>
-          <div class="!text-[16px] text-white">{{ 'EXPORT_REFERRAL' | translate }}</div>
+      <div class="flex flex-col gap-3" [ngClass]="{'flex-row items-center': screenWidth >= 1300}">
+        <div class="flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[10px] rounded-[6px] bg-[#00447f] transition  border-[1px] border-[#EBEBEB]" 
+        style="box-shadow: 0px 1px 2px #4646461A;"
+        (click)="toggleTakeSource()">
+          <mat-icon class="!text-white !text-[12px] !w-[12px] !h-[12px]" *ngIf="!takeSourceChecked">upgrade</mat-icon>
+          <mat-icon class="!text-white !text-[12px] !w-[12px] !h-[12px]" *ngIf="takeSourceChecked">check</mat-icon>
+          <div class="!text-[13px] leading-[17px] text-white">{{ 'EXPORT_REFERRAL' | translate }}</div>
         </div>
-        <div class="flex flex-row items-center cursor-pointer gap-x-2 p-2 shadow-sm bg-[#00447f] transition rounded-[5px] border-[1px] border-[#EBEBEB]" (click)="toggleTakeCertificate()">
-          <mat-icon class="!text-white !text-[20px] !w-[20px] !h-[20px]" *ngIf="!takeCertificateChecked">upgrade</mat-icon>
-          <mat-icon class="!text-white !text-[20px] !w-[20px] !h-[20px]" *ngIf="takeCertificateChecked">check</mat-icon>
-          <div class="!text-[16px] text-white">{{ 'EXPORT_CERTIFICATE' | translate }}</div>
+        <div class="flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[10px] rounded-[6px] bg-[#00447f] transition  border-[1px] border-[#EBEBEB]" 
+        style="box-shadow: 0px 1px 2px #4646461A;"
+        (click)="toggleTakeCertificate()">
+          <mat-icon class="!text-white !text-[12px] !w-[12px] !h-[12px]" *ngIf="!takeCertificateChecked">upgrade</mat-icon>
+          <mat-icon class="!text-white !text-[12px] !w-[12px] !h-[12px]" *ngIf="takeCertificateChecked">check</mat-icon>
+          <div class="!text-[13px] leading-[17px] text-white">{{ 'EXPORT_CERTIFICATE' | translate }}</div>
         </div>
       </div>
     </div>
 
     <div class="flex flex-row gap-x-2 items-center mb-4 justify-end">
-      <div>
-        <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[5px]">
-          <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+      <div (click)="onSaveClick()">
+        <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[5px]" style="box-shadow: 0px 1px 2px #4646461A;">
+          <div class="!text-[16px] leading-[21px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
         </div>
       </div>
       <div>
-        <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[5px]"
+        <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[5px]" style="box-shadow: 0px 1px 2px #4646461A;"
              (click)="onCloseSidebar()">
-          <div class="!text-[16px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
+          <div class="!text-[16px] leading-[21px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
         </div>
       </div>
     </div>

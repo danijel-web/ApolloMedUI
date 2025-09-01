@@ -4,7 +4,7 @@
       <div class="text-[#343434] text-[24px] font-semibold">{{ 'PRESCRIBE_NEW_MEDICATION' | translate }}</div>
       <div class="text-[#343434] text-[18px] mt-1">{{ 'FILL_IN_THE_FORM_BELOW_TO_PRESCRIBE_A_NEW_MEDICATION' | translate }}.</div>
     </div>
-    <div class="px-8 py-4 bg-white rounded-b-[12px] border border-[#DFDFDF] max-h-[calc(90vh-160px)] overflow-y-auto">
+    <div class="px-8 py-4 bg-white rounded-b-[12px] border border-[#DFDFDF] max-h-[calc(90vh-160px)] overflow-y-auto hode-scrollbar">
       <div class="flex flex-row items-center justify-between border-b-[1px] border-[#DFDFDF] pb-2">
         <span class="text-[14px] text-[#757575] font-semibold">{{ patient?.fullName }}, {{ patient?.city }}</span>
         <div class="flex flex-row items-center gap-2">
@@ -24,14 +24,16 @@
             <app-input [disabled]="true"[(value)]="patient.patientId"></app-input>
           </div>
         </div>
-        <div class="md:flex grid grid-cols-1 md:flex-row gap-4 items-end">
+        <div class="md:flex grid grid-cols-1 md:flex-row gap-4">
           <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[#464646]">{{ 'IDENTIFICATION_METHOD' | translate }}:</label>
             <app-select placeholder="{{ 'SELECT' | translate }}" [options]="identificationMethodOptions" [(value)]="identificationMethod"></app-select>
+            <div *ngIf="identificationMethodError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[#464646]">{{ 'ADDITIONAL_EXPLANATION' | translate }}:</label>
             <app-input [(value)]="additionalExplanation"></app-input>
+            <div *ngIf="additionalExplanationError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
         </div>
       </div>
@@ -46,40 +48,45 @@
               [(value)]="medicine"
               prefixIcon="search"
               suffixIcon="mic_none"
-              placeholder="Write the name of the active ingredient..."
+              placeholder="{{ 'WRITE_THE_NAME_OF_THE_INGREDIENT...' | translate }}"
             ></app-autocomplete-select>
+            <div *ngIf="medicineError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
         </div>
-        <div class="md:flex grid grid-cols-1 md:flex-row gap-4 items-center">
+        <div class="md:flex grid grid-cols-1 md:flex-row gap-4">
           <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[#464646]">{{ 'TABLET' | translate }}:</label>
             <app-input [(value)]="tablet"></app-input>
+            <div *ngIf="tabletError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[#464646]">{{ 'DOSE' | translate }}:</label>
             <app-input [(value)]="dose"></app-input>
+            <div *ngIf="doseError" class="text-red-500 text-sm mt-2">{{ doseErrorMessage | translate }}</div>
           </div>
         </div>
-        <div class="md:flex grid grid-cols-1 md:flex-row gap-4 items-end">
+        <div class="md:flex grid grid-cols-1 md:flex-row gap-4">
           <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[#464646]">{{ 'ROUTE' | translate }}:</label>
             <app-input [(value)]="route"></app-input>
+            <div *ngIf="routeError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[#464646]">Status:</label>
             <app-input [(value)]="status"></app-input>
+            <div *ngIf="statusError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
         </div>
       </div>
 
       <div class="flex flex-row gap-2 items-center justify-end mt-4">
         <div>
-          <div class="p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]" (click)="save()">
+          <div class="p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]" (click)="save()" style="box-shadow: 0px 1px 2px #46464614;">
             <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
           </div>
         </div>
         <div>
-          <div class="p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[12px]"
+          <div class="p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #46464614;"
                 (click)="closeModal()">
             <div class="!text-[16px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
           </div>

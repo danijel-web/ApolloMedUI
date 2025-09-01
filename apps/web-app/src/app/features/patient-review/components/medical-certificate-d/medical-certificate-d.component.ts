@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, Input, OnChanges, SimpleChanges, OnInit } from '@angular/core';
+import { Component, Output, EventEmitter, Input, OnChanges, SimpleChanges, OnInit, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppSelectComponent } from '../app-select/app-select.component';
@@ -20,6 +20,41 @@ export class MedicalCertificateDComponent {
 
   showAddDiagnosisModal = false;
 
+  delayedDisplayError = false;
+  parentPersonalIdError = false;
+  parentFirstNameError = false;
+  parentLastNameError = false;
+  guardianPersonalIdError = false;
+  guardianFirstNameError = false;
+  guardianLastNameError = false;
+  theChildHasADiseaseIllnessOrInjuryError = false;
+  theChildIllnessIsRapidlyProgressingError = false;
+  anyOtherRelevantRemarksError = false;
+  contactPersonFirstNameError = false;
+  contactPersonLastNameError = false;
+  contactPersonEmailAddressError = false;
+  contactPersonPhoneNumberError = false;
+  placeOfSignatureError = false;
+
+  contactPersonEmailAddressErrorMessage = '';
+  contactPersonPhoneNumberErrorMessage = '';
+  parentPersonalIdErrorMessage = '';
+  guardianPersonalIdErrorMessage = '';
+
+
+  emailPattern = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
+  phoneNumberPattern = /^\+?[0-9]{7,15}$/;
+
+  screenWidth: number;
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
 
  
   onCloseSidebar() {
@@ -56,5 +91,89 @@ export class MedicalCertificateDComponent {
 
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
+  }
+
+  isSevenDigitNumber(input: string) {
+    return /^\d{7}$/.test(input);
+  }
+
+  onSaveClick() {
+    this.delayedDisplayError = !this.data.delayedDisplayToPatient;
+    if (!this.data.parentPersonalId) {
+      this.parentPersonalIdError = true;
+      this.parentPersonalIdErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isSevenDigitNumber(this.data.parentPersonalId)) {
+      this.parentPersonalIdError = true;
+      this.parentPersonalIdErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.parentPersonalIdError = false;
+      this.parentPersonalIdErrorMessage = '';
+    }
+    this.parentFirstNameError = !this.data.parentFirstName;
+    this.parentLastNameError = !this.data.parentLastName;
+
+    if (!this.data.guardianPersonalId) {
+      this.guardianPersonalIdError = true;
+      this.guardianPersonalIdErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isSevenDigitNumber(this.data.guardianPersonalId)) {
+      this.guardianPersonalIdError = true;
+      this.guardianPersonalIdErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.guardianPersonalIdError = false;
+      this.guardianPersonalIdErrorMessage = '';
+    }
+    this.guardianFirstNameError = !this.data.guardianFirstName;
+    this.guardianLastNameError = !this.data.guardianLastName;
+
+    this.theChildHasADiseaseIllnessOrInjuryError = !this.data.theChildHasADiseaseIllnessOrInjury;
+    this.theChildIllnessIsRapidlyProgressingError = !this.data.theChildIllnessIsRapidlyProgressing;
+    this.anyOtherRelevantRemarksError = !this.data.anyOtherRelevantRemarks;
+    this.contactPersonFirstNameError = !this.data.contactPersonFirstName;
+    this.contactPersonLastNameError = !this.data.contactPersonLastName;
+    
+    if (!this.data.contactPersonEmailAddress) {
+      this.contactPersonEmailAddressError = true;
+      this.contactPersonEmailAddressErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.emailPattern.test(this.data.contactPersonEmailAddress)) {
+      this.contactPersonEmailAddressError = true;
+      this.contactPersonEmailAddressErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.contactPersonEmailAddressError = false;
+      this.contactPersonEmailAddressErrorMessage = '';
+    }
+
+    if (!this.data.contactPersonPhoneNumber) {
+      this.contactPersonPhoneNumberError = true;  
+      this.contactPersonPhoneNumberErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.phoneNumberPattern.test(this.data.contactPersonPhoneNumber)) {
+      this.contactPersonPhoneNumberError = true;
+      this.contactPersonPhoneNumberErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.contactPersonPhoneNumberError = false;
+      this.contactPersonPhoneNumberErrorMessage = '';
+    }
+
+    this.placeOfSignatureError = !this.data.placeOfSignature;
+
+    if (
+      this.delayedDisplayError ||
+      this.parentPersonalIdError ||
+      this.parentFirstNameError ||
+      this.parentLastNameError ||
+      this.guardianPersonalIdError ||
+      this.guardianFirstNameError ||
+      this.guardianLastNameError ||
+      this.theChildHasADiseaseIllnessOrInjuryError ||
+      this.theChildIllnessIsRapidlyProgressingError ||
+      this.anyOtherRelevantRemarksError ||
+      this.contactPersonFirstNameError ||
+      this.contactPersonLastNameError ||
+      this.contactPersonEmailAddressError ||
+      this.contactPersonPhoneNumberError ||
+      this.placeOfSignatureError
+    ) {
+      return;
+    }
+    console.log("save action go")
   }
  } 

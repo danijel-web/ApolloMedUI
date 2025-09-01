@@ -29,7 +29,7 @@ import { PatientService, PatientDto, PatientAppointment } from '../../services/p
 import { CommonModule } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SharedUiModule } from '../../shared/angular-material.module';
-import { TranslateModule } from '@ngx-translate/core';
+import { _, TranslateModule } from '@ngx-translate/core';
 import { TravelReimbursementFormComponent } from './components/travel-reimbursement-form/travel-reimbursement-form.component';
 import { DrivesLicenseCertificateComponent } from './components/drives-license-certificate/drives-license-certificate.component';
 import { ExaminationTreatmentKelaComponent } from './components/examination-treatment-kela/examination-treatment-kela.component';
@@ -102,6 +102,8 @@ export class PatientReviewComponent implements OnInit {
   appointments: PatientAppointment[] = [];
   openPatientDiag : boolean = false;
   showMobileMedicalSidebar = false;
+
+  screenWidth: number;
 
   constructor(
     private route: ActivatedRoute,
@@ -285,6 +287,8 @@ export class PatientReviewComponent implements OnInit {
   currentOpenSidebar: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'medical_certificate_a' | 'medical_certificate_b' | 'medical_certificate_c' | 'travel_reimbursement_form' | 'drivers_license_certificate' | 'examination_treatment_certificate_kela' | 'statement_treatment_fees_kela' | 'medical_certificate_d' | 'test_interactions' | null = null;
   
   openRightSidebar(content: 'create_visit_text' | 'create_certificate' | 'way_you_go' | 'create_prescription' | 'laboratory_referral' | 'imaging_referral' | 'medical_certificate_a' | 'medical_certificate_b' | 'medical_certificate_c' | 'travel_reimbursement_form' | 'drivers_license_certificate' | 'examination_treatment_certificate_kela' | 'statement_treatment_fees_kela' | 'medical_certificate_d' | 'test_interactions') {
+    this.openMedication = false;
+    
     this.currentOpenSidebar = content;
     this.activeSidebarContent = content;
     this.isRightSidebarOpen = true;
@@ -353,11 +357,36 @@ export class PatientReviewComponent implements OnInit {
       return 'calc(100vw - 100px)';
     } else if(this.currentOpenSidebar === null){
       return '0';
-    } else if(this.windowWidth < 1024) {
+    } else if(this.windowWidth < 1300) {
       return '300px';
     } else {
       return '612px';
     }
+  }
+
+  get dontShowMedicationListWidth(): string {
+    if (this.currentOpenSidebar !== null) {
+      if (this.windowWidth > 1300) {
+        return `calc(100vw - 642px)`;
+      } else if(this.windowWidth < 1275) {
+        return `calc(100vw - 330px)`;
+      } else {
+        return `calc(100vw - 305px)`;
+      }
+    } else {
+      if(this.windowWidth > 1536) {
+        return `calc(100vw - 707px)`
+      } else if(this.windowWidth > 1280) {
+        return `calc(100vw - 607px)`
+      } else {
+        return '100%'
+      }
+    }
+  }
+
+
+  get rightSidebarHeight(): string {
+    return 'calc(100vh - 65px)';
   }
 
   closeRightSidebar() {
@@ -565,8 +594,8 @@ export class PatientReviewComponent implements OnInit {
 
   createReferralData = {
     referingInstitution : '',
-    date : '',
-    dateOfReferralReceipt : '',
+    date : new Date().toISOString().split('T')[0],
+    dateOfReferralReceipt : new Date().toISOString().split('T')[0],
     nameAndAddressOfReceivingHospital : '',
     urgencyClassification : '',
     specialtyToWhichReferred : '',
@@ -624,14 +653,14 @@ export class PatientReviewComponent implements OnInit {
     lastModified_last6Months: false,
     lastModified_lastYear: false,
     lastModified_customInterval: false,
-    lastModifiedDate: '',
+    lastModifiedDate: new Date().toISOString().split('T')[0],
     routeOfAdministration: '',
     diagnosis: '',
     addAdditionalInformation: '',
-    selectTimeRange: '',
-    startDate: '',
+    selectTimeRange: new Date().toISOString().split('T')[0],
+    startDate: new Date().toISOString().split('T')[0],
     medicineTableData: [
-      { identificationMethod: 'Social Security Number', additionalExplanation: 'asd', checked: false, color: '#00FF00', medicine: 'Panadol', table: '1g', year: '1x3', route: 'PO', annosraja: 99, status: 'If necessary' }
+      { identificationMethod: 'Social Security Number', additionalExplanation: 'asd', checked: false, color: '#00FF00', medicine: 'Panadol', tablet: '1g', year: '1x3', route: 'PO', annosraja: 99, status: 'If necessary' }
     ],
     prescriptions: [
       { patientName: 'John Doe', drug: 'Aspirin', quantity: 30, quality: '500mg', numberOfPackages: 2, deadline: '2024-07-31', validityPeriod: '6 months', alert: 'Expiring soon', alertType: 1 }
@@ -657,8 +686,8 @@ export class PatientReviewComponent implements OnInit {
     permanentMedication : false,
     iterationOptions : ['No iteration', 'Determine the number of iterations'],
     iteration : '',
-    expirationDate : '',
-    medicationStartDate : '',
+    expirationDate : new Date().toISOString().split('T')[0],
+    medicationStartDate : new Date().toISOString().split('T')[0],
     medicationSubstitutionProhibition : false,
     renewProhibited : false,
     doseDispending : false,
@@ -673,7 +702,7 @@ export class PatientReviewComponent implements OnInit {
     sampleCollectionOptions: ['Outpatient laboratory A', 'Emergency laboratory'],
     sampleCollection: '',
     referralType: 'single',
-    sampleCollectionTime: '',
+    sampleCollectionTime: new Date().toISOString().split('T')[0],
     additionalInformation: '',
     selectedTestOrder: [], // <-- add this line
   };
@@ -742,15 +771,15 @@ export class PatientReviewComponent implements OnInit {
     otherAccident: false,
     suspectedOccupationalDisease: false,
     organOrTissueDonation: false,
-    startAbsenceFromWork: '',
-    endAbsenceFromWork: '',
-    startQuarantine: '',
-    endQuarantine: '',
-    startIsolation: '',
-    endIsolation: '',
-    startUnableToWork: '',
-    endUnableToWork: '',
-    dateWhenTheDoctorDiagnosed: '',
+    startAbsenceFromWork: new Date().toISOString().split('T')[0],
+    endAbsenceFromWork: new Date().toISOString().split('T')[0],
+    startQuarantine: new Date().toISOString().split('T')[0],
+    endQuarantine: new Date().toISOString().split('T')[0],
+    startIsolation: new Date().toISOString().split('T')[0],
+    endIsolation: new Date().toISOString().split('T')[0],
+    startUnableToWork: new Date().toISOString().split('T')[0],
+    endUnableToWork: new Date().toISOString().split('T')[0],
+    dateWhenTheDoctorDiagnosed: new Date().toISOString().split('T')[0],
     partTimeWork_40_60: '',
     rehabilitationNeed: '',
     rehabilitationNeedOptions: ['Rehabilitation assessment', 'Legal rehabilitation', 'Vocational rehabilitation'],
@@ -759,7 +788,7 @@ export class PatientReviewComponent implements OnInit {
     forVocationalRehabilitation: false,
     additionalInformation: '',
     place: '',
-    time: '',
+    time: new Date().toISOString().split('T')[0],
     nameOfSinger: '',
     identificationCode: '',
     specialty: '',
@@ -800,7 +829,7 @@ export class PatientReviewComponent implements OnInit {
     statementForAnotherPurposes: false,
     attachmentsToTheStatement: false,
     doctorName: '',
-    date: '',
+    date: new Date().toISOString().split('T')[0],
     place: '',
     identificationCode: '',
     doctorOfficePhone: '',
@@ -815,7 +844,7 @@ export class PatientReviewComponent implements OnInit {
     lastAndFirstName: '',
     streetAddress: '',
     postalCode: '',
-    postalTown: '',
+    postalCity: '',
     nameAddressOfGuardian: '',
     diseasesAffectingFunctional: '',
     hasFunctionalCapacity: 'no',
@@ -827,7 +856,7 @@ export class PatientReviewComponent implements OnInit {
     currentSymptoms: '',
     clinical: '',
     examination: '',
-    date: '',
+    date: new Date().toISOString().split('T')[0],
     weight: '',
     height: '',
     mentalStateAndMemory: '',
@@ -850,15 +879,21 @@ export class PatientReviewComponent implements OnInit {
     careAndExaminationsPerformed: '',
     medicationsInUse: '',
     hasFunctionalCapacityDeclined: 'no',
+    hasFunctionalCapacityDeclinedDesc1: '',
+    hasFunctionalCapacityDeclinedDesc2: '',
+    hasFunctionalCapacityDeclinedDesc3: '',
     greaterStrainAndDependencyFor16: 'no',
+    greaterStrainAndDependencyFor16Desc1: '',
+    greaterStrainAndDependencyFor16Desc2: '',
+    greaterStrainAndDependencyFor16Desc3: '',
     doesTheCareAndRehabilitation: 'no',
     doesTheCareAndRehabilitationDesc: '',
     howOften: 'occasionally',
     prognosisOfTheDisease: 'improves',
     additionalInformation: '',
-    signDate: '',
+    signDate: new Date().toISOString().split('T')[0],
     doctor: '',
-    dayNurse: '',
+    dayNurse: new Date().toISOString().split('T')[0],
     publicHealthNurse: '',
     healthcareUnitWhere: '',
     applicantAgree: 'no',
@@ -869,7 +904,7 @@ export class PatientReviewComponent implements OnInit {
     personalId: '',
     theMatterConcerns: 'diseaseTreatment',
     fiveData: [
-      { col1: '', col2: '', col3: '', col4: '', col5: '' },
+      { col1: '', col2: '', col3: new Date().toISOString().split('T')[0], col4: '', col5: '' },
       { col1: '', col2: '', col3: '', col4: '', col5: '' },
       { col1: '', col2: '', col3: '', col4: '', col5: '' },
       { col1: '', col2: '', col3: '', col4: '', col5: '' },
@@ -890,7 +925,7 @@ export class PatientReviewComponent implements OnInit {
     personalId: '',
     theMatterConcerns: 'diseaseTreatment',
     fiveData: [
-      { col1: '', col2: '', col3: '', col4: '', col5: '' },
+      { col1: '', col2: '', col3: new Date().toISOString().split('T')[0], col4: '', col5: '' },
       { col1: '', col2: '', col3: '', col4: '', col5: '' },
       { col1: '', col2: '', col3: '', col4: '', col5: '' },
       { col1: '', col2: '', col3: '', col4: '', col5: '' },
@@ -950,7 +985,7 @@ export class PatientReviewComponent implements OnInit {
     contactPersonEmailAddress: '',
     contactPersonPhoneNumber: '',
     placeOfSignature: '',
-    dateOfSignature: '',
+    dateOfSignature: new Date().toISOString().split('T')[0],
     nameOfSigner: '',
     signerIdentificationCode: '',
     workplace: '',
@@ -1063,6 +1098,7 @@ export class PatientReviewComponent implements OnInit {
   isOpen = false;
 
   @HostListener('document:click', ['$event'])
+  
   onClickOutside(event: MouseEvent) {
     const target = event.target as HTMLElement;
     if (!target.closest('.app-multi-select-dropdown')) {
@@ -1084,9 +1120,19 @@ export class PatientReviewComponent implements OnInit {
     return age;
   }
 
+  calculateTime(time: string): string {
+    const date = new Date(time);
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+    const hour = date.getHours();
+    const min = date.getMinutes();
+    return day + '/' + month + '/' + year + ' ' + hour + ':' + min;
+  }
+
   viewPatientProfile() {
 		if (this.patientId) {
-			this.router.navigate(['/patient-profile', this.patientId]);
+			this.eventId ? this.router.navigate(['/patient-profile', this.patientId, this.eventId]) : this.router.navigate(['/patient-profile', this.patientId]);
 		}
 	}
 
@@ -1095,5 +1141,8 @@ export class PatientReviewComponent implements OnInit {
   openMedicationList() {
     this.openMedication = !this.openMedication;
   }
+
+  
+
 } 
 

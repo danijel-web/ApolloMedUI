@@ -1,40 +1,40 @@
 <div class="flex flex-col gap-8 p-8 border-r border-b border-l border-[#dfdfdf] rounded-b-[12px] bg-white">
   <div class="flex flex-col gap-4 border-b border-[#DFDFDF] pb-4">
-    <div class="flex flex-col gap-3 border-b border-[#DFDFDF] pb-4">
-      <div class="text-[20px] font-semibold text-[#111320]">{{ 'REFERRAL' | translate }}</div>
-      <div class="flex flex-row gap-2">
+    <div class="flex flex-col border-b border-[#DFDFDF] pb-4">
+      <div class="text-[20px] font-semibold text-[#111320] leading-[27px]">{{ 'REFERRAL' | translate }}</div>
+      <div class="flex flex-row leading-6 gap-2 mt-3">
         <div class="text-[18px] text-[#464646]">{{ 'DATE' | translate }}:</div>
         <div class="text-[18px] text-[#464646] font-semibold">{{ row.referral.date }}</div>
       </div>
-      <div class="flex flex-row gap-2">
+      <div class="flex flex-row leading-6 gap-2 mt-[10px]">
         <div class="text-[18px] text-[#464646]">{{ 'EXAMINATION' | translate }}:</div>
         <div class="text-[18px] text-[#464646] font-semibold">{{ row.referral.examination }}</div>
       </div>
-      <div class="flex flex-row gap-2">
+      <div class="flex flex-row leading-6 gap-2 mt-[10px]">
         <div class="text-[18px] text-[#464646]">{{ 'PRIORITY' | translate }}:</div>
         <div class="text-[18px] text-[#464646] font-semibold">{{ row.referral.priority }}</div>
       </div>
     </div>
-    <div class="flex flex-col gap-3">
-      <div class="text-[20px] font-semibold text-[#111320]">{{ 'STATEMENT' | translate }}</div>
-      <div class="flex flex-row gap-2">
+    <div class="flex flex-col">
+      <div class="text-[20px] font-semibold text-[#111320] leading-[27px]">{{ 'STATEMENT' | translate }}</div>
+      <div class="flex flex-row gap-2 leading-6 mt-3">
         <div class="text-[18px] text-[#464646]">{{ 'RADIOLOGIST' | translate }}:</div>
         <div class="text-[18px] text-[#464646] font-semibold">{{ row.statement.radiologist }}</div>
       </div>
-      <div class="flex flex-row gap-2">
+      <div class="flex flex-row gap-2 leading-6 mt-[10px]">
         <div class="text-[18px] text-[#464646]">{{ 'DATE' | translate }}:</div>
         <div class="text-[18px] text-[#464646] font-semibold">{{ row.statement.date }}</div>
       </div>
-      <div class="flex flex-row gap-2">
+      <div class="flex flex-row gap-2 leading-6 mt-[10px]">
         <div class="text-[18px] text-[#464646]">{{ 'SUMMARY' | translate }}:</div>
         <div class="text-[18px] text-[#464646] font-semibold">{{ row.statement.summary }}</div>
       </div>
     </div>
   </div>
-  <div class="flex flex-row gap-4 border-b border-[#DFDFDF] pb-4">
+  <div class="flex flex-row gap-4">
     <div class="flex flex-col gap-3">
-      <div class="text-[20px] font-semibold text-[#111320]">{{ 'LINK_TO_IMAGES' | translate }}</div>
-      <div class="flex flex-row gap-2">
+      <div class="text-[20px] font-semibold text-[#111320] leading-[27px]">{{ 'LINK_TO_IMAGES' | translate }}</div>
+      <div class="flex flex-row gap-2 leading-6">
         <div class="text-[18px] text-[#464646]">{{ 'IMAGE_NAME' | translate }}:</div>
         <div class="text-[18px] text-[#464646] font-semibold">{{ row.imageName }}</div>
       </div>

@@ -6,6 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslationService } from '@shared/services/translation.service';
 import { RouterLink } from '@angular/router';
+import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
 
 @Component({
   selector: 'app-header',
@@ -15,7 +16,8 @@ import { RouterLink } from '@angular/router';
     SharedUiModule,
     TranslateModule,
     MatMenuModule,
-    RouterLink
+    RouterLink,
+    AppInputComponent
   ],
   templateUrl: './header.component.html'
 })
@@ -33,6 +35,7 @@ export class HeaderComponent {
   }
 
   get currentFlag(): string {
+    console.log("flag", this.translationService.getCurrentFlag())
     return this.translationService.getCurrentFlag();
   }
 

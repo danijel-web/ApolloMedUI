@@ -9,7 +9,7 @@
       <div class="text-[#343434] text-[24px] font-semibold">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</div>
       <div class="text-[#343434] text-[18px] mt-1">{{ 'FIND_AND_ACTIVATE_VALID_PRESCRIPTIONS_TO_THE_MEDICATION_LIST' | translate }}.</div>
     </div>
-    <div class="p-8 bg-[#cdcecf] rounded-b-[12px] max-h-[calc(90vh-120px)] overflow-y-auto">
+    <div class="p-8 bg-[#cdcecf] rounded-b-[12px] max-h-[calc(90vh-120px)] overflow-y-auto hide-scrollbar">
       <div *ngFor="let prescription of prescriptions" class="mb-4">
         <app-collapsible-panel [data]="prescription"></app-collapsible-panel>
       </div>

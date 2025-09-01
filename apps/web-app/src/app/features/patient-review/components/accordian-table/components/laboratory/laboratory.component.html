@@ -5,33 +5,33 @@
       <thead>
         <tr>
           <th class="text-left text-[16px] font-semibold text-[#464646] w-6"></th>
-          <th class="text-left text-[16px] font-semibold text-[#464646] w-[150px]">{{ 'TEST' | translate }}</th>
-          <th class="text-left text-[16px] font-semibold text-[#464646] w-[100px]">{{ 'DATE' | translate }}</th>
-          <th class="text-left text-[16px] font-semibold text-[#464646] w-[60px]">{{ 'RESULT' | translate }}</th>
-          <th class="text-left text-[16px] font-semibold text-[#464646] w-[150px]">{{ 'REFERENCE_VALUE' | translate }}</th>
-          <th class="text-left text-[16px] font-semibold text-[#464646] w-[100px]">{{ 'UNIT' | translate }}</th>
-          <th class="text-left text-[16px] font-semibold text-[#464646] flex flex-1"></th>
+          <th class="text-left text-[16px] font-semibold text-[#464646] leading-[21px] w-[150px]">{{ 'TEST' | translate }}</th>
+          <th class="text-left text-[16px] font-semibold text-[#464646] leading-[21px] w-[100px]">{{ 'DATE' | translate }}</th>
+          <th class="text-left text-[16px] font-semibold text-[#464646] leading-[21px] w-[60px]">{{ 'RESULT' | translate }}</th>
+          <th class="text-left text-[16px] font-semibold text-[#464646] leading-[21px] w-[150px]">{{ 'REFERENCE_VALUE' | translate }}</th>
+          <th class="text-left text-[16px] font-semibold text-[#464646] leading-[21px] w-[100px]">{{ 'UNIT' | translate }}</th>
+          <th class="text-left text-[16px] font-semibold text-[#464646] leading-[21px] flex flex-1"></th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let test of row.testResults; let i = index" class="transition border-b border-[#DFDFDF]">
-          <td class="text-[#464646] py-[14px]">
+          <td class="text-[#464646] py-2">
             <div class="flex items-center justify-center">
               <span class="inline-block w-4 h-4 rounded-full bg-[#C8FFBB]"></span>
             </div>
           </td>
           <!-- Test -->
-          <td class="text-[16px] text-[#464646] py-[14px]">{{ test.test }}</td>
+          <td class="text-[16px] text-[#464646] leading-[21px] py-2">{{ test.test }}</td>
           <!-- Date -->
-          <td class="text-[16px] text-[#464646] py-[14px]">{{ test.date }}</td>
+          <td class="text-[16px] text-[#464646] leading-[21px] py-2">{{ test.date }}</td>
           <!-- Result -->
-          <td class="text-[16px] text-[#464646] py-[14px]">{{ test.result }}</td>
+          <td class="text-[16px] text-[#464646] leading-[21px] py-2">{{ test.result }}</td>
           <!-- Reference Value -->
-          <td class="text-[16px] text-[#464646] py-[14px]">{{ test.referenceValue }}</td>
+          <td class="text-[16px] text-[#464646] leading-[21px] py-2">{{ test.referenceValue }}</td>
           <!-- Unit -->
-          <td class="text-[16px] text-[#464646] py-[14px]">{{ test.unit }}</td>
+          <td class="text-[16px] text-[#464646] leading-[21px] py-2">{{ test.unit }}</td>
           <!-- Progress Bar -->
-          <td class="text-[16px] text-[#464646] py-[14px]"><app-progress-bar [progress]="test.percent"></app-progress-bar></td>
+          <td class="text-[16px] text-[#464646] leading-[21px] py-2"><app-progress-bar [progress]="test.percent"></app-progress-bar></td>
         </tr>
       </tbody>
     </table>

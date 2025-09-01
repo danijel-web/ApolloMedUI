@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, Input } from '@angular/core';
+import { Component, Output, EventEmitter, Input, HostListener } from '@angular/core';
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -39,7 +39,20 @@ export class LaboratoryReferralComponent {
   @Input() selectedTestOrder: string[] = [];
   @Output() selectedTestOrderChange = new EventEmitter<string[]>();
   @Input() testOrderOptions: any[] = [];
+  laboratoryTestError = false;
+  sampleCollectionError = false;
+  selectedTestOrderError = false;
+  sampleCollectionTimeError = false;
+  screenWidth: number;
 
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
 
   onCloseSidebar() {
     this.closeSidebar.emit();
@@ -62,6 +75,28 @@ export class LaboratoryReferralComponent {
   getTestOrderTitle(value: string): string {
     const found = this.testOrderOptions.find(option => option.value === value);
     return found ? found.title : value;
+  }
+
+  isValidDate(input: string) {
+    const date = new Date(input);
+    return !isNaN(date.getTime());
+  }
+
+  onSaveClick() {
+    this.laboratoryTestError = !this.data.laboratoryTest || this.data.laboratoryTest === '';
+    this.sampleCollectionError = !this.data.sampleCollection || this.data.sampleCollection === '';
+    this.selectedTestOrderError = !this.data.selectedTestOrder || !Array.isArray(this.data.selectedTestOrder) || this.data.selectedTestOrder.length === 0;
+    this.sampleCollectionTimeError = this.data.sampleCollectionTime && !this.isValidDate(this.data.sampleCollectionTime);
+
+    if (
+      this.laboratoryTestError ||
+      this.sampleCollectionError ||
+      this.selectedTestOrderError ||
+      this.sampleCollectionTimeError
+    ) {
+      return;
+    }
+    console.log("save action go")
   }
 
 

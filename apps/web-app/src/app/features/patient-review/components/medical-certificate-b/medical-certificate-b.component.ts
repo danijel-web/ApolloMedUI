@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, SimpleChanges, OnChanges, Input } from '@angular/core';
+import { Component, Output, EventEmitter, SimpleChanges, OnChanges, Input, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppSelectComponent } from '../app-select/app-select.component';
@@ -16,6 +16,21 @@ export class MedicalCertificateBComponent {
   @Output() closeSidebar = new EventEmitter<void>();
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
+
+  delayedDisplayError = false;
+  patientNativeLanguageError = false;
+  patientServiceLanguageError = false;
+  placeError = false;
+  screenWidth: number;
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
 
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
@@ -95,6 +110,23 @@ export class MedicalCertificateBComponent {
     this.data.statementForAnotherPurposes = checked;
     this.data.otherPurpose = checked;
     this.onFieldChange();
+  }
+
+  onSaveClick() {
+    this.delayedDisplayError = !this.data.delayedDisplay;
+    this.patientNativeLanguageError = !this.data.patientNativeLanguage;
+    this.patientServiceLanguageError = !this.data.patientServiceLanguage;
+    this.placeError = !this.data.place || this.data.place.trim() === '';
+    if (
+      this.delayedDisplayError ||
+      this.patientNativeLanguageError ||
+      this.patientServiceLanguageError ||
+      this.placeError
+    ) {
+      return;
+    }
+    // Save logic here
+    console.log("save action go")
   }
 
 } 

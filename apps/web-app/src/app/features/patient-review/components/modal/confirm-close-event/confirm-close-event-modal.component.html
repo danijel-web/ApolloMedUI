@@ -1,56 +1,69 @@
 <div class="modal-overlay">
   <div class="relative w-[300px] md:w-[628px] min-h-[200px] rounded-[12px] bg-white p-8 flex flex-col gap-8 max-h-[90vh]">
-    <div class="flex flex-col gap-1">
-      <div class="text-[24px] text-[#111320] font-semibold">{{ 'BEFORE_CLOSING_VISIT' | translate }}</div>
-      <div class="text-[18px] text-[#464646]">{{ 'PREVIEW_BEFORE_CLOSING' | translate }}</div>
+    <div class="flex flex-col gap-[5px]">
+      <div class="text-[24px] leading-[32px] text-[#111320] font-semibold">{{ 'BEFORE_CLOSING_VISIT' | translate }}</div>
+      <div class="text-[18px] leading-[24px] text-[#464646]">{{ 'PREVIEW_BEFORE_CLOSING' | translate }}</div>
       <button class="absolute top-0 right-0 text-gray-800 rounded-full w-10 p-2 hover:bg-gray-100 flex flex-row items-center gap-1 cursor-pointer z-160" aria-label="Close modal" (click)="onClose()">
         <mat-icon class="!text-[#343434] !w-5 !h-5">close</mat-icon>
       </button>
     </div>
-    <div class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-8 p-2">
-      <div class="flex flex-col gap-6 pb-6 broder-b border-[#DFDFDF]">
-        <div class="flex flex-col gap-2">
-          <div class="text-[18px] text-[#464646]">{{ 'VISIT_CODE' | translate }}</div>
-          <app-input [(value)]="visitCode" class="w-full"></app-input>
+    <div class="flex-1 min-h-0 overflow-y-auto hide-scrollbar flex flex-col gap-8 pt-2">
+      <div class="flex flex-col gap-6 pb-10 border-b border-[#DFDFDF]">
+        <div class="flex flex-col gap-[10px]">
+          <div class="text-[18px] leading-[24px] text-[#464646]">{{ 'VISIT_CODE' | translate }}</div>
+          <app-input [disabled]="true" [(value)]="visitCode" class="w-full"></app-input>
+          <div *ngIf="visitCodeError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
-        <div class="flex flex-col gap-2">
-          <div class="text-[18px] text-[#464646]">{{ 'PROCEDURE_CODE' | translate }}:</div>
+        <div class="flex flex-col gap-[10px]">
+          <div class="text-[18px] leading-[24px] text-[#464646]">{{ 'PROCEDURE_CODE' | translate }}:</div>
           <app-input [(value)]="procedureCode" class="w-full"></app-input>
+          <div *ngIf="procedureCodeError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
       </div>
 
-      <div class="flex flex-col gap-6 broder-b border-[#DFDFDF]">
-        <div class="flex flex-col gap-2">
-          <div class="text-[18px] text-[#464646]">{{ 'WHO_PAYS' | translate }}</div>
+      <div class="flex flex-col gap-6 mt-2">
+        <div class="flex flex-col gap-[10px]">
+          <div class="text-[18px] leading-[24px] text-[#464646]">{{ 'WHO_PAYS' | translate }}</div>
           <app-select placeholder="{{ 'SELECT' | translate }}" [options]="payers" [(value)]="selectedPayer"></app-select>
+          <div *ngIf="selectedPayerError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
-        <div class="flex flex-col gap-2">
-          <div class="text-[18px] text-[#464646]">{{ 'CHOOSE_SERVICE' | translate }}</div>
-          <app-input [(value)]="chooseService" class="w-full"></app-input>
-        </div>
-
-        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4 items-center">
-          <div class="flex flex-col gap-2 w-full">
-            <label class="block text-[18px] text-[#464646]">{{ 'SERVICE_DURATION' | translate }}</label>
-            <app-input [(value)]="payer"></app-input>
-          </div>
-          <div class="flex flex-col gap-2 w-full">
-            <label class="block text-[18px] text-[#464646]">{{ 'PRICE' | translate }}:</label>
-            <app-input [(value)]="price"></app-input>
-          </div>
+        <div class="flex flex-col gap-[10px]">
+          <div class="text-[18px] leading-[24px] text-[#464646]">{{ 'CHOOSE_SERVICE' | translate }}</div>
+          <app-select 
+            placeholder="{{ 'SELECT' | translate }}" 
+            [options]="services" 
+            [(value)]="chooseService" 
+            (valueChange)="onServiceSelected($event)"
+            class="w-full"
+          ></app-select>
+          <div *ngIf="chooseServiceError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
 
-        <div class="flex flex-col gap-2">
-          <div class="text-[18px] text-[#464646]">{{ 'PAYER' | translate }}</div>
+        <div class="lg:flex grid lg:flex-row grid-cols-1 gap-4">
+          <div class="flex flex-col gap-[10px] w-full">
+            <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'SERVICE_DURATION' | translate }}</label>
+            <app-input [disabled]="true" [(value)]="serviceDuration"></app-input>
+            <div *ngIf="serviceDurationError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          </div>
+          <div class="flex flex-col gap-[10px] w-full">
+            <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'PRICE' | translate }}:</label>
+            <app-input [disabled]="true" [(value)]="price"></app-input>
+            <div *ngIf="priceError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-[10px]">
+          <div class="text-[18px] leading-[24px] text-[#464646]">{{ 'PAYER' | translate }}</div>
           <app-input [(value)]="payer" class="w-full"></app-input>
+          <div *ngIf="payerError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
       </div>
 
       <div class="lg:flex grid lg:flex-row grid-cols-1 gap-2 items-center justify-end">
         <div>
-          <div class=" p-4 w-full flex flex-row items-center justify-center shadow-sm cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]"
+          <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;"
             (click)="onConfirm()">
-            <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'SEND' | translate }}</div>
+            <div class="!text-[16px] leading-[21px] text-[#f0f7fd] flex text-center items-center">{{ 'SEND' | translate }}</div>
           </div>
         </div>
       </div>

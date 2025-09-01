@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, Input } from '@angular/core';
+import { Component, Output, EventEmitter, Input, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
@@ -17,6 +17,40 @@ export class CreateReferralComponent {
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
 
+  phoneNumberPattern = /^\+?[0-9]{7,15}$/;
+
+  referingInstitutionError = false;
+  dateError = false;
+  dateOfReferralReceiptError = false;
+  nameAndAddressOfReceivingHospitalError = false;
+  specialtyToWhichReferredError = false;
+  personalIdError = false;
+  patientLastAndFirstNamesError = false;
+  occupationError = false;
+  patientStreetAddressError = false;
+  postalCodeError = false;
+  postalCityError = false;
+  homeMunicipalityError = false;
+  phoneNumberHomeError = false;
+  phoneNumberWorkError = false;
+  diagnosisOrCardinalSymptomError = false;
+  medicalHisoryCurrentIllnessError = false;
+  referringPhysicianSignatureError = false;
+  referringPhysicianAddressError = false;
+  careLevelGroupError = false;
+  chiefPhysicianApprovalError = false;
+  hospitalError = false;
+  phoneNumberError = false;
+  patientBringsAttachesOtherDescError = false;
+
+  dateErrorMessage = '';
+  dateOfReferralReceiptErrorMessage = '';
+  phoneNumberHomeErrorMessage = '';
+  phoneNumberWorkErrorMessage = '';
+  phoneNumberErrorMessage = '';
+  personalIdErrorMessage = '';
+
+  screenWidth: number;
 
   onCloseSidebar() {
     this.closeSidebar.emit();
@@ -24,6 +58,144 @@ export class CreateReferralComponent {
 
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
+  }
+
+  isValidDate(input: string) {
+    const date = new Date(input);
+    return !isNaN(date.getTime());
+  }
+
+  isSevenDigitNumber(input: string) {
+    return /^\d{7}$/.test(input);
+  }
+
+  onSaveClick() {
+    this.referingInstitutionError = !this.data.referingInstitution;
+
+    if (!this.data.date) {
+      this.dateError = true;
+      this.dateErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.date)) {
+      this.dateError = true;
+      this.dateErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.dateError = false;
+      this.dateErrorMessage = '';
+    }
+
+    if (!this.data.dateOfReferralReceipt) {
+      this.dateOfReferralReceiptError = true;
+      this.dateOfReferralReceiptErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.dateOfReferralReceipt)) {
+      this.dateOfReferralReceiptError = true;
+      this.dateOfReferralReceiptErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.dateOfReferralReceiptError = false;
+      this.dateOfReferralReceiptErrorMessage = '';
+    }
+
+    this.nameAndAddressOfReceivingHospitalError = !this.data.nameAndAddressOfReceivingHospital;
+    this.specialtyToWhichReferredError = !this.data.specialtyToWhichReferred;
+    
+    if (!this.data.personalId) {
+      this.personalIdError = true;
+      this.personalIdErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isSevenDigitNumber(this.data.personalId)) {
+      this.personalIdError = true;
+      this.personalIdErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.personalIdError = false;
+      this.personalIdErrorMessage = '';
+    }
+
+    this.patientLastAndFirstNamesError = !this.data.patientLastAndFirstNames;
+    this.occupationError = !this.data.occupation;
+    this.patientStreetAddressError = !this.data.patientStreetAddress;
+    this.postalCodeError = !this.data.postalCode;
+    this.postalCityError = !this.data.postalCity;
+    this.homeMunicipalityError = !this.data.homeMunicipality;
+    
+    if (!this.data.phoneNumberHome) {
+      this.phoneNumberHomeError = true;
+      this.phoneNumberHomeErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.phoneNumberPattern.test(this.data.phoneNumberHome)) {
+      this.phoneNumberHomeError = true;
+      this.phoneNumberHomeErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.phoneNumberHomeError = false;
+      this.phoneNumberHomeErrorMessage = '';
+    }
+
+    if (!this.data.phoneNumberWork) {
+      this.phoneNumberWorkError = true;
+      this.phoneNumberWorkErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.phoneNumberPattern.test(this.data.phoneNumberWork)) {
+      this.phoneNumberWorkError = true;
+      this.phoneNumberWorkErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.phoneNumberWorkError = false;
+      this.phoneNumberWorkErrorMessage = '';
+    }
+
+    this.diagnosisOrCardinalSymptomError = !this.data.diagnosisOrCardinalSymptom;
+    this.medicalHisoryCurrentIllnessError = !this.data.medicalHisoryCurrentIllness;
+    this.referringPhysicianSignatureError = !this.data.referringPhysicianSignature;
+    this.referringPhysicianAddressError = !this.data.referringPhysicianAddress;
+    this.careLevelGroupError = !this.data.careLevelGroup;
+    this.chiefPhysicianApprovalError = !this.data.chiefPhysicianApproval;
+    this.hospitalError = !this.data.hospital;
+    
+    if (!this.data.phoneNumber) {
+      this.phoneNumberError = true;
+      this.phoneNumberErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.phoneNumberPattern.test(this.data.phoneNumber)) {
+      this.phoneNumberError = true;
+      this.phoneNumberErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.phoneNumberError = false;
+      this.phoneNumberErrorMessage = '';
+    }
+
+    this.patientBringsAttachesOtherDescError = this.data.patientBringsAttaches === 'other' && (!this.data.patientBringsAttachesOtherDesc || this.data.patientBringsAttachesOtherDesc.trim() === '');
+
+
+    if (
+      this.referingInstitutionError ||
+      this.dateError ||
+      this.dateOfReferralReceiptError ||
+      this.nameAndAddressOfReceivingHospitalError ||
+      this.specialtyToWhichReferredError ||
+      this.personalIdError ||
+      this.patientLastAndFirstNamesError ||
+      this.occupationError ||
+      this.patientStreetAddressError ||
+      this.postalCodeError ||
+      this.postalCityError ||
+      this.homeMunicipalityError ||
+      this.phoneNumberHomeError ||
+      this.phoneNumberWorkError ||
+      this.diagnosisOrCardinalSymptomError ||
+      this.medicalHisoryCurrentIllnessError ||
+      this.referringPhysicianSignatureError ||
+      this.referringPhysicianAddressError ||
+      this.careLevelGroupError ||
+      this.chiefPhysicianApprovalError ||
+      this.hospitalError ||
+      this.phoneNumberError ||
+      this.patientBringsAttachesOtherDescError
+    ) {
+      return;
+    }
+    console.log("save action go")
+  }
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
   }
 
 } 

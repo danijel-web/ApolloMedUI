@@ -49,6 +49,18 @@ export class MedicationListComponent implements OnInit {
   editingMedicineIndex: number | null = null;
   editingMedicine: any = null;
 
+  // Error state for required fields
+  routeOfAdministrationError = false;
+  diagnosisError = false;
+  addAdditionalInformationError = false;
+  selectTimeRangeError = false;
+  startDateError = false;
+  lastModifiedDateError = false;
+
+  lastModifiedDateErrorMessage = 'VALUE_IS_REQUIRED';
+  selectTimeRangeErrorMessage = 'VALUE_IS_REQUIRED';
+  startDateErrorMessage = 'VALUE_IS_REQUIRED';
+
   ngOnInit(): void {
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId');
@@ -94,6 +106,62 @@ export class MedicationListComponent implements OnInit {
     this.showAddDrugModal = false;
     this.editingMedicineIndex = null;
     this.editingMedicine = null;
+  }
+
+  isValidDate(input: string) {
+    const date = new Date(input);
+    return !isNaN(date.getTime());
+  }
+
+  onSaveClick() {
+    this.routeOfAdministrationError = !this.data.routeOfAdministration || this.data.routeOfAdministration.trim() === '';
+    this.diagnosisError = !this.data.diagnosis || this.data.diagnosis.trim() === '';
+    this.addAdditionalInformationError = !this.data.addAdditionalInformation || this.data.addAdditionalInformation.trim() === '';
+
+    if (!this.data.lastModifiedDate) {
+      this.lastModifiedDateError = true;
+      this.lastModifiedDateErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.lastModifiedDate)) {
+      this.lastModifiedDateError = true;
+      this.lastModifiedDateErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.lastModifiedDateError = false;
+      this.lastModifiedDateErrorMessage = 'VALUE_IS_REQUIRED';
+    }
+
+    if (!this.data.startDate) {
+      this.startDateError = true;
+      this.startDateErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.startDate)) {
+      this.startDateError = true;
+      this.startDateErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.startDateError = false;
+      this.startDateErrorMessage = 'VALUE_IS_REQUIRED';
+    }
+    
+    if (!this.data.selectTimeRange) {
+      this.selectTimeRangeError = true;
+      this.selectTimeRangeErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (!this.isValidDate(this.data.selectTimeRange)) {
+      this.selectTimeRangeError = true;
+      this.selectTimeRangeErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.selectTimeRangeError = false;
+      this.selectTimeRangeErrorMessage = 'VALUE_IS_REQUIRED';
+    }
+
+    if (
+      this.routeOfAdministrationError ||
+      this.diagnosisError ||
+      this.addAdditionalInformationError ||
+      this.selectTimeRangeError ||
+      this.startDateError ||
+      this.lastModifiedDateError
+    ) {
+      return;
+    }
+    console.log("save action go")
   }
 
 } 

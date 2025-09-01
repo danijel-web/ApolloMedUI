@@ -1,30 +1,37 @@
-<div class="flex flex-col justify-center py-5 bg-[#E6EAF0] rounded-xl shadow-sm">
-  <div class="lg:gap-x-8 md:gap-x-4 gap-x-1 justify-center flex" *ngIf="menuShow">
-    <ng-container *ngFor="let item of filteredTopMenu()">
-      <a
-        class="no-underline text-inherit"
-        [class.disabled-menu-item]="currentPage === item.value"
-        [tabindex]="currentPage === item.value ? -1 : 0"
-        [attr.aria-disabled]="currentPage === item.value ? 'true' : null"
-        [style.pointerEvents]="currentPage === item.value ? 'none' : 'auto'"
-        (click)="topMenuClick(item)"
-      >
-        <div
-          class="flex flex-col items-center text-[#5f6b7c] cursor-pointer lg:w-20 md:w-16 w-12"
-          [class.text-gray-400]="activeMenuValue === item.value"
+<div class="2xl:px-45 xl:px-25 lg:px-15 px-5 mt-8">
+  <div
+    class="bg-[#E6EAF0] rounded-[12px] shadow-sm gap-8 flex flex-col items-center justify-center"
+    [ngClass]="iconShow ? 'py-[19px]' : 'sm:pt-10 sm:pb-8 py-2'"
+  >
+    <div
+      class="grid grid-cols-3 sm:grid-cols-6 gap-y-2 lg:gap-x-6 md:gap-x-4 gap-x-1"
+      *ngIf="menuShow"
+    >
+      <ng-container *ngFor="let item of filteredTopMenu()">
+        <a
+          class="no-underline text-inherit"
+          [class.disabled-menu-item]="currentPage === item.value"
+          [tabindex]="currentPage === item.value ? -1 : 0"
+          [attr.aria-disabled]="currentPage === item.value ? 'true' : null"
+          [style.pointerEvents]="currentPage === item.value ? 'none' : 'auto'"
+          (click)="topMenuClick(item)"
         >
-          <div class="relative bg-[#e9ecf1] rounded-lg p-2 shadow-sm">
-            <mat-icon class="lg:text-[20px] md:text-[18px] text-[16px]">{{ item.icon }}</mat-icon>
-            <span class="absolute -top-1 -right-1 bg-blue-600 text-white text-[10px] rounded-full px-1">{{ item.badge }}</span>
+          <div
+            class="flex flex-col items-center text-[#5f6b7c] cursor-pointer lg:w-[130px] w-[90px]"
+            [class.text-gray-400]="activeMenuValue === item.value"
+          >
+            <div class="relative rounded-[12px] px-3 pb-2 pt-[9px] shadow-sm" style="background: linear-gradient(to bottom, #E2E5E9, #BAC0C7);">
+              <mat-icon class="!text-[40px] !w-[40px] !h-[40px] rounded-[12px]">{{ item.icon }}</mat-icon>
+              <span *ngIf="item.badge" class="absolute -top-1 -right-1 bg-blue-600 text-white text-[10px] rounded-full px-1">{{ item.badge }}</span>
+            </div>
+            <span class="mt-[10px] text-[15px] text-[#111320] leading-[20px] text-center">{{ item.label | translate }}</span>
           </div>
-          <span class="md:text-[11px] text-[9px] mt-1 leading-tight text-center">{{ item.label | translate }}</span>
-        </div>
-      </a>
-    </ng-container>
+        </a>
+      </ng-container>
+    </div>
+    <div class="flex justify-center" *ngIf="iconShow" [ngClass]="menuShow ? 'mt-5' : ''">
+      <mat-icon class="!text-[#465261] cursor-pointer" (click)="onArrowClick()" *ngIf="menuShow">keyboard_double_arrow_up</mat-icon>
+      <mat-icon class="!text-[#465261] cursor-pointer" (click)="onArrowClick()" *ngIf="!menuShow">keyboard_double_arrow_down</mat-icon>
+    </div>
   </div>
-  <div class="flex justify-center" *ngIf="iconShow">
-    <mat-icon class="!text-[#465261] cursor-pointer" (click)="onArrowClick()" *ngIf="menuShow">keyboard_double_arrow_up</mat-icon>
-    <mat-icon class="!text-[#465261] cursor-pointer" (click)="onArrowClick()" *ngIf="!menuShow">keyboard_double_arrow_down</mat-icon>
-  </div>
-  
 </div>

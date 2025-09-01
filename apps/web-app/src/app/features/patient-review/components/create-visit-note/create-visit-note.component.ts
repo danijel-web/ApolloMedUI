@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -19,29 +19,32 @@ export class CreateVisitNoteComponent {
   @Output() openAddMedicineModal = new EventEmitter<void>();
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
+  screenWidth: number;
 
   // For check icon toggling on action buttons
   takeSourceChecked: boolean = false;
   takeCertificateChecked: boolean = false;
 
-  // Default values for textareas
-  private defaultValues: { [key: string]: string } = {
-    reasonForVisit: 'Chest pain and shortness of breath',
-    medicalHistory: 'The patient is a 56-year-old man with a history of hypertension and hyperkolesterolemia. He has smoked for 20 years, quit 5 years age. No previous heart disease.',
-    currentStatus: 'The patient complains of a squeezing chest pain that radiates to the left arm. The pain has occurred with exertion for the past week. Breathing is slightly shallow, but there is no obvious shortness of breath.',
-    plan: 'The patient is sent for an emergency cardiogram and blood tests(troponins). Follow-up in the ward and, if necessary, an echocardiogram. ASA and nitroglycerin are prescribed.',
-    action: 'Troponin-T'
-  };
+  // Error state for required fields
+  reasonForVisitError: boolean = false;
+  medicalHistoryError: boolean = false;
+  currentStatusError: boolean = false;
+  planError: boolean = false;
+  proceduresError: boolean = false;
+  diagnosisError: boolean = false;
+
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
 
   onCloseSidebar() {
     this.closeSidebar.emit();
-  }
-
-  onTextareaFocus(field: string) {
-    if (this.data && (this.data[field] === undefined || this.data[field] === '')) {
-      this.data[field] = this.defaultValues[field] || '';
-      this.onFieldChange(); // emit change if needed
-    }
   }
 
   toggleTakeSource() {
@@ -60,5 +63,19 @@ export class CreateVisitNoteComponent {
   // When any field changes, emit the new data:
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
+  }
+
+  onSaveClick() {
+    this.reasonForVisitError = !this.data.reasonForVisit || this.data.reasonForVisit.trim() === '';
+    this.medicalHistoryError = !this.data.medicalHistory || this.data.medicalHistory.trim() === '';
+    this.currentStatusError = !this.data.currentStatus || this.data.currentStatus.trim() === '';
+    this.planError = !this.data.plan || this.data.plan.trim() === '';
+    this.proceduresError = !this.data.procedures || this.data.procedures.trim() === '';
+    this.diagnosisError = !this.data.diagnosis || this.data.diagnosis.trim() === '';
+    // Optionally, prevent save if any error
+    if (this.reasonForVisitError || this.medicalHistoryError || this.currentStatusError || this.planError || this.proceduresError || this.diagnosisError) {
+      return;
+    }
+    console.log('Save action is gone');
   }
 } 

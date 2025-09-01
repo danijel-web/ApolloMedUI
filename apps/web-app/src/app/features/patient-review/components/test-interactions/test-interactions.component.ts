@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, SimpleChanges, OnChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, SimpleChanges, OnChanges, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -18,10 +18,25 @@ export class TestInteractionsComponent {
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
   
-
+  screenWidth: number;
   // For check icon toggling on action buttons
   takeSourceChecked = false;
   takeCertificateChecked = false;
+
+  // Error flags for required fields
+  visitNoteDescError = false;
+  interimAssessmentDescError = false;
+  finalReportDescError = false;
+  remoteReceptionDescError = false;
+  nursingCallDescError = false;
+  consultationRequestDescError = false;
+  consultationResponseDescError = false;
+  reasonForVisitError = false;
+  medicalHistoryError = false;
+  currentStatusError = false;
+  planError = false;
+  diagnosisDescError = false;
+  proceduresError = false;
 
   // Default values for textareas
   private defaultValues: { [key: string]: string } = {
@@ -31,6 +46,15 @@ export class TestInteractionsComponent {
     plan: 'The patient is sent for an emergency cardiogram and blood tests(troponins). Follow-up in the ward and, if necessary, an echocardiogram. ASA and nitroglycerin are prescribed.',
     action: 'Troponin-T'
   };
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
 
   onCloseSidebar() {
     this.closeSidebar.emit();
@@ -57,5 +81,40 @@ export class TestInteractionsComponent {
 
   onDataChange() {
     this.dataChange.emit(this.data);
+  }
+
+  onSaveClick() {
+    this.visitNoteDescError = this.data.visitNote && (!this.data.visitNoteDesc || this.data.visitNoteDesc.trim() === '');
+    this.interimAssessmentDescError = this.data.interimAssessment && (!this.data.interimAssessmentDesc || this.data.interimAssessmentDesc.trim() === '');
+    this.finalReportDescError = this.data.finalReport && (!this.data.finalReportDesc || this.data.finalReportDesc.trim() === '');
+    this.remoteReceptionDescError = this.data.remoteReception && (!this.data.remoteReceptionDesc || this.data.remoteReceptionDesc.trim() === '');
+    this.nursingCallDescError = this.data.nursingCall && (!this.data.nursingCallDesc || this.data.nursingCallDesc.trim() === '');
+    this.consultationRequestDescError = this.data.consultationRequest && (!this.data.consultationRequestDesc || this.data.consultationRequestDesc.trim() === '');
+    this.consultationResponseDescError = this.data.consultationResponse && (!this.data.consultationResponseDesc || this.data.consultationResponseDesc.trim() === '');
+    this.reasonForVisitError = !this.data.reasonForVisit || this.data.reasonForVisit.trim() === '';
+    this.medicalHistoryError = !this.data.medicalHistory || this.data.medicalHistory.trim() === '';
+    this.currentStatusError = !this.data.currentStatus || this.data.currentStatus.trim() === '';
+    this.planError = !this.data.plan || this.data.plan.trim() === '';
+    this.diagnosisDescError = this.data.diagnosis && (!this.data.diagnosisDesc || this.data.diagnosisDesc.trim() === '');
+    this.proceduresError = !this.data.procedures || this.data.procedures.trim() === '';
+
+    if (
+      this.visitNoteDescError ||
+      this.interimAssessmentDescError ||
+      this.finalReportDescError ||
+      this.remoteReceptionDescError ||
+      this.nursingCallDescError ||
+      this.consultationRequestDescError ||
+      this.consultationResponseDescError ||
+      this.reasonForVisitError ||
+      this.medicalHistoryError ||
+      this.currentStatusError ||
+      this.planError ||
+      this.diagnosisDescError ||
+      this.proceduresError
+    ) {
+      return;
+    }
+    console.log("save action go")
   }
 } 

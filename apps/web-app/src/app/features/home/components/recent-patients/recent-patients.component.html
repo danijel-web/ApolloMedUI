@@ -1,13 +1,19 @@
-<div class="border border-[#e2e8f0] rounded-xl shadow-sm p-4 bg-white mt-4">
-  <h3 class="text-sm font-semibold mb-2">{{ 'RECENT_PATIENTS' | translate }}</h3>
-  <div class="relative mb-3">
-    <input type="text" placeholder="{{ 'SEARCH_PATIENT' | translate }}"
-      class="w-full border border-[#d1d5db] rounded-md px-3 py-2 pl-10 text-sm" />
-    <mat-icon class="absolute left-3 top-2.5 text-gray-400">search</mat-icon>
+<div class="border border-[#DBDEE2] rounded-xl px-6 pt-6 bg-white mb-10">
+  <h3 class="text-[20px] font-semibold mb-6">{{ 'RECENT_PATIENTS' | translate }}</h3>
+  <div class="relative mb-6">
+    <app-input placeholder="{{ 'SEARCH_PATIENT' | translate }}" [(value)]="searchPatient" suffixIcon="search"></app-input>
   </div>
-  <ul class="text-sm divide-y divide-[#e2e8f0]">
-    <li *ngFor="let p of recentPatients" class="py-2 flex items-center gap-2">
-      <mat-icon class="text-xs text-gray-400">chevron_right</mat-icon> {{ p }}
-    </li>
+  <ul class="divide-y divide-[#efefef] h-[calc(100vh-755px)] overflow-y-auto hide-scrollbar">
+    <ng-container *ngIf="filteredPatientData.length > 0; else noPatient">
+      <li *ngFor="let p of filteredPatientData" class="py-3 flex items-center gap-[6px]">
+        <mat-icon class="!text-[20px] !w-[20px] !h-[20px]">chevron_right</mat-icon> 
+        <div class="text-[15px] text-[#111320] leading-[20px]">{{ p.name }}</div>
+        <div class="text-[15px] text-[#111320] leading-[20px] hover-show-test">|</div>
+        <div class="text-[15px] text-[#111320] leading-[20px] test-on-hover">{{ p.test }}</div>
+      </li>
+    </ng-container>
+    <ng-template #noPatient>
+      <li class="py-3 text-center text-[#888]">{{ 'NO_PATIENT' | translate }}</li>
+    </ng-template>
   </ul>
 </div>

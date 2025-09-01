@@ -33,9 +33,9 @@ export class PrescriptionRelatedRestrictionsComponent {
     this.patientService.getPatientPrescriptionRelatedRestrictions(this.patient.id).subscribe({
       next: (data) => {
         console.log("prescription-related-restrictions-data", data);
-        this.medicationSubstitutionProhibited = data.data?.medicationSubstitutionProhibited;
-        this.prescriptionRenewalProhibited = data.data?.prescriptionRenewalProhibited;
-        this.doseDispensingProhibited = data.data?.doseDispensingProhibited;
+        this.medicationSubstitutionProhibited = data.data[0]?.medicationSubstitutionProhibited;
+        this.prescriptionRenewalProhibited = data.data[0]?.prescriptionRenewalProhibited;
+        this.doseDispensingProhibited = data.data[0]?.doseDispensingProhibited;
         this.isLoading = false;
       },
       error: (error) => {

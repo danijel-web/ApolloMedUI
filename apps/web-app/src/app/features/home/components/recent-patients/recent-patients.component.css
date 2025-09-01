@@ -1,0 +1,29 @@
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;     /* Firefox */
+  }
+
+/* Show test data only on hover */
+.test-on-hover {
+  display: none;
+}
+li:hover .test-on-hover {
+  display: block;
+}
+
+/* Hide the divider when not hovered */
+.hover-show-test {
+  display: none;
+}
+li:hover .hover-show-test {
+  display: block;
+}
+
+li:hover {
+  box-shadow: 0px 3px 6px #3232320F;
+}

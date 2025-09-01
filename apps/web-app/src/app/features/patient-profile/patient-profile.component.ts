@@ -14,7 +14,6 @@ import { CommonModule } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SharedUiModule } from '../../shared/angular-material.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { AppImagePickerComponent } from '../../shared/components/app-image-picker/app-image-picker.component'
 import { PatientBasicInfoComponent } from './components/patient-basic-info/patient-basic-info.component';
 import { ContactsOrganizationsComponent } from './components/contacts-organizations/contacts-organizations.component';
 import { DisclusuresConsentsComponent } from './components/disclusures-consents/disclusures-consents.component';
@@ -42,7 +41,6 @@ import { OtherInfoComponent } from './components/other-info/other-info.component
     MatDividerModule,
     MatTableModule,
     MatProgressSpinnerModule,
-    AppImagePickerComponent,
     PatientBasicInfoComponent,
     ContactsOrganizationsComponent,
     DisclusuresConsentsComponent,
@@ -58,6 +56,7 @@ import { OtherInfoComponent } from './components/other-info/other-info.component
 })
 export class PatientProfileComponent implements OnInit {
   patientId: string | null = null;
+  eventId: string | null = null;
   patient: PatientDto | null = null;
   isLoading: boolean = false;
   error: string | null = null;
@@ -90,6 +89,7 @@ export class PatientProfileComponent implements OnInit {
 
   ngOnInit(): void {
     this.patientId = this.route.snapshot.paramMap.get('patientId');
+    this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     if (this.patientId) {
       this.loadPatientData();
     } else {
@@ -135,7 +135,7 @@ export class PatientProfileComponent implements OnInit {
 
   viewPatientReview () {
 		if (this.patientId) {
-			this.router.navigate(['/patient-review', this.patientId]);
+			this.eventId ? this.router.navigate(['/patient-review', this.patientId, this.eventId]) : this.router.navigate(['/patient-review', this.patientId]);
 		}
 	}
 
