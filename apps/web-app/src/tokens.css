@@ -7,9 +7,6 @@
 
 :root {
     /* Colors */
-    --color-primary: #0880EA;
-    --color-gray: #C6CED9;
-    --color-title: #111320;
     --color-content_1: #414651;
     --color-content_2: #717680;
     --color-content_3: #003C6F;
@@ -25,7 +22,7 @@
     --color-content_13: #6f777e;
     --color-content_14: #00265E;
     --color-content_15: #8c8c8c;
-    --color-content_16: #717680;
+    --color-content_16: #d5d7da;
     --color-content_17: #66afef;
     --color-content_18: #618aaf;
     --color-content_19: #9ecefc;
@@ -54,7 +51,6 @@
     --color-content_42: #DADADA;
     --color-content_43: #A5B2C5;
     --color-content_44: #C6C6C6;
-    --color-content_45: #F6F6F6;
     --color-content_46: #EFEFEF;
     --color-content_47: #66B5FF;
     --color-content_48: #E5ECF2;
@@ -69,7 +65,6 @@
     --color-content_57: #D5D5D5;
     --color-content_58: #f9fafb;
     --color-content_59: #F8F8F8;
-    --color-content_60: #A5B2C5;
     --color-content_61: #cdcecf;
     --color-content_62: #b5bec9;
     --color-content_63: #dc3545;
@@ -82,4 +77,28 @@
     --color-content_69: #c2c2c2;
     --color-content_71: #f0f7fd;
     --color-content_72: #E1E1E1;
+    --color-content_73: #FFFFFF;
+    --color-content_74: #0880EA;
+    --color-content_75: #C6CED9;
+    --color-content_76: #111320;
+    --color-content_77: #00ff00;
+    --color-content_78: #d7d7d7;
+    --color-content_79: #888888;
+    --color-content_80: #e2e8f0;
+    --color-content_81: #0056b3;
+    --color-content_82: #d1d5db;
+    --color-content_83: #0A89ff;
+    --color-content_84: #103A5C;
+    --color-content_85: #c9c9c9;
+    --color-content_86: #6b6b6b;
+    --color-content_87: #b7b7b7;
+    --color-content_88: #c3c3c3;
+    --color-content_89: #8d8d8d;
+    --color-content_90: #e8e8e8;
+    --color-content_91: #f9f9f9;
+    --color-content_92: #66717f;
+
+
+
+
   }

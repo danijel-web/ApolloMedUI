@@ -3,20 +3,20 @@
 		<ng-container *ngFor="let row of data; let i = index">
 			<tr *ngIf="i != 0" class="h-3"></tr>
 			<tr class="hover:bg-gray-50 cursor-pointer" (click)="toggleRow(i)">
-				<td class="py-4 pl-4 text-[18px] text-[#464646] align-top border-t border-l border-b border-[#DFDFDF]" [ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : 'bg-white'">
-					<div class="pr-4 flex flex-col gap-2 text-[#464646] text-[18px] border-r-[1px] border-[#DFDFDF]">
+				<td class="py-4 pl-4 text-[18px] text-[var(--color-content_5)] align-top border-t border-l border-b border-[var(--color-content_39)]" [ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'bg-[var(--color-content_73)]'">
+					<div class="pr-4 flex flex-col gap-2 text-[var(--color-content_5)] text-[18px] border-r-[1px] border-[var(--color-content_39)]">
 						<p class="leading-6">{{ row.doctorName }}</p>
 						<p class="leading-6">{{ (row.eventType === '1' ? 'VISIT_NOTE' : row.eventType === '2' ? 'IMAGING' : 'LABORATORY_REFERRAL') | translate }}</p>
 					</div>
 				</td>
-				<td class="p-4 text-[18px] text-[#464646] align-top border-t border-b border-[#DFDFDF]" [ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : 'bg-white'">
-					<div class="flex flex-col gap-2 text-[#464646] text-[18px]">
+				<td class="p-4 text-[18px] text-[var(--color-content_5)] align-top border-t border-b border-[var(--color-content_39)]" [ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'bg-[var(--color-content_73)]'">
+					<div class="flex flex-col gap-2 text-[var(--color-content_5)] text-[18px]">
 						<p class="leading-6">{{ row.appointmentDateTime.split('T')[0] }}</p>
 						<p class="leading-6">{{ row.doctorDepartment.split(' ')[0] | translate }} {{ row.doctorDepartment.split(' ')[1] }}</p>
 					</div>
 				</td>
-				<td class="pr-2 border-t border-r border-b border-[#DFDFDF]" [ngClass]="expandedIndexes.includes(i) ? 'bg-[#F2F4F7]' : 'bg-white'">
-					<mat-icon class="transition-transform duration-200 !h-6 !text-[#b6b6b6]"
+				<td class="pr-2 border-t border-r border-b border-[var(--color-content_39)]" [ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'bg-[var(--color-content_73)]'">
+					<mat-icon class="transition-transform duration-200 !h-6 !text-[var(--color-content_23)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'rotate-180' : ''">
 						expand_more
 					</mat-icon>

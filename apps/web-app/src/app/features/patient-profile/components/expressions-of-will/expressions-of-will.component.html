@@ -11,25 +11,25 @@
 
 <div *ngIf="!isLoading && !error" class="w-full h-full">
   <div>
-    <p class="text-[20px] font-semibold leading-[27px] text-[#111320]">{{ 'LIVING_WILL' | translate }}</p>
+    <p class="text-[20px] font-semibold leading-[27px] text-[var(--color-content_76)]">{{ 'LIVING_WILL' | translate }}</p>
     <div class="mt-4 max-w-[600px]">
       <app-input [(value)]="livingWillText"
         placeholder="{{ 'THE_PATIENT_DOES_NOT_HAVE_A_LIVING_WILL' | translate }}"></app-input>
     </div>
   </div>
   <div class="mt-12">
-    <p class="text-[20px] font-semibold text-[#111320] leading-[27px]">{{ 'ORGAN_DONATION_WILL' | translate }}</p>
+    <p class="text-[20px] font-semibold text-[var(--color-content_76)] leading-[27px]">{{ 'ORGAN_DONATION_WILL' | translate }}</p>
     <div class="mt-4 max-w-[600px]">
       <div class="space-y-3">
-        <div class="flex items-center cursor-pointer text-[16px] text-[#414651]">
+        <div class="flex items-center cursor-pointer text-[16px] text-[var(--color-content_1)]">
           <input type="radio" [(ngModel)]="organDonationPreference" value="not-expressed" class="mr-[11px]">
           {{ 'THE_PATIENT_HAS_NOT_EXPRESSED_THEIR_ORGAN_DONATION_PREFERENCE' | translate }}
         </div>
-        <div class="flex items-center cursor-pointer text-[16px] text-[#414651]">
+        <div class="flex items-center cursor-pointer text-[16px] text-[var(--color-content_1)]">
           <input type="radio" [(ngModel)]="organDonationPreference" value="not-donate" class="mr-[11px]">
           {{ 'THE_PATIENT_DOES_NOT_WISH_TO_DONATE_THEIR_ORGANS' | translate }}
         </div>
-        <div class="flex items-center cursor-pointer text-[16px] text-[#414651]">
+        <div class="flex items-center cursor-pointer text-[16px] text-[var(--color-content_1)]">
           <input type="radio" [(ngModel)]="organDonationPreference" value="donate" class="mr-[11px]">
           {{ 'THE_PATIENT_WISHES_TO_DONATE_THEIR_ORGANS' | translate }}
         </div>
@@ -37,12 +37,12 @@
     </div>
   </div>
   <div class="mt-12">
-    <div class="w-full h-[1px] bg-gray-200 my-4"></div>
+    <div class="w-full h-[1px] bg-[var(--color-content_16)] my-4"></div>
     <div class="flex justify-start gap-4">
-      <button class="px-6 py-2 bg-[#0880ea] font-semibold text-white rounded hover:bg-blue-700 transition" type="button" (click)="save()" style="box-shadow: 0px 1px 2px #4646461A;">
+      <button class="px-6 py-2 bg-[var(--color-content_74)] font-semibold text-[var(--color-content_73)] rounded hover:bg-blue-700 transition" type="button" (click)="save()" style="box-shadow: 0px 1px 2px #4646461A;">
         {{ 'SAVE' | translate }}
       </button>
-      <button class="px-6 py-2 bg-[#C6CED9] font-semibold text-gray-800 rounded hover:bg-gray-400 transition" type="button" style="box-shadow: 0px 1px 2px #4646461A;">
+      <button class="px-6 py-2 bg-[var(--color-content_75)] font-semibold text-gray-800 rounded hover:bg-gray-400 transition" type="button" style="box-shadow: 0px 1px 2px #4646461A;">
         {{ 'CLOSE' | translate }}
       </button>
     </div>

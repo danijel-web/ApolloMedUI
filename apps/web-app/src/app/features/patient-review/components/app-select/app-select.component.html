@@ -1,12 +1,12 @@
 <div class="relative w-full"  style="box-shadow: 0px 3px 6px #32323214;" (clickOutside)="closeDropdown()">
-    <button type="button" class="w-full border border-gray-300 rounded px-4 py-2 text-left text-[#465261] bg-white focus:outline-none"
+    <button type="button" class="w-full border border-[var(--color-content_39)] rounded px-4 py-2 text-left text-[var(--color-content_9)] bg-[var(--color-content_73)] focus:outline-none"
         (click)="toggleDropdown()">
         {{ (value || placeholder) | translate }}
         <ng-container *ngIf="suffixIcon && suffixIcon.length > 0; else defaultSuffixIcon">
-            <mat-icon class="float-right !text-[#757575]">{{suffixIcon}}</mat-icon>
+            <mat-icon class="float-right !text-[var(--color-content_11)]">{{suffixIcon}}</mat-icon>
         </ng-container>
         <ng-container *ngIf="prefixIcon && prefixIcon.length > 0; else defaultPrefixIcon">
-            <mat-icon class="float-left !text-[#757575]">{{prefixIcon}}</mat-icon>
+            <mat-icon class="float-left !text-[var(--color-content_11)]">{{prefixIcon}}</mat-icon>
         </ng-container>
         <ng-template #defaultSuffixIcon>
             <span class="float-right">&#9662;</span>
@@ -16,7 +16,7 @@
         </ng-template>
     </button>
     <ul *ngIf="isOpen"
-        class="absolute z-10 w-full bg-white border border-gray-300 text-gray-600 rounded mt-1 max-h-60 overflow-auto" style="box-shadow: 0px 3px 12px #32323214;">
+        class="absolute z-10 w-full bg-[var(--color-content_73)] border border-[var(--color-content_39)] text-gray-600 rounded mt-1 max-h-60 overflow-auto" style="box-shadow: 0px 3px 12px #32323214;">
         <li *ngFor="let option of options" (click)="select(option)" class="px-4 py-2 hover:bg-blue-100 cursor-pointer"
             [class.bg-blue-50]="option === value">
             {{ option | translate }}

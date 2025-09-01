@@ -36,17 +36,17 @@
       <!-- Placeholder when no image -->
       <div 
         *ngIf="!hasImage" 
-        class="w-full h-full flex flex-col items-center justify-center bg-gray-100 border-2 border-dashed border-gray-300 hover:border-gray-400 transition-colors duration-200"
+        class="w-full h-full flex flex-col items-center justify-center bg-gray-100 border-2 border-dashed border-[var(--color-content_39)] hover:border-gray-400 transition-colors duration-200"
         [class]="'rounded-lg'"
       >
-        <mat-icon class="!text-[#6f777e]" style="font-size: 7rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
+        <mat-icon class="!text-[var(--color-content_13)]" style="font-size: 7rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
       </div>
   
       <!-- Remove button -->
       <button 
         *ngIf="hasImage && !disabled" 
         type="button"
-        class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center hover:!bg-red-600 transition-colors duration-200 shadow-md"
+        class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-[var(--color-content_73)] rounded-full flex items-center justify-center hover:!bg-red-600 transition-colors duration-200 shadow-md"
         (click)="removeImage(); $event.stopPropagation()"
       >
         <mat-icon class="text-sm">close</mat-icon>

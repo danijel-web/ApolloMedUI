@@ -1,5 +1,5 @@
 <div class="w-full h-full flex justify-center items-center mt-[100px]">
-	<mat-card class="max-w-[540px] w-[90%] min-h-[360px] !bg-white">
+	<mat-card class="max-w-[540px] w-[90%] min-h-[360px] !bg-[var(--color-content_73)]">
 		<div class=" w-full h-full flex flex-col sm:p-6 p-4 gap-y-4">
 			<div class="w-full flex flex-row justify-between items-center">
 				<p class="text-[24px] text-gray-800">Shortcuts</p>
@@ -10,8 +10,8 @@
 			<div class=" w-full flex flex-col gap-y-4">
 				<ng-container *ngFor="let action of actions; let i = index">
 					<div class="w-full flex flex-row md:gap-x-4 gap-x-2 items-center">
-						<div class="flex-shrink-0 bg-[#E2E5E9] p-4 rounded-[12px] shadow-sm w-16 h-16 cursor-pointer">
-							<mat-icon class="!text-[32px] !text-gray-800 text-[#5f6b7c] !w-8 !h-8">{{ action.icon }}</mat-icon>
+						<div class="flex-shrink-0 bg-[var(--color-content_40)] p-4 rounded-[12px] shadow-sm w-16 h-16 cursor-pointer">
+							<mat-icon class="!text-[32px] !text-gray-800 text-[var(--color-content_68)] !w-8 !h-8">{{ action.icon }}</mat-icon>
 						</div>
 						<div class="flex-grow min-w-0 flex flex-col">
 							<p class="text-[16px] text-gray-800 truncate">{{ action.name }}</p>
@@ -21,10 +21,10 @@
 							<mat-checkbox [checked]="action.isActive" (change)="onCheckboxChange(i, $event.checked)">
 							</mat-checkbox>
 							<div class="cursor-pointer w-10 h-10 rounded-full p-2 hover:bg-gray-100" (click)="openEditDialog(i)">
-								<mat-icon class="!text-[24px] !text-gray-700 cursor-pointer hover:!text-gray-900">edit</mat-icon>
+								<mat-icon class="!text-[24px] !text-gray-700 cursor-pointer hover:!text-[var(--color-content_76)]">edit</mat-icon>
 							</div>
 							<div class="cursor-pointer w-10 h-10 rounded-full p-2 hover:bg-gray-100" (click)="deleteShortcut(i)">
-								<mat-icon class="!text-[24px] !text-gray-700 cursor-pointer hover:!text-gray-900">delete</mat-icon>
+								<mat-icon class="!text-[24px] !text-gray-700 cursor-pointer hover:!text-[var(--color-content_76)]">delete</mat-icon>
 							</div>
 						</div>
 					</div>

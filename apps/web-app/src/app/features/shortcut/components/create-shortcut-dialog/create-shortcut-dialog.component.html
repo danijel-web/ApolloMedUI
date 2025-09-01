@@ -21,14 +21,14 @@
 
 		<div class="w-full flex flex-col gap-y-2">
 			<label class="block text-sm text-gray-700">Icon:</label>
-			<div class="grid sm:grid-cols-5 grid-cols-4 gap-2 p-2 border border-gray-300 rounded">
+			<div class="grid sm:grid-cols-5 grid-cols-4 gap-2 p-2 border border-[var(--color-content_39)] rounded">
 				<div *ngFor="let icon of iconList"
 					class="relative p-2 rounded cursor-pointer hover:bg-gray-100 flex flex-col items-center"
 					(click)="selectIcon(icon.name)">
 					<mat-icon class="!text-gray-700">{{ icon.name }}</mat-icon>
 					<span class="text-xs text-gray-400 mt-1">{{ icon.text }}</span>
 					<mat-icon *ngIf="selectedIcon === icon.name"
-						class="absolute top-0 right-0 text-primary !text-[16px] !w-4 !h-4 !text-green-400">
+						class="absolute top-0 right-0 text-[var(--color-content_74)] !text-[16px] !w-4 !h-4 !text-green-400">
 						check_circle
 					</mat-icon>
 				</div>
@@ -38,11 +38,11 @@
 
 	<div class="flex justify-end gap-2 mt-6">
 		<button mat-raised-button type="button" (click)="onCancel()"
-			class="!bg-[#C6CED9] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#b5bec9]">
+			class="!bg-[var(--color-content_75)] !rounded-md !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_62)]">
 			<p class="py-1">Cancel</p>
 		</button>
 		<button mat-raised-button color="primary" type="button"
-			class="!bg-[#0880EA] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#0769c5]"
+			class="!bg-[var(--color-content_74)] !rounded-md !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_65)]"
 			[disabled]="!isFormValid()" [ngClass]="{'opacity-50 cursor-not-allowed': !isFormValid()}" (click)="createShortcut()">
 			<p class="py-1">{{ isEditMode ? 'Save' : 'Create Shortcut' }}</p>
 		</button>

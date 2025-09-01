@@ -1,4 +1,4 @@
-<mat-toolbar class="bg-white shadow-sm h-16 !pl-6 !pr-10 flex justify-between items-center !w-full">
+<mat-toolbar class="bg-[var(--color-content_73)] shadow-sm h-16 !pl-6 !pr-10 flex justify-between items-center !w-full">
 
   <div class="flex items-center gap-2">
     <a [routerLink]="['/home']" class="cursor-pointer" (click)="logoClick()">
@@ -8,7 +8,7 @@
   </div>
 
   <div class="flex justify-center lg:w-[480px] md:w-[320px] sm:w-[240px] w-[160px]">
-    <!-- <div class="bg-gray-100 border border-gray-300 rounded-full flex items-center px-4 py-1 w-full max-w-md shadow-sm relative">
+    <!-- <div class="bg-gray-100 border border-[var(--color-content_39)] rounded-full flex items-center px-4 py-1 w-full max-w-md shadow-sm relative">
       <input type="text" placeholder="Hae avainsanoja..."
         class="w-full outline-none bg-transparent text-sm text-gray-700 pr-8 !placeholder-truncate" />
       <button class="p-0 h-6 w-6 absolute right-1">
@@ -20,7 +20,7 @@
 
   <div class="flex flex-row items-center sm:gap-3 gap-1">
     <!-- 🔥 Language Dropdown Button with Flag -->
-    <button mat-icon-button [matMenuTriggerFor]="languageMenu" class="w-6 h-6bg-gray-100 hover:bg-gray-200 rounded-full">
+    <button mat-icon-button [matMenuTriggerFor]="languageMenu" class="w-6 h-6bg-gray-100 hover:bg-[var(--color-content_16)] rounded-full">
       <img [src]="currentFlag" alt="Lang" class="h-6 w-6 rounded-full" />
     </button>
 
@@ -39,12 +39,12 @@
     </mat-menu>
 
     <!-- Notifications -->
-    <button mat-icon-button class="bg-gray-100 hover:bg-gray-200 rounded-full p-1">
+    <button mat-icon-button class="bg-gray-100 hover:bg-[var(--color-content_16)] rounded-full p-1">
       <mat-icon>notifications_none</mat-icon>
     </button>
 
     <!-- User Profile Dropdown -->
-    <button mat-icon-button class="bg-gray-100 hover:bg-gray-200 rounded-full p-1" [matMenuTriggerFor]="userMenu">
+    <button mat-icon-button class="bg-gray-100 hover:bg-[var(--color-content_16)] rounded-full p-1" [matMenuTriggerFor]="userMenu">
       <mat-icon>account_circle</mat-icon>
       <mat-icon>arrow_drop_down</mat-icon>
     </button>

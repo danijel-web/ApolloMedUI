@@ -18,27 +18,27 @@
   class="flex w-full" 
   [ngClass]="screenWidth < 1024 && screenWidth > 800 ? 'gap-2 flex-row' : 'gap-10 flex-row'"
   [ngClass]="screenWidth < 800 ? 'gap-2 flex-col' : 'gap-10 flex-row'">
-    <div class="flex flex-col gap-6 px-8 py-6 bg-white rounded-[12px] border border-[#D5D7DA] w-full">
-      <div class="font-semibold text-[24px] text-[#111320]">{{ 'WORKING_HOURS' | translate }}</div>
+    <div class="flex flex-col gap-6 px-8 py-6 bg-[var(--color-content_73)] rounded-[12px] border border-[var(--color-content_4)] w-full">
+      <div class="font-semibold text-[24px] text-[var(--color-content_76)]">{{ 'WORKING_HOURS' | translate }}</div>
       <div class="flex  items-center" [ngClass]="screenWidth < 800 ? 'gap-2 flex-col' : 'flex-row gap-6'">
         <div class="flex flex-col gap-[10px] cursor-pointer" [ngClass]="screenWidth < 800 ? 'w-full' : 'flex-1'">
-          <div class="text-[18px] text-[#414651]">{{ 'SELECT_USER' | translate }}</div>
+          <div class="text-[18px] text-[var(--color-content_1)]">{{ 'SELECT_USER' | translate }}</div>
           <app-select [options]="userOptions" [(value)]="user" [placeholder]="'SELECT_USER' | translate" (valueChange)="setMonthDays()"></app-select>
         </div>
         <div class="flex flex-col gap-[10px] cursor-pointer" [ngClass]="screenWidth < 800 ? 'w-full' : 'flex-1'">
-          <div class="text-[18px] text-[#414651]">{{ 'SELECT_YEAR' | translate }}</div>
+          <div class="text-[18px] text-[var(--color-content_1)]">{{ 'SELECT_YEAR' | translate }}</div>
           <app-select [options]="yearOptions" [(value)]="year" [placeholder]="'Select year'" (valueChange)="setMonthDays()"></app-select>
         </div>
         <div class="flex flex-col gap-[10px] cursor-pointer" [ngClass]="screenWidth < 800 ? 'w-full' : 'flex-1'">
-          <div class="text-[18px] text-[#414651]">{{ 'SELECT_MONTH' | translate }}</div>
+          <div class="text-[18px] text-[var(--color-content_1)]">{{ 'SELECT_MONTH' | translate }}</div>
           <app-select [options]="monthOptions" [(value)]="month" [placeholder]="'Select month'" (valueChange)="setMonthDays()"></app-select>
         </div>
       </div>
     </div>
-    <div class="flex flex-col gap-[21px] py-[32px] bg-white rounded-[12px] border border-[#D5D7DA]" [ngClass]="screenWidth < 1100 ? 'px-5' : 'px-15'">
-      <div class="text-[20px] font-semibold text-[#111320] text-center">{{ 'ADD_AVAILABLE_HOURS_TO_CALENDAR' | translate }}</div>
-      <div class="py-3 py-4 bg-[#0880ea] rounded-[6px] cursor-pointer">
-        <div class="flex flex-row gap-[6px] items-center justify-center text-white">
+    <div class="flex flex-col gap-[21px] py-[32px] bg-[var(--color-content_73)] rounded-[12px] border border-[var(--color-content_4)]" [ngClass]="screenWidth < 1100 ? 'px-5' : 'px-15'">
+      <div class="text-[20px] font-semibold text-[var(--color-content_76)] text-center">{{ 'ADD_AVAILABLE_HOURS_TO_CALENDAR' | translate }}</div>
+      <div class="py-3 py-4 bg-[var(--color-content_74)] rounded-[6px] cursor-pointer">
+        <div class="flex flex-row gap-[6px] items-center justify-center text-[var(--color-content_73)]">
           <mat-icon>add</mat-icon>
           <div>{{ 'ADD_NEW_AVAILABILITY' | translate }}</div>
         </div>
@@ -51,22 +51,22 @@
         <thead>
           <tr>
             <th>
-              <div class="w-[80px] font-semibold text-[16px] text-[#111320] py-[6px] text-center bg-white border border-[#D5D7DA] rounded-tl-[8px]">{{ 'DAY' | translate }}</div>
+              <div class="w-[80px] font-semibold text-[16px] text-[var(--color-content_76)] py-[6px] text-center bg-[var(--color-content_73)] border border-[var(--color-content_4)] rounded-tl-[8px]">{{ 'DAY' | translate }}</div>
             </th>
             <th *ngFor="let index of monthDays; let last = last">
-              <div class="w-[100px] py-[6px] text-[16px] text-[#111320] text-center bg-white border-t border-b border-r border-[#D5D7DA]" [ngClass]="{ 'rounded-tr-[8px]': last }">{{ index }}</div>
+              <div class="w-[100px] py-[6px] text-[16px] text-[var(--color-content_76)] text-center bg-[var(--color-content_73)] border-t border-b border-r border-[var(--color-content_4)]" [ngClass]="{ 'rounded-tr-[8px]': last }">{{ index }}</div>
             </th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let time of times; let lastTime = last; let i = index" [ngStyle]="{ 'background': (i % 2 === 1) ? 'white' : '#f6f6f6'}">
+          <tr *ngFor="let time of times; let lastTime = last; let i = index" [ngStyle]="{ 'background': (i % 2 === 1) ? 'white' : 'var(--color-content_10)'}">
             <td>
-              <div class="font-semibold text-[16px] text-[#111320] h-[35px] text-center border-l border-r border-b border-[#D5D7DA] flex items-center justify-center bg-white" [ngClass]="{ 'rounded-bl-[8px]': lastTime }">{{ time }}</div>
+              <div class="font-semibold text-[16px] text-[var(--color-content_76)] h-[35px] text-center border-l border-r border-b border-[var(--color-content_4)] flex items-center justify-center bg-[var(--color-content_73)]" [ngClass]="{ 'rounded-bl-[8px]': lastTime }">{{ time }}</div>
             </td>
             <td *ngFor="let index of monthDays; let lastMonthDay = last">
-              <div class="border-b border-r border-[#D5D7DA] h-[35px]"
+              <div class="border-b border-r border-[var(--color-content_4)] h-[35px]"
                    [ngClass]="{ 'rounded-br-[8px]': lastTime && lastMonthDay }"
-                   [ngStyle]="{ 'background': isWorkHourActive(index, time) ? '#66B5FF' : '' }">
+                   [ngStyle]="{ 'background': isWorkHourActive(index, time) ? 'var(--color-content_47)' : '' }">
               </div>
             </td>
           </tr>

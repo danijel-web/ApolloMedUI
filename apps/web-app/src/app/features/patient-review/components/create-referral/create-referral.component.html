@@ -1,191 +1,191 @@
 <div class="flex flex-col gap-6">
-  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
-    <label class="block text-[20px] leading-[27px] font-semibold text-[#464646]">{{ 'REFERRAL' | translate }}</label>
+  <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
+    <label class="block text-[20px] leading-[27px] font-semibold text-[var(--color-content_5)]">{{ 'REFERRAL' | translate }}</label>
     <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'REFERRING_INSTITUTION/UNIT_AND_ADDRESS' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'REFERRING_INSTITUTION/UNIT_AND_ADDRESS' | translate }}</label>
       <textarea [(ngModel)]="data.referingInstitution"  (ngModelChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;"
-                class="w-full bg-white shadow-sm border-[#DFDFDF] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+                class="w-full bg-[var(--color-content_73)] shadow-sm border-[var(--color-content_39)] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
       <div *ngIf="referingInstitutionError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
       <div class="flex flex-col gap-[10px] w-full">
-        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'DATE' | translate }}</label>
+        <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'DATE' | translate }}</label>
         <app-input [(value)]="data.date" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="dateError" class="text-red-500 text-sm">{{ dateErrorMessage | translate }}</div>
       </div>
       <div class="flex flex-col gap-[10px] w-full">
-        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'DATE_OF_REFERRAL_RECEIPT' | translate }}</label>
+        <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'DATE_OF_REFERRAL_RECEIPT' | translate }}</label>
         <app-input [(value)]="data.dateOfReferralReceipt" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="dateOfReferralReceiptError" class="text-red-500 text-sm">{{ dateOfReferralReceiptErrorMessage | translate }}</div>
       </div>
     </div>
   </div>
   
-  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+  <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
     <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'NAME_AND_ADDRESS_OF_RECEIVING_HOSPITAL' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'NAME_AND_ADDRESS_OF_RECEIVING_HOSPITAL' | translate }}</label>
       <textarea [(ngModel)]="data.nameAndAddressOfReceivingHospital" (ngModelChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;"
-                class="w-full bg-white shadow-sm border-[#DFDFDF] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+                class="w-full bg-[var(--color-content_73)] shadow-sm border-[var(--color-content_39)] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
       <div *ngIf="nameAndAddressOfReceivingHospitalError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'SPECIALTY_TO_WHICH_REFERRED' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'SPECIALTY_TO_WHICH_REFERRED' | translate }}</label>
       <app-input [(value)]="data.specialtyToWhichReferred" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="specialtyToWhichReferredError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div class="flex flex-col gap-2">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'URGENCY_CLASSIFICATION_BY_REFERRING_PHYSICIAN' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'URGENCY_CLASSIFICATION_BY_REFERRING_PHYSICIAN' | translate }}</label>
       <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center justify-start' : 'grid grid-cols-1 gap-4 items-center justify-start'">
         <div class="flex items-center gap-2">
           <input type="radio" [(ngModel)]="data.urgencyClassification" name="urgencyClassification" value="onCall" (ngModelChange)="onFieldChange()" />
-          <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'ON_CALL' | translate }}</label>
+          <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'ON_CALL' | translate }}</label>
         </div>
         <div class="flex items-center gap-2">
           <input type="radio" [(ngModel)]="data.urgencyClassification" name="urgencyClassification" value="oneWeek" (ngModelChange)="onFieldChange()" />
-          <label class="text-[18px] leading-[24px] text-[#464646]">{{ '1_7_DAYS' | translate }}</label>
+          <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ '1_7_DAYS' | translate }}</label>
         </div>
         <div class="flex items-center gap-2">
           <input type="radio" [(ngModel)]="data.urgencyClassification" name="urgencyClassification" value="oneMonth" (ngModelChange)="onFieldChange()" />
-          <label class="text-[18px] leading-[24px] text-[#464646]">{{ '8_30_DAYS' | translate }}</label>
+          <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ '8_30_DAYS' | translate }}</label>
         </div>
         <div class="flex items-center gap-2">
           <input type="radio" [(ngModel)]="data.urgencyClassification" name="urgencyClassification" value="overMonth" (ngModelChange)="onFieldChange()" />
-          <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'OVER_30_DAYS' | translate }}</label>
+          <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'OVER_30_DAYS' | translate }}</label>
         </div>
       </div>
     </div>
   </div>
   
-  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+  <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
     <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
       <app-input [(value)]="data.personalId" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="personalIdError" class="text-red-500 text-sm">{{ personalIdErrorMessage | translate }}</div>
     </div>
   
     <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'PATIENT_LAST_AND_FIRST_NAMES' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PATIENT_LAST_AND_FIRST_NAMES' | translate }}</label>
       <app-input [(value)]="data.patientLastAndFirstNames" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="patientLastAndFirstNamesError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
   
     <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'OCCUPATION_INCLUDING_FORMER_OCCUPATION' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'OCCUPATION_INCLUDING_FORMER_OCCUPATION' | translate }}</label>
       <app-input [(value)]="data.occupation" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="occupationError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     
     <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'PATIENT_STREET_ADDRESS' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PATIENT_STREET_ADDRESS' | translate }}</label>
       <app-input [(value)]="data.patientStreetAddress" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="patientStreetAddressError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
       <div class="flex flex-col gap-[10px] w-full">
-        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'POSTAL_CODE' | translate }}</label>
+        <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'POSTAL_CODE' | translate }}</label>
         <app-input [(value)]="data.postalCode" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="postalCodeError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
       <div class="flex flex-col gap-[10px] w-full">
-        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'POSTAL_CITY' | translate }}</label>
+        <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'POSTAL_CITY' | translate }}</label>
         <app-input [(value)]="data.postalCity" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="postalCityError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
     </div>
 
     <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'HOME_MUNICIPALITY' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'HOME_MUNICIPALITY' | translate }}</label>
       <app-input [(value)]="data.homeMunicipality" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="homeMunicipalityError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
       <div class="flex flex-col gap-[10px] w-full">
-        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'PHONE_NUMBER_HOME' | translate }}</label>
+        <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PHONE_NUMBER_HOME' | translate }}</label>
         <app-input [(value)]="data.phoneNumberHome" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="phoneNumberHomeError" class="text-red-500 text-sm">{{ phoneNumberHomeErrorMessage | translate }}</div>
       </div>
       <div class="flex flex-col gap-[10px] w-full">
-        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'PHONE_NUMBER_WORK' | translate }}</label>
+        <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PHONE_NUMBER_WORK' | translate }}</label>
         <app-input [(value)]="data.phoneNumberWork" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="phoneNumberWorkError" class="text-red-500 text-sm">{{ phoneNumberWorkErrorMessage | translate }}</div>
       </div>
     </div>
 
     <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'EMPLOYMENT_STATUS' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'EMPLOYMENT_STATUS' | translate }}</label>
       <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center justify-start' : 'grid grid-cols-1 gap-4 items-center justify-start'">
         <div class="flex items-center gap-2">
           <input type="radio" [(ngModel)]="data.employmentStatus" name="employed" value="yesAtWork" (ngModelChange)="onFieldChange()" />
-          <label class="text-[18px] text-[#464646]">{{ 'EMPLOYED' | translate }}</label>
+          <label class="text-[18px] text-[var(--color-content_5)]">{{ 'EMPLOYED' | translate }}</label>
         </div>
         <div class="flex items-center gap-2">
           <input type="radio" [(ngModel)]="data.employmentStatus" name="employmentStatus" value="unemployed" (ngModelChange)="onFieldChange()" />
-          <label class="text-[18px] text-[#464646]">{{ 'UNEMPLOYED' | translate }}</label>
+          <label class="text-[18px] text-[var(--color-content_5)]">{{ 'UNEMPLOYED' | translate }}</label>
         </div>
         <div class="flex items-center gap-2">
           <input type="radio" [(ngModel)]="data.employmentStatus" name="employmentStatus" value="disabled" (ngModelChange)="onFieldChange()" />
-          <label class="text-[18px] text-[#464646]">{{ 'DISABLED' | translate }}</label>
+          <label class="text-[18px] text-[var(--color-content_5)]">{{ 'DISABLED' | translate }}</label>
         </div>
         <div class="flex items-center gap-2">
           <input type="radio" [(ngModel)]="data.employmentStatus" name="employmentStatus" value="onPerson" (ngModelChange)="onFieldChange()" />
-          <label class="text-[18px] text-[#464646]">{{ 'RETIRED' | translate }}</label>
+          <label class="text-[18px] text-[var(--color-content_5)]">{{ 'RETIRED' | translate }}</label>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+  <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
     <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'DIAGNOSIS_OR_PRIMARY_SYMPTOM' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'DIAGNOSIS_OR_PRIMARY_SYMPTOM' | translate }}</label>
       <textarea [(ngModel)]="data.diagnosisOrCardinalSymptom" (ngModelChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;"
-                class="w-full bg-white shadow-sm border-[#DFDFDF] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+                class="w-full bg-[var(--color-content_73)] shadow-sm border-[var(--color-content_39)] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
       <div *ngIf="diagnosisOrCardinalSymptomError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div class="flex flex-col gap-[10px] ">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">1. {{ 'MEDICAL_HISTORY' | translate }}; 2. {{ 'CURRENT_ILLNESS' | translate}}; 3. {{ 'EXAMINATIONS_AND_TREATMENTS_PROVIC' | translate}}; 4. {{ 'REASON_FOR_REFERRAL' | translate}}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">1. {{ 'MEDICAL_HISTORY' | translate }}; 2. {{ 'CURRENT_ILLNESS' | translate}}; 3. {{ 'EXAMINATIONS_AND_TREATMENTS_PROVIC' | translate}}; 4. {{ 'REASON_FOR_REFERRAL' | translate}}</label>
       <textarea [(ngModel)]="data.medicalHisoryCurrentIllness" (ngModelChange)="onFieldChange()" rows="5" style="box-shadow: 0px 3px 6px #32323214;"
-                class="w-full bg-white shadow-sm border-[#DFDFDF] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+                class="w-full bg-[var(--color-content_73)] shadow-sm border-[var(--color-content_39)] border-[1px] rounded-[6px] p-2 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
       <div *ngIf="medicalHisoryCurrentIllnessError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
   </div>
 
-  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+  <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
     <div class="flex flex-row items-start gap-2">
       <input type="radio" class="mt-[6px]" [(ngModel)]="data.referringPhysicianUnit" name="referringPhysicianUnit" value="cannotProvide" (ngModelChange)="onFieldChange()" />
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'REFERRING_PHYSICIAN_UNIT' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'REFERRING_PHYSICIAN_UNIT' | translate }}</label>
     </div>
     <div class="flex flex-col items-start gap-2">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'REFERRING_PHYSICIAN_REQUIRES_FINAL_REPORT' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'REFERRING_PHYSICIAN_REQUIRES_FINAL_REPORT' | translate }}</label>
       <div class="lg:flex grid flex-row grid-cols-1 gap-4 items-center justify-start">
         <div class="flex items-center gap-2">
           <input type="radio" [(ngModel)]="data.referringPhysicianRequiresFinalReport" name="referringPhysicianRequiresFinalReport" value="yes" (ngModelChange)="onFieldChange()" />
-          <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'YES' | translate }}</label>
+          <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'YES' | translate }}</label>
         </div>
         <div class="flex items-center gap-2">
           <input type="radio" [(ngModel)]="data.referringPhysicianRequiresFinalReport" name="referringPhysicianRequiresFinalReport" value="no" (ngModelChange)="onFieldChange()" />
-          <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'NO' | translate }}</label>
+          <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'NO' | translate }}</label>
         </div>
       </div>
     </div> 
   </div>
 
-  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
-    <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'PATIENT_BRINGS_ATTACHES' | translate }}</label>
+  <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
+    <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PATIENT_BRINGS_ATTACHES' | translate }}</label>
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2 items-center justify-between' : 'grid grid-cols-1 gap-2 items-center justify-between'">
       <div class="flex items-start gap-2">
         <input type="radio" class="mt-[6px]" [(ngModel)]="data.patientBringsAttaches" name="patientBringsAttaches" value="x-rays/reports" (ngModelChange)="onFieldChange()" />
-        <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'X_RAY_IMAGES_REPORTS' | translate }}</label>
+        <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'X_RAY_IMAGES_REPORTS' | translate }}</label>
       </div>
       <div class="flex items-start gap-2">
         <input type="radio" class="mt-[6px]" [(ngModel)]="data.patientBringsAttaches" name="patientBringsAttaches" value="labResults" (ngModelChange)="onFieldChange()" />
-        <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'LAB_RESULTS' | translate }}</label>
+        <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'LAB_RESULTS' | translate }}</label>
       </div>
       <div class="flex gap-2 align-top">
         <div class="flex gap-2 items-center h-fit mt-2">
           <input type="radio" [(ngModel)]="data.patientBringsAttaches" name="patientBringsAttaches" value="other" (ngModelChange)="onFieldChange()" />
-          <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'OTHER' | translate }}</label>
+          <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'OTHER' | translate }}</label>
         </div>
         <div>
           <app-input [disabled]="data.patientBringsAttaches !== 'other'" [(value)]="data.patientBringsAttachesOtherDesc" (valueChange)="onFieldChange()"></app-input>
@@ -196,61 +196,61 @@
     </div>
   </div>
 
-  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+  <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
     <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'REFERRING_PHYSICIAN_SIGNATURE_PRINTED_NAME' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'REFERRING_PHYSICIAN_SIGNATURE_PRINTED_NAME' | translate }}</label>
       <app-input [(value)]="data.referringPhysicianSignature" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="referringPhysicianSignatureError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'REFERRING_PHYSICIAN_ADDRESS' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'REFERRING_PHYSICIAN_ADDRESS' | translate }}</label>
       <app-input [(value)]="data.referringPhysicianAddress" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="referringPhysicianAddressError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
   </div>
 
-  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
+  <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
     <div class="flex flex-row items-start gap-2">
       <input type="radio" class="mt-[6px]" [(ngModel)]="data.specializedLevelHospitalCare" name="specializedLevelHospitalCare" value="yes" (ngModelChange)="onFieldChange()" />
-      <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'SPECIALIZED_LEVEL_HOSPITAL_CARE' | translate }}</label>
+      <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'SPECIALIZED_LEVEL_HOSPITAL_CARE' | translate }}</label>
     </div>
 
     <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'CARE_LEVEL_GROUP' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'CARE_LEVEL_GROUP' | translate }}</label>
       <app-input [(value)]="data.careLevelGroup" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="careLevelGroupError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
     <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'CHIEF_PHYSICIAN_APPROVAL' | translate }}</label>
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'CHIEF_PHYSICIAN_APPROVAL' | translate }}</label>
       <app-input [(value)]="data.chiefPhysicianApproval" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="chiefPhysicianApprovalError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
   </div>
 
-  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
-    <label class="block text-[18px] leading-[24px] font-semibold text-[#464646]">{{ 'RECEIVING_HOSPITAL_COMPLETES' | translate }}</label>
-    <table class="min-w-full divide-y divide-[#e1e1e1]">
+  <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
+    <label class="block text-[18px] leading-[24px] font-semibold text-[var(--color-content_5)]">{{ 'RECEIVING_HOSPITAL_COMPLETES' | translate }}</label>
+    <table class="min-w-full divide-y divide-[var(--color-content_72)]">
       <tbody>
         <tr>
-          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] leading-[24px] text-[#464646] align-top break-all">{{ 'URGENCY_CLASSIFICATION' | translate }}</td>
-          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] leading-[24px] text-[#464646] align-top break-all">{{ 'TARGET_TREATMENT_TIME' | translate }}</td>
+          <td class="pt-2 pl-2 pb-12 border-[1px] border-[var(--color-content_39)] text-[18px] leading-[24px] text-[var(--color-content_5)] align-top break-all">{{ 'URGENCY_CLASSIFICATION' | translate }}</td>
+          <td class="pt-2 pl-2 pb-12 border-[1px] border-[var(--color-content_39)] text-[18px] leading-[24px] text-[var(--color-content_5)] align-top break-all">{{ 'TARGET_TREATMENT_TIME' | translate }}</td>
         </tr>
         <tr>
-          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] leading-[24px] text-[#464646] align-top break-all">{{ 'SPECIALIZED_HOSPITAL_CARE_LEVEL_GROUP' | translate }}</td>
-          <td class="pt-2 pl-2 pb-12 border-[1px] border-[#DFDFDF] text-[18px] leading-[24px] text-[#464646] align-top break-all">{{ 'DATE_AND_PHYSICIAN_SIGNATURE' | translate }}</td>
+          <td class="pt-2 pl-2 pb-12 border-[1px] border-[var(--color-content_39)] text-[18px] leading-[24px] text-[var(--color-content_5)] align-top break-all">{{ 'SPECIALIZED_HOSPITAL_CARE_LEVEL_GROUP' | translate }}</td>
+          <td class="pt-2 pl-2 pb-12 border-[1px] border-[var(--color-content_39)] text-[18px] leading-[24px] text-[var(--color-content_5)] align-top break-all">{{ 'DATE_AND_PHYSICIAN_SIGNATURE' | translate }}</td>
         </tr>
       </tbody>
     </table>
 
-    <div class="flex flex-col border-[1px] border-[#e1e1e1] gap-[10px] p-4">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'HOSPITAL_LIST' | translate }}</label>
+    <div class="flex flex-col border-[1px] border-[var(--color-content_72)] gap-[10px] p-4">
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'HOSPITAL_LIST' | translate }}</label>
       <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.hospitalOptions" [(value)]="data.hospital" (valueChange)="onFieldChange()"></app-select>
       <div *ngIf="hospitalError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
-    <div class="flex flex-col border-[1px] border-[#e1e1e1]  gap-[10px] p-4">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'PHONE_NUMBER' | translate }}</label>
+    <div class="flex flex-col border-[1px] border-[var(--color-content_72)]  gap-[10px] p-4">
+      <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PHONE_NUMBER' | translate }}</label>
       <app-input [(value)]="data.phoneNumber" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="phoneNumberError" class="text-red-500 text-sm">{{ phoneNumberErrorMessage | translate }}</div>
     </div>
@@ -258,12 +258,12 @@
 
   <div class="flex flex-row gap-x-4 items-center justify-end mb-5">
     <div (click)="onSaveClick()">
-        <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-primary)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;">
-            <div class="!text-[16px] leading-[21px] text-white flex text-center items-center">{{ 'SAVE' | translate }}</div>
+        <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px var(--color-content_5)1A;">
+            <div class="!text-[16px] leading-[21px] text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
         </div>
     </div>
     <div>
-        <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-gray)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;"
+        <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px var(--color-content_5)1A;"
             (click)="onCloseSidebar()">
             <div class="!text-[16px] leading-[21px] text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
         </div>

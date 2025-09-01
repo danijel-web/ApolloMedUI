@@ -1,14 +1,14 @@
 <app-top-menu [currentPage]="'patient-overview'" class="w-full"></app-top-menu>
 
 <div class="patient-overview-container 3xl:w-[50%] 2xl:w-[60%] xl:w-[70%] lg:w-[80%] md:w-[90%] sm:w-[95%] mx-auto">
-  <h2 class="text-[24px] font-semibold text-gray-900 mt-12">{{ 'PATIENT_VIEW' | translate }}</h2>
-  <p class="text-[15px] text-gray-900 mt-[6px]">{{ 'COMPLETE_PATIENT_LIST' | translate }}</p>
+  <h2 class="text-[24px] font-semibold text-[var(--color-content_76)] mt-12">{{ 'PATIENT_VIEW' | translate }}</h2>
+  <p class="text-[15px] text-[var(--color-content_76)] mt-[6px]">{{ 'COMPLETE_PATIENT_LIST' | translate }}</p>
 
-  <div class="mt-[22px] bg-white h-full border-[1px] border-gray-200 rounded-lg py-6">
+  <div class="mt-[22px] bg-[var(--color-content_73)] h-full border-[1px] border-[var(--color-content_16)] rounded-lg py-6">
     <!-- Search Bar -->
     <div class="relative px-6">
       <input type="text" [placeholder]="'SEARCH_PATIENT' | translate"
-        class="w-full shadow-[1px] rounded-sm p-2 outline-none border-[1px] border-gray-300 focus:border-gray-400 focus:shadow-[1px] focus:shadow-gray-400 px-4 py-[11px] placeholder-[#717680] text-[15px]"
+        class="w-full shadow-[1px] rounded-sm p-2 outline-none border-[1px] border-[var(--color-content_39)] focus:border-[var(--color-content_16)] focus:shadow-[1px] focus:shadow-[var(--color-content_16)] px-4 py-[11px] placeholder-[var(--color-content_16)] text-[15px]"
         [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
       <mat-icon class="absolute right-8 top-1/2 -translate-y-1/2 z-100">search</mat-icon>
     </div>
@@ -33,7 +33,7 @@
     </div>
 
     <!-- Patient List -->
-    <div class="mt-6 text-[#323232] text-[15px]">
+    <div class="mt-6 text-[var(--color-content_7)] text-[15px]">
       <!-- Loading State -->
       <div *ngIf="isLoading" class="px-6 py-4 text-center">
         <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
@@ -52,8 +52,8 @@
 
       <!-- Patient List -->
       <div *ngIf="!isLoading && !error && patients.length > 0">
-        <div *ngFor="let patient of patients" class="group px-6 text-gray-900 transition-all duration-150
-             bg-transparent hover:bg-white hover:shadow hover:z-10 relative">
+        <div *ngFor="let patient of patients" class="group px-6 text-[var(--color-content_76)] transition-all duration-150
+             bg-transparent hover:bg-[var(--color-content_73)] hover:shadow hover:z-10 relative">
 
           <div class="flex items-center justify-between w-full h-full border-b border-gray-100 py-3">
             <!-- Patient name (always visible) -->
@@ -69,7 +69,7 @@
 
             <!-- Button (only visible on hover) -->
             <button
-              class="hidden group-hover:inline-block cursor-pointer ml-2 !normal-case !rounded-sm !text-white !bg-[#2599FF] !text-[12px] !font-medium !shadow-none !h-5 !px-3"
+              class="hidden group-hover:inline-block cursor-pointer ml-2 !normal-case !rounded-sm !text-[var(--color-content_73)] !bg-[var(--color-content_52)] !text-[12px] !font-medium !shadow-none !h-5 !px-3"
               (click)="viewPatient(patient)">
               {{ 'OPEN_PATIENT' | translate }}
             </button>

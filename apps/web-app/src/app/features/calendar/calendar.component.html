@@ -13,7 +13,7 @@
     {{ error }}
   </div>
 
-  <div *ngIf="!isLoading && !error" class="flex flex-col py-6 px-5 md:px-10 bg-white rounded-[12px] border border-[#D5D7DA] relative" 
+  <div *ngIf="!isLoading && !error" class="flex flex-col py-6 px-5 md:px-10 bg-[var(--color-content_73)] rounded-[12px] border border-[var(--color-content_4)] relative" 
   [ngClass]="
     screenWidth < 550
       ? 'gap-4'
@@ -21,7 +21,7 @@
         ? 'gap-15'
         : 'gap-4'
   ">
-    <div class="text-[24px] font-semibold text-[#111320]">{{ 'CALENDAR' | translate }}</div>
+    <div class="text-[24px] font-semibold text-[var(--color-content_76)]">{{ 'CALENDAR' | translate }}</div>
 
     <div class="flex" [ngClass]="responsiveClasses">
       <div class="flex"
@@ -30,7 +30,7 @@
                       : (screenWidth < 870 && screenWidth > 550
                           ? 'flex-col gap-2'
                           : 'flex-row items-center gap-4')">
-            <div class="text-[18px] text-[#111320]">{{ 'SELECT_USER' | translate }}</div>
+            <div class="text-[18px] text-[var(--color-content_76)]">{{ 'SELECT_USER' | translate }}</div>
         <app-select 
           [ngClass]="
             screenWidth < 870
@@ -47,50 +47,50 @@
         </app-select>
       </div>
       <div class="flex flex-row gap-[27px] items-center h-[25px]">
-        <mat-icon class="!text-[#414651]" (click)="goPreviousWeek()">chevron_left</mat-icon>
+        <mat-icon class="!text-[var(--color-content_1)]" (click)="goPreviousWeek()">chevron_left</mat-icon>
         <div class="flex flex-row items-center">
-          <div class="flex flex-row text-[#414651] text-[18px]">{{ selectedMonth | translate }} {{ weekStartDay }}-{{ weekEndDay }}</div>
+          <div class="flex flex-row text-[var(--color-content_1)] text-[18px]">{{ selectedMonth | translate }} {{ weekStartDay }}-{{ weekEndDay }}</div>
           <app-date-picker-icon [(value)] = "selectedDate"  (valueChange)="onDateChange($event)"></app-date-picker-icon>
         </div>
-        <mat-icon class="!text-[#414651]" (click)="goNextWeek()">chevron_right</mat-icon>
+        <mat-icon class="!text-[var(--color-content_1)]" (click)="goNextWeek()">chevron_right</mat-icon>
       </div>
     </div>
     <div class="w-full flex flex-col">
-      <div class="flex border-b mb-[42px] border-[#D5D7DA]">
+      <div class="flex border-b mb-[42px] border-[var(--color-content_4)]">
         <button
           class="px-3 py-1"
-          [ngClass]="{'border-b-2 border-[#0880ea] border-solid': selectedTab === 1}"
+          [ngClass]="{'border-b-2 border-[var(--color-content_74)] border-solid': selectedTab === 1}"
           (click)="selectedTab = 1"
         >{{ 'WEEK' | translate }}</button>
         <button
           class="px-3 py-1"
-          [ngClass]="{'border-b-2 border-[#0880ea] border-solid': selectedTab === 2}"
+          [ngClass]="{'border-b-2 border-[var(--color-content_74)] border-solid': selectedTab === 2}"
           (click)="selectedTab = 2"
         >{{ 'MONTH' | translate }}</button>
         <button
           class="px-3 py-1"
-          [ngClass]="{'border-b-2 border-[#0880ea] border-solid': selectedTab === 3}"
+          [ngClass]="{'border-b-2 border-[var(--color-content_74)] border-solid': selectedTab === 3}"
           (click)="selectedTab = 3"
         >{{ 'YEAR' | translate }}</button>
       </div>
       <div *ngIf="selectedTab === 1">
-        <div class=" w-full bg-white rounded-lg flex flex-row">
+        <div class=" w-full bg-[var(--color-content_73)] rounded-lg flex flex-row">
           
           <!-- Time labels -->
           <div class="flex flex-col items-start min-w-16 lg:min-w-28 pt-[53px] flex flex-col gap-1">
             <div class="h-[11px] flex w-full relative">
-              <div class="text-[#414651] text-[18px]"> </div>
-              <div class="absolute top-[14px] right-0 w-[10px] h-[11px] bg-[#D5D7DA]"></div>
+              <div class="text-[var(--color-content_1)] text-[18px]"> </div>
+              <div class="absolute top-[14px] right-0 w-[10px] h-[11px] bg-[var(--color-content_4)]"></div>
             </div>
             <div *ngFor="let time of times" class="h-[221px] flex w-full relative">
-              <div class="text-[#414651] text-[18px]">{{ time }}</div>
-              <div class="absolute top-[14px] right-0 w-[10px] h-[221px] bg-[#D5D7DA]"></div>
+              <div class="text-[var(--color-content_1)] text-[18px]">{{ time }}</div>
+              <div class="absolute top-[14px] right-0 w-[10px] h-[221px] bg-[var(--color-content_4)]"></div>
             </div>
           </div>
           <div *ngIf="timeLineShow" class="absolute z-100 flex items-center" [ngClass]="screenWidth < 768 ? 'left-[63px]' : screenWidth < 1024 ? 'left-[83px]' : 'left-[131px]'"
             [style.top]="clickHistory + 'px'">
-            <div class="w-8 h-8 rounded-[32px] bg-[#465261]"></div>
-            <div class="h-[2px] bg-[#66b5ff] z-100" 
+            <div class="w-8 h-8 rounded-[32px] bg-[var(--color-content_9)]"></div>
+            <div class="h-[2px] bg-[var(--color-content_47)] z-100" 
             [ngClass]="screenWidth < 768 ? 'w-[calc(100vw-157px)]' : 
             screenWidth < 1024 ? 'w-[calc(100vw-197px)]' : 
             screenWidth < 1280 ? 'w-[calc(100vw-325px)]' : 
@@ -102,7 +102,7 @@
             <div style="width:1300px">
               <div class="grid grid-cols-6 gap-[44px]">
                 <div *ngFor="let day of weekDays"
-                     class="text-center text-[#111320] font-semibold text-[18px] flex items-center justify-center bg-white w-[180px]">
+                     class="text-center text-[var(--color-content_76)] font-semibold text-[18px] flex items-center justify-center bg-[var(--color-content_73)] w-[180px]">
                   {{ day | translate }}
                 </div>
               </div>
@@ -113,14 +113,14 @@
                     <div class="absolute"
                          [style.left]="getLeftFromDay(event.year, event.month, event.day) + 'px'"
                          [style.top]="getTopFromStartTime(data.startTime) + 'px'">
-                      <div class="bg-[#F2F4F7] rounded-[8px] border px-[10px] py-2 w-[180px] relative cursor-pointer"
-                        [ngClass]="{'border-[#66b5ff] z-200': selectedEvent === data, 'border-[#D5D7DA]': selectedEvent !== data}"
+                      <div class="bg-[var(--color-content_35)] rounded-[8px] border px-[10px] py-2 w-[180px] relative cursor-pointer"
+                        [ngClass]="{'border-[var(--color-content_47)] z-200': selectedEvent === data, 'border-[var(--color-content_4)]': selectedEvent !== data}"
                         (click)="selectedEvent = data; timeLineShow = true"
                         [style.height]="getTopFromEndTime(event.year, event.month, event.day, data.startTime, data.endTime) + 'px'"
                       >
-                        <div class="font-semibold text-[15px] text-[#111320]">{{ data.title }}</div>
-                        <div class="text-[#111320] text-[12px] mt-[6px]">{{ data.desc }}</div>
-                        <div class="text-[#414651] text-[12px] absolute bottom-2 left-[10px]">{{ data.startTime }} - {{ data.endTime }}</div>
+                        <div class="font-semibold text-[15px] text-[var(--color-content_76)]">{{ data.title }}</div>
+                        <div class="text-[var(--color-content_76)] text-[12px] mt-[6px]">{{ data.desc }}</div>
+                        <div class="text-[var(--color-content_1)] text-[12px] absolute bottom-2 left-[10px]">{{ data.startTime }} - {{ data.endTime }}</div>
                       </div>
                     </div>
                   </ng-container>

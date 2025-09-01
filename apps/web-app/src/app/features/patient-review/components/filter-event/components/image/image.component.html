@@ -1,53 +1,53 @@
-<div class="flex flex-col gap-8 p-8 border-r border-b border-l border-[#dfdfdf] rounded-b-[12px] bg-white">
-  <div class="flex flex-col gap-4 border-b border-[#DFDFDF] pb-4">
-    <div class="flex flex-col border-b border-[#DFDFDF] pb-4">
-      <div class="text-[20px] font-semibold text-[#111320] leading-[27px]">{{ 'REFERRAL' | translate }}</div>
+<div class="flex flex-col gap-8 p-8 border-r border-b border-l border-[var(--color-content_39)] rounded-b-[12px] bg-[var(--color-content_73)]">
+  <div class="flex flex-col gap-4 border-b border-[var(--color-content_39)] pb-4">
+    <div class="flex flex-col border-b border-[var(--color-content_39)] pb-4">
+      <div class="text-[20px] font-semibold text-[var(--color-content_76)] leading-[27px]">{{ 'REFERRAL' | translate }}</div>
       <div class="flex flex-row leading-6 gap-2 mt-3">
-        <div class="text-[18px] text-[#464646]">{{ 'DATE' | translate }}:</div>
-        <div class="text-[18px] text-[#464646] font-semibold">{{ row.referral.date }}</div>
+        <div class="text-[18px] text-[var(--color-content_5)]">{{ 'DATE' | translate }}:</div>
+        <div class="text-[18px] text-[var(--color-content_5)] font-semibold">{{ row.referral.date }}</div>
       </div>
       <div class="flex flex-row leading-6 gap-2 mt-[10px]">
-        <div class="text-[18px] text-[#464646]">{{ 'EXAMINATION' | translate }}:</div>
-        <div class="text-[18px] text-[#464646] font-semibold">{{ row.referral.examination }}</div>
+        <div class="text-[18px] text-[var(--color-content_5)]">{{ 'EXAMINATION' | translate }}:</div>
+        <div class="text-[18px] text-[var(--color-content_5)] font-semibold">{{ row.referral.examination }}</div>
       </div>
       <div class="flex flex-row leading-6 gap-2 mt-[10px]">
-        <div class="text-[18px] text-[#464646]">{{ 'PRIORITY' | translate }}:</div>
-        <div class="text-[18px] text-[#464646] font-semibold">{{ row.referral.priority }}</div>
+        <div class="text-[18px] text-[var(--color-content_5)]">{{ 'PRIORITY' | translate }}:</div>
+        <div class="text-[18px] text-[var(--color-content_5)] font-semibold">{{ row.referral.priority }}</div>
       </div>
     </div>
     <div class="flex flex-col">
-      <div class="text-[20px] font-semibold text-[#111320] leading-[27px]">{{ 'STATEMENT' | translate }}</div>
+      <div class="text-[20px] font-semibold text-[var(--color-content_76)] leading-[27px]">{{ 'STATEMENT' | translate }}</div>
       <div class="flex flex-row gap-2 leading-6 mt-3">
-        <div class="text-[18px] text-[#464646]">{{ 'RADIOLOGIST' | translate }}:</div>
-        <div class="text-[18px] text-[#464646] font-semibold">{{ row.statement.radiologist }}</div>
+        <div class="text-[18px] text-[var(--color-content_5)]">{{ 'RADIOLOGIST' | translate }}:</div>
+        <div class="text-[18px] text-[var(--color-content_5)] font-semibold">{{ row.statement.radiologist }}</div>
       </div>
       <div class="flex flex-row gap-2 leading-6 mt-[10px]">
-        <div class="text-[18px] text-[#464646]">{{ 'DATE' | translate }}:</div>
-        <div class="text-[18px] text-[#464646] font-semibold">{{ row.statement.date }}</div>
+        <div class="text-[18px] text-[var(--color-content_5)]">{{ 'DATE' | translate }}:</div>
+        <div class="text-[18px] text-[var(--color-content_5)] font-semibold">{{ row.statement.date }}</div>
       </div>
       <div class="flex flex-row gap-2 leading-6 mt-[10px]">
-        <div class="text-[18px] text-[#464646]">{{ 'SUMMARY' | translate }}:</div>
-        <div class="text-[18px] text-[#464646] font-semibold">{{ row.statement.summary }}</div>
+        <div class="text-[18px] text-[var(--color-content_5)]">{{ 'SUMMARY' | translate }}:</div>
+        <div class="text-[18px] text-[var(--color-content_5)] font-semibold">{{ row.statement.summary }}</div>
       </div>
     </div>
   </div>
   <div class="flex flex-row gap-4">
     <div class="flex flex-col gap-3">
-      <div class="text-[20px] font-semibold text-[#111320] leading-[27px]">{{ 'LINK_TO_IMAGES' | translate }}</div>
+      <div class="text-[20px] font-semibold text-[var(--color-content_76)] leading-[27px]">{{ 'LINK_TO_IMAGES' | translate }}</div>
       <div class="flex flex-row gap-2 leading-6">
-        <div class="text-[18px] text-[#464646]">{{ 'IMAGE_NAME' | translate }}:</div>
-        <div class="text-[18px] text-[#464646] font-semibold">{{ row.imageName }}</div>
+        <div class="text-[18px] text-[var(--color-content_5)]">{{ 'IMAGE_NAME' | translate }}:</div>
+        <div class="text-[18px] text-[var(--color-content_5)] font-semibold">{{ row.imageName }}</div>
       </div>
 
       <div class="flex gap-2 md:flex-row flex-col">
-        <div class="flex flex-row items-center cursor-pointer p-2 shadow-sm bg-[#0880EA] transition rounded-[6px] gap-1">
-          <mat-icon class="!text-white !text-[13px] !w-[13px] !h-[13px] !font-semibold">open_in_full</mat-icon>
-          <div class="!text-[13px] text-white font-semibold">{{ 'OPEN_IMAGE_IN_A_NEW_TAB' | translate }}</div>
+        <div class="flex flex-row items-center cursor-pointer p-2 shadow-sm bg-[var(--color-content_74)] transition rounded-[6px] gap-1">
+          <mat-icon class="!text-[var(--color-content_73)] !text-[13px] !w-[13px] !h-[13px] !font-semibold">open_in_full</mat-icon>
+          <div class="!text-[13px] text-[var(--color-content_73)] font-semibold">{{ 'OPEN_IMAGE_IN_A_NEW_TAB' | translate }}</div>
         </div>
 
-        <div class="flex flex-row items-center cursor-pointer p-2 shadow-sm bg-[#00447f] transition rounded-[6px] gap-1">
-          <mat-icon class="!text-white !text-[13px] !w-[13px] !h-[13px] !font-semibold">download</mat-icon>
-          <div class="!text-[13px] text-white font-semibold">{{ 'DOWNLOAD_IMAGE' | translate }}</div>
+        <div class="flex flex-row items-center cursor-pointer p-2 shadow-sm bg-[var(--color-content_12)] transition rounded-[6px] gap-1">
+          <mat-icon class="!text-[var(--color-content_73)] !text-[13px] !w-[13px] !h-[13px] !font-semibold">download</mat-icon>
+          <div class="!text-[13px] text-[var(--color-content_73)] font-semibold">{{ 'DOWNLOAD_IMAGE' | translate }}</div>
         </div>
       </div>
     </div>

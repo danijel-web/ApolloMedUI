@@ -1,136 +1,136 @@
 <div class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">
-    <div class="bg-white rounded-[12px] relative flex flex-col w-[330px] sm:w-[500px] md:w-[700px] xl:w-[1210px] max-w-full max-h-[90vh] h-[700px] xl:h-[894px] p-0">
-      <div class="flex-shrink-0 px-6 pt-6 pb-4 rounded-t-[12px] bg-white z-10 sticky top-0">
+    <div class="bg-[var(--color-content_73)] rounded-[12px] relative flex flex-col w-[330px] sm:w-[500px] md:w-[700px] xl:w-[1210px] max-w-full max-h-[90vh] h-[700px] xl:h-[894px] p-0">
+      <div class="flex-shrink-0 px-6 pt-6 pb-4 rounded-t-[12px] bg-[var(--color-content_73)] z-10 sticky top-0">
         <button (click)="closeAddMedicineModal()" class="absolute top-2 right-2 text-gray-400 hover:text-gray-600">
           <mat-icon>close</mat-icon>
         </button>
-        <label class="block text-[18px] font-semibold text-[#343434] mb-0">{{ 'ADD_MEDICATION_LIST' | translate }}</label>
+        <label class="block text-[18px] font-semibold text-[var(--color-content_22)] mb-0">{{ 'ADD_MEDICATION_LIST' | translate }}</label>
       </div>
       <div class="flex-1 overflow-y-auto hide-scrollbar px-6 pb-6">
         <!-- Add your form fields here -->
-        <div class="bg-[#F2F4F7] rounded-[12px] border-[1px] border-[#DFDFDF] p-3">
+        <div class="bg-[var(--color-content_35)] rounded-[12px] border-[1px] border-[var(--color-content_39)] p-3">
           <div class="flex flex-row items-center gap-1 mb-3">
-            <mat-icon class="!text-[#707070] text-[15px]">present_to_all</mat-icon>
-            <div class="text-[15px] text-[#707070]">{{ 'SORT' | translate }}</div>
+            <mat-icon class="!text-[var(--color-content_34)] text-[15px]">present_to_all</mat-icon>
+            <div class="text-[15px] text-[var(--color-content_34)]">{{ 'SORT' | translate }}</div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:flex xl:flex-row items-start gap-6 ">
             <div class="flex flex-col gap-2">
-              <label class="block text-[18px] text-[#464646]">{{ 'MEDICATION_GROUP' | translate }}</label>
+              <label class="block text-[18px] text-[var(--color-content_5)]">{{ 'MEDICATION_GROUP' | translate }}</label>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="medicationGroup_all" />
-                <label class="block text-[15px] text-[#464646]">{{ 'ALL' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'ALL' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="medicationGroup_antibiotics" />
-                <label class="block text-[15px] text-[#464646]">{{ 'ANTIBIOTICS' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'ANTIBIOTICS' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="medicationGroup_heartMedicines" />
-                <label class="block text-[15px] text-[#464646]">{{ 'HEART_MEDICATION_ETC.' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'HEART_MEDICATION_ETC.' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="medicationGroup_farmacaFennia" />
-                <label class="block text-[15px] text-[#464646]">{{ 'FARMACA_FENNIA' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'FARMACA_FENNIA' | translate }}</label>
               </div>
             </div>
             <div class="flex flex-col gap-2">
-              <label class="block text-[18px] text-[#464646]">{{ 'SELF_PRESCRIBED' | translate }}</label>
+              <label class="block text-[18px] text-[var(--color-content_5)]">{{ 'SELF_PRESCRIBED' | translate }}</label>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="selfPrescribed_all" />
-                <label class="block text-[15px] text-[#464646]">{{ 'ALL' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'ALL' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="selfPrescribed_selfDetermined" />
-                <label class="block text-[15px] text-[#464646]">{{ 'SELF_PRESCRIBED' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'SELF_PRESCRIBED' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="selfPrescribed_confirmedByDoctor" />
-                <label class="block text-[15px] text-[#464646]">{{ 'PHYSICIAN_VERIFIED' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'PHYSICIAN_VERIFIED' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="selfPrescribed_awaitingRevision" />
-                <label class="block text-[15px] text-[#464646]">{{ 'PENDING_REVIEW' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'PENDING_REVIEW' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="selfPrescribed_discontinuedByPatient" />
-                <label class="block text-[15px] text-[#464646]">{{ 'DISCONTINUED_BY_PATIENT' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'DISCONTINUED_BY_PATIENT' | translate }}</label>
               </div>
             </div>
             <div class="flex flex-col gap-2">
-              <label class="block text-[18px] text-[#464646]">{{ 'DURATION' | translate }}</label>
+              <label class="block text-[18px] text-[var(--color-content_5)]">{{ 'DURATION' | translate }}</label>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="duration_all" />
-                <label class="block text-[15px] text-[#464646]">{{ 'ALL_DURATIONS' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'ALL_DURATIONS' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="duration_brief" />
-                <label class="block text-[15px] text-[#464646]">{{ 'SHORT_TERM' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'SHORT_TERM' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="duration_prolonged" />
-                <label class="block text-[15px] text-[#464646]">{{ 'LONG_TERM' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'LONG_TERM' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="duration_temporary" />
-                <label class="block text-[15px] text-[#464646]">{{ 'TEMPORARY' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'TEMPORARY' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="duration_continuous" />
-                <label class="block text-[15px] text-[#464646]">{{ 'CONTINUOUS' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'CONTINUOUS' | translate }}</label>
               </div>
             </div>
             <div class="flex flex-col gap-2">
-              <label class="block text-[18px] text-[#464646]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</label>
+              <label class="block text-[18px] text-[var(--color-content_5)]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</label>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="routeOfAdministration_orally" />
-                <label class="block text-[15px] text-[#464646]">{{ 'ORAL' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'ORAL' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="routeOfAdministration_injection" />
-                <label class="block text-[15px] text-[#464646]">{{ 'INJECTION' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'INJECTION' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="routeOfAdministration_locally" />
-                <label class="block text-[15px] text-[#464646]">{{ 'TOPICAL' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'TOPICAL' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="routeOfAdministration_inhaling" />
-                <label class="block text-[15px] text-[#464646]">{{ 'INHALATION' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'INHALATION' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="routeOfAdministration_familyBusiness" />
-                <label class="block text-[15px] text-[#464646]">{{ 'SUPPOSITORY' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'SUPPOSITORY' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="routeOfAdministration_skinSurgery" />
-                <label class="block text-[15px] text-[#464646]">{{ 'DERMATOLOGICAL_SURGERY' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'DERMATOLOGICAL_SURGERY' | translate }}</label>
               </div>
             </div>
             <div class="flex flex-col gap-2">
-              <label class="block text-[18px] text-[#464646]">{{ 'LAST_MODIFIED' | translate }}</label>
+              <label class="block text-[18px] text-[var(--color-content_5)]">{{ 'LAST_MODIFIED' | translate }}</label>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="lastModified_all" />
-                  <label class="block text-[15px] text-[#464646]">All</label>
+                  <label class="block text-[15px] text-[var(--color-content_5)]">All</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="lastModified_lastWeek" />
-                <label class="block text-[15px] text-[#464646]">{{ 'LAST_WEEK' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'LAST_WEEK' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="lastModified_lastMonth" />
-                <label class="block text-[15px] text-[#464646]">{{ 'LAST_MONTH' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'LAST_MONTH' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="lastModified_last3Months" />
-                <label class="block text-[15px] text-[#464646]">{{ 'LAST_3_MONTHS' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'LAST_3_MONTHS' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="lastModified_lastYear" />
-                <label class="block text-[15px] text-[#464646]">{{ 'LAST_6_MONTHS' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'LAST_6_MONTHS' | translate }}</label>
               </div>
               <div class="flex flex-row items-start gap-[6px]">
                 <input type="checkbox" class="mt-[6px]" [(ngModel)]="lastModified_customInterval" />
-                <label class="block text-[15px] text-[#464646]">{{ 'LAST_YEAR' | translate }}</label>
+                <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'LAST_YEAR' | translate }}</label>
               </div>
               <app-date-picker placeholder="{{ 'CUSTOM_TIME_RANGE' | translate }}" [(value)]="lastModifiedDate"></app-date-picker>
               <div *ngIf="lastModifiedDateError" class="text-red-500 text-sm">{{ lastModifiedDateErrorMessage | translate }}</div>
@@ -138,51 +138,51 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:flex xl:flex-row items-end mt-6 gap-6">
             <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
-              <label class="block text-[15px] font-semibold text-[#464646]">{{ 'BY_DIAGNOSIS' | translate }}</label>
-              <label class="block text-[15px] text-[#323232]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</label>
+              <label class="block text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'BY_DIAGNOSIS' | translate }}</label>
+              <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</label>
               <app-input [(value)]="routeOfAdministration" class="w-full h-[42px]"></app-input>
-              <div [ngClass]="routeOfAdministrationError ? 'text-red-500 text-xs' : 'text-[#f2f4f7] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+              <div [ngClass]="routeOfAdministrationError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
             <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
-              <label class="block text-[15px] font-semibold text-[#464646]">&nbsp;</label>
-              <label class="block text-[15px] text-[#323232]">{{ 'DIAGNOSIS' | translate }}</label>
+              <label class="block text-[15px] font-semibold text-[var(--color-content_5)]">&nbsp;</label>
+              <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'DIAGNOSIS' | translate }}</label>
               <app-input [(value)]="diagnosis" class="w-full h-[42px]"></app-input>
-              <div [ngClass]="diagnosisError ? 'text-red-500 text-xs' : 'text-[#f2f4f7] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+              <div [ngClass]="diagnosisError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
             <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
-              <label class="block text-[15px] font-semibold text-[#464646]">{{ 'IF_NEEDED' | translate }}</label>
-              <label class="block text-[15px] text-[#323232]">{{ 'ADD_ADDITIONAL_INFORMATION' | translate }}</label>
+              <label class="block text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'IF_NEEDED' | translate }}</label>
+              <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'ADD_ADDITIONAL_INFORMATION' | translate }}</label>
               <app-input [(value)]="addAdditionalInformation" class="w-full h-[42px]"></app-input>
-              <div [ngClass]="addAdditionalInformationError ? 'text-red-500 text-xs' : 'text-[#f2f4f7] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+              <div [ngClass]="addAdditionalInformationError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
             <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
-              <label class="block text-[15px] font-semibold text-[#464646]">&nbsp;</label>
-              <label class="block text-[15px] text-[#323232]">{{ 'SELECT_TIME_RANGE_IF_NEEDED' | translate }}</label>
+              <label class="block text-[15px] font-semibold text-[var(--color-content_5)]">&nbsp;</label>
+              <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'SELECT_TIME_RANGE_IF_NEEDED' | translate }}</label>
               <app-date-picker placeholder="" [(value)]="selectTimeRange" class="w-full h-[42px]"></app-date-picker>
-              <div [ngClass]="selectTimeRangeError ? 'text-red-500 text-xs' : 'text-[#f2f4f7] text-xs'">{{ selectTimeRangeErrorMessage | translate }}</div>
+              <div [ngClass]="selectTimeRangeError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ selectTimeRangeErrorMessage | translate }}</div>
             </div>
             <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
-              <label class="block text-[15px] font-semibold text-[#464646]">{{ 'SELECT_TIME' | translate }}</label>
-              <label class="block text-[15px] text-[#323232]">{{ 'SELECT_START_DATE' | translate }}</label>
+              <label class="block text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'SELECT_TIME' | translate }}</label>
+              <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'SELECT_START_DATE' | translate }}</label>
               <app-date-picker placeholder="" [(value)]="selectStartDate" class="w-full h-[42px]"></app-date-picker>
-              <div [ngClass]="selectStartDateError ? 'text-red-500 text-xs' : 'text-[#f2f4f7] text-xs'">{{ selectStartDateErrorMessage | translate }}</div>
+              <div [ngClass]="selectStartDateError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ selectStartDateErrorMessage | translate }}</div>
             </div>
           </div>
         </div>
-        <div class="rounded-[12px] border-[1px] border-[#DFDFDF] p-2 xl:p-0 mt-6 overflow-x-auto">
+        <div class="rounded-[12px] border-[1px] border-[var(--color-content_39)] p-2 xl:p-0 mt-6 overflow-x-auto">
           <!-- Table for large screens -->
-          <table class="min-w-full divide-y divide-[#DFDFDF] hidden xl:table">
+          <table class="min-w-full divide-y divide-[var(--color-content_39)] hidden xl:table">
             <thead>
-              <tr class="bg-[#E2E5E9] border-[1px] border-[#DFDFDF]">
+              <tr class="bg-[var(--color-content_40)] border-[1px] border-[var(--color-content_39)]">
                 <th></th>
                 <th></th>
-                <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646]">{{ 'MEDICATION' | translate }}</th>
-                <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646]">{{ 'TABLET' | translate }}</th>
-                <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646]">{{ 'DOSAGE' | translate }}</th>
-                <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646]">{{ 'ROUTE' | translate }}</th>
-                <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646]">{{ 'DOSE_LIMIT' | translate }}</th>
-                <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646]">Status</th>
-                <th class="p-[6px] text-left text-[15px] font-semibold text-[#464646]">{{ 'PROCEDURE' | translate }}</th>
+                <th class="p-[6px] text-left text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'MEDICATION' | translate }}</th>
+                <th class="p-[6px] text-left text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'TABLET' | translate }}</th>
+                <th class="p-[6px] text-left text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'DOSAGE' | translate }}</th>
+                <th class="p-[6px] text-left text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'ROUTE' | translate }}</th>
+                <th class="p-[6px] text-left text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'DOSE_LIMIT' | translate }}</th>
+                <th class="p-[6px] text-left text-[15px] font-semibold text-[var(--color-content_5)]">Status</th>
+                <th class="p-[6px] text-left text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'PROCEDURE' | translate }}</th>
               </tr>
             </thead>
             <tbody>
@@ -191,37 +191,37 @@
                   (mouseleave)="hoveredRowIndex = null"
                   class="transition">
                 <!-- Check -->
-                <td class="p-2 border-[1px] border-[#DFDFDF] text-[#464646]">
+                <td class="p-2 border-[1px] border-[var(--color-content_39)] text-[var(--color-content_5)]">
                   <div class="flex items-center justify-center">
                     <input type="checkbox" [(ngModel)]="row.checked" />
                   </div>
                 </td>
                 <!-- Color -->
-                <td class="p-2 border-[1px] border-[#DFDFDF] text-[#464646]">
+                <td class="p-2 border-[1px] border-[var(--color-content_39)] text-[var(--color-content_5)]">
                   <div class="flex items-center justify-center">
                     <span class="inline-block w-4 h-4 rounded-full" [style.background]="row.color"></span>
                   </div>
                 </td>
                 <!-- Laake -->
-                <td class="py-2 px-4 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646]">{{ row.medicine }}</td>
+                <td class="py-2 px-4 border-[1px] border-[var(--color-content_39)] text-[18px] text-[var(--color-content_5)]">{{ row.medicine }}</td>
                 <!-- Tabl -->
-                <td class="py-2 px-4 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646]">{{ row.table }}</td>
+                <td class="py-2 px-4 border-[1px] border-[var(--color-content_39)] text-[18px] text-[var(--color-content_5)]">{{ row.table }}</td>
                 <!-- Annos -->
-                <td class="py-2 px-4 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646]">{{ row.year }}</td>
+                <td class="py-2 px-4 border-[1px] border-[var(--color-content_39)] text-[18px] text-[var(--color-content_5)]">{{ row.year }}</td>
                 <!-- Reitti -->
-                <td class="py-2 px-4 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646]">{{ row.route }}</td>
+                <td class="py-2 px-4 border-[1px] border-[var(--color-content_39)] text-[18px] text-[var(--color-content_5)]">{{ row.route }}</td>
                 <!-- Annosraja -->
-                <td class="py-2 px-4 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] w-full"><app-progress-bar [progress]="row.annosraja"></app-progress-bar></td>
+                <td class="py-2 px-4 border-[1px] border-[var(--color-content_39)] text-[18px] text-[var(--color-content_5)] w-full"><app-progress-bar [progress]="row.annosraja"></app-progress-bar></td>
                 <!-- Status -->
-                <td class="py-2 px-4 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646]"><div class="w-[150px]">{{ row.status }}</div></td>
+                <td class="py-2 px-4 border-[1px] border-[var(--color-content_39)] text-[18px] text-[var(--color-content_5)]"><div class="w-[150px]">{{ row.status }}</div></td>
                 <!-- Toimenpode -->
-                <td class="py-2 px-4 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646]">
+                <td class="py-2 px-4 border-[1px] border-[var(--color-content_39)] text-[18px] text-[var(--color-content_5)]">
                   <div class="flex flex-row items-center justify-between">
                     <ng-container *ngIf="hoveredRowIndex === i; else emptyButtons">
                       <div class="flex flex-row gap-2 w-full">
-                        <button class="bg-[#0880EA] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'CHANGE' | translate }}</button>
-                        <button class="bg-[#00447F] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
-                        <button class="bg-[#C6CED9] text-[#00265E] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
+                        <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'CHANGE' | translate }}</button>
+                        <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
+                        <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
                       </div>
                     </ng-container>
                     <ng-template #emptyButtons>
@@ -238,13 +238,13 @@
           </table>
           <!-- Card layout for small screens -->
           <div class="flex flex-col gap-4 xl:hidden">
-            <div *ngFor="let row of medicineTableData; let i = index" class="bg-white rounded-lg shadow border border-[#DFDFDF] p-4">
+            <div *ngFor="let row of medicineTableData; let i = index" class="bg-[var(--color-content_73)] rounded-lg shadow border border-[var(--color-content_39)] p-4">
               <div class="flex items-center gap-2 mb-2">
                 <input type="checkbox" [(ngModel)]="row.checked" />
                 <span class="inline-block w-4 h-4 rounded-full" [style.background]="row.color"></span>
                 <span class="font-semibold text-lg">{{ row.medicine }}</span>
               </div>
-              <div class="flex flex-wrap gap-2 text-[15px] text-[#464646] mb-2">
+              <div class="flex flex-wrap gap-2 text-[15px] text-[var(--color-content_5)] mb-2">
                 <span><b>{{ 'TABLET' | translate }}:</b> {{ row.table }}</span>
                 <span><b>{{ 'DOSAGE' | translate }}:</b> {{ row.year }}</span>
                 <span><b>{{ 'ROUTE' | translate }}:</b> {{ row.route }}</span>
@@ -255,15 +255,15 @@
                 <app-progress-bar [progress]="row.annosraja"></app-progress-bar>
               </div>
               <div class="flex flex-row gap-2 mt-2">
-                <button class="bg-[#0880EA] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'CHANGE' | translate }}</button>
-                <button class="bg-[#00447F] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
-                <button class="bg-[#C6CED9] text-[#00265E] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
+                <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'CHANGE' | translate }}</button>
+                <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'STOP' | translate }}</button>
+                <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'RECIPE' | translate }}</button>
               </div>
             </div>
           </div>
         </div>
         <div class="flex flex-row items-center justify-start mt-4">
-          <button class="bg-[#00447F] text-white px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
+          <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 shadow-sm py-1 rounded-[6px] text-[13px] font-semibold">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
         </div>
       </div>
     </div>

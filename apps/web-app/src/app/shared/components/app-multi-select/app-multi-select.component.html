@@ -1,5 +1,5 @@
 <div class="app-multi-select-dropdown relative w-full">
-  <button type="button" class="w-full border border-gray-300 rounded px-4 py-2 text-left text-gray-700 bg-white focus:outline-none flex items-center" (click)="toggleDropdown()">
+  <button type="button" class="w-full border border-[var(--color-content_39)] rounded px-4 py-2 text-left text-gray-700 bg-[var(--color-content_73)] focus:outline-none flex items-center" (click)="toggleDropdown()">
     <ng-container *ngIf="prefixIcon && prefixIcon.length > 0">
       <mat-icon class="mr-2">{{prefixIcon}}</mat-icon>
     </ng-container>
@@ -21,11 +21,11 @@
       <mat-icon class="ml-2">arrow_drop_down</mat-icon>
     </ng-template>
   </button>
-  <ul *ngIf="isOpen" class="absolute z-10 w-full bg-white border border-gray-300 text-gray-600 rounded mt-1 shadow-lg max-h-60 overflow-auto">
+  <ul *ngIf="isOpen" class="absolute z-10 w-full bg-[var(--color-content_73)] border border-[var(--color-content_39)] text-gray-600 rounded mt-1 shadow-lg max-h-60 overflow-auto">
     <li *ngFor="let option of filteredOptions; let i = index"
         (click)="selectOption(option.value)"
         class="hover:bg-blue-100 cursor-pointer"
-        [ngClass]="{'border-b border-gray-300': i < filteredOptions.length - 1}">
+        [ngClass]="{'border-b border-[var(--color-content_39)]': i < filteredOptions.length - 1}">
       <div class="flex items-center">
         <input type="checkbox" [checked]="isChecked(option.value)" class="mr-2" />
         <span>{{ option.title }}</span>

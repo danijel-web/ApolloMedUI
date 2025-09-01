@@ -1,5 +1,5 @@
 <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/10" (click)="close.emit()">
-    <div class="bg-white w-full max-w-lg rounded-xl shadow-xl border border-gray-200 flex flex-col overflow-hidden pointer-events-auto animate-fade-in-up"
+    <div class="bg-[var(--color-content_73)] w-full max-w-lg rounded-xl shadow-xl border border-[var(--color-content_16)] flex flex-col overflow-hidden pointer-events-auto animate-fade-in-up"
         (click)="$event.stopPropagation()">
 
         <!-- Header -->
@@ -24,7 +24,7 @@
         <div class="flex-1 px-5 py-4 overflow-y-auto">
             <p class="text-sm font-semibold text-gray-600 mb-2">New Note</p>
             <textarea [(ngModel)]="notesText" placeholder="Write something..." rows="8"
-                class="w-full text-sm bg-white border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+                class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-lg p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
         </div>
 
     </div>

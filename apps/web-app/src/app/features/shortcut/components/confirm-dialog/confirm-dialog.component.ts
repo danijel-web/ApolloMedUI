@@ -13,11 +13,11 @@ import { MatButtonModule } from '@angular/material/button';
       <p class="text-gray-600 mb-6">Are you sure you want to delete this shortcut?</p>
       <div class="flex justify-end gap-2">
         <button mat-raised-button type="button" (click)="onCancel()"
-          class="!bg-[#C6CED9] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#b5bec9]">
+          class="!bg-[var(--color-content_75)] !rounded-md !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_62)]">
           <p class="py-1">Cancel</p>
         </button>
         <button mat-raised-button color="warn" type="button"
-          class="!bg-[#dc3545] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#bb2d3b]"
+          class="!bg-[var(--color-content_63)] !rounded-md !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_64)]"
           (click)="onConfirm()">
           <p class="py-1">Delete</p>
         </button>
