@@ -5,8 +5,8 @@
     <button (click)="onClose()" class="absolute top-0 -right-10 bg-[var(--color-content_73)] rounded-[var(--rounded_full)] p-1 hover:bg-gray-100 flex items-center justify-center cursor-pointer z-160" aria-label="Close modal">
       <mat-icon class="!text-[var(--color-content_9)] !w-5 !h-5 !mr-[2px] !mb-[2px]">close</mat-icon>
     </button>
-    <label class="block text-[20px] font-semibold text-[var(--color-content_5)] mb-2">{{ 'TEST_ORDER' | translate }}</label>
-    <label class="block text-[18px] font-semibold text-[var(--color-content_5)] mb-6">{{ 'SELECT_TESTS_FROM_A_LIST' | translate }}</label>
+    <label class="block text-[20px] font-[var(--font_semi)] text-[var(--color-content_5)] mb-2">{{ 'TEST_ORDER' | translate }}</label>
+    <label class="block text-[18px] font-[var(--font_semi)] text-[var(--color-content_5)] mb-6">{{ 'SELECT_TESTS_FROM_A_LIST' | translate }}</label>
     <app-multi-select placeholder="" [options]="testOrderOptions" [selected]="selectedTestOrder" (selectedChange)="onSelectedChange($event)" prefixIcon="search" suffixIcon="mic_none"></app-multi-select>
   </div>
 </div>

@@ -11,8 +11,8 @@
 
 <div  *ngIf="!isLoading && !error" class=" w-full h-full">
   <div>
-    <p class="text-[20px] font-semibold text-[var(--color-content_76)] leading-[27px]">{{ 'DISCLOSURES' | translate }}</p>
-    <p class="text-[var(--color-content_76)] text-[16px] font-semibold  leading-[21px] mt-[10px]">{{ 'THE_PATIENT_HAS_BEEB_INFORMED' | translate }}</p>
+    <p class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'DISCLOSURES' | translate }}</p>
+    <p class="text-[var(--color-content_76)] text-[16px] font-[var(--font_semi)]  leading-[21px] mt-[10px]">{{ 'THE_PATIENT_HAS_BEEB_INFORMED' | translate }}</p>
     <div class="mt-4 space-y-3">
       <div class="flex items-center cursor-pointer text-[16px] text-[var(--color-content_1)] leading-[21px]">
         <input type="checkbox" [(ngModel)]="informedAboutNPDR" class="mr-[11px]">
@@ -25,8 +25,8 @@
     </div>
   </div>
   <div class="mt-[47px] mb-4">
-    <p class="text-[20px] font-semibold leading-[27px] text-[var(--color-content_76)]">{{ 'CONSENTS' | translate }}</p>
-    <p class="text-[var(--color-content_76)] text-[16px] font-semibold mt-[10px] leading-[21px]">{{ 'THE_PATIENT_CONSENTS_TO_THE_DISCLOSURE_OF_INFORMATION' | translate }}</p>
+    <p class="text-[20px] font-[var(--font_semi)] leading-[27px] text-[var(--color-content_76)]">{{ 'CONSENTS' | translate }}</p>
+    <p class="text-[var(--color-content_76)] text-[16px] font-[var(--font_semi)] mt-[10px] leading-[21px]">{{ 'THE_PATIENT_CONSENTS_TO_THE_DISCLOSURE_OF_INFORMATION' | translate }}</p>
     <p class=" text-[16px] text-[var(--color-content_1)] mt-6 leading-[21px]">{{ 'DISCLOSURE_OF_INFORMATION' | translate }}:</p>
     <div class="mt-3 space-y-3">
       <div class="flex items-center cursor-pointer ">
@@ -37,7 +37,7 @@
         </div>
       </div>
 
-      <div class=" btn-shadow text-[13px] font-semibold text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-[var(--rounded_6)] w-fit" >
+      <div class=" btn-shadow text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-[var(--rounded_6)] w-fit" >
         {{ 'WITHDRAW_CONSENT' | translate }}
       </div>
     </div>
@@ -56,8 +56,8 @@
     </p>
   </div>
   <div class="mt-8">
-    <p class="text-[20px] font-semibold text-[var(--color-content_76)] leading-[27px]">{{ 'SMS_AND_EMAIL_CONSENTS' | translate }}</p>
-    <p class="text-[16px] font-semibold text-[var(--color-content_76)] leading-[21px] mt-4">{{ 'THE_PATIENT_ALLOWS' | translate }}:</p>
+    <p class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'SMS_AND_EMAIL_CONSENTS' | translate }}</p>
+    <p class="text-[16px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[21px] mt-4">{{ 'THE_PATIENT_ALLOWS' | translate }}:</p>
     <div class="mt-4 space-y-3">
       <div class="flex items-center  cursor-pointer text-[16px] text-[var(--color-content_1)]">
         <input type="checkbox" [(ngModel)]="remindersBySms" class="mr-2">
@@ -75,10 +75,10 @@
   </div>
   <div class="w-full h-[1px] bg-[var(--color-content_16)] my-4"></div>
   <div class="flex justify-start gap-4">
-    <button class="px-6 py-2 bg-[var(--color-content_74)] font-semibold text-[var(--color-content_73)] rounded hover:bg-blue-700 transition btn-shadow " type="button" (click)="save()" >
+    <button class="px-6 py-2 bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition btn-shadow " type="button" (click)="save()" >
       {{ 'SAVE' | translate }}
     </button>
-    <button class="px-6 py-2 bg-[var(--color-content_75)] font-semibold text-gray-800 rounded hover:bg-gray-400 transition btn-shadow " type="button" >
+    <button class="px-6 py-2 bg-[var(--color-content_75)] font-[var(--font_semi)] text-gray-800 rounded hover:bg-gray-400 transition btn-shadow " type="button" >
       {{ 'CLOSE' | translate }}
     </button>
   </div>

@@ -1,19 +1,19 @@
 <div class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">
   <div class="relative w-[300px] md:w-[628px] min-h-[200px] rounded-[var(--rounded_12)] bg-[var(--color-content_73)]">
     <div class="px-8 py-4 bg-[var(--color-content_35)] rounded-t-[var(--rounded_12)] border border-[var(--color-content_39)]">
-      <div class="text-[var(--color-content_22)] text-[24px] font-semibold">{{ 'PRESCRIBE_NEW_MEDICATION' | translate }}</div>
+      <div class="text-[var(--color-content_22)] text-[24px] font-[var(--font_semi)]">{{ 'PRESCRIBE_NEW_MEDICATION' | translate }}</div>
       <div class="text-[var(--color-content_22)] text-[18px] mt-1">{{ 'FILL_IN_THE_FORM_BELOW_TO_PRESCRIBE_A_NEW_MEDICATION' | translate }}.</div>
     </div>
     <div class="px-8 py-4 bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)] border border-[var(--color-content_39)] max-h-[calc(90vh-160px)] overflow-y-auto hode-scrollbar">
       <div class="flex flex-row items-center justify-between border-b-[1px] border-[var(--color-content_39)] pb-2">
-        <span class="text-[14px] text-[var(--color-content_11)] font-semibold">{{ patient?.fullName }}, {{ patient?.city }}</span>
+        <span class="text-[14px] text-[var(--color-content_11)] font-[var(--font_semi)]">{{ patient?.fullName }}, {{ patient?.city }}</span>
         <div class="flex flex-row items-center gap-2">
-          <span class="text-[14px] text-[var(--color-content_11)] font-semibold">{{ patient?.updatedAt }}</span>
+          <span class="text-[14px] text-[var(--color-content_11)] font-[var(--font_semi)]">{{ patient?.updatedAt }}</span>
           <mat-icon class="!text-[14px] !text-[var(--color-content_11)] !cursor-pointer !w-[14px] !h-[14px]">edit</mat-icon>
         </div>
       </div>
       <div class="mt-6 flex flex-col gap-4 border-b-[1px] border-[var(--color-content_39)] pb-4">
-        <div class="text-[20px] text-[var(--color-content_76)] font-semibold">{{ 'PATIENT_INFORMATION' | translate }}</div>
+        <div class="text-[20px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'PATIENT_INFORMATION' | translate }}</div>
         <div class="md:flex grid grid-cols-1 md:flex-row gap-4 items-center">
           <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[var(--color-content_5)]">{{ 'NAME' | translate }}:</label>
@@ -39,7 +39,7 @@
       </div>
 
       <div class="mt-6 flex flex-col gap-4 border-b-[1px] border-[var(--color-content_39)] pb-4">
-        <div class="text-[20px] text-[var(--color-content_76)] font-semibold">{{ 'PRESCRIBE_MEDICATION' | translate }}</div>
+        <div class="text-[20px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'PRESCRIBE_MEDICATION' | translate }}</div>
         <div class="flex flex-row gap-4 items-center">
           <div class="flex-1">
             <label class="block mb-2 text-[18px] text-[var(--color-content_5)]">{{ 'CHOOSE_MEDICINE' | translate }}:</label>

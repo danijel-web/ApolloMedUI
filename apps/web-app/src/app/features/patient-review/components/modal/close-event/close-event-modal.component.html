@@ -8,13 +8,13 @@
         <div class="flex flex-col overflow-y-auto hide-scrollbar lg:px-20 lg:py-14 px-4 py-4">
             <!-- header -->
             <div class="flex flex-col gap-[5px] pb-10 border-b border-[var(--color-content_90)]">
-              <div class="flex text-[24px] leading-[32px] font-semibold text-[var(--color-content_76)]">{{ 'ARE_YOU_SURE_YOU_WANT_TO_CLOSE_THIS_VISIT' | translate }}</div>
+              <div class="flex text-[24px] leading-[32px] font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'ARE_YOU_SURE_YOU_WANT_TO_CLOSE_THIS_VISIT' | translate }}</div>
               <div class="flex text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PREVIEW_BEFORE_CLOSING' | translate }}</div>
             </div>
 
             <!-- visit note -->
             <div class="mt-12 pb-10 flex flex-col gap-6 border-b border-[var(--color-content_90)]">
-              <div class="text-[24px] leading-[32px] font-semibold text-[var(--color-content_76)]">{{ 'VISIT_NOTE' | translate }}</div>
+              <div class="text-[24px] leading-[32px] font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'VISIT_NOTE' | translate }}</div>
               <div class="border border-[var(--color-content_44)] rounded-[var(--rounded_12)] flex flex-col gap-6">
                 <div class="flex flex-col">
                   <div class="text-[20px] leading-[27px] text-[var(--color-content_76)] pt-[11px] pb-[10px] pl-[24px] rounded-t-[var(--rounded_12)] bg-[var(--color-content_35)]">{{ 'VISIT_SUMMARY' | translate }}</div>
@@ -39,7 +39,7 @@
 
            <!-- hospital referral --> 
             <div class="mt-12 pb-8 flex flex-col gap-6 border-b border-[var(--color-content_90)]">
-                <div class="text-[24px] leading-[32px] font-semibold text-[var(--color-content_76)]">{{ 'HOSPITAL_REFERRAL' | translate }}</div>
+                <div class="text-[24px] leading-[32px] font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'HOSPITAL_REFERRAL' | translate }}</div>
                 <div class="border border-[var(--color-content_90)] rounded-[var(--rounded_12)] flex flex-col">
 
                     <div class="flex flex-col">
@@ -49,21 +49,21 @@
                             <tbody>
                                 <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
                                     <td class="modal-td py-3 px-6 border-r-[1px] border-[var(--color-content_39)] align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'NAME' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'NAME' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px]  mt-2">{{ createReferralData?.name }}</div>
                                     </td>
                                     <td class="modal-td py-3 px-6 text-[18px] leading-[24px] align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px]  mt-2">{{ createReferralData?.personalId }}</div>
                                     </td>
                                 </tr>
                                 <tr class="text-[var(--color-content_5)]">
                                     <td class="modal-td py-3 px-6 border-r-[1px] border-[var(--color-content_39)] align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'IDENTIFICATION_METHOD' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'IDENTIFICATION_METHOD' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px] mt-2">{{ createReferralData?.identificationMethod }}</div>
                                     </td>
                                     <td class="modal-td py-3 px-6 text-[18px] align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'ADDITIONAL_EXPLANATION_FOR_IDENTIFICATION' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'ADDITIONAL_EXPLANATION_FOR_IDENTIFICATION' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px] mt-2">{{ createReferralData?.additionalExplanation }}</div>
                                     </td>
                                 </tr>
@@ -90,28 +90,28 @@
                             <tbody>
                                 <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
                                     <td class="modal-td py-3 px-6 border-r-[1px] border-[var(--color-content_39)] align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'REASON_FOR_TREATMENT' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'REASON_FOR_TREATMENT' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.reasonForTreatment === 'other' ? createPrescriptionData?.reasonForTreatmentDesc : createPrescriptionData?.reasonForTreatment }}</div>
                                     </td>
                                     <td class="modal-td py-3 px-6 text-[18px] leading-[24px] align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'ACTIVE_INGREDIENT' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'ACTIVE_INGREDIENT' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.activeIngredient }}</div>
                                     </td>
                                 </tr>
                                 <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
                                     <td class="modal-td py-3 px-6 align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'PURPOSE_OF_MEDICATION' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'PURPOSE_OF_MEDICATION' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.purposeOfMedication }}</div>
                                     </td>
                                     <td class="modal-td py-3 px-6 align-top"></td>
                                 </tr>
                                 <tr class="text-[var(--color-content_5)]">
                                     <td class="modal-td flex-1 py-3 px-6 border-r-[1px] border-[var(--color-content_39)] text-[14px] align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'ENTRY_METHOD' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'ENTRY_METHOD' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.entryMethod }}</div>
                                     </td>
                                     <td class="modal-td flex-1 py-3 px-6 text-[18px] align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'DOSAGE_INSTRUCTIONS' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'DOSAGE_INSTRUCTIONS' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px]  mt-2">{{ createPrescriptionData?.dosageInstructions }}</div>
                                     </td>
                                 </tr>
@@ -139,31 +139,31 @@
                             <tbody>
                                 <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
                                     <td class="modal-td flex-1 py-3 px-6 border-r-[1px] border-[var(--color-content_39)] align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'PACKAGE_SIZE' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'PACKAGE_SIZE' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.packageSize }}</div>
                                     </td>
                                     <td class="modal-td flex-1 py-3 px-6 text-[18px] align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'NUMBER_OF_PACKAGES' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'NUMBER_OF_PACKAGES' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.numberOfPackages }}</div>
                                     </td>
                                 </tr>
                                 <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
                                     <td class="modal-td flex-1 py-3 px-6 border-r-[1px] border-[var(--color-content_39)] align-top">
-                                        <div class="text-[14px]  leading-[19px] font-semibold">{{ 'MEDICATION_START_DATE' | translate }}:</div>
+                                        <div class="text-[14px]  leading-[19px] font-[var(--font_semi)]">{{ 'MEDICATION_START_DATE' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.medicationStartDate }}</div>
                                     </td>
                                     <td class="modal-td flex-1 py-3 px-6 text-[18px] align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'PERMANENT_MEDICATION' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'PERMANENT_MEDICATION' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px] mt-2 ">{{ createPrescriptionData?.permanentMedication }}</div>
                                     </td>
                                 </tr>
                                 <tr class="text-[var(--color-content_5)]">
                                     <td class="modal-td flex-1 py-3 px-6 border-r-[1px] border-[var(--color-content_39)] text-[14px] align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'ITERATION' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'ITERATION' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px] mt-2">{{createPrescriptionData?.iteration }}</div>
                                     </td>
                                     <td class="modal-td flex-1 py-3 px-6 text-[18px] align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'EXPIRATION_DATE' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'EXPIRATION_DATE' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.expirationDate }}</div>
                                     </td>
                                 </tr>
@@ -192,7 +192,7 @@
                             <tbody>
                                 <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
                                     <td class=" py-3 px-6 text-[var(--color-content_5)] align-top flex flex-col gap-[6px]">
-                                        <div class="text-[14px] leading-[19px] font-semibold flex-1">{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)] flex-1">{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px] flex flex-col gap-2 ml-4 mt-2">
                                             <div *ngIf="createPrescriptionData?.medicationSubstitutionProhibition" class="flex items-center">
                                                 <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
@@ -219,7 +219,7 @@
                                 </tr>
                                 <tr class="text-[var(--color-content_5)] ">
                                     <td class=" py-3 px-6 text-[18px] leading-[24px] align-top">
-                                        <div class="text-[14px] leading-[19px] font-semibold">{{ 'MESSAGE_TO_PHARMACY' | translate }}:</div>
+                                        <div class="text-[14px] leading-[19px] font-[var(--font_semi)]">{{ 'MESSAGE_TO_PHARMACY' | translate }}:</div>
                                         <div class="text-[18px] leading-[24px] mt-2">{{ createPrescriptionData?.messageToPharmacy }}</div>
                                     </td>
                                 </tr>

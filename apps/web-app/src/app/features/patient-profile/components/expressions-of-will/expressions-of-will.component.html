@@ -11,14 +11,14 @@
 
 <div *ngIf="!isLoading && !error" class="w-full h-full">
   <div>
-    <p class="text-[20px] font-semibold leading-[27px] text-[var(--color-content_76)]">{{ 'LIVING_WILL' | translate }}</p>
+    <p class="text-[20px] font-[var(--font_semi)] leading-[27px] text-[var(--color-content_76)]">{{ 'LIVING_WILL' | translate }}</p>
     <div class="mt-4 max-w-[600px]">
       <app-input [(value)]="livingWillText"
         placeholder="{{ 'THE_PATIENT_DOES_NOT_HAVE_A_LIVING_WILL' | translate }}"></app-input>
     </div>
   </div>
   <div class="mt-12">
-    <p class="text-[20px] font-semibold text-[var(--color-content_76)] leading-[27px]">{{ 'ORGAN_DONATION_WILL' | translate }}</p>
+    <p class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'ORGAN_DONATION_WILL' | translate }}</p>
     <div class="mt-4 max-w-[600px]">
       <div class="space-y-3">
         <div class="flex items-center cursor-pointer text-[16px] text-[var(--color-content_1)]">
@@ -39,10 +39,10 @@
   <div class="mt-12">
     <div class="w-full h-[1px] bg-[var(--color-content_16)] my-4"></div>
     <div class="flex justify-start gap-4">
-      <button class="px-6 py-2 bg-[var(--color-content_74)] font-semibold text-[var(--color-content_73)] rounded hover:bg-blue-700 transition btn-shadow " type="button" (click)="save()">
+      <button class="px-6 py-2 bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition btn-shadow " type="button" (click)="save()">
         {{ 'SAVE' | translate }}
       </button>
-      <button class="px-6 py-2 bg-[var(--color-content_75)] font-semibold text-gray-800 rounded hover:bg-gray-400 transition btn-shadow " type="button">
+      <button class="px-6 py-2 bg-[var(--color-content_75)] font-[var(--font_semi)] text-gray-800 rounded hover:bg-gray-400 transition btn-shadow " type="button">
         {{ 'CLOSE' | translate }}
       </button>
     </div>

@@ -30,7 +30,7 @@
 
         <div class="flex items-center gap-3">
           <img [src]="lang.flag" alt="{{ lang.label }}" class="h-5 w-5 rounded-[var(--rounded_full)] shadow-sm" />
-          <span class="text-sm font-medium text-gray-800 group-hover:text-blue-600">{{ lang.label }}</span>
+          <span class="text-sm font-[var(--font_medium)] text-gray-800 group-hover:text-blue-600">{{ lang.label }}</span>
         </div>
 
         <!-- ✅ Selected check icon -->
@@ -50,7 +50,7 @@
     </button>
 
     <mat-menu #userMenu="matMenu">
-      <div class="px-4 py-2 text-sm text-muted" style="font-weight: 500;">
+      <div class="px-4 py-2 text-sm text-muted font-[var(--font_medium)]">
         {{ userName }}!
       </div>
       <button mat-menu-item (click)="goToProfile()">

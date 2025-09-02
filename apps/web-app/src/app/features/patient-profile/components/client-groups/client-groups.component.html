@@ -13,7 +13,7 @@
   <div class=" w-full flex flex-row gap-x-6">
     <div class=" flex flex-1 flex-col">
       <div class=" w-full">
-        <p class="text-[20px] font-semibold leading-[27px] text-[var(--color-content_76)]">{{ 'CLIENT_GROUPS' | translate }}</p>
+        <p class="text-[20px] font-[var(--font_semi)] leading-[27px] text-[var(--color-content_76)]">{{ 'CLIENT_GROUPS' | translate }}</p>
         <p class="text-[var(--color-content_1)] text-[16px] mt-4 leading-6">{{ 'THIS_SECTION_LISTS_THE_PATIENT_POSSIBLE_CLIENT_GROUPS' | translate }}.
           <br />
           {{ 'THE_GROUP_MAY_AFFECT_THE_ORGANIZATION_OF_CARE_AND_THE_PATIENT_INFORMATION' | translate }}.
@@ -29,7 +29,7 @@
           <!-- Table for lg and up -->
           <table class="min-w-full bg-[var(--color-content_73)] border border-[var(--color-content_4)] hidden lg:table table-shadow">
             <thead>
-              <tr class="bg-[var(--color-content_40)] text-[var(--color-content_76)] text-[16px] font-semibold leading-[21px]">
+              <tr class="bg-[var(--color-content_40)] text-[var(--color-content_76)] text-[16px] font-[var(--font_semi)] leading-[21px]">
                 <th class="px-4 py-2 text-left w-16"></th>
                 <th class="px-4 py-2 text-left">{{ 'GROUP_NAME' | translate }}</th>
                 <th class="px-4 py-2 text-left">{{ 'CATEGORY' | translate }}</th>
@@ -58,15 +58,15 @@
             <div *ngFor="let group of filteredClientGroups" class="group bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] shadow-sm p-4 flex flex-col mb-2 relative">
               <div class="flex items-center gap-3 mb-2">
                 <div class="w-3 h-3 rounded-[var(--rounded_full)] mr-2" [ngClass]="group.status === 'Active' ? 'bg-[var(--color-content_56)]' : 'bg-[var(--color-content_57)]'" ></div>
-                <div class="font-medium text-base">{{ group.groupName }}</div>
+                <div class="font-[var(--font_medium)] text-base">{{ group.groupName }}</div>
                 <div class="ml-auto text-xs px-2 py-1 rounded" [ngClass]="group.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-[var(--color-content_16)] text-gray-500'">{{ group.status }}</div>
               </div>
-              <div class="text-sm"><span class="font-semibold">{{ 'CATEGORY' | translate }}:</span> {{ group.category }}</div>
-              <div class="text-sm"><span class="font-semibold">{{ 'STARTING' | translate }}:</span> {{ group.startDate.split('T')[0] }}</div>
-              <div class="text-sm"><span class="font-semibold">{{ 'ENDING' | translate }}:</span> {{ group.endDate ? (group.endDate.split('T')[0]) : '-' }}</div>
-              <div class="text-sm"><span class="font-semibold">{{ 'ADDED_BY' | translate }}:</span> {{ group.addedBy }}</div>
-              <div class="text-sm"><span class="font-semibold">{{ 'NOTES' | translate }}:</span> {{ group.notes }}</div>
-              <div class="text-sm"><span class="font-semibold">{{ 'RELATED_SERVICES' | translate }}:</span> {{ group.relatedServices }}</div>
+              <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'CATEGORY' | translate }}:</span> {{ group.category }}</div>
+              <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'STARTING' | translate }}:</span> {{ group.startDate.split('T')[0] }}</div>
+              <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'ENDING' | translate }}:</span> {{ group.endDate ? (group.endDate.split('T')[0]) : '-' }}</div>
+              <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'ADDED_BY' | translate }}:</span> {{ group.addedBy }}</div>
+              <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'NOTES' | translate }}:</span> {{ group.notes }}</div>
+              <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'RELATED_SERVICES' | translate }}:</span> {{ group.relatedServices }}</div>
               <div class="flex justify-between gap-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-0 right-0 bottom-4 px-4">
                 <button class="cursor-pointer inline-flex flex-row items-center gap-x-1 text-[12px] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-[var(--rounded_4)]" (click)="openAddGroupModal(true)">
                   <mat-icon class="text-base !text-[12px] !w-3 !h-3">edit</mat-icon>
@@ -94,7 +94,7 @@
           <button class="absolute top-2 right-2 text-gray-400 hover:text-gray-600" (click)="closeAddGroupModal()">
             <mat-icon>close</mat-icon>
           </button>
-          <h2 class="text-lg font-semibold mb-4">{{ 'ADD_CLIENT_GROUP' | translate }}</h2>
+          <h2 class="text-lg font-[var(--font_semi)] mb-4">{{ 'ADD_CLIENT_GROUP' | translate }}</h2>
           <form (ngSubmit)="saveNewGroup()" autocomplete="off">
             <div class="mb-3">
               <label class="block text-sm mb-1">{{ 'GROUP_NAME' | translate }}</label>
@@ -236,10 +236,10 @@
     <div class="w-full h-[1px] bg-[var(--color-content_16)] my-4"></div>
     <div class="flex justify-start gap-4">
 
-      <button class="px-6 py-2 bg-[var(--color-content_74)] font-semibold text-[var(--color-content_73)] rounded hover:bg-blue-700 transition btn-shadow" type="button" (click)="save()">
+      <button class="px-6 py-2 bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition btn-shadow" type="button" (click)="save()">
         {{ 'SAVE' | translate }}
       </button>
-      <button class="px-6 py-2 bg-[var(--color-content_75)] font-semibold text-gray-800 rounded hover:bg-gray-400 transition btn-shadow" type="button">
+      <button class="px-6 py-2 bg-[var(--color-content_75)] font-[var(--font_semi)] text-gray-800 rounded hover:bg-gray-400 transition btn-shadow" type="button">
         {{ 'CLOSE' | translate }}
       </button>
     </div>

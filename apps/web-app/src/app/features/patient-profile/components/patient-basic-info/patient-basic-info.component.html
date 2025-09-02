@@ -28,7 +28,7 @@
 	<div class="flex flex-col xl:flex-row gap-8 w-full">
 		<!-- Permanent address part -->
 		<div class="flex-1 flex flex-col gap-4">
-			<div class="font-semibold leading-[27px] text-[var(--color-content_76)] text-[20px]">{{ 'PERMANENT_ADDRESS' | translate }}</div>
+			<div class="font-[var(--font_semi)] leading-[27px] text-[var(--color-content_76)] text-[20px]">{{ 'PERMANENT_ADDRESS' | translate }}</div>
 			<div>
 				<label class="block mb-[10px] leading-6 font-[18px] text-[var(--color-content_1)]">{{ 'STREET_ADDRESS' | translate }}:</label>
 				<app-input
@@ -93,7 +93,7 @@
 		</div>
 		<!-- Contact part -->
 		<div class="flex-1 flex flex-col gap-4 mt-8 lg:mt-0">
-			<div class="font-semibold leading-[27px] text-[20px] text-[var(--color-content_76)]">{{ 'CONTACT_INFORMATION' | translate }}</div>
+			<div class="font-[(--font_semi)] leading-[27px] text-[20px] text-[var(--color-content_76)]">{{ 'CONTACT_INFORMATION' | translate }}</div>
 			<div>
 				<label class="block mb-[10px] leading-6 font-[18px] text-[var(--color-content_1)]">{{ 'PHONE' | translate }}:</label>
 				<app-input
@@ -152,7 +152,7 @@
 		<!-- Language and Citizenship part -->
 		<div class="flex-1 flex flex-col" >
 			<div class="flex flex-col gap-4">
-				<div class="font-semibold leading-[27px] text-[var(--color-content_76)] text-[20px]">{{ 'LANGUAGE_AND_CITIZENSHIP' | translate }}</div>
+				<div class="font-[(--font_semi)] leading-[27px] text-[var(--color-content_76)] text-[20px]">{{ 'LANGUAGE_AND_CITIZENSHIP' | translate }}</div>
 				<div>
 					<label class="block mb-[10px] leading-6 font-[18px] text-[var(--color-content_1)]">{{ 'LANGUAGE' | translate }}:</label>
 					<app-select
@@ -196,7 +196,7 @@
 				</div>
 			</div>
 			<div class="flex-1 flex flex-col gap-4 mt-10">
-				<div class="font-semibold leading-[27px] text-[20px] text-[var(--color-content_76)]">{{ 'OCCUPATIONAL_INFORMATION' | translate }}</div>
+				<div class="font-[(--font_semi)] leading-[27px] text-[20px] text-[var(--color-content_76)]">{{ 'OCCUPATIONAL_INFORMATION' | translate }}</div>
 				<div>
 					<label class="block mb-[10px] leading-6 font-[18px] text-[var(--color-content_1)]">{{ 'OCCUPATION' | translate }}:</label>
 					<app-select [options]="occupationOptions" [placeholder]="'SELECT_OCCUPATION' | translate "
@@ -210,7 +210,7 @@
 		</div>
 		<div class="flex flex-1 flex-col justify-start">
 			<div class="flex flex-col gap-4">
-				<div class="font-semibold leading-[27px] font-[20px] text-[var(--color-content_76)]">{{ 'PRIMARY_CONTACT_PERSON' | translate }}</div>
+				<div class="font-[(--font_semi)] leading-[27px] font-[20px] text-[var(--color-content_76)]">{{ 'PRIMARY_CONTACT_PERSON' | translate }}</div>
 				<div class="leading-[24px] mt-9 text-[18px] text-[var(--color-content_1)]">
 					{{ 'NO_CONTACT_PERSON_HAS_BEEN_ADDED_FOR_THE_PATIENT' | translate }}
 				</div>
@@ -242,7 +242,7 @@
 				</div>
 			</div>
 			<div class="flex flex-col gap-4 mt-12">
-				<div class="font-semibold leading-[27px] text-[20px] text-[var(--color-content_76)]">{{ 'MORE_INFORMATION' | translate }}</div>
+				<div class="font-[(--font_semi)] leading-[27px] text-[20px] text-[var(--color-content_76)]">{{ 'MORE_INFORMATION' | translate }}</div>
 				<div>
 					<label class="block mb-[10px] leading-6 font-[18px] text-[var(--color-content_1)]">{{ 'RESIDENT_OF_A_CARE_HOME' | translate }}:</label>
 					<app-select [options]="residentOfCareHomeOptions" [placeholder]="'SELECT_OPTION' | translate "
@@ -260,10 +260,10 @@
 	<!-- Divider and buttons at the bottom -->
 	<div class="w-full h-[1px] bg-[var(--color-content_16)] my-4"></div>
 	<div class="flex justify-start gap-4">
-		<button class="px-6 py-2 bg-[var(--color-content_74)] text-[var(--color-content_73)] font-semibold rounded hover:bg-blue-700 transition btn-shadow " type="button" (click)="savePatientInfo()">
+		<button class="px-6 py-2 bg-[var(--color-content_74)] text-[var(--color-content_73)] font-[(--font_semi)] rounded hover:bg-blue-700 transition btn-shadow " type="button" (click)="savePatientInfo()">
 			{{ 'SAVE' | translate }}
 		</button>
-		<button class="px-6 py-2 bg-[var(--color-content_75)] text-gray-800 font-semibold rounded hover:bg-gray-400 transition btn-shadow " type="button" >
+		<button class="px-6 py-2 bg-[var(--color-content_75)] text-gray-800 font-[(--font_semi)] rounded hover:bg-gray-400 transition btn-shadow " type="button" >
 			{{ 'CLOSE' | translate }}
 		</button>
 	</div>

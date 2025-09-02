@@ -1,7 +1,7 @@
 <div class="flex flex-row gap-8">
   <div class="flex flex-col gap-6 w-1/2 hidden lg:flex ">
     <div class="flex flex-row justify-between items-center">
-      <p class="text-[24px] text-[var(--color-content_22)] font-semibold leading-8">{{ 'PREVIOUS_EVENTS' | translate }}</p>
+      <p class="text-[24px] text-[var(--color-content_22)] font-[var(--font_semi)] leading-8">{{ 'PREVIOUS_EVENTS' | translate }}</p>
       <button class="text-gray-400 hover:text-gray-600" (click)="onClose()">
         <mat-icon>close</mat-icon>
       </button>
@@ -17,7 +17,7 @@
       </div>
       <div class="w-full mt-6 flex flex-col">
         <div class="flex items-center justify-between leading-5">
-          <p class="text-[15px] text-[var(--color-content_76)] font-semibold">{{ 'FILTER' | translate }}:</p>
+          <p class="text-[15px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'FILTER' | translate }}:</p>
           <app-expand-toggle-button [expanded]="isHistoryExpanded"
               (expandedChange)="onHistoryExpandToggle($event)"></app-expand-toggle-button>
         </div>
@@ -61,7 +61,7 @@
 
   <div class="flex flex-col gap-6 w-full lg:w-1/2">
     <div class="flex flex-row justify-between items-center">
-      <p class="text-[24px] text-[var(--color-content_22)] font-semibold leading-8">{{ tableTitle(selectedDepartmentCode) | translate }} ({{ selectedDepartmentCode }})</p>
+      <p class="text-[24px] text-[var(--color-content_22)] font-[var(--font_semi)] leading-8">{{ tableTitle(selectedDepartmentCode) | translate }} ({{ selectedDepartmentCode }})</p>
       <button class="text-gray-400 hover:text-gray-600" (click)="onClose()">
         <mat-icon>close</mat-icon>
       </button>
@@ -77,7 +77,7 @@
       </div>
       <div class="w-full mt-6 flex flex-col">
         <div class="flex items-center justify-between leading-5">
-          <p class="text-[15px] text-[var(--color-content_76)] font-semibold">{{ 'FILTER' | translate }}:</p>
+          <p class="text-[15px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'FILTER' | translate }}:</p>
           <app-expand-toggle-button [expanded]="isFilterExpanded"
               (expandedChange)="onFilterExpandToggle($event)"></app-expand-toggle-button>
         </div>

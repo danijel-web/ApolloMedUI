@@ -21,7 +21,7 @@
         ? 'gap-15'
         : 'gap-4'
   ">
-    <div class="text-[24px] font-semibold text-[var(--color-content_76)]">{{ 'CALENDAR' | translate }}</div>
+    <div class="text-[24px] font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'CALENDAR' | translate }}</div>
 
     <div class="flex" [ngClass]="responsiveClasses">
       <div class="flex"
@@ -102,7 +102,7 @@
             <div style="width:1300px">
               <div class="grid grid-cols-6 gap-[44px]">
                 <div *ngFor="let day of weekDays"
-                     class="text-center text-[var(--color-content_76)] font-semibold text-[18px] flex items-center justify-center bg-[var(--color-content_73)] w-[180px]">
+                     class="text-center text-[var(--color-content_76)] font-[var(--font_semi)] text-[18px] flex items-center justify-center bg-[var(--color-content_73)] w-[180px]">
                   {{ day | translate }}
                 </div>
               </div>
@@ -118,7 +118,7 @@
                         (click)="selectedEvent = data; timeLineShow = true"
                         [style.height]="getTopFromEndTime(event.year, event.month, event.day, data.startTime, data.endTime) + 'px'"
                       >
-                        <div class="font-semibold text-[15px] text-[var(--color-content_76)]">{{ data.title }}</div>
+                        <div class="font-[var(--font_semi)] text-[15px] text-[var(--color-content_76)]">{{ data.title }}</div>
                         <div class="text-[var(--color-content_76)] text-[12px] mt-[6px]">{{ data.desc }}</div>
                         <div class="text-[var(--color-content_1)] text-[12px] absolute bottom-2 left-[10px]">{{ data.startTime }} - {{ data.endTime }}</div>
                       </div>

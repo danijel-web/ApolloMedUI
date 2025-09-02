@@ -14,14 +14,14 @@
     <span *ngIf="eventId" class="text-[var(--color-content_5)]"> &gt; {{ 'EVENT_ID' | translate }}: {{ eventId }}</span>
   </p>
 
-  <p class="text-[24px] text-[var(--color-content_22)] font-semibold mt-6">{{ 'MEDICATION_LIST' | translate }}</p>
+  <p class="text-[24px] text-[var(--color-content_22)] font-[var(--font_semi)] mt-6">{{ 'MEDICATION_LIST' | translate }}</p>
   <div class="mt-6 bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] p-6">
     
     <div class="lg:flex grid grid-cols-1 md:grid-cols-2 lg:flex-row items-center justify-start gap-3 mb-6">
-      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-4 py-3 rounded-[var(--rounded_6)] text-[15px] font-semibold cursor-pointer" (click)="showAddDrugModal = true">{{ 'NEW_MEDICINE' | translate }}</button>
-      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-4 py-3 rounded-[var(--rounded_6)] text-[15px] font-semibold cursor-pointer"  (click)="showApplyPrescriptionCenterModal = true">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</button>
-      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-4 py-3 rounded-[var(--rounded_6)] text-[15px] font-semibold cursor-pointer"  (click)="showRetrieveMedicationsModal = true">{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</button>
-      <button class="btn-shadow bg-[var(--color-content_43)] text-[var(--color-content_76)] px-4 py-3 rounded-[var(--rounded_6)] text-[15px] font-semibold cursor-pointer"  (click)="onTestInteractions()">{{ 'TEST_INTERACTIONS' | translate }}</button>
+      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-4 py-3 rounded-[var(--rounded_6)] text-[15px] font-[var(--font_semi)] cursor-pointer" (click)="showAddDrugModal = true">{{ 'NEW_MEDICINE' | translate }}</button>
+      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-4 py-3 rounded-[var(--rounded_6)] text-[15px] font-[var(--font_semi)] cursor-pointer"  (click)="showApplyPrescriptionCenterModal = true">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</button>
+      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-4 py-3 rounded-[var(--rounded_6)] text-[15px] font-[var(--font_semi)] cursor-pointer"  (click)="showRetrieveMedicationsModal = true">{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</button>
+      <button class="btn-shadow bg-[var(--color-content_43)] text-[var(--color-content_76)] px-4 py-3 rounded-[var(--rounded_6)] text-[15px] font-[var(--font_semi)] cursor-pointer"  (click)="onTestInteractions()">{{ 'TEST_INTERACTIONS' | translate }}</button>
     </div>
       <!-- Add your form fields here -->
       <div class="bg-[var(--color-content_35)] rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] p-3">
@@ -154,31 +154,31 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:flex xl:flex-row items-end mt-6 gap-6">
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
-            <label class="block text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'BY_DIAGNOSIS' | translate }}</label>
+            <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'BY_DIAGNOSIS' | translate }}</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</label>
             <app-input [(value)]="data.routeOfAdministration" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-input>
             <div [ngClass]="routeOfAdministrationError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
-            <label class="block text-[15px] font-semibold text-[var(--color-content_5)]">&nbsp;</label>
+            <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">&nbsp;</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'DIAGNOSIS' | translate }}</label>
             <app-input [(value)]="data.diagnosis" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-input>
             <div [ngClass]="diagnosisError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
-            <label class="block text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'IF_NEEDED' | translate }}</label>
+            <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'IF_NEEDED' | translate }}</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'ADD_ADDITIONAL_INFORMATION' | translate }}</label>
             <app-input [(value)]="data.addAdditionalInformation" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-input>
             <div [ngClass]="addAdditionalInformationError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
-            <label class="block text-[15px] font-semibold text-[var(--color-content_5)]">&nbsp;</label>
+            <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">&nbsp;</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'SELECT_TIME_RANGE_IF_NEEDED' | translate }}</label>
             <app-date-picker plceholder="" [(value)]="data.selectTimeRange" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-date-picker>
             <div [ngClass]="selectTimeRangeError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ selectTimeRangeErrorMessage | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-2 flex-1 min-w-0">
-            <label class="block text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'SELECT_TIME' | translate }}</label>
+            <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'SELECT_TIME' | translate }}</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'SELECT_START_DATE' | translate }}</label>
             <app-date-picker plceholder="" [(value)]="data.startDate" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-date-picker>
             <div [ngClass]="startDateError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ startDateErrorMessage | translate }}</div>
@@ -191,13 +191,13 @@
           <thead>
             <tr class="bg-[var(--color-content_40)9] border-[1px] border-[var(--color-content_39)]">
               <th></th>
-              <th class="p-[6px] text-left text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'MEDICINE' | translate }}</th>
-              <th class="p-[6px] text-left text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'TABLET' | translate }}</th>
-              <th class="p-[6px] text-left text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'DOSAGE' | translate }}</th>
-              <th class="p-[6px] text-left text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'ROUTE' | translate }}</th>
-              <th class="p-[6px] text-left text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'DOSE_LIMIT' | translate }}</th>
-              <th class="p-[6px] text-left text-[15px] font-semibold text-[var(--color-content_5)] w-[200px]">Status</th>
-              <th class="p-[6px] text-left text-[15px] font-semibold text-[var(--color-content_5)]">{{ 'PROCEDURE' | translate }}</th>
+              <th class="p-[6px] text-left text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'MEDICINE' | translate }}</th>
+              <th class="p-[6px] text-left text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'TABLET' | translate }}</th>
+              <th class="p-[6px] text-left text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'DOSAGE' | translate }}</th>
+              <th class="p-[6px] text-left text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'ROUTE' | translate }}</th>
+              <th class="p-[6px] text-left text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'DOSE_LIMIT' | translate }}</th>
+              <th class="p-[6px] text-left text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)] w-[200px]">Status</th>
+              <th class="p-[6px] text-left text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'PROCEDURE' | translate }}</th>
             </tr>
           </thead>
           <tbody>
@@ -228,16 +228,16 @@
                 <div class="flex flex-row items-center justify-between">
                   <ng-container *ngIf="hoveredRowIndex === i; else emptyButtons">
                     <div class="flex flex-row gap-2 w-full">
-                      <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " (click)="onEditMedicine(row, i)">{{ 'CHANGE' | translate }}</button>
-                      <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " >{{ 'STOP' | translate }}</button>
-                      <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " >{{ 'RECIPE' | translate }}</button>
+                      <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] btn-shadow " (click)="onEditMedicine(row, i)">{{ 'CHANGE' | translate }}</button>
+                      <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] btn-shadow " >{{ 'STOP' | translate }}</button>
+                      <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] btn-shadow " >{{ 'RECIPE' | translate }}</button>
                     </div>
                   </ng-container>
                   <ng-template #emptyButtons>
                     <div class="flex flex-row gap-2 w-full" style="visibility: hidden;">
-                      <button class="px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " >{{ 'CHANGE' | translate }}</button>
-                      <button class="px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " >{{ 'STOP' | translate }}</button>
-                      <button class="px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " >{{ 'RECIPE' | translate }}</button>
+                      <button class="px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] btn-shadow " >{{ 'CHANGE' | translate }}</button>
+                      <button class="px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] btn-shadow " >{{ 'STOP' | translate }}</button>
+                      <button class="px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] btn-shadow " >{{ 'RECIPE' | translate }}</button>
                     </div>
                   </ng-template>
                 </div>
@@ -251,7 +251,7 @@
             <div class="flex items-center gap-2 mb-2">
               <input type="checkbox" [(ngModel)]="row.checked" />
               <span class="inline-block w-4 h-4 rounded-[var(--rounded_full)]" [style.background]="row.color"></span>
-              <span class="font-semibold text-lg">{{ row.medicine }}</span>
+              <span class="font-[var(--font_semi)] text-lg">{{ row.medicine }}</span>
             </div>
             <div class="flex flex-wrap gap-2 text-[15px] text-[var(--color-content_5)] mb-2">
               <span><b>{{ 'TABLET' | translate }}:</b> {{ row.tablet }}</span>
@@ -259,20 +259,20 @@
               <span><b>{{ 'ROUTE' | translate }}:</b> {{ row.route }}</span>
               <span><b>{{ 'STATUS' | translate }}:</b> {{ row.status }}</span>
             </div>
-            <div class="gap-2 text-[18px] text-[var(--color-content_5)] w-full"><span class="font-semibold">{{ 'DOSE_LIMIT' | translate }}:</span><app-progress-bar [progress]="row.annosraja"></app-progress-bar></div>
+            <div class="gap-2 text-[18px] text-[var(--color-content_5)] w-full"><span class="font-[var(--font_semi)]">{{ 'DOSE_LIMIT' | translate }}:</span><app-progress-bar [progress]="row.annosraja"></app-progress-bar></div>
 
             <div class="flex flex-row gap-2 mt-2">
-              <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow "  (click)="onEditMedicine(row, i)">{{ 'CHANGE' | translate }}</button>
-              <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " >{{ 'STOP' | translate }}</button>
-              <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold btn-shadow " >{{ 'RECIPE' | translate }}</button>
+              <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] btn-shadow "  (click)="onEditMedicine(row, i)">{{ 'CHANGE' | translate }}</button>
+              <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] btn-shadow " >{{ 'STOP' | translate }}</button>
+              <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] btn-shadow " >{{ 'RECIPE' | translate }}</button>
             </div>
           </div>
         </div>
       </div>
     <div class="flex flex-row items-center justify-start mt-4 gap-3">
-      <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold cursor-pointer btn-shadow "  (click)="onSaveClick()">{{ 'SAVE' | translate }}</button>
-      <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-semibold cursor-pointer btn-shadow "  (click)="onTestInteractions()">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
-      <button class="bg-[var(--color-content_75)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] font-semibold flex flex-row items-center gap-1 cursor-pointer btn-shadow " >
+      <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] cursor-pointer btn-shadow "  (click)="onSaveClick()">{{ 'SAVE' | translate }}</button>
+      <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] cursor-pointer btn-shadow "  (click)="onTestInteractions()">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
+      <button class="bg-[var(--color-content_75)] text-[var(--color-content_73)] px-3 py-1 rounded-[var(--rounded_6)] font-[var(--font_semi)] flex flex-row items-center gap-1 cursor-pointer btn-shadow " >
         <mat-icon class="!text-[13px] !w-[13px] !h-[13px] !text-[var(--color-content_9)]">print</mat-icon>
         <p class="text-[13px] text-[var(--color-content_9)]">{{ 'PRINT' | translate }}</p>
       </button>

@@ -9,7 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
   imports: [CommonModule, MatDialogModule, MatButtonModule],
   template: `
     <div class="p-6 w-full">
-      <h2 class="text-[20px] font-medium text-gray-800 mb-4">Delete Shortcut</h2>
+      <h2 class="text-[20px] font-[var(--font_medium)] text-gray-800 mb-4">Delete Shortcut</h2>
       <p class="text-gray-600 mb-6">Are you sure you want to delete this shortcut?</p>
       <div class="flex justify-end gap-2">
         <button mat-raised-button type="button" (click)="onCancel()"

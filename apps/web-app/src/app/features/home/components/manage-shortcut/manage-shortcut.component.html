@@ -3,7 +3,7 @@
     <div class="w-full flex flex-row justify-end">
       <mat-icon class="!text-gray-700 hover:!text-[var(--color-content_76)] cursor-pointer " (click)="dialogRef.close()">close</mat-icon>
     </div>
-    <h2 class="text-[20px] font-medium text-gray-800 mt-2 mb-6">{{ 'MANAGE_SHORTCUTS' |  translate }}</h2>
+    <h2 class="text-[20px] font-[var(--font_medium)] text-gray-800 mt-2 mb-6">{{ 'MANAGE_SHORTCUTS' |  translate }}</h2>
 
     <div class="flex flex-col gap-4">
       <div *ngFor="let action of actions; let i = index"

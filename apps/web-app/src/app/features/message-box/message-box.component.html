@@ -28,7 +28,7 @@
   <!-- Mobile User List Overlay (screen < 1024px) -->
   <div *ngIf="screenWidth < 1024 && showUserList" class="fixed z-40 top-0 left-0 w-[300px] h-full bg-[var(--color-content_73)] overflow-y-auto p-4 border border-[var(--color-content_4)] rounded-tr-[var(--rounded_12)] rounded-tb-[var(--rounded_12)]">
     <div class="flex justify-between items-center mb-4 p-4">
-      <div class="font-[24px] font-semibold text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
+      <div class="font-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
       <button (click)="toggleUserList()" aria-label="Close user list">
         <mat-icon>close</mat-icon>
       </button>
@@ -37,7 +37,7 @@
     <div *ngFor="let user of userList" class="px-4">
       <div class="border-b border-[var(--color-content_4)] py-4 gap-2 mt-2 cursor-pointer" (click)="selectUser(user.name); toggleUserList()">
         <div class="flex flex-row justify-between items-center" >
-          <span class="font-semibold text-[var(--color-content_76)] text-[16px]">{{ user.name }} - {{ user.age }} y</span>
+          <span class="font-[var(--font_semi)] text-[var(--color-content_76)] text-[16px]">{{ user.name }} - {{ user.age }} y</span>
           <span class="text-[14px] text-[var(--color-content_8)]">{{ user.date | date:'shortTime' }}</span>
         </div>
         <div class="relative">
@@ -50,12 +50,12 @@
 
   <!-- Desktop user List Sidebar (screen >= 1024px) -->
   <div *ngIf="!isLoading && !error && messages.length > 0 && screenWidth >= 1024" class="rounded-[var(--rounded_12)] bg-[var(--color-content_73)] px-6 py-4 flex flex-col w-1/4 border border-[var(--color-content_4)] h-full min-h-0 lg:min-w-[300px] min-w-[200px]">
-    <div class="font-[24px] font-semibold text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
+    <div class="font-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
     <app-input class="mt-4" [(value)]="searchTerm" placeholder="{{ 'SEARCH_FOR_A_PATIENT_OR_DOCTOR_CONVERSATION' | translate }}" suffixIcon="search"></app-input>
     <div *ngFor="let user of userList">
       <div class="border-b border-[var(--color-content_4)] py-4 gap-2 mt-2 cursor-pointer" (click)="selectUser(user.name)">
         <div class="flex flex-row justify-between items-center" >
-          <span class="font-semibold text-[var(--color-content_76)] text-[16px]">{{ user.name }} - {{ user.age }} y</span>
+          <span class="font-[var(--font_semi)] text-[var(--color-content_76)] text-[16px]">{{ user.name }} - {{ user.age }} y</span>
           <span class="text-[14px] text-[var(--color-content_8)]">{{ user.date | date:'shortTime' }}</span>
         </div>
         <div class="relative">
@@ -93,8 +93,8 @@
   <ng-template #chatContent>
     <div class="flex flex-row items-center justify-between border-b border-[var(--color-content_4)] pb-6">
       <div class="flex flex-col gap-[2px]">
-        <div class="font-semibold text-[18px] text-[var(--color-content_76)] cursor-pointer">{{ selectedSender }} - 25 - {{ 'YEAR_OLD' | translate }}</div>
-        <div *ngIf="currentUrl === 'patient'" class="text-[11px] font-semibold text-[var(--color-content_9)] py-[2px] px-[6px] bg-[var(--color-content_75)] rounded-[var(--rounded_10)] w-fit">{{ 'PATIENT_BIG' | translate }}</div>
+        <div class="font-[var(--font_semi)] text-[18px] text-[var(--color-content_76)] cursor-pointer">{{ selectedSender }} - 25 - {{ 'YEAR_OLD' | translate }}</div>
+        <div *ngIf="currentUrl === 'patient'" class="text-[11px] font-[var(--font_semi)] text-[var(--color-content_9)] py-[2px] px-[6px] bg-[var(--color-content_75)] rounded-[var(--rounded_10)] w-fit">{{ 'PATIENT_BIG' | translate }}</div>
       </div>
       <div class="relative flex flex-row items-center gap-4 w-1/3">
         <app-input class="w-full" [(value)]="searchMessage" placeholder="{{ 'SEARCH' | translate }}..." suffixIcon="search"></app-input>

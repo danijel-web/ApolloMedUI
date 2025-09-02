@@ -1,7 +1,7 @@
 <app-top-menu [currentPage]="'patient-overview'" class="w-full"></app-top-menu>
 
 <div class="patient-overview-container 3xl:w-[50%] 2xl:w-[60%] xl:w-[70%] lg:w-[80%] md:w-[90%] sm:w-[95%] mx-auto">
-  <h2 class="text-[24px] font-semibold text-[var(--color-content_76)] mt-12">{{ 'PATIENT_VIEW' | translate }}</h2>
+  <h2 class="text-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] mt-12">{{ 'PATIENT_VIEW' | translate }}</h2>
   <p class="text-[15px] text-[var(--color-content_76)] mt-[6px]">{{ 'COMPLETE_PATIENT_LIST' | translate }}</p>
 
   <div class="mt-[22px] bg-[var(--color-content_73)] h-full border-[1px] border-[var(--color-content_16)] rounded-[var(--rounded_12)] py-6">
@@ -69,7 +69,7 @@
 
             <!-- Button (only visible on hover) -->
             <button
-              class="hidden group-hover:inline-block cursor-pointer ml-2 !normal-case !rounded-[var(--rounded_4)] !text-[var(--color-content_73)] !bg-[var(--color-content_52)] !text-[12px] !font-medium !shadow-none !h-5 !px-3"
+              class="hidden group-hover:inline-block cursor-pointer ml-2 !normal-case !rounded-[var(--rounded_4)] !text-[var(--color-content_73)] !bg-[var(--color-content_52)] !text-[12px] !font-[var(--font_medium)] !shadow-none !h-5 !px-3"
               (click)="viewPatient(patient)">
               {{ 'OPEN_PATIENT' | translate }}
             </button>

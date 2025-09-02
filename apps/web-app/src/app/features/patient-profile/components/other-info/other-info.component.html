@@ -11,21 +11,21 @@
 
 <div *ngIf="!isLoading && !error" class="w-full h-full">
   <div>
-    <p class="text-[20px] font-semibold text-[var(--color-content_76)] leading-[27px]">{{ 'OTHER_INFORMATION' | translate }}</p>
+    <p class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'OTHER_INFORMATION' | translate }}</p>
     <p class="text-[var(--color-content_1)] text-[18px]  mt-[10px] leading-[24px]">
       {{ 'ADDITIONAL_INFORMATION_RELATED_TO_THE_PATIENT_THAT_DOES_NOT_BELONG_TO_OTHER_CATEGORIES' | translate }}.
     </p>
   </div>
 
   <div class="mt-10">
-    <p class="text-[16px] leading-[21px] text-[var(--color-content_76)] font-semibold mb-3">{{ 'NOTES' | translate }}</p>
+    <p class="text-[16px] leading-[21px] text-[var(--color-content_76)] font-[var(--font_semi)] mb-3">{{ 'NOTES' | translate }}</p>
     <div class="max-w-[600px]">
       <app-input [(value)]="additionalNotes" placeholder="{{ 'ENTER_ANY_ADDITIONAL_INFORMATION' | translate }}..."></app-input>
     </div>
   </div>
 
   <div class="mt-8">
-    <p class="text-[16px] leading-[21px] text-[var(--color-content_76)] font-semibold mb-4">{{ 'SPECIAL_ARRANGEMENTS' | translate }}</p>
+    <p class="text-[16px] leading-[21px] text-[var(--color-content_76)] font-[var(--font_semi)] mb-4">{{ 'SPECIAL_ARRANGEMENTS' | translate }}</p>
     <div class="flex items-center cursor-pointer text-[16px] leading-[21px] text-[var(--color-content_1)] mb-[15px]">
       <input type="checkbox" [(ngModel)]="needsSpecialArrangements" class="mr-2">
       {{ 'THE_PATIENT_REQUIRES_SPECIAL_ARRANGEMENTS_AT_THE_APPOINTMENT' | translate }}.
@@ -36,7 +36,7 @@
   </div>
 
   <div class="mt-8">
-    <p class="text-[16px] leading-[21px] text-[var(--color-content_76)] font-semibold mb-4">{{ 'ACCESS_INFORMATION' | translate }}</p>
+    <p class="text-[16px] leading-[21px] text-[var(--color-content_76)] font-[var(--font_semi)] mb-4">{{ 'ACCESS_INFORMATION' | translate }}</p>
     <div class="flex items-center cursor-pointer text-[16px] leading-[21px] text-[var(--color-content_1)] mb-3">
       <input type="checkbox" [(ngModel)]="needsCompanion" class="mr-2">
       {{ 'THE_PATIENT_NEEDS_A_COMPANION_FOR_THE_APPOINTMENT' | translate }}.
@@ -50,10 +50,10 @@
   <div class="mt-12">
     <div class="w-full h-[1px] bg-[var(--color-content_16)] my-4"></div>
     <div class="flex justify-start gap-4">
-      <button class="px-6 py-2 bg-[var(--color-content_74)] font-semibold text-[var(--color-content_73)] rounded hover:bg-blue-700 transition btn-shadow" type="button" (click)="save()" >
+      <button class="px-6 py-2 bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition btn-shadow" type="button" (click)="save()" >
         {{ 'SAVE' | translate }}
       </button>
-      <button class="px-6 py-2 bg-[var(--color-content_75)] font-semibold text-gray-800 rounded hover:bg-gray-400 transition btn-shadow" type="button" >
+      <button class="px-6 py-2 bg-[var(--color-content_75)] font-[var(--font_semi)] text-gray-800 rounded hover:bg-gray-400 transition btn-shadow" type="button" >
         {{ 'CLOSE' | translate }}
       </button>
     </div>

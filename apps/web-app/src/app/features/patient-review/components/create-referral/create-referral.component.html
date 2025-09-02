@@ -1,6 +1,6 @@
 <div class="flex flex-col gap-6">
   <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-    <label class="block text-[20px] leading-[27px] font-semibold text-[var(--color-content_5)]">{{ 'REFERRAL' | translate }}</label>
+    <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'REFERRAL' | translate }}</label>
     <div class="flex flex-col gap-[10px]">
       <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'REFERRING_INSTITUTION/UNIT_AND_ADDRESS' | translate }}</label>
       <textarea [(ngModel)]="data.referingInstitution"  (ngModelChange)="onFieldChange()" rows="5" 
@@ -229,7 +229,7 @@
   </div>
 
   <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-    <label class="block text-[18px] leading-[24px] font-semibold text-[var(--color-content_5)]">{{ 'RECEIVING_HOSPITAL_COMPLETES' | translate }}</label>
+    <label class="block text-[18px] leading-[24px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'RECEIVING_HOSPITAL_COMPLETES' | translate }}</label>
     <table class="min-w-full divide-y divide-[var(--color-content_72)]">
       <tbody>
         <tr>

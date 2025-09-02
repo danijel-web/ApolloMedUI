@@ -1,6 +1,6 @@
 <div class="flex flex-col gap-6">
     <div class=" flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-        <label class="block text-[20px] leading-[27px] font-semibold text-[var(--color-content_5)]">{{ 'FORM_ADDITIONAL_SETTINGS' | translate }}</label>
+        <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'FORM_ADDITIONAL_SETTINGS' | translate }}</label>
         <div class="flex flex-col flex-1 gap-[10px]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'DELAYED_DISPLAY_TO_PATIENT' | translate }}</label>
             <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.delayedDelayedDisplayToPatientOptions" [(value)]="data.delayedDisplayToPatient"></app-select>
@@ -11,7 +11,7 @@
     </div>
 
     <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-        <label class="block text-[20px] leading-[27px] font-semibold text-[var(--color-content_5)]">1 {{ 'CHILD_PERSONAL_INFORMATION' | translate }}</label>
+        <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">1 {{ 'CHILD_PERSONAL_INFORMATION' | translate }}</label>
         <div class="flex flex-row gap-6 items-center">
             <div class="flex-1">
               <label class="block mb-[10px] text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'NAME' | translate }}</label>
@@ -32,7 +32,7 @@
     </div>
 
     <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-        <label class="block text-[20px] leading-[27px] font-semibold text-[var(--color-content_5)]">2 {{ 'INFORMATION_ABOUT_THE_PARENT' | translate }}</label>
+        <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">2 {{ 'INFORMATION_ABOUT_THE_PARENT' | translate }}</label>
         <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
             <div class="flex flex-col gap-[10px] flex-1">
               <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'ID' | translate }}</label>
@@ -71,7 +71,7 @@
     </div>
 
     <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-        <label class="block text-[20px] leading-[27px] font-semibold text-[var(--color-content_5)]">3 {{ 'CHILD_ILLNESS_INFORMATION' | translate }}</label>
+        <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">3 {{ 'CHILD_ILLNESS_INFORMATION' | translate }}</label>
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'DIAGNOSES_PRIORITIZED_FOR_THE_STATEMENT' | translate }}</label>
         
         <!-- Table for xl and up -->
@@ -99,9 +99,9 @@
         <!-- Card layout for smaller screens -->
         <div class="flex flex-col gap-4 xl:hidden">
           <div *ngFor="let diagnosis of data.diagnoses" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] gap-2 shadow-sm border border-[var(--color-content_39)] p-4">
-            <div><span class="font-semibold">{{ 'ICD_TEXT' | translate }}:</span> {{ diagnosis.icdText }}</div>
-            <div><span class="font-semibold">{{ 'ICD_CODE' | translate }}:</span> {{ diagnosis.icdCode }}</div>
-            <div><span class="font-semibold">{{ 'DATE_OF_DIAGNOSIS' | translate }}:</span> {{ diagnosis.date | date:'yyyy-MM-dd' }}</div>
+            <div><span class="font-[var(--font_semi)]">{{ 'ICD_TEXT' | translate }}:</span> {{ diagnosis.icdText }}</div>
+            <div><span class="font-[var(--font_semi)]">{{ 'ICD_CODE' | translate }}:</span> {{ diagnosis.icdCode }}</div>
+            <div><span class="font-[var(--font_semi)]">{{ 'DATE_OF_DIAGNOSIS' | translate }}:</span> {{ diagnosis.date | date:'yyyy-MM-dd' }}</div>
           </div>
         </div>
 
@@ -127,7 +127,7 @@
     </div>
 
     <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-        <label class="block text-[20px] leading-[27px] font-semibold text-[var(--color-content_5)]">4 {{ 'INFORMATION_RELATED_TO_THE_CHILD_CARE' | translate }}</label>
+        <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">4 {{ 'INFORMATION_RELATED_TO_THE_CHILD_CARE' | translate }}</label>
         <label class="block text-[16px] leading-[24px] text-[var(--color-content_5)]">{{ 'THE_PARENT_OR_GUARDIAN_PARTICIPATION_IN_THE_CHILD_CARE_IS_NECESSARY' | translate }}</label>
         <label class="block text-[16px] leading-[24px] text-[var(--color-content_5)] italic">{{ 'THE_CHILD_PARENT_OR_GUARDIAN_MAY_RECEIVE_SPECIAL_CARE' | translate }}</label>
         <div class="flex flex-col gap-4">
@@ -228,7 +228,7 @@
     </div>
 
     <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-        <label class="block text-[20px] leading-[27px] font-semibold text-[var(--color-content_5)]">5 {{ 'EXCEEDING_MAXIMUM_DURATIONS' | translate }}</label>
+        <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">5 {{ 'EXCEEDING_MAXIMUM_DURATIONS' | translate }}</label>
         <label class="block text-[16px] leading-[21px] italic text-[var(--color-content_5)]">{{ 'YOU_CAN_READ_MORE_ABOUT_THE_SPECIAL_CARE_ALLOWANCE_MAXIMUM_DURATIONS' | translate }}.</label>
         
         <div class="flex flex-col gap-4">
@@ -251,7 +251,7 @@
     </div>
 
     <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-        <label class="block text-[20px] leading-[27px] font-semibold text-[var(--color-content_5)]">6 {{ 'OTHER_REMARKS' | translate }}</label>
+        <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">6 {{ 'OTHER_REMARKS' | translate }}</label>
         <div class="flex flex-col gap-2 flex-1">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'ANY_OTHER_RELEVANT_REMARKS' | translate }}:</label>
             <div class="flex flex-row">
@@ -269,7 +269,7 @@
     </div>
 
     <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-        <label class="block text-[20px] leading-[27px] font-semibold text-[var(--color-content_5)]">7 {{ 'CONTACT_PERSON' | translate }}</label>
+        <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">7 {{ 'CONTACT_PERSON' | translate }}</label>
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PERSON_TO_CONTACT_FOR_FURTHER_INFORMATION' | translate }}:</label>
         <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
             <div class="flex flex-col flex-1 gap-[10px]">
@@ -298,7 +298,7 @@
     </div>
 
     <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-        <label class="block text-[20px] leading-[27px] font-semibold text-[var(--color-content_5)]">8 {{ 'SIGNATURE' | translate }}</label>
+        <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">8 {{ 'SIGNATURE' | translate }}</label>
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'I_HEREBY_CERTIFY_THE_ABOVE_TRUTHFULLY_AND_CONSCIENTIOUSLY' | translate }}</label>
         <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
             <div class="flex flex-col flex-1 gap-[10px]">

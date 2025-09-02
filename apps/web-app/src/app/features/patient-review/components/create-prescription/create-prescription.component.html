@@ -1,6 +1,6 @@
 <div class="flex flex-col gap-6">
   <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-    <label class="block text-[20px] leading-[27px] font-semibold text-[var(--color-content_5)]">{{ 'PATIENT_INFORMATION' | translate }}</label>
+    <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'PATIENT_INFORMATION' | translate }}</label>
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row grid-cols-1 gap-4 items-center' : 'grid grid-cols-1 gap-4 items-center'">
       <div class="flex flex-col gap-[10px] w-full">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'NAME' | translate }}:</label>
@@ -27,7 +27,7 @@
   </div>
   
   <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-    <label class="block text-[18px] leading-[24px] font-semibold text-[var(--color-content_5)]">{{ 'TREATMENT_INFORMATION' | translate }}</label>
+    <label class="block text-[18px] leading-[24px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'TREATMENT_INFORMATION' | translate }}</label>
     <div class="flex flex-col gap-[19px]">
       <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'REASON_FOR_TREATMENT' | translate }}</label>
       <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center justify-between' : 'grid grid-cols-1 gap-4 items-center justify-between'">
@@ -73,7 +73,7 @@
   </div>
 
   <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-    <label class="block text-[18px] leading-[24px] font-semibold text-[var(--color-content_5)]">{{ 'MEDICATION_QUANTITY_AND_ADDITIONAL_INFORMATION' | translate }}</label>
+    <label class="block text-[18px] leading-[24px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'MEDICATION_QUANTITY_AND_ADDITIONAL_INFORMATION' | translate }}</label>
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
       <div class="flex flex-col gap-[10px] w-full">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PACKAGE_SIZE' | translate }}:</label>
@@ -114,7 +114,7 @@
   </div>
  
   <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-    <label class="block text-[18px] leading-[24px] font-semibold text-[var(--color-content_5)]">{{ 'OTHER_NOTES' | translate }}</label>
+    <label class="block text-[18px] leading-[24px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'OTHER_NOTES' | translate }}</label>
     <div class="flex flex-col gap-4">
       <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</label>
       <div class="flex flex-row gap-2 items-start">
