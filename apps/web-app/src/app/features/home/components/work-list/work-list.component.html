@@ -1,8 +1,14 @@
 <div class="md:col-span-2 border border-[#e2e8f0] rounded-xl shadow-sm bg-white">
   <!-- Header Section -->
   <div class="flex justify-between items-center px-4 py-3 border-b border-[#e2e8f0]">
-    <div class="flex items-center gap-1 text-sm font-medium cursor-pointer" (click)="loadWorkList(-1)" role="button" aria-label="Load yesterday">
-      <mat-icon class="text-base text-gray-400">chevron_left</mat-icon>
+    <div class="flex items-center gap-1 text-sm font-medium cursor-pointer" 
+         (click)="loadWorkList(-1)" 
+         role="button" 
+         aria-label="Load yesterday"
+         [class.opacity-50]="isLoadingYesterday"
+         [class.cursor-not-allowed]="isLoadingYesterday">
+      <mat-spinner *ngIf="isLoadingYesterday" diameter="16" class="text-gray-400"></mat-spinner>
+      <mat-icon *ngIf="!isLoadingYesterday" class="text-base text-gray-400">chevron_left</mat-icon>
       {{ 'YESTERDAYS_LIST' | translate }}
       <span class="ml-1 text-gray-500">({{ getLabelDate(-1) | date:'EEE, MMM d' }})</span>
     </div>
@@ -19,15 +25,30 @@
       </span>
     </div>
 
-    <div class="flex items-center gap-1 text-sm cursor-pointer" (click)="loadWorkList(1)" role="button" aria-label="Load tomorrow">
+    <div class="flex items-center gap-1 text-sm cursor-pointer" 
+         (click)="loadWorkList(1)" 
+         role="button" 
+         aria-label="Load tomorrow"
+         [class.opacity-50]="isLoadingTomorrow"
+         [class.cursor-not-allowed]="isLoadingTomorrow">
       <span class="ml-1 text-gray-500">({{ getLabelDate(1) | date:'EEE, MMM d' }})</span>
       {{ 'TOMORROWS_LIST' | translate }}
-      <mat-icon class="text-base text-gray-400">chevron_right</mat-icon>
+      <mat-spinner *ngIf="isLoadingTomorrow" diameter="16" class="text-gray-400"></mat-spinner>
+      <mat-icon *ngIf="!isLoadingTomorrow" class="text-base text-gray-400">chevron_right</mat-icon>
     </div>
   </div>
 
   <!-- Work List Items -->
-  <div class="divide-y divide-[#e2e8f0] text-sm">
+  <div class="divide-y divide-[#e2e8f0] text-sm relative">
+    <!-- Loading overlay for worklist -->
+    <div *ngIf="isLoadingYesterday || isLoadingTomorrow" 
+         class="absolute inset-0 bg-white bg-opacity-75 flex items-center justify-center z-10">
+      <div class="flex flex-col items-center gap-2">
+        <mat-spinner diameter="24"></mat-spinner>
+        <span class="text-sm text-gray-500">Loading appointments...</span>
+      </div>
+    </div>
+    
     <div *ngFor="let item of workList; trackBy: trackByAppointment" class="px-4 py-3 min-h-[60px]">
       <div class="grid grid-cols-12 gap-4 items-center">
         <!-- Left content - takes 7 columns -->

@@ -1,4 +1,13 @@
-<form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="md:mx-10 mx-5">
+<form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="md:mx-10 mx-5" [class.opacity-50]="loading">
+  <!-- Loading Overlay -->
+  <div *ngIf="loading" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 flex flex-col items-center gap-4">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p class="text-lg font-medium text-gray-700">Creating appointment...</p>
+      <p class="text-sm text-gray-500">Please wait while we process your request</p>
+    </div>
+  </div>
+  
   <div class="max-w-2xl mx-auto px-8 py-6 bg-white rounded-xl shadow-md my-6 flex flex-col gap-y-6">
     <!-- Header -->
     <div
@@ -45,9 +54,14 @@
 
     <div class="w-full flex flex-col gap-[10px]" *ngIf="!patientId">
       <label class="block text-[18px] text-[#464646] leading-[24px]">Select appointment</label>
-      <app-select [options]="previousAppointments" [placeholder]="'Select appointment'"
-        [value]="selectedAppointment" (valueChange)="onAppointmentSelect($event)">
-      </app-select>
+      <select 
+        class="w-full border border-gray-300 rounded px-4 py-2 text-left text-[#465261] bg-white focus:outline-none focus:border-blue-500"
+        [(ngModel)]="selectedAppointment"
+        (change)="onAppointmentSelect($event)">
+        <option *ngFor="let appointment of previousAppointments" [value]="appointment">
+          {{ appointment }}
+        </option>
+      </select>
     </div>
 
     <div class="w-full flex flex-col gap-[10px]">
@@ -109,12 +123,19 @@
 
     <div class="flex justify-end gap-3">
       <button mat-raised-button color="primary" type="button"
-        class="!bg-[#0880EA] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#0769c5]"
-        (click)="submitForm()">
-        <p class="py-1">{{ (selectedAppointment && selectedAppointment !== 'Create new' ? 'CONTINUE' : 'CREATE_EVENT') | translate }}</p>
+        class="!bg-[#0880EA] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#0769c5] disabled:opacity-50 disabled:cursor-not-allowed"
+        (click)="submitForm()" [disabled]="loading">
+        <div class="flex items-center gap-2">
+          <mat-spinner *ngIf="loading" diameter="16" class="!text-white"></mat-spinner>
+          <p class="py-1">
+            <span *ngIf="!loading">{{ (selectedAppointment && selectedAppointment !== 'Create new' ? 'CONTINUE' : 'CREATE_EVENT') | translate }}</span>
+            <span *ngIf="loading">{{ 'CREATING' | translate }}...</span>
+          </p>
+        </div>
       </button>
       <button mat-raised-button type="button" (click)="closeForm()"
-        class="!bg-[#C6CED9] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#b5bec9]">
+        class="!bg-[#C6CED9] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#b5bec9]"
+        [disabled]="loading">
         <p class="py-1">{{ 'CLOSE' | translate }}</p>
       </button>
     </div>

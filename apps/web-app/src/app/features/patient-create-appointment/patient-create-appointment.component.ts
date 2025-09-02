@@ -7,11 +7,12 @@ import { AppointmentService, CreateAppointmentDto } from '../../services/appoint
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormsModule } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { ToastrService } from 'ngx-toastr';
 import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
 import { AppDateTimePickerComponent } from '../../shared/components/app-date-time-picker/app-date-time-picker.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { AppSelectComponent } from '../patient-review/components/app-select/app-select.component';
+
 
 @Component({
     selector: 'app-patient-create-appointment',
@@ -22,10 +23,11 @@ import { AppSelectComponent } from '../patient-review/components/app-select/app-
         ReactiveFormsModule,
         FormsModule,
         MatRadioModule,
+        MatProgressSpinnerModule,
         AppInputComponent,
         AppDateTimePickerComponent,
-        TranslateModule,
-        AppSelectComponent
+        TranslateModule
+
     ],
     templateUrl: './patient-create-appointment.component.html',
     styleUrls: ['./patient-create-appointment.component.css']
@@ -104,7 +106,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
         private practitionerService: PractitionerService,
         private appointmentService: AppointmentService,
         private fb: FormBuilder,
-        private snackBar: MatSnackBar
+        private toastr: ToastrService
     ) {
         this.patientId = this.route.snapshot.paramMap.get('patientId') || '';
         if (this.patientId) {
@@ -225,7 +227,9 @@ export class PatientCreateAppointmentComponent implements OnInit {
         this.selectedAppointment = "Create new"; // Set default selection
     }
 
-    onAppointmentSelect(value: string) {
+    onAppointmentSelect(event: Event) {
+        const target = event.target as HTMLSelectElement;
+        const value = target.value;
         this.selectedAppointment = value;
         console.log(this.selectedAppointment);
 
@@ -377,6 +381,10 @@ export class PatientCreateAppointmentComponent implements OnInit {
         this.noteValue = '';
         this.visitForm.patchValue({ status: 'Draft' });
 
+        // Reset validation states
+        this.isVisitReasonValid = false;
+        this.isVisitDateValid = false;
+
         // Enable inputs
         this.isEventTypeDisabled = false;
         this.isVisitReasonDisabled = false;
@@ -489,30 +497,22 @@ export class PatientCreateAppointmentComponent implements OnInit {
 
 
     private showSuccessMessage() {
-        this.snackBar.open(
-            'Appointment created successfully!',
-            'Close',
-            {
-                duration: 3000,
-                panelClass: ['success-snackbar'],
-                horizontalPosition: 'center',
-                verticalPosition: 'top'
-            }
-        );
+        this.toastr.success('Appointment created successfully!', 'Success', {
+            timeOut: 3000,
+            positionClass: 'toast-top-right',
+            progressBar: true,
+            closeButton: true
+        });
     }
 
     private showErrorMessage(error: any) {
         const errorMessage = error?.error?.message || 'Failed to create appointment. Please try again.';
-        this.snackBar.open(
-            errorMessage,
-            'Close',
-            {
-                duration: 5000,
-                panelClass: ['error-snackbar'],
-                horizontalPosition: 'center',
-                verticalPosition: 'top'
-            }
-        );
+        this.toastr.error(errorMessage, 'Error', {
+            timeOut: 5000,
+            positionClass: 'toast-top-right',
+            progressBar: true,
+            closeButton: true
+        });
     }
 
     private roundToNextHalfHour(dateString: string): string {

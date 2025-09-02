@@ -30,6 +30,10 @@ export class WorkListComponent implements OnInit {
   workList: WorkListItem[] = [];
   worklistDisplayDate: Date = new Date();
 
+  // Loading states for navigation
+  isLoadingYesterday = false;
+  isLoadingTomorrow = false;
+
   userNotes: UserNote[] = [];
   selectedUserId = '';
 
@@ -80,6 +84,17 @@ export class WorkListComponent implements OnInit {
   }
 
   loadWorkList(delta: number = 0) {
+    // Prevent multiple simultaneous requests
+    if ((delta === -1 && this.isLoadingYesterday) || (delta === 1 && this.isLoadingTomorrow)) {
+      return;
+    }
+
+    // Set loading states based on navigation direction
+    if (delta === -1) {
+      this.isLoadingYesterday = true;
+    } else if (delta === 1) {
+      this.isLoadingTomorrow = true;
+    }
 
     if (delta !== 0) {
       const d = new Date(this.worklistDisplayDate);
@@ -97,7 +112,14 @@ export class WorkListComponent implements OnInit {
           showNotes: false
         }));
       },
-      error: (err) => console.error('Failed to load work list', err)
+      error: (err) => {
+        console.error('Failed to load work list', err);
+      },
+      complete: () => {
+        // Clear loading states when request completes
+        this.isLoadingYesterday = false;
+        this.isLoadingTomorrow = false;
+      }
     });
   }
 
