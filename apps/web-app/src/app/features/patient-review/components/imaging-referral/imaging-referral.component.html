@@ -9,20 +9,20 @@
         placeholder="{{ 'UNIT_INFORMATION' | translate }}" 
         (valueChange)="onFieldChange()"
         suffixIcon="edit"></app-select>
-      <div *ngIf="imagingReferralError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+      <div *ngIf="imagingReferralError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
   </div>
 
   <!-- 2. Gender radio group -->
-  <div class="flex flex-col gap-[19px] mt-2">
+  <div class="flex flex-col gap-[19px] mt-[var(--mt_8)]">
     <p class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'URGENCY_OF_EXAMINATION' | translate }}:</p>
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4' : 'grid grid-cols-1 gap-4'">
       <label class="flex items-center  cursor-pointer text-[18px] leading-[24px] text-[var(--color-content_5)]">
-        <input type="radio" [(ngModel)]="data.urgencyExamination" (ngModelChange)="onFieldChange()" name="urgencyExamination" value="urgent" class="mr-2">
+        <input type="radio" [(ngModel)]="data.urgencyExamination" (ngModelChange)="onFieldChange()" name="urgencyExamination" value="urgent" class="mr-[var(--mr_8)]">
         {{ 'URGENT' | translate }}
       </label>
       <label class="flex items-center  cursor-pointer text-[18px] leading-[24px] text-[var(--color-content_5)]">
-        <input type="radio" [(ngModel)]="data.urgencyExamination" (ngModelChange)="onFieldChange()" name="urgencyExamination" value="normal" class="mr-2">
+        <input type="radio" [(ngModel)]="data.urgencyExamination" (ngModelChange)="onFieldChange()" name="urgencyExamination" value="normal" class="mr-[var(--mr_8)]">
         {{ 'NORMAL_URGENCY' | translate }}
       </label>
     </div>
@@ -40,7 +40,7 @@
         (selectedChange)="onFieldChange()"
         prefixIcon="search" 
         suffixIcon="mic_none"></app-multi-select>
-      <div *ngIf="radiologicalExaminationError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+      <div *ngIf="radiologicalExaminationError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
   </div>
 

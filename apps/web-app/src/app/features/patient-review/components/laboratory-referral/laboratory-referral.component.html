@@ -5,18 +5,18 @@
       <label class="block text-[18px] leading-[24px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'CHOOSING_A_LABORATORY_TEST' | translate }}</label>
       <div>
         <app-select [options]="data.laboratoryTestOptions" [(value)]="data.laboratoryTest" (valueChange)="onFieldChange()" placeholder="{{ 'UNIT_INFORMATION' | translate }}" suffixIcon="edit"></app-select>
-        <div *ngIf="laboratoryTestError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+        <div *ngIf="laboratoryTestError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
       
     </div>
 
-    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 mt-2 items-center' : 'grid grid-cols-1 gap-4 mt-2 items-center'">
+    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 mt-[var(--mt_8)] items-center' : 'grid grid-cols-1 gap-4 mt-[var(--mt_8)] items-center'">
       <!-- Select component -->
       <div class="flex flex-col gap-[10px] w-full">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'SAMPLE_COLLECTION_SITE' | translate }}:</label>
         <div >
           <app-select placeholder="{{ 'SELECT' | translate }}" class="!h-[42px]" [options]="data.sampleCollectionOptions" [(value)]="data.sampleCollection" (valueChange)="onFieldChange()"></app-select>
-          <div *ngIf="sampleCollectionError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          <div *ngIf="sampleCollectionError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         
       </div>
@@ -48,7 +48,7 @@
             placeholder="{{ 'SELECT_SAMPLE_COLLECTION_TIME' | translate }}" 
             [(value)]="data.sampleCollectionTime" 
             (valueChange)="onFieldChange()"></app-date-picker>
-            <div *ngIf="sampleCollectionTimeError" class="text-red-500 text-sm mt-2">{{ 'INVALID_INPUT' | translate }}</div>
+            <div *ngIf="sampleCollectionTimeError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'INVALID_INPUT' | translate }}</div>
         </div>
       </div>
       <div class="flex-1"></div>
@@ -110,7 +110,7 @@
     </div>
   </div>
 
-  <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center justify-between mb-5' : 'grid grid-cols-1 gap-4 items-center justify-between mb-5'">
+  <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center justify-between mb-[var(--mb_20)]' : 'grid grid-cols-1 gap-4 items-center justify-between mb-[var(--mb_20)]'">
     <div class="flex flex-row gap-2 items-center">
       <mat-icon class="!text-[var(--color-content_15)] !text-[16px] !w-[16px] !h-[16px]">edit</mat-icon>
       <div class="text-[var(--color-content_15)] text-[18px] leading-[24px]">{{ 'SAVE_DRAFT' | translate }}</div>

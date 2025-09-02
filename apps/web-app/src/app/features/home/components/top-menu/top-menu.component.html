@@ -1,4 +1,4 @@
-<div class="2xl:px-45 xl:px-25 lg:px-15 px-5 mt-8">
+<div class="2xl:px-45 xl:px-25 lg:px-15 px-5 mt-[var(--mt_32)]">
   <div
     class="bg-[var(--color-content_49)] rounded-[var(--rounded_12)] shadow-sm gap-8 flex flex-col items-center justify-center"
     [ngClass]="iconShow ? 'py-[19px]' : 'sm:pt-10 sm:pb-8 py-2'"
@@ -24,7 +24,7 @@
               <mat-icon class="!text-[40px] !w-[40px] !h-[40px] rounded-[var(--rounded_12)] !text-[var(--color-content_68)]">{{ item.icon }}</mat-icon>
               <span *ngIf="item.badge" class="absolute -top-1 -right-1 bg-blue-600 text-[var(--color-content_73)] text-[10px] rounded-[var(--rounded_full)] px-1">{{ item.badge }}</span>
             </div>
-            <span class="mt-[10px] text-[15px] text-[var(--color-content_76)]  text-center">{{ item.label | translate }}</span>
+            <span class="mt-[var(--mt_10)] text-[15px] text-[var(--color-content_76)]  text-center">{{ item.label | translate }}</span>
           </div>
         </a>
       </ng-container>

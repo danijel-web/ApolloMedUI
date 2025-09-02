@@ -1,5 +1,5 @@
 <div class="p-6 w-full">
-	<h2 class="text-[20px] font-[var(--font_medium)] text-[var(--color-content_98)] mb-6">{{ isEditMode ? 'Edit Shortcut' : 'Create New Shortcut' }}</h2>
+	<h2 class="text-[20px] font-[var(--font_medium)] text-[var(--color-content_98)] mb-[var(--mb_24)]">{{ isEditMode ? 'Edit Shortcut' : 'Create New Shortcut' }}</h2>
 
 	<div class="flex flex-col gap-4">
 		<div class="w-full flex flex-col gap-y-2">
@@ -26,7 +26,7 @@
 					class="relative p-2 rounded cursor-pointer hover:bg-[var(--color-content_93)] flex flex-col items-center"
 					(click)="selectIcon(icon.name)">
 					<mat-icon class="!text-[var(--color-content_97)]">{{ icon.name }}</mat-icon>
-					<span class="text-xs text-[var(--color-content_94)] mt-1">{{ icon.text }}</span>
+					<span class="text-xs text-[var(--color-content_94)] [var(--mt_4)]">{{ icon.text }}</span>
 					<mat-icon *ngIf="selectedIcon === icon.name"
 						class="absolute top-0 right-0 text-[var(--color-content_74)] !text-[16px] !w-4 !h-4 !text-green-400">
 						check_circle
@@ -36,7 +36,7 @@
 		</div>
 	</div>
 
-	<div class="flex justify-end gap-2 mt-6">
+	<div class="flex justify-end gap-2 mt-[var(--mt_24)]">
 		<button mat-raised-button type="button" (click)="onCancel()"
 			class="!bg-[var(--color-content_75)] !rounded-rounded-[var(--rounded_10)] !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_62)]">
 			<p class="py-1">Cancel</p>

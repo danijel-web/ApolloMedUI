@@ -7,10 +7,10 @@
     </button>
     <div class="px-8 py-4 bg-[var(--color-content_35)] rounded-t-[var(--rounded_12)] border border-[var(--color-content_39)]">
       <div class="text-[var(--color-content_22)] text-[24px] font-[var(--font_semi)]">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</div>
-      <div class="text-[var(--color-content_22)] text-[18px] mt-1">{{ 'FIND_AND_ACTIVATE_VALID_PRESCRIPTIONS_TO_THE_MEDICATION_LIST' | translate }}.</div>
+      <div class="text-[var(--color-content_22)] text-[18px] mt-[var(--mt_4)]">{{ 'FIND_AND_ACTIVATE_VALID_PRESCRIPTIONS_TO_THE_MEDICATION_LIST' | translate }}.</div>
     </div>
     <div class="p-8 bg-[var(--color-content_61)] rounded-b-[var(--rounded_12)] max-h-[calc(90vh-120px)] overflow-y-auto hide-scrollbar">
-      <div *ngFor="let prescription of prescriptions" class="mb-4">
+      <div *ngFor="let prescription of prescriptions" class="mb-[var(--mb_16)]">
         <app-collapsible-panel [data]="prescription"></app-collapsible-panel>
       </div>
     </div>

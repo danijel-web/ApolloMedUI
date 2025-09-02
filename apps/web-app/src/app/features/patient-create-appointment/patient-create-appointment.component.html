@@ -1,5 +1,5 @@
-<form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="md:mx-10 mx-5">
-  <div class="max-w-2xl mx-auto px-8 py-6 bg-[var(--color-content_73)] [var(--rounded_16)] shadow-md my-6 flex flex-col gap-y-6">
+<form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="md:mx-[var(--mx_40)] mx-[var(--mx_20)]">
+  <div class="max-w-2xl mx-[var(--mx_auto)] px-8 py-6 bg-[var(--color-content_73)] [var(--rounded_16)] shadow-md my-6 flex flex-col gap-y-6">
     <!-- Header -->
     <div
       class="flex justify-between items-end font-[var(--font_semi)] text-[14px] leading-[19px] text-[var(--color-content_11)] pb-2 border-b-[1px] border-[var(--color-content_39)]">
@@ -91,7 +91,7 @@
       <app-date-time-picker [value]="visitDateValue" (valueChange)="onVisitDateChange($event)"
         [disabled]="isVisitDateDisabled">
       </app-date-time-picker>
-      <span *ngIf="visitDateError" class="text-red-500 text-sm mt-1">{{ visitDateError }}</span>
+      <span *ngIf="visitDateError" class="text-red-500 text-sm mt-[var(--mt_4)]">{{ visitDateError }}</span>
     </div>
 
     <div  class="w-full flex flex-col gap-[10px]">

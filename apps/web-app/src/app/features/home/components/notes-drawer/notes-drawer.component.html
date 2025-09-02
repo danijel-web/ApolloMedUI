@@ -5,14 +5,14 @@
         <div class="flex items-center justify-between p-3 border-b border-[var(--color-content_4)]">
             <div class="flex items-center  gap-2">
                 <mat-icon (click)="close.emit()" class="cursor-pointer">chevron_left</mat-icon>
-                <span class="mr-4 text-[20px] leading-[27px] text-[var(--color-content_76)]">Notes</span>
+                <span class="mr-[var(--mr_16)] text-[20px] leading-[27px] text-[var(--color-content_76)]">Notes</span>
                 <app-input class="!h-[35px]" *ngIf="assignPatient" [(value)]="assignedPatientName" placeholder="{{ 'SEARCH_BY_PATIENT_NAME_OR_ID' | translate }}..."></app-input>
                 <div class="flex flex-row gap-1 px-3 pt-[7px] pb-2 text-[var(--color-content_3)] bg-[var(--color-content_48)] rounded-[var(--rounded_8)] cursor-pointer w-fit" (click)="assignPatient = !assignPatient">
-                    <mat-icon class="!w-[16px] !h-[16px] !text-[16px] text-[var(--color-content_76)] mt-[2px]">person_edit</mat-icon>
-                    <div class="text-[15px] font-[var(--font_semi)] leading-[20px] ml-1">{{ 'ASSIGN_TO_PATIENT' | translate }}</div>
+                    <mat-icon class="!w-[16px] !h-[16px] !text-[16px] text-[var(--color-content_76)] mt-[var(--mt_2)]">person_edit</mat-icon>
+                    <div class="text-[15px] font-[var(--font_semi)] leading-[20px] ml-[var(--ml_4)]">{{ 'ASSIGN_TO_PATIENT' | translate }}</div>
                 </div>
             </div>
-            <div class="flex gap-4 mr-2">
+            <div class="flex gap-4 mr-[var(--mr_8)]">
                 <mat-icon class="!w-[20px] !h-[20px] !text-[20px] !text-[var(--color-content_2)]">search</mat-icon>
                 <mat-icon class="!w-[20px] !h-[20px] !text-[20px] !text-[var(--color-content_2)]">delete</mat-icon>
             </div>
@@ -23,7 +23,7 @@
 
         <!-- Body -->
         <div class="flex-1 px-7 py-5">
-            <p class="text-[24px] leading-[32px] font-[var(--font_semi)] text-[var(--color-content_4)] mb-2">{{ 'NEW_NOTE' | translate }}</p>
+            <p class="text-[24px] leading-[32px] font-[var(--font_semi)] text-[var(--color-content_4)] mb-[var(--mb_8)]">{{ 'NEW_NOTE' | translate }}</p>
             <textarea 
             [rows]="rows" 
             class="w-full text-[16px] leading-[21px] bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] p-3 resize-none placeholder-[var(--color-content_94)] form-shadow focus:outline-none  focus:border-[var(--color-content_94)] focus:ring-2 focus:ring-[var(--color-content_93)]"
@@ -38,7 +38,7 @@
                 <mat-icon class="!w-[24px] !h-[24px] !text-[24px] !text-[var(--color-content_76)]">text_format</mat-icon>
                 <mat-icon class="!w-[24px] !h-[24px] !text-[24px] !text-[var(--color-content_76)]">edit</mat-icon>
                 <mat-icon class="!w-[24px] !h-[24px] !text-[24px] !text-[var(--color-content_76)]">fullscreen</mat-icon>
-                <mat-icon class="!w-[24px] !h-[24px] !text-[24px] !text-[var(--color-content_76)] ml-7">undo</mat-icon>
+                <mat-icon class="!w-[24px] !h-[24px] !text-[24px] !text-[var(--color-content_76)] ml-[var(--ml_28)]">undo</mat-icon>
                 <mat-icon class="!w-[24px] !h-[24px] !text-[24px] !text-[var(--color-content_4)]">redo</mat-icon>
             </div>
             

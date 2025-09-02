@@ -1,40 +1,40 @@
 <div>
-  <p class="text-[18px] text-[var(--color-content_5)] mb-4 leading-[24px]">{{ 'SELECT_TYPE_OF_VISIT_NOTE' | translate }}:</p>
+  <p class="text-[18px] text-[var(--color-content_5)] mb-[var(--mb_16)] leading-[24px]">{{ 'SELECT_TYPE_OF_VISIT_NOTE' | translate }}:</p>
   <div class="grid grid-cols-1 gap-y-4" [ngClass]="{'grid-cols-2': screenWidth >= 1300}">
     <label class="flex items-center cursor-pointer text-[18px] leading-[24px] text-[var(--color-content_5)]">
-      <input type="checkbox" [(ngModel)]="data.visitNote" (ngModelChange)="onFieldChange()" class="mr-2">
+      <input type="checkbox" [(ngModel)]="data.visitNote" (ngModelChange)="onFieldChange()" class="mr-[var(--mr_8)]">
       {{ 'VISIT_NOTE' | translate }}
     </label>
     <label class="flex items-center cursor-pointer text-[18px] text-[var(--color-content_5)]">
-      <input type="checkbox" [(ngModel)]="data.nursingCall" (ngModelChange)="onFieldChange()" class="mr-2">
+      <input type="checkbox" [(ngModel)]="data.nursingCall" (ngModelChange)="onFieldChange()" class="mr-[var(--mr_8)]">
       {{ 'NURSING_CALL' | translate }}
     </label>
     <label class="flex items-center cursor-pointer text-[18px] text-[var(--color-content_5)]">
-      <input type="checkbox" [(ngModel)]="data.interimAssessment" (ngModelChange)="onFieldChange()" class="mr-2">
+      <input type="checkbox" [(ngModel)]="data.interimAssessment" (ngModelChange)="onFieldChange()" class="mr-[var(--mr_8)]">
       {{ 'INTERIM_ASSESSMENT' | translate }}
     </label>
     <label class="flex items-center cursor-pointer text-[18px] text-[var(--color-content_5)]">
-      <input type="checkbox" [(ngModel)]="data.consultationRequest" (ngModelChange)="onFieldChange()" class="mr-2">
+      <input type="checkbox" [(ngModel)]="data.consultationRequest" (ngModelChange)="onFieldChange()" class="mr-[var(--mr_8)]">
       {{ 'CONSULTATION_REQUEST' | translate }}
     </label>
     <label class="flex items-center cursor-pointer text-[18px] text-[var(--color-content_5)]">
-      <input type="checkbox" [(ngModel)]="data.finalStatement" (ngModelChange)="onFieldChange()" class="mr-2">
+      <input type="checkbox" [(ngModel)]="data.finalStatement" (ngModelChange)="onFieldChange()" class="mr-[var(--mr_8)]">
       {{ 'FINAL_STATEMENT' | translate }}
     </label>
     <label class="flex items-center cursor-pointer text-[18px] text-[var(--color-content_5)]">
-      <input type="checkbox" [(ngModel)]="data.consultationResponse" (ngModelChange)="onFieldChange()" class="mr-2">
+      <input type="checkbox" [(ngModel)]="data.consultationResponse" (ngModelChange)="onFieldChange()" class="mr-[var(--mr_8)]">
       {{ 'CONSULTATION_RESPONSE' | translate }}
     </label>
     <label class="flex items-center cursor-pointer text-[18px] text-[var(--color-content_5)]">
-      <input type="checkbox" [(ngModel)]="data.remoteConsulation" (ngModelChange)="onFieldChange()" class="mr-2">
+      <input type="checkbox" [(ngModel)]="data.remoteConsulation" (ngModelChange)="onFieldChange()" class="mr-[var(--mr_8)]">
       {{ 'REMOTE_CONSULTATION' | translate }}
     </label>
   </div>
 
   <!-- New 4 input components in one column -->
-  <div class="flex flex-col gap-6 mt-[29px]">
+  <div class="flex flex-col gap-6 mt-[var(--mt_29)]">
     <div class="relative">
-      <label class="block mb-[10px] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'REASON_FOR_VISIT' | translate }}:</label>
+      <label class="block mb-[var(--mb_10)] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'REASON_FOR_VISIT' | translate }}:</label>
       <span class="absolute right-1 top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
@@ -43,7 +43,7 @@
       <div *ngIf="reasonForVisitError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div class="relative">
-      <label class="block mb-[10px] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'MEDICAL_HISTORY' | translate }}:</label>
+      <label class="block mb-[var(--mb_10)] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'MEDICAL_HISTORY' | translate }}:</label>
       <span class="absolute right-1 top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
@@ -53,7 +53,7 @@
     </div>
     
     <div class="relative">
-      <label class="block mb-[10px] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'CURRENT_STATUS' | translate }}:</label>
+      <label class="block mb-[var(--mb_10)] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'CURRENT_STATUS' | translate }}:</label>
       <span class="absolute right-1 top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
@@ -63,7 +63,7 @@
     </div>
 
     <div class="relative">
-      <label class="block mb-[10px] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'PLAN' | translate }}:</label>
+      <label class="block mb-[var(--mb_10)] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'PLAN' | translate }}:</label>
       <span class="absolute right-1 top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
@@ -73,7 +73,7 @@
     </div>
 
     <div class="relative">
-      <label class="block mb-[10px] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'DIAGNOSIS' | translate }} ({{ 'ICD_CODE' | translate }})</label>
+      <label class="block mb-[var(--mb_10)] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'DIAGNOSIS' | translate }} ({{ 'ICD_CODE' | translate }})</label>
       <app-input 
         [(value)]="data.diagnosis" 
         (valueChange)="onFieldChange()" 
@@ -81,11 +81,11 @@
         prefixIcon="search" 
         suffixIcon="mic_none"
       ></app-input>
-      <div *ngIf="diagnosisError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+      <div *ngIf="diagnosisError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
     <div class="relative">
-      <label class="block text-[18px] text-[var(--color-content_5)] mb-2">{{ 'PROCEDURES' | translate }} ({{ 'PROCEDURE_CODE' | translate }})</label>
+      <label class="block text-[18px] text-[var(--color-content_5)] mb-[var(--mb_8)]">{{ 'PROCEDURES' | translate }} ({{ 'PROCEDURE_CODE' | translate }})</label>
       <span class="absolute right-1 top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
@@ -96,7 +96,7 @@
 
     <div class="flex flex-row gap-x-2">
       <div [ngClass]="screenWidth >= 1300 ? 'w-fit' : 'w-full'" 
-        class="btn-shadow flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[10px] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition border-[1px] border-[var(--color-content_41)]"
+        class="btn-shadow flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition border-[1px] border-[var(--color-content_41)]"
       (click)="onAddMedicineClick()" >
         <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]">add</mat-icon>
         <div class="!text-[13px] leading-[17px] text-[var(--color-content_73)]">{{ 'ADD_MEDICATION_LIST' | translate }}</div>
@@ -107,14 +107,14 @@
      [ngClass]="{'py-6': screenWidth >= 1300}">
       <div>{{ 'EXPORT' | translate }}: </div>
       <div class="flex flex-col gap-3" [ngClass]="{'flex-row items-center': screenWidth >= 1300}">
-        <div class="btn-shadow flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[10px] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]" 
+        <div class="btn-shadow flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]" 
         
         (click)="toggleTakeSource()">
           <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]" *ngIf="!takeSourceChecked">upgrade</mat-icon>
           <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]" *ngIf="takeSourceChecked">check</mat-icon>
           <div class="!text-[13px] leading-[17px] text-[var(--color-content_73)]">{{ 'EXPORT_REFERRAL' | translate }}</div>
         </div>
-        <div class="btn-shadow flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[10px] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]" 
+        <div class="btn-shadow flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]" 
         
         (click)="toggleTakeCertificate()">
           <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]" *ngIf="!takeCertificateChecked">upgrade</mat-icon>
@@ -124,7 +124,7 @@
       </div>
     </div>
 
-    <div class="flex flex-row gap-x-2 items-center mb-4 justify-end">
+    <div class="flex flex-row gap-x-2 items-center mb-[var(--mb_16)] justify-end">
       <div (click)="onSaveClick()">
         <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[var(--rounded_5)]" >
           <div class="!text-[16px] leading-[21px] text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>

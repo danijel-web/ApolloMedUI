@@ -4,8 +4,8 @@
 
     <!-- Loading State -->
     <div *ngIf="isLoading" class="w-full text-center">
-      <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-      <p class="mt-2 text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+      <mat-spinner diameter="30" class="mx-[var(--mx_auto)]"></mat-spinner>
+      <p class="mt-[var(--mt_8)] text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
     </div>
   
     <!-- Error State -->
@@ -27,15 +27,15 @@
 
   <!-- Mobile User List Overlay (screen < 1024px) -->
   <div *ngIf="screenWidth < 1024 && showUserList" class="fixed z-40 top-0 left-0 w-[300px] h-full bg-[var(--color-content_73)] overflow-y-auto p-4 border border-[var(--color-content_4)] rounded-tr-[var(--rounded_12)] rounded-tb-[var(--rounded_12)]">
-    <div class="flex justify-between items-center mb-4 p-4">
-      <div class="font-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
+    <div class="flex justify-between items-center mb-[var(--mb_16)] p-4">
+      <div class="text-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
       <button (click)="toggleUserList()" aria-label="Close user list">
         <mat-icon>close</mat-icon>
       </button>
     </div>
-    <app-input class="mt-4 px-4" [(value)]="searchTerm" placeholder="{{ 'SEARCH_FOR_A_PATIENT_OR_DOCTOR_CONVERSATION' | translate }}" suffixIcon="search"></app-input>
+    <app-input class="mt-[var(--mt_16)] px-4" [(value)]="searchTerm" placeholder="{{ 'SEARCH_FOR_A_PATIENT_OR_DOCTOR_CONVERSATION' | translate }}" suffixIcon="search"></app-input>
     <div *ngFor="let user of userList" class="px-4">
-      <div class="border-b border-[var(--color-content_4)] py-4 gap-2 mt-2 cursor-pointer" (click)="selectUser(user.name); toggleUserList()">
+      <div class="border-b border-[var(--color-content_4)] py-4 gap-2 mt-[var(--mt_8)] cursor-pointer" (click)="selectUser(user.name); toggleUserList()">
         <div class="flex flex-row justify-between items-center" >
           <span class="font-[var(--font_semi)] text-[var(--color-content_76)] text-[16px]">{{ user.name }} - {{ user.age }} y</span>
           <span class="text-[14px] text-[var(--color-content_8)]">{{ user.date | date:'shortTime' }}</span>
@@ -50,10 +50,10 @@
 
   <!-- Desktop user List Sidebar (screen >= 1024px) -->
   <div *ngIf="!isLoading && !error && messages.length > 0 && screenWidth >= 1024" class="rounded-[var(--rounded_12)] bg-[var(--color-content_73)] px-6 py-4 flex flex-col w-1/4 border border-[var(--color-content_4)] h-full min-h-0 lg:min-w-[300px] min-w-[200px]">
-    <div class="font-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
-    <app-input class="mt-4" [(value)]="searchTerm" placeholder="{{ 'SEARCH_FOR_A_PATIENT_OR_DOCTOR_CONVERSATION' | translate }}" suffixIcon="search"></app-input>
+    <div class="text-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
+    <app-input class="mt-[var(--mt_16)]" [(value)]="searchTerm" placeholder="{{ 'SEARCH_FOR_A_PATIENT_OR_DOCTOR_CONVERSATION' | translate }}" suffixIcon="search"></app-input>
     <div *ngFor="let user of userList">
-      <div class="border-b border-[var(--color-content_4)] py-4 gap-2 mt-2 cursor-pointer" (click)="selectUser(user.name)">
+      <div class="border-b border-[var(--color-content_4)] py-4 gap-2 mt-[var(--mt_8)] cursor-pointer" (click)="selectUser(user.name)">
         <div class="flex flex-row justify-between items-center" >
           <span class="font-[var(--font_semi)] text-[var(--color-content_76)] text-[16px]">{{ user.name }} - {{ user.age }} y</span>
           <span class="text-[14px] text-[var(--color-content_8)]">{{ user.date | date:'shortTime' }}</span>
@@ -116,7 +116,7 @@
       </div>
     </div>
     <div class="flex-1 py-6 flex flex-col gap-2 overflow-y-auto">
-      <div class="flex flex-row items-center justify-between m-4">
+      <div class="flex flex-row items-center justify-between m-[var(--m_16)]">
         <div class="h-[1px] w-[40%] bg-[var(--color-content_39)]"></div>
         <div class="text-[14px] text-[var(--color-content_2)] text-[16px]">{{ 'TODAY' | translate }}</div>
         <div class="h-[1px] w-[40%] bg-[var(--color-content_39)]"></div>
@@ -143,10 +143,10 @@
       <div class="flex" [ngClass]="screenWidth < 770 ? 'flex-col gap-2' : 'flex-row gap-0 items-center justify-between'">
         <div class="flex flex-row items-center" [ngClass]="screenWidth < 770 ? 'justify-evenly' : 'gap-[10px]'">
           <span class="!text-[var(--color-content_9)] text-[18px] cursor-pointer">Aa</span>
-          <div class="w-[1px] h-[18px] bg-[var(--color-content_4)] mx-1"></div>
+          <div class="w-[1px] h-[18px] bg-[var(--color-content_4)] mx-[var(--mx_4)]"></div>
           <mat-icon class="rotate-45 !text-[var(--color-content_9)] cursor-pointer">attach_file</mat-icon>
           <mat-icon class="!text-[var(--color-content_9)] cursor-pointer">wallpaper</mat-icon>
-          <div class="w-[1px] h-[18px] bg-[var(--color-content_4)] mx-1"></div>
+          <div class="w-[1px] h-[18px] bg-[var(--color-content_4)] mx-[var(--mx_4)]"></div>
           <mat-icon class="!text-[var(--color-content_9)] cursor-pointer">mic_none</mat-icon>
           <mat-icon class="!text-[var(--color-content_9)] cursor-pointer">videocam_none</mat-icon>
         </div>

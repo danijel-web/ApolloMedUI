@@ -1,7 +1,7 @@
 <!-- Left Arrow -->
 <button (click)="scrollBy(-200, 100)"
   class="absolute left-[-22px] top-1/2 -translate-y-1/2 z-10 bg-[var(--color-content_73)] shadow-md rounded-[var(--rounded_full)] border-[var(--color-content_10)] border-[1px] w-12 h-12 cursor-pointer flex items-center justify-center hover:bg-[var(--color-content_93)] transition">
-  <mat-icon class="!text-[24px] !p-0 !m-0">chevron_left</mat-icon>
+  <mat-icon class="!text-[24px] !p-0 !m-[var(--m_0)]">chevron_left</mat-icon>
 </button>
 
 <div class="relative bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-none h-[192px] bg-[var(--color-content_73)] border-[var(--color-content_39)] border-[1px] items-center">
@@ -15,7 +15,7 @@
           [ngClass]="{'ring-2 ring-blue-500 bg-blue-50': s.code === selectedCode}">
           <span class="text-[24px] font-[var(--font_semi)]" [ngClass]="s.color">{{ s.code }}</span>
         </div>
-        <span class="text-[15px] mt-[10px] text-[var(--color-content_76)] text-center leading-5">{{ s.name | translate }}</span>
+        <span class="text-[15px] mt-[var(--mt_10)] text-[var(--color-content_76)] text-center leading-5">{{ s.name | translate }}</span>
       </div>
     </ng-container>
   </div>
@@ -25,5 +25,5 @@
 <!-- Right Arrow -->
 <button (click)="scrollBy(200, 100)"
   class="absolute right-[-22px] top-1/2 -translate-y-1/2 z-10 bg-[var(--color-content_73)] shadow-md rounded-[var(--rounded_full)] border-[var(--color-content_10)] border-[1px] w-12 h-12 cursor-pointer flex items-center justify-center hover:bg-[var(--color-content_93)] transition">
-  <mat-icon class="!text-[24px] !p-0 !m-0">chevron_right</mat-icon>
+  <mat-icon class="!text-[24px] !p-0 !m-[var(--m_0)]">chevron_right</mat-icon>
 </button>

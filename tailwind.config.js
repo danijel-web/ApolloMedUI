@@ -15,6 +15,9 @@ module.exports = {
         'fs-15': 'var(--fs_15)',
         'fs-32': 'var(--fs_32)',
       },
+      colors: {
+        'color-content-76': 'var(--color-content_76)',
+      }
     },
   }
 }

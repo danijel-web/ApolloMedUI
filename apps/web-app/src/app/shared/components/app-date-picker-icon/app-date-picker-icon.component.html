@@ -1,5 +1,5 @@
 <div class="relative w-full">
-    <mat-form-field appearance="outline" class="w-15 !h-[42px] mt-2">
+    <mat-form-field appearance="outline" class="w-15 !h-[42px] mt-[var(--mt_8)]">
         <input matInput [matDatepicker]="datePicker" [(ngModel)]="date" (ngModelChange)="onValueChange($event)"
             class="!hidden w-[0px] h-[40px] rounded-[var(--rounded_12)] border border-[var(--color-content_40)] px-4 bg-[var(--color-content_73)] text-[var(--color-content_5)] text-[15px] shadow-sm focus:border-blue-400 focus:ring-2 focus:ring-[var(--color-content_93)] transition"
             [placeholder]="placeholder" autocomplete="off">

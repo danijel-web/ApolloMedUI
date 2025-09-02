@@ -1,7 +1,7 @@
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
-    <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-    <p class="mt-2 text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+    <mat-spinner diameter="30" class="mx-[var(--mx_auto)]"></mat-spinner>
+    <p class="mt-[var(--mt_8)] text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
@@ -12,43 +12,43 @@
 <div *ngIf="!isLoading && !error" class="w-full h-full">
   <div>
     <p class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'OTHER_INFORMATION' | translate }}</p>
-    <p class="text-[var(--color-content_1)] text-[18px]  mt-[10px] leading-[24px]">
+    <p class="text-[var(--color-content_1)] text-[18px]  mt-[var(--mt_10)] leading-[24px]">
       {{ 'ADDITIONAL_INFORMATION_RELATED_TO_THE_PATIENT_THAT_DOES_NOT_BELONG_TO_OTHER_CATEGORIES' | translate }}.
     </p>
   </div>
 
-  <div class="mt-10">
-    <p class="text-[16px] leading-[21px] text-[var(--color-content_76)] font-[var(--font_semi)] mb-3">{{ 'NOTES' | translate }}</p>
+  <div class="mt-[var(--mt_40)]">
+    <p class="text-[16px] leading-[21px] text-[var(--color-content_76)] font-[var(--font_semi)] mb-[var(--mb_12)]">{{ 'NOTES' | translate }}</p>
     <div class="max-w-[600px]">
       <app-input [(value)]="additionalNotes" placeholder="{{ 'ENTER_ANY_ADDITIONAL_INFORMATION' | translate }}..."></app-input>
     </div>
   </div>
 
-  <div class="mt-8">
-    <p class="text-[16px] leading-[21px] text-[var(--color-content_76)] font-[var(--font_semi)] mb-4">{{ 'SPECIAL_ARRANGEMENTS' | translate }}</p>
-    <div class="flex items-center cursor-pointer text-[16px] leading-[21px] text-[var(--color-content_1)] mb-[15px]">
-      <input type="checkbox" [(ngModel)]="needsSpecialArrangements" class="mr-2">
+  <div class="mt-[var(--mt_32)]">
+    <p class="text-[16px] leading-[21px] text-[var(--color-content_76)] font-[var(--font_semi)] mb-[var(--mb_16)]">{{ 'SPECIAL_ARRANGEMENTS' | translate }}</p>
+    <div class="flex items-center cursor-pointer text-[16px] leading-[21px] text-[var(--color-content_1)] mb-[var(--mb_15)]">
+      <input type="checkbox" [(ngModel)]="needsSpecialArrangements" class="mr-[var(--mr_8)]">
       {{ 'THE_PATIENT_REQUIRES_SPECIAL_ARRANGEMENTS_AT_THE_APPOINTMENT' | translate }}.
     </div>
-    <div class="mt-4 max-w-[600px]">
+    <div class="mt-[var(--mt_16)] max-w-[600px]">
       <app-input [(value)]="specialArrangementsDetails" placeholder="{{ 'WRITE_DETAILS' | translate }}..."></app-input>
     </div>
   </div>
 
-  <div class="mt-8">
-    <p class="text-[16px] leading-[21px] text-[var(--color-content_76)] font-[var(--font_semi)] mb-4">{{ 'ACCESS_INFORMATION' | translate }}</p>
-    <div class="flex items-center cursor-pointer text-[16px] leading-[21px] text-[var(--color-content_1)] mb-3">
-      <input type="checkbox" [(ngModel)]="needsCompanion" class="mr-2">
+  <div class="mt-[var(--mt_32)]">
+    <p class="text-[16px] leading-[21px] text-[var(--color-content_76)] font-[var(--font_semi)] mb-[var(--mb_16)]">{{ 'ACCESS_INFORMATION' | translate }}</p>
+    <div class="flex items-center cursor-pointer text-[16px] leading-[21px] text-[var(--color-content_1)] mb-[var(--mb_12)]">
+      <input type="checkbox" [(ngModel)]="needsCompanion" class="mr-[var(--mr_8)]">
       {{ 'THE_PATIENT_NEEDS_A_COMPANION_FOR_THE_APPOINTMENT' | translate }}.
     </div>
     <div class="flex items-center cursor-pointer text-[16px] leading-[21px] text-[var(--color-content_1)]">
-      <input type="checkbox" [(ngModel)]="needsWheelchairOrAccessAid" class="mr-2">
+      <input type="checkbox" [(ngModel)]="needsWheelchairOrAccessAid" class="mr-[var(--mr_8)]">
       {{ 'THE_PATIENT_USES_A_WHEELCHAIR_OR_REQUIRES_ACCESSIBLE_ACCESS' | translate }}.
     </div>
   </div>
 
-  <div class="mt-12">
-    <div class="w-full h-[1px] bg-[var(--color-content_16)] my-4"></div>
+  <div class="mt-[var(--mt_48)]">
+    <div class="w-full h-[1px] bg-[var(--color-content_16)] my-[var(--my_16)]"></div>
     <div class="flex justify-start gap-4">
       <button class="px-6 py-2 bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition btn-shadow" type="button" (click)="save()" >
         {{ 'SAVE' | translate }}

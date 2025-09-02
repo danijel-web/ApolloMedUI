@@ -1,7 +1,7 @@
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
-    <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-    <p class="mt-2 text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+    <mat-spinner diameter="30" class="mx-[var(--mx_auto)]"></mat-spinner>
+    <p class="mt-[var(--mt_8)] text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
@@ -14,18 +14,18 @@
     <div class=" flex flex-1 flex-col">
       <div class=" w-full">
         <p class="text-[20px] font-[var(--font_semi)] leading-[27px] text-[var(--color-content_76)]">{{ 'CLIENT_GROUPS' | translate }}</p>
-        <p class="text-[var(--color-content_1)] text-[16px] mt-4 leading-6">{{ 'THIS_SECTION_LISTS_THE_PATIENT_POSSIBLE_CLIENT_GROUPS' | translate }}.
+        <p class="text-[var(--color-content_1)] text-[16px] mt-[var(--mt_16)] leading-6">{{ 'THIS_SECTION_LISTS_THE_PATIENT_POSSIBLE_CLIENT_GROUPS' | translate }}.
           <br />
           {{ 'THE_GROUP_MAY_AFFECT_THE_ORGANIZATION_OF_CARE_AND_THE_PATIENT_INFORMATION' | translate }}.
         </p>
       </div>
 
       <ng-container *ngIf="clientGroups.length === 0; else clientGroupsTable">
-        <p class="text-[var(--color-content_1)] text-[16px] mt-10 leading-6">{{ 'NO_CLIENT_GROUP_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS' | translate }}</p>
+        <p class="text-[var(--color-content_1)] text-[16px] mt-[var(--mt_40)] leading-6">{{ 'NO_CLIENT_GROUP_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS' | translate }}</p>
       </ng-container>
       <ng-template #clientGroupsTable>
         <!-- Client groups table -->
-        <div class="overflow-x-auto mt-6">
+        <div class="overflow-x-auto mt-[var(--mt_24)]">
           <!-- Table for lg and up -->
           <table class="min-w-full bg-[var(--color-content_73)] border border-[var(--color-content_4)] hidden lg:table table-shadow">
             <thead>
@@ -54,12 +54,12 @@
             </tbody>
           </table>
           <!-- Card view for < xl screens -->
-          <div class="flex flex-col gap-4 lg:hidden mt-4">
-            <div *ngFor="let group of filteredClientGroups" class="group bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] shadow-sm p-4 flex flex-col mb-2 relative">
-              <div class="flex items-center gap-3 mb-2">
-                <div class="w-3 h-3 rounded-[var(--rounded_full)] mr-2" [ngClass]="group.status === 'Active' ? 'bg-[var(--color-content_56)]' : 'bg-[var(--color-content_57)]'" ></div>
+          <div class="flex flex-col gap-4 lg:hidden mt-[var(--mt_16)]">
+            <div *ngFor="let group of filteredClientGroups" class="group bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] shadow-sm p-4 flex flex-col mb-[var(--mb_8)] relative">
+              <div class="flex items-center gap-3 mb-[var(--mb_8)]">
+                <div class="w-3 h-3 rounded-[var(--rounded_full)] mr-[var(--mr_8)]" [ngClass]="group.status === 'Active' ? 'bg-[var(--color-content_56)]' : 'bg-[var(--color-content_57)]'" ></div>
                 <div class="font-[var(--font_medium)] text-base">{{ group.groupName }}</div>
-                <div class="ml-auto text-xs px-2 py-1 rounded" [ngClass]="group.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-[var(--color-content_16)] text-[var(--color-content_95)]'">{{ group.status }}</div>
+                <div class="ml-[var(--ml_auto)] text-xs px-2 py-1 rounded" [ngClass]="group.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-[var(--color-content_16)] text-[var(--color-content_95)]'">{{ group.status }}</div>
               </div>
               <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'CATEGORY' | translate }}:</span> {{ group.category }}</div>
               <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'STARTING' | translate }}:</span> {{ group.startDate.split('T')[0] }}</div>
@@ -67,7 +67,7 @@
               <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'ADDED_BY' | translate }}:</span> {{ group.addedBy }}</div>
               <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'NOTES' | translate }}:</span> {{ group.notes }}</div>
               <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'RELATED_SERVICES' | translate }}:</span> {{ group.relatedServices }}</div>
-              <div class="flex justify-between gap-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-0 right-0 bottom-4 px-4">
+              <div class="flex justify-between gap-2 mt-[var(--mt_12)] opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-0 right-0 bottom-4 px-4">
                 <button class="cursor-pointer inline-flex flex-row items-center gap-x-1 text-[12px] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-[var(--rounded_4)]" (click)="openAddGroupModal(true)">
                   <mat-icon class="text-base !text-[12px] !w-3 !h-3">edit</mat-icon>
                   {{ 'EDIT_GROUP' | translate }}
@@ -83,7 +83,7 @@
       </ng-template>
       
       <div
-        class="inline-flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-[var(--rounded_4)] w-fit mt-3 btn-shadow"
+        class="inline-flex flex-row items-center cursor-pointer gap-x-1 text-[12px] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-[var(--rounded_4)] w-fit mt-[var(--mt_12)] btn-shadow"
         (click)="openAddGroupModal()">
         <mat-icon class="text-base !text-[12px] !w-3 !h-3">add</mat-icon>
         {{ 'ADD_A_NEW_CLIENT_GROUP' | translate }}
@@ -94,10 +94,10 @@
           <button class="absolute top-2 right-2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddGroupModal()">
             <mat-icon>close</mat-icon>
           </button>
-          <h2 class="text-lg font-[var(--font_semi)] mb-4">{{ 'ADD_CLIENT_GROUP' | translate }}</h2>
+          <h2 class="text-lg font-[var(--font_semi)] mb-[var(--mb_16)]">{{ 'ADD_CLIENT_GROUP' | translate }}</h2>
           <form (ngSubmit)="saveNewGroup()" autocomplete="off">
-            <div class="mb-3">
-              <label class="block text-sm mb-1">{{ 'GROUP_NAME' | translate }}</label>
+            <div class="mb-[var(--mb_12)]">
+              <label class="block text-sm mb-[var(--mb_4)]">{{ 'GROUP_NAME' | translate }}</label>
               <app-input
                 [value]="newGroup.groupName"
                 (valueChange)="newGroup.groupName = $event"
@@ -107,8 +107,8 @@
                 [showError]="groupShowError.groupName"
               ></app-input>
             </div>
-            <div class="mb-3">
-              <label class="block text-sm mb-1">{{ 'CATEGORY' | translate }}</label>
+            <div class="mb-[var(--mb_12)]">
+              <label class="block text-sm mb-[var(--mb_4)]">{{ 'CATEGORY' | translate }}</label>
               <app-select
                 [options]="filterOptions"
                 [placeholder]="'SELECT_CATEGORY' | translate"
@@ -116,10 +116,10 @@
                 (valueChange)="onCategoryChange($event)"
                 name="category"
               ></app-select>
-              <span *ngIf="groupShowError.category" class="text-red-500 text-xs mt-1">{{ 'CATEGORY_IS_REQUIRED' | translate }}</span>
+              <span *ngIf="groupShowError.category" class="text-red-500 text-xs mt-[var(--mt_4)]">{{ 'CATEGORY_IS_REQUIRED' | translate }}</span>
             </div>
-            <div class="mb-3">
-              <label class="block text-sm mb-1">{{ 'STARTING_DATE' | translate }}</label>
+            <div class="mb-[var(--mb_12)]">
+              <label class="block text-sm mb-[var(--mb_4)]">{{ 'STARTING_DATE' | translate }}</label>
               <app-input
                 [(value)]="newGroup['startDate'].split('T')[0]"
                 (valueChange)="newGroup['startDate'] = $event"
@@ -131,8 +131,8 @@
               ></app-input>
 
             </div>
-            <div class="mb-3">
-              <label class="block text-sm mb-1">{{ 'ENDING_DATE' | translate }}</label>
+            <div class="mb-[var(--mb_12)]">
+              <label class="block text-sm mb-[var(--mb_4)]">{{ 'ENDING_DATE' | translate }}</label>
               <app-input
                 [(value)]="newGroup['endDate'].split('T')[0]"
                 (valueChange)="newGroup['endDate'] = $event"
@@ -143,8 +143,8 @@
                 [showError]="groupShowError.endDate"
               ></app-input>
             </div>
-            <div class="mb-3">
-              <label class="block text-sm mb-1">{{ 'STATUS' | translate }}</label>
+            <div class="mb-[var(--mb_12)]">
+              <label class="block text-sm mb-[var(--mb_4)]">{{ 'STATUS' | translate }}</label>
               <app-select
                 [options]="['Active', 'Inactive']"
                 [placeholder]="'Select status'"
@@ -153,8 +153,8 @@
                 name="status"
               ></app-select>
             </div>
-            <div class="mb-3">
-              <label class="block text-sm mb-1">{{ 'ADDED_BY' | translate }}</label>
+            <div class="mb-[var(--mb_12)]">
+              <label class="block text-sm mb-[var(--mb_4)]">{{ 'ADDED_BY' | translate }}</label>
               <app-input
                 [value]="newGroup.addedBy"
                 (valueChange)="newGroup.addedBy = $event"
@@ -164,8 +164,8 @@
                 [showError]="groupShowError.addedBy"
               ></app-input>
             </div>
-            <div class="mb-3">
-              <label class="block text-sm mb-1">{{ 'NOTES' | translate }}</label>
+            <div class="mb-[var(--mb_12)]">
+              <label class="block text-sm mb-[var(--mb_4)]">{{ 'NOTES' | translate }}</label>
               <app-input
                 [value]="newGroup.notes"
                 (valueChange)="newGroup.notes = $event"
@@ -175,8 +175,8 @@
                 [showError]="groupShowError.notes"
               ></app-input>
             </div>
-            <div class="mb-3">
-              <label class="block text-sm mb-1">{{ 'RELATED_SERVICES' | translate }}</label>
+            <div class="mb-[var(--mb_12)]">
+              <label class="block text-sm mb-[var(--mb_4)]">{{ 'RELATED_SERVICES' | translate }}</label>
               <app-input
                 [value]="newGroup.relatedServices"
                 (valueChange)="newGroup.relatedServices = $event"
@@ -186,7 +186,7 @@
                 [showError]="groupShowError.relatedServices"
               ></app-input>
             </div>
-            <div class="flex justify-end gap-2 mt-4">
+            <div class="flex justify-end gap-2 mt-[var(--mt_16)]">
               <button type="button" class="px-4 py-2 bg-[var(--color-content_75)] text-[var(--color-content_9)] rounded" (click)="closeAddGroupModal()">{{ 'CANCEL' | translate }}</button>
               <button type="submit" class="px-4 py-2 bg-[var(--color-content_74)] text-[var(--color-content_73)] rounded">{{ 'SAVE' | translate }}</button>
             </div>
@@ -197,28 +197,28 @@
     <div class="hidden xl:block">
       <div class="w-[220px] 2xl:w-[296px] border-[1px] border-[var(--color-content_16)] rounded-[var(--rounded_12)]">
         <ng-container *ngIf="selectedGroup; else noGroupSelected">
-          <div class="mb-5 ml-4 mt-4">
-            <div class="text-[var(--color-content_5)] text-[15px] mb-1">{{ 'GROUP_NAME' | translate }}</div>
+          <div class="mb-[var(--mb_20)] ml-[var(--ml_16)] mt-[var(--mt_16)]">
+            <div class="text-[var(--color-content_5)] text-[15px] mb-[var(--mb_4)]">{{ 'GROUP_NAME' | translate }}</div>
             <div class="text-[var(--color-content_5)] text-[18px]">{{ selectedGroup.groupName }}</div>
           </div>
-          <div class="mb-5 ml-4">
-            <div class="text-[var(--color-content_5)] text-[15px] mb-1">{{ 'CATEGORY' | translate }}</div>
+          <div class="mb-[var(--mb_20)] ml-[var(--ml_16)]">
+            <div class="text-[var(--color-content_5)] text-[15px] mb-[var(--mb_4)]">{{ 'CATEGORY' | translate }}</div>
             <div class="text-[var(--color-content_5)] text-[18px]">{{ selectedGroup.category }}</div>
           </div>
-          <div class="mb-5 ml-4">
-            <div class="text-[var(--color-content_5)] text-[15px] mb-1">{{ 'ADDED_BY' | translate }}</div>
+          <div class="mb-[var(--mb_20)] ml-[var(--ml_16)]">
+            <div class="text-[var(--color-content_5)] text-[15px] mb-[var(--mb_4)]">{{ 'ADDED_BY' | translate }}</div>
             <div class="text-[var(--color-content_5)] text-[18px]">{{ selectedGroup.addedBy }}</div>
           </div>
-          <div class="mb-5 ml-4">
-            <div class="text-[var(--color-content_5)] text-[15px] mb-1">{{ 'DATE_ADDED' | translate }}</div>
+          <div class="mb-[var(--mb_20)] ml-[var(--ml_16)]">
+            <div class="text-[var(--color-content_5)] text-[15px] mb-[var(--mb_4)]">{{ 'DATE_ADDED' | translate }}</div>
             <div class="text-[var(--color-content_5)] text-[18px]">{{ selectedGroup.startDate.split('T')[0] }}</div>
           </div>
-          <div class="mb-5 ml-4">
-            <div class="text-[var(--color-content_5)] text-[15px] mb-1">{{ 'NOTES' | translate }}</div>
+          <div class="mb-[var(--mb_20)] ml-[var(--ml_16)]">
+            <div class="text-[var(--color-content_5)] text-[15px] mb-[var(--mb_4)]">{{ 'NOTES' | translate }}</div>
             <div class="text-[var(--color-content_5)] text-[18px]">{{ selectedGroup.notes }}</div>
           </div>
-          <div class="mb-5 ml-4">
-            <div class="text-[var(--color-content_5)] text-[15px] mb-1">{{ 'RELATED_SERVICES' | translate }}</div>
+          <div class="mb-[var(--mb_20)] ml-[var(--ml_16)]">
+            <div class="text-[var(--color-content_5)] text-[15px] mb-[var(--mb_4)]">{{ 'RELATED_SERVICES' | translate }}</div>
             <div class="text-[var(--color-content_5)] text-[18px]">{{ selectedGroup.relatedServices }}</div>
           </div>
           <div class="border-t-[1px] border-[var(--color-content_16)] p-3 flex justify-between">
@@ -227,13 +227,13 @@
           </div>
         </ng-container>
         <ng-template #noGroupSelected>
-          <div class="text-[var(--color-content_94)] text-center mt-32">{{ 'SELECT_A_CLIENT_GROUP_TO_SEE_DETAILS' | translate }}</div>
+          <div class="text-[var(--color-content_94)] text-center mt-[var(--mt_128)]">{{ 'SELECT_A_CLIENT_GROUP_TO_SEE_DETAILS' | translate }}</div>
         </ng-template>
       </div>
     </div>
   </div>
-  <div class="w-full mt-12">
-    <div class="w-full h-[1px] bg-[var(--color-content_16)] my-4"></div>
+  <div class="w-full mt-[var(--mt_48)]">
+    <div class="w-full h-[1px] bg-[var(--color-content_16)] my-[var(--my_16)]"></div>
     <div class="flex justify-start gap-4">
 
       <button class="px-6 py-2 bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition btn-shadow" type="button" (click)="save()">

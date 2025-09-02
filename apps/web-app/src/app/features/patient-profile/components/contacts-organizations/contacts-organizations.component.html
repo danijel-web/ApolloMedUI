@@ -1,7 +1,7 @@
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
-    <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-    <p class="mt-2 text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+    <mat-spinner diameter="30" class="mx-[var(--mx_auto)]"></mat-spinner>
+    <p class="mt-[var(--mt_8)] text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
@@ -11,7 +11,7 @@
 
 <div *ngIf="!isLoading && !error" class=" w-full h-full">
   <p class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'CONTACT_PERSONS' | translate }}</p>
-  <div class="flex items-center gap-4 mt-4">
+  <div class="flex items-center gap-4 mt-[var(--mt_16)]">
     <div
       class=" btn-shadow flex flex-row items-center cursor-pointer gap-x-1 text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-[var(--rounded_4)]"  
       (click)="openAddContactModal()">
@@ -22,10 +22,10 @@
   </div>
   <!-- Contact persons table -->
   <ng-container *ngIf="contactPersons.length === 0; else contactPersonsTable">
-    <p class="text-[var(--color-content_1)] text-[16px] leading-[21px] mt-[10px]">{{ 'NO_CONTACT_PERSONS_FOUND' | translate }}</p>
+    <p class="text-[var(--color-content_1)] text-[16px] leading-[21px] mt-[var(--mt_10)]">{{ 'NO_CONTACT_PERSONS_FOUND' | translate }}</p>
   </ng-container>
   <ng-template #contactPersonsTable>
-    <div class="overflow-x-auto mt-8">
+    <div class="overflow-x-auto mt-[var(--mt_32)]">
       <!-- Table for xl and up -->
       <table class="table-shadow min-w-full bg-[var(--color-content_73)] border border-[var(--color-content_75)] hidden xl:table" >
         <thead>
@@ -48,7 +48,7 @@
                 <div>
                   <div class="text-[16px] text-[var(--color-content_76)] leading-[21px]">{{ person.fullName }}</div>
                   <div class="text-[16px] text-[var(--color-content_76)] leading-[21px]">{{ person.relationship }}</div>
-                  <div *ngIf="person.isPrimaryContact" class="inline-block bg-blue-100 text-blue-700 text-xs font-[var(--font_semi)] px-2 py-0.5 rounded mt-1">{{ 'PRIMARY' | translate }}</div>
+                  <div *ngIf="person.isPrimaryContact" class="inline-block bg-blue-100 text-blue-700 text-xs font-[var(--font_semi)] px-2 py-0.5 rounded mt-[var(--mt_4)]">{{ 'PRIMARY' | translate }}</div>
                 </div>
               </div>
             </td>
@@ -73,17 +73,17 @@
   
       <!-- Card view for < xl screens -->
       <div class="flex flex-col gap-4 xl:hidden">
-        <div *ngFor="let person of contactPersons; let i = index" class="bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] shadow-sm p-4 flex flex-col mb-2">
-          <div class="flex items-center gap-3 mb-2">
+        <div *ngFor="let person of contactPersons; let i = index" class="bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] shadow-sm p-4 flex flex-col mb-[var(--mb_8)]">
+          <div class="flex items-center gap-3 mb-[var(--mb_8)]">
             <div class="bg-[var(--color-content_55)] rounded-[var(--rounded_6)]">
               <mat-icon class="!text-[var(--color-content_13)]" style="font-size: 2.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
             </div>
             <div>
               <div class="font-[var(--font_semi)] text-base">{{ person.fullName }}</div>
               <div class="text-xs text-[var(--color-content_95)]">{{ person.relationship }}</div>
-              <div *ngIf="person.isPrimaryContact" class="inline-block bg-blue-100 text-blue-700 text-xs font-[var(--font_semi)] px-2 py-0.5 rounded mt-1">{{ 'PRIMARY' | translate }}</div>
+              <div *ngIf="person.isPrimaryContact" class="inline-block bg-blue-100 text-blue-700 text-xs font-[var(--font_semi)] px-2 py-0.5 rounded mt-[var(--mt_4)]">{{ 'PRIMARY' | translate }}</div>
             </div>
-            <div class="ml-auto flex flex-row gap-2 items-center">
+            <div class="ml-[var(--ml_auto)] flex flex-row gap-2 items-center">
               <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="editContactPerson(person)">
                 <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
               </button>
@@ -103,9 +103,9 @@
     </div>
   </ng-template>
 
-  <div class="mt-10">
+  <div class="mt-[var(--mt_40)]">
     <p class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'ORGANIZATIONS' | translate }}</p>
-    <div class="flex items-center gap-4 mt-4">
+    <div class="flex items-center gap-4 mt-[var(--mt_16)]">
       <div
         class="btn-shadowflex flex-row items-center cursor-pointer gap-x-1 text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-[var(--rounded_4)]" 
         (click)="openAddOrganizationModal()">
@@ -115,11 +115,11 @@
       
     </div>
     <ng-container *ngIf="organizations.length === 0; else orgTable">
-      <p class="text-[16px] text-[var(--color-content_1)] leading-[21px] mt-[10px]">{{ 'NO_CONTACT_ORGANIZATIONS_FOUND' | translate }}</p>
+      <p class="text-[16px] text-[var(--color-content_1)] leading-[21px] mt-[var(--mt_10)]">{{ 'NO_CONTACT_ORGANIZATIONS_FOUND' | translate }}</p>
     </ng-container>
     <ng-template #orgTable>
       <!-- Table for xl and up -->
-      <div class="overflow-x-auto mt-8">
+      <div class="overflow-x-auto mt-[var(--mt_32)]">
         <table class="table-shadow min-w-full bg-[var(--color-content_73)] border border-[var(--color-content_75)] hidden xl:table" >
           <thead>
             <tr class="bg-[var(--color-content_40)] text-[var(--color-content_76)] text-[16px] font-[var(--font_semi)] leading-[21px]">
@@ -149,10 +149,10 @@
         </table>
         <!-- Card view for < xl screens -->
         <div class="flex flex-col gap-4 xl:hidden">
-          <div *ngFor="let org of organizations; let i = index" class="bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] shadow-sm p-4 flex flex-col mb-2">
-            <div class="flex items-center gap-3 mb-2">
+          <div *ngFor="let org of organizations; let i = index" class="bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] shadow-sm p-4 flex flex-col mb-[var(--mb_8)]">
+            <div class="flex items-center gap-3 mb-[var(--mb_8)]">
               <div class="font-[var(--font_semi)] text-base">{{ org.organizationName }}</div>
-              <div class="ml-auto flex flex-row gap-2 items-center">
+              <div class="ml-[var(--ml_auto)] flex flex-row gap-2 items-center">
                 <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="editContactOrganization(org)">
                   <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
                 </button>
@@ -170,7 +170,7 @@
     </ng-template>
   </div>
   <!-- Divider and buttons at the bottom -->
-  <div class="w-full h-[1px] bg-[var(--color-content_16)] my-4"></div>
+  <div class="w-full h-[1px] bg-[var(--color-content_16)] my-[var(--my_16)]"></div>
   <div class="flex justify-start gap-4">
     <button class="btn-shadow px-6 py-2 bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition" type="button" (click)="saveContactsOrganizations()" >
       {{ 'SAVE' | translate }}
@@ -186,10 +186,10 @@
       <button class="absolute top-2 right-2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddModal()">
         <mat-icon>close</mat-icon>
       </button>
-      <h2 class="text-lg font-[var(--font_semi)] mb-4">{{ 'ADD_CONTACT_PERSON' | translate }}</h2>
+      <h2 class="text-lg font-[var(--font_semi)] mb-[var(--mb_16)]">{{ 'ADD_CONTACT_PERSON' | translate }}</h2>
       <form (ngSubmit)="saveNewContact()" autocomplete="off" class="flex-1 flex flex-col pr-4 overflow-y-auto hide-scrollbar">
-        <div class="mb-3">
-          <label class="block text-sm mb-1">{{ 'FULL_NAME' | translate }}</label>
+        <div class="mb-[var(--mb_12)]">
+          <label class="block text-sm mb-[var(--mb_4)]">{{ 'FULL_NAME' | translate }}</label>
           <app-input
             [(value)]="newContact['fullName']"
             (valueChange)="newContact['fullName'] = $event"
@@ -200,8 +200,8 @@
             [showError]="showError.fullName"
           ></app-input>
         </div>
-        <div class="mb-3">
-          <label class="block text-sm mb-1">{{ 'EMAIL' | translate }}</label>
+        <div class="mb-[var(--mb_12)]">
+          <label class="block text-sm mb-[var(--mb_4)]">{{ 'EMAIL' | translate }}</label>
           <app-input
             [(value)]="newContact['email']"
             (valueChange)="newContact['email'] = $event"
@@ -212,8 +212,8 @@
             [showError]="showError.email"
           ></app-input>
         </div>
-        <div class="mb-3">
-          <label class="block text-sm mb-1">{{ 'PERSONAL_ID_NUMBER' | translate }}</label>
+        <div class="mb-[var(--mb_12)]">
+          <label class="block text-sm mb-[var(--mb_4)]">{{ 'PERSONAL_ID_NUMBER' | translate }}</label>
           <app-input
             [(value)]="newContact['personalIdNumber']"
             (valueChange)="newContact['personalIdNumber'] = $event"
@@ -224,8 +224,8 @@
             [showError]="showError.personalIdNumber"
           ></app-input>
         </div>
-        <div class="mb-3">
-          <label class="block text-sm mb-1">{{ 'RELATIONSHIP' | translate }}</label>
+        <div class="mb-[var(--mb_12)]">
+          <label class="block text-sm mb-[var(--mb_4)]">{{ 'RELATIONSHIP' | translate }}</label>
           <app-input
             [(value)]="newContact['relationship']"
             (valueChange)="newContact['relationship'] = $event"
@@ -236,8 +236,8 @@
             [showError]="showError.relationship"
           ></app-input>
         </div>
-        <div class="mb-3">
-          <label class="block text-sm mb-1">{{ 'STREET_ADDRESS' | translate }}</label>
+        <div class="mb-[var(--mb_12)]">
+          <label class="block text-sm mb-[var(--mb_4)]">{{ 'STREET_ADDRESS' | translate }}</label>
           <app-input
             [(value)]="newContact['streetAddress']"
             (valueChange)="newContact['streetAddress'] = $event"
@@ -248,8 +248,8 @@
             [showError]="showError.streetAddress"
           ></app-input>
         </div>
-        <div class="mb-3">
-          <label class="block text-sm mb-1">{{ 'ZIPCODE' | translate }}</label>
+        <div class="mb-[var(--mb_12)]">
+          <label class="block text-sm mb-[var(--mb_4)]">{{ 'ZIPCODE' | translate }}</label>
           <app-input
             [(value)]="newContact['zipCode']"
             (valueChange)="newContact['zipCode'] = $event"
@@ -260,8 +260,8 @@
             [showError]="showError.zipCode"
           ></app-input>
         </div>
-        <div class="mb-3">
-          <label class="block text-sm mb-1">{{ 'CITY' | translate }}</label>
+        <div class="mb-[var(--mb_12)]">
+          <label class="block text-sm mb-[var(--mb_4)]">{{ 'CITY' | translate }}</label>
           <app-input
             [(value)]="newContact['city']"
             (valueChange)="newContact['city'] = $event"
@@ -272,8 +272,8 @@
             [showError]="showError.city"
           ></app-input>
         </div>
-        <div class="mb-3">
-          <label class="block text-sm mb-1">{{ 'PHONE_NUMBER' | translate }}</label>
+        <div class="mb-[var(--mb_12)]">
+          <label class="block text-sm mb-[var(--mb_4)]">{{ 'PHONE_NUMBER' | translate }}</label>
           <app-input
             [(value)]="newContact['phoneNumber']"
             (valueChange)="newContact['phoneNumber'] = $event"
@@ -284,19 +284,19 @@
             [showError]="showError.phoneNumber"
           ></app-input>
         </div>
-        <div class="mb-3 flex items-center">
-          <input type="checkbox" [(ngModel)]="newContact['disclosureOfInformation']" name="disclosure" class="mr-2" />
+        <div class="mb-[var(--mb_12)] flex items-center">
+          <input type="checkbox" [(ngModel)]="newContact['disclosureOfInformation']" name="disclosure" class="mr-[var(--mr_8)]" />
           <label>{{ 'DISCLOSURE_OF_INFORMATION' | translate }}</label>
         </div>
-        <div class="mb-3 flex items-center">
-          <input type="checkbox" [(ngModel)]="newContact['payer']" name="payer" class="mr-2" />
+        <div class="mb-[var(--mb_12)] flex items-center">
+          <input type="checkbox" [(ngModel)]="newContact['payer']" name="payer" class="mr-[var(--mr_8)]" />
           <label>{{ 'PAYER' | translate }}</label>
         </div>
-        <div class="mb-3 flex items-center">
-          <input type="checkbox" [(ngModel)]="newContact['isPrimary']" name="isPrimary" class="mr-2" />
+        <div class="mb-[var(--mb_12)] flex items-center">
+          <input type="checkbox" [(ngModel)]="newContact['isPrimary']" name="isPrimary" class="mr-[var(--mr_8)]" />
           <label>{{ 'PRIMARY_CONTACT' | translate }}</label>
         </div>
-        <div class="flex justify-end gap-2 mt-4">
+        <div class="flex justify-end gap-2 mt-[var(--mt_16)]">
           <button type="button" class="px-4 py-2 bg-[var(--color-content_75)] text-[var(--color-content_9)] rounded" (click)="closeAddModal()">{{ 'CANCEL' | translate }}</button>
           <button type="submit" class="px-4 py-2 bg-[var(--color-content_74)] text-[var(--color-content_73)] rounded">{{ 'SAVE' | translate }}</button>
         </div>
@@ -310,10 +310,10 @@
       <button class="absolute top-2 right-2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddOrganizationModal()">
         <mat-icon>close</mat-icon>
       </button>
-      <h2 class="text-lg font-[var(--font_semi)] mb-4">{{ 'ADD_ORGANIZATION' | translate }}</h2>
+      <h2 class="text-lg font-[var(--font_semi)] mb-[var(--mb_16)]">{{ 'ADD_ORGANIZATION' | translate }}</h2>
       <form (ngSubmit)="saveNewOrganization()" autocomplete="off">
-        <div class="mb-3">
-          <label class="block text-sm mb-1">{{ 'ORGANIZATION_NAME' | translate }}</label>
+        <div class="mb-[var(--mb_12)]">
+          <label class="block text-sm mb-[var(--mb_4)]">{{ 'ORGANIZATION_NAME' | translate }}</label>
           <app-input
             [(value)]="newOrganization.organizationName"
             (valueChange)="newOrganization.organizationName = $event"
@@ -324,8 +324,8 @@
             [showError]="orgShowError.organizationName"
           ></app-input>
         </div>
-        <div class="mb-3">
-          <label class="block text-sm mb-1">{{ 'ADDRESS' | translate }}</label>
+        <div class="mb-[var(--mb_12)]">
+          <label class="block text-sm mb-[var(--mb_4)]">{{ 'ADDRESS' | translate }}</label>
           <app-input
             [(value)]="newOrganization.address"
             (valueChange)="newOrganization.address = $event"
@@ -336,8 +336,8 @@
             [showError]="orgShowError.address"
           ></app-input>
         </div>
-        <div class="mb-3">
-          <label class="block text-sm mb-1">{{ 'PHONE_NUMBER' | translate }}</label>
+        <div class="mb-[var(--mb_12)]">
+          <label class="block text-sm mb-[var(--mb_4)]">{{ 'PHONE_NUMBER' | translate }}</label>
           <app-input
             [(value)]="newOrganization.phoneNumber"
             (valueChange)="newOrganization.phoneNumber = $event"
@@ -348,8 +348,8 @@
             [showError]="orgShowError.phoneNumber"
           ></app-input>
         </div>
-        <div class="mb-3">
-          <label class="block text-sm mb-1">{{ 'EMAIL' | translate }}</label>
+        <div class="mb-[var(--mb_12)]">
+          <label class="block text-sm mb-[var(--mb_4)]">{{ 'EMAIL' | translate }}</label>
           <app-input
             [(value)]="newOrganization.email"
             (valueChange)="newOrganization.email = $event"
@@ -360,7 +360,7 @@
             [showError]="orgShowError.email"
           ></app-input>
         </div>
-        <div class="flex justify-end gap-2 mt-4">
+        <div class="flex justify-end gap-2 mt-[var(--mt_16)]">
           <button type="button" class="px-4 py-2 bg-[var(--color-content_75)] text-[var(--color-content_9)] rounded" (click)="closeAddOrganizationModal()">{{ 'CANCEL' | translate }}</button>
           <button type="submit" class="px-4 py-2 bg-[var(--color-content_74)] text-[var(--color-content_73)] rounded">{{ 'SAVE' | translate }}</button>
         </div>
