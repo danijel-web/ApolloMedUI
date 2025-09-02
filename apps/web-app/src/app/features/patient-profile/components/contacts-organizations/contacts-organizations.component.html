@@ -1,7 +1,7 @@
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
     <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-    <p class="mt-2 text-gray-600">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+    <p class="mt-2 text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
@@ -60,10 +60,10 @@
             <td class="px-4 py-2 text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.disclosureOfInformation ? ('ALLOWED' | translate) : ('NOT_ALLOWED' | translate) }}</td>
             <td class="px-4 py-2 text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.isPayer ? ('YES' | translate) : ('NO' | translate) }}</td>
             <td class="px-2 py-2 pt-1">
-              <button class="text-gray-500 hover:text-gray-700 cursor-pointer" (click)="editContactPerson(person)">
+              <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="editContactPerson(person)">
                 <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
               </button>
-              <button class="text-gray-500 hover:text-gray-700 cursor-pointer" (click)="removeContactPerson(person.id)">
+              <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="removeContactPerson(person.id)">
                 <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
               </button>
             </td>
@@ -80,14 +80,14 @@
             </div>
             <div>
               <div class="font-[var(--font_semi)] text-base">{{ person.fullName }}</div>
-              <div class="text-xs text-gray-500">{{ person.relationship }}</div>
+              <div class="text-xs text-[var(--color-content_95)]">{{ person.relationship }}</div>
               <div *ngIf="person.isPrimaryContact" class="inline-block bg-blue-100 text-blue-700 text-xs font-[var(--font_semi)] px-2 py-0.5 rounded mt-1">{{ 'PRIMARY' | translate }}</div>
             </div>
             <div class="ml-auto flex flex-row gap-2 items-center">
-              <button class="text-gray-500 hover:text-gray-700 cursor-pointer" (click)="editContactPerson(person)">
+              <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="editContactPerson(person)">
                 <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
               </button>
-              <button class="text-gray-500 hover:text-gray-700 cursor-pointer" (click)="removeContactPerson(person.id)">
+              <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="removeContactPerson(person.id)">
                 <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
               </button>
             </div>
@@ -137,10 +137,10 @@
               <td class="px-4 py-2 text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ org.phoneNumber }}</td>
               <td class="px-4 py-2 text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ org.email }}</td>
               <td class="px-2 py-2 pt-1">
-                <button class="text-gray-500 hover:text-gray-700 cursor-pointer" (click)="editContactOrganization(org)">
+                <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="editContactOrganization(org)">
                   <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
                 </button>
-                <button class="text-gray-500 hover:text-gray-700 cursor-pointer" (click)="organizations.splice(i, 1)">
+                <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="organizations.splice(i, 1)">
                   <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
                 </button>
               </td>
@@ -153,10 +153,10 @@
             <div class="flex items-center gap-3 mb-2">
               <div class="font-[var(--font_semi)] text-base">{{ org.organizationName }}</div>
               <div class="ml-auto flex flex-row gap-2 items-center">
-                <button class="text-gray-500 hover:text-gray-700 cursor-pointer" (click)="editContactOrganization(org)">
+                <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="editContactOrganization(org)">
                   <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
                 </button>
-                <button class="text-gray-500 hover:text-gray-700 cursor-pointer" (click)="organizations.splice(i, 1)">
+                <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="organizations.splice(i, 1)">
                   <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
                 </button>
               </div>
@@ -175,7 +175,7 @@
     <button class="btn-shadow px-6 py-2 bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition" type="button" (click)="saveContactsOrganizations()" >
       {{ 'SAVE' | translate }}
     </button>
-    <button class="btn-shadow px-6 py-2 bg-[var(--color-content_75)] font-[var(--font_semi)] text-gray-800 rounded hover:bg-gray-400 transition" type="button" >
+    <button class="btn-shadow px-6 py-2 bg-[var(--color-content_75)] font-[var(--font_semi)] text-[var(--color-content_98)] rounded hover:bg-[var(--color-content_94)] transition" type="button" >
       {{ 'CLOSE' | translate }}
     </button>
   </div>
@@ -183,7 +183,7 @@
   <!-- Add Contact Person Modal -->
   <div *ngIf="showAddModal" class="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-content_73)]/30 backdrop-blur-sm">
     <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-6 w-full max-w-md relative max-h-[90vh] flex flex-col">
-      <button class="absolute top-2 right-2 text-gray-400 hover:text-gray-600" (click)="closeAddModal()">
+      <button class="absolute top-2 right-2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddModal()">
         <mat-icon>close</mat-icon>
       </button>
       <h2 class="text-lg font-[var(--font_semi)] mb-4">{{ 'ADD_CONTACT_PERSON' | translate }}</h2>
@@ -307,7 +307,7 @@
   <!-- Add Organization Modal -->
   <div *ngIf="showAddOrganizationModal" class="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-content_73)]/30 backdrop-blur-sm">
     <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-6 w-full max-w-md relative">
-      <button class="absolute top-2 right-2 text-gray-400 hover:text-gray-600" (click)="closeAddOrganizationModal()">
+      <button class="absolute top-2 right-2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddOrganizationModal()">
         <mat-icon>close</mat-icon>
       </button>
       <h2 class="text-lg font-[var(--font_semi)] mb-4">{{ 'ADD_ORGANIZATION' | translate }}</h2>

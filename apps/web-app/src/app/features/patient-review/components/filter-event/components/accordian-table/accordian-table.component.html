@@ -2,7 +2,7 @@
 	<tbody class="w-full">
 		<ng-container *ngFor="let row of data; let i = index">
 			<tr *ngIf="i != 0" class="h-3"></tr>
-			<tr class="hover:bg-gray-50 cursor-pointer" (click)="toggleRow(i)">
+			<tr class="hover:bg-[var(--color-content_58)] cursor-pointer" (click)="toggleRow(i)">
 				<td class="py-4 pl-4 text-[18px] text-[var(--color-content_5)] align-top border-t border-l border-b border-[var(--color-content_39)]" [ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'bg-[var(--color-content_73)]'">
 					<div class="pr-4 flex flex-col gap-2 text-[var(--color-content_5)] text-[18px] border-r-[1px] border-[var(--color-content_39)]">
 						<p class="leading-6">{{ row.doctorName }}</p>

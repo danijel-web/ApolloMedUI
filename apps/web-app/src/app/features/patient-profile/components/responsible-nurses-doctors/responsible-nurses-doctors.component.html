@@ -1,7 +1,7 @@
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
     <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-    <p class="mt-2 text-gray-600">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+    <p class="mt-2 text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
@@ -40,10 +40,10 @@
                 <td class="px-4 py-2 text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.practitionerName }}</td>
                 <td class="px-4 py-2 text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.role }}</td>
                 <td class="px-2 py-2 pt-1">
-                  <button class="text-gray-500 hover:text-gray-700 cursor-pointer">
+                  <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer">
                     <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
                   </button>
-                  <button class="text-gray-500 hover:text-gray-700" (click)="removeResponsible(i)">
+                  <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)]" (click)="removeResponsible(i)">
                     <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
                   </button>
                 </td>
@@ -52,7 +52,7 @@
           </table>
         </ng-container>
         <ng-template #noResponsible>
-          <div class="hidden xl:block text-center text-gray-400 py-8"></div>
+          <div class="hidden xl:block text-center text-[var(--color-content_94)] py-8"></div>
         </ng-template>
         <!-- Card view for < xl screens -->
         <div class="flex flex-col gap-4 xl:hidden mt-4">
@@ -63,14 +63,14 @@
               </div>
               <div>
                 <div class="font-[var(--font_medium)] text-base">{{ person.practitionerName }}</div>
-                <div class="text-xs text-gray-500">{{ person.role }}</div>
+                <div class="text-xs text-[var(--color-content_95)]">{{ person.role }}</div>
               </div>
               
               <div class="ml-auto flex flex-row gap-2 items-center">
-                <button class="text-gray-500 hover:text-gray-700 cursor-pointer">
+                <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer">
                   <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
                 </button>
-                <button class="ml-auto text-gray-500 hover:text-gray-700" (click)="removeResponsible(i)">
+                <button class="ml-auto text-[var(--color-content_95)] hover:text-[var(--color-content_97)]" (click)="removeResponsible(i)">
                   <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
                 </button>
               </div>
@@ -95,7 +95,7 @@
       <button class="btn-shadow px-6 py-2 bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition" type="button" (click)="save()">
         {{ 'SAVE' | translate }}
       </button>
-      <button class="btn-shadow px-6 py-2 bg-[var(--color-content_75)] font-[var(--font_semi)] text-gray-800 rounded hover:bg-gray-400 transition" type="button">
+      <button class="btn-shadow px-6 py-2 bg-[var(--color-content_75)] font-[var(--font_semi)] text-[var(--color-content_98)] rounded hover:bg-[var(--color-content_94)] transition" type="button">
         {{ 'CLOSE' | translate }}
       </button>
     </div>
@@ -104,7 +104,7 @@
   <!-- Add Responsible Doctor/Nurse Modal -->
   <div *ngIf="showAddModal" class="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-content_73)]/30 backdrop-blur-sm">
     <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-6 w-full max-w-md relative">
-      <button class="absolute top-2 right-2 text-gray-400 hover:text-gray-600" (click)="closeAddModal()">
+      <button class="absolute top-2 right-2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddModal()">
         <mat-icon>close</mat-icon>
       </button>
       <h2 class="text-lg font-[var(--font_semi)] mb-4">{{ 'ADD_RESPONSIBLE_DOCTOR/NURSES' | translate }}</h2>

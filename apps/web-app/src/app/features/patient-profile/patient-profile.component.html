@@ -2,7 +2,7 @@
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
     <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-    <p class="mt-2 text-gray-600">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
+    <p class="mt-2 text-[var(--color-content_96)]">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
@@ -53,13 +53,13 @@
       </div>
       <div class="flex flex-col xl:flex-row !rounded-b-[var(--rounded_12)] h-[600px]">
         <!-- Left vertical menu -->
-        <div class="w-full xl:w-72 bg-gray-50 py-4 sm:py-6 flex flex-row xl:flex-col rounded-b-[var(--rounded_12)] overflow-x-auto flex-nowrap gap-2 xl:gap-0">
+        <div class="w-full xl:w-72 bg-[var(--color-content_58)] py-4 sm:py-6 flex flex-row xl:flex-col rounded-b-[var(--rounded_12)] overflow-x-auto flex-nowrap gap-2 xl:gap-0">
           <ng-container *ngFor="let item of menuItems; let i = index">
             <div
               class="flex flex-row items-center gap-x-[15px] mx-1 xl:mx-0 xl:py-2 h-[37px] rounded-[var(--rounded_12)] shadow-sm bg-[var(--color-content_73)] min-w-max text-[16px] font-[var(--font_medium)] transition-colors focus:outline-none cursor-pointer select-none border border-[var(--color-content_16)] xl:border-0 xl:bg-transparent xl:shadow-none xl:rounded-l-[var(--rounded_12)]"
               [ngClass]="{
                 'text-[var(--color-content_76)]': selectedMenuIndex === i,
-                'text-gray-600 hover:bg-gray-100': selectedMenuIndex !== i
+                'text-[var(--color-content_96)] hover:bg-[var(--color-content_93)]': selectedMenuIndex !== i
               }"
               (click)="selectMenu(i)">
               <div *ngIf="selectedMenuIndex == i" class="w-2 h-[37px] bg-[var(--color-content_47)] rounded-r-[var(--rounded_6)] xl:block hidden"></div>

@@ -54,7 +54,7 @@
             </button>
             <div class="ml-5 icon-hover-hide" (click)="item.notes?.length > 0 && (item.showNotes = !item.showNotes)"
               [style.visibility]="item.notes?.length > 0 ? 'visible' : 'hidden'">
-              <mat-icon class="text-sm text-gray-500 mt-1 !w-5 !h-5 !text-5">
+              <mat-icon class="text-sm text-[var(--color-content_95)] mt-1 !w-5 !h-5 !text-5">
                 {{ item.showNotes ? 'expand_less' : 'expand_more' }}
               </mat-icon>
             </div>
@@ -77,7 +77,7 @@
             </button>
             <div class="ml-5" (click)="item.notes?.length > 0 && (item.showNotes = !item.showNotes)"
               [style.visibility]="item.notes?.length > 0 ? 'visible' : 'hidden'">
-              <mat-icon class="text-sm text-gray-500 mt-1 !w-5 !h-5 !text-5">
+              <mat-icon class="text-sm text-[var(--color-content_95)] mt-1 !w-5 !h-5 !text-5">
                 {{ item.showNotes ? 'expand_less' : 'expand_more' }}
               </mat-icon>
             </div>
@@ -112,7 +112,7 @@
   <div class="mx-6 my-3">
     <button
       class="flex flex-row gap-[1px] items-center gap-2 bg-[var(--color-content_48)] px-3 py-2 rounded-[var(--rounded_8)] text-[15px] leading-[20px] font-[var(--font_semi)] text-[var(--color-content_3)]">
-      <mat-icon class="text-sm text-gray-500">print</mat-icon>
+      <mat-icon class="text-sm text-[var(--color-content_95)]">print</mat-icon>
       {{ 'PRINT' | translate }}
     </button>
   </div>
@@ -147,13 +147,13 @@
     <ng-container *ngIf="userNotes.length > 0; else noNotes">
       <div *ngFor="let item of userNotes" class="flex items-center gap-3">
         <div class="flex justify-center items-center w-16 h-16 rounded-[var(--rounded_12)] border border-[var(--color-content_82)] bg-[var(--color-content_73)]">
-          <span class="text-xs text-gray-700 truncate cursor-pointer" [matTooltip]="item.note" (click)="editDoctorNote(item)">{{ item.note }}</span>
+          <span class="text-xs text-[var(--color-content_97)] truncate cursor-pointer" [matTooltip]="item.note" (click)="editDoctorNote(item)">{{ item.note }}</span>
         </div>
       </div>
     </ng-container>
 
     <ng-template #noNotes>
-      <div class="text-gray-400 text-sm">Empty Notes</div>
+      <div class="text-[var(--color-content_94)] text-sm">Empty Notes</div>
     </ng-template>
   </div>
 </div>

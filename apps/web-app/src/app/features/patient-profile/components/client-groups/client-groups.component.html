@@ -1,7 +1,7 @@
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
     <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-    <p class="mt-2 text-gray-600">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+    <p class="mt-2 text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
@@ -59,7 +59,7 @@
               <div class="flex items-center gap-3 mb-2">
                 <div class="w-3 h-3 rounded-[var(--rounded_full)] mr-2" [ngClass]="group.status === 'Active' ? 'bg-[var(--color-content_56)]' : 'bg-[var(--color-content_57)]'" ></div>
                 <div class="font-[var(--font_medium)] text-base">{{ group.groupName }}</div>
-                <div class="ml-auto text-xs px-2 py-1 rounded" [ngClass]="group.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-[var(--color-content_16)] text-gray-500'">{{ group.status }}</div>
+                <div class="ml-auto text-xs px-2 py-1 rounded" [ngClass]="group.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-[var(--color-content_16)] text-[var(--color-content_95)]'">{{ group.status }}</div>
               </div>
               <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'CATEGORY' | translate }}:</span> {{ group.category }}</div>
               <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'STARTING' | translate }}:</span> {{ group.startDate.split('T')[0] }}</div>
@@ -91,7 +91,7 @@
       <!-- Add Client Group Modal -->
       <div *ngIf="showAddGroupModal" class="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-content_73)]/30 backdrop-blur-sm">
         <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-6 w-full max-w-md relative">
-          <button class="absolute top-2 right-2 text-gray-400 hover:text-gray-600" (click)="closeAddGroupModal()">
+          <button class="absolute top-2 right-2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddGroupModal()">
             <mat-icon>close</mat-icon>
           </button>
           <h2 class="text-lg font-[var(--font_semi)] mb-4">{{ 'ADD_CLIENT_GROUP' | translate }}</h2>
@@ -227,7 +227,7 @@
           </div>
         </ng-container>
         <ng-template #noGroupSelected>
-          <div class="text-gray-400 text-center mt-32">{{ 'SELECT_A_CLIENT_GROUP_TO_SEE_DETAILS' | translate }}</div>
+          <div class="text-[var(--color-content_94)] text-center mt-32">{{ 'SELECT_A_CLIENT_GROUP_TO_SEE_DETAILS' | translate }}</div>
         </ng-template>
       </div>
     </div>
@@ -239,7 +239,7 @@
       <button class="px-6 py-2 bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition btn-shadow" type="button" (click)="save()">
         {{ 'SAVE' | translate }}
       </button>
-      <button class="px-6 py-2 bg-[var(--color-content_75)] font-[var(--font_semi)] text-gray-800 rounded hover:bg-gray-400 transition btn-shadow" type="button">
+      <button class="px-6 py-2 bg-[var(--color-content_75)] font-[var(--font_semi)] text-[var(--color-content_98)] rounded hover:bg-[var(--color-content_94)] transition btn-shadow" type="button">
         {{ 'CLOSE' | translate }}
       </button>
     </div>

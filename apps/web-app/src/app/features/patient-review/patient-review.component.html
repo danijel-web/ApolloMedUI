@@ -2,7 +2,7 @@
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
     <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-    <p class="mt-2 text-gray-600">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
+    <p class="mt-2 text-[var(--color-content_96)]">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
@@ -62,11 +62,11 @@
     </div>
 
     <ng-template #showSidebarButtons>
-      <button *ngIf="!openPatientInfo" (click)="openPatientInfoSidebar()" class="!z-120 !absolute top-0 !left-[-25px] !h-[280px] show-left-sidebar-btn bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded shadow hover:bg-gray-100 flex items-center">
+      <button *ngIf="!openPatientInfo" (click)="openPatientInfoSidebar()" class="!z-120 !absolute top-0 !left-[-25px] !h-[280px] show-left-sidebar-btn bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded shadow hover:bg-[var(--color-content_93)] flex items-center">
         <mat-icon class="!mr-[0px] !text-[var(--color-content_9)]">keyboard_double_arrow_right</mat-icon>
       </button>
       
-      <button *ngIf="!openPatientDiag" (click)="openPatientDiagSidebar()" class="!z-120 !absolute top-[315px] !left-[-25px] !h-[490px] show-left-sidebar-btn bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded shadow hover:bg-gray-100 flex items-center">
+      <button *ngIf="!openPatientDiag" (click)="openPatientDiagSidebar()" class="!z-120 !absolute top-[315px] !left-[-25px] !h-[490px] show-left-sidebar-btn bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded shadow hover:bg-[var(--color-content_93)] flex items-center">
         <mat-icon class="!mr-[0px] !text-[var(--color-content_9)]">keyboard_double_arrow_right</mat-icon>
       </button>
     </ng-template>
@@ -106,7 +106,7 @@
                 <div class="flex flex-col md:flex-row gap-6">
                   <div class="relative md:w-2/3 w-full">
                     <input type="text" [placeholder]="'SEARCH_PATIENT' | translate"
-                      class="w-full h-[42px] shadow-[1px] rounded-[var(--rounded_4)] p-2 outline-none border-[1px] border-[var(--color-content_39)] focus:border-gray-400 focus:shadow-[1px] focus:shadow-gray-400 px-4 py-[9px] placeholder-[var(--color-content_2)] text-[15px] bg-[var(--color-content_73)]"
+                      class="w-full h-[42px] shadow-[1px] rounded-[var(--rounded_4)] p-2 outline-none border-[1px] border-[var(--color-content_39)] focus:border-[var(--color-content_94)] focus:shadow-[1px] focus:shadow-[var(--color-content_94)] px-4 py-[9px] placeholder-[var(--color-content_2)] text-[15px] bg-[var(--color-content_73)]"
                       [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
                     <mat-icon class="absolute right-2 top-1/2 -translate-y-1/2 z-100 !text-[var(--color-content_85)]">search</mat-icon>
                   </div>
@@ -423,7 +423,7 @@
   </div>
 
   <!-- Sidebar -->
-  <div [class]="'fixed top-[65px] left-0 h-full px-4 py-6 z-50 transform transition-transform duration-300 ease-in-out xl:hidden bg-gray-50 shadow-lg border-r-[1px] border-[var(--color-content_39)] ' + 
+  <div [class]="'fixed top-[65px] left-0 h-full px-4 py-6 z-50 transform transition-transform duration-300 ease-in-out xl:hidden bg-[var(--color-content_58)] shadow-lg border-r-[1px] border-[var(--color-content_39)] ' + 
     (isSidebarOpen ? 'translate-x-0' : '-translate-x-full') + 
     ' flex flex-shrink-0 flex-col gap-y-6 w-[350px] '">
     <div class="font-[var(--font_bold)] text-[20px] text-[var(--color-content_76)]">{{ patient?.fullName }} - {{ calculateAge(patient?.birthday) }}
@@ -556,7 +556,7 @@
           </div>
         </div>
       </div>
-      <button (click)="closePatientInfoSidebar()" class="!h-[300px] show-left-sidebar-btn bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded shadow hover:bg-gray-100 flex items-center">
+      <button (click)="closePatientInfoSidebar()" class="!h-[300px] show-left-sidebar-btn bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded shadow hover:bg-[var(--color-content_93)] flex items-center">
         <mat-icon class="!mr-[0px] !text-[var(--color-content_9)]">keyboard_double_arrow_left</mat-icon>
       </button>
     </div>
@@ -576,7 +576,7 @@
           <app-diagnosis-info [label]="'BMI' | translate" [value]="patient?.bmi.toString()"></app-diagnosis-info>
         </div>
       </mat-card>
-      <button (click)="closePatientDiagSidebar()" class="!h-[490px] show-left-sidebar-btn bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded shadow hover:bg-gray-100 flex items-center">
+      <button (click)="closePatientDiagSidebar()" class="!h-[490px] show-left-sidebar-btn bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded shadow hover:bg-[var(--color-content_93)] flex items-center">
         <mat-icon class="!mr-[0px] !text-[var(--color-content_9)]">keyboard_double_arrow_left</mat-icon>
       </button>
     </div>
@@ -627,7 +627,7 @@
   </app-confirm-close-event-modal>
 
   <!-- Alert Modal -->
-  <div *ngIf="showAlert" class="fixed inset-0 z-150 flex items-center justify-center bg-gray-500/30 backdrop-blur-sm">
+  <div *ngIf="showAlert" class="fixed inset-0 z-150 flex items-center justify-center bg-[var(--color-content_95)]/30 backdrop-blur-sm">
     <!-- Modal content -->
     <div class="relative w-[350px] h-[270px] lg:w-[684px] lg:h-[419px] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-12 flex items-center justify-center">
       <!-- Close button at top-right corner of modal content -->

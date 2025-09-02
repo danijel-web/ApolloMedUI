@@ -4,7 +4,7 @@
 
         <!-- Header -->
         <div class="flex items-center justify-between px-5 py-3 border-b">
-            <div class="flex items-center gap-2 text-sm text-gray-700 font-[var(--font_medium)] cursor-pointer" (click)="close.emit()">
+            <div class="flex items-center gap-2 text-sm text-[var(--color-content_97)] font-[var(--font_medium)] cursor-pointer" (click)="close.emit()">
                 <mat-icon class="cursor-pointer">arrow_back</mat-icon>
                 <span>Doctor Notes</span>
             </div>
@@ -22,9 +22,9 @@
 
         <!-- Body -->
         <div class="flex-1 px-5 py-4 overflow-y-auto">
-            <p class="text-sm font-semibold text-gray-600 mb-2">New Note</p>
+            <p class="text-sm font-semibold text-[var(--color-content_96)] mb-2">New Note</p>
             <textarea [(ngModel)]="notesText" placeholder="Write something..." rows="8"
-                class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+                class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] p-3 resize-none placeholder-[var(--color-content_94)] focus:border-[var(--color-content_94)] focus:outline-none focus:ring focus:ring-[var(--color-content_93)]"></textarea>
         </div>
 
     </div>

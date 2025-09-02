@@ -82,7 +82,7 @@
               <th class="px-4 py-2 text-left text-[18px] leading-[24px] text-[var(--color-content_5)] !border-[1px] !border-[var(--color-content_39)]">{{ 'ICD_CODE' | translate }}</th>
               <th class="px-4 py-2 text-left text-[18px] leading-[24px] text-[var(--color-content_5)] flex items-center gap-2">
                 {{ 'DATE_OF_DIAGNOSIS' | translate }}
-                <button (click)="sortByDate()" class="ml-2 !text-[var(--color-content_5)] hover:text-gray-800" title="Sort by date">
+                <button (click)="sortByDate()" class="ml-2 !text-[var(--color-content_5)] hover:text-[var(--color-content_98)]" title="Sort by date">
                   <span class="material-icons align-middle">sort</span>
                 </button>
               </th>
@@ -257,7 +257,7 @@
             <div class="flex flex-row">
                 <div>
                     <textarea [(ngModel)]="data.anyOtherRelevantRemarks" (ngModelChange)="onFieldChange()" rows="5" [ngClass]="screenWidth >= 1300 ? 'w-[470px]' : 'w-[200px]'"
-                        class="form-shadow text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-l-[var(--rounded_12)] p-3 resize-none placeholder-gray-400  focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
+                        class="form-shadow text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-l-[var(--rounded_12)] p-3 resize-none placeholder-[var(--color-content_94)]  focus:border-[var(--color-content_94)] focus:outline-none focus:ring focus:ring-[var(--color-content_93)]"></textarea>
                     <div *ngIf="anyOtherRelevantRemarksError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
                 

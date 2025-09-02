@@ -15,7 +15,7 @@
 
     <!-- Sort By -->
     <div class="mb-4 mt-6 px-6">
-      <label class="block text-sm text-gray-600 mb-2">{{ 'SORT_BY' | translate }}:</label>
+      <label class="block text-sm text-[var(--color-content_96)] mb-2">{{ 'SORT_BY' | translate }}:</label>
       <div class="flex flex-wrap gap-2">
         <app-sort-button [label]="'VISIT_DATE' | translate" [sortKey]="'visitDate'"
           [direction]="sortKey === 'visitDate' ? sortDirection : null" (sortChange)="onSortChange($event)">
@@ -37,7 +37,7 @@
       <!-- Loading State -->
       <div *ngIf="isLoading" class="px-6 py-4 text-center">
         <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-        <p class="mt-2 text-gray-600">{{ 'LOADING_PATIENTS' | translate }}</p>
+        <p class="mt-2 text-[var(--color-content_96)]">{{ 'LOADING_PATIENTS' | translate }}</p>
       </div>
 
       <!-- Error State -->
@@ -46,7 +46,7 @@
       </div>
 
       <!-- Empty State -->
-      <div *ngIf="!isLoading && !error && patients.length === 0" class="px-6 py-4 text-center text-gray-600">
+      <div *ngIf="!isLoading && !error && patients.length === 0" class="px-6 py-4 text-center text-[var(--color-content_96)]">
         {{ 'NO_PATIENTS_FOUND' | translate }}
       </div>
 
@@ -55,13 +55,13 @@
         <div *ngFor="let patient of patients" class="group px-6 text-[var(--color-content_76)] transition-all duration-150
              bg-transparent hover:bg-[var(--color-content_73)] hover:shadow hover:z-10 relative">
 
-          <div class="flex items-center justify-between w-full h-full border-b border-gray-100 py-3">
+          <div class="flex items-center justify-between w-full h-full border-b border-[var(--color-content_93)] py-3">
             <!-- Patient name (always visible) -->
             <div class="flex-1 flex items-center min-w-0">
               <span class="truncate">{{patient.fullName}} - {{patient.patientId}}</span>
 
               <!-- Last visit (only visible on hover) -->
-              <span class="mx-3 text-gray-800 hidden group-hover:inline-block whitespace-nowrap">
+              <span class="mx-3 text-[var(--color-content_98)] hidden group-hover:inline-block whitespace-nowrap">
                 |
                 <span class="ml-2">{{ 'LAST_VISIT_LABEL' | translate }}: {{patient.lastVisitDate}}</span>
               </span>

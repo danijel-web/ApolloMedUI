@@ -1,9 +1,9 @@
 <div class="p-6 w-full">
-	<h2 class="text-[20px] font-[var(--font_medium)] text-gray-800 mb-6">{{ isEditMode ? 'Edit Shortcut' : 'Create New Shortcut' }}</h2>
+	<h2 class="text-[20px] font-[var(--font_medium)] text-[var(--color-content_98)] mb-6">{{ isEditMode ? 'Edit Shortcut' : 'Create New Shortcut' }}</h2>
 
 	<div class="flex flex-col gap-4">
 		<div class="w-full flex flex-col gap-y-2">
-			<label class="block text-sm text-gray-700">Name:</label>
+			<label class="block text-sm text-[var(--color-content_97)]">Name:</label>
 			<app-input [placeholder]="'Enter shortcut name'" type="text" name="name" id="name"
 				[validationPattern]="namePattern"
 				errorMessage="Please enter a valid name (2-50 characters, letters and numbers only)" [value]="shortcut.name"
@@ -12,7 +12,7 @@
 		</div>
 
 		<div class="w-full flex flex-col gap-y-2">
-			<label class="block text-sm text-gray-700">URL:</label>
+			<label class="block text-sm text-[var(--color-content_97)]">URL:</label>
 			<app-input [placeholder]="'Enter URL'" type="text" name="url" id="url" [validationPattern]="urlPattern"
 				errorMessage="Please enter a valid URL" [value]="shortcut.url" (valueChange)="onUrlChange($event)"
 				(validationChange)="onUrlValidation($event)">
@@ -20,13 +20,13 @@
 		</div>
 
 		<div class="w-full flex flex-col gap-y-2">
-			<label class="block text-sm text-gray-700">Icon:</label>
+			<label class="block text-sm text-[var(--color-content_97)]">Icon:</label>
 			<div class="grid sm:grid-cols-5 grid-cols-4 gap-2 p-2 border border-[var(--color-content_39)] rounded">
 				<div *ngFor="let icon of iconList"
-					class="relative p-2 rounded cursor-pointer hover:bg-gray-100 flex flex-col items-center"
+					class="relative p-2 rounded cursor-pointer hover:bg-[var(--color-content_93)] flex flex-col items-center"
 					(click)="selectIcon(icon.name)">
-					<mat-icon class="!text-gray-700">{{ icon.name }}</mat-icon>
-					<span class="text-xs text-gray-400 mt-1">{{ icon.text }}</span>
+					<mat-icon class="!text-[var(--color-content_97)]">{{ icon.name }}</mat-icon>
+					<span class="text-xs text-[var(--color-content_94)] mt-1">{{ icon.text }}</span>
 					<mat-icon *ngIf="selectedIcon === icon.name"
 						class="absolute top-0 right-0 text-[var(--color-content_74)] !text-[16px] !w-4 !h-4 !text-green-400">
 						check_circle

@@ -1,7 +1,7 @@
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
     <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-    <p class="mt-2 text-gray-600">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+    <p class="mt-2 text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
@@ -66,7 +66,7 @@
 				<!-- Add address button and additional address input -->
 				<div class="flex items-center gap-2 mt-5">
 					<div
-						class="flex flex-row items-center cursor-pointer text-xs text-gray-600 hover:text-gray-800 transition"
+						class="flex flex-row items-center cursor-pointer text-xs text-[var(--color-content_96)] hover:text-[var(--color-content_98)] transition"
 						(mouseenter)="isAddHovered = true" (mouseleave)="isAddHovered = false"
 						*ngIf="!showAdditionalAddress"
 						(click)="showAdditionalAddress = true"
@@ -120,7 +120,7 @@
 				<!-- Add contact information button and additional contact input -->
 				<div class="flex items-center gap-2 mt-5">
 					<div
-						class="flex flex-row items-center cursor-pointer text-xs text-gray-600 hover:text-gray-800 transition"
+						class="flex flex-row items-center cursor-pointer text-xs text-[var(--color-content_96)] hover:text-[var(--color-content_98)] transition"
 						(mouseenter)="isAddContactHovered = true" (mouseleave)="isAddContactHovered = false"
 						(click)="showAdditionalContact = true"
 						*ngIf="!showAdditionalContact"
@@ -217,7 +217,7 @@
 				<!-- Add contact person button and additional contact person input -->
 				<div class="flex items-center gap-2 mt-2">
 					<div
-						class="flex flex-row items-center cursor-pointer text-xs text-gray-600 hover:text-gray-800 transition"
+						class="flex flex-row items-center cursor-pointer text-xs text-[var(--color-content_96)] hover:text-[var(--color-content_98)] transition"
 						(mouseenter)="isAddContactPersonHovered = true" (mouseleave)="isAddContactPersonHovered = false"
 						(click)="showAdditionalContactPerson = true"
 						*ngIf="!showAdditionalContactPerson"
@@ -263,7 +263,7 @@
 		<button class="px-6 py-2 bg-[var(--color-content_74)] text-[var(--color-content_73)] font-[(--font_semi)] rounded hover:bg-blue-700 transition btn-shadow " type="button" (click)="savePatientInfo()">
 			{{ 'SAVE' | translate }}
 		</button>
-		<button class="px-6 py-2 bg-[var(--color-content_75)] text-gray-800 font-[(--font_semi)] rounded hover:bg-gray-400 transition btn-shadow " type="button" >
+		<button class="px-6 py-2 bg-[var(--color-content_75)] text-[var(--color-content_98)] font-[(--font_semi)] rounded hover:bg-[var(--color-content_94)] transition btn-shadow " type="button" >
 			{{ 'CLOSE' | translate }}
 		</button>
 	</div>

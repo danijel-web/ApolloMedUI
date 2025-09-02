@@ -5,7 +5,7 @@
     <!-- Loading State -->
     <div *ngIf="isLoading" class="w-full text-center">
       <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-      <p class="mt-2 text-gray-600">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+      <p class="mt-2 text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
     </div>
   
     <!-- Error State -->
@@ -73,8 +73,8 @@
         <ng-container *ngTemplateOutlet="chatContent"></ng-container>
       </ng-container>
       <ng-template #noSelection>
-        <span *ngIf="currentUrl === 'patient'" class="text-gray-400 flex-1 flex items-center justify-center">{{ 'SELECT_A_PATIENT_TO_START_CONVERSATION' | translate }}</span>
-        <span *ngIf="currentUrl === 'doctor'" class="text-gray-400 flex-1 flex items-center justify-center">{{ 'SELECT_A_DOCTOR_TO_START_CONVERSATION' | translate }}</span>
+        <span *ngIf="currentUrl === 'patient'" class="text-[var(--color-content_94)] flex-1 flex items-center justify-center">{{ 'SELECT_A_PATIENT_TO_START_CONVERSATION' | translate }}</span>
+        <span *ngIf="currentUrl === 'doctor'" class="text-[var(--color-content_94)] flex-1 flex items-center justify-center">{{ 'SELECT_A_DOCTOR_TO_START_CONVERSATION' | translate }}</span>
       </ng-template>
     </div>
   </div>
@@ -85,8 +85,8 @@
       <ng-container *ngTemplateOutlet="chatContent"></ng-container>
     </ng-container>
     <ng-template #noSelection>
-      <span *ngIf="currentUrl === 'patient'" class="text-gray-400 flex-1 flex items-center justify-center">{{ 'SELECT_A_PATIENT_TO_START_CONVERSATION' | translate }}</span>
-      <span *ngIf="currentUrl === 'doctor'" class="text-gray-400 flex-1 flex items-center justify-center">{{ 'SELECT_A_DOCTOR_TO_START_CONVERSATION' | translate }}</span>
+      <span *ngIf="currentUrl === 'patient'" class="text-[var(--color-content_94)] flex-1 flex items-center justify-center">{{ 'SELECT_A_PATIENT_TO_START_CONVERSATION' | translate }}</span>
+      <span *ngIf="currentUrl === 'doctor'" class="text-[var(--color-content_94)] flex-1 flex items-center justify-center">{{ 'SELECT_A_DOCTOR_TO_START_CONVERSATION' | translate }}</span>
     </ng-template>
   </div>
 
