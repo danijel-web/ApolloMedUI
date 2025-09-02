@@ -4,19 +4,19 @@
   <h2 class="text-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] mt-[var(--mt_48)]">{{ 'PATIENT_VIEW' | translate }}</h2>
   <p class="text-[15px] text-[var(--color-content_76)] mt-[var(--mt_6)]">{{ 'COMPLETE_PATIENT_LIST' | translate }}</p>
 
-  <div class="mt-[var(--mt_22)] bg-[var(--color-content_73)] h-full border-[1px] border-[var(--color-content_16)] rounded-[var(--rounded_12)] py-6">
+  <div class="mt-[var(--mt_22)] bg-[var(--color-content_73)] h-full border-[1px] border-[var(--color-content_16)] rounded-[var(--rounded_12)] py-[var(--py_24)]">
     <!-- Search Bar -->
-    <div class="relative px-6">
+    <div class="relative px-[var(--px_24)]">
       <input type="text" [placeholder]="'SEARCH_PATIENT' | translate"
-        class="w-full shadow-[1px] rounded-[var(--rounded_4)] p-2 outline-none border-[1px] border-[var(--color-content_39)] focus:border-[var(--color-content_16)] focus:shadow-[1px] focus:shadow-[var(--color-content_16)] px-4 py-[11px] placeholder-[var(--color-content_16)] text-[15px]"
+        class="w-full shadow-[1px] rounded-[var(--rounded_4)] p-[var(--p_8)] outline-none border-[1px] border-[var(--color-content_39)] focus:border-[var(--color-content_16)] focus:shadow-[1px] focus:shadow-[var(--color-content_16)] px-[var(--px_16)] py-[var(--py_11)] placeholder-[var(--color-content_16)] text-[15px]"
         [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
       <mat-icon class="absolute right-8 top-1/2 -translate-y-1/2 z-100">search</mat-icon>
     </div>
 
     <!-- Sort By -->
-    <div class="mb-[var(--mb_16)] mt-[var(--mt_24)] px-6">
+    <div class="mb-[var(--mb_16)] mt-[var(--mt_24)] px-[var(--px_24)]">
       <label class="block text-sm text-[var(--color-content_96)] mb-[var(--mb_8)]">{{ 'SORT_BY' | translate }}:</label>
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap gap-[var(--gap_8)]">
         <app-sort-button [label]="'VISIT_DATE' | translate" [sortKey]="'visitDate'"
           [direction]="sortKey === 'visitDate' ? sortDirection : null" (sortChange)="onSortChange($event)">
         </app-sort-button>
@@ -35,27 +35,27 @@
     <!-- Patient List -->
     <div class="mt-[var(--mt_24)] text-[var(--color-content_7)] text-[15px]">
       <!-- Loading State -->
-      <div *ngIf="isLoading" class="px-6 py-4 text-center">
+      <div *ngIf="isLoading" class="px-[var(--px_24)] py-[var(--py_16)] text-center">
         <mat-spinner diameter="30" class="mx-[var(--mx_auto)]"></mat-spinner>
         <p class="mt-[var(--mt_8)] text-[var(--color-content_96)]">{{ 'LOADING_PATIENTS' | translate }}</p>
       </div>
 
       <!-- Error State -->
-      <div *ngIf="error" class="px-6 py-4 text-center text-red-600">
+      <div *ngIf="error" class="px-[var(--px_24)] py-[var(--py_16)] text-center text-red-600">
         {{ error }}
       </div>
 
       <!-- Empty State -->
-      <div *ngIf="!isLoading && !error && patients.length === 0" class="px-6 py-4 text-center text-[var(--color-content_96)]">
+      <div *ngIf="!isLoading && !error && patients.length === 0" class="px-[var(--px_24)] py-[var(--py_16)] text-center text-[var(--color-content_96)]">
         {{ 'NO_PATIENTS_FOUND' | translate }}
       </div>
 
       <!-- Patient List -->
       <div *ngIf="!isLoading && !error && patients.length > 0">
-        <div *ngFor="let patient of patients" class="group px-6 text-[var(--color-content_76)] transition-all duration-150
+        <div *ngFor="let patient of patients" class="group px-[var(--px_24)] text-[var(--color-content_76)] transition-all duration-150
              bg-transparent hover:bg-[var(--color-content_73)] hover:shadow hover:z-10 relative">
 
-          <div class="flex items-center justify-between w-full h-full border-b border-[var(--color-content_93)] py-3">
+          <div class="flex items-center justify-between w-full h-full border-b border-[var(--color-content_93)] py-[var(--py_12)]">
             <!-- Patient name (always visible) -->
             <div class="flex-1 flex items-center min-w-0">
               <span class="truncate">{{patient.fullName}} - {{patient.patientId}}</span>
@@ -69,7 +69,7 @@
 
             <!-- Button (only visible on hover) -->
             <button
-              class="hidden group-hover:inline-block cursor-pointer ml-[var(--ml_2)] !normal-case !rounded-[var(--rounded_4)] !text-[var(--color-content_73)] !bg-[var(--color-content_52)] !text-[12px] !font-[var(--font_medium)] !shadow-none !h-5 !px-3"
+              class="hidden group-hover:inline-block cursor-pointer ml-[var(--ml_2)] !normal-case !rounded-[var(--rounded_4)] !text-[var(--color-content_73)] !bg-[var(--color-content_52)] !text-[12px] !font-[var(--font_medium)] !shadow-none !h-5 !px-[var(--px_12)]"
               (click)="viewPatient(patient)">
               {{ 'OPEN_PATIENT' | translate }}
             </button>

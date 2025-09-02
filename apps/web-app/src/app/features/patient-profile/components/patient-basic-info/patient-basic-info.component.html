@@ -9,8 +9,8 @@
     {{ error }}
   </div>
 
-<div *ngIf="!isLoading && !error" class="flex flex-col gap-12">
-	<div class="flex flex-col xl:flex-row gap-8 xl:gap-0 w-full">
+<div *ngIf="!isLoading && !error" class="flex flex-col gap-[var(--gap_48)]">
+	<div class="flex flex-col xl:flex-row gap-[var(--gap_32)] xl:gap-[var(--gap_0)] w-full">
 		<div class="flex flex-1 flex-col">
 			<label class="mb-[var(--mb_10)] leading-6 text-[18px] text-[var(--color-content_1)]">{{ 'HOME_MUNICIPALITY' | translate }}:</label>
 			<app-select
@@ -25,9 +25,9 @@
 		<div class="flex-1"></div>
 	</div>
 
-	<div class="flex flex-col xl:flex-row gap-8 w-full">
+	<div class="flex flex-col xl:flex-row gap-[var(--gap_32)] w-full">
 		<!-- Permanent address part -->
-		<div class="flex-1 flex flex-col gap-4">
+		<div class="flex-1 flex flex-col gap-[var(--gap_16)]">
 			<div class="font-[var(--font_semi)] leading-[27px] text-[var(--color-content_76)] text-[20px]">{{ 'PERMANENT_ADDRESS' | translate }}</div>
 			<div>
 				<label class="block mb-[var(--mb_10)] leading-6 text-[18px] text-[var(--color-content_1)]">{{ 'STREET_ADDRESS' | translate }}:</label>
@@ -64,7 +64,7 @@
 				></app-select>
 				<span *ngIf="homeShowError.country" class="text-red-500 text-xs mt-[var(--mt_4)] leading-[27px]">{{ 'COUNTRY_IS_REQUIRED' | translate }}</span>
 				<!-- Add address button and additional address input -->
-				<div class="flex items-center gap-2 mt-[var(--mt_20)]">
+				<div class="flex items-center gap-[var(--gap_8)] mt-[var(--mt_20)]">
 					<div
 						class="flex flex-row items-center cursor-pointer text-xs text-[var(--color-content_96)] hover:text-[var(--color-content_98)] transition"
 						(mouseenter)="isAddHovered = true" (mouseleave)="isAddHovered = false"
@@ -92,7 +92,7 @@
 			</div>
 		</div>
 		<!-- Contact part -->
-		<div class="flex-1 flex flex-col gap-4 mt-[var(--mt_32)] lg:mt-[var(--mt_0)]">
+		<div class="flex-1 flex flex-col gap-[var(--gap_16)] mt-[var(--mt_32)] lg:mt-[var(--mt_0)]">
 			<div class="font-[var(--font_semi)] leading-[27px] text-[20px] text-[var(--color-content_76)]">{{ 'CONTACT_INFORMATION' | translate }}</div>
 			<div>
 				<label class="block mb-[var(--mb_10)] leading-6 text-[18px] text-[var(--color-content_1)]">{{ 'PHONE' | translate }}:</label>
@@ -118,7 +118,7 @@
 					[showError]="homeShowError.email"
 				></app-input>
 				<!-- Add contact information button and additional contact input -->
-				<div class="flex items-center gap-2 mt-[var(--mt_20)]">
+				<div class="flex items-center gap-[var(--gap_8)] mt-[var(--mt_20)]">
 					<div
 						class="flex flex-row items-center cursor-pointer text-xs text-[var(--color-content_96)] hover:text-[var(--color-content_98)] transition"
 						(mouseenter)="isAddContactHovered = true" (mouseleave)="isAddContactHovered = false"
@@ -148,10 +148,10 @@
 	</div>
 
 	<!-- Third line: Language/Citizenship and Primary Contact Person -->
-	<div class="flex flex-col xl:flex-row gap-8 w-full mt-[var(--mt_24)]">
+	<div class="flex flex-col xl:flex-row gap-[var(--gap_32)] w-full mt-[var(--mt_24)]">
 		<!-- Language and Citizenship part -->
 		<div class="flex-1 flex flex-col" >
-			<div class="flex flex-col gap-4">
+			<div class="flex flex-col gap-[var(--gap_16)]">
 				<div class="font-[var(--font_semi)] leading-[27px] text-[var(--color-content_76)] text-[20px]">{{ 'LANGUAGE_AND_CITIZENSHIP' | translate }}</div>
 				<div>
 					<label class="block mb-[var(--mb_10)] leading-6 text-[18px] text-[var(--color-content_1)]">{{ 'LANGUAGE' | translate }}:</label>
@@ -195,7 +195,7 @@
 					<app-select [options]="interpretingLanguageOptions" [placeholder]="'SELECT_INTERPRETING_LANGUAGE' | translate " [(value)]="interpretingLanguage"></app-select>
 				</div>
 			</div>
-			<div class="flex-1 flex flex-col gap-4 mt-[var(--mt_40)]">
+			<div class="flex-1 flex flex-col gap-[var(--gap_16)] mt-[var(--mt_40)]">
 				<div class="font-[var(--font_semi)] leading-[27px] text-[20px] text-[var(--color-content_76)]">{{ 'OCCUPATIONAL_INFORMATION' | translate }}</div>
 				<div>
 					<label class="block mb-[var(--mb_10)] leading-6 text-[18px] text-[var(--color-content_1)]">{{ 'OCCUPATION' | translate }}:</label>
@@ -209,13 +209,13 @@
 			</div>
 		</div>
 		<div class="flex flex-1 flex-col justify-start">
-			<div class="flex flex-col gap-4">
+			<div class="flex flex-col gap-[var(--gap_16)]">
 				<div class="font-[var(--font_semi)] leading-[27px] text-[20px] text-[var(--color-content_76)]">{{ 'PRIMARY_CONTACT_PERSON' | translate }}</div>
 				<div class="leading-[24px] mt-[var(--mt_36)] text-[18px] text-[var(--color-content_1)]">
 					{{ 'NO_CONTACT_PERSON_HAS_BEEN_ADDED_FOR_THE_PATIENT' | translate }}
 				</div>
 				<!-- Add contact person button and additional contact person input -->
-				<div class="flex items-center gap-2 mt-[var(--mt_8)]">
+				<div class="flex items-center gap-[var(--gap_8)] mt-[var(--mt_8)]">
 					<div
 						class="flex flex-row items-center cursor-pointer text-xs text-[var(--color-content_96)] hover:text-[var(--color-content_98)] transition"
 						(mouseenter)="isAddContactPersonHovered = true" (mouseleave)="isAddContactPersonHovered = false"
@@ -241,7 +241,7 @@
 					<app-input [(value)]="additionalContactPerson" placeholder="{{ 'ENTER_CONTACT_PERSON_INFORMATION' | translate }}"></app-input>
 				</div>
 			</div>
-			<div class="flex flex-col gap-4 mt-[var(--mt_42)]">
+			<div class="flex flex-col gap-[var(--gap_16)] mt-[var(--mt_42)]">
 				<div class="font-[var(--font_semi)] leading-[27px] text-[20px] text-[var(--color-content_76)]">{{ 'MORE_INFORMATION' | translate }}</div>
 				<div>
 					<label class="block mb-[var(--mb_10)] leading-6 text-[18px] text-[var(--color-content_1)]">{{ 'RESIDENT_OF_A_CARE_HOME' | translate }}:</label>
@@ -259,11 +259,11 @@
 
 	<!-- Divider and buttons at the bottom -->
 	<div class="w-full h-[1px] bg-[var(--color-content_16)] my-[var(--my_16)]"></div>
-	<div class="flex justify-start gap-4">
-		<button class="px-6 py-2 bg-[var(--color-content_74)] text-[var(--color-content_73)] font-[var(--font_semi)] rounded hover:bg-blue-700 transition btn-shadow " type="button" (click)="savePatientInfo()">
+	<div class="flex justify-start gap-[var(--gap_16)]">
+		<button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] font-[var(--font_semi)] rounded hover:bg-blue-700 transition btn-shadow " type="button" (click)="savePatientInfo()">
 			{{ 'SAVE' | translate }}
 		</button>
-		<button class="px-6 py-2 bg-[var(--color-content_75)] text-[var(--color-content_98)] font-[var(--font_semi)] rounded hover:bg-[var(--color-content_94)] transition btn-shadow " type="button" >
+		<button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_98)] font-[var(--font_semi)] rounded hover:bg-[var(--color-content_94)] transition btn-shadow " type="button" >
 			{{ 'CLOSE' | translate }}
 		</button>
 	</div>

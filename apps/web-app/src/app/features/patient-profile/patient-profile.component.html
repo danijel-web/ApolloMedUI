@@ -1,4 +1,4 @@
-<div class="px-[8px] sm:px-[16px] md:px-[32px] lg:px-[64px] xl:px-[100px] 2xl:px-[140px] py-4 sm:py-6 md:py-8">
+<div class="px-[var(--px_8)] sm:px-[var(--px_16)] md:px-[[var(--px_32)]] lg:px-[var(--px_64)] xl:px-[var(--px_100)] 2xl:px-[var(--px_140)] py-[var(--py_16)] sm:py-[var(--py_24)] md:[var(--py_32)]">
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
     <mat-spinner diameter="30" class="mx-[var(--mx_auto)]"></mat-spinner>
@@ -13,14 +13,14 @@
   <!-- Patient Data -->
   <div *ngIf="!isLoading && !error && patient" class="w-full">
     <div class="rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] bg-[var(--color-content_73)] max-w-screen-xl mx-[var(--mx_auto)]">
-      <div class="px-4 sm:px-6 py-4 sm:py-5 flex flex-row justify-between items-start xl:items-center bg-[var(--color-content_40)] rounded-t-[var(--rounded_12)] gap-4">
+      <div class="px-[var(--px_16)] sm:px-[var(--px_24)] py-[var(--py_16)] sm:py-[var(--py_20)] flex flex-row justify-between items-start xl:items-center bg-[var(--color-content_40)] rounded-t-[var(--rounded_12)] gap-[var(--gap_16)]">
         <div class="text-[20px] leading-[27px]">{{ 'PATIENT_BASIC_INFORMATION' | translate }}</div>
         <div class="flex items-center cursor-pointer self-end xl:self-auto leading-[21px]" (click)="viewPatientReview()">
           <div class="mr-[var(--mr_6)] text-[16px]">{{ 'CLOSE' | translate }}</div>
           <mat-icon>close</mat-icon>
         </div>
       </div>
-      <div class="p-2 sm:p-4 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-6 xl:gap-8 border-b-[var(--color-content_4)] border-b-[1px] bg-[var(--color-content_73)]">
+      <div class="p-[var(--p_8)] sm:p-[var(--p_16)] p-[var(--p_24)] flex flex-col md:flex-row md:items-center md:justify-between gap-[var(--gap_16)] md:gap-[var(--gap_24)] xl:gap-[var(--gap_32)] border-b-[var(--color-content_4)] border-b-[1px] bg-[var(--color-content_73)]">
         <div class="flex flex-col sm:flex-row items-center w-full md:w-auto">
           <div class="bg-[var(--color-content_55)] rounded-[var(--rounded_6)]">
             <mat-icon class="!text-[var(--color-content_13)]" style="font-size: 5.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
@@ -32,31 +32,31 @@
           </div>
         </div>
         <div class="flex flex-row items-center justify-between sm:items-start w-full md:w-auto">
-          <div class="flex flex-col gap-y-2">
-            <div class="flex items-center gap-x-2 leading-[21px]">
+          <div class="flex flex-col gap-[var(--gap_8)]">
+            <div class="flex flex-row items-center gap-[var(--gap_8)] leading-[21px]">
               <div class="text-[var(--color-content_76)] w-20 sm:w-24 text-[14px] sm:text-[16px]">{{ 'EDITED' | translate }}</div>
               <div class="text-[var(--color-content_2)] text-[14px] sm:text-[16px]">11.03.2022 09:34</div>
             </div>
-            <div class="flex items-center gap-x-2 leading-[21px]">
+            <div class="flex flex-row items-center gap-[var(--gap_8)] leading-[21px]">
               <div class="text-[var(--color-content_76)] w-20 sm:w-24 text-[14px] sm:text-[16px]">{{ 'VRK_UPDATE' | translate }}</div>
               <div class="text-[var(--color-content_2)] text-[14px] sm:text-[16px]">03.17.2020 14:42</div>
             </div>
-            <div class="flex items-center gap-x-2 leading-[21px]">
+            <div class="flex flex-row items-center gap-[var(--gap_8)] leading-[21px]">
               <div class="text-[var(--color-content_76)] w-20 sm:w-24 text-[14px] sm:text-[16px]">{{ 'CHECKED' | translate }}</div>
               <div class="text-[var(--color-content_2)] text-[14px] sm:text-[16px]">09.15.2018 17:04</div>
             </div>
           </div>
           <div class="flex mt-[var(--mt_8)] ml-[var(--ml_24)] sm:mt-[var(--mt_0)]">
-            <div class="!bg-[var(--color-content_50)] !rounded-[var(--rounded_8)] px-4 sm:px-5 py-1 text-[var(--color-content_6)] text-[13px] sm:text-[15px]">{{ 'CHECKED' | translate }}</div>
+            <div class="!bg-[var(--color-content_50)] !rounded-[var(--rounded_8)] px-[var(--px_16)] sm:px-[var(--px_20)] py-[var(--py_4)] text-[var(--color-content_6)] text-[13px] sm:text-[15px]">{{ 'CHECKED' | translate }}</div>
           </div>
         </div>
       </div>
       <div class="flex flex-col xl:flex-row !rounded-b-[var(--rounded_12)] h-[600px]">
         <!-- Left vertical menu -->
-        <div class="w-full xl:w-72 bg-[var(--color-content_58)] py-4 sm:py-6 flex flex-row xl:flex-col rounded-b-[var(--rounded_12)] overflow-x-auto flex-nowrap gap-2 xl:gap-0">
+        <div class="w-full xl:w-72 bg-[var(--color-content_58)] py-[var(--py_16)] sm:py-[var(--py_24)] flex flex-row xl:flex-col rounded-b-[var(--rounded_12)] overflow-x-auto flex-nowrap gap-[var(--gap_8)] xl:gap-[var(--gap_0)]">
           <ng-container *ngFor="let item of menuItems; let i = index">
             <div
-              class="flex flex-row items-center gap-x-[15px] mx-[var(--mx_4)] xl:mx-[var(--mx_0)] xl:py-2 h-[37px] rounded-[var(--rounded_12)] shadow-sm bg-[var(--color-content_73)] min-w-max text-[16px] font-[var(--font_medium)] transition-colors focus:outline-none cursor-pointer select-none border border-[var(--color-content_16)] xl:border-0 xl:bg-transparent xl:shadow-none xl:rounded-l-[var(--rounded_12)]"
+              class="flex flex-row items-center gap-[var(--gap_15)] mx-[var(--mx_4)] xl:mx-[var(--mx_0)] xl:py-[var(--py_8)] h-[37px] rounded-[var(--rounded_12)] shadow-sm bg-[var(--color-content_73)] min-w-max text-[16px] font-[var(--font_medium)] transition-colors focus:outline-none cursor-pointer select-none border border-[var(--color-content_16)] xl:border-0 xl:bg-transparent xl:shadow-none xl:rounded-l-[var(--rounded_12)]"
               [ngClass]="{
                 'text-[var(--color-content_76)]': selectedMenuIndex === i,
                 'text-[var(--color-content_96)] hover:bg-[var(--color-content_93)]': selectedMenuIndex !== i
@@ -69,7 +69,7 @@
           </ng-container>
         </div>
         <!-- Right content area -->
-        <div class="flex-1 p-2 sm:p-4 md:p-6 overflow-y-auto bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)] hide-scrollbar">
+        <div class="flex-1 p-[var(--p_8)] sm:p-[var(--p_16)] md:p-[var(--p_24)] overflow-y-auto bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)] hide-scrollbar">
           <ng-container [ngSwitch]="selectedMenuIndex">
             <div *ngSwitchCase="0">
               <app-patient-basic-info [patient]="patient"></app-patient-basic-info>

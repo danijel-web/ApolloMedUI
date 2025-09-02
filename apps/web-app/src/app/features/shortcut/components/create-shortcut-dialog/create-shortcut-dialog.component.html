@@ -1,7 +1,7 @@
-<div class="p-6 w-full">
+<div class="p-[var(--p_24)] w-full">
 	<h2 class="text-[20px] font-[var(--font_medium)] text-[var(--color-content_98)] mb-[var(--mb_24)]">{{ isEditMode ? 'Edit Shortcut' : 'Create New Shortcut' }}</h2>
 
-	<div class="flex flex-col gap-4">
+	<div class="flex flex-col gap-[var(--gap_16)]">
 		<div class="w-full flex flex-col gap-y-2">
 			<label class="block text-sm text-[var(--color-content_97)]">Name:</label>
 			<app-input [placeholder]="'Enter shortcut name'" type="text" name="name" id="name"
@@ -21,9 +21,9 @@
 
 		<div class="w-full flex flex-col gap-y-2">
 			<label class="block text-sm text-[var(--color-content_97)]">Icon:</label>
-			<div class="grid sm:grid-cols-5 grid-cols-4 gap-2 p-2 border border-[var(--color-content_39)] rounded">
+			<div class="grid sm:grid-cols-5 grid-cols-4 gap-[var(--gap_8)] p-[var(--p_8)] border border-[var(--color-content_39)] rounded">
 				<div *ngFor="let icon of iconList"
-					class="relative p-2 rounded cursor-pointer hover:bg-[var(--color-content_93)] flex flex-col items-center"
+					class="relative p-[var(--p_8)] rounded cursor-pointer hover:bg-[var(--color-content_93)] flex flex-col items-center"
 					(click)="selectIcon(icon.name)">
 					<mat-icon class="!text-[var(--color-content_97)]">{{ icon.name }}</mat-icon>
 					<span class="text-xs text-[var(--color-content_94)] [var(--mt_4)]">{{ icon.text }}</span>
@@ -36,15 +36,15 @@
 		</div>
 	</div>
 
-	<div class="flex justify-end gap-2 mt-[var(--mt_24)]">
+	<div class="flex justify-end gap-[var(--gap_8)] mt-[var(--mt_24)]">
 		<button mat-raised-button type="button" (click)="onCancel()"
-			class="!bg-[var(--color-content_75)] !rounded-rounded-[var(--rounded_10)] !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_62)]">
-			<p class="py-1">Cancel</p>
+			class="!bg-[var(--color-content_75)] !rounded-rounded-[var(--rounded_10)] !px-[var(--px_16)] !py-[var(--py_8)] !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_62)]">
+			<p class="py-[var(--py_4)]">Cancel</p>
 		</button>
 		<button mat-raised-button color="primary" type="button"
-			class="!bg-[var(--color-content_74)] !rounded-rounded-[var(--rounded_10)] !px-4 !py-2 !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_65)]"
+			class="!bg-[var(--color-content_74)] !rounded-rounded-[var(--rounded_10)] !px-[var(--px_16)] !py-[var(--py_8)] !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_65)]"
 			[disabled]="!isFormValid()" [ngClass]="{'opacity-50 cursor-not-allowed': !isFormValid()}" (click)="createShortcut()">
-			<p class="py-1">{{ isEditMode ? 'Save' : 'Create Shortcut' }}</p>
+			<p class="py-[var(--py_4)]">{{ isEditMode ? 'Save' : 'Create Shortcut' }}</p>
 		</button>
 	</div>
 </div>

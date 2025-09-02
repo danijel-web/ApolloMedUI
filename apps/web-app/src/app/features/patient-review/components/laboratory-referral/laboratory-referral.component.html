@@ -1,7 +1,7 @@
-<div class="flex flex-col gap-6">
+<div class="flex flex-col gap-[var(--gap_24)]">
 
-  <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
-    <div class="flex flex-col gap-4">
+  <div class="flex flex-col gap-[var(--gap_24)] border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_24)]">
+    <div class="flex flex-col gap-[var(--gap_16)]">
       <label class="block text-[18px] leading-[24px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'CHOOSING_A_LABORATORY_TEST' | translate }}</label>
       <div>
         <app-select [options]="data.laboratoryTestOptions" [(value)]="data.laboratoryTest" (valueChange)="onFieldChange()" placeholder="{{ 'UNIT_INFORMATION' | translate }}" suffixIcon="edit"></app-select>
@@ -10,9 +10,9 @@
       
     </div>
 
-    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 mt-[var(--mt_8)] items-center' : 'grid grid-cols-1 gap-4 mt-[var(--mt_8)] items-center'">
+    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)] mt-[var(--mt_8)] items-center' : 'grid grid-cols-1 gap-[var(--gap_16)] mt-[var(--mt_8)] items-center'">
       <!-- Select component -->
-      <div class="flex flex-col gap-[10px] w-full">
+      <div class="flex flex-col gap-[var(--gap_10)] w-full">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'SAMPLE_COLLECTION_SITE' | translate }}:</label>
         <div >
           <app-select placeholder="{{ 'SELECT' | translate }}" class="!h-[42px]" [options]="data.sampleCollectionOptions" [(value)]="data.sampleCollection" (valueChange)="onFieldChange()"></app-select>
@@ -21,18 +21,18 @@
         
       </div>
       <!-- Radio group -->
-      <div class="flex flex-col gap-[19px] w-full">
+      <div class="flex flex-col gap-[var(--gap_19)] w-full">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'REFERRAL_TYPE' | translate }}</label>
-        <div class="flex flex-row gap-4 items-center">
-          <div class="flex flex-row items-center gap-2 cursor-pointer text-[18px] leading-[24px] text-[var(--color-content_5)]">
+        <div class="flex flex-row gap-[var(--gap_8)] items-center">
+          <div class="flex flex-row items-center gap-[var(--gap_8)] cursor-pointer text-[18px] leading-[24px] text-[var(--color-content_5)]">
             <input type="radio" [(ngModel)]="data.referralType" name="referralType" value="single" (ngModelChange)="onFieldChange()">
             <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'SINGLE' | translate }}</label>
           </div>
-          <div class="flex flex-row items-center gap-2 cursor-pointer text-[18px] leading-[24px] text-[var(--color-content_5)]">
+          <div class="flex flex-row items-center gap-[var(--gap_8)] cursor-pointer text-[18px] leading-[24px] text-[var(--color-content_5)]">
             <input type="radio" [(ngModel)]="data.referralType" name="referralType" value="series" (ngModelChange)="onFieldChange()">
             <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'SERIES' | translate }}</label>
           </div>
-          <div class="flex flex-row items-center gap-2 cursor-pointer text-[18px] leading-[24px] text-[var(--color-content_5)]">
+          <div class="flex flex-row items-center gap-[var(--gap_8)] cursor-pointer text-[18px] leading-[24px] text-[var(--color-content_5)]">
             <input type="radio" [(ngModel)]="data.referralType" name="referralType" value="duration" (ngModelChange)="onFieldChange()">
             <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'DURATION' | translate }}</label>
           </div>
@@ -40,8 +40,8 @@
       </div> 
     </div>
 
-    <div class="flex flex-row gap-4">
-      <div class="flex flex-col gap-[10px] flex-1">
+    <div class="flex flex-row gap-[var(--gap_10)]">
+      <div class="flex flex-col gap-[var(--gap_10)] flex-1">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'SAMPLE_COLLECTION_TIME' | translate }}:*</label>
         <div>
           <app-date-picker class="!h-[42px]" 
@@ -54,21 +54,21 @@
       <div class="flex-1"></div>
     </div>
     
-    <div class="flex flex-col gap-[10px]">
+    <div class="flex flex-col gap-[var(--gap_10)]">
       <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'ADDITIONAL_INFORMATION' | translate }} *</label>
       <textarea 
       [(ngModel)]="data.additionalInformation" 
       placeholder="{{ 'ADDITIONAL_INFORMATION' | translate }}..." 
       rows="5"
-       class=" box-shadow w-full border border-[var(--color-content_39)] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" 
+       class=" box-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] focus:outline-none focus:border-blue-400 resize-none" 
       (ngModelChange)="onFieldChange()"></textarea>
     </div>
   </div>
 
-  <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
+  <div class="flex flex-col gap-[var(--gap_24)] border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_24)]">
     <div class="text-[20px] leading-[27px] text-[var(--color-content_5)] font-[var(--font_semi)]">{{ 'LAB_TEST_ORDER' | translate }}</div>
     <div class="flex">
-      <div class="flex flex-row items-center justify-start shadow-sm cursor-pointer bg-[var(--color-content_12)] transition gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[10px] rounded-[var(--rounded_6)]"
+      <div class="flex flex-row items-center justify-start shadow-sm cursor-pointer bg-[var(--color-content_12)] transition gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--pl_10)] rounded-[var(--rounded_6)]"
           (click)="onOpenTestOrderModal()">
         <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]">add</mat-icon>
         <div class="!text-[13px] leading-[17px] text-[var(--color-content_73)] text-center">{{ 'SELECT_TESTS_FROM_LIST' | translate }}</div>
@@ -76,14 +76,14 @@
     </div>
   </div>
 
-  <div class="flex flex-col gap-6 border-b-[1px] border-[var(--color-content_72)] pb-6">
+  <div class="flex flex-col gap-[var(--gap_24)] border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_24)]">
     <div class="font-[var(--font_semi)] text-[20px] leading-[27px] text-[var(--color-content_5)]">{{ 'SUMMARY' | translate }}</div>
-    <div class="flex flex-col gap-2">
-      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
+    <div class="flex flex-col gap-[var(--gap_8)]">
+      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_8)]' : 'grid grid-cols-1 gap-[var(--gap_8)]'">
         <div class="w-[200px] text-[var(--color-content_15)] text-[18px] leading-[24px]">{{ 'PATIENT' | translate }}:</div>
         <div class="text-[var(--color-content_5)]"> {{ patient?.fullName }}</div>
       </div>
-      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
+      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_8)]' : 'grid grid-cols-1 gap-[var(--gap_8)]'">
         <div class="w-[200px] text-[var(--color-content_15)] text-[18px] leading-[24px]">{{ 'ORDERED_TESTS' | translate }}:</div> 
         <div class="text-[var(--color-content_5)]">
           <ng-container *ngIf="data.selectedTestOrder?.length; else noTests">
@@ -99,36 +99,36 @@
           </ng-template>
         </div>
       </div>
-      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
+      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_8)]' : 'grid grid-cols-1 gap-[var(--gap_8)]'">
         <div class="w-[200px] text-[var(--color-content_15)] text-[18px] leading-[24px]">{{ 'PRIORITY' | translate }}:</div>
         <div class="text-[var(--color-content_5)]"></div>
       </div>
-      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
+      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_8)]' : 'grid grid-cols-1 gap-[var(--gap_8)]'">
         <div class="w-[200px] text-[var(--color-content_15)] text-[18px] leading-[24px]">{{ 'INSTRUCTIONS' | translate }}:</div>
         <div class="text-[var(--color-content_5)]"></div>
       </div>
     </div>
   </div>
 
-  <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center justify-between mb-[var(--mb_20)]' : 'grid grid-cols-1 gap-4 items-center justify-between mb-[var(--mb_20)]'">
-    <div class="flex flex-row gap-2 items-center">
+  <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_8)] items-center justify-between mb-[var(--mb_20)]' : 'grid grid-cols-1 gap-[var(--gap_8)] items-center justify-between mb-[var(--mb_20)]'">
+    <div class="flex flex-row gap-[var(--gap_8)] items-center">
       <mat-icon class="!text-[var(--color-content_15)] !text-[16px] !w-[16px] !h-[16px]">edit</mat-icon>
       <div class="text-[var(--color-content_15)] text-[18px] leading-[24px]">{{ 'SAVE_DRAFT' | translate }}</div>
     </div>
 
-    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2 items-center justify-end' : 'grid grid-cols-1 gap-2 items-center justify-end'">
+    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_8)] items-center justify-end' : 'grid grid-cols-1 gap-[var(--gap_8)] items-center justify-end'">
       <div (click)="onSaveClick()">
-        <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[var(--rounded_6)]">
+        <div class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)]">
           <div class="!text-[16px] leading-[21px] text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
         </div>
       </div>
       <div>
-          <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_12)] transition py-[12px] rounded-[var(--rounded_6)]">
+          <div class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_12)] transition py-[var(--py_12)] rounded-[var(--rounded_6)]">
               <div class="!text-[16px] leading-[21px] text-[var(--color-content_73)] flex text-center items-center">{{ 'EXPORT_VISIT_NOTE' | translate }}</div>
           </div>
       </div>
       <div>
-          <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[var(--rounded_6)]"
+          <div class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[var(--py_12)] rounded-[var(--rounded_6)]"
               (click)="onCloseSidebar()">
               <div class="!text-[16px] leading-[21px] text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
           </div>

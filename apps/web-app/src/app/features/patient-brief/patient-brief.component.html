@@ -11,7 +11,7 @@
 	</div>
 
 	<!-- Patient Info Card -->
-	<div *ngIf="!isLoading && !error && patient" class="md:w-[530px] sm:w-[400px] w-[300px] bg-[var(--color-content_40)] border-[1px] border-[var(--color-content_4)] rounded-[var(--rounded_12)] shadow-sm mb-[var(--mb_16)] p-6 flex flex-col">
+	<div *ngIf="!isLoading && !error && patient" class="md:w-[530px] sm:w-[400px] w-[300px] bg-[var(--color-content_40)] border-[1px] border-[var(--color-content_4)] rounded-[var(--rounded_12)] shadow-sm mb-[var(--mb_16)] p-[var(--p_24)] flex flex-col">
 		<div class="flex sm:flex-row flex-col justify-between items-start">
 			<div>
 				<div class="font-[var(--font_semi)] text-[var(--color-content_76)] text-[20px]">
@@ -29,18 +29,18 @@
 	</div>
 
 	<!-- Action Card -->
-	<div *ngIf="!isLoading && !error && patient" class="md:w-[530px] sm:w-[400px] w-[300px] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_16)] shadow-sm px-18 py-16 text-center">
+	<div *ngIf="!isLoading && !error && patient" class="md:w-[530px] sm:w-[400px] w-[300px] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_16)] shadow-sm px-[var(--px_72)] pt-[var(--pt_64)] pb-[var(--pb_48)] text-center">
 		<div class="text-[20px] font-[var(--font_medium)] text-[var(--color-content_76)] mb-[var(--mb_32)]">
 			{{ 'CREATE_NEW_EVENT' | translate }}
 		</div>
-		<div class="flex sm:flex-row flex-col gap-4 justify-center gap-4 mt-[var(--mt_40)]">
+		<div class="flex sm:flex-row flex-col gap-[var(--gap_16)] justify-center mt-[var(--mt_40)]">
 			<button mat-flat-button color="primary"
-				class="!bg-[var(--color-content_83)] !text-[var(--color-content_73)] !rounded !px-[18px] !py-3 !text-[15px] !font-[var(--font_semi)] !cursor-pointer"
+				class="!bg-[var(--color-content_83)] !text-[var(--color-content_73)] !rounded !px-[var(--px_18)] !py-[var(--py_12)] !text-[15px] !font-[var(--font_semi)] !cursor-pointer"
 				(click)="createVisit()">
 				{{ 'CREATE_NEW_VISIT_BUTTON' | translate }}
 			</button>
 			<button mat-flat-button color="primary"
-				class="!bg-[var(--color-content_84)] !text-[var(--color-content_73)] !rounded !px-[18px] !py-3 !text-[15px] !font-[var(--font_semi)] !cursor-pointer"
+				class="!bg-[var(--color-content_84)] !text-[var(--color-content_73)] !rounded !px-[var(--px_18)] !py-[var(--py_12)] !text-[15px] !font-[var(--font_semi)] !cursor-pointer"
 				(click)="viewPatient()">
 				{{ 'VIEW_PATIENT_BUTTON' | translate }}
 			</button>

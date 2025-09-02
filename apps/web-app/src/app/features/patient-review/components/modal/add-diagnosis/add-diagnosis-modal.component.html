@@ -1,10 +1,10 @@
 <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm">
-  <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-6 w-[250px] lg:w-full max-w-md relative">
+  <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-[var(--p_24)] w-[250px] lg:w-full max-w-md relative">
     <button (click)="onClose()" class="absolute top-2 right-2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)]">
       <span class="material-icons">close</span>
     </button>
     <h2 class="text-xl font-[var(--font_semi)] mb-[var(--mb_16)] text-[var(--color-content_22)]">{{ 'ADD_DIAGNOSIS' | translate }}</h2>
-    <form (ngSubmit)="onSave()" #diagnosisForm="ngForm" class="flex flex-col gap-4">
+    <form (ngSubmit)="onSave()" #diagnosisForm="ngForm" class="flex flex-col gap-[var(--gap_16)]">
       <div>
         <label class="block text-sm font-[var(--font_medium)] text-[var(--color-content_97)] mb-[var(--mb_4)]">{{ 'ICD_TEXT' | translate }}<span class="text-red-500">*</span></label>
         <app-input [(value)]="icdText" name="icdText" placeholder="Enter ICD Text" required></app-input>
@@ -18,9 +18,9 @@
         <app-date-picker [(value)]="diagnosisDate" name="diagnosisDate" placeholder="" required></app-date-picker>
       </div>
       <div *ngIf="showError" class="text-red-500 text-sm">{{ 'ALL_FIELDS_ARE_REQUIRED' | translate }}.</div>
-      <div class="flex gap-2 mt-[var(--mt_8)]">
-        <button type="submit" class="flex-1 bg-blue-600 text-[var(--color-content_73)] py-2 rounded hover:bg-blue-700 transition">Save</button>
-        <button type="button" (click)="onCancel()" class="flex-1 bg-[var(--color-content_16)] text-[var(--color-content_97)] py-2 rounded hover:bg-[var(--color-content_39)] transition">Cancel</button>
+      <div class="flex gap-[var(--gap_8)] mt-[var(--mt_8)]">
+        <button type="submit" class="flex-1 bg-blue-600 text-[var(--color-content_73)] py-[var(--py_8)] rounded hover:bg-blue-700 transition">Save</button>
+        <button type="button" (click)="onCancel()" class="flex-1 bg-[var(--color-content_16)] text-[var(--color-content_97)] py-[var(--py_8)] rounded hover:bg-[var(--color-content_39)] transition">Cancel</button>
       </div>
     </form>
   </div>

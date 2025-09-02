@@ -1,32 +1,32 @@
 <div *ngIf="!notesDrawerVisible" class="md:col-span-2 bg-[var(--color-content_73)] rounded-[var(--rounded_12)]">
-  <div class="flex items-center gap-6 pt-6 pl-6">
+  <div class="flex items-center gap-[var(--gap_24)] pt-[var(--pt_24)] pl-[var(--pl_24)]">
     <span class="font-[var(--font_semi)] text-[20px] leading-[27px] text-[var(--color-content_76)]">{{ 'WORK_LIST' | translate }}</span>
-    <div class="flex items-center pl-[6px] pr-2 pb-1 pt-[3px] rounded-[var(--rounded_8)] gap-[6px] note-button bg-[var(--color-content_50)]"
+    <div class="flex items-center pl-[var(--pl_6)] pr-[var(--pr_8)] pb-[var(--pb_4)] pt-[var(--pt_3)] rounded-[var(--rounded_8)] gap-[var(--gap_6)] note-button bg-[var(--color-content_50)]"
       (click)="openCalendar()">
       <mat-icon class="!text-[var(--color-content_6)] !text-[15px] !w-[15px] !h-[15px]">calendar_today</mat-icon>
       <div class="text-[15px] font-[var(--font_semi)] text-[var(--color-content_6)] leading-[20px]">{{ 'CALENDAR' | translate }}</div>
     </div>
   </div>
   <!-- Header Section -->
-  <div class="flex justify-between items-center pt-10 pb-6 px-6">
+  <div class="flex justify-between items-center pt-[var(--pt_40)] pb-[var(--pb_24)] px-[var(--px_24)]">
     <ng-container *ngFor="let btn of navConfig[selectDay]; let i = index">
       <div
         *ngIf="btn"
-        class="flex items-center gap-[6px] text-[16px] cursor-pointer leading-[21px] text-[var(--color-content_76)]"
+        class="flex items-center gap-[var(--gap_6)] text-[16px] cursor-pointer leading-[21px] text-[var(--color-content_76)]"
         (click)="navigate(btn)">
         <mat-icon class="!w-5 !h-5 mb-[var(--mb_2)]" *ngIf="btn.icon === 'chevron_left'">chevron_left</mat-icon>
         {{ btn.label | translate }}
         <mat-icon class="!w-5 !h-5 mb-[var(--mb_2)]" *ngIf="btn.icon === 'chevron_right'">chevron_right</mat-icon>
       </div>
-      <div *ngIf="!btn" class="flex items-center gap-[6px] text-[16px] leading-[21px] text-[var(--color-content_76)]"></div>
+      <div *ngIf="!btn" class="flex items-center gap-[var(--gap_6)] text-[16px] leading-[21px] text-[var(--color-content_76)]"></div>
     </ng-container>
   </div>
 
   <!-- Work List Items -->
   <div class="divide-y divide-[var(--color-content_80)] text-sm overflow-y-auto hide-scrollbar h-[calc(100vh-715px)]" [ngClass]="workList.length > 0 ? '' : 'flex justify-center items-center'">
     <div *ngIf="workList.length > 0; else emptyWorkList" >
-      <div *ngFor="let item of workList" class="px-[14px]">
-        <div class="flex items-center worklist-row pt-1 pb-[3px] border-b border-[var(--color-content_46)] "
+      <div *ngFor="let item of workList" class="px-[var(--px_14)]">
+        <div class="flex items-center worklist-row pt-[var(--pt_4)] pb-[var(--pb_3)] border-b border-[var(--color-content_46)] "
           [ngClass]="{'border-b-0': item.showNotes}">
           <div class="flex items-center worklist-row-main">
             <span  class="mt-[var(--mt_6)]" (click)="openNotes(item)" matTooltip="Add Note">
@@ -38,17 +38,17 @@
           </div>
           
           <!-- Button group for sm and up, hidden on <sm, show on hover -->
-          <div class="hidden sm:flex items-center gap-[10px] flex-shrink-0 ml-[var(--ml_2)] worklist-action-group">
-            <button class="text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_12)] hover:bg-[var(--color-content_81)] text-[13px] leading-[17px]  rounded-[var(--rounded_6)] px-2.5 pt-[5px] pb-[6px] font-[var(--font_semi)] cursor-pointer" 
+          <div class="hidden sm:flex items-center gap-[var(--gap_10)] flex-shrink-0 ml-[var(--ml_2)] worklist-action-group">
+            <button class="text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_12)] hover:bg-[var(--color-content_81)] text-[13px] leading-[17px]  rounded-[var(--rounded_6)] px-[var(--px_10)] pt-[var(--pt_5)] pb-[var(--pb_6)] font-[var(--font_semi)] cursor-pointer" 
           >
               {{ item.type === 'Remote Appointment' ? ('START_REMOTE' | translate) : ('START_VISIT' | translate) }}
             </button>
             <button
-              class="text-[var(--color-content_73)] bg-[var(--color-content_74)] worklist-action-btn px-2.5 py-1 text-[13px] leading-[17px]  rounded-[var(--rounded_6)] cursor-pointer px-2.5 pt-[5px] pb-[6px] font-[var(--font_semi)]"
+              class="text-[var(--color-content_73)] bg-[var(--color-content_74)] worklist-action-btn px-[var(--px_10)] py-[var(--py_4)] text-[13px] leading-[17px]  rounded-[var(--rounded_6)] cursor-pointer px-[var(--px_10)] pt-[var(--pt_5)] pb-[var(--pb_6)] font-[var(--font_semi)]"
               (click)="viewPatient(item)">
               {{ 'OPEN_PATIENT' | translate }}
             </button>
-            <button class="text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] px-2.5 py-1 text-[13px] leading-[17px]  rounded-[var(--rounded_6)] cursor-pointer px-2.5 pt-[5px] pb-[6px] font-[var(--font_semi)]" 
+            <button class="text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] px-[var(--px_10)] py-[var(--py_4)] text-[13px] leading-[17px]  rounded-[var(--rounded_6)] cursor-pointer px-[var(--px_10)] pt-[var(--pt_5)] pb-[var(--pb_6)] font-[var(--font_semi)]" 
           >
               {{ 'MESSAGES' | translate }}
             </button>
@@ -60,18 +60,18 @@
             </div>
           </div>
           <!-- Button group for <sm, hidden by default, show on hover -->
-          <div class="flex sm:hidden items-center gap-[10px] flex-shrink-0 [var(--ml_2)] worklist-action-group-mobile">
-            <button class="text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_12)] hover:bg-[var(--color-content_81)] text-[13px] leading-[17px] font-[var(--font_semi)] rounded-[var(--rounded_6)] px-2.5 py-1 cursor-pointer" 
+          <div class="flex sm:hidden items-center gap-[var(--gap_10)] flex-shrink-0 [var(--ml_2)] worklist-action-group-mobile">
+            <button class="text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_12)] hover:bg-[var(--color-content_81)] text-[13px] leading-[17px] font-[var(--font_semi)] rounded-[var(--rounded_6)] px-[var(--px_10)] py-[var(--py_4)] cursor-pointer" 
           >
               {{ item.type === 'Remote Appointment' ? ('START_REMOTE' | translate) : ('START_VISIT' | translate) }}
             </button>
             <button
-              class="text-[var(--color-content_73)] bg-[var(--color-content_74)] px-2.5 py-1 text-[13px] leading-[17px] font-[var(--font_semi)] rounded-[var(--rounded_6)] cursor-pointer worklist-action-btn"
+              class="text-[var(--color-content_73)] bg-[var(--color-content_74)] px-[var(--px_10)] py-[var(--py_4)] text-[13px] leading-[17px] font-[var(--font_semi)] rounded-[var(--rounded_6)] cursor-pointer worklist-action-btn"
             
               (click)="viewPatient(item)">
               {{ 'OPEN_PATIENT' | translate }}
             </button>
-            <button class="text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] px-2.5 py-1 text-[13px] leading-[17px] font-[var(--font_semi)] rounded-[var(--rounded_6)] cursor-pointer" 
+            <button class="text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] px-[var(--px_10)] py-[var(--py_4)] text-[13px] leading-[17px] font-[var(--font_semi)] rounded-[var(--rounded_6)] cursor-pointer" 
           >
               {{ 'MESSAGES' | translate }}
             </button>
@@ -89,7 +89,7 @@
           <div *ngFor="let note of item.notes" class="relative">
             <div class="flex flex-col items-start">
               <div class="w-0 h-0 border-l-8 border-l-transparent border-r-8 border-r-transparent border-b-8 border-b-[var(--color-content_35)] [var(--ml_16)] mb-[var(--mb_-2)]"></div>
-              <div class="bg-[var(--color-content_35)] rounded-[var(--rounded_12)] p-4 text-[17px] leading-[22px] text-[var(--color-content_7)] w-full">
+              <div class="bg-[var(--color-content_35)] rounded-[var(--rounded_12)] p-[var(--p_16)] text-[17px] leading-[22px] text-[var(--color-content_7)] w-full">
                 {{ note.comment }}
               </div>
             </div>
@@ -111,7 +111,7 @@
   <!-- Print Button -->
   <div class="mx-[var(--mx_24)] my-[var(--my_12)]">
     <button
-      class="flex flex-row gap-[1px] items-center gap-2 bg-[var(--color-content_48)] px-3 py-2 rounded-[var(--rounded_8)] text-[15px] leading-[20px] font-[var(--font_semi)] text-[var(--color-content_3)]">
+      class="flex flex-row gap-[var(--gap_1)] items-center gap-[var(--gap_8)] bg-[var(--color-content_48)] px-[var(--px_12)] py-[var(--py_8)] rounded-[var(--rounded_8)] text-[15px] leading-[20px] font-[var(--font_semi)] text-[var(--color-content_3)]">
       <mat-icon class="text-sm text-[var(--color-content_95)]">print</mat-icon>
       {{ 'PRINT' | translate }}
     </button>
@@ -136,7 +136,7 @@
   </div>
 
   <!-- DOCTOR NOTES BLOCK -->
-  <div class="flex items-center gap-3 flex-wrap mx-[var(--mx_24)]">
+  <div class="flex items-center gap-[var(--gap_12)] flex-wrap mx-[var(--mx_24)]">
 
     <!-- Add Note Button -->
     <button class="flex justify-center items-center w-16 h-16 rounded-[var(--rounded_12)] bg-[var(--color-content_51)] hover:bg-[var(--color-content_82)] cursor-pointer"
@@ -145,7 +145,7 @@
     </button>
 
     <ng-container *ngIf="userNotes.length > 0; else noNotes">
-      <div *ngFor="let item of userNotes" class="flex items-center gap-3">
+      <div *ngFor="let item of userNotes" class="flex items-center gap-[var(--gap_12)]">
         <div class="flex justify-center items-center w-16 h-16 rounded-[var(--rounded_12)] border border-[var(--color-content_82)] bg-[var(--color-content_73)]">
           <span class="text-xs text-[var(--color-content_97)] truncate cursor-pointer" [matTooltip]="item.note" (click)="editDoctorNote(item)">{{ item.note }}</span>
         </div>

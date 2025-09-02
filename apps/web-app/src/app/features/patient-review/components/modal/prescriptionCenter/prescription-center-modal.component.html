@@ -2,14 +2,14 @@
   <!-- Modal content -->
   <div class="relative w-[350px] sm:w-[500px] md:w-[700px] xl:w-[1168px] min-h-[200px] rounded-[var(--rounded_12)] bg-[var(--color-content_73)]">
     <!-- Close button at top-right corner of modal content -->
-    <button (click)="onClose()" class="absolute top-0 right-0 text-[var(--color-content_98)] rounded-[var(--rounded_full)] p-2 hover:bg-[var(--color-content_93)] flex flex-row items-center gap-2 cursor-pointer z-160" aria-label="Close modal">
+    <button (click)="onClose()" class="absolute top-0 right-0 text-[var(--color-content_98)] rounded-[var(--rounded_full)] p-[var(--p_8)] hover:bg-[var(--color-content_93)] flex flex-row items-center gap-[var(--gap_8)] cursor-pointer z-160" aria-label="Close modal">
       <p class="text-[var(--color-content_22)] text-sm"></p><mat-icon class="!text-[var(--color-content_22)] !w-5 !h-5">close</mat-icon>
     </button>
-    <div class="px-8 py-4 bg-[var(--color-content_35)] rounded-t-[var(--rounded_12)] border border-[var(--color-content_39)]">
+    <div class="px-[var(--px_32)] py-[var(--py_16)] bg-[var(--color-content_35)] rounded-t-[var(--rounded_12)] border border-[var(--color-content_39)]">
       <div class="text-[var(--color-content_22)] text-[24px] font-[var(--font_semi)]">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</div>
       <div class="text-[var(--color-content_22)] text-[18px] mt-[var(--mt_4)]">{{ 'FIND_AND_ACTIVATE_VALID_PRESCRIPTIONS_TO_THE_MEDICATION_LIST' | translate }}.</div>
     </div>
-    <div class="p-8 bg-[var(--color-content_61)] rounded-b-[var(--rounded_12)] max-h-[calc(90vh-120px)] overflow-y-auto hide-scrollbar">
+    <div class="p-[var(--p_32)] bg-[var(--color-content_61)] rounded-b-[var(--rounded_12)] max-h-[calc(90vh-120px)] overflow-y-auto hide-scrollbar">
       <div *ngFor="let prescription of prescriptions" class="mb-[var(--mb_16)]">
         <app-collapsible-panel [data]="prescription"></app-collapsible-panel>
       </div>

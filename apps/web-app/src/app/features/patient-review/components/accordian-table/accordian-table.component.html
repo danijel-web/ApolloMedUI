@@ -11,8 +11,8 @@
 				<p class="leading-5">{{ 'DEPARTMENT' | translate }}</p>
 			</th>
 			<th *ngIf="screenWidth >= 1420" class="cursor-pointer select-none" (click)="toggleSort()">
-				<div class="flex items-center gap-1">
-					<span class="flex items-center gap-1 leading-5">
+				<div class="flex items-center gap-[var(--gap_4)]">
+					<span class="flex items-center gap-[var(--gap_4)] leading-5">
 						{{ 'LAST_VISIT' | translate }}
 					</span>
 					<mat-icon class="transition-transform duration-200 align-middle !text-[15px] !mt-[var(--mt_8)] !text-[var(--color-content_87)]"
@@ -20,7 +20,7 @@
 						'arrow_downward' : 'arrow_upward' }}</mat-icon>
 				</div>
 			</th>
-			<th class="px-4 py-3 w-10"></th>
+			<th class="[var(--px_16)] py-[var(--py_12)] w-10"></th>
 		</tr>
 	</thead>
 	<tbody>
@@ -29,33 +29,33 @@
 			<tr class="hover:bg-[var(--color-content_58)] cursor-pointer bg-[var(--color-content_73)]" (click)="toggleRow(i)">
 				<td>
 					<div
-						class="lg:px-3 md:px-2 px-1 py-4 border-l-[1px] border-b-[1px] border-t-[1px] border-[var(--color-content_39)] rounded-tl-[var(--rounded_12)]"
+						class="lg:px-[var(--px_12)] md:px-[var(--px_8)] px-[var(--px_4)] py-[var(--py_16)] border-l-[1px] border-b-[1px] border-t-[1px] border-[var(--color-content_39)] rounded-tl-[var(--rounded_12)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'rounded-bl-[var(--rounded_12)]'">
-						<p class="w-full pr-1 pl-3 truncate border-r-[1px] border-[var(--color-content_39)] min-h-6 text-[var(--color-content_5)] text-[18px] leading-6">{{ row.doctorName }}</p>
+						<p class="w-full pr-[var(--pr_4)] pl-[var(--pl_12)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-6 text-[var(--color-content_5)] text-[18px] leading-6">{{ row.doctorName }}</p>
 					</div>
 				</td>
 				<td class="hidden md:table-cell">
-					<div class="lg:px-3 md:px-2 px-1 py-4 border-b-[1px] border-t-[1px] border-[var(--color-content_39)]"
+					<div class="lg:px-[var(--px_12)] md:px-[var(--px_8)] px-[var(--px_4)] py-[var(--py_16)] border-b-[1px] border-t-[1px] border-[var(--color-content_39)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : ''">
-						<p class="w-full pr-1 truncate border-r-[1px] border-[var(--color-content_39)] min-h-6 text-[var(--color-content_5)] text-[18px]  leading-6">
+						<p class="w-full pr-[var(--pr_4)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-6 text-[var(--color-content_5)] text-[18px]  leading-6">
 							{{ (row.eventType === '1' ? 'VISIT_NOTE' : row.eventType === '2' ? 'IMAGING' : 'LABORATORY_REFERRAL') | translate }}
 						</p>
 					</div>
 				</td>
 				<td class="hidden lg:table-cell">
-					<div class="lg:px-3 md:px-2 px-1 py-4 h-full border-b-[1px] border-t-[1px] border-[var(--color-content_39)]"
+					<div class="lg:px-[var(--px_12)] md:px-[var(--px_8)] px-[var(--px_4)] py-[var(--py_16)] h-full border-b-[1px] border-t-[1px] border-[var(--color-content_39)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : ''">
-						<p class="w-full h-full pr-1 truncate border-r-[1px] border-[var(--color-content_39)] min-h-6 text-[var(--color-content_5)] text-[18px]  leading-6">{{ row.doctorDepartment.split(' ')[0] | translate }} {{ row.doctorDepartment.split(' ')[1] }}</p>
+						<p class="w-full h-full pr-[var(--pr_4)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-6 text-[var(--color-content_5)] text-[18px]  leading-6">{{ row.doctorDepartment.split(' ')[0] | translate }} {{ row.doctorDepartment.split(' ')[1] }}</p>
 					</div>
 				</td>
 				<td *ngIf="screenWidth >= 1420">
-					<div class="lg:px-3 md:px-2 px-1 py-4 border-b-[1px] border-t-[1px] border-[var(--color-content_39)]"
+					<div class="lg:px-[var(--px_12)] md:px-[var(--px_8)] px-[var(--px_4)] py-[var(--py_16)] border-b-[1px] border-t-[1px] border-[var(--color-content_39)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : ''">
-						<p class="w-full pr-1 truncate min-h-6 text-[var(--color-content_5)] text-[18px]  leading-6">{{ row.appointmentDateTime.split('T')[0] }}</p>
+						<p class="w-full pr-[var(--pr_4)] truncate min-h-6 text-[var(--color-content_5)] text-[18px]  leading-6">{{ row.appointmentDateTime.split('T')[0] }}</p>
 					</div>
 				</td>
 				<td>
-					<div class="3xl:px-6 px-2 pb-[15px] pt-[17px] border-b-[1px] border-t-[1px] border-r-[1px] border-[var(--color-content_39)] rounded-tr-[var(--rounded_12)]"
+					<div class="3xl:px-[var(--px_24)] px-[var(--px_8)] pb-[var(--pb_15)] pt-[var(--pt_17)] border-b-[1px] border-t-[1px] border-r-[1px] border-[var(--color-content_39)] rounded-tr-[var(--rounded_12)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'rounded-br-[var(--rounded_12)]'">
 						<div class="h-6">
 							<mat-icon class="transition-transform duration-200 !h-[24px] !text-[var(--color-content_5)] !w-[24px]" 

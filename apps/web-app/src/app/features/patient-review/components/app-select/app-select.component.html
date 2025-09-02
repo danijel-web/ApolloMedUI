@@ -1,5 +1,5 @@
 <div class="relative w-full"  (clickOutside)="closeDropdown()">
-    <button type="button" class="form-shadow w-full border border-[var(--color-content_39)] rounded px-4 py-2 text-left text-[var(--color-content_9)] bg-[var(--color-content_73)] focus:outline-none"
+    <button type="button" class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] text-left text-[var(--color-content_9)] bg-[var(--color-content_73)] focus:outline-none"
         (click)="toggleDropdown()">
         {{ (value || placeholder) | translate }}
         <ng-container *ngIf="suffixIcon && suffixIcon.length > 0; else defaultSuffixIcon">
@@ -17,7 +17,7 @@
     </button>
     <ul *ngIf="isOpen"
         class="absolute z-10 w-full bg-[var(--color-content_73)] border border-[var(--color-content_39)] text-[var(--color-content_96)] rounded mt-[var(--mt_4)] max-h-60 overflow-auto form-shadow">
-        <li *ngFor="let option of options" (click)="select(option)" class="px-4 py-2 hover:bg-blue-100 cursor-pointer"
+        <li *ngFor="let option of options" (click)="select(option)" class="px-[var(--px_16)] py-[var(--py_8)] hover:bg-blue-100 cursor-pointer"
             [class.bg-blue-50]="option === value">
             {{ option | translate }}
         </li>

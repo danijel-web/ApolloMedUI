@@ -1,6 +1,6 @@
 <div>
   <p class="text-[18px] text-[var(--color-content_5)] mb-[var(--mb_16)] leading-[24px]">{{ 'SELECT_TYPE_OF_VISIT_NOTE' | translate }}:</p>
-  <div class="grid grid-cols-1 gap-y-4" [ngClass]="{'grid-cols-2': screenWidth >= 1300}">
+  <div class="grid grid-cols-1 gap-[var(--gap_16)]" [ngClass]="{'grid-cols-2': screenWidth >= 1300}">
     <label class="flex items-center cursor-pointer text-[18px] leading-[24px] text-[var(--color-content_5)]">
       <input type="checkbox" [(ngModel)]="data.visitNote" (ngModelChange)="onFieldChange()" class="mr-[var(--mr_8)]">
       {{ 'VISIT_NOTE' | translate }}
@@ -32,14 +32,14 @@
   </div>
 
   <!-- New 4 input components in one column -->
-  <div class="flex flex-col gap-6 mt-[var(--mt_29)]">
+  <div class="flex flex-col gap-[var(--gap_24)] mt-[var(--mt_29)]">
     <div class="relative">
       <label class="block mb-[var(--mb_10)] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'REASON_FOR_VISIT' | translate }}:</label>
       <span class="absolute right-1 top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.reasonForVisit" (ngModelChange)="onFieldChange()" rows="3"  
-      class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[13px] pr-7 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+      class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_13)] pr-[var(--pr_28)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
       <div *ngIf="reasonForVisitError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div class="relative">
@@ -48,7 +48,7 @@
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.medicalHistory" (ngModelChange)="onFieldChange()" rows="3"  
-      class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[13px] pr-7 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+      class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_13)] pr-[var(--pr_28)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
       <div *ngIf="medicalHistoryError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     
@@ -58,7 +58,7 @@
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.plan" (ngModelChange)="onFieldChange()" rows="3" 
-       class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[13px] pr-7 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+       class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_13)] pr-[var(--pr_28)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
       <div *ngIf="planError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
@@ -68,7 +68,7 @@
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.currentStatus" (ngModelChange)="onFieldChange()" rows="3" 
-       class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[13px] pr-7 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+       class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_13)] pr-[var(--pr_28)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
       <div *ngIf="currentStatusError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
@@ -90,31 +90,31 @@
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.procedures" (ngModelChange)="onFieldChange()" rows="5" 
-       class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[13px] pr-7 focus:outline-none focus:border-blue-400 resize-none" ></textarea>
+       class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_13)] pr-[var(--pr_28)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
       <div *ngIf="proceduresError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
-    <div class="flex flex-row gap-x-2">
+    <div class="flex flex-row">
       <div [ngClass]="screenWidth >= 1300 ? 'w-fit' : 'w-full'" 
-        class="btn-shadow flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition border-[1px] border-[var(--color-content_41)]"
+        class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition border-[1px] border-[var(--color-content_41)]"
       (click)="onAddMedicineClick()" >
         <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]">add</mat-icon>
         <div class="!text-[13px] leading-[17px] text-[var(--color-content_73)]">{{ 'ADD_MEDICATION_LIST' | translate }}</div>
       </div>
     </div>
 
-    <div class="flex flex-row gap-x-6 items-center border-t-[1px] border-b-[1px] border-[var(--color-content_41)]"
-     [ngClass]="{'py-6': screenWidth >= 1300}">
+    <div class="flex flex-row gap-[var(--gap_24)] items-center border-t-[1px] border-b-[1px] border-[var(--color-content_41)]"
+     [ngClass]="{'py-[var(--py_24)]': screenWidth >= 1300}">
       <div>{{ 'EXPORT' | translate }}: </div>
-      <div class="flex flex-col gap-3" [ngClass]="{'flex-row items-center': screenWidth >= 1300}">
-        <div class="btn-shadow flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]" 
+      <div class="flex flex-col gap-[var(--gap_12)]" [ngClass]="{'flex-row items-center': screenWidth >= 1300}">
+        <div class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]" 
         
         (click)="toggleTakeSource()">
           <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]" *ngIf="!takeSourceChecked">upgrade</mat-icon>
           <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]" *ngIf="takeSourceChecked">check</mat-icon>
           <div class="!text-[13px] leading-[17px] text-[var(--color-content_73)]">{{ 'EXPORT_REFERRAL' | translate }}</div>
         </div>
-        <div class="btn-shadow flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]" 
+        <div class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]" 
         
         (click)="toggleTakeCertificate()">
           <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]" *ngIf="!takeCertificateChecked">upgrade</mat-icon>
@@ -124,14 +124,14 @@
       </div>
     </div>
 
-    <div class="flex flex-row gap-x-2 items-center mb-[var(--mb_16)] justify-end">
+    <div class="flex flex-row gap-[var(--gap_16)] items-center mb-[var(--mb_16)] justify-end">
       <div (click)="onSaveClick()">
-        <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[12px] rounded-[var(--rounded_5)]" >
+        <div class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_5)]" >
           <div class="!text-[16px] leading-[21px] text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
         </div>
       </div>
       <div>
-        <div class="btn-shadow  p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[12px] rounded-[var(--rounded_5)]" 
+        <div class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[var(--py_12)] rounded-[var(--rounded_5)]" 
              (click)="onCloseSidebar()">
           <div class="!text-[16px] leading-[21px] text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
         </div>

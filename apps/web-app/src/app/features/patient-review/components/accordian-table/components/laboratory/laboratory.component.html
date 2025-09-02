@@ -1,4 +1,4 @@
-<div class="p-4 sm:p-6 border-r border-b border-l border-[var(--color-content_39)] rounded-b-[var(--rounded_12)]">
+<div class="p-[var(--p_16)] sm:p-[var(--p_24)] border-r border-b border-l border-[var(--color-content_39)] rounded-b-[var(--rounded_12)]">
   <!-- Table for lg and up -->
   <div class="hidden lg:block overflow-x-auto">
     <table class="table-fixed w-full">
@@ -15,42 +15,42 @@
       </thead>
       <tbody>
         <tr *ngFor="let test of row.testResults; let i = index" class="transition border-b border-[var(--color-content_39)]">
-          <td class="text-[var(--color-content_5)] py-2">
+          <td class="text-[var(--color-content_5)] py-[var(--py_8)]">
             <div class="flex items-center justify-center">
               <span class="inline-block w-4 h-4 rounded-[var(--rounded_full)] bg-[var(--color-content_56)]"></span>
             </div>
           </td>
           <!-- Test -->
-          <td class="text-[16px] text-[var(--color-content_5)] leading-[21px] py-2">{{ test.test }}</td>
+          <td class="text-[16px] text-[var(--color-content_5)] leading-[21px] py-[var(--py_8)]">{{ test.test }}</td>
           <!-- Date -->
-          <td class="text-[16px] text-[var(--color-content_5)] leading-[21px] py-2">{{ test.date }}</td>
+          <td class="text-[16px] text-[var(--color-content_5)] leading-[21px] py-[var(--py_8)]">{{ test.date }}</td>
           <!-- Result -->
-          <td class="text-[16px] text-[var(--color-content_5)] leading-[21px] py-2">{{ test.result }}</td>
+          <td class="text-[16px] text-[var(--color-content_5)] leading-[21px] py-[var(--py_8)]">{{ test.result }}</td>
           <!-- Reference Value -->
-          <td class="text-[16px] text-[var(--color-content_5)] leading-[21px] py-2">{{ test.referenceValue }}</td>
+          <td class="text-[16px] text-[var(--color-content_5)] leading-[21px] py-[var(--py_8)]">{{ test.referenceValue }}</td>
           <!-- Unit -->
-          <td class="text-[16px] text-[var(--color-content_5)] leading-[21px] py-2">{{ test.unit }}</td>
+          <td class="text-[16px] text-[var(--color-content_5)] leading-[21px] py-[var(--py_8)]">{{ test.unit }}</td>
           <!-- Progress Bar -->
-          <td class="text-[16px] text-[var(--color-content_5)] leading-[21px] py-2"><app-progress-bar [progress]="test.percent"></app-progress-bar></td>
+          <td class="text-[16px] text-[var(--color-content_5)] leading-[21px] py-[var(--py_8)]"><app-progress-bar [progress]="test.percent"></app-progress-bar></td>
         </tr>
       </tbody>
     </table>
   </div>
 
   <!-- Card layout for small screens -->
-  <div class="flex flex-col gap-4 lg:hidden">
-    <div *ngFor="let test of row.testResults" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow p-4 flex flex-col gap-2 border border-[var(--color-content_39)]">
-      <div class="flex items-center gap-2">
+  <div class="flex flex-col gap-[var(--gap_16)] lg:hidden">
+    <div *ngFor="let test of row.testResults" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow p-[var(--p_16)] flex flex-col gap-[var(--gap_8)] border border-[var(--color-content_39)]">
+      <div class="flex items-center gap-[var(--gap_8)]">
         <span class="inline-block w-4 h-4 rounded-[var(--rounded_full)] bg-[var(--color-content_77)]"></span>
         <span class="font-[var(--font_semi)] text-[var(--color-content_5)]">{{ test.test }}</span>
       </div>
-      <div class="flex flex-wrap gap-2 text-[15px] text-[var(--color-content_5)]">
+      <div class="flex flex-wrap gap-[var(--gap_8)] text-[15px] text-[var(--color-content_5)]">
         <div><span class="font-[var(--font_semi)]">{{ 'DATE' | translate }}:</span> {{ test.date }}</div>
         <div><span class="font-[var(--font_semi)]">{{ 'RESULT' | translate }}:</span> {{ test.result }}</div>
         <div><span class="font-[var(--font_semi)]">{{ 'REFERENCE_VALUE' | translate }}:</span> {{ test.referenceValue }}</div>
         <div><span class="font-[var(--font_semi)]">{{ 'UNIT' | translate }}:</span> {{ test.unit }}</div>
       </div>
-      <div class="pt-2"><app-progress-bar [progress]="test.percent"></app-progress-bar></div>
+      <div class="pt-[var(--pt_8)]"><app-progress-bar [progress]="test.percent"></app-progress-bar></div>
     </div>
   </div>
 </div>

@@ -9,7 +9,7 @@
 
     <input [placeholder]="placeholder" [type]="type" [name]="name" [id]="id"
         class="w-full h-[42px] rounded-[var(--rounded_4)]  input-shadow placeholder-[var(--color-content_2)] border border-[var(--color-content_40)] focus:border-[var(--color-content_94)] focus:ring-2 focus:ring-[var(--color-content_93)] bg-[var(--color-content_73)] text-[var(--color-content_15)] outline-none transition text-[15px]"
-        [ngClass]="[(readonly || disabled) ? '' : 'input-shadow', prefixIcon && suffixIcon ? 'pl-10 pr-10' : prefixIcon ? 'pl-10 pr-4' : suffixIcon ? 'pr-10 pl-4' : 'px-4']"
+        [ngClass]="[(readonly || disabled) ? '' : 'input-shadow', prefixIcon && suffixIcon ? 'pl-[var(--pl_40)] pr-[var(--pr_40)]' : prefixIcon ? 'pl-[var(--pl_40)] pr-[var(--pr_16)]' : suffixIcon ? 'pr-[var(--pr_40)] pl-[var(--pl_16)]' : 'px-[var(--px_16)]']"
         [readonly]="readonly" [disabled]="disabled" [value]="value || ''" (input)="onInput($event)" />
 
         <!-- Suffix Icon -->

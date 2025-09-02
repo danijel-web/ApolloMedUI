@@ -1,24 +1,24 @@
-<div class="p-4 sm:px-8 pt-8 pb-2 border-r border-b border-l border-[var(--color-content_39)] rounded-b-[var(--rounded_12)]">
-  <div class="flex flex-col gap-6">
+<div class="p-[var(--p_16)] sm:px-[var(--px_32)] pt-[var(--pt_32)] pb-[var(--pb_8)] border-r border-b border-l border-[var(--color-content_39)] rounded-b-[var(--rounded_12)]">
+  <div class="flex flex-col gap-[var(--gap_24)]">
     <!-- Visit Summary -->
-    <div class="flex flex-col gap-3 border-b border-[var(--color-content_78)] pb-6">
+    <div class="flex flex-col gap-[var(--gap_12)] border-b border-[var(--color-content_78)] pb-[var(--pb_24)]">
       <div class="text-[18px] md:text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'VISIT_SUMMARY' | translate }}</div>
       <div class="text-[16px] md:text-[18px] text-[var(--color-content_5)] leading-6">{{ row.visitSummary }}</div>
     </div>
     <!-- Diagnosis -->
-    <div class="flex flex-col gap-3 border-b border-[var(--color-content_78)] pb-6">
+    <div class="flex flex-col gap-[var(--gap_12)] border-b border-[var(--color-content_78)] pb-[var(--pb_24)]">
       <div class="text-[18px] md:text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'DIAGNOSIS' | translate }}</div>
       <div class="text-[16px] md:text-[18px] text-[var(--color-content_5)] leading-6">{{ row.diagnosis }}</div>
     </div>
     <!-- Assessment and Plan (full width) -->
-    <div class="flex flex-col gap-3 border-b border-[var(--color-content_78)] pb-6 md:col-span-2">
+    <div class="flex flex-col gap-[var(--gap_12)] border-b border-[var(--color-content_78)] pb-[var(--pb_24)] md:col-span-2">
       <div class="text-[18px] md:text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'ASSESSMENT_AND_PLAN' | translate }}</div>
       <ul class="list-disc ml-[var(--ml_20)]">
         <li *ngFor="let plan of row.assessmentPlan" class="text-[16px] md:text-[18px] text-[var(--color-content_5)] leading-6">{{ plan }}</li>
       </ul>
     </div>
     <!-- Additional Notes (full width) -->
-    <div class="flex flex-col gap-3 md:col-span-2">
+    <div class="flex flex-col gap-[var(--gap_12)] md:col-span-2">
       <div class="text-[18px] md:text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'ADDITIONAL_NOTES' | translate }}</div>
       <div class="text-[16px] md:text-[18px] text-[var(--color-content_5)] leading-6">{{ row.additionalNotes }}</div>
     </div>

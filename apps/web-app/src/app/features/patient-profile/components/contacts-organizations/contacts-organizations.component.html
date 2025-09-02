@@ -11,9 +11,9 @@
 
 <div *ngIf="!isLoading && !error" class=" w-full h-full">
   <p class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'CONTACT_PERSONS' | translate }}</p>
-  <div class="flex items-center gap-4 mt-[var(--mt_16)]">
+  <div class="flex items-center gap-[var(--gap_16)] mt-[var(--mt_16)]">
     <div
-      class=" btn-shadow flex flex-row items-center cursor-pointer gap-x-1 text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-[var(--rounded_4)]"  
+      class=" btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_4)]"  
       (click)="openAddContactModal()">
       <mat-icon class="text-base !text-[12px] !w-3 !h-3">add</mat-icon>
       {{ 'ADD' | translate }}
@@ -30,36 +30,36 @@
       <table class="table-shadow min-w-full bg-[var(--color-content_73)] border border-[var(--color-content_75)] hidden xl:table" >
         <thead>
           <tr class="bg-[var(--color-content_40)] text-[var(--color-content_76)] text-[16px] font-[var(--font_semi)] leading-[21px]">
-            <th class="px-4 py-2 text-left"><div class="rounded-[var(--rounded_12)]">{{ 'CONTACT_PERSON' | translate }}</div></th>
-            <th class="px-4 py-2 text-left">{{ 'ADDRESS' | translate }}</th>
-            <th class="px-4 py-2 text-left">{{ 'CONTACT_INFORMATION' | translate }}</th>
-            <th class="px-4 py-2 text-left">{{ 'DISCLOSURE_OF_INFORMATION' | translate }}</th>
-            <th class="px-4 py-2 text-left">{{ 'PAYER' | translate }}</th>
-            <th class="px-2 py-2"></th>
+            <th class="px-[var(--px_16)] py-[var(--py_8)] text-left"><div class="rounded-[var(--rounded_12)]">{{ 'CONTACT_PERSON' | translate }}</div></th>
+            <th class="px-[var(--px_16)] py-[var(--py_8)] text-left">{{ 'ADDRESS' | translate }}</th>
+            <th class="px-[var(--px_16)] py-[var(--py_8)] text-left">{{ 'CONTACT_INFORMATION' | translate }}</th>
+            <th class="px-[var(--px_16)] py-[var(--py_8)] text-left">{{ 'DISCLOSURE_OF_INFORMATION' | translate }}</th>
+            <th class="px-[var(--px_16)] py-[var(--py_8)] text-left">{{ 'PAYER' | translate }}</th>
+            <th class="px-[var(--px_8)] py-[var(--py_8)]"></th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let person of contactPersons; let i = index" class="border-t border-[var(--color-content_16)] text-sm h-18">
-            <td class="px-4 py-2 h-full gap-2">
-              <div class="flex items-center gap-2">
+            <td class="px-[var(--px_16)] py-[var(--py_8)] h-full gap-[var(--gap_8)]">
+              <div class="flex items-center gap-[var(--gap_8)]">
                 <div class="bg-[var(--color-content_55)] rounded-[var(--rounded_6)]">
                   <mat-icon class="!text-[var(--color-content_13)]" style="font-size: 2.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
                 </div>
                 <div>
                   <div class="text-[16px] text-[var(--color-content_76)] leading-[21px]">{{ person.fullName }}</div>
                   <div class="text-[16px] text-[var(--color-content_76)] leading-[21px]">{{ person.relationship }}</div>
-                  <div *ngIf="person.isPrimaryContact" class="inline-block bg-blue-100 text-blue-700 text-xs font-[var(--font_semi)] px-2 py-0.5 rounded mt-[var(--mt_4)]">{{ 'PRIMARY' | translate }}</div>
+                  <div *ngIf="person.isPrimaryContact" class="inline-block bg-blue-100 text-blue-700 text-xs font-[var(--font_semi)] px-[var(--px_8)] py-[var(--py_2)] rounded mt-[var(--mt_4)]">{{ 'PRIMARY' | translate }}</div>
                 </div>
               </div>
             </td>
-            <td class="px-4 py-2 text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.streetAddress }}</td>
-            <td class="px-4 py-2">
+            <td class="px-[var(--px_16)] py-[var(--py_8)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.streetAddress }}</td>
+            <td class="px-[var(--px_16)] py-[var(--py_8)]">
               <div class="text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ 'EMAIL' | translate }}: {{ person.email }}</div>
               <div class="text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ 'PHONE' | translate }}: {{ person.phoneNumber }}</div>
             </td>
-            <td class="px-4 py-2 text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.disclosureOfInformation ? ('ALLOWED' | translate) : ('NOT_ALLOWED' | translate) }}</td>
-            <td class="px-4 py-2 text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.isPayer ? ('YES' | translate) : ('NO' | translate) }}</td>
-            <td class="px-2 py-2 pt-1">
+            <td class="px-[var(--px_16)] py-[var(--py_8)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.disclosureOfInformation ? ('ALLOWED' | translate) : ('NOT_ALLOWED' | translate) }}</td>
+            <td class="px-[var(--px_16)] py-[var(--py_8)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.isPayer ? ('YES' | translate) : ('NO' | translate) }}</td>
+            <td class="px-[var(--px_8)] py-[var(--py_8)] pt-[var(--pt_4)]">
               <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="editContactPerson(person)">
                 <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
               </button>
@@ -72,18 +72,18 @@
       </table>
   
       <!-- Card view for < xl screens -->
-      <div class="flex flex-col gap-4 xl:hidden">
-        <div *ngFor="let person of contactPersons; let i = index" class="bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] shadow-sm p-4 flex flex-col mb-[var(--mb_8)]">
-          <div class="flex items-center gap-3 mb-[var(--mb_8)]">
+      <div class="flex flex-col gap-[var(--gap_16)] xl:hidden">
+        <div *ngFor="let person of contactPersons; let i = index" class="bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] shadow-sm p-[var(--p_16)] flex flex-col mb-[var(--mb_8)]">
+          <div class="flex items-center gap-[var(--gap_12)] mb-[var(--mb_8)]">
             <div class="bg-[var(--color-content_55)] rounded-[var(--rounded_6)]">
               <mat-icon class="!text-[var(--color-content_13)]" style="font-size: 2.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
             </div>
             <div>
               <div class="font-[var(--font_semi)] text-base">{{ person.fullName }}</div>
               <div class="text-xs text-[var(--color-content_95)]">{{ person.relationship }}</div>
-              <div *ngIf="person.isPrimaryContact" class="inline-block bg-blue-100 text-blue-700 text-xs font-[var(--font_semi)] px-2 py-0.5 rounded mt-[var(--mt_4)]">{{ 'PRIMARY' | translate }}</div>
+              <div *ngIf="person.isPrimaryContact" class="inline-block bg-blue-100 text-blue-700 text-xs font-[var(--font_semi)] px-[var(--px_8)] py-[var(--py_2)] rounded mt-[var(--mt_4)]">{{ 'PRIMARY' | translate }}</div>
             </div>
-            <div class="ml-[var(--ml_auto)] flex flex-row gap-2 items-center">
+            <div class="ml-[var(--ml_auto)] flex flex-row gap-[var(--gap_8)] items-center">
               <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="editContactPerson(person)">
                 <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
               </button>
@@ -105,9 +105,9 @@
 
   <div class="mt-[var(--mt_40)]">
     <p class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'ORGANIZATIONS' | translate }}</p>
-    <div class="flex items-center gap-4 mt-[var(--mt_16)]">
+    <div class="flex items-center gap-[var(--gap_16)] mt-[var(--mt_16)]">
       <div
-        class="btn-shadowflex flex-row items-center cursor-pointer gap-x-1 text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-2 py-1 rounded-[var(--rounded_4)]" 
+        class="btn-shadowflex flex-row items-center cursor-pointer gap-[var(--gap_4)] text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_4)]" 
         (click)="openAddOrganizationModal()">
         <mat-icon class="text-base !text-[12px] !w-3 !h-3">add</mat-icon>
         {{ 'ADD' | translate }}
@@ -123,20 +123,20 @@
         <table class="table-shadow min-w-full bg-[var(--color-content_73)] border border-[var(--color-content_75)] hidden xl:table" >
           <thead>
             <tr class="bg-[var(--color-content_40)] text-[var(--color-content_76)] text-[16px] font-[var(--font_semi)] leading-[21px]">
-              <th class="px-4 py-2 text-left">{{ 'NAME' | translate }}</th>
-              <th class="px-4 py-2 text-left">{{ 'ADDRESS' | translate }}</th>
-              <th class="px-4 py-2 text-left">{{ 'PHONE' | translate }}</th>
-              <th class="px-4 py-2 text-left">{{ 'EMAIL' | translate }}</th>
-              <th class="px-2 py-2"></th>
+              <th class="px-[var(--px_16)] py-[var(--py_8)] text-left">{{ 'NAME' | translate }}</th>
+              <th class="px-[var(--px_16)] py-[var(--py_8)] text-left">{{ 'ADDRESS' | translate }}</th>
+              <th class="px-[var(--px_16)] py-[var(--py_8)] text-left">{{ 'PHONE' | translate }}</th>
+              <th class="px-[var(--px_16)] py-[var(--py_8)] text-left">{{ 'EMAIL' | translate }}</th>
+              <th class="px-[var(--px_8)] py-[var(--py_8)]"></th>
             </tr>
           </thead>
           <tbody>
             <tr *ngFor="let org of organizations; let i = index" class="border-t border-[var(--color-content_16)] text-sm h-18">
-              <td class="px-4 py-2 text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ org.organizationName }}</td>
-              <td class="px-4 py-2 text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ org.address }}</td>
-              <td class="px-4 py-2 text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ org.phoneNumber }}</td>
-              <td class="px-4 py-2 text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ org.email }}</td>
-              <td class="px-2 py-2 pt-1">
+              <td class="px-[var(--px_16)] py-[var(--py_8)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ org.organizationName }}</td>
+              <td class="px-[var(--px_16)] py-[var(--py_8)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ org.address }}</td>
+              <td class="px-[var(--px_16)] py-[var(--py_8)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ org.phoneNumber }}</td>
+              <td class="px-[var(--px_16)] py-[var(--py_8)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ org.email }}</td>
+              <td class="px-[var(--px_8)] py-[var(--py_8)] pt-[var(--pt_4)]">
                 <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="editContactOrganization(org)">
                   <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
                 </button>
@@ -148,11 +148,11 @@
           </tbody>
         </table>
         <!-- Card view for < xl screens -->
-        <div class="flex flex-col gap-4 xl:hidden">
-          <div *ngFor="let org of organizations; let i = index" class="bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] shadow-sm p-4 flex flex-col mb-[var(--mb_8)]">
-            <div class="flex items-center gap-3 mb-[var(--mb_8)]">
+        <div class="flex flex-col gap-[var(--gap_16)] xl:hidden">
+          <div *ngFor="let org of organizations; let i = index" class="bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] shadow-sm p-[var(--p_16)] flex flex-col mb-[var(--mb_8)]">
+            <div class="flex items-center gap-[var(--gap_12)] mb-[var(--mb_8)]">
               <div class="font-[var(--font_semi)] text-base">{{ org.organizationName }}</div>
-              <div class="ml-[var(--ml_auto)] flex flex-row gap-2 items-center">
+              <div class="ml-[var(--ml_auto)] flex flex-row gap-[var(--gap_8)] items-center">
                 <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="editContactOrganization(org)">
                   <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
                 </button>
@@ -171,23 +171,23 @@
   </div>
   <!-- Divider and buttons at the bottom -->
   <div class="w-full h-[1px] bg-[var(--color-content_16)] my-[var(--my_16)]"></div>
-  <div class="flex justify-start gap-4">
-    <button class="btn-shadow px-6 py-2 bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition" type="button" (click)="saveContactsOrganizations()" >
+  <div class="flex justify-start gap-[var(--gap_16)]">
+    <button class="btn-shadow px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition" type="button" (click)="saveContactsOrganizations()" >
       {{ 'SAVE' | translate }}
     </button>
-    <button class="btn-shadow px-6 py-2 bg-[var(--color-content_75)] font-[var(--font_semi)] text-[var(--color-content_98)] rounded hover:bg-[var(--color-content_94)] transition" type="button" >
+    <button class="btn-shadow px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_75)] font-[var(--font_semi)] text-[var(--color-content_98)] rounded hover:bg-[var(--color-content_94)] transition" type="button" >
       {{ 'CLOSE' | translate }}
     </button>
   </div>
 
   <!-- Add Contact Person Modal -->
   <div *ngIf="showAddModal" class="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-content_73)]/30 backdrop-blur-sm">
-    <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-6 w-full max-w-md relative max-h-[90vh] flex flex-col">
+    <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-[var(--p_24)] w-full max-w-md relative max-h-[90vh] flex flex-col">
       <button class="absolute top-2 right-2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddModal()">
         <mat-icon>close</mat-icon>
       </button>
       <h2 class="text-lg font-[var(--font_semi)] mb-[var(--mb_16)]">{{ 'ADD_CONTACT_PERSON' | translate }}</h2>
-      <form (ngSubmit)="saveNewContact()" autocomplete="off" class="flex-1 flex flex-col pr-4 overflow-y-auto hide-scrollbar">
+      <form (ngSubmit)="saveNewContact()" autocomplete="off" class="flex-1 flex flex-col pr-[var(--pr_16)] overflow-y-auto hide-scrollbar">
         <div class="mb-[var(--mb_12)]">
           <label class="block text-sm mb-[var(--mb_4)]">{{ 'FULL_NAME' | translate }}</label>
           <app-input
@@ -296,9 +296,9 @@
           <input type="checkbox" [(ngModel)]="newContact['isPrimary']" name="isPrimary" class="mr-[var(--mr_8)]" />
           <label>{{ 'PRIMARY_CONTACT' | translate }}</label>
         </div>
-        <div class="flex justify-end gap-2 mt-[var(--mt_16)]">
-          <button type="button" class="px-4 py-2 bg-[var(--color-content_75)] text-[var(--color-content_9)] rounded" (click)="closeAddModal()">{{ 'CANCEL' | translate }}</button>
-          <button type="submit" class="px-4 py-2 bg-[var(--color-content_74)] text-[var(--color-content_73)] rounded">{{ 'SAVE' | translate }}</button>
+        <div class="flex justify-end gap-[var(--gap_8)] mt-[var(--mt_16)]">
+          <button type="button" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_9)] rounded" (click)="closeAddModal()">{{ 'CANCEL' | translate }}</button>
+          <button type="submit" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] rounded">{{ 'SAVE' | translate }}</button>
         </div>
       </form>
     </div>
@@ -306,7 +306,7 @@
 
   <!-- Add Organization Modal -->
   <div *ngIf="showAddOrganizationModal" class="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-content_73)]/30 backdrop-blur-sm">
-    <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-6 w-full max-w-md relative">
+    <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-[var(--p_24)] w-full max-w-md relative">
       <button class="absolute top-2 right-2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddOrganizationModal()">
         <mat-icon>close</mat-icon>
       </button>
@@ -360,9 +360,9 @@
             [showError]="orgShowError.email"
           ></app-input>
         </div>
-        <div class="flex justify-end gap-2 mt-[var(--mt_16)]">
-          <button type="button" class="px-4 py-2 bg-[var(--color-content_75)] text-[var(--color-content_9)] rounded" (click)="closeAddOrganizationModal()">{{ 'CANCEL' | translate }}</button>
-          <button type="submit" class="px-4 py-2 bg-[var(--color-content_74)] text-[var(--color-content_73)] rounded">{{ 'SAVE' | translate }}</button>
+        <div class="flex justify-end gap-[var(--gap_8)] mt-[var(--mt_16)]">
+          <button type="button" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_9)] rounded" (click)="closeAddOrganizationModal()">{{ 'CANCEL' | translate }}</button>
+          <button type="submit" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] rounded">{{ 'SAVE' | translate }}</button>
         </div>
       </form>
     </div>

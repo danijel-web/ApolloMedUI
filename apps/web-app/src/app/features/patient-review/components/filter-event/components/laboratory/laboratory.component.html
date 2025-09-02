@@ -1,12 +1,12 @@
-<div class="p-4 sm:p-6 border-r border-b border-l border-[var(--color-content_39)] rounded-b-[var(--rounded_12)] bg-[var(--color-content_73)]">
+<div class="p-[var(--p_16)] sm:p-[var(--p_24)] border-r border-b border-l border-[var(--color-content_39)] rounded-b-[var(--rounded_12)] bg-[var(--color-content_73)]">
   <!-- Table for lg and up -->
 
     <table class="table-fixed w-full">
       <thead>
         <tr>
-          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] py-2 w-6"></th>
-          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] py-2 w-[150px]"></th>
-          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] py-2 flex flex-1"></th>
+          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] py-[var(--py_8)] w-6"></th>
+          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] py-[var(--py_8)] w-[150px]"></th>
+          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] py-[var(--py_8)] flex flex-1"></th>
         </tr>
       </thead>
       <tbody>
@@ -14,13 +14,13 @@
           matTooltip="{{ 'DATE' | translate }}: {{ test.date }}; {{ 'RESULT' | translate }}: {{ test.result }}; {{ 'REFERENCE_VALUE' | translate }}: {{ test.referenceValue }}; {{ 'UNIT' | translate }}: {{ test.unit }}"
           matTooltipPosition="after"
         >
-          <td class="text-[var(--color-content_5)] py-2">
+          <td class="text-[var(--color-content_5)] py-[var(--py_8)]">
             <div class="flex items-center justify-center">
               <span class="inline-block w-4 h-4 rounded-[var(--rounded_full)] bg-[var(--color-content_56)]"></span>
             </div>
           </td>
-          <td class="text-[16px] text-[var(--color-content_5)] py-2">{{ test.test }}</td>
-          <td class="text-[16px] text-[var(--color-content_5)] py-2"><app-progress-bar [progress]="test.percent"></app-progress-bar></td>
+          <td class="text-[16px] text-[var(--color-content_5)] py-[var(--py_8)]">{{ test.test }}</td>
+          <td class="text-[16px] text-[var(--color-content_5)] py-[var(--py_8)]"><app-progress-bar [progress]="test.percent"></app-progress-bar></td>
         </tr>
       </tbody>
     </table>

@@ -1,12 +1,12 @@
 <!-- Left Arrow -->
 <button (click)="scrollBy(-200, 100)"
   class="absolute left-[-22px] top-1/2 -translate-y-1/2 z-10 bg-[var(--color-content_73)] shadow-md rounded-[var(--rounded_full)] border-[var(--color-content_10)] border-[1px] w-12 h-12 cursor-pointer flex items-center justify-center hover:bg-[var(--color-content_93)] transition">
-  <mat-icon class="!text-[24px] !p-0 !m-[var(--m_0)]">chevron_left</mat-icon>
+  <mat-icon class="!text-[24px] !p-[var(--p_0)] !m-[var(--m_0)]">chevron_left</mat-icon>
 </button>
 
 <div class="relative bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-none h-[192px] bg-[var(--color-content_73)] border-[var(--color-content_39)] border-[1px] items-center">
   <!-- Scrollable container -->
-  <div #scrollContainer class="flex overflow-x-auto gap-x-2 px-2 pt-10 scrollbar-hide ">
+  <div #scrollContainer class="flex overflow-x-auto gap-[var(--gap_8)] px-[var(--px_8)] pt-[var(--pt_40)] scrollbar-hide ">
     <ng-container *ngFor="let s of specialties">
       <div class="flex flex-col items-center w-24 min-w-[8rem] select-none">
         <div
@@ -25,5 +25,5 @@
 <!-- Right Arrow -->
 <button (click)="scrollBy(200, 100)"
   class="absolute right-[-22px] top-1/2 -translate-y-1/2 z-10 bg-[var(--color-content_73)] shadow-md rounded-[var(--rounded_full)] border-[var(--color-content_10)] border-[1px] w-12 h-12 cursor-pointer flex items-center justify-center hover:bg-[var(--color-content_93)] transition">
-  <mat-icon class="!text-[24px] !p-0 !m-[var(--m_0)]">chevron_right</mat-icon>
+  <mat-icon class="!text-[24px] !p-[var(--p_0)] !m-[var(--m_0)]">chevron_right</mat-icon>
 </button>
