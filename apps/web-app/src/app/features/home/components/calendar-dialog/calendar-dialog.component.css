@@ -1,0 +1,40 @@
+/* Calendar Navigation Styles */
+.calendar-nav-button {
+  padding: 0.5rem;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+.calendar-nav-button:hover {
+  background-color: #f3f4f6;
+}
+
+.calendar-nav-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #3b82f6, 0 0 0 4px white;
+}
+
+.calendar-nav-button:active {
+  background-color: #e5e7eb;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.calendar-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+  user-select: none;
+}
+
+/* Ensure calendar view takes full width */
+mwl-calendar-month-view {
+  width: 100%;
+}
