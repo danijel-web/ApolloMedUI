@@ -37,7 +37,6 @@ export class ActionsComponent implements OnInit {
 
         this.shortcutService.getShortcutListByUser(this.userId).subscribe({
           next: (userRes: any) => {
-            console.log("userRes:", JSON.stringify(userRes.data));
             const userShortcuts = userRes.data;
             // Update isActive for shortcuts that exist in user's list
             this.actions = allShortcuts.map(shortcut => ({
