@@ -7,47 +7,35 @@ import { CalendarDialogComponent } from '../calendar-dialog/calendar-dialog.comp
 import { MatDialog } from '@angular/material/dialog';
 import { NotesDrawerComponent } from '../notes-drawer/notes-drawer.component';
 import { Router } from '@angular/router';
-// import { DoctorNotesDrawerComponent } from '../doctor-notes-drawer/doctor-notes-drawer.component';
+import { DoctorNotesDrawerComponent } from '../doctor-notes-drawer/doctor-notes-drawer.component';
 import { UserNote } from 'apps/web-app/src/app/services/api/user-notes.service';
 import { UserNotesService } from 'apps/web-app/src/app/services/api/user-notes.service';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
+import { th } from 'date-fns/locale';
 
 @Component({
   selector: 'app-work-list',
   standalone: true,
-  imports: [TranslateModule, SharedUiModule, NotesDrawerComponent, MatTooltipModule],
-  templateUrl: './work-list.component.html',
-  styleUrl: './work-list.component.css'
+  imports: [
+    TranslateModule,
+    SharedUiModule,
+    NotesDrawerComponent,
+    DoctorNotesDrawerComponent,
+    MatTooltipModule
+  ],
+  templateUrl: './work-list.component.html'
 })
 export class WorkListComponent implements OnInit {
   workList: WorkListItem[] = [];
   worklistDisplayDate: Date = new Date();
 
+  // Loading states for navigation
+  isLoadingYesterday = false;
+  isLoadingTomorrow = false;
+
   userNotes: UserNote[] = [];
-  selectedUserId: string = '';
-  navConfig = {
-    yesterday: [
-      null,
-      { label: 'TODAYS_LIST', icon: 'chevron_right', select: 'today', delta: 0 }
-    ],
-    today: [
-      { label: 'YESTERDAYS_LIST', icon: 'chevron_left', select: 'yesterday', delta: -1 },
-      { label: 'TOMORROWS_LIST', icon: 'chevron_right', select: 'tomorrow', delta: 1 }
-    ],
-    tomorrow: [
-      { label: 'TODAYS_LIST', icon: 'chevron_left', select: 'today', delta: 0 },
-      null
-    ]
-  };
-  
-  selectDay = 'today';
-  
-  navigate(btn) {
-    if (!btn) return;
-    this.loadWorkList(btn.delta);
-    this.selectDay = btn.select;
-  }
+  selectedUserId = '';
 
   // Patient notes drawer state
   selectedPatient: WorkListItem | null = null;
@@ -63,7 +51,7 @@ export class WorkListComponent implements OnInit {
     private router: Router,
     private userNotesService: UserNotesService,
     private homeService: HomeService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.loadWorkList();
@@ -96,14 +84,25 @@ export class WorkListComponent implements OnInit {
   }
 
   loadWorkList(delta: number = 0) {
-    debugger;
+    // Prevent multiple simultaneous requests
+    if ((delta === -1 && this.isLoadingYesterday) || (delta === 1 && this.isLoadingTomorrow)) {
+      return;
+    }
+
+    // Set loading states based on navigation direction
+    if (delta === -1) {
+      this.isLoadingYesterday = true;
+    } else if (delta === 1) {
+      this.isLoadingTomorrow = true;
+    }
+
     if (delta !== 0) {
       const d = new Date(this.worklistDisplayDate);
       d.setDate(d.getDate() + delta);
       this.worklistDisplayDate = d;
     }
 
-    const iso = this.startOfDay(this.worklistDisplayDate).toISOString();
+    const iso = this.startOfDay(this.worklistDisplayDate).toLocaleString('sv-SE').replace(' ', 'T') + '.000Z';
 
     this.patientService.getWorkList(iso).subscribe({
       next: (res) => {
@@ -113,7 +112,14 @@ export class WorkListComponent implements OnInit {
           showNotes: false
         }));
       },
-      error: (err) => console.error('Failed to load work list', err)
+      error: (err) => {
+        console.error('Failed to load work list', err);
+      },
+      complete: () => {
+        // Clear loading states when request completes
+        this.isLoadingYesterday = false;
+        this.isLoadingTomorrow = false;
+      }
     });
   }
 
