@@ -12,7 +12,7 @@
 
   <!-- Patient Data -->
   <div *ngIf="!isLoading && !error && patient" class="w-full">
-    <div class="rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] bg-[var(--color-content_73)] max-w-screen-xl mx-[var(--mx_auto)]">
+    <div class="rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] bg-[var(--color-content_73)] max-w-[var(--w_1280)] mx-[var(--mx_auto)]">
       <div class="px-[var(--px_16)] sm:px-[var(--px_24)] py-[var(--py_16)] sm:py-[var(--py_20)] flex flex-row justify-between items-start xl:items-center bg-[var(--color-content_40)] rounded-t-[var(--rounded_12)] gap-[var(--gap_16)]">
         <div class="text-[20px] leading-[27px]">{{ 'PATIENT_BASIC_INFORMATION' | translate }}</div>
         <div class="flex items-center cursor-pointer self-end xl:self-auto leading-[21px]" (click)="viewPatientReview()">
@@ -34,15 +34,15 @@
         <div class="flex flex-row items-center justify-between sm:items-start w-full md:w-auto">
           <div class="flex flex-col gap-[var(--gap_8)]">
             <div class="flex flex-row items-center gap-[var(--gap_8)] leading-[21px]">
-              <div class="text-[var(--color-content_76)] w-20 sm:w-24 text-[14px] sm:text-[16px]">{{ 'EDITED' | translate }}</div>
+              <div class="text-[var(--color-content_76)] w-[var(--w_80)] sm:w-[var(--w_96)] text-[14px] sm:text-[16px]">{{ 'EDITED' | translate }}</div>
               <div class="text-[var(--color-content_2)] text-[14px] sm:text-[16px]">11.03.2022 09:34</div>
             </div>
             <div class="flex flex-row items-center gap-[var(--gap_8)] leading-[21px]">
-              <div class="text-[var(--color-content_76)] w-20 sm:w-24 text-[14px] sm:text-[16px]">{{ 'VRK_UPDATE' | translate }}</div>
+              <div class="text-[var(--color-content_76)] w-[var(--w_80)] sm:w-[var(--w_96)] text-[14px] sm:text-[16px]">{{ 'VRK_UPDATE' | translate }}</div>
               <div class="text-[var(--color-content_2)] text-[14px] sm:text-[16px]">03.17.2020 14:42</div>
             </div>
             <div class="flex flex-row items-center gap-[var(--gap_8)] leading-[21px]">
-              <div class="text-[var(--color-content_76)] w-20 sm:w-24 text-[14px] sm:text-[16px]">{{ 'CHECKED' | translate }}</div>
+              <div class="text-[var(--color-content_76)] w-[var(--w_80)] sm:w-[var(--w_96)] text-[14px] sm:text-[16px]">{{ 'CHECKED' | translate }}</div>
               <div class="text-[var(--color-content_2)] text-[14px] sm:text-[16px]">09.15.2018 17:04</div>
             </div>
           </div>
@@ -53,17 +53,17 @@
       </div>
       <div class="flex flex-col xl:flex-row !rounded-b-[var(--rounded_12)] h-[600px]">
         <!-- Left vertical menu -->
-        <div class="w-full xl:w-72 bg-[var(--color-content_58)] py-[var(--py_16)] sm:py-[var(--py_24)] flex flex-row xl:flex-col rounded-b-[var(--rounded_12)] overflow-x-auto flex-nowrap gap-[var(--gap_8)] xl:gap-[var(--gap_0)]">
+        <div class="w-full xl:w-[var(--w_288)] bg-[var(--color-content_58)] py-[var(--py_16)] sm:py-[var(--py_24)] flex flex-row xl:flex-col rounded-b-[var(--rounded_12)] overflow-x-auto flex-nowrap gap-[var(--gap_8)] xl:gap-[var(--gap_0)]">
           <ng-container *ngFor="let item of menuItems; let i = index">
             <div
-              class="flex flex-row items-center gap-[var(--gap_15)] mx-[var(--mx_4)] xl:mx-[var(--mx_0)] xl:py-[var(--py_8)] h-[var(--h_37)] rounded-[var(--rounded_12)] shadow-sm bg-[var(--color-content_73)] min-w-max text-[16px] font-[var(--font_medium)] transition-colors focus:outline-none cursor-pointer select-none border border-[var(--color-content_16)] xl:border-0 xl:bg-transparent xl:shadow-none xl:rounded-l-[var(--rounded_12)]"
+              class="flex flex-row items-center gap-[var(--gap_15)] mx-[var(--mx_4)] xl:mx-[var(--mx_0)] xl:py-[var(--py_8)] h-[var(--h_37)] rounded-[var(--rounded_12)] shadow-sm bg-[var(--color-content_73)] text-[16px] font-[var(--font_medium)] transition-colors focus:outline-none cursor-pointer select-none border border-[var(--color-content_16)] xl:border-0 xl:bg-transparent xl:shadow-none xl:rounded-l-[var(--rounded_12)]"
               [ngClass]="{
                 'text-[var(--color-content_76)]': selectedMenuIndex === i,
                 'text-[var(--color-content_96)] hover:bg-[var(--color-content_93)]': selectedMenuIndex !== i
               }"
               (click)="selectMenu(i)">
-              <div *ngIf="selectedMenuIndex == i" class="w-2 h-[var(--h_37)] bg-[var(--color-content_47)] rounded-r-[var(--rounded_6)] xl:block hidden"></div>
-              <div *ngIf="selectedMenuIndex != i" class="w-2 xl:block hidden"></div>
+              <div *ngIf="selectedMenuIndex == i" class="w-[var(--w_8)] h-[var(--h_37)] bg-[var(--color-content_47)] rounded-r-[var(--rounded_6)] xl:block hidden"></div>
+              <div *ngIf="selectedMenuIndex != i" class="w-[var(--w_8)] xl:block hidden"></div>
               <p class="leading-[21px] font-[16px]">{{item | translate}}</p>
             </div>
           </ng-container>

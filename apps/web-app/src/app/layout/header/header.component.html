@@ -2,17 +2,17 @@
 
   <div class="flex items-center gap-[var(--gap_8)]">
     <a [routerLink]="['/home']" class="cursor-pointer" (click)="logoClick()">
-      <img src="/assets/logos/logo-web-dark.png" alt="ApolloMed Logo" class="hidden lg:block h-[var(--h_40)] w-44" />
-      <img src="/assets/logos/logo-web-dark-sm.png" alt="ApolloMed Logo" class="block lg:hidden h-[var(--h_40)] w-10 rounded-[var(--rounded_full)]" />
+      <img src="/assets/logos/logo-web-dark.png" alt="ApolloMed Logo" class="hidden lg:block h-[var(--h_40)] w-[var(--w_176)]" />
+      <img src="/assets/logos/logo-web-dark-sm.png" alt="ApolloMed Logo" class="block lg:hidden h-[var(--h_40)] w-[var(--w_40)] rounded-[var(--rounded_full)]" />
     </a>
   </div>
 
-  <div class="flex justify-center lg:w-[480px] md:w-[320px] sm:w-[240px] w-[160px]">
+  <div class="flex justify-center lg:w-[var(--w_480)] md:w-[var(--w_320)] sm:w-[var(--w_240)] w-[var(--w_160)]">
     <!-- <div class="bg-[var(--color-content_93)] border border-[var(--color-content_39)] rounded-[var(--rounded_full)] flex items-center px-4 py-1 w-full max-w-md shadow-sm relative">
       <input type="text" placeholder="Hae avainsanoja..."
         class="w-full outline-none bg-transparent text-sm text-[var(--color-content_97)] pr-8 !placeholder-truncate" />
-      <button class="p-0 h-6 w-6 absolute right-1">
-        <mat-icon class="text-gray-500 w-6 h-6 !m-0">search</mat-icon>
+      <button class="p-0 h-6 w-[var(--w_24)] absolute right-1">
+        <mat-icon class="text-gray-500 w-[var(--w_24)] h-6 !m-0">search</mat-icon>
       </button>
     </div> -->
     <app-input class="w-full" suffixIcon="search" placeholder="{{ 'SEARCH_KEYWORDS' | translate }}..."></app-input>
@@ -20,16 +20,16 @@
 
   <div class="flex flex-row items-center sm:gap-[var(--gap_12)] gap-[var(--gap_4)]">
     <!-- 🔥 Language Dropdown Button with Flag -->
-    <button mat-icon-button [matMenuTriggerFor]="languageMenu" class="w-6 h-[var(--h_24)] bg-[var(--color-content_93)] hover:bg-[var(--color-content_16)] rounded-[var(--rounded_full)]">
-      <img [src]="currentFlag" alt="Lang" class="h-[var(--h_24)] w-6 rounded-[var(--rounded_full)]" />
+    <button mat-icon-button [matMenuTriggerFor]="languageMenu" class="w-[var(--w_24)] h-[var(--h_24)] bg-[var(--color-content_93)] hover:bg-[var(--color-content_16)] rounded-[var(--rounded_full)]">
+      <img [src]="currentFlag" alt="Lang" class="h-[var(--h_24)] w-[var(--w_24)] rounded-[var(--rounded_full)]" />
     </button>
 
-    <mat-menu #languageMenu="matMenu" class="min-w-[180px] py-[var(--py_8)] px-[var(--px_4)] rounded-[var(--rounded_12)] shadow-lg">
+    <mat-menu #languageMenu="matMenu" class="min-w-[var(--w_180)] py-[var(--py_8)] px-[var(--px_4)] rounded-[var(--rounded_12)] shadow-lg">
       <button mat-menu-item *ngFor="let lang of languages" (click)="switchLanguage(lang.code)"
         class="group flex items-center justify-between w-full rounded-rounded-[var(--rounded_10)] px-[var(--px_12)] py-[var(--py_8)] transition duration-150 ease-in-out hover:bg-[var(--color-content_93)] focus:outline-none">
 
         <div class="flex items-center gap-[var(--gap_12)]">
-          <img [src]="lang.flag" alt="{{ lang.label }}" class="h-[var(--h_20)] w-5 rounded-[var(--rounded_full)] shadow-sm" />
+          <img [src]="lang.flag" alt="{{ lang.label }}" class="h-[var(--h_20)] w-[var(--w_20)] rounded-[var(--rounded_full)] shadow-sm" />
           <span class="text-sm font-[var(--font_medium)] text-[var(--color-content_98)] group-hover:text-blue-600">{{ lang.label }}</span>
         </div>
 

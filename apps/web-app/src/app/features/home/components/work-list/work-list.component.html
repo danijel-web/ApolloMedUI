@@ -3,7 +3,7 @@
     <span class="font-[var(--font_semi)] text-[20px] leading-[27px] text-[var(--color-content_76)]">{{ 'WORK_LIST' | translate }}</span>
     <div class="flex items-center pl-[var(--pl_6)] pr-[var(--pr_8)] pb-[var(--pb_4)] pt-[var(--pt_3)] rounded-[var(--rounded_8)] gap-[var(--gap_6)] note-button bg-[var(--color-content_50)]"
       (click)="openCalendar()">
-      <mat-icon class="!text-[var(--color-content_6)] !text-[15px] !w-[15px] !h-[var(--h_15)]">calendar_today</mat-icon>
+      <mat-icon class="!text-[var(--color-content_6)] !text-[15px] !w-[var(--w_15)] !h-[var(--h_15)]">calendar_today</mat-icon>
       <div class="text-[15px] font-[var(--font_semi)] text-[var(--color-content_6)] leading-[20px]">{{ 'CALENDAR' | translate }}</div>
     </div>
   </div>
@@ -14,9 +14,9 @@
         *ngIf="btn"
         class="flex items-center gap-[var(--gap_6)] text-[16px] cursor-pointer leading-[21px] text-[var(--color-content_76)]"
         (click)="navigate(btn)">
-        <mat-icon class="!w-5 !h-[var(--h_20)] mb-[var(--mb_2)]" *ngIf="btn.icon === 'chevron_left'">chevron_left</mat-icon>
+        <mat-icon class="!w-[var(--w_20)] !h-[var(--h_20)] mb-[var(--mb_2)]" *ngIf="btn.icon === 'chevron_left'">chevron_left</mat-icon>
         {{ btn.label | translate }}
-        <mat-icon class="!w-5 !h-[var(--h_20)] mb-[var(--mb_2)]" *ngIf="btn.icon === 'chevron_right'">chevron_right</mat-icon>
+        <mat-icon class="!w-[var(--w_20)] !h-[var(--h_20)] mb-[var(--mb_2)]" *ngIf="btn.icon === 'chevron_right'">chevron_right</mat-icon>
       </div>
       <div *ngIf="!btn" class="flex items-center gap-[var(--gap_6)] text-[16px] leading-[21px] text-[var(--color-content_76)]"></div>
     </ng-container>
@@ -30,7 +30,7 @@
           [ngClass]="{'border-b-0': item.showNotes}">
           <div class="flex items-center worklist-row-main">
             <span  class="mt-[var(--mt_6)]" (click)="openNotes(item)" matTooltip="Add Note">
-              <mat-icon class="!w-[22px] !h-[var(--h_22)] !text-[22px]">note_add_none</mat-icon>
+              <mat-icon class="!w-[var(--w_22)] !h-[var(--h_22)] !text-[22px]">note_add_none</mat-icon>
             </span>
             <span class="ml-[var(--ml_12)] text-[17px] leading-[22px] text-[var(--color-content_76)] truncate whitespace-nowrap overflow-hidden">
               {{ item.time }} - {{ item.fullName }} - {{ item.identifier }} <span class="mx-[var(--mx_8)]">|</span> {{ item.type }}
@@ -54,7 +54,7 @@
             </button>
             <div class="ml-[var(--ml_20)] icon-hover-hide" (click)="item.notes?.length > 0 && (item.showNotes = !item.showNotes)"
               [style.visibility]="item.notes?.length > 0 ? 'visible' : 'hidden'">
-              <mat-icon class="text-sm text-[var(--color-content_95)] mt-[var(--mt_4)] !w-5 !h-[var(--h_20)] !text-5">
+              <mat-icon class="text-sm text-[var(--color-content_95)] mt-[var(--mt_4)] !w-[var(--w_20)] !h-[var(--h_20)] !text-5">
                 {{ item.showNotes ? 'expand_less' : 'expand_more' }}
               </mat-icon>
             </div>
@@ -77,7 +77,7 @@
             </button>
             <div class="ml-[var(--ml_20)]" (click)="item.notes?.length > 0 && (item.showNotes = !item.showNotes)"
               [style.visibility]="item.notes?.length > 0 ? 'visible' : 'hidden'">
-              <mat-icon class="text-sm text-[var(--color-content_95)] mt-[var(--mt_4)] !w-5 !h-[var(--h_20)] !text-5">
+              <mat-icon class="text-sm text-[var(--color-content_95)] mt-[var(--mt_4)] !w-[var(--w_20)] !h-[var(--h_20)] !text-5">
                 {{ item.showNotes ? 'expand_less' : 'expand_more' }}
               </mat-icon>
             </div>
@@ -88,7 +88,7 @@
         <div *ngIf="item.showNotes && item.notes?.length" class="mx-[var(--mx_32)]">
           <div *ngFor="let note of item.notes" class="relative">
             <div class="flex flex-col items-start">
-              <div class="w-0 h-0 border-l-8 border-l-transparent border-r-8 border-r-transparent border-b-8 border-b-[var(--color-content_35)] [var(--ml_16)] mb-[var(--mb_-2)]"></div>
+              <div class="w-[var(--w_8)] h-[var(--h_0)] border-l-8 border-l-transparent border-r-8 border-r-transparent border-b-8 border-b-[var(--color-content_35)] [var(--ml_16)] mb-[var(--mb_-2)]"></div>
               <div class="bg-[var(--color-content_35)] rounded-[var(--rounded_12)] p-[var(--p_16)] text-[17px] leading-[22px] text-[var(--color-content_7)] w-full">
                 {{ note.comment }}
               </div>
@@ -101,7 +101,7 @@
     <ng-template #emptyWorkList>
       <div>
         <div class="flex justify-center">
-          <mat-icon class="!text-[var(--color-content_4)] !text-[86px] !w-[86px] !h-[var(--h_86)]">content_paste_off</mat-icon>
+          <mat-icon class="!text-[var(--color-content_4)] !text-[86px] !w-[var(--w_86)] !h-[var(--h_86)]">content_paste_off</mat-icon>
         </div>
         <p class="text-[var(--color-content_4)] text-[20px] font-[var(--font_semi)] text-center">No tasks at the moment</p> 
       </div>
@@ -126,11 +126,11 @@
     <h3 class="text-[20px] text-[var(--color-content_76)] leading-[27px]">{{ 'NOTES' | translate }}</h3>
 
     <div class="flex items-center">
-      <div matTooltip="Download all" class="rounded-[var(--rounded_8)] bg-[var(--color-content_51)] w-[27px] h-[var(--h_27)] mr-[var(--mr_6)] flex items-center justify-center">
-        <mat-icon class="!text-[15px] !w-[15px] !h-[var(--h_15)]">download</mat-icon>
+      <div matTooltip="Download all" class="rounded-[var(--rounded_8)] bg-[var(--color-content_51)] w-[var(--w_27)] h-[var(--h_27)] mr-[var(--mr_6)] flex items-center justify-center">
+        <mat-icon class="!text-[15px] !w-[var(--w_15)] !h-[var(--h_15)]">download</mat-icon>
       </div>
-      <div matTooltip="Delete all" class="rounded-[var(--rounded_8)] bg-[var(--color-content_51)]  w-[27px] h-[var(--h_27)] flex items-center justify-center">
-        <mat-icon class="!text-[15px] !w-[15px] !h-[var(--h_15)]">delete</mat-icon>
+      <div matTooltip="Delete all" class="rounded-[var(--rounded_8)] bg-[var(--color-content_51)]  w-[var(--w_27)] h-[var(--h_27)] flex items-center justify-center">
+        <mat-icon class="!text-[15px] !w-[var(--w_15)] !h-[var(--h_15)]">delete</mat-icon>
       </div>
     </div>
   </div>
@@ -139,14 +139,14 @@
   <div class="flex items-center gap-[var(--gap_12)] flex-wrap mx-[var(--mx_24)]">
 
     <!-- Add Note Button -->
-    <button class="flex justify-center items-center w-16 h-[var(--h_64)] rounded-[var(--rounded_12)] bg-[var(--color-content_51)] hover:bg-[var(--color-content_82)] cursor-pointer"
+    <button class="flex justify-center items-center w-[var(--w_64)] h-[var(--h_64)] rounded-[var(--rounded_12)] bg-[var(--color-content_51)] hover:bg-[var(--color-content_82)] cursor-pointer"
       (click)="openDoctorNotesDrawer()">
       <mat-icon class="text-[var(--color-content_1)] !mr-[var(--mr_0)]">add</mat-icon>
     </button>
 
     <ng-container *ngIf="userNotes.length > 0; else noNotes">
       <div *ngFor="let item of userNotes" class="flex items-center gap-[var(--gap_12)]">
-        <div class="flex justify-center items-center w-16 h-[var(--h_64)] rounded-[var(--rounded_12)] border border-[var(--color-content_82)] bg-[var(--color-content_73)]">
+        <div class="flex justify-center items-center w-[var(--w_64)] h-[var(--h_64)] rounded-[var(--rounded_12)] border border-[var(--color-content_82)] bg-[var(--color-content_73)]">
           <span class="text-xs text-[var(--color-content_97)] truncate cursor-pointer" [matTooltip]="item.note" (click)="editDoctorNote(item)">{{ item.note }}</span>
         </div>
       </div>

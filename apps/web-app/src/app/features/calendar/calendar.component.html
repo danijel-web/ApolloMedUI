@@ -36,8 +36,8 @@
             screenWidth < 870
               ? 'w-full'
               : (screenWidth < 1170 && screenWidth > 870
-                  ? 'w-[265px]'
-                  : 'w-[360px]'
+                  ? 'w-[var(--w_265)]'
+                  : 'w-[var(--w_360)]'
                 )
           "
           [options]="userOptions" 
@@ -77,19 +77,19 @@
         <div class=" w-full bg-[var(--color-content_73)] rounded-[var(--rounded_12)] flex flex-row">
           
           <!-- Time labels -->
-          <div class="flex flex-col items-start min-w-16 lg:min-w-28 pt-[var(--pt_53)] flex flex-col gap-[var(--gap_4)]">
+          <div class="flex flex-col items-start min-w-[var(--w_64)] lg:min-w-[var(--w_112)] pt-[var(--pt_53)] flex flex-col gap-[var(--gap_4)]">
             <div class="h-[var(--h_11)] flex w-full relative">
               <div class="text-[var(--color-content_1)] text-[18px]"> </div>
-              <div class="absolute top-[14px] right-0 w-[10px] h-[var(--h_11)] bg-[var(--color-content_4)]"></div>
+              <div class="absolute top-[14px] right-0 w-[var(--w_10)] h-[var(--h_11)] bg-[var(--color-content_4)]"></div>
             </div>
             <div *ngFor="let time of times" class="h-[var(--h_221)] flex w-full relative">
               <div class="text-[var(--color-content_1)] text-[18px]">{{ time }}</div>
-              <div class="absolute top-[14px] right-0 w-[10px] h-[var(--h_221)] bg-[var(--color-content_4)]"></div>
+              <div class="absolute top-[14px] right-0 w-[var(--w_10)] h-[var(--h_221)] bg-[var(--color-content_4)]"></div>
             </div>
           </div>
           <div *ngIf="timeLineShow" class="absolute z-100 flex items-center" [ngClass]="screenWidth < 768 ? 'left-[63px]' : screenWidth < 1024 ? 'left-[83px]' : 'left-[131px]'"
             [style.top]="clickHistory + 'px'">
-            <div class="w-8 h-[var(--h_32)] rounded-[var(--rounded_32)] bg-[var(--color-content_9)]"></div>
+            <div class="w-[var(--w_32)] h-[var(--h_32)] rounded-[var(--rounded_32)] bg-[var(--color-content_9)]"></div>
             <div class="h-[var(--h_2)] bg-[var(--color-content_47)] z-100" 
             [ngClass]="screenWidth < 768 ? 'w-[calc(100vw-157px)]' : 
             screenWidth < 1024 ? 'w-[calc(100vw-197px)]' : 
@@ -102,18 +102,18 @@
             <div style="width:1300px">
               <div class="grid grid-cols-6 gap-[var(--gap_44)]">
                 <div *ngFor="let day of weekDays"
-                     class="text-center text-[var(--color-content_76)] font-[var(--font_semi)] text-[18px] flex items-center justify-center bg-[var(--color-content_73)] w-[180px]">
+                     class="text-center text-[var(--color-content_76)] font-[var(--font_semi)] text-[18px] flex items-center justify-center bg-[var(--color-content_73)] w-[var(--w_180)]">
                   {{ day | translate }}
                 </div>
               </div>
-              <div class="relative grid grid-cols-6 gap-[var(--gap_44)]" style="min-height: 3000px;">
+              <div class="relative grid grid-cols-6 gap-[var(--gap_44)] min-h-[var(--h_3000)]">
                 
                 <ng-container *ngFor="let event of workHistoryByWeek">
                   <ng-container *ngFor="let data of event.workData">
                     <div class="absolute"
                          [style.left]="getLeftFromDay(event.year, event.month, event.day) + 'px'"
                          [style.top]="getTopFromStartTime(data.startTime) + 'px'">
-                      <div class="bg-[var(--color-content_35)] rounded-[var(--rounded_8)] border px-[var(--px_10)] py-[var(--py_8)] w-[180px] relative cursor-pointer"
+                      <div class="bg-[var(--color-content_35)] rounded-[var(--rounded_8)] border px-[var(--px_10)] py-[var(--py_8)] w-[var(--w_180)] relative cursor-pointer"
                         [ngClass]="{'border-[var(--color-content_47)] z-200': selectedEvent === data, 'border-[var(--color-content_4)]': selectedEvent !== data}"
                         (click)="selectedEvent = data; timeLineShow = true"
                         [style.height]="getTopFromEndTime(event.year, event.month, event.day, data.startTime, data.endTime) + 'px'"

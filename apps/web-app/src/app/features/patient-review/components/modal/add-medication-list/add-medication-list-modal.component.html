@@ -1,5 +1,5 @@
 <div class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">
-    <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] relative flex flex-col w-[330px] sm:w-[500px] md:w-[700px] xl:w-[1210px] max-w-full max-h-[var(--h_90vh)] h-[var(--h_700)] xl:h-[var(--h_894)] p-[var(--p_0)]">
+    <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] relative flex flex-col w-[var(--w_330)] sm:w-[var(--w_500)] md:w-[var(--w_700)] xl:w-[var(--w_1210)] max-w-full max-h-[var(--h_90vh)] h-[var(--h_700)] xl:h-[var(--h_894)] p-[var(--p_0)]">
       <div class="flex-shrink-0 px-[var(--px_24)] pt-[var(--pt_24)] pb-[var(--pb_16)] rounded-t-[var(--rounded_12)] bg-[var(--color-content_73)] z-10 sticky top-0">
         <button (click)="closeAddMedicineModal()" class="absolute top-2 right-2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)]">
           <mat-icon>close</mat-icon>
@@ -137,31 +137,31 @@
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:flex xl:flex-row items-end mt-[var(--mt_24)] gap-[var(--gap_24)]">
-            <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-0">
+            <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-[var(--w_0)]">
               <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'BY_DIAGNOSIS' | translate }}</label>
               <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</label>
               <app-input [(value)]="routeOfAdministration" class="w-full h-[var(--h_42)]"></app-input>
               <div [ngClass]="routeOfAdministrationError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
-            <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-0">
+            <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-[var(--w_0)]">
               <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">&nbsp;</label>
               <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'DIAGNOSIS' | translate }}</label>
               <app-input [(value)]="diagnosis" class="w-full h-[var(--h_42)]"></app-input>
               <div [ngClass]="diagnosisError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
-            <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-0">
+            <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-[var(--w_0)]">
               <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'IF_NEEDED' | translate }}</label>
               <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'ADD_ADDITIONAL_INFORMATION' | translate }}</label>
               <app-input [(value)]="addAdditionalInformation" class="w-full h-[var(--h_42)]"></app-input>
               <div [ngClass]="addAdditionalInformationError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
-            <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-0">
+            <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-[var(--w_0)]">
               <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">&nbsp;</label>
               <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'SELECT_TIME_RANGE_IF_NEEDED' | translate }}</label>
               <app-date-picker placeholder="" [(value)]="selectTimeRange" class="w-full h-[var(--h_42)]"></app-date-picker>
               <div [ngClass]="selectTimeRangeError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ selectTimeRangeErrorMessage | translate }}</div>
             </div>
-            <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-0">
+            <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-[var(--w_0)]">
               <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'SELECT_TIME' | translate }}</label>
               <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'SELECT_START_DATE' | translate }}</label>
               <app-date-picker placeholder="" [(value)]="selectStartDate" class="w-full h-[var(--h_42)]"></app-date-picker>
@@ -199,7 +199,7 @@
                 <!-- Color -->
                 <td class="p-[var(--p_8)] border-[1px] border-[var(--color-content_39)] text-[var(--color-content_5)]">
                   <div class="flex items-center justify-center">
-                    <span class="inline-block w-4 h-[var(--h_16)] rounded-[var(--rounded_full)]" [style.background]="row.color"></span>
+                    <span class="inline-block w-[var(--w_16)] h-[var(--h_16)] rounded-[var(--rounded_full)]" [style.background]="row.color"></span>
                   </div>
                 </td>
                 <!-- Laake -->
@@ -213,7 +213,7 @@
                 <!-- Annosraja -->
                 <td class="py-[var(--py_8)] px-[var(--px_16)] border-[1px] border-[var(--color-content_39)] text-[18px] text-[var(--color-content_5)] w-full"><app-progress-bar [progress]="row.annosraja"></app-progress-bar></td>
                 <!-- Status -->
-                <td class="py-[var(--py_8)] px-[var(--px_16)] border-[1px] border-[var(--color-content_39)] text-[18px] text-[var(--color-content_5)]"><div class="w-[150px]">{{ row.status }}</div></td>
+                <td class="py-[var(--py_8)] px-[var(--px_16)] border-[1px] border-[var(--color-content_39)] text-[18px] text-[var(--color-content_5)]"><div class="w-[var(--w_150)]">{{ row.status }}</div></td>
                 <!-- Toimenpode -->
                 <td class="py-[var(--py_8)] px-[var(--px_16)] border-[1px] border-[var(--color-content_39)] text-[18px] text-[var(--color-content_5)]">
                   <div class="flex flex-row items-center justify-between">
@@ -241,7 +241,7 @@
             <div *ngFor="let row of medicineTableData; let i = index" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)]">
               <div class="flex items-center gap-[var(--gap_8)] mb-[var(--mb_8)]">
                 <input type="checkbox" [(ngModel)]="row.checked" />
-                <span class="inline-block w-4 h-[var(--h_16)] rounded-[var(--rounded_full)]" [style.background]="row.color"></span>
+                <span class="inline-block w-[var(--w_16)] h-[var(--h_16)] rounded-[var(--rounded_full)]" [style.background]="row.color"></span>
                 <span class="font-[var(--font_semi)] text-[12px]">{{ row.medicine }}</span>
               </div>
               <div class="flex flex-wrap gap-[var(--gap_8)] text-[15px] text-[var(--color-content_5)] mb-[var(--mb_8)]">

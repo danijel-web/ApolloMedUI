@@ -2,7 +2,7 @@
     <div class="relative w-full h-[var(--h_42)]">
         <!-- Prefix Icon -->
         <button *ngIf="prefixIcon" type="button"
-            class="absolute h-[var(--h_20)] w-5 left-3 top-1/2 -translate-y-1/2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)] focus:outline-none"
+            class="absolute h-[var(--h_20)] w-[var(--w_20)] left-3 top-1/2 -translate-y-1/2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)] focus:outline-none"
             [ngClass]="{'cursor-pointer': hasPrefixClick}" (click)="prefixClick.emit()" tabindex="-1">
             <mat-icon class="!text-[20px]">{{ prefixIcon }}</mat-icon>
         </button>
@@ -14,7 +14,7 @@
 
         <!-- Suffix Icon -->
         <button *ngIf="suffixIcon" type="button"
-            class="absolute h-[var(--h_20)] w-5 right-3 top-1/2 -translate-y-1/2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)] focus:outline-none"
+            class="absolute h-[var(--h_20)] w-[var(--w_20)] right-3 top-1/2 -translate-y-1/2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)] focus:outline-none"
             [ngClass]="{'cursor-pointer': hasSuffixClick}" (click)="suffixClick.emit()" tabindex="-1">
             <mat-icon class="!text-[20px]">{{ suffixIcon }}</mat-icon>
         </button>

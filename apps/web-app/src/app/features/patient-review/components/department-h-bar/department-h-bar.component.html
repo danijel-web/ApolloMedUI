@@ -1,6 +1,6 @@
 <!-- Left Arrow -->
 <button (click)="scrollBy(-200, 100)"
-  class="absolute left-[-22px] top-1/2 -translate-y-1/2 z-10 bg-[var(--color-content_73)] shadow-md rounded-[var(--rounded_full)] border-[var(--color-content_10)] border-[1px] w-12 h-[var(--h_48)] cursor-pointer flex items-center justify-center hover:bg-[var(--color-content_93)] transition">
+  class="absolute left-[-22px] top-1/2 -translate-y-1/2 z-10 bg-[var(--color-content_73)] shadow-md rounded-[var(--rounded_full)] border-[var(--color-content_10)] border-[1px] w-[var(--w_48)] h-[var(--h_48)] cursor-pointer flex items-center justify-center hover:bg-[var(--color-content_93)] transition">
   <mat-icon class="!text-[24px] !p-[var(--p_0)] !m-[var(--m_0)]">chevron_left</mat-icon>
 </button>
 
@@ -8,9 +8,9 @@
   <!-- Scrollable container -->
   <div #scrollContainer class="flex overflow-x-auto gap-[var(--gap_8)] px-[var(--px_8)] pt-[var(--pt_40)] scrollbar-hide ">
     <ng-container *ngFor="let s of specialties">
-      <div class="flex flex-col items-center w-24 min-w-[8rem] select-none">
+      <div class="flex flex-col items-center w-[var(--w_96)] min-w-[var(--w_128)] select-none">
         <div
-          class="w-16 h-[var(--h_64)] flex items-center justify-center rounded-[var(--rounded_12)] bg-gradient-to-b from-[var(--color-content_73)] to-[var(--color-content_35)] cursor-pointer"
+          class="w-[var(--w_64)] h-[var(--h_64)] flex items-center justify-center rounded-[var(--rounded_12)] bg-gradient-to-b from-[var(--color-content_73)] to-[var(--color-content_35)] cursor-pointer"
           (click)="onSpecialtyClick(s.code)"
           [ngClass]="{'ring-2 ring-blue-500 bg-blue-50': s.code === selectedCode}">
           <span class="text-[24px] font-[var(--font_semi)]" [ngClass]="s.color">{{ s.code }}</span>
@@ -24,6 +24,6 @@
 </div>
 <!-- Right Arrow -->
 <button (click)="scrollBy(200, 100)"
-  class="absolute right-[-22px] top-1/2 -translate-y-1/2 z-10 bg-[var(--color-content_73)] shadow-md rounded-[var(--rounded_full)] border-[var(--color-content_10)] border-[1px] w-12 h-[var(--h_48)] cursor-pointer flex items-center justify-center hover:bg-[var(--color-content_93)] transition">
+  class="absolute right-[-22px] top-1/2 -translate-y-1/2 z-10 bg-[var(--color-content_73)] shadow-md rounded-[var(--rounded_full)] border-[var(--color-content_10)] border-[1px] w-[var(--w_48)] h-[var(--h_48)] cursor-pointer flex items-center justify-center hover:bg-[var(--color-content_93)] transition">
   <mat-icon class="!text-[24px] !p-[var(--p_0)] !m-[var(--m_0)]">chevron_right</mat-icon>
 </button>

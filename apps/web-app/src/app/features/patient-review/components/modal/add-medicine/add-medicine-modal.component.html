@@ -1,5 +1,5 @@
 <div class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">
-  <div class="relative w-[300px] md:w-[628px] min-h-[var(--h_200)] rounded-[var(--rounded_12)] bg-[var(--color-content_73)]">
+  <div class="relative w-[var(--w_300)] md:w-[var(--w_628)] min-h-[var(--h_200)] rounded-[var(--rounded_12)] bg-[var(--color-content_73)]">
     <div class="px-[var(--px_32)] py-[var(--py_16)] bg-[var(--color-content_35)] rounded-t-[var(--rounded_12)] border border-[var(--color-content_39)]">
       <div class="text-[var(--color-content_22)] text-[24px] font-[var(--font_semi)]">{{ 'PRESCRIBE_NEW_MEDICATION' | translate }}</div>
       <div class="text-[var(--color-content_22)] text-[18px] mt-[var(--mt_4)]">{{ 'FILL_IN_THE_FORM_BELOW_TO_PRESCRIBE_A_NEW_MEDICATION' | translate }}.</div>
@@ -9,7 +9,7 @@
         <span class="text-[14px] text-[var(--color-content_11)] font-[var(--font_semi)]">{{ patient?.fullName }}, {{ patient?.city }}</span>
         <div class="flex flex-row items-center gap-[var(--gap_8)]">
           <span class="text-[14px] text-[var(--color-content_11)] font-[var(--font_semi)]">{{ patient?.updatedAt }}</span>
-          <mat-icon class="!text-[14px] !text-[var(--color-content_11)] !cursor-pointer !w-[14px] !h-[var(--h_14)]">edit</mat-icon>
+          <mat-icon class="!text-[14px] !text-[var(--color-content_11)] !cursor-pointer !w-[var(--w_14)] !h-[var(--h_14)]">edit</mat-icon>
         </div>
       </div>
       <div class="mt-[var(--mt_24)] flex flex-col gap-[var(--gap_16)] border-b-[1px] border-[var(--color-content_39)] pb-[var(--pb_16)]">

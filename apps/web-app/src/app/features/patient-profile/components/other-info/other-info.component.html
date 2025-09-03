@@ -19,7 +19,7 @@
 
   <div class="mt-[var(--mt_40)]">
     <p class="text-[16px] leading-[21px] text-[var(--color-content_76)] font-[var(--font_semi)] mb-[var(--mb_12)]">{{ 'NOTES' | translate }}</p>
-    <div class="max-w-[600px]">
+    <div class="max-w-[var(--w_600)]">
       <app-input [(value)]="additionalNotes" placeholder="{{ 'ENTER_ANY_ADDITIONAL_INFORMATION' | translate }}..."></app-input>
     </div>
   </div>
@@ -30,7 +30,7 @@
       <input type="checkbox" [(ngModel)]="needsSpecialArrangements" class="mr-[var(--mr_8)]">
       {{ 'THE_PATIENT_REQUIRES_SPECIAL_ARRANGEMENTS_AT_THE_APPOINTMENT' | translate }}.
     </div>
-    <div class="mt-[var(--mt_16)] max-w-[600px]">
+    <div class="mt-[var(--mt_16)] max-w-[var(--w_600)]">
       <app-input [(value)]="specialArrangementsDetails" placeholder="{{ 'WRITE_DETAILS' | translate }}..."></app-input>
     </div>
   </div>

@@ -1,5 +1,5 @@
 <form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="md:mx-[var(--mx_40)] mx-[var(--mx_20)]">
-  <div class="max-w-2xl mx-[var(--mx_auto)] px-[var(--px_32)] py-[var(--py_24)] bg-[var(--color-content_73)] [var(--rounded_16)] shadow-md my-[var(--my_24)] flex flex-col gap-[var(--gap_24)]">
+  <div class="max-w-[var(--w_672)] mx-[var(--mx_auto)] px-[var(--px_32)] py-[var(--py_24)] bg-[var(--color-content_73)] [var(--rounded_16)] shadow-md my-[var(--my_24)] flex flex-col gap-[var(--gap_24)]">
     <!-- Header -->
     <div
       class="flex justify-between items-end font-[var(--font_semi)] text-[14px] leading-[19px] text-[var(--color-content_11)] pb-[var(--pb_8)] border-b-[1px] border-[var(--color-content_39)]">
@@ -8,7 +8,7 @@
       </div>
       <div class="flex items-center gap-[var(--gap_4)]">
         <span class="font-[var(--font_semi)] text-[14px] leading-[19px] text-[var(--color-content_11)]">29/10/2024 14:49</span>
-        <mat-icon class="!text-[16px] !w-4 !h-[var(--h_16)] cursor-pointer">edit</mat-icon>
+        <mat-icon class="!text-[16px] !w-[var(--w_16)] !h-[var(--h_16)] cursor-pointer">edit</mat-icon>
       </div>
     </div>
 
@@ -114,7 +114,7 @@
         <p class="py-[var(--py_4)]">{{ (selectedAppointment && selectedAppointment !== 'Create new' ? 'CONTINUE' : 'CREATE_EVENT') | translate }}</p>
       </button>
       <button mat-raised-button type="button" (click)="closeForm()"
-        class="!bg-[var(--color-content_75)] !rounded-[var(--rounded_6)] !px-[var(--px_16)] !py-[var(--py_8)] !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_62)]">
+        class="!bg-[var(--color-content_75)] !rounded-[var(--rounded_6)] !px-[var(--px_16)] !py-[var(--py_8)] !text-[var(--color-content_9)] cursor-pointer hover:!bg-[var(--color-content_62)]">
         <p class="py-[var(--py_4)]">{{ 'CLOSE' | translate }}</p>
       </button>
     </div>

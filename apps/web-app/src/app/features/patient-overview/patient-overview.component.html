@@ -1,6 +1,6 @@
 <app-top-menu [currentPage]="'patient-overview'" class="w-full"></app-top-menu>
 
-<div class="patient-overview-container 3xl:w-[50%] 2xl:w-[60%] xl:w-[70%] lg:w-[80%] md:w-[90%] sm:w-[95%] mx-[var(--mx_auto)]">
+<div class="patient-overview-container 3xl:w-[50%] 2xl:w-[60%] xl:w-[70%] lg:w-[80%] md:w-[90%] sm:w-[v95%] mx-[var(--mx_auto)]">
   <h2 class="text-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] mt-[var(--mt_48)]">{{ 'PATIENT_VIEW' | translate }}</h2>
   <p class="text-[15px] text-[var(--color-content_76)] mt-[var(--mt_6)]">{{ 'COMPLETE_PATIENT_LIST' | translate }}</p>
 
@@ -57,7 +57,7 @@
 
           <div class="flex items-center justify-between w-full h-full border-b border-[var(--color-content_93)] py-[var(--py_12)]">
             <!-- Patient name (always visible) -->
-            <div class="flex-1 flex items-center min-w-0">
+            <div class="flex-1 flex items-center min-w-[var(--w_0)]">
               <span class="truncate">{{patient.fullName}} - {{patient.patientId}}</span>
 
               <!-- Last visit (only visible on hover) -->

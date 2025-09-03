@@ -51,10 +51,10 @@
         <thead>
           <tr>
             <th>
-              <div class="w-[80px] font-[var(--font_semi)] text-[16px] text-[var(--color-content_76)] py-[var(--py_6)] text-center bg-[var(--color-content_73)] border border-[var(--color-content_4)] rounded-tl-[var(--rounded_8)]">{{ 'DAY' | translate }}</div>
+              <div class="w-[var(--w_80)] font-[var(--font_semi)] text-[16px] text-[var(--color-content_76)] py-[var(--py_6)] text-center bg-[var(--color-content_73)] border border-[var(--color-content_4)] rounded-tl-[var(--rounded_8)]">{{ 'DAY' | translate }}</div>
             </th>
             <th *ngFor="let index of monthDays; let last = last">
-              <div class="w-[100px] py-[var(--py_6)] text-[16px] text-[var(--color-content_76)] text-center bg-[var(--color-content_73)] border-t border-b border-r border-[var(--color-content_4)]" [ngClass]="{ 'rounded-tr-[var(--rounded_8)]': last }">{{ index }}</div>
+              <div class="w-[var(--w_100)] py-[var(--py_6)] text-[16px] text-[var(--color-content_76)] text-center bg-[var(--color-content_73)] border-t border-b border-r border-[var(--color-content_4)]" [ngClass]="{ 'rounded-tr-[var(--rounded_8)]': last }">{{ index }}</div>
             </th>
           </tr>
         </thead>

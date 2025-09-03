@@ -1,17 +1,17 @@
 <div class="patient-brief-container mt-[var(--mt_128)]">
 	<!-- Loading State -->
-	<div *ngIf="isLoading" class="w-[530px] text-center">
+	<div *ngIf="isLoading" class="w-[var(--w_530)] text-center">
 		<mat-spinner diameter="30" class="mx-[var(--mx_auto)]"></mat-spinner>
 		<p class="mt-[var(--mt_8)] text-[var(--color-content_96)]">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
 	</div>
 
 	<!-- Error State -->
-	<div *ngIf="error" class="w-[530px] text-center text-red-600">
+	<div *ngIf="error" class="w-[var(--w_530)] text-center text-red-600">
 		{{ error }}
 	</div>
 
 	<!-- Patient Info Card -->
-	<div *ngIf="!isLoading && !error && patient" class="md:w-[530px] sm:w-[400px] w-[300px] bg-[var(--color-content_40)] border-[1px] border-[var(--color-content_4)] rounded-[var(--rounded_12)] shadow-sm mb-[var(--mb_16)] p-[var(--p_24)] flex flex-col">
+	<div *ngIf="!isLoading && !error && patient" class="md:w-[var(--w_530)] sm:w-[var(--w_400)] w-[var(--w_300)] bg-[var(--color-content_40)] border-[1px] border-[var(--color-content_4)] rounded-[var(--rounded_12)] shadow-sm mb-[var(--mb_16)] p-[var(--p_24)] flex flex-col">
 		<div class="flex sm:flex-row flex-col justify-between items-start">
 			<div>
 				<div class="font-[var(--font_semi)] text-[var(--color-content_76)] text-[20px]">
@@ -29,7 +29,7 @@
 	</div>
 
 	<!-- Action Card -->
-	<div *ngIf="!isLoading && !error && patient" class="md:w-[530px] sm:w-[400px] w-[300px] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_16)] shadow-sm px-[var(--px_72)] pt-[var(--pt_64)] pb-[var(--pb_48)] text-center">
+	<div *ngIf="!isLoading && !error && patient" class="md:w-[var(--w_530)] sm:w-[var(--w_400)] w-[var(--w_300)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_16)] shadow-sm px-[var(--px_72)] pt-[var(--pt_64)] pb-[var(--pb_48)] text-center">
 		<div class="text-[20px] font-[var(--font_medium)] text-[var(--color-content_76)] mb-[var(--mb_32)]">
 			{{ 'CREATE_NEW_EVENT' | translate }}
 		</div>

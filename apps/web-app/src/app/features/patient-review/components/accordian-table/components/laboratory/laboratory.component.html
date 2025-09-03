@@ -4,12 +4,12 @@
     <table class="table-fixed w-full">
       <thead>
         <tr>
-          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] w-6"></th>
-          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] leading-[21px] w-[150px]">{{ 'TEST' | translate }}</th>
-          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] leading-[21px] w-[100px]">{{ 'DATE' | translate }}</th>
-          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] leading-[21px] w-[60px]">{{ 'RESULT' | translate }}</th>
-          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] leading-[21px] w-[150px]">{{ 'REFERENCE_VALUE' | translate }}</th>
-          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] leading-[21px] w-[100px]">{{ 'UNIT' | translate }}</th>
+          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] w-[var(--w_24)]"></th>
+          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] leading-[21px] w-[var(--w_150)]">{{ 'TEST' | translate }}</th>
+          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] leading-[21px] w-[var(--w_100)]">{{ 'DATE' | translate }}</th>
+          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] leading-[21px] w-[var(--w_60)]">{{ 'RESULT' | translate }}</th>
+          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] leading-[21px] w-[var(--w_150)]">{{ 'REFERENCE_VALUE' | translate }}</th>
+          <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] leading-[21px] w-[var(--w_100)]">{{ 'UNIT' | translate }}</th>
           <th class="text-left text-[16px] font-[var(--font_semi)] text-[var(--color-content_5)] leading-[21px] flex flex-1"></th>
         </tr>
       </thead>
@@ -17,7 +17,7 @@
         <tr *ngFor="let test of row.testResults; let i = index" class="transition border-b border-[var(--color-content_39)]">
           <td class="text-[var(--color-content_5)] py-[var(--py_8)]">
             <div class="flex items-center justify-center">
-              <span class="inline-block w-4 h-[var(--h_16)] rounded-[var(--rounded_full)] bg-[var(--color-content_56)]"></span>
+              <span class="inline-block w-[var(--w_16)] h-[var(--h_16)] rounded-[var(--rounded_full)] bg-[var(--color-content_56)]"></span>
             </div>
           </td>
           <!-- Test -->
@@ -41,7 +41,7 @@
   <div class="flex flex-col gap-[var(--gap_16)] lg:hidden">
     <div *ngFor="let test of row.testResults" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow p-[var(--p_16)] flex flex-col gap-[var(--gap_8)] border border-[var(--color-content_39)]">
       <div class="flex items-center gap-[var(--gap_8)]">
-        <span class="inline-block w-4 h-[var(--h_16)] rounded-[var(--rounded_full)] bg-[var(--color-content_77)]"></span>
+        <span class="inline-block w-[var(--w_16)] h-[var(--h_16)] rounded-[var(--rounded_full)] bg-[var(--color-content_77)]"></span>
         <span class="font-[var(--font_semi)] text-[var(--color-content_5)]">{{ test.test }}</span>
       </div>
       <div class="flex flex-wrap gap-[var(--gap_8)] text-[15px] text-[var(--color-content_5)]">

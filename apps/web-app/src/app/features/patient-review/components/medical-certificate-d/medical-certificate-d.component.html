@@ -256,12 +256,12 @@
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'ANY_OTHER_RELEVANT_REMARKS' | translate }}:</label>
             <div class="flex flex-row">
                 <div>
-                    <textarea [(ngModel)]="data.anyOtherRelevantRemarks" (ngModelChange)="onFieldChange()" rows="5" [ngClass]="screenWidth >= 1300 ? 'w-[470px]' : 'w-[200px]'"
+                    <textarea [(ngModel)]="data.anyOtherRelevantRemarks" (ngModelChange)="onFieldChange()" rows="5" [ngClass]="screenWidth >= 1300 ? 'w-[var(--w_470)]' : 'w-[var(--w_200)]'"
                         class="form-shadow text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-l-[var(--rounded_12)] p-[var(--p_12)] resize-none placeholder-[var(--color-content_94)]  focus:border-[var(--color-content_94)] focus:outline-none focus:ring focus:ring-[var(--color-content_93)]"></textarea>
                     <div *ngIf="anyOtherRelevantRemarksError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
                 
-                <div class="w-[140px] h-[var(--h_125)] bg-[var(--color-content_75)] rounded-r-[var(--rounded_12)] text-[var(--color-content_9)] flex items-center justify-center">
+                <div class="w-[var(--w_140)] h-[var(--h_125)] bg-[var(--color-content_75)] rounded-r-[var(--rounded_12)] text-[var(--color-content_9)] flex items-center justify-center">
                         <div>{{ 'PHRASE' | translate }}</div>
                 </div>
             </div>

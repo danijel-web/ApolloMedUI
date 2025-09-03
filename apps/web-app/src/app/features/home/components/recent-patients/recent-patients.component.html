@@ -6,7 +6,7 @@
   <ul class="divide-y divide-[var(--color-content_46)] h-[calc(100vh-755px)] overflow-y-auto hide-scrollbar">
     <ng-container *ngIf="filteredPatientData.length > 0; else noPatient">
       <li *ngFor="let p of filteredPatientData" class="py-[var(--py_12)] flex items-center gap-[var(--gap_6)]">
-        <mat-icon class="!text-[20px] !w-[20px] !h-[var(--h_20)]">chevron_right</mat-icon> 
+        <mat-icon class="!text-[20px] !w-[var(--w_20)] !h-[var(--h_20)]">chevron_right</mat-icon> 
         <div class="text-[15px] text-[var(--color-content_76)] leading-[20px]">{{ p.name }}</div>
         <div class="text-[15px] text-[var(--color-content_76)] leading-[20px] hover-show-test">|</div>
         <div class="text-[15px] text-[var(--color-content_76)] leading-[20px] test-on-hover">{{ p.test }}</div>

@@ -1,9 +1,9 @@
 <div class="fixed inset-0 z-150 flex items-center justify-center bg-[var(--color-content_95)]/30 backdrop-blur-sm">
   <!-- Modal content -->
-  <div class="relative w-[350px] lg:w-[660px] h-[var(--h_637)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-[var(--p_48)]">
+  <div class="relative w-[var(--w_350)] lg:w-[var(--w_660)] h-[var(--h_637)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-[var(--p_48)]">
     <!-- Close button at top-right corner of modal content -->
     <button (click)="onClose()" class="absolute top-0 -right-10 bg-[var(--color-content_73)] rounded-[var(--rounded_full)] p-[var(--p_4)] hover:bg-[var(--color-content_93)] flex items-center justify-center cursor-pointer z-160" aria-label="Close modal">
-      <mat-icon class="!text-[var(--color-content_9)] !w-5 !h-[var(--h_20)] !mr-[var(--mr_2)] !mb-[var(--mb_2)]">close</mat-icon>
+      <mat-icon class="!text-[var(--color-content_9)] !w-[var(--w_20)] !h-[var(--h_20)] !mr-[var(--mr_2)] !mb-[var(--mb_2)]">close</mat-icon>
     </button>
     <label class="block text-[20px] font-[var(--font_semi)] text-[var(--color-content_5)] mb-[var(--mb_8)]">{{ 'TEST_ORDER' | translate }}</label>
     <label class="block text-[18px] font-[var(--font_semi)] text-[var(--color-content_5)] mb-[var(--mb_24)]">{{ 'SELECT_TESTS_FROM_A_LIST' | translate }}</label>

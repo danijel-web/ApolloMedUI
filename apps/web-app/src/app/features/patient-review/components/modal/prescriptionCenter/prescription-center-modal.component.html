@@ -1,9 +1,9 @@
 <div class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">
   <!-- Modal content -->
-  <div class="relative w-[350px] sm:w-[500px] md:w-[700px] xl:w-[1168px] min-h-[var(--h_200)] rounded-[var(--rounded_12)] bg-[var(--color-content_73)]">
+  <div class="relative w-[var(--w_350)] sm:w-[var(--w_500)] md:w-[var(--w_700)] xl:w-[var(--w_1168)] min-h-[var(--h_200)] rounded-[var(--rounded_12)] bg-[var(--color-content_73)]">
     <!-- Close button at top-right corner of modal content -->
     <button (click)="onClose()" class="absolute top-0 right-0 text-[var(--color-content_98)] rounded-[var(--rounded_full)] p-[var(--p_8)] hover:bg-[var(--color-content_93)] flex flex-row items-center gap-[var(--gap_8)] cursor-pointer z-160" aria-label="Close modal">
-      <p class="text-[var(--color-content_22)] text-sm"></p><mat-icon class="!text-[var(--color-content_22)] !w-5 !h-[var(--h_20)]">close</mat-icon>
+      <p class="text-[var(--color-content_22)] text-sm"></p><mat-icon class="!text-[var(--color-content_22)] !w-[var(--w_20)] !h-[var(--h_20)]">close</mat-icon>
     </button>
     <div class="px-[var(--px_32)] py-[var(--py_16)] bg-[var(--color-content_35)] rounded-t-[var(--rounded_12)] border border-[var(--color-content_39)]">
       <div class="text-[var(--color-content_22)] text-[24px] font-[var(--font_semi)]">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</div>

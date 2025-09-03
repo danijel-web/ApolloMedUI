@@ -8,13 +8,13 @@
                 <span class="mr-[var(--mr_16)] text-[20px] leading-[27px] text-[var(--color-content_76)]">Notes</span>
                 <app-input *ngIf="assignPatient" [(value)]="assignedPatientName" placeholder="{{ 'SEARCH_BY_PATIENT_NAME_OR_ID' | translate }}..."></app-input>
                 <div class="flex flex-row gap-[var(--gap_4)] px-[var(--px_12)] pt-[var(--pt_7)] pb-[var(--pb_8)] text-[var(--color-content_3)] bg-[var(--color-content_48)] rounded-[var(--rounded_8)] cursor-pointer w-fit" (click)="assignPatient = !assignPatient">
-                    <mat-icon class="!w-[16px] !h-[var(--h_16)] !text-[16px] text-[var(--color-content_76)] mt-[var(--mt_2)]">person_edit</mat-icon>
+                    <mat-icon class="!w-[var(--w_16)] !h-[var(--h_16)] !text-[16px] text-[var(--color-content_76)] mt-[var(--mt_2)]">person_edit</mat-icon>
                     <div class="text-[15px] font-[var(--font_semi)] leading-[20px] ml-[var(--ml_4)]">{{ 'ASSIGN_TO_PATIENT' | translate }}</div>
                 </div>
             </div>
             <div class="flex gap-[var(--gap_16)] mr-[var(--mr_8)]">
-                <mat-icon class="!w-[20px] !h-[var(--h_20)] !text-[20px] !text-[var(--color-content_2)]">search</mat-icon>
-                <mat-icon class="!w-[20px] !h-[var(--h_20)] !text-[20px] !text-[var(--color-content_2)]">delete</mat-icon>
+                <mat-icon class="!w-[var(--w_20)] !h-[var(--h_20)] !text-[20px] !text-[var(--color-content_2)]">search</mat-icon>
+                <mat-icon class="!w-[var(--w_20)] !h-[var(--h_20)] !text-[20px] !text-[var(--color-content_2)]">delete</mat-icon>
             </div>
             <ng-template #loadingTpl>
                 <mat-spinner diameter="20"></mat-spinner>
@@ -34,12 +34,12 @@
 
         <div class="flex items-center justify-between p-[var(--p_16)] bg-[var(--color-content_35)]">
             <div class="flex flex-row gap-[var(--gap_16)]">
-                <mat-icon class="!w-[24px] !h-[var(--h_24)] !text-[24px] !text-[var(--color-content_76)]">check_box</mat-icon>
-                <mat-icon class="!w-[24px] !h-[var(--h_24)] !text-[24px] !text-[var(--color-content_76)]">text_format</mat-icon>
-                <mat-icon class="!w-[24px] !h-[var(--h_24)] !text-[24px] !text-[var(--color-content_76)]">edit</mat-icon>
-                <mat-icon class="!w-[24px] !h-[var(--h_24)] !text-[24px] !text-[var(--color-content_76)]">fullscreen</mat-icon>
-                <mat-icon class="!w-[24px] !h-[var(--h_24)] !text-[24px] !text-[var(--color-content_76)] ml-[var(--ml_28)]">undo</mat-icon>
-                <mat-icon class="!w-[24px] !h-[var(--h_24)] !text-[24px] !text-[var(--color-content_4)]">redo</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] !text-[24px] !text-[var(--color-content_76)]">check_box</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] !text-[24px] !text-[var(--color-content_76)]">text_format</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] !text-[24px] !text-[var(--color-content_76)]">edit</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] !text-[24px] !text-[var(--color-content_76)]">fullscreen</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] !text-[24px] !text-[var(--color-content_76)] ml-[var(--ml_28)]">undo</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] !text-[24px] !text-[var(--color-content_4)]">redo</mat-icon>
             </div>
             
         </div>
