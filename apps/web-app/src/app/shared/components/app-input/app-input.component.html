@@ -1,20 +1,20 @@
 <div class="flex flex-col w-full">
-    <div class="relative w-full h-[42px]">
+    <div class="relative w-full h-[var(--h_42)]">
         <!-- Prefix Icon -->
         <button *ngIf="prefixIcon" type="button"
-            class="absolute h-5 w-5 left-3 top-1/2 -translate-y-1/2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)] focus:outline-none"
+            class="absolute h-[var(--h_20)] w-5 left-3 top-1/2 -translate-y-1/2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)] focus:outline-none"
             [ngClass]="{'cursor-pointer': hasPrefixClick}" (click)="prefixClick.emit()" tabindex="-1">
             <mat-icon class="!text-[20px]">{{ prefixIcon }}</mat-icon>
         </button>
 
     <input [placeholder]="placeholder" [type]="type" [name]="name" [id]="id"
-        class="w-full h-[42px] rounded-[var(--rounded_4)]  input-shadow placeholder-[var(--color-content_2)] border border-[var(--color-content_40)] focus:border-[var(--color-content_94)] focus:ring-2 focus:ring-[var(--color-content_93)] bg-[var(--color-content_73)] text-[var(--color-content_15)] outline-none transition text-[15px]"
+        class="w-full h-[var(--h_42)] rounded-[var(--rounded_4)]  input-shadow placeholder-[var(--color-content_2)] border border-[var(--color-content_40)] focus:border-[var(--color-content_94)] focus:ring-2 focus:ring-[var(--color-content_93)] bg-[var(--color-content_73)] text-[var(--color-content_15)] outline-none transition text-[15px]"
         [ngClass]="[(readonly || disabled) ? '' : 'input-shadow', prefixIcon && suffixIcon ? 'pl-[var(--pl_40)] pr-[var(--pr_40)]' : prefixIcon ? 'pl-[var(--pl_40)] pr-[var(--pr_16)]' : suffixIcon ? 'pr-[var(--pr_40)] pl-[var(--pl_16)]' : 'px-[var(--px_16)]']"
         [readonly]="readonly" [disabled]="disabled" [value]="value || ''" (input)="onInput($event)" />
 
         <!-- Suffix Icon -->
         <button *ngIf="suffixIcon" type="button"
-            class="absolute h-5 w-5 right-3 top-1/2 -translate-y-1/2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)] focus:outline-none"
+            class="absolute h-[var(--h_20)] w-5 right-3 top-1/2 -translate-y-1/2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)] focus:outline-none"
             [ngClass]="{'cursor-pointer': hasSuffixClick}" (click)="suffixClick.emit()" tabindex="-1">
             <mat-icon class="!text-[20px]">{{ suffixIcon }}</mat-icon>
         </button>

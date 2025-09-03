@@ -172,7 +172,7 @@
         </div>
         <div>
             <label class="block text-[18px] mb-[var(--mb_10)] text-[var(--color-content_5)] leading-[24px]">{{ 'DATE_WHE_THE_DOCTOR_DIAGNOSED' | translate }}</label>
-            <div class="h-[42px] flex-1">
+            <div class="h-[var(--h_42)] flex-1">
                 <app-date-picker placeholder="" [(value)]="data.dateWhenTheDoctorDiagnosed" (valueChange)="onFieldChange()"></app-date-picker>
                 <div *ngIf="dateWhenTheDoctorDiagnosedError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ dateWhenTheDoctorDiagnosedErrorMessage | translate }}</div>
             </div>

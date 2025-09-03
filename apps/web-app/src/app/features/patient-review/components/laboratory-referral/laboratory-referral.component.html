@@ -15,7 +15,7 @@
       <div class="flex flex-col gap-[var(--gap_10)] w-full">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'SAMPLE_COLLECTION_SITE' | translate }}:</label>
         <div >
-          <app-select placeholder="{{ 'SELECT' | translate }}" class="!h-[42px]" [options]="data.sampleCollectionOptions" [(value)]="data.sampleCollection" (valueChange)="onFieldChange()"></app-select>
+          <app-select placeholder="{{ 'SELECT' | translate }}" class="!h-[var(--h_42)]" [options]="data.sampleCollectionOptions" [(value)]="data.sampleCollection" (valueChange)="onFieldChange()"></app-select>
           <div *ngIf="sampleCollectionError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         
@@ -44,7 +44,7 @@
       <div class="flex flex-col gap-[var(--gap_10)] flex-1">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'SAMPLE_COLLECTION_TIME' | translate }}:*</label>
         <div>
-          <app-date-picker class="!h-[42px]" 
+          <app-date-picker class="!h-[var(--h_42)]" 
             placeholder="{{ 'SELECT_SAMPLE_COLLECTION_TIME' | translate }}" 
             [(value)]="data.sampleCollectionTime" 
             (valueChange)="onFieldChange()"></app-date-picker>
@@ -70,7 +70,7 @@
     <div class="flex">
       <div class="flex flex-row items-center justify-start shadow-sm cursor-pointer bg-[var(--color-content_12)] transition gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--pl_10)] rounded-[var(--rounded_6)]"
           (click)="onOpenTestOrderModal()">
-        <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]">add</mat-icon>
+        <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[var(--h_12)]">add</mat-icon>
         <div class="!text-[13px] leading-[17px] text-[var(--color-content_73)] text-center">{{ 'SELECT_TESTS_FROM_LIST' | translate }}</div>
       </div>
     </div>
@@ -112,7 +112,7 @@
 
   <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_8)] items-center justify-between mb-[var(--mb_20)]' : 'grid grid-cols-1 gap-[var(--gap_8)] items-center justify-between mb-[var(--mb_20)]'">
     <div class="flex flex-row gap-[var(--gap_8)] items-center">
-      <mat-icon class="!text-[var(--color-content_15)] !text-[16px] !w-[16px] !h-[16px]">edit</mat-icon>
+      <mat-icon class="!text-[var(--color-content_15)] !text-[16px] !w-[16px] !h-[var(--h_16)]">edit</mat-icon>
       <div class="text-[var(--color-content_15)] text-[18px] leading-[24px]">{{ 'SAVE_DRAFT' | translate }}</div>
     </div>
 

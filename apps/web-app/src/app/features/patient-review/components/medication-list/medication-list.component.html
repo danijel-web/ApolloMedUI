@@ -2,7 +2,7 @@
   <div class="flex flex-row">
     <div class="flex flex-row items-center cursor-pointer p-[var(--p_8)] gap-[var(--gap_6)] transition bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_10)] btn-shadow "
       (click)="closeMedicationList()">
-      <mat-icon class="!text-[15px] !w-[15px] !h-[15px] !text-[var(--color-content_9)]">arrow_back</mat-icon>
+      <mat-icon class="!text-[15px] !w-[15px] !h-[var(--h_15)] !text-[var(--color-content_9)]">arrow_back</mat-icon>
       <div class="!text-[15px] text-[var(--color-content_9)]">{{ 'BACK' | translate }}</div>
     </div>
   </div>
@@ -156,31 +156,31 @@
           <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-0">
             <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'BY_DIAGNOSIS' | translate }}</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</label>
-            <app-input [(value)]="data.routeOfAdministration" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-input>
+            <app-input [(value)]="data.routeOfAdministration" class="w-full h-[var(--h_42)]" (valueChange)="onFieldChange()"></app-input>
             <div [ngClass]="routeOfAdministrationError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-0">
             <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">&nbsp;</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'DIAGNOSIS' | translate }}</label>
-            <app-input [(value)]="data.diagnosis" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-input>
+            <app-input [(value)]="data.diagnosis" class="w-full h-[var(--h_42)]" (valueChange)="onFieldChange()"></app-input>
             <div [ngClass]="diagnosisError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-0">
             <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'IF_NEEDED' | translate }}</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'ADD_ADDITIONAL_INFORMATION' | translate }}</label>
-            <app-input [(value)]="data.addAdditionalInformation" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-input>
+            <app-input [(value)]="data.addAdditionalInformation" class="w-full h-[var(--h_42)]" (valueChange)="onFieldChange()"></app-input>
             <div [ngClass]="addAdditionalInformationError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-0">
             <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">&nbsp;</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'SELECT_TIME_RANGE_IF_NEEDED' | translate }}</label>
-            <app-date-picker plceholder="" [(value)]="data.selectTimeRange" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-date-picker>
+            <app-date-picker plceholder="" [(value)]="data.selectTimeRange" class="w-full h-[var(--h_42)]" (valueChange)="onFieldChange()"></app-date-picker>
             <div [ngClass]="selectTimeRangeError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ selectTimeRangeErrorMessage | translate }}</div>
           </div>
           <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-0">
             <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'SELECT_TIME' | translate }}</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'SELECT_START_DATE' | translate }}</label>
-            <app-date-picker plceholder="" [(value)]="data.startDate" class="w-full h-[42px]" (valueChange)="onFieldChange()"></app-date-picker>
+            <app-date-picker plceholder="" [(value)]="data.startDate" class="w-full h-[var(--h_42)]" (valueChange)="onFieldChange()"></app-date-picker>
             <div [ngClass]="startDateError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ startDateErrorMessage | translate }}</div>
           </div>
         </div>
@@ -208,7 +208,7 @@
               <!-- Color -->
               <td class="p-[var(--p_8)] border-[1px] border-[var(--color-content_39)] text-[var(--color-content_5)]">
                 <div class="flex items-center justify-center">
-                  <span class="inline-block w-4 h-4 rounded-[var(--rounded_full)]" [style.background]="row.color"></span>
+                  <span class="inline-block w-4 h-[var(--h_16)] rounded-[var(--rounded_full)]" [style.background]="row.color"></span>
                 </div>
               </td>
               <!-- Laake -->
@@ -250,7 +250,7 @@
           <div *ngFor="let row of data.medicineTableData; let i = index" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] [var(--p_16)]">
             <div class="flex items-center gap-[var(--gap_8)] mb-[var(--mb_8)]">
               <input type="checkbox" [(ngModel)]="row.checked" />
-              <span class="inline-block w-4 h-4 rounded-[var(--rounded_full)]" [style.background]="row.color"></span>
+              <span class="inline-block w-4 h-[var(--h_16)] rounded-[var(--rounded_full)]" [style.background]="row.color"></span>
               <span class="font-[var(--font_semi)] text-lg">{{ row.medicine }}</span>
             </div>
             <div class="flex flex-wrap gap-[var(--gap_8)] text-[15px] text-[var(--color-content_5)] mb-[var(--mb_8)]">
@@ -273,7 +273,7 @@
       <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] cursor-pointer btn-shadow "  (click)="onSaveClick()">{{ 'SAVE' | translate }}</button>
       <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] cursor-pointer btn-shadow "  (click)="onTestInteractions()">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
       <button class="bg-[var(--color-content_75)] text-[var(--color-content_73)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)] font-[var(--font_semi)] flex flex-row items-center gap-[var(--gap_4)] cursor-pointer btn-shadow " >
-        <mat-icon class="!text-[13px] !w-[13px] !h-[13px] !text-[var(--color-content_9)]">print</mat-icon>
+        <mat-icon class="!text-[13px] !w-[13px] !h-[var(--h_13)] !text-[var(--color-content_9)]">print</mat-icon>
         <p class="text-[13px] text-[var(--color-content_9)]">{{ 'PRINT' | translate }}</p>
       </button>
     </div>

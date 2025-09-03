@@ -56,13 +56,13 @@
         <div class="w-full xl:w-72 bg-[var(--color-content_58)] py-[var(--py_16)] sm:py-[var(--py_24)] flex flex-row xl:flex-col rounded-b-[var(--rounded_12)] overflow-x-auto flex-nowrap gap-[var(--gap_8)] xl:gap-[var(--gap_0)]">
           <ng-container *ngFor="let item of menuItems; let i = index">
             <div
-              class="flex flex-row items-center gap-[var(--gap_15)] mx-[var(--mx_4)] xl:mx-[var(--mx_0)] xl:py-[var(--py_8)] h-[37px] rounded-[var(--rounded_12)] shadow-sm bg-[var(--color-content_73)] min-w-max text-[16px] font-[var(--font_medium)] transition-colors focus:outline-none cursor-pointer select-none border border-[var(--color-content_16)] xl:border-0 xl:bg-transparent xl:shadow-none xl:rounded-l-[var(--rounded_12)]"
+              class="flex flex-row items-center gap-[var(--gap_15)] mx-[var(--mx_4)] xl:mx-[var(--mx_0)] xl:py-[var(--py_8)] h-[var(--h_37)] rounded-[var(--rounded_12)] shadow-sm bg-[var(--color-content_73)] min-w-max text-[16px] font-[var(--font_medium)] transition-colors focus:outline-none cursor-pointer select-none border border-[var(--color-content_16)] xl:border-0 xl:bg-transparent xl:shadow-none xl:rounded-l-[var(--rounded_12)]"
               [ngClass]="{
                 'text-[var(--color-content_76)]': selectedMenuIndex === i,
                 'text-[var(--color-content_96)] hover:bg-[var(--color-content_93)]': selectedMenuIndex !== i
               }"
               (click)="selectMenu(i)">
-              <div *ngIf="selectedMenuIndex == i" class="w-2 h-[37px] bg-[var(--color-content_47)] rounded-r-[var(--rounded_6)] xl:block hidden"></div>
+              <div *ngIf="selectedMenuIndex == i" class="w-2 h-[var(--h_37)] bg-[var(--color-content_47)] rounded-r-[var(--rounded_6)] xl:block hidden"></div>
               <div *ngIf="selectedMenuIndex != i" class="w-2 xl:block hidden"></div>
               <p class="leading-[21px] font-[16px]">{{item | translate}}</p>
             </div>

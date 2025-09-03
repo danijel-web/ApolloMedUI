@@ -46,7 +46,7 @@
           (valueChange)="loadWorkHistory()">
         </app-select>
       </div>
-      <div class="flex flex-row gap-[var(--gap_27)] items-center h-[25px]">
+      <div class="flex flex-row gap-[var(--gap_27)] items-center h-[[var(--h_25)]]">
         <mat-icon class="!text-[var(--color-content_1)]" (click)="goPreviousWeek()">chevron_left</mat-icon>
         <div class="flex flex-row items-center">
           <div class="flex flex-row text-[var(--color-content_1)] text-[18px]">{{ selectedMonth | translate }} {{ weekStartDay }}-{{ weekEndDay }}</div>
@@ -78,19 +78,19 @@
           
           <!-- Time labels -->
           <div class="flex flex-col items-start min-w-16 lg:min-w-28 pt-[var(--pt_53)] flex flex-col gap-[var(--gap_4)]">
-            <div class="h-[11px] flex w-full relative">
+            <div class="h-[var(--h_11)] flex w-full relative">
               <div class="text-[var(--color-content_1)] text-[18px]"> </div>
-              <div class="absolute top-[14px] right-0 w-[10px] h-[11px] bg-[var(--color-content_4)]"></div>
+              <div class="absolute top-[14px] right-0 w-[10px] h-[var(--h_11)] bg-[var(--color-content_4)]"></div>
             </div>
-            <div *ngFor="let time of times" class="h-[221px] flex w-full relative">
+            <div *ngFor="let time of times" class="h-[var(--h_221)] flex w-full relative">
               <div class="text-[var(--color-content_1)] text-[18px]">{{ time }}</div>
-              <div class="absolute top-[14px] right-0 w-[10px] h-[221px] bg-[var(--color-content_4)]"></div>
+              <div class="absolute top-[14px] right-0 w-[10px] h-[var(--h_221)] bg-[var(--color-content_4)]"></div>
             </div>
           </div>
           <div *ngIf="timeLineShow" class="absolute z-100 flex items-center" [ngClass]="screenWidth < 768 ? 'left-[63px]' : screenWidth < 1024 ? 'left-[83px]' : 'left-[131px]'"
             [style.top]="clickHistory + 'px'">
-            <div class="w-8 h-8 rounded-[var(--rounded_32)] bg-[var(--color-content_9)]"></div>
-            <div class="h-[2px] bg-[var(--color-content_47)] z-100" 
+            <div class="w-8 h-[var(--h_32)] rounded-[var(--rounded_32)] bg-[var(--color-content_9)]"></div>
+            <div class="h-[var(--h_2)] bg-[var(--color-content_47)] z-100" 
             [ngClass]="screenWidth < 768 ? 'w-[calc(100vw-157px)]' : 
             screenWidth < 1024 ? 'w-[calc(100vw-197px)]' : 
             screenWidth < 1280 ? 'w-[calc(100vw-325px)]' : 

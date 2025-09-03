@@ -61,10 +61,10 @@
         <tbody>
           <tr *ngFor="let time of times; let lastTime = last; let i = index" [ngStyle]="{ 'background': (i % 2 === 1) ? 'white' : 'var(--color-content_10)'}">
             <td>
-              <div class="font-[var(--font_semi)] text-[16px] text-[var(--color-content_76)] h-[35px] text-center border-l border-r border-b border-[var(--color-content_4)] flex items-center justify-center bg-[var(--color-content_73)]" [ngClass]="{ 'rounded-bl-[var(--rounded_8)]': lastTime }">{{ time }}</div>
+              <div class="font-[var(--font_semi)] text-[16px] text-[var(--color-content_76)] h-[var(--h_35)] text-center border-l border-r border-b border-[var(--color-content_4)] flex items-center justify-center bg-[var(--color-content_73)]" [ngClass]="{ 'rounded-bl-[var(--rounded_8)]': lastTime }">{{ time }}</div>
             </td>
             <td *ngFor="let index of monthDays; let lastMonthDay = last">
-              <div class="border-b border-r border-[var(--color-content_4)] h-[35px]"
+              <div class="border-b border-r border-[var(--color-content_4)] h-[var(--h_35)]"
                    [ngClass]="{ 'rounded-br-[var(--rounded_8)]': lastTime && lastMonthDay }"
                    [ngStyle]="{ 'background': isWorkHourActive(index, time) ? 'var(--color-content_47)' : '' }">
               </div>

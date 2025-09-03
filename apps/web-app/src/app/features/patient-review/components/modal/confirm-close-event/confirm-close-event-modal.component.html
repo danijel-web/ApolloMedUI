@@ -1,10 +1,10 @@
 <div class="modal-overlay">
-  <div class="relative w-[300px] md:w-[628px] min-h-[200px] rounded-[var(--rounded_12)] bg-[var(--color-content_73)] p-[var(--p_32)] flex flex-col gap-[var(--gap_32)] max-h-[90vh]">
+  <div class="relative w-[300px] md:w-[628px] min-h-[var(--h_200)] rounded-[var(--rounded_12)] bg-[var(--color-content_73)] p-[var(--p_32)] flex flex-col gap-[var(--gap_32)] max-h-[var(--h_90vh)]">
     <div class="flex flex-col gap-[var(--gap_5)]">
       <div class="text-[24px] leading-[32px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'BEFORE_CLOSING_VISIT' | translate }}</div>
       <div class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PREVIEW_BEFORE_CLOSING' | translate }}</div>
       <button class="absolute top-0 right-0 text-[var(--color-content_98)] rounded-[var(--rounded_full)] w-10 p-[var(--p_8)] hover:bg-[var(--color-content_93)] flex flex-row items-center gap-[var(--gap_4)] cursor-pointer z-160" aria-label="Close modal" (click)="onClose()">
-        <mat-icon class="!text-[var(--color-content_22)] !w-5 !h-5">close</mat-icon>
+        <mat-icon class="!text-[var(--color-content_22)] !w-5 !h-[var(--h_20)]">close</mat-icon>
       </button>
     </div>
     <div class="flex-1 min-h-0 overflow-y-auto hide-scrollbar flex flex-col gap-[var(--gap_32)] pt-2">

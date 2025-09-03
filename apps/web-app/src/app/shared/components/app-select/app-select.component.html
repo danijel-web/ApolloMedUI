@@ -16,7 +16,7 @@
         </ng-template>
     </button>
     <ul *ngIf="isOpen"
-        class="absolute z-10 w-full bg-[var(--color-content_73)] border border-[var(--color-content_39)] text-[var(--color-content_96)] rounded mt-[var(--mt_4)] max-h-60 overflow-auto form-shadow">
+        class="absolute z-10 w-full bg-[var(--color-content_73)] border border-[var(--color-content_39)] text-[var(--color-content_96)] rounded mt-[var(--mt_4)] max-h-[var(--h_240)] overflow-auto form-shadow">
         <li *ngFor="let option of options" (click)="select(option)" class="px-[var(--px_16)] py-[var(--py_8)] hover:bg-blue-100 cursor-pointer"
             [class.bg-blue-50]="option === value">
             {{ option | translate }}

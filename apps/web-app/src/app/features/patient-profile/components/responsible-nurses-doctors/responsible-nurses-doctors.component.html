@@ -31,7 +31,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let person of responsibleList; let i = index" class="border-t border-[var(--color-content_16)] text-sm h-18">
+              <tr *ngFor="let person of responsibleList; let i = index" class="border-t border-[var(--color-content_16)] text-sm h-[var(--h_72)]">
                 <td class="px-[var(--px_16)] py-[var(--py_8)]">
                   <div class="bg-[var(--color-content_55)] rounded-[var(--rounded_6)]">
                     <mat-icon class="!text-[var(--color-content_13)] !w-full !h-full flex !items-center !justify-center" style="font-size: 2.5rem;">person</mat-icon>
@@ -41,10 +41,10 @@
                 <td class="px-[var(--px_16)] py-[var(--py_8)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.role }}</td>
                 <td class="px-[var(--px_8)] py-[var(--py_8)] pt-[var(--pt_4)]">
                   <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer">
-                    <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
+                    <mat-icon class="text-base !text-[16px] !w-4 !h-[var(--h_16)]">edit</mat-icon>
                   </button>
                   <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)]" (click)="removeResponsible(i)">
-                    <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
+                    <mat-icon class="text-base !text-[16px] !w-4 !h-[var(--h_16)]">close</mat-icon>
                   </button>
                 </td>
               </tr>
@@ -68,10 +68,10 @@
               
               <div class="ml-[var(--ml_auto)] flex flex-row gap-[var(--gap_8)] items-center">
                 <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer">
-                  <mat-icon class="text-base !text-[16px] !w-4 !h-4">edit</mat-icon>
+                  <mat-icon class="text-base !text-[16px] !w-4 !h-[var(--h_16)]">edit</mat-icon>
                 </button>
                 <button class="ml-[var(--ml_auto)] text-[var(--color-content_95)] hover:text-[var(--color-content_97)]" (click)="removeResponsible(i)">
-                  <mat-icon class="text-base !text-[16px] !w-4 !h-4">close</mat-icon>
+                  <mat-icon class="text-base !text-[16px] !w-4 !h-[var(--h_16)]">close</mat-icon>
                 </button>
               </div>
             </div>
@@ -83,14 +83,14 @@
     <div
       class="btn-shadow mt-[var(--mt_16)] inline-flex flex-row items-center cursor-pointer gap-[var(--gap_4)] text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_6)] w-fit"
       (click)="openAddModal()">
-      <mat-icon class="text-base !text-[12px] !w-3 !h-3">add</mat-icon>
+      <mat-icon class="text-base !text-[12px] !w-3 !h-[var(--h_12)]">add</mat-icon>
       {{ 'ADD' | translate }}
     </div>
 
 
   </div>
   <div class="w-full mt-[var(--mt_48)]">
-    <div class="w-full h-[1px] bg-[var(--color-content_16)] my-[var(--my_16)]"></div>
+    <div class="w-full h-[var(--h_1)] bg-[var(--color-content_16)] my-[var(--my_16)]"></div>
     <div class="flex justify-start gap-[var(--gap_16)]">
       <button class="btn-shadow px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition" type="button" (click)="save()">
         {{ 'SAVE' | translate }}

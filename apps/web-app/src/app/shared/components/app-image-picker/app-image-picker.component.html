@@ -46,7 +46,7 @@
       <button 
         *ngIf="hasImage && !disabled" 
         type="button"
-        class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-[var(--color-content_73)] rounded-[var(--rounded_full)] flex items-center justify-center hover:!bg-red-600 transition-colors duration-200 shadow-md"
+        class="absolute -top-2 -right-2 w-6 h-[var(--h_24)] bg-red-500 text-[var(--color-content_73)] rounded-[var(--rounded_full)] flex items-center justify-center hover:!bg-red-600 transition-colors duration-200 shadow-md"
         (click)="removeImage(); $event.stopPropagation()"
       >
         <mat-icon class="text-sm">close</mat-icon>

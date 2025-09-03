@@ -21,7 +21,7 @@
       <mat-icon class="ml-[var(--ml_2)]">arrow_drop_down</mat-icon>
     </ng-template>
   </button>
-  <ul *ngIf="isOpen" class="absolute z-10 w-full bg-[var(--color-content_73)] border border-[var(--color-content_39)] text-[var(--color-content_96)] rounded mt-[var(--mt_4)] shadow-lg max-h-60 overflow-auto">
+  <ul *ngIf="isOpen" class="absolute z-10 w-full bg-[var(--color-content_73)] border border-[var(--color-content_39)] text-[var(--color-content_96)] rounded mt-[var(--mt_4)] shadow-lg max-h-[var(--h_240)] overflow-auto">
     <li *ngFor="let option of filteredOptions; let i = index"
         (click)="selectOption(option.value)"
         class="hover:bg-blue-100 cursor-pointer"

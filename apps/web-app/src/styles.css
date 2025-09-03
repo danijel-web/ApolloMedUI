@@ -28,44 +28,6 @@
   .leading_43 { line-height: 43px; }
 
 
-  
-
-  .h_1 { height: 1px; }
-  .h_2 { height: 2px; }
-  .h_10 { height: 10px; }
-  .h_11 { height: 11px; }
-  .h_12 { height: 12px; }
-  .h_13 { height: 13px; }
-  .h_14 { height: 14px; }
-  .h_15 { height: 15px; }
-  .h_16 { height: 16px; }
-  .h_18 { height: 18px; }
-  .h_20 { height: 20px; }
-  .h_24 { height: 24px; }
-  .h_25 { height: 25px; }
-  .h_27 { height: 27px; }
-  .h_35 { height: 35px; }
-  .h_37 { height: 37px; }
-  .h_38 { height: 38px; }
-  .h_40 { height: 40px; }
-  .h_42 { height: 42px; }
-  .h_56 { height: 56px; }
-  .h_64 { height: 64px; }
-  .h_125 { height: 125px; }
-  .h_200 { height: 200px; }
-  .h_221 { height: 221px; }
-  .h_270 { height: 270px; }
-  .h_280 { height: 280px; }
-  .h_360 { height: 360px; }
-
-  .max_h_192 { max-height: 192px; }
-  .max_h_240 { max-height: 240px; }
-
-  .min_h_0 { min-height: 0px; }
-  .min_h_24 { min-height: 24px; }
-  .min_h_200 { min-height: 200px; }
-  .min_h_360 { min-height: 360px; }
-
 /* styles.css or login.css */
 
 body {

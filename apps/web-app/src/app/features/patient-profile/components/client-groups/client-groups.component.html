@@ -39,9 +39,9 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let group of filteredClientGroups" class="border-t border-[var(--color-content_16)] text-sm h-18 cursor-pointer hover:bg-blue-50" (click)="selectGroup(group)">
+              <tr *ngFor="let group of filteredClientGroups" class="border-t border-[var(--color-content_16)] text-sm h-[var(--h_72)] cursor-pointer hover:bg-blue-50" (click)="selectGroup(group)">
                 <td class="px-[var(--px_16)] py-[var(--py_8)]">
-                  <div class="w-3 h-3 rounded-[var(--rounded_full)]"
+                  <div class="w-3 h-[var(--h_12)] rounded-[var(--rounded_full)]"
                     [ngClass]="group.status === 'Active' ? 'bg-[var(--color-content_56)]' : 'bg-[var(--color-content_57)]'"
                   ></div>
                 </td>
@@ -57,7 +57,7 @@
           <div class="flex flex-col gap-[var(--gap_16)] lg:hidden mt-[var(--mt_16)]">
             <div *ngFor="let group of filteredClientGroups" class="group bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] shadow-sm p-[var(--p_16)] flex flex-col mb-[var(--mb_8)] relative">
               <div class="flex items-center gap-[var(--gap_12)] mb-[var(--mb_8)]">
-                <div class="w-3 h-3 rounded-[var(--rounded_full)] mr-[var(--mr_8)]" [ngClass]="group.status === 'Active' ? 'bg-[var(--color-content_56)]' : 'bg-[var(--color-content_57)]'" ></div>
+                <div class="w-3 h-[var(--h_12)] rounded-[var(--rounded_full)] mr-[var(--mr_8)]" [ngClass]="group.status === 'Active' ? 'bg-[var(--color-content_56)]' : 'bg-[var(--color-content_57)]'" ></div>
                 <div class="font-[var(--font_medium)] text-base">{{ group.groupName }}</div>
                 <div class="ml-[var(--ml_auto)] text-xs px-[var(--px_8)] py-[var(--py_4)] rounded" [ngClass]="group.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-[var(--color-content_16)] text-[var(--color-content_95)]'">{{ group.status }}</div>
               </div>
@@ -69,11 +69,11 @@
               <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'RELATED_SERVICES' | translate }}:</span> {{ group.relatedServices }}</div>
               <div class="flex justify-between gap-[var(--gap_8)] mt-[var(--mt_12)] opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-0 right-0 bottom-4 px-[var(--px_16)]">
                 <button class="cursor-pointer inline-flex flex-row items-center gap-[var(--gap_4)] text-[12px] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_4)]" (click)="openAddGroupModal(true)">
-                  <mat-icon class="text-base !text-[12px] !w-3 !h-3">edit</mat-icon>
+                  <mat-icon class="text-base !text-[12px] !w-3 !h-[var(--h_12)]">edit</mat-icon>
                   {{ 'EDIT_GROUP' | translate }}
                 </button>
                 <button class="cursor-pointer inline-flex flex-row items-center gap-[var(--gap_4)] text-[12px] text-[var(--color-content_12)] bg-[var(--color-content_40)] transition px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_4)]" (click)="removeSelectedGroup()">
-                  <mat-icon class="text-base !text-[12px] !w-3 !h-3">delete</mat-icon>
+                  <mat-icon class="text-base !text-[12px] !w-3 !h-[var(--h_12)]">delete</mat-icon>
                   {{ 'REMOVE_FROM_GROUP' | translate }}
                 </button>
               </div>
@@ -85,7 +85,7 @@
       <div
         class="inline-flex flex-row items-center cursor-pointer gap-[var(--gap_4)] text-[12px] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_4)] w-fit mt-[var(--mt_12)] btn-shadow"
         (click)="openAddGroupModal()">
-        <mat-icon class="text-base !text-[12px] !w-3 !h-3">add</mat-icon>
+        <mat-icon class="text-base !text-[12px] !w-3 !h-[var(--h_12)]">add</mat-icon>
         {{ 'ADD_A_NEW_CLIENT_GROUP' | translate }}
       </div>
       <!-- Add Client Group Modal -->
@@ -233,7 +233,7 @@
     </div>
   </div>
   <div class="w-full mt-[var(--mt_48)]">
-    <div class="w-full h-[1px] bg-[var(--color-content_16)] my-[var(--my_16)]"></div>
+    <div class="w-full h-[var(--h_1)] bg-[var(--color-content_16)] my-[var(--my_16)]"></div>
     <div class="flex justify-start gap-[var(--gap_16)]">
 
       <button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition btn-shadow" type="button" (click)="save()">

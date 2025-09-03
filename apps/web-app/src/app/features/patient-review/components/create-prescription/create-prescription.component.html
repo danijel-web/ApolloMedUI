@@ -15,7 +15,7 @@
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)]' : 'grid grid-cols-1 gap-[var(--gap_16)]'">
       <div class="flex flex-col gap-[var(--gap_10)] w-full">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'IDENTIFICATION_METHOD' | translate }}:</label>
-        <app-select class="!h-[42px]" placeholder="{{ 'SELECT' | translate }}" [options]="data.identificationMethodOptions" [(value)]="data.identificationMethod" (valueChange)="onFieldChange()"></app-select>
+        <app-select class="!h-[var(--h_42)]" placeholder="{{ 'SELECT' | translate }}" [options]="data.identificationMethodOptions" [(value)]="data.identificationMethod" (valueChange)="onFieldChange()"></app-select>
         <div *ngIf="identificationMethodError" class="text-red-500 text-xs">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
       <div class="flex flex-col gap-[var(--gap_10)] w-full">
@@ -102,12 +102,12 @@
     <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)]' : 'grid grid-cols-1 gap-[var(--gap_16)]'">
       <div class="flex flex-col gap-[var(--gap_10)] w-full">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'MEDICATION_START_DATE' | translate }}:</label>
-        <app-date-picker class="!h-[42px]" placeholder="{{ 'MEDICATION_START_DATE' | translate }}" [(value)]="data.medicationStartDate" (valueChange)="onFieldChange()"></app-date-picker>
+        <app-date-picker class="!h-[var(--h_42)]" placeholder="{{ 'MEDICATION_START_DATE' | translate }}" [(value)]="data.medicationStartDate" (valueChange)="onFieldChange()"></app-date-picker>
         <div *ngIf="medicationStartDateError" class="text-red-500 text-xs">{{ medicationStartDateErrorMessage | translate }}</div>
       </div>
       <div class="flex flex-col gap-[var(--gap_10)] w-full">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'EXPIRATION_DATE' | translate }}:</label>
-        <app-date-picker class="!h-[42px]" placeholder="{{ 'SELECT_EXPIRATION_DATE' | translate }}" [(value)]="data.expirationDate" (valueChange)="onFieldChange()"></app-date-picker>
+        <app-date-picker class="!h-[var(--h_42)]" placeholder="{{ 'SELECT_EXPIRATION_DATE' | translate }}" [(value)]="data.expirationDate" (valueChange)="onFieldChange()"></app-date-picker>
         <div *ngIf="expirationDateError" class="text-red-500 text-xs">{{ expirationDateErrorMessage | translate }}</div>
       </div>
     </div>

@@ -289,7 +289,7 @@
       <div [ngClass]="screenWidth >= 1300 ? 'w-fit' : 'w-full'" 
         class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition border-[1px] border-[var(--color-content_41)]"
       (click)="onAddMedicineClick()" >
-        <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]">add</mat-icon>
+        <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[var(--h_12)]">add</mat-icon>
         <div class="!text-[13px] leading-[17px] text-[var(--color-content_73)]">{{ 'ADD_MEDICATION_LIST' | translate }}</div>
       </div>
     </div>
@@ -301,15 +301,15 @@
        <div class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]" 
        
        (click)="toggleTakeSource()">
-         <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]" *ngIf="!takeSourceChecked">upgrade</mat-icon>
-         <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]" *ngIf="takeSourceChecked">check</mat-icon>
+         <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[var(--h_12)]" *ngIf="!takeSourceChecked">upgrade</mat-icon>
+         <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[var(--h_12)]" *ngIf="takeSourceChecked">check</mat-icon>
          <div class="!text-[13px] leading-[17px] text-[var(--color-content_73)]">{{ 'EXPORT_REFERRAL' | translate }}</div>
        </div>
        <div class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]" 
        
        (click)="toggleTakeCertificate()">
-         <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]" *ngIf="!takeCertificateChecked">upgrade</mat-icon>
-         <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[12px]" *ngIf="takeCertificateChecked">check</mat-icon>
+         <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[var(--h_12)]" *ngIf="!takeCertificateChecked">upgrade</mat-icon>
+         <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[12px] !h-[var(--h_12)]" *ngIf="takeCertificateChecked">check</mat-icon>
          <div class="!text-[13px] leading-[17px] text-[var(--color-content_73)]">{{ 'EXPORT_CERTIFICATE' | translate }}</div>
        </div>
      </div>
