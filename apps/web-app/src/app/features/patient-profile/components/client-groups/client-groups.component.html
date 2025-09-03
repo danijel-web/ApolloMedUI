@@ -67,7 +67,7 @@
               <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'ADDED_BY' | translate }}:</span> {{ group.addedBy }}</div>
               <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'NOTES' | translate }}:</span> {{ group.notes }}</div>
               <div class="text-sm"><span class="font-[var(--font_semi)]">{{ 'RELATED_SERVICES' | translate }}:</span> {{ group.relatedServices }}</div>
-              <div class="flex justify-between gap-[var(--gap_8)] mt-[var(--mt_12)] opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-0 right-0 bottom-4 px-[var(--px_16)]">
+              <div class="flex justify-between gap-[var(--gap_8)] mt-[var(--mt_12)] opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-0 right-[var(--right_0)] bottom-[var(--bottom_16)] px-[var(--px_16)]">
                 <button class="cursor-pointer inline-flex flex-row items-center gap-[var(--gap_4)] text-[12px] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_4)]" (click)="openAddGroupModal(true)">
                   <mat-icon class="text-base !text-[12px] !w-[var(--w_12)] !h-[var(--h_12)]">edit</mat-icon>
                   {{ 'EDIT_GROUP' | translate }}
@@ -91,7 +91,7 @@
       <!-- Add Client Group Modal -->
       <div *ngIf="showAddGroupModal" class="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-content_73)]/30 backdrop-blur-sm">
         <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-[var(--p_24)] w-full max-w-[var(--w_448)] relative">
-          <button class="absolute top-2 right-2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddGroupModal()">
+          <button class="absolute top-[var(--top_8)] right-[var(--right_8)] text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddGroupModal()">
             <mat-icon>close</mat-icon>
           </button>
           <h2 class="text-lg font-[var(--font_semi)] mb-[var(--mb_16)]">{{ 'ADD_CLIENT_GROUP' | translate }}</h2>

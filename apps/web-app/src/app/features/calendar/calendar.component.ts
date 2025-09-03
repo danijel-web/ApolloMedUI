@@ -142,11 +142,11 @@ export class CalendarComponent implements OnInit {
     if (this.screenWidth < 550) {
       return 'flex-col gap-[var(--gap_8)] items-center';
     } else if (this.screenWidth < 870 && this.screenWidth >= 550) {
-      return 'absolute right-10 top-10 flex-col gap-[var(--gap_8)]';
+      return 'absolute right-[var(--right_40)] top-10 flex-col gap-[var(--gap_8)]';
     } else if (this.screenWidth < 1170 && this.screenWidth >= 870) {
-      return 'gap-[var(--gap_20)] flex-row items-center absolute right-10 top-10';
+      return 'gap-[var(--gap_20)] flex-row items-center absolute right-[var(--right_40)] top-10';
     } else {
-      return 'gap-[var(--gap_52)] flex-row items-center absolute right-10 top-10';
+      return 'gap-[var(--gap_52)] flex-row items-center absolute right-[var(--right_40)] top-10';
     }
   }
 

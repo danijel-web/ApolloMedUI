@@ -12,7 +12,7 @@
     />
     <span *ngIf="suffixIcon" class="material-icons text-[var(--color-content_94)] ml-[var(--ml_2)]">{{ suffixIcon }}</span>
   </div>
-  <ul *ngIf="showDropdown && filteredOptions.length" class="absolute left-0 border-[1px] border-[var(--color-content_72)] right-0 bg-[var(--color-content_73)] border rounded shadow z-10 mt-[var(--mt_4)] max-h-[var(--h_192)] overflow-auto">
+  <ul *ngIf="showDropdown && filteredOptions.length" class="absolute left-0 border-[1px] border-[var(--color-content_72)] right-[var(--right_0)] bg-[var(--color-content_73)] border rounded shadow z-10 mt-[var(--mt_4)] max-h-[var(--h_192)] overflow-auto">
     <li
       *ngFor="let option of filteredOptions"
       (mousedown)="onSelect(option)"

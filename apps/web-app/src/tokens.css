@@ -467,4 +467,31 @@
     --w_1168: 1168px;
     --w_1210: 1210px;
     --w_1280: 1280px;
+
+    --bottom_4: 4px;
+    --bottom_8: 8px;
+    --bottom_16: 16px;
+    --bottom_24: 24px;
+    
+    --top_0: 0px;
+    --top_4: 4px;
+    --top_8: 8px;
+    --top_14: 14px;
+    --top_40: 40px;
+
+    --right_0: 0px;
+    --right_4: 4px;
+    --right_8: 8px;
+    --right_12: 12px;
+    --right_24: 24px;
+    --right_32: 32px;
+    --right_60: 60px;
+    --right_-22: -22px;
+
+    --left_10: 10px;
+    --left_63: 63px;
+    --left_83: 83px;
+    --left_131: 131px;
+    --left_-22: -22px;
+    --left_-25: -25px;
 }

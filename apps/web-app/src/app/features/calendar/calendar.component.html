@@ -80,14 +80,14 @@
           <div class="flex flex-col items-start min-w-[var(--w_64)] lg:min-w-[var(--w_112)] pt-[var(--pt_53)] flex flex-col gap-[var(--gap_4)]">
             <div class="h-[var(--h_11)] flex w-full relative">
               <div class="text-[var(--color-content_1)] text-[18px]"> </div>
-              <div class="absolute top-[14px] right-0 w-[var(--w_10)] h-[var(--h_11)] bg-[var(--color-content_4)]"></div>
+              <div class="absolute top-[14px] right-[var(--right_0)] w-[var(--w_10)] h-[var(--h_11)] bg-[var(--color-content_4)]"></div>
             </div>
             <div *ngFor="let time of times" class="h-[var(--h_221)] flex w-full relative">
               <div class="text-[var(--color-content_1)] text-[18px]">{{ time }}</div>
-              <div class="absolute top-[14px] right-0 w-[var(--w_10)] h-[var(--h_221)] bg-[var(--color-content_4)]"></div>
+              <div class="absolute top-[14px] right-[var(--right_0)] w-[var(--w_10)] h-[var(--h_221)] bg-[var(--color-content_4)]"></div>
             </div>
           </div>
-          <div *ngIf="timeLineShow" class="absolute z-100 flex items-center" [ngClass]="screenWidth < 768 ? 'left-[63px]' : screenWidth < 1024 ? 'left-[83px]' : 'left-[131px]'"
+          <div *ngIf="timeLineShow" class="absolute z-100 flex items-center" [ngClass]="screenWidth < 768 ? 'left-[var(--left_63)]' : screenWidth < 1024 ? 'left-[var(--left_83)]' : 'left-[var(--left_131)]'"
             [style.top]="clickHistory + 'px'">
             <div class="w-[var(--w_32)] h-[var(--h_32)] rounded-[var(--rounded_32)] bg-[var(--color-content_9)]"></div>
             <div class="h-[var(--h_2)] bg-[var(--color-content_47)] z-100" 
@@ -120,7 +120,7 @@
                       >
                         <div class="font-[var(--font_semi)] text-[15px] text-[var(--color-content_76)]">{{ data.title }}</div>
                         <div class="text-[var(--color-content_76)] text-[12px] mt-[var(--mt_6)]">{{ data.desc }}</div>
-                        <div class="text-[var(--color-content_1)] text-[12px] absolute bottom-2 left-[10px]">{{ data.startTime }} - {{ data.endTime }}</div>
+                        <div class="text-[var(--color-content_1)] text-[12px] absolute bottom-[var(--bottom_8)] left-[var(--left_10)]">{{ data.startTime }} - {{ data.endTime }}</div>
                       </div>
                     </div>
                   </ng-container>

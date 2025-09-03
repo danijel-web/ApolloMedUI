@@ -35,7 +35,7 @@
   <div class="flex flex-col gap-[var(--gap_24)] mt-[var(--mt_29)]">
     <div class="relative">
       <label class="block mb-[var(--mb_10)] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'REASON_FOR_VISIT' | translate }}:</label>
-      <span class="absolute right-1 top-10 text-[var(--color-content_69)] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.reasonForVisit" (ngModelChange)="onFieldChange()" rows="3"  
@@ -44,7 +44,7 @@
     </div>
     <div class="relative">
       <label class="block mb-[var(--mb_10)] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'MEDICAL_HISTORY' | translate }}:</label>
-      <span class="absolute right-1 top-10 text-[var(--color-content_69)] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.medicalHistory" (ngModelChange)="onFieldChange()" rows="3"  
@@ -54,7 +54,7 @@
     
     <div class="relative">
       <label class="block mb-[var(--mb_10)] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'CURRENT_STATUS' | translate }}:</label>
-      <span class="absolute right-1 top-10 text-[var(--color-content_69)] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.plan" (ngModelChange)="onFieldChange()" rows="3" 
@@ -64,7 +64,7 @@
 
     <div class="relative">
       <label class="block mb-[var(--mb_10)] text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'PLAN' | translate }}:</label>
-      <span class="absolute right-1 top-10 text-[var(--color-content_69)] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.currentStatus" (ngModelChange)="onFieldChange()" rows="3" 
@@ -86,7 +86,7 @@
 
     <div class="relative">
       <label class="block text-[18px] text-[var(--color-content_5)] mb-[var(--mb_8)]">{{ 'PROCEDURES' | translate }} ({{ 'PROCEDURE_CODE' | translate }})</label>
-      <span class="absolute right-1 top-10 text-[var(--color-content_69)] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea [(ngModel)]="data.procedures" (ngModelChange)="onFieldChange()" rows="5" 

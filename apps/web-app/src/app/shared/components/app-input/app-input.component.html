@@ -14,7 +14,7 @@
 
         <!-- Suffix Icon -->
         <button *ngIf="suffixIcon" type="button"
-            class="absolute h-[var(--h_20)] w-[var(--w_20)] right-3 top-1/2 -translate-y-1/2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)] focus:outline-none"
+            class="absolute h-[var(--h_20)] w-[var(--w_20)] right-[var(--right_12)] top-1/2 -translate-y-1/2 text-[var(--color-content_94)] hover:text-[var(--color-content_96)] focus:outline-none"
             [ngClass]="{'cursor-pointer': hasSuffixClick}" (click)="suffixClick.emit()" tabindex="-1">
             <mat-icon class="!text-[20px]">{{ suffixIcon }}</mat-icon>
         </button>

@@ -14,7 +14,7 @@
     </div>
 
   <!-- Floating Button for Mobile (screen < 1024px) -->
-  <div class="xl:hidden fixed bottom-6 left-6 z-50">
+  <div class="xl:hidden fixed bottom-[var(--bottom_24)] left-6 z-50">
     <button
       class="w-14 h-[var(--h_56)] z-50 bg-[var(--color-content_74)] cursor-pointer text-[var(--color-content_73)] rounded-[var(--rounded_full)] p-[var(--p_16)] shadow-lg hover:bg-[var(--color-content_65)] transition-colors duration-200"
       *ngIf="screenWidth < 1024 && !showUserList"
@@ -26,7 +26,7 @@
     </div> 
 
   <!-- Mobile User List Overlay (screen < 1024px) -->
-  <div *ngIf="screenWidth < 1024 && showUserList" class="fixed z-40 top-0 left-0 w-[var(--w_300)] h-full bg-[var(--color-content_73)] overflow-y-auto p-[var(--p_16)] border border-[var(--color-content_4)] rounded-tr-[var(--rounded_12)] rounded-tb-[var(--rounded_12)]">
+  <div *ngIf="screenWidth < 1024 && showUserList" class="fixed z-40 top-[var(--top_0)] left-0 w-[var(--w_300)] h-full bg-[var(--color-content_73)] overflow-y-auto p-[var(--p_16)] border border-[var(--color-content_4)] rounded-tr-[var(--rounded_12)] rounded-tb-[var(--rounded_12)]">
     <div class="flex justify-between items-center mb-[var(--mb_16)] p-[var(--p_16)]">
       <div class="text-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
       <button (click)="toggleUserList()" aria-label="Close user list">
@@ -42,7 +42,7 @@
         </div>
         <div class="relative">
           <div class="text-[14px] text-[var(--color-content_1)]" [ngClass]="{ 'blur-[3px]': selectedSender !== user.name }">{{ user.message }}</div>
-          <div class="absolute right-0 top-0 bg-[var(--color-content_52)] text-[var(--color-content_73)] text-[13px] px-[var(--px_6)] rounded-[var(--rounded_full)]">2</div>
+          <div class="absolute right-[var(--right_0)] top-[var(--top_0)] bg-[var(--color-content_52)] text-[var(--color-content_73)] text-[13px] px-[var(--px_6)] rounded-[var(--rounded_full)]">2</div>
         </div>
       </div>
     </div>
@@ -60,7 +60,7 @@
         </div>
         <div class="relative">
           <div class="text-[14px] text-[var(--color-content_1)]" [ngClass]="{ 'blur-[3px]': selectedSender !== user.name }">{{ user.message }}</div>
-          <div class="absolute right-0 top-0 bg-[var(--color-content_52)] text-[var(--color-content_73)] text-[13px] px-[var(--px_6)] rounded-[var(--rounded_full)]">2</div>
+          <div class="absolute right-[var(--right_0)] top-[var(--top_0)] bg-[var(--color-content_52)] text-[var(--color-content_73)] text-[13px] px-[var(--px_6)] rounded-[var(--rounded_full)]">2</div>
         </div>
       </div>
     </div>
@@ -99,7 +99,7 @@
       <div class="relative flex flex-row items-center gap-[var(--gap_16)] w-1/3">
         <app-input class="w-full" [(value)]="searchMessage" placeholder="{{ 'SEARCH' | translate }}..." suffixIcon="search"></app-input>
         <mat-icon class="!text-[var(--color-content_9)] cursor-pointer" (click)="toggleOptionsMenu()">more_vert</mat-icon>
-        <div *ngIf="showOptionsMenu" class="absolute right-6 top-0 bg-[var(--color-content_73)] border border-[var(--color-content_4)] rounded-[var(--rounded_10)] z-10 flex flex-col gap-[var(--gap_16)] p-[var(--p_16)]">
+        <div *ngIf="showOptionsMenu" class="absolute right-[var(--right_24)] top-[var(--top_0)] bg-[var(--color-content_73)] border border-[var(--color-content_4)] rounded-[var(--rounded_10)] z-10 flex flex-col gap-[var(--gap_16)] p-[var(--p_16)]">
           <div class="flex flex-row items-center gap-[var(--gap_8)]">
             <input type="checkbox" [(ngModel)]="isDumbfound">
             <div class="text-[16px] text-[var(--color-content_1)]">{{ 'DUMBFOUND' | translate }}</div>

@@ -40,7 +40,7 @@
         <div class="text-[18px] text-[var(--color-content_1)] leading-[24px]">{{ 'PRE_MESSAGE_DESCRIPTION' | translate }}</div>
       </mat-card>
       <mat-card class="!rounded-[var(--rounded_12)] !bg-[var(--color-content_40)] !border-[var(--color-content_4)] !border-[1px] !rounded-[var(--rounded_12)] !shadow-none px-[var(--px_24)] pt-[var(--pt_25)] pb-[var(--pb_29)]">
-        <div class="absolute right-2 top-2 cursor-pointer text-[var(--color-content_9)]" (click)="viewPatientProfile()">
+        <div class="absolute right-[var(--right_8)] top-[var(--top_8)] cursor-pointer text-[var(--color-content_9)]" (click)="viewPatientProfile()">
           <mat-icon>open_in_new</mat-icon>
         </div>
         <div class="flex flex-col gap-[var(--gap_16)]">
@@ -62,11 +62,11 @@
     </div>
 
     <ng-template #showSidebarButtons>
-      <button *ngIf="!openPatientInfo" (click)="openPatientInfoSidebar()" class="!z-120 !absolute top-0 !left-[-25px] !h-[var(--h_280)] show-left-sidebar-btn bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded shadow hover:bg-[var(--color-content_93)] flex items-center">
+      <button *ngIf="!openPatientInfo" (click)="openPatientInfoSidebar()" class="!z-120 !absolute top-[var(--top_0)] !left-[var(--left_25)] !h-[var(--h_280)] show-left-sidebar-btn bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded shadow hover:bg-[var(--color-content_93)] flex items-center">
         <mat-icon class="!mr-[var(--mr_0)] !text-[var(--color-content_9)]">keyboard_double_arrow_right</mat-icon>
       </button>
       
-      <button *ngIf="!openPatientDiag" (click)="openPatientDiagSidebar()" class="!z-120 !absolute top-[315px] !left-[-25px] !h-[var(--h_490)] show-left-sidebar-btn bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded shadow hover:bg-[var(--color-content_93)] flex items-center">
+      <button *ngIf="!openPatientDiag" (click)="openPatientDiagSidebar()" class="!z-120 !absolute top-[315px] !left-[var(--left_25)] !h-[var(--h_490)] show-left-sidebar-btn bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded shadow hover:bg-[var(--color-content_93)] flex items-center">
         <mat-icon class="!mr-[var(--mr_0)] !text-[var(--color-content_9)]">keyboard_double_arrow_right</mat-icon>
       </button>
     </ng-template>
@@ -86,7 +86,7 @@
     <ng-template #dontShowMedicationList>
       <div class="flex flex-col overflow-hidden px-[var(--px_24)]" [ngStyle]="{ width: dontShowMedicationListWidth }">
         <app-department-h-bar
-          class="w-full relative sticky top-0 z-10 bg-[var(--color-content_73)] rounded-[var(--rounded_12)]"
+          class="w-full relative sticky top-[var(--top_0)] z-10 bg-[var(--color-content_73)] rounded-[var(--rounded_12)]"
           (specialtyClick)="onDepartmentCodeSelected($event)"
           [selectedCode]="selectedDepartmentCode">
         </app-department-h-bar>
@@ -108,7 +108,7 @@
                     <input type="text" [placeholder]="'SEARCH_PATIENT' | translate"
                       class="w-full h-[var(--h_42)] shadow-[1px] rounded-[var(--rounded_4)] p-[var(--p_8)] outline-none border-[1px] border-[var(--color-content_39)] focus:border-[var(--color-content_94)] focus:shadow-[1px] focus:shadow-[var(--color-content_94)] px-[var(--px_16)] py-[var(--py_9)] placeholder-[var(--color-content_2)] text-[15px] bg-[var(--color-content_73)]"
                       [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
-                    <mat-icon class="absolute right-2 top-1/2 -translate-y-1/2 z-100 !text-[var(--color-content_85)]">search</mat-icon>
+                    <mat-icon class="absolute right-[var(--right_8)] top-1/2 -translate-y-1/2 z-100 !text-[var(--color-content_85)]">search</mat-icon>
                   </div>
                   <app-select class="md:w-1/3 w-full !h-[var(--h_42)] text-[15px] text-[var(--color-content_9)]" [options]="dateOptions"
                   placeholder="{{ 'SELECT' | translate }}" [value]="selectedDate"
@@ -236,7 +236,7 @@
   </div>
 
   <!-- Right Sidebar -->
-  <div class="fixed top-[65px] right-0 bg-[var(--color-content_73)] shadow-lg border-l-[1px] border-[var(--color-content_39)] z-100 transform transition-transform duration-300 ease-in-out"
+  <div class="fixed top-[65px] right-[var(--right_0)] bg-[var(--color-content_73)] shadow-lg border-l-[1px] border-[var(--color-content_39)] z-100 transform transition-transform duration-300 ease-in-out"
     [class.translate-x-0]="currentOpenSidebar !== null"
     [class.translate-x-full]="currentOpenSidebar === null"
     [ngStyle]="{ width: rightSidebarWidth, height: rightSidebarHeight }">
@@ -457,7 +457,7 @@
   </div>
 
   <!-- Floating Buttons -->
-  <div class="xl:hidden fixed bottom-6 right-6 z-50 flex flex-col gap-[var(--gap_16)]">
+  <div class="xl:hidden fixed bottom-[var(--bottom_24)] right-[var(--right_24)] z-50 flex flex-col gap-[var(--gap_16)]">
     <button
       class="w-[var(--w_56)] h-[var(--h_56)] z-50 bg-[var(--color-content_74)] cursor-pointer text-[var(--color-content_73)] rounded-[var(--rounded_full)] p-[var(--p_16)] shadow-lg hover:bg-[var(--color-content_65)] transition-colors duration-200"
       (click)="showMobileMedicalSidebar = true">
@@ -470,7 +470,7 @@
   </div>
 
   <!-- Mobile Medical Services Sidebar -->
-  <div *ngIf="showMobileMedicalSidebar" class="fixed top-[65px] right-0 h-full w-[var(--w_260)] lg:w-[var(--w_320)] bg-[var(--color-content_73)] shadow-lg border-l border-[var(--color-content_39)] z-150 xl:hidden transition-transform duration-300">
+  <div *ngIf="showMobileMedicalSidebar" class="fixed top-[65px] right-[var(--right_0)] h-full w-[var(--w_260)] lg:w-[var(--w_320)] bg-[var(--color-content_73)] shadow-lg border-l border-[var(--color-content_39)] z-150 xl:hidden transition-transform duration-300">
     <div class="flex flex-col h-full">
       <div class="flex items-center p-[var(--p_16)] border-b border-[var(--color-content_39)]">
         <mat-icon (click)="showMobileMedicalSidebar = false" class="!rotate-180 !cursor-pointer">arrow_forward</mat-icon>
