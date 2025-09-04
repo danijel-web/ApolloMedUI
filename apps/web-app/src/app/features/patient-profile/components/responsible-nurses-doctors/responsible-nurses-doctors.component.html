@@ -11,10 +11,14 @@
 
 <div  *ngIf="!isLoading && !error" class=" w-full h-full">
   <div class=" flex flex-col [var(--gap_8)]">
-    <p class="text-[20px] font-[var(--font_semi)] leading-[27px] text-[var(--color-content_76)]">{{ 'RESPONSIBLE_DOCTOR_AND_NURSES' | translate }}</p>
+    <p class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
+    2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+     font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'RESPONSIBLE_DOCTOR_AND_NURSES' | translate }}</p>
 
     <ng-container *ngIf="responsibleList.length === 0; else responsibleListTable">
-      <p class="text-[var(--color-content_1)] text-[16px] leading-[24px] mt-[var(--mt_10)]">{{ 'NO_RESPONSIBLE_DOCTOR_OR_NURSE_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS' | translate }}</p>
+      <p class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+      2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+      text-[var(--color-content_1)] mt-[var(--mt_10)]">{{ 'NO_RESPONSIBLE_DOCTOR_OR_NURSE_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS' | translate }}</p>
     </ng-container>
     <ng-template #responsibleListTable>
       <!-- Table of responsible nurses and doctors -->
@@ -23,7 +27,9 @@
         <ng-container *ngIf="responsibleList.length > 0;">
           <table class="table-shadow min-w-full bg-[var(--color-content_73)] border border-[var(--color-content_4)] table mt-[var(--mt_16)]" >
             <thead>
-              <tr class="bg-[var(--color-content_40)] text-[var(--color-content_76)] text-[16px] font-[var(--font_semi)] leading-[21px]">
+              <tr class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+              2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+              bg-[var(--color-content_40)] text-[var(--color-content_76)] font-[var(--font_semi)]">
                 <th class="px-[var(--px_16)] py-[var(--py_8)] text-left w-[var(--w_50)]"></th>
                 <th class="px-[var(--px_16)] py-[var(--py_8)] text-left">{{ 'NAME' | translate }}</th>
                 <th class="px-[var(--px_16)] py-[var(--py_8)] text-left">{{ 'ROLE' | translate }}</th>
@@ -37,14 +43,18 @@
                     <mat-icon class="!text-[var(--color-content_13)] !w-full !h-full flex !items-center !justify-center" style="font-size: 2.5rem;">person</mat-icon>
                   </div>
                 </td>
-                <td class="px-[var(--px_16)] py-[var(--py_8)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.practitionerName }}</td>
-                <td class="px-[var(--px_16)] py-[var(--py_8)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.role }}</td>
+                <td class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+                2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+                px-[var(--px_16)] py-[var(--py_8)] text-[var(--color-content_1)]">{{ person.practitionerName }}</td>
+                <td class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+                2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+                px-[var(--px_16)] py-[var(--py_8)]  text-[var(--color-content_1)]">{{ person.role }}</td>
                 <td class="px-[var(--px_8)] py-[var(--py_8)] pt-[var(--pt_4)]">
                   <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer">
-                    <mat-icon class="text-base !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">edit</mat-icon>
+                    <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !w-[var(--w_16)] !h-[var(--h_16)]">edit</mat-icon>
                   </button>
                   <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)]" (click)="removeResponsible(i)">
-                    <mat-icon class="text-base !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">close</mat-icon>
+                    <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !w-[var(--w_16)] !h-[var(--h_16)]">close</mat-icon>
                   </button>
                 </td>
               </tr>
@@ -65,10 +75,10 @@
               
               <div class="ml-[var(--ml_auto)] flex flex-row gap-[var(--gap_8)] items-center">
                 <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer">
-                  <mat-icon class="text-base !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">edit</mat-icon>
+                  <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !w-[var(--w_16)] !h-[var(--h_16)]">edit</mat-icon>
                 </button>
                 <button class="ml-[var(--ml_auto)] text-[var(--color-content_95)] hover:text-[var(--color-content_97)]" (click)="removeResponsible(i)">
-                  <mat-icon class="text-base !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">close</mat-icon>
+                  <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !w-[var(--w_16)] !h-[var(--h_16)]">close</mat-icon>
                 </button>
               </div>
             </div>
@@ -78,9 +88,11 @@
     </ng-template>
 
     <div
-      class="flex w-fit btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_12)] py-[var(--py_5)] rounded-[var(--rounded_6)] mt-[var(--mt_16)]"  
+      class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
+      2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] 
+      flex w-fit btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_12)] py-[var(--py_5)] rounded-[var(--rounded_6)] mt-[var(--mt_16)]"  
       (click)="openAddModal()">
-      <mat-icon class="text-base !text-[12px] !w-[var(--w_12)] !h-[var(--h_12)]">add</mat-icon>
+      <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !w-[var(--w_12)] !h-[var(--h_12)]">add</mat-icon>
       {{ 'ADD' | translate }}
     </div>
 
@@ -90,10 +102,12 @@
     <div class="w-full h-[var(--h_1)] bg-[var(--color-content_16)] my-[var(--my_16)]"></div>
     <div class="flex justify-start gap-[var(--gap_16)]">
       <button class="btn-shadow px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded-[var(--rounded_6)] hover:bg-blue-700 transition" type="button" (click)="save()">
-        {{ 'SAVE' | translate }}
+        <p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+        2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]">{{ 'SAVE' | translate }}</p>
       </button>
       <button class="btn-shadow px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_75)] font-[var(--font_semi)] text-[var(--color-content_98)] rounded-[var(--rounded_6)] hover:bg-[var(--color-content_94)] transition" type="button">
-        {{ 'CLOSE' | translate }}
+        <p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+        2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]">{{ 'CLOSE' | translate }}</p>
       </button>
     </div>
   </div>
@@ -104,10 +118,12 @@
       <button class="absolute top-[var(--top_8)] right-[var(--right_8)] text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddModal()">
         <mat-icon>close</mat-icon>
       </button>
-      <h2 class="text-lg font-[var(--font_semi)] mb-[var(--mb_16)]">{{ 'ADD_RESPONSIBLE_DOCTOR/NURSES' | translate }}</h2>
+      <h2 class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+      2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] font-[var(--font_semi)] mb-[var(--mb_16)]">{{ 'ADD_RESPONSIBLE_DOCTOR/NURSES' | translate }}</h2>
       <form (ngSubmit)="saveNewResponsible()" autocomplete="off">
         <div class="mb-[var(--mb_12)]">
-          <label class="block text-sm mb-[var(--mb_4)]">{{ 'NAME' | translate }}</label>
+          <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+          2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]">{{ 'NAME' | translate }}</label>
           <app-select
             [options]="practitionerNames"
             [placeholder]=" 'ENTER_FULL_NAME' | translate"
@@ -119,7 +135,8 @@
 
         </div>
         <div class="mb-[var(--mb_12)]">
-          <label class="block text-sm mb-[var(--mb_4)]">{{ 'ROLE' | translate }}</label>
+          <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+          2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]">{{ 'ROLE' | translate }}</label>
           <app-input
             [(value)]="newResponsible.role"
             (valueChange)="newResponsible.role = $event"
@@ -129,8 +146,12 @@
           ></app-input>
         </div>
         <div class="flex justify-end gap-[var(--gap_8)] mt-[var(--mt_16)]">
-          <button type="button" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_9)] rounded" (click)="closeAddModal()">{{ 'CANCEL' | translate }}</button>
-          <button type="submit" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] rounded">{{ 'SAVE' | translate }}</button>
+          <button type="button" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_9)] rounded-[var(--rounded_6)]" (click)="closeAddModal()">
+            <p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+            2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]">{{ 'CANCEL' | translate }}</p></button>
+          <button type="submit" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] rounded-[var(--rounded_6)]">
+            <p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+            2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]">{{ 'SAVE' | translate }}</p></button>
         </div>
       </form>
     </div>

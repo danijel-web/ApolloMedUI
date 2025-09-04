@@ -1,56 +1,86 @@
 <app-top-menu></app-top-menu>
 
 <div class="flex gap-[var(--gap_32)] px-[var(--px_180)] py-[var(--py_32)] h-[var(--h_80vh)]">
-  <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_4)] w-full flex flex-col px-[var(--px_32)] py-[var(--py_24)] gap-[var(--gap_16)]">
-    <div class="font-[var(--font_semi)] text-[24px] text-[var(--color-content_76)]">{{ 'EMPLOYEE_PROFILE' | translate }}</div>
+  <div
+    class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_4)] w-full flex flex-col px-[var(--px_32)] py-[var(--py_24)] gap-[var(--gap_16)]">
+    <div class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px] 
+                2xl:!leading-[32px] xl:!leading-[28.5px] lg:!leading-[25.5px] md:!leading-[22.5px] sm:!leading-[19px] !leading-[16.5px]
+                font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'EMPLOYEE_PROFILE' | translate }}</div>
     <div class="flex border-b mb-[var(--mb_16)] border-[var(--color-content_4)]">
-      <button
-        class="px-[var(--px_12)] py-[var(--py_4)]"
+      <button class="px-[var(--px_12)] py-[var(--py_4)]"
         [ngClass]="{'border-b-2 border-[var(--color-content_74)] border-solid': selectedTab === 1}"
-        (click)="selectedTab = 1"
-      >{{ 'DETAILS' | translate }}</button>
-      <button
-        class="px-[var(--px_12)] py-[var(--py_4)]"
+        (click)="selectedTab = 1">{{ 'DETAILS' | translate }}</button>
+      <button class="px-[var(--px_12)] py-[var(--py_4)]"
         [ngClass]="{'border-b-2 border-[var(--color-content_74)] border-solid': selectedTab === 2}"
-        (click)="selectedTab = 2"
-      >{{ 'PASSWORD' | translate }}</button>
+        (click)="selectedTab = 2">{{ 'PASSWORD' | translate }}</button>
     </div>
     <div *ngIf="selectedTab === 1" class="w-[60%] flex flex-col gap-[var(--gap_24)]">
       <div class="flex flex-row gap-[var(--gap_32)]">
         <div class="flex flex-col gap-[var(--gap_10)] flex-1">
-          <div class="text-[18px] text-[var(--color-content_1)]">{{ 'VRK_NUMBERS' | translate }}</div>
-          <app-input [value]="virkNumber" placeholder="12345678"></app-input>
+          <div
+            class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_1)]">
+            {{ 'VRK_NUMBERS' | translate }}</div>
+          <app-input [value]="vrkNumber" placeholder="12345678"></app-input>
         </div>
         <div class="flex flex-col gap-[var(--gap_10)] flex-1">
-          <div class="text-[18px] text-[var(--color-content_1)]">{{ 'SK_NUMBERS' | translate }}</div>
+          <div
+            class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_1)]">
+            {{ 'SK_NUMBERS' | translate }}</div>
           <app-input [value]="skNumber" placeholder="SK-987654"></app-input>
         </div>
       </div>
       <div class="flex flex-col gap-[var(--gap_10)]">
-        <div class="text-[18px] text-[var(--color-content_1)]">{{ 'SPECIALIZATION' | translate }}</div>
+        <div
+          class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_1)]">
+          {{ 'SPECIALIZATION' | translate }}</div>
         <app-input [value]="specialization" placeholder="{{ 'CARDIOLOGY' | translate }}"></app-input>
       </div>
       <div class="flex flex-col gap-[var(--gap_10)]">
-        <div class="text-[18px] text-[var(--color-content_1)]">{{ 'OTHER_INFORMATION' | translate }}</div>
-        <textarea [(ngModel)]="otherInfo" rows="3" placeholder="{{ 'AVAILABLE_FOR_CONSULTATIONS_ON_WEEKENDS' | translate }}" 
-        class="form-shadow w-full border  border-[var(--color-content_39)] rounded-[var(--rounded_6)] px-[var(--px_16)] py-[var(--py_8)] focus:outline-none focus:border-blue-400 resize-none text-[18px] text-[var(--color-content_1)]" ></textarea>
+        <div
+          class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_1)]">
+          {{ 'OTHER_INFORMATION' | translate }}</div>
+        <textarea [(ngModel)]="otherInfo" rows="3"
+          placeholder="{{ 'AVAILABLE_FOR_CONSULTATIONS_ON_WEEKENDS' | translate }}"
+          class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+        2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+        form-shadow w-full border  border-[var(--color-content_39)] rounded-[var(--rounded_6)] px-[var(--px_16)] py-[var(--py_8)] focus:outline-none focus:border-blue-400 resize-none text-[var(--color-content_1)]"></textarea>
       </div>
-      <div class="mt-[var(--mt_8)] text-[var(--color-content_73)] text-[16px] font-[var(--font_semi)] rounded-[var(--rounded_6)] bg-[var(--color-content_74)] py-[var(--py_12)] px-[var(--px_18)] flex w-fit">{{ 'SAVE_CHANGES' | translate }}</div>
+      <div
+        class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+      2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] mt-[var(--mt_8)] text-[var(--color-content_73)] font-[var(--font_semi)] rounded-[var(--rounded_6)] bg-[var(--color-content_74)] py-[var(--py_12)] px-[var(--px_18)] flex w-fit">
+        {{ 'SAVE_CHANGES' | translate }}</div>
     </div>
     <div *ngIf="selectedTab === 2" class="w-[60%]  flex flex-col gap-[var(--gap_24)]">
       <div class="flex flex-col gap-[var(--gap_10)]">
-        <div class="text-[18px] text-[var(--color-content_1)]">{{ 'CURRENT_PASSWORD' | translate }}</div>
+        <div
+          class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_1)]">
+          {{ 'CURRENT_PASSWORD' | translate }}</div>
         <app-input type="password" [value]="currentPassword"></app-input>
       </div>
       <div class="flex flex-col gap-[var(--gap_10)]">
-        <div class="text-[18px] text-[var(--color-content_1)]">{{ 'NEW_PASSWORD' | translate }}</div>
+        <div
+          class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_1)]">
+          {{ 'NEW_PASSWORD' | translate }}</div>
         <app-input type="password" [value]="newPassword"></app-input>
       </div>
       <div class="flex flex-col gap-[var(--gap_10)]">
-        <div class="text-[18px] text-[var(--color-content_1)]">{{ 'CONFIRM_NEW_PASSWORD' | translate }}</div>
+        <div
+          class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_1)]">
+          {{ 'CONFIRM_NEW_PASSWORD' | translate }}</div>
         <app-input type="password" [value]="confirmNewPassword"></app-input>
       </div>
-      <div class="mt-[var(--mt_8)] text-[var(--color-content_73)] text-[16px] font-[var(--font_semi)] rounded-[var(--rounded_6)] bg-[var(--color-content_74)] py-[var(--py_12)] px-[var(--px_18)] flex w-fit">{{ 'SAVE_CHANGES' | translate }}</div>
+      <div
+        class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+      2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+      mt-[var(--mt_8)] text-[var(--color-content_73)] font-[var(--font_semi)] rounded-[var(--rounded_6)] bg-[var(--color-content_74)] py-[var(--py_12)] px-[var(--px_18)] flex w-fit">
+        {{ 'SAVE_CHANGES' | translate }}</div>
 
     </div>
   </div>

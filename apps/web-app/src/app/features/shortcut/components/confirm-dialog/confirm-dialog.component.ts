@@ -9,7 +9,9 @@ import { MatButtonModule } from '@angular/material/button';
   imports: [CommonModule, MatDialogModule, MatButtonModule],
   template: `
     <div class="p-[var(--p_24)] w-full">
-      <h2 class="text-[20px] font-[var(--font_medium)] text-[var(--color-content_98)] mb-[var(--mb_16)]">Delete Shortcut</h2>
+      <h2 class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
+2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px] 
+font-[var(--font_medium)] text-[var(--color-content_98)] mb-[var(--mb_16)]">Delete Shortcut</h2>
       <p class="text-[var(--color-content_96)] mb-[var(--mb_24)]">Are you sure you want to delete this shortcut?</p>
       <div class="flex justify-end gap-[var(--gap_8)]">
         <button mat-raised-button type="button" (click)="onCancel()"

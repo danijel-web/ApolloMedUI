@@ -1,6 +1,8 @@
 <table class="w-full bg-[var(--color-content_58)] border-none rounded-[var(--rounded_12)]">
 	<thead class="">
-		<tr class="bg-[var(--color-content_58)] text-left text-[15px] text-[var(--color-content_76)] h-[var(--h_20)]">
+		<tr class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+		2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
+		bg-[var(--color-content_58)] text-left text-[var(--color-content_76)] h-[var(--h_20)]">
 			<th class="">
 				<p class="leading-5">{{ 'REFERRING_DOCTOR' | translate }}</p>
 			</th>
@@ -15,7 +17,9 @@
 					<span class="flex items-center gap-[var(--gap_4)] leading-5">
 						{{ 'LAST_VISIT' | translate }}
 					</span>
-					<mat-icon class="transition-transform duration-200 align-middle !text-[15px] !mt-[var(--mt_8)] !text-[var(--color-content_87)]"
+					<mat-icon class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+					2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
+					transition-transform duration-200 align-middle !mt-[var(--mt_8)] !text-[var(--color-content_87)]"
 					>{{ sortDirection === 'asc' ?
 						'arrow_downward' : 'arrow_upward' }}</mat-icon>
 				</div>
@@ -30,13 +34,17 @@
 				<td>
 					<div class="px-[var(--px_12)] py-[var(--py_16)] border-l-[1px] border-b-[1px] border-t-[1px] border-[var(--color-content_39)] rounded-tl-[var(--rounded_12)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'rounded-bl-[var(--rounded_12)]'">
-						<p class="w-full pr-[var(--pr_4)] pl-[var(--pl_12)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-[var(--h_24)] text-[var(--color-content_5)] text-[18px] leading-6">{{ row.doctorName }}</p>
+						<p class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+						2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+						w-full pr-[var(--pr_4)] pl-[var(--pl_12)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-[var(--h_24)] text-[var(--color-content_5)]">{{ row.doctorName }}</p>
 					</div>
 				</td>
 				<td class="table-cell">
 					<div class="px-[var(--px_12)] py-[var(--py_16)] border-b-[1px] border-t-[1px] border-[var(--color-content_39)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : ''">
-						<p class="w-full pr-[var(--pr_4)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-[var(--h_24)] text-[var(--color-content_5)] text-[18px]  leading-6">
+						<p class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+						2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+						w-full pr-[var(--pr_4)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-[var(--h_24)] text-[var(--color-content_5)]">
 							{{ (row.eventType === '1' ? 'VISIT_NOTE' : row.eventType === '2' ? 'IMAGING' : 'LABORATORY_REFERRAL') | translate }}
 						</p>
 					</div>
@@ -44,13 +52,17 @@
 				<td class="table-cell">
 					<div class="px-[var(--px_12)] py-[var(--py_16)] h-full border-b-[1px] border-t-[1px] border-[var(--color-content_39)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : ''">
-						<p class="w-full h-full pr-[var(--pr_4)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-[var(--h_24)] text-[var(--color-content_5)] text-[18px]  leading-6">{{ row.doctorDepartment.split(' ')[0] | translate }} {{ row.doctorDepartment.split(' ')[1] }}</p>
+						<p class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+						2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+						w-full h-full pr-[var(--pr_4)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-[var(--h_24)] text-[var(--color-content_5)] ">{{ row.doctorDepartment.split(' ')[0] | translate }} {{ row.doctorDepartment.split(' ')[1] }}</p>
 					</div>
 				</td>
 				<td *ngIf="screenWidth >= 1420">
 					<div class="px-[var(--px_12)] py-[var(--py_16)] border-b-[1px] border-t-[1px] border-[var(--color-content_39)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : ''">
-						<p class="w-full pr-[var(--pr_4)] truncate min-h-[var(--h_24)] text-[var(--color-content_5)] text-[18px]  leading-6">{{ row.appointmentDateTime.split('T')[0] }}</p>
+						<p class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+						2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+						w-full pr-[var(--pr_4)] truncate min-h-[var(--h_24)] text-[var(--color-content_5)]">{{ row.appointmentDateTime.split('T')[0] }}</p>
 					</div>
 				</td>
 				<td>

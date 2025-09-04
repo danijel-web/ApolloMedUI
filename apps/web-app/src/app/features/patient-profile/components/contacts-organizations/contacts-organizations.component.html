@@ -10,26 +10,33 @@
   </div>
 
 <div *ngIf="!isLoading && !error" class=" w-full h-full">
-  <p class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'CONTACT_PERSONS' | translate }}</p>
+  <p class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
+            2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+            font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'CONTACT_PERSONS' | translate }}</p>
   <div class="flex items-center gap-[var(--gap_16)] mt-[var(--mt_16)]">
     <div
-      class=" btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_12)] py-[var(--py_5)] rounded-[var(--rounded_6)]"  
+      class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
+      2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] 
+       btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_12)] py-[var(--py_5)] rounded-[var(--rounded_6)]"  
       (click)="openAddContactModal()">
-      <mat-icon class="text-base !text-[12px] !w-[var(--w_12)] !h-[var(--h_12)]">add</mat-icon>
+      <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !w-[var(--w_12)] !h-[var(--h_12)]">add</mat-icon>
       {{ 'ADD' | translate }}
     </div>
     
   </div>
   <!-- Contact persons table -->
   <ng-container *ngIf="contactPersons.length === 0; else contactPersonsTable">
-    <p class="text-[var(--color-content_1)] text-[16px] leading-[21px] mt-[var(--mt_10)]">{{ 'NO_CONTACT_PERSONS_FOUND' | translate }}</p>
+    <p class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+    2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+    text-[var(--color-content_1)] mt-[var(--mt_10)]">{{ 'NO_CONTACT_PERSONS_FOUND' | translate }}</p>
   </ng-container>
   <ng-template #contactPersonsTable>
     <div class="overflow-x-auto mt-[var(--mt_32)]">
       <!-- Table for xl and up -->
       <table class="table-shadow min-w-full bg-[var(--color-content_73)] border border-[var(--color-content_75)] table" >
         <thead>
-          <tr class="bg-[var(--color-content_40)] text-[var(--color-content_76)] text-[16px] font-[var(--font_semi)] leading-[21px]">
+          <tr class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] bg-[var(--color-content_40)] text-[var(--color-content_76)] font-[var(--font_semi)]">
             <th class="px-[var(--px_24)] py-[var(--py_14)] text-left"><div class="rounded-[var(--rounded_12)]">{{ 'CONTACT_PERSON' | translate }}</div></th>
             <th class="px-[var(--px_24)] py-[var(--py_14)] text-left">{{ 'ADDRESS' | translate }}</th>
             <th class="px-[var(--px_24)] py-[var(--py_14)] text-left">{{ 'CONTACT_INFORMATION' | translate }}</th>
@@ -43,28 +50,38 @@
             <td class="px-[var(--px_24)] py-[var(--py_16)] h-full gap-[var(--gap_8)]">
               <div class="flex items-center gap-[var(--gap_8)]">
                 <div class="bg-[var(--color-content_55)] rounded-[var(--rounded_6)]">
-                  <mat-icon class="!text-[var(--color-content_13)] flex items-center justify-center !w-full !h-full !text-[40px]">person</mat-icon>
+                  <mat-icon class="!text-[var(--color-content_13)] flex items-center justify-center !w-full !h-full 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] !text-[20.5px]">person</mat-icon>
                 </div>
                 <div>
-                  <div class="text-[16px] text-[var(--color-content_76)] leading-[21px]">{{ person.fullName }}</div>
-                  <div class="text-[16px] text-[var(--color-content_76)] leading-[21px]">{{ person.relationship }}</div>
+                  <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+                  2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+                  text-[var(--color-content_76)]">{{ person.fullName }}</div>
+                  <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+                  2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]
+                   text-[var(--color-content_76)]">{{ person.relationship }}</div>
                   <div *ngIf="person.isPrimaryContact" class="inline-block bg-blue-100 text-blue-700 text-xs font-[var(--font_semi)] px-[var(--px_8)] py-[var(--py_2)] rounded mt-[var(--mt_4)]">{{ 'PRIMARY' | translate }}</div>
                 </div>
               </div>
             </td>
-            <td class="px-[var(--px_24)] py-[var(--py_16)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.streetAddress }}</td>
+            <td class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+            2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+            px-[var(--px_24)] py-[var(--py_16)]  text-[var(--color-content_1)]">{{ person.streetAddress }}</td>
             <td class="px-[var(--px_24)] py-[var(--py_16)]">
-              <div class="text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ 'EMAIL' | translate }}: {{ person.email }}</div>
-              <div class="text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ 'PHONE' | translate }}: {{ person.phoneNumber }}</div>
+              <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+              2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_1)]">{{ 'EMAIL' | translate }}: {{ person.email }}</div>
+              <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+              2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_1)]">{{ 'PHONE' | translate }}: {{ person.phoneNumber }}</div>
             </td>
-            <td class="px-[var(--px_24)] py-[var(--py_16)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.disclosureOfInformation ? ('ALLOWED' | translate) : ('NOT_ALLOWED' | translate) }}</td>
-            <td class="px-[var(--px_24)] py-[var(--py_16)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ person.isPayer ? ('YES' | translate) : ('NO' | translate) }}</td>
+            <td class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+            2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] px-[var(--px_24)] py-[var(--py_16)] text-[var(--color-content_1)]">{{ person.disclosureOfInformation ? ('ALLOWED' | translate) : ('NOT_ALLOWED' | translate) }}</td>
+            <td class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+            2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] px-[var(--px_24)] py-[var(--py_16)] text-[var(--color-content_1)]">{{ person.isPayer ? ('YES' | translate) : ('NO' | translate) }}</td>
             <td class="px-[var(--px24)] py-[var(--py_16)] pt-[var(--pt_4)]">
               <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="editContactPerson(person)">
-                <mat-icon class="text-base !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">edit</mat-icon>
+                <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !w-[var(--w_16)] !h-[var(--h_16)]">edit</mat-icon>
               </button>
               <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="removeContactPerson(person.id)">
-                <mat-icon class="text-base !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">close</mat-icon>
+                <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !w-[var(--w_16)] !h-[var(--h_16)]">close</mat-icon>
               </button>
             </td>
           </tr>
@@ -85,44 +102,62 @@
             </div>
             <div class="ml-[var(--ml_auto)] flex flex-row gap-[var(--gap_8)] items-center">
               <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="editContactPerson(person)">
-                <mat-icon class="text-base !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">edit</mat-icon>
+                <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !w-[var(--w_16)] !h-[var(--h_16)]">edit</mat-icon>
               </button>
               <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="removeContactPerson(person.id)">
-                <mat-icon class="text-base !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">close</mat-icon>
+                <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !w-[var(--w_16)] !h-[var(--h_16)]">close</mat-icon>
               </button>
             </div>
             
           </div>
-          <div class="text-[16px]"><span class="font-[var(--font_semi)]">{{ 'ADDRESS' | translate }}:</span> {{ person.streetAddress }}</div>
-          <div class="text-[16px]"><span class="font-[var(--font_semi)]">{{ 'EMAIL' | translate }}:</span> {{ person.email }}</div>
-          <div class="text-[16px]"><span class="font-[var(--font_semi)]">{{ 'PHONE' | translate }}:</span> {{ person.phoneNumber }}</div>
-          <div class="text-[16px]"><span class="font-[var(--font_semi)]">{{ 'DISCLOSURE_OF_INFORMATION' | translate }}:</span> {{ person.disclosureOfInformation ? 'Allowed' : 'Not allowed' }}</div>
-          <div class="text-[16px]"><span class="font-[var(--font_semi)]">{{ 'PAYER' | translate }}:</span> {{ person.isPayer ? 'Yes' : 'No' }}</div>
+          <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">
+<span class="font-[var(--font_semi)]">{{ 'ADDRESS' | translate }}:</span> {{ person.streetAddress }}</div>
+          <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">
+<span class="font-[var(--font_semi)]">{{ 'EMAIL' | translate }}:</span> {{ person.email }}</div>
+          <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">
+<span class="font-[var(--font_semi)]">{{ 'PHONE' | translate }}:</span> {{ person.phoneNumber }}</div>
+          <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">
+<span class="font-[var(--font_semi)]">{{ 'DISCLOSURE_OF_INFORMATION' | translate }}:</span> {{ person.disclosureOfInformation ? 'Allowed' : 'Not allowed' }}</div>
+          <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">
+<span class="font-[var(--font_semi)]">{{ 'PAYER' | translate }}:</span> {{ person.isPayer ? 'Yes' : 'No' }}</div>
         </div>
       </div> -->
     </div>
   </ng-template>
 
   <div class="mt-[var(--mt_40)]">
-    <p class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'ORGANIZATIONS' | translate }}</p>
+    <p class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
+              2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+              font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'ORGANIZATIONS' | translate }}</p>
     <div class="flex items-center gap-[var(--gap_16)] mt-[var(--mt_16)]">
       <div
-        class="btn-shadowflex flex-row items-center cursor-pointer gap-[var(--gap_4)] text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_12)] py-[var(--py_5)] rounded-[var(--rounded_6)]" 
+        class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
+        2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] 
+        btn-shadowflex flex-row items-center cursor-pointer gap-[var(--gap_4)] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_12)] py-[var(--py_5)] rounded-[var(--rounded_6)]" 
         (click)="openAddOrganizationModal()">
-        <mat-icon class="text-base !text-[12px] !w-[var(--w_12)] !h-[var(--h_12)]">add</mat-icon>
+        <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !w-[var(--w_12)] !h-[var(--h_12)]">add</mat-icon>
         {{ 'ADD' | translate }}
       </div>
       
     </div>
     <ng-container *ngIf="organizations.length === 0; else orgTable">
-      <p class="text-[16px] text-[var(--color-content_1)] leading-[21px] mt-[var(--mt_10)]">{{ 'NO_CONTACT_ORGANIZATIONS_FOUND' | translate }}</p>
+      <p class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+      2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]
+       text-[var(--color-content_1)] mt-[var(--mt_10)]">{{ 'NO_CONTACT_ORGANIZATIONS_FOUND' | translate }}</p>
     </ng-container>
     <ng-template #orgTable>
       <!-- Table for xl and up -->
       <div class="overflow-x-auto mt-[var(--mt_32)]">
         <table class="table-shadow min-w-full bg-[var(--color-content_73)] border border-[var(--color-content_75)] table" >
           <thead>
-            <tr class="bg-[var(--color-content_40)] text-[var(--color-content_76)] text-[16px] font-[var(--font_semi)] leading-[21px]">
+            <tr class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+            2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+            bg-[var(--color-content_40)] text-[var(--color-content_76)] font-[var(--font_semi)]">
               <th class="px-[var(--px_24)] py-[var(--py_14)] text-left">{{ 'NAME' | translate }}</th>
               <th class="px-[var(--px_24)] py-[var(--py_14)] text-left">{{ 'ADDRESS' | translate }}</th>
               <th class="px-[var(--px_24)] py-[var(--py_14)] text-left">{{ 'PHONE' | translate }}</th>
@@ -132,16 +167,24 @@
           </thead>
           <tbody>
             <tr *ngFor="let org of organizations; let i = index" class="border-t border-[var(--color-content_16)] text-sm h-[var(--h_72)]">
-              <td class="px-[var(--px_24)] py-[var(--py_14)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ org.organizationName }}</td>
-              <td class="px-[var(--px_24)] py-[var(--py_14)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ org.address }}</td>
-              <td class="px-[var(--px_24)] py-[var(--py_14)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ org.phoneNumber }}</td>
-              <td class="px-[var(--px_24)] py-[var(--py_14)] text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ org.email }}</td>
+              <td class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+px-[var(--px_24)] py-[var(--py_14)] text-[var(--color-content_1)]">{{ org.organizationName }}</td>
+              <td class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+px-[var(--px_24)] py-[var(--py_14)] text-[var(--color-content_1)]">{{ org.address }}</td>
+              <td class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+px-[var(--px_24)] py-[var(--py_14)] text-[var(--color-content_1)]">{{ org.phoneNumber }}</td>
+              <td class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+px-[var(--px_24)] py-[var(--py_14)] text-[var(--color-content_1)]">{{ org.email }}</td>
               <td class="px-[var(--px_24)] py-[var(--py_14)] pt-[var(--pt_4)]">
                 <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="editContactOrganization(org)">
-                  <mat-icon class="text-base !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">edit</mat-icon>
+                  <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !w-[var(--w_16)] !h-[var(--h_16)]">edit</mat-icon>
                 </button>
                 <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="organizations.splice(i, 1)">
-                  <mat-icon class="text-base !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">close</mat-icon>
+                  <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !w-[var(--w_16)] !h-[var(--h_16)]">close</mat-icon>
                 </button>
               </td>
             </tr>
@@ -154,10 +197,10 @@
               <div class="font-[var(--font_semi)] text-base">{{ org.organizationName }}</div>
               <div class="ml-[var(--ml_auto)] flex flex-row gap-[var(--gap_8)] items-center">
                 <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="editContactOrganization(org)">
-                  <mat-icon class="text-base !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">edit</mat-icon>
+                  <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]!w-[var(--w_16)] !h-[var(--h_16)]">edit</mat-icon>
                 </button>
                 <button class="text-[var(--color-content_95)] hover:text-[var(--color-content_97)] cursor-pointer" (click)="organizations.splice(i, 1)">
-                  <mat-icon class="text-base !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">close</mat-icon>
+                  <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !w-[var(--w_16)] !h-[var(--h_16)]">close</mat-icon>
                 </button>
               </div>
             </div>
@@ -175,10 +218,12 @@
 		<div class="w-full h-[var(--h_1)] bg-[var(--color-content_16)] mt-[var(--mt_40)] mb-[var(--mb_24)]"></div>
 		<div class="flex justify-start gap-[var(--gap_16)]">
 			<button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] font-[var(--font_semi)] rounded-[var(--rounded_6)] hover:bg-blue-700 transition btn-shadow " type="button" (click)="saveContactsOrganizations()">
-				{{ 'SAVE' | translate }}
+				<p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+				2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]">{{ 'SAVE' | translate }}</p> 
 			</button>
 			<button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_98)] font-[var(--font_semi)] rounded-[var(--rounded_6)] hover:bg-[var(--color-content_94)] transition btn-shadow " type="button" >
-				{{ 'CLOSE' | translate }}
+				<p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+				2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]">{{ 'CLOSE' | translate }}</p>
 			</button>
 		</div>
 	</div>
@@ -189,10 +234,12 @@
       <button class="absolute top-[var(--top_8)] right-[var(--right_8)] text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddModal()">
         <mat-icon>close</mat-icon>
       </button>
-      <h2 class="text-lg font-[var(--font_semi)] mb-[var(--mb_16)]">{{ 'ADD_CONTACT_PERSON' | translate }}</h2>
+      <h2 class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+      2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] font-[var(--font_semi)] mb-[var(--mb_16)]">{{ 'ADD_CONTACT_PERSON' | translate }}</h2>
       <form (ngSubmit)="saveNewContact()" autocomplete="off" class="flex-1 flex flex-col pr-[var(--pr_16)] overflow-y-auto hide-scrollbar">
         <div class="mb-[var(--mb_12)]">
-          <label class="block text-sm mb-[var(--mb_4)]">{{ 'FULL_NAME' | translate }}</label>
+          <label class="block 2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] mb-[var(--mb_4)]">{{ 'FULL_NAME' | translate }}</label>
           <app-input
             [(value)]="newContact['fullName']"
             (valueChange)="newContact['fullName'] = $event"
@@ -204,7 +251,8 @@
           ></app-input>
         </div>
         <div class="mb-[var(--mb_12)]">
-          <label class="block text-sm mb-[var(--mb_4)]">{{ 'EMAIL' | translate }}</label>
+          <label class="block 2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] mb-[var(--mb_4)]">{{ 'EMAIL' | translate }}</label>
           <app-input
             [(value)]="newContact['email']"
             (valueChange)="newContact['email'] = $event"
@@ -216,7 +264,8 @@
           ></app-input>
         </div>
         <div class="mb-[var(--mb_12)]">
-          <label class="block text-sm mb-[var(--mb_4)]">{{ 'PERSONAL_ID_NUMBER' | translate }}</label>
+          <label class="block 2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] mb-[var(--mb_4)]">{{ 'PERSONAL_ID_NUMBER' | translate }}</label>
           <app-input
             [(value)]="newContact['personalIdNumber']"
             (valueChange)="newContact['personalIdNumber'] = $event"
@@ -228,7 +277,8 @@
           ></app-input>
         </div>
         <div class="mb-[var(--mb_12)]">
-          <label class="block text-sm mb-[var(--mb_4)]">{{ 'RELATIONSHIP' | translate }}</label>
+          <label class="block 2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] mb-[var(--mb_4)]">{{ 'RELATIONSHIP' | translate }}</label>
           <app-input
             [(value)]="newContact['relationship']"
             (valueChange)="newContact['relationship'] = $event"
@@ -240,7 +290,8 @@
           ></app-input>
         </div>
         <div class="mb-[var(--mb_12)]">
-          <label class="block text-sm mb-[var(--mb_4)]">{{ 'STREET_ADDRESS' | translate }}</label>
+          <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">{{ 'STREET_ADDRESS' | translate }}</label>
           <app-input
             [(value)]="newContact['streetAddress']"
             (valueChange)="newContact['streetAddress'] = $event"
@@ -252,7 +303,8 @@
           ></app-input>
         </div>
         <div class="mb-[var(--mb_12)]">
-          <label class="block text-sm mb-[var(--mb_4)]">{{ 'ZIPCODE' | translate }}</label>
+          <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">{{ 'ZIPCODE' | translate }}</label>
           <app-input
             [(value)]="newContact['zipCode']"
             (valueChange)="newContact['zipCode'] = $event"
@@ -264,7 +316,8 @@
           ></app-input>
         </div>
         <div class="mb-[var(--mb_12)]">
-          <label class="block text-sm mb-[var(--mb_4)]">{{ 'CITY' | translate }}</label>
+          <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">{{ 'CITY' | translate }}</label>
           <app-input
             [(value)]="newContact['city']"
             (valueChange)="newContact['city'] = $event"
@@ -276,7 +329,8 @@
           ></app-input>
         </div>
         <div class="mb-[var(--mb_12)]">
-          <label class="block text-sm mb-[var(--mb_4)]">{{ 'PHONE_NUMBER' | translate }}</label>
+          <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">{{ 'PHONE_NUMBER' | translate }}</label>
           <app-input
             [(value)]="newContact['phoneNumber']"
             (valueChange)="newContact['phoneNumber'] = $event"
@@ -289,19 +343,26 @@
         </div>
         <div class="mb-[var(--mb_12)] flex items-center">
           <input type="checkbox" [(ngModel)]="newContact['disclosureOfInformation']" name="disclosure" class="mr-[var(--mr_8)]" />
-          <label>{{ 'DISCLOSURE_OF_INFORMATION' | translate }}</label>
+          <label class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">{{ 'DISCLOSURE_OF_INFORMATION' | translate }}</label>
         </div>
         <div class="mb-[var(--mb_12)] flex items-center">
           <input type="checkbox" [(ngModel)]="newContact['payer']" name="payer" class="mr-[var(--mr_8)]" />
-          <label>{{ 'PAYER' | translate }}</label>
+          <label class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">{{ 'PAYER' | translate }}</label>
         </div>
         <div class="mb-[var(--mb_12)] flex items-center">
           <input type="checkbox" [(ngModel)]="newContact['isPrimary']" name="isPrimary" class="mr-[var(--mr_8)]" />
-          <label>{{ 'PRIMARY_CONTACT' | translate }}</label>
+          <label class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">{{ 'PRIMARY_CONTACT' | translate }}</label>
         </div>
         <div class="flex justify-end gap-[var(--gap_8)] mt-[var(--mt_16)]">
-          <button type="button" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_9)] rounded-[var(--rounded_6)]" (click)="closeAddModal()">{{ 'CANCEL' | translate }}</button>
-          <button type="submit" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] rounded-[var(--rounded_6)]">{{ 'SAVE' | translate }}</button>
+          <button type="button" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_9)] rounded-[var(--rounded_6)] " (click)="closeAddModal()">
+            <p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+            2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]">{{ 'CANCEL' | translate }}</p></button>
+          <button type="submit" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] rounded-[var(--rounded_6)]">
+            <p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+            2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]">{{ 'SAVE' | translate }}</p></button>
         </div>
       </form>
     </div>
@@ -313,10 +374,12 @@
       <button class="absolute top-[var(--top_8)] right-[var(--right_8)] text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddOrganizationModal()">
         <mat-icon>close</mat-icon>
       </button>
-      <h2 class="text-lg font-[var(--font_semi)] mb-[var(--mb_16)]">{{ 'ADD_ORGANIZATION' | translate }}</h2>
+      <h2 class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+      2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] font-[var(--font_semi)] mb-[var(--mb_16)]">{{ 'ADD_ORGANIZATION' | translate }}</h2>
       <form (ngSubmit)="saveNewOrganization()" autocomplete="off">
         <div class="mb-[var(--mb_12)]">
-          <label class="block text-sm mb-[var(--mb_4)]">{{ 'ORGANIZATION_NAME' | translate }}</label>
+          <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">{{ 'ORGANIZATION_NAME' | translate }}</label>
           <app-input
             [(value)]="newOrganization.organizationName"
             (valueChange)="newOrganization.organizationName = $event"
@@ -328,7 +391,8 @@
           ></app-input>
         </div>
         <div class="mb-[var(--mb_12)]">
-          <label class="block text-sm mb-[var(--mb_4)]">{{ 'ADDRESS' | translate }}</label>
+          <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">{{ 'ADDRESS' | translate }}</label>
           <app-input
             [(value)]="newOrganization.address"
             (valueChange)="newOrganization.address = $event"
@@ -340,7 +404,8 @@
           ></app-input>
         </div>
         <div class="mb-[var(--mb_12)]">
-          <label class="block text-sm mb-[var(--mb_4)]">{{ 'PHONE_NUMBER' | translate }}</label>
+          <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">{{ 'PHONE_NUMBER' | translate }}</label>
           <app-input
             [(value)]="newOrganization.phoneNumber"
             (valueChange)="newOrganization.phoneNumber = $event"
@@ -352,7 +417,8 @@
           ></app-input>
         </div>
         <div class="mb-[var(--mb_12)]">
-          <label class="block text-sm mb-[var(--mb_4)]">{{ 'EMAIL' | translate }}</label>
+          <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]">{{ 'EMAIL' | translate }}</label>
           <app-input
             [(value)]="newOrganization.email"
             (valueChange)="newOrganization.email = $event"
@@ -364,8 +430,12 @@
           ></app-input>
         </div>
         <div class="flex justify-end gap-[var(--gap_8)] mt-[var(--mt_16)]">
-          <button type="button" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_9)] rounded-[var(--rounded_6)]" (click)="closeAddOrganizationModal()">{{ 'CANCEL' | translate }}</button>
-          <button type="submit" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] rounded-[var(--rounded_6)]">{{ 'SAVE' | translate }}</button>
+          <button type="button" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_9)] rounded-[var(--rounded_6)]" (click)="closeAddOrganizationModal()">
+            <p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+            2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]">{{ 'CANCEL' | translate }}</p></button>
+          <button type="submit" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] rounded-[var(--rounded_6)]">
+            <p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+            2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]">{{ 'SAVE' | translate }}</p></button>
         </div>
       </form>
     </div>

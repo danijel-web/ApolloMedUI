@@ -98,21 +98,6 @@
     --color-content_97: #374151;
     --color-content_98: #1f2937;
 
-      /* ≥2xl type ramp you shared */
-    --fs-10: 10px; --lh-10: 13px;
-    --fs-11: 11px; --lh-11: 15px;
-    --fs-12: 12px; --lh-12: 16px;
-    --fs-13: 13px; --lh-13: 17px;
-    --fs-14: 14px; --lh-14: 19px;
-    --fs-15: 15px; --lh-15: 20px;
-    --fs-16: 16px; --lh-16: 21px;
-    --fs-17: 17px; --lh-17: 22px;
-    --fs-18: 18px; --lh-18: 24px;
-    --fs-20: 20px; --lh-20: 27px;
-    --fs-24: 24px; --lh-24: 32px;
-    --fs-32: 32px; --lh-32: 43px;
-    --fs-40: 40px; /* no leading given */
-
     /* Radius */
     --rounded_0: 0px;
     --rounded_2: 2px;
@@ -523,6 +508,7 @@
     --left_131: 131px;
     --left_-22: -22px;
     --left_-25: -25px;
+
 }
 
 /* xl (≤ 1535px and ≥ 1280px) — scale 0.90 */
@@ -548,21 +534,6 @@
     --font_medium: 500;
     --font_semi: 600;
     --font_bold: 700;
-
-    /* Typography scale */
-    --fs-10: 9px;   --lh-10: 11.7px;
-    --fs-11: 9.9px; --lh-11: 13.5px;
-    --fs-12: 10.8px;--lh-12: 14.4px;
-    --fs-13: 11.7px;--lh-13: 15.3px;
-    --fs-14: 12.6px;--lh-14: 17.1px;
-    --fs-15: 13.5px;--lh-15: 18px;
-    --fs-16: 14.4px;--lh-16: 18.9px;
-    --fs-17: 15.3px;--lh-17: 19.8px;
-    --fs-18: 16.2px;--lh-18: 21.6px;
-    --fs-20: 18px;  --lh-20: 24.3px;
-    --fs-24: 21.6px;--lh-24: 28.8px;
-    --fs-32: 28.8px;--lh-32: 38.7px;
-    --fs-40: 36px;
 
     /* Margins */
     --mb_-2: -1.8px;
@@ -983,21 +954,6 @@
     --font_semi: 600;
     --font_bold: 700;
 
-    /* Typography */
-    --fs-10: 8px;   --lh-10: 10.4px;
-    --fs-11: 8.8px; --lh-11: 12px;
-    --fs-12: 9.6px; --lh-12: 12.8px;
-    --fs-13: 10.4px;--lh-13: 13.6px;
-    --fs-14: 11.2px;--lh-14: 15.2px;
-    --fs-15: 12px;  --lh-15: 16px;
-    --fs-16: 12.8px;--lh-16: 16.8px;
-    --fs-17: 13.6px;--lh-17: 17.6px;
-    --fs-18: 14.4px;--lh-18: 19.2px;
-    --fs-20: 16px;  --lh-20: 21.6px;
-    --fs-24: 19.2px;--lh-24: 25.6px;
-    --fs-32: 25.6px;--lh-32: 34.4px;
-    --fs-40: 32px;
-
     /* Margins, paddings, gaps, sizes, positions — scale 0.80 */
     --mb_-2: -1.6px;
     --mb_0: 0px;
@@ -1411,21 +1367,6 @@
     --font_medium: 500;
     --font_semi: 600;
     --font_bold: 700;
-
-    /* Typography */
-    --fs-10: 7px;   --lh-10: 9.1px;
-    --fs-11: 7.7px; --lh-11: 10.5px;
-    --fs-12: 8.4px; --lh-12: 11.2px;
-    --fs-13: 9.1px; --lh-13: 11.9px;
-    --fs-14: 9.8px; --lh-14: 13.3px;
-    --fs-15: 10.5px;--lh-15: 14px;
-    --fs-16: 11.2px;--lh-16: 14.7px;
-    --fs-17: 11.9px;--lh-17: 15.4px;
-    --fs-18: 12.6px;--lh-18: 16.8px;
-    --fs-20: 14px;  --lh-20: 18.9px;
-    --fs-24: 16.8px;--lh-24: 22.4px;
-    --fs-32: 22.4px;--lh-32: 30.1px;
-    --fs-40: 28px;
 
     /* Spacing etc. */
     --mb_-2: -1.4px;
@@ -1841,21 +1782,6 @@
     --font_semi: 600;
     --font_bold: 700;
 
-    /* Typography */
-    --fs-10: 6px;   --lh-10: 7.8px;
-    --fs-11: 6.6px; --lh-11: 9px;
-    --fs-12: 7.2px; --lh-12: 9.6px;
-    --fs-13: 7.8px; --lh-13: 10.2px;
-    --fs-14: 8.4px; --lh-14: 11.4px;
-    --fs-15: 9px;   --lh-15: 12px;
-    --fs-16: 9.6px; --lh-16: 12.6px;
-    --fs-17: 10.2px;--lh-17: 13.2px;
-    --fs-18: 10.8px;--lh-18: 14.4px;
-    --fs-20: 12px;  --lh-20: 16.2px;
-    --fs-24: 14.4px;--lh-24: 19.2px;
-    --fs-32: 19.2px;--lh-32: 25.8px;
-    --fs-40: 24px;
-
     /* Spacing etc. */
     --mb_-2: -1.2px;
     --mb_0: 0px;
@@ -2269,21 +2195,6 @@
     --font_medium: 500;
     --font_semi: 600;
     --font_bold: 700;
-
-    /* Typography */
-    --fs-10: 5.2px;  --lh-10: 6.76px;
-    --fs-11: 5.72px; --lh-11: 7.8px;
-    --fs-12: 6.24px; --lh-12: 8.32px;
-    --fs-13: 6.76px; --lh-13: 8.84px;
-    --fs-14: 7.28px; --lh-14: 9.88px;
-    --fs-15: 7.8px;  --lh-15: 10.4px;
-    --fs-16: 8.32px; --lh-16: 10.92px;
-    --fs-17: 8.84px; --lh-17: 11.44px;
-    --fs-18: 9.36px; --lh-18: 12.48px;
-    --fs-20: 10.4px; --lh-20: 14.04px;
-    --fs-24: 12.48px;--lh-24: 16.64px;
-    --fs-32: 16.64px;--lh-32: 22.36px;
-    --fs-40: 20.8px;
 
     /* Spacing etc. */
     --mb_-2: -1.04px;

@@ -28,7 +28,9 @@
   <!-- Mobile User List Overlay (screen < 1024px) -->
   <!-- <div *ngIf="screenWidth < 1024 && showUserList" class="fixed z-40 top-[var(--top_0)] left-0 w-[var(--w_300)] h-full bg-[var(--color-content_73)] overflow-y-auto p-[var(--p_16)] border border-[var(--color-content_4)] rounded-tr-[var(--rounded_12)] rounded-tb-[var(--rounded_12)]">
     <div class="flex justify-between items-center mb-[var(--mb_16)] p-[var(--p_16)]">
-      <div class="text-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
+      <div class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
+                  2xl:!leading-[32px] xl:!leading-[28.5px] lg:!leading-[25.5px] md:!leading-[22.5px] sm:!leading-[19px] !leading-[16.5px] 
+                  font-[var(--font_semi)] text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
       <button (click)="toggleUserList()" aria-label="Close user list">
         <mat-icon>close</mat-icon>
       </button>
@@ -37,12 +39,19 @@
     <div *ngFor="let user of userList" class="px-[var(--px_16)]">
       <div class="border-b border-[var(--color-content_4)] py-[var(--py_16)] gap-[var(--gap_8)] mt-[var(--mt_8)] cursor-pointer" (click)="selectUser(user.name); toggleUserList()">
         <div class="flex flex-row justify-between items-center" >
-          <span class="font-[var(--font_semi)] text-[var(--color-content_76)] text-[16px]">{{ user.name }} - {{ user.age }} y</span>
-          <span class="text-[14px] text-[var(--color-content_8)]">{{ user.date | date:'shortTime' }}</span>
+          <span class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+font-[var(--font_semi)] text-[var(--color-content_76)] ">{{ user.name }} - {{ user.age }} y</span>
+          <span class=" 2xl:!text-[14px] xl:!text-[12.5px] lg:!text-[11px] md:!text-[9.5px] sm:!text-[8.5px] !text-[7.5px]
+2xl:!leading-[19px] xl:!leading-[17px] lg:!leading-[15px] md:!leading-[13.5px] sm:!leading-[11.5px] !leading-[10px]
+ text-[var(--color-content_8)]">{{ user.date | date:'shortTime' }}</span>
         </div>
         <div class="relative">
-          <div class="text-[14px] text-[var(--color-content_1)]" [ngClass]="{ 'blur-[3px]': selectedSender !== user.name }">{{ user.message }}</div>
-          <div class="absolute right-[var(--right_0)] top-[var(--top_0)] bg-[var(--color-content_52)] text-[var(--color-content_73)] text-[13px] px-[var(--px_6)] rounded-[var(--rounded_full)]">2</div>
+          <div class=" 2xl:!text-[14px] xl:!text-[12.5px] lg:!text-[11px] md:!text-[9.5px] sm:!text-[8.5px] !text-[7.5px]
+2xl:!leading-[19px] xl:!leading-[17px] lg:!leading-[15px] md:!leading-[13.5px] sm:!leading-[11.5px] !leading-[10px] text-[var(--color-content_1)]" [ngClass]="{ 'blur-[3px]': selectedSender !== user.name }">{{ user.message }}</div>
+          <div class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
+2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] 
+absolute right-[var(--right_0)] top-[var(--top_0)] bg-[var(--color-content_52)] text-[var(--color-content_73)]  px-[var(--px_6)] rounded-[var(--rounded_full)]">2</div>
         </div>
       </div>
     </div>
@@ -51,17 +60,26 @@
   <!-- Desktop user List Sidebar (screen >= 1024px) -->
   <div *ngIf="!isLoading && !error && messages.length > 0" 
     class="rounded-[var(--rounded_12)] bg-[var(--color-content_73)] px-[var(--px_24)] py-[var(--py_16)] flex flex-col w-1/4 border border-[var(--color-content_4)] h-full  min-w-[var(--w_300)]">
-    <div class="text-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
+    <div class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
+                2xl:!leading-[32px] xl:!leading-[28.5px] lg:!leading-[25.5px] md:!leading-[22.5px] sm:!leading-[19px] !leading-[16.5px]
+                font-[var(--font_semi)] text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
     <app-input class="mt-[var(--mt_16)]" [(value)]="searchTerm" placeholder="{{ 'SEARCH_FOR_A_PATIENT_OR_DOCTOR_CONVERSATION' | translate }}" suffixIcon="search"></app-input>
     <div *ngFor="let user of userList">
       <div class="flex flex-col border-b border-[var(--color-content_4)] py-[var(--py_16)] gap-[var(--gap_8)] mt-[var(--mt_8)] cursor-pointer" (click)="selectUser(user.name)">
         <div class="flex flex-row justify-between items-center" >
-          <span class="font-[var(--font_semi)] text-[var(--color-content_76)] text-[16px]">{{ user.name }} - {{ user.age }} y</span>
-          <span class="text-[14px] text-[var(--color-content_8)]">{{ user.date | date:'shortTime' }}</span>
+          <span class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+          font-[var(--font_semi)] text-[var(--color-content_76)]">{{ user.name }} - {{ user.age }} y</span>
+          <span class=" 2xl:!text-[14px] xl:!text-[12.5px] lg:!text-[11px] md:!text-[9.5px] sm:!text-[8.5px] !text-[7.5px]
+          2xl:!leading-[19px] xl:!leading-[17px] lg:!leading-[15px] md:!leading-[13.5px] sm:!leading-[11.5px] !leading-[10px] text-[var(--color-content_8)]">{{ user.date | date:'shortTime' }}</span>
         </div>
         <div class="relative">
-          <div class="text-[14px] text-[var(--color-content_1)]" [ngClass]="{ 'blur-[3px]': selectedSender !== user.name }">{{ user.message }}</div>
-          <div class="absolute right-[var(--right_0)] top-[var(--top_0)] bg-[var(--color-content_52)] text-[var(--color-content_73)] text-[13px] px-[var(--px_6)] rounded-[var(--rounded_full)]">2</div>
+          <div class=" 2xl:!text-[14px] xl:!text-[12.5px] lg:!text-[11px] md:!text-[9.5px] sm:!text-[8.5px] !text-[7.5px]
+          2xl:!leading-[19px] xl:!leading-[17px] lg:!leading-[15px] md:!leading-[13.5px] sm:!leading-[11.5px] !leading-[10px]
+           text-[var(--color-content_1)]" [ngClass]="{ 'blur-[3px]': selectedSender !== user.name }">{{ user.message }}</div>
+          <div class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
+          2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] 
+          absolute right-[var(--right_0)] top-[var(--top_0)] bg-[var(--color-content_52)] text-[var(--color-content_73)] px-[var(--px_6)] rounded-[var(--rounded_full)]">2</div>
         </div>
       </div>
     </div>
@@ -94,8 +112,13 @@
   <ng-template #chatContent>
     <div class="flex flex-row items-center justify-between border-b border-[var(--color-content_4)] pb-[var(--pb_16)]">
       <div class="flex flex-col gap-[var(--gap_2)]">
-        <div class="font-[var(--font_semi)] text-[18px] text-[var(--color-content_76)] cursor-pointer">{{ selectedSender }} - 25 - {{ 'YEAR_OLD' | translate }}</div>
-        <div *ngIf="currentUrl === 'patient'" class="text-[11px] font-[var(--font_semi)] text-[var(--color-content_9)] py-[var(--py_2)] px-[var(--px_6)] bg-[var(--color-content_75)] rounded-[var(--rounded_10)] w-fit">{{ 'PATIENT_BIG' | translate }}</div>
+        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+        2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+        font-[var(--font_semi)] text-[var(--color-content_76)] cursor-pointer">{{ selectedSender }} - 25 - {{ 'YEAR_OLD' | translate }}</div>
+        <div *ngIf="currentUrl === 'patient'" 
+        class="2xl:!text-[11px] xl:!text-[9.5px] lg:!text-[8.5px] md:!text-[7.5px] sm:!text-[6.5px] !text-[5.5px]
+        2xl:!leading-[15px] xl:!leading-[13.5px] lg:!leading-[12px] md:!leading-[10.5px] sm:!leading-[9px] !leading-[7.5px]
+         font-[var(--font_semi)] text-[var(--color-content_9)] py-[var(--py_2)] px-[var(--px_6)] bg-[var(--color-content_75)] rounded-[var(--rounded_10)] w-fit">{{ 'PATIENT_BIG' | translate }}</div>
       </div>
       <div class="relative flex flex-row items-center gap-[var(--gap_16)] w-1/3">
         <app-input class="w-full" [(value)]="searchMessage" placeholder="{{ 'SEARCH' | translate }}..." suffixIcon="search"></app-input>
@@ -103,15 +126,18 @@
         <div *ngIf="showOptionsMenu" class="absolute right-[var(--right_24)] top-[var(--top_0)] bg-[var(--color-content_73)] border border-[var(--color-content_4)] rounded-[var(--rounded_10)] z-10 flex flex-col gap-[var(--gap_16)] p-[var(--p_16)]">
           <div class="flex flex-row items-center gap-[var(--gap_8)]">
             <input type="checkbox" [(ngModel)]="isDumbfound">
-            <div class="text-[16px] text-[var(--color-content_1)]">{{ 'DUMBFOUND' | translate }}</div>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_1)]">{{ 'DUMBFOUND' | translate }}</div>
           </div>
           <div class="flex flex-row items-center gap-[var(--gap_8)]">
             <input type="checkbox" [(ngModel)]="isExport">
-            <div class="text-[16px] text-[var(--color-content_1)]">{{ 'EXPORT_1' | translate }}</div>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_1)]">{{ 'EXPORT_1' | translate }}</div>
           </div>
           <div class="flex flex-row items-center gap-[var(--gap_8)]">
             <input type="checkbox" [(ngModel)]="isFile">
-            <div class="text-[16px] text-[var(--color-content_1)]">{{ 'FILE' | translate }}</div>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_1)]">{{ 'FILE' | translate }}</div>
           </div>
         </div>
       </div>
@@ -119,21 +145,28 @@
     <div class="flex-1 py-[var(--py_24)] flex flex-col gap-[var(--gap_8)] overflow-y-auto">
       <div class="flex flex-row items-center justify-between my-[var(--my_16)]">
         <div class="h-[var(--h_1)] w-[40%] bg-[var(--color-content_39)]"></div>
-        <div class="text-[14px] text-[var(--color-content_2)] text-[16px]">{{ 'TODAY' | translate }}</div>
+        <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
+        2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+        text-[var(--color-content_2)]">{{ 'TODAY' | translate }}</div>
         <div class="h-[var(--h_1)] w-[40%] bg-[var(--color-content_39)]"></div>
       </div>
       <ng-container *ngFor="let msg of filteredMessageList">
         <div class="flex flex-row items-center justify-between" *ngIf="msg.sender === selectedSender">
           <div class="flex flex-col gap-[var(--gap_6)] w-2/3">
-            <div class="text-[13px] text-[var(--color-content_2)]"> {{ msg.sender }} &#8226; {{ msg.createdAt | date:'shortTime' }} &#8226; {{ 'SENT_VIA' | translate }} {{ msg.equipment }}</div>
-            <div class="p-[var(--p_16)] text-[16px] text-[var(--color-content_1)] rounded-tl-[var(--rounded_0)] rounded-tr-[var(--rounded_12)] rounded-bl-[var(--rounded_12)] rounded-br-[var(--rounded_12)] bg-[var(--color-content_35)]">{{ msg.content }}</div>
+            <div class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
+            2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] text-[var(--color-content_2)]"> {{ msg.sender }} &#8226; {{ msg.createdAt | date:'shortTime' }} &#8226; {{ 'SENT_VIA' | translate }} {{ msg.equipment }}</div>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+            2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]
+            p-[var(--p_16)] text-[var(--color-content_1)] rounded-tl-[var(--rounded_0)] rounded-tr-[var(--rounded_12)] rounded-bl-[var(--rounded_12)] rounded-br-[var(--rounded_12)] bg-[var(--color-content_35)]">{{ msg.content }}</div>
           </div>
           <div class="w-1/3"> </div>
         </div>
         <div class="flex flex-row items-center justify-between" *ngIf="msg.sender !== selectedSender">
           <div class="w-1/3"> </div>
           <div class="flex flex-col gap-[var(--gap_6)] w-2/3">
-            <div class="p-[var(--p_16)] text-[16px] text-[var(--color-content_73)] rounded-tl-[var(--rounded_12)] rounded-tr-[var(--rounded_0)] rounded-bl-[var(--rounded_12)] rounded-br-[var(--rounded_12)] bg-[var(--color-content_74)] text-end">{{ msg.content }}</div>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+            2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]
+            p-[var(--p_16)] text-[var(--color-content_73)] rounded-tl-[var(--rounded_12)] rounded-tr-[var(--rounded_0)] rounded-bl-[var(--rounded_12)] rounded-br-[var(--rounded_12)] bg-[var(--color-content_74)] text-end">{{ msg.content }}</div>
             <div class="text-[13px] text-[var(--color-content_2)]">{{ 'YOU' | translate }} &#8226; {{ msg.createdAt | date:'shortTime' }}</div>
           </div>
         </div>
@@ -143,7 +176,9 @@
       <app-input [(value)]="enteredMessage" placeholder="{{ 'WRITE_MESSAGE' | translate }}..."></app-input>
       <div class="flex flex-row gap-[var(--gap_0)] items-center justify-between">
         <div class="flex flex-row items-center gap-[var(--gap_10)]">
-          <span class="!text-[var(--color-content_9)] text-[18px] cursor-pointer">Aa</span>
+          <span class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+          2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+          !text-[var(--color-content_9)] cursor-pointer">Aa</span>
           <div class="w-[var(--w_1)] h-[var(--h_18)] bg-[var(--color-content_4)] mx-[var(--mx_4)]"></div>
           <mat-icon class="rotate-45 !text-[var(--color-content_9)] cursor-pointer">attach_file</mat-icon>
           <mat-icon class="!text-[var(--color-content_9)] cursor-pointer">wallpaper</mat-icon>
@@ -153,9 +188,12 @@
         </div>
         <div class="flex items-center"
               class="flex flex-row gap-[var(--gap_10)]">
-            <div class="bg-[var(--color-content_54)] text-[var(--color-content_10)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)] text-[14px] cursor-pointer">{{ 'SEND_EMAIL' | translate }}</div>
-            <div class="bg-[var(--color-content_74)] text-[var(--color-content_10)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)] text-[14px] cursor-pointer" (click)="sendTextMessage()">{{ 'SEND_TEXT_MESSAGE' | translate }}</div>
-            <div class="bg-[var(--color-content_52)] text-[var(--color-content_10)] px-[var(--px_16)] py-[var(--py_4)] rounded-[var(--rounded_6)] text-[14px] cursor-pointer">{{ 'SEND' | translate }}</div>
+            <div class="bg-[var(--color-content_54)] text-[var(--color-content_10)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)]  2xl:!text-[14px] xl:!text-[12.5px] lg:!text-[11px] md:!text-[9.5px] sm:!text-[8.5px] !text-[7.5px]
+2xl:!leading-[19px] xl:!leading-[17px] lg:!leading-[15px] md:!leading-[13.5px] sm:!leading-[11.5px] !leading-[10px] cursor-pointer">{{ 'SEND_EMAIL' | translate }}</div>
+            <div class="bg-[var(--color-content_74)] text-[var(--color-content_10)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)]  2xl:!text-[14px] xl:!text-[12.5px] lg:!text-[11px] md:!text-[9.5px] sm:!text-[8.5px] !text-[7.5px]
+2xl:!leading-[19px] xl:!leading-[17px] lg:!leading-[15px] md:!leading-[13.5px] sm:!leading-[11.5px] !leading-[10px] cursor-pointer" (click)="sendTextMessage()">{{ 'SEND_TEXT_MESSAGE' | translate }}</div>
+            <div class="bg-[var(--color-content_52)] text-[var(--color-content_10)] px-[var(--px_16)] py-[var(--py_4)] rounded-[var(--rounded_6)]  2xl:!text-[14px] xl:!text-[12.5px] lg:!text-[11px] md:!text-[9.5px] sm:!text-[8.5px] !text-[7.5px]
+2xl:!leading-[19px] xl:!leading-[17px] lg:!leading-[15px] md:!leading-[13.5px] sm:!leading-[11.5px] !leading-[10px] cursor-pointer">{{ 'SEND' | translate }}</div>
           </div>
       </div>
     </div>

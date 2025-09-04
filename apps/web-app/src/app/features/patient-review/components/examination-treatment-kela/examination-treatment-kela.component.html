@@ -1,52 +1,82 @@
 <div class="flex flex-col gap-[var(--gap_24)]">
   <div class="flex flex-row gap-[var(--gap_16)]">
     <div class="w-3/4">
-      <label class="block mb-[var(--mb_10)] text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PATIENT_NAME' | translate }}</label>
+      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px] 
+      2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+      block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'PATIENT_NAME' | translate }}</label>
       <app-input [(value)]="data.patientName" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="patientNameError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div class="w-1/4">
-      <label class="block mb-[var(--mb_10)] text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
+      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px] 
+      2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+      block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
       <app-input [(value)]="data.personalId" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="personalIdError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ personalIdErrorMessage | translate }}</div>
     </div>
   </div>
 
   <div class="flex flex-col border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_24)] gap-[var(--gap_19)]">
-    <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'THE_MATTER_CONCERNS' | translate }}</label>
+    <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+    2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+    block text-[var(--color-content_5)]">{{ 'THE_MATTER_CONCERNS' | translate }}</label>
     <div class="flex flex-row gap-[var(--gap_16)] items-center">
       <div class="flex items-start gap-[var(--gap_8)]">
           <input type="radio" class="mt-[var(--mt_6)]" [(ngModel)]="data.theMatterConcerns" (ngModalChange)="onFieldChange()" name="theMatterConcerns" value="diseaseTreatment"  />
-          <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'ILLNESS_OR_DENTAL_CARE' | translate }}</label>
+          <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+ text-[var(--color-content_5)]">{{ 'ILLNESS_OR_DENTAL_CARE' | translate }}</label>
       </div>
       <div class="flex items-start gap-[var(--gap_8)]">
           <input type="radio" class="mt-[var(--mt_6)]" [(ngModel)]="data.theMatterConcerns" (ngModalChange)="onFieldChange()" name="theMatterConcerns" value="fullDentureTreatment" />
-          <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'FULL_PROSTHESIS_TREATMENT' | translate }}</label>
+          <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+ text-[var(--color-content_5)]">{{ 'FULL_PROSTHESIS_TREATMENT' | translate }}</label>
       </div>
       <div class="flex items-start gap-[var(--gap_8)]">
           <input type="radio" class="mt-[var(--mt_6)]" [(ngModel)]="data.theMatterConcerns" (ngModalChange)="onFieldChange()" name="theMatterConcerns" value="psychologistExamination" />
-          <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'EXAMINATION_PERFORMED_BY_A_PSYCHOLOGIST' | translate }}</label>
+          <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+ text-[var(--color-content_5)]">{{ 'EXAMINATION_PERFORMED_BY_A_PSYCHOLOGIST' | translate }}</label>
       </div>
     </div>
   </div>
 
   <div class="flex flex-col pb-[var(--pb_8)]">
-      <label class="block text-[18px] leading-[24px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'EXAMINATIONS_OR_PROCEDURES' | translate }}</label>
-      <label class="block text-[18px] leading-[24px] mt-[var(--mb_10)] text-[var(--color-content_5)]"> - {{ 'EXAMINATIONS_OR_TREATMENTS_PRESCRIBED' | translate }}</label>
-      <label class="block text-[18px] leading-[24px] mt-[var(--mt_3)] text-[var(--color-content_5)]"> - {{ 'PSYCHOLOGICAL_EXAMINATIONS_ORDERED' | translate }}</label>
+      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+block font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'EXAMINATIONS_OR_PROCEDURES' | translate }}</label>
+      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+block mt-[var(--mb_10)] text-[var(--color-content_5)]"> - {{ 'EXAMINATIONS_OR_TREATMENTS_PRESCRIBED' | translate }}</label>
+      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+block mt-[var(--mt_3)] text-[var(--color-content_5)]"> - {{ 'PSYCHOLOGICAL_EXAMINATIONS_ORDERED' | translate }}</label>
   </div>
 
   <div class="flex flex-col border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_24)]">
-      <label class="block text-[18px] leading-[24px] mb-[var(--mb_12)] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'ENTER_IN_THE_TABLE_THE_CODE' | translate }}.</label>
+      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+block mb-[var(--mb_12)] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'ENTER_IN_THE_TABLE_THE_CODE' | translate }}.</label>
       <!-- Table for xl and up -->
       <table class="w-full border border-[var(--color-content_39)] rounded-[var(--rounded_12)] table">
         <thead>
           <tr class="bg-[var(--color-content_59)]">
-            <th class="px-[var(--px_24)] py-[var(--py_9)] border border-[var(--color-content_39)] text-[18px] leading-[24px] text-[var(--color-content_5)] text-left w-1/6">{{ 'CODE' | translate }}</th>
-            <th class="px-[var(--px_24)] py-[var(--py_9)] border border-[var(--color-content_39)] text-[18px] leading-[24px] text-[var(--color-content_5)] text-left w-2/6">{{ 'EXAMINATION_OR_TREATMENT_PROCEDURE' | translate }}</th>
-            <th class="px-[var(--px_24)] py-[var(--py_9)] border border-[var(--color-content_39)] text-[18px] leading-[24px] text-[var(--color-content_5)] text-left w-1/6">{{ 'DATE_OF_VISIT' | translate }}</th>
-            <th class="px-[var(--px_24)] py-[var(--py_9)] border border-[var(--color-content_39)] text-[18px] leading-[24px] text-[var(--color-content_5)] text-left w-1/6">{{ 'COST' | translate }}</th>
-            <th class="px-[var(--px_24)] py-[var(--py_9)] border border-[var(--color-content_39)] text-[18px] leading-[24px] text-[var(--color-content_5)] text-left w-1/6">{{ 'REIMBURSEMENT' | translate }}</th>
+            <th class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+px-[var(--px_24)] py-[var(--py_9)] border border-[var(--color-content_39)] text-[var(--color-content_5)] text-left w-1/6">{{ 'CODE' | translate }}</th>
+            <th class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+px-[var(--px_24)] py-[var(--py_9)] border border-[var(--color-content_39)] text-[var(--color-content_5)] text-left w-2/6">{{ 'EXAMINATION_OR_TREATMENT_PROCEDURE' | translate }}</th>
+            <th class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+px-[var(--px_24)] py-[var(--py_9)] border border-[var(--color-content_39)] text-[var(--color-content_5)] text-left w-1/6">{{ 'DATE_OF_VISIT' | translate }}</th>
+            <th class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+px-[var(--px_24)] py-[var(--py_9)] border border-[var(--color-content_39)] text-[var(--color-content_5)] text-left w-1/6">{{ 'COST' | translate }}</th>
+            <th class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+px-[var(--px_24)] py-[var(--py_9)] border border-[var(--color-content_39)] text-[var(--color-content_5)] text-left w-1/6">{{ 'REIMBURSEMENT' | translate }}</th>
           </tr>
         </thead>
         <tbody>
@@ -74,9 +104,13 @@
           </tr>
           <!-- Summary/info rows for xl and up -->
           <tr>
-            <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top text-[18px] leading-[24px] font-[var(--font_semi)] text-[var(--color-content_5)]" style="vertical-align: top;">{{ 'NAME_OF_THE_EXAMINING_UNIT' | translate }}</td>
+            <td class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+            2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+            px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top font-[var(--font_semi)] text-[var(--color-content_5)]" style="vertical-align: top;">{{ 'NAME_OF_THE_EXAMINING_UNIT' | translate }}</td>
             <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top" colspan="2">
-              <label class="text-[18px] text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
+              <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+              2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+               text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
               <div>
                 <textarea [(ngModel)]="data.nameOfTheExaminingUnit1" (ngModalChange)="onFieldChange()" rows="5" 
                  class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
@@ -84,7 +118,9 @@
               </div>
             </td>
             <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top">
-              <label class="text-[18px] leading-[24px] text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'TOTAL_COSTS' | translate }}</label>
+              <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+ text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'TOTAL_COSTS' | translate }}</label>
               <div>
                 <textarea [(ngModel)]="data.totalCosts" (ngModalChange)="onFieldChange()" rows="5" 
                  class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_12)] py-[var(--py_11)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
@@ -92,7 +128,9 @@
               </div>
             </td>
             <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top">
-              <label class="text-[18px] leading-[24px] text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'TOTAL_REIMBURSEMENTS' | translate }}</label>
+              <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+ text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'TOTAL_REIMBURSEMENTS' | translate }}</label>
               <div>
                 <textarea [(ngModel)]="data.totalReimbursements" (ngModalChange)="onFieldChange()" rows="5" 
                  class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_12)] py-[var(--py_11)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
@@ -101,9 +139,13 @@
             </td>
           </tr>
           <tr>
-              <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top text-[18px] font-[var(--font_semi)] text-[var(--color-content_5)]" style="vertical-align: top;">{{ 'ADDITIONAL_INFORMATION' | translate }}</td>
+              <td class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+              2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+              px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top  font-[var(--font_semi)] text-[var(--color-content_5)]" style="vertical-align: top;">{{ 'ADDITIONAL_INFORMATION' | translate }}</td>
               <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top" colspan="2">
-                <label class="text-[18px] leading-[24px] text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
+                <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+ text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
                 <div>
                   <textarea [(ngModel)]="data.nameOfTheExaminingUnit2" (ngModalChange)="onFieldChange()" rows="5" 
                    class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
@@ -111,7 +153,9 @@
                 </div>
               </td>
               <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top" colspan="2">
-                <label class="text-[18px] leading-[24px] text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'PATIENT_CO_PAYMENT_SHARE' | translate }}</label>
+                <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+ text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'PATIENT_CO_PAYMENT_SHARE' | translate }}</label>
                 <div>
                   <textarea [(ngModel)]="data.patientCoPaymentShare" (ngModalChange)="onFieldChange()" rows="5" 
                    class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_12)] py-[var(--py_11)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
@@ -120,31 +164,45 @@
               </td>
             </tr>
             <tr>
-              <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top text-[18px] font-[var(--font_semi)] text-[var(--color-content_5)]" style="vertical-align: top;">{{ 'SIGNATURE_OF_THE_PHYSICIAN_OR_DENTIST' | translate }}</td>
+              <td class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+              2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+              px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top font-[var(--font_semi)] text-[var(--color-content_5)]" style="vertical-align: top;">{{ 'SIGNATURE_OF_THE_PHYSICIAN_OR_DENTIST' | translate }}</td>
               <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top" colspan="2">
-                <label class="text-[18px]  leading-[24px] text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'PLACE_AND_TIME_SIGNATURE_OF_THE_PHYSICIAN' | translate }}</label>
+                <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+ text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'PLACE_AND_TIME_SIGNATURE_OF_THE_PHYSICIAN' | translate }}</label>
                 <div>
                   <textarea [(ngModel)]="data.placeAndTimeSignature" (ngModalChange)="onFieldChange()" rows="5" 
                    class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
                   <div *ngIf="placeAndTimeSignatureError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
               </td>
-              <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top text-[18px] text-[var(--color-content_5)]" style="vertical-align: top;" colspan="2">
-                <label class="text-[18px]  leading-[24px] text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'PHYSICIAN_OR_DENTIST_WORKPLACE' | translate }}</label>
+              <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top text-[var(--color-content_5)]" style="vertical-align: top;" colspan="2">
+                <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+ text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'PHYSICIAN_OR_DENTIST_WORKPLACE' | translate }}</label>
                 <div class="flex items-center gap-[var(--gap_8)] mt-[var(--mt_16)]">
                   <input type="radio" [(ngModel)]="data.physicianOrDentistWorkplace" (ngModalChange)="onFieldChange()" name="physicianOrDentistWorkplace" value="privateHealthcare" />
-                  <label class="text-[18px]  leading-[24px] text-[var(--color-content_5)]">{{ 'PRIVATE_HEALTHCARE' | translate }}</label>
+                  <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+ text-[var(--color-content_5)]">{{ 'PRIVATE_HEALTHCARE' | translate }}</label>
                 </div>
                 <div class="flex items-center gap-[var(--gap_8)] mt-[var(--mt_16)]">
                   <input type="radio" [(ngModel)]="data.physicianOrDentistWorkplace" (ngModalChange)="onFieldChange()" name="physicianOrDentistWorkplace" value="publicHealthcare" />
-                  <label class="text-[18px]  leading-[24px] text-[var(--color-content_5)]">{{ 'PUBLIC_HEALTHCARE' | translate }}</label>
+                  <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+ text-[var(--color-content_5)]">{{ 'PUBLIC_HEALTHCARE' | translate }}</label>
                 </div>
               </td>
             </tr>
             <tr>
-              <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top text-[18px] font-[var(--font_semi)] text-[var(--color-content_5)]" style="vertical-align: top;">{{ 'SIGNATURE_OF_THE_PERSON_WHO_TOOK' | translate }}</td>
+              <td class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+              2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+              px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top  font-[var(--font_semi)] text-[var(--color-content_5)]" style="vertical-align: top;">{{ 'SIGNATURE_OF_THE_PERSON_WHO_TOOK' | translate }}</td>
               <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)]" colspan="4">
-                <label class="text-[18px]  leading-[24px] text-[var(--color-content_5)] align-top mb-[var(--mb_10)]">{{ 'PLACE_AND_TIME_NAME_AND_REGISTRATION_NUMBER' | translate }}</label>
+                <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+                2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+                 text-[var(--color-content_5)] align-top mb-[var(--mb_10)]">{{ 'PLACE_AND_TIME_NAME_AND_REGISTRATION_NUMBER' | translate }}</label>
                 <div>
                   <textarea [(ngModel)]="data.placeAndTheTimeName" (ngModalChange)="onFieldChange()" rows="5" 
                    class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
@@ -186,17 +244,20 @@
         <!-- Summary/info cards for smaller screens -->
         <!-- <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)]">
           <div class="mb-[var(--mb_8)] font-[var(--font_semi)]">{{ 'NAME_OF_THE_EXAMINING_UNIT' | translate }}</div>
-          <div class="mb-[var(--mb_8)]"><label class="text-[18px]  leading-[24px] text-[var(--color-content_5)]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
+          <div class="mb-[var(--mb_8)]"><label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_5)]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
             <textarea [(ngModel)]="data.nameOfTheExaminingUnit1" (ngModalChange)="onFieldChange()" rows="5" 
              class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
             <div *ngIf="nameOfTheExaminingUnit1Error" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
-          <div class="mb-[var(--mb_8)]"><label class="text-[18px]  leading-[24px] text-[var(--color-content_5)]">{{ 'TOTAL_COSTS' | translate }}</label>
+          <div class="mb-[var(--mb_8)]"><label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_5)]">{{ 'TOTAL_COSTS' | translate }}</label>
             <textarea [(ngModel)]="data.totalCosts" (ngModalChange)="onFieldChange()" rows="5" 
              class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_12)] py-[var(--py_11)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
             <div *ngIf="totalCostsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
-          <div class="mb-[var(--mb_8)]"><label class="text-[18px]  leading-[24px] text-[var(--color-content_5)]">{{ 'TOTAL_REIMBURSEMENTS' | translate }}</label>
+          <div class="mb-[var(--mb_8)]"><label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_5)]">{{ 'TOTAL_REIMBURSEMENTS' | translate }}</label>
             <textarea [(ngModel)]="data.totalReimbursements" (ngModalChange)="onFieldChange()" rows="5" 
              class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_12)] py-[var(--py_11)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
             <div *ngIf="totalReimbursementsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
@@ -204,12 +265,14 @@
         </div>
         <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)]">
           <div class="mb-[var(--mb_8)] font-[var(--font_semi)]">{{ 'ADDITIONAL_INFORMATION' | translate }}</div>
-          <div class="mb-[var(--mb_8)]"><label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
+          <div class="mb-[var(--mb_8)]"><label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_5)]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
             <textarea [(ngModel)]="data.nameOfTheExaminingUnit2" (ngModalChange)="onFieldChange()" rows="5" 
              class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
             <div *ngIf="nameOfTheExaminingUnit2Error" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
-          <div class="mb-[var(--mb_8)]"><label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PATIENT_CO_PAYMENT_SHARE' | translate }}</label>
+          <div class="mb-[var(--mb_8)]"><label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_5)]">{{ 'PATIENT_CO_PAYMENT_SHARE' | translate }}</label>
             <textarea [(ngModel)]="data.patientCoPaymentShare" (ngModalChange)="onFieldChange()" rows="5" 
              class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_12)] py-[var(--py_11)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
             <div *ngIf="patientCoPaymentShareError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
@@ -217,42 +280,51 @@
         </div>
         <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)]">
           <div class="mb-[var(--mb_8)] font-[var(--font_semi)]">{{ 'SIGNATURE_OF_THE_PHYSICIAN_OR_DENTIST' | translate }}</div>
-          <div class="mb-[var(--mb_8)]"><label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PLACE_AND_TIME_SIGNATURE_OF_THE_PHYSICIAN' | translate }}</label>
+          <div class="mb-[var(--mb_8)]"><label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_5)]">{{ 'PLACE_AND_TIME_SIGNATURE_OF_THE_PHYSICIAN' | translate }}</label>
             <textarea [(ngModel)]="data.placeAndTimeSignature" (ngModalChange)="onFieldChange()" rows="5" 
              class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
             <div *ngIf="placeAndTimeSignatureError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
-          <div class="mb-[var(--mb_8)]"><label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PHYSICIAN_OR_DENTIST_WORKPLACE' | translate }}</label>
+          <div class="mb-[var(--mb_8)]"><label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_5)]">{{ 'PHYSICIAN_OR_DENTIST_WORKPLACE' | translate }}</label>
           <div class="flex items-start gap-[var(--gap_8)] mt-[var(--mt_16)]">
             <input type="radio" class="mt-[var(--mt_6)]" [(ngModel)]="data.physicianOrDentistWorkplace" (ngModalChange)="onFieldChange()" value="privateHealthcare" />
-            <label class="text-[18px]  leading-[24px] text-[var(--color-content_5)]">{{ 'PRIVATE_HEALTHCARE' | translate }}</label>
+            <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_5)]">{{ 'PRIVATE_HEALTHCARE' | translate }}</label>
           </div>
           <div class="flex items-start gap-[var(--gap_8)] mt-[var(--mt_16)]">
             <input type="radio" class="mt-[var(--mt_6)]" [(ngModel)]="data.physicianOrDentistWorkplace" (ngModalChange)="onFieldChange()" value="publicHealthcare" />
-            <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PUBLIC_HEALTHCARE' | translate }}</label>
+            <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_5)]">{{ 'PUBLIC_HEALTHCARE' | translate }}</label>
           </div>
         </div>
       </div> -->
-      <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)]">
+      <!-- <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)]">
         <div class="mb-[var(--mb_8)] font-[var(--font_semi)]">{{ 'SIGNATURE_OF_THE_PERSON_WHO_TOOK' | translate }}</div>
-        <div class="mb-[var(--mb_8)]"><label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PLACE_AND_TIME_NAME_AND_REGISTRATION_NUMBER' | translate }}</label>
+        <div class="mb-[var(--mb_8)]"><label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
+          2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_5)]">{{ 'PLACE_AND_TIME_NAME_AND_REGISTRATION_NUMBER' | translate }}</label>
           <textarea [(ngModel)]="data.placeAndTheTimeName" (ngModalChange)="onFieldChange()" rows="5" 
            class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
           <div *ngIf="placeAndTheTimeNameError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
-      </div>
+      </div> -->
   </div>
     
   <div class="flex flex-row mt-[var(--mt_24)] gap-[var(--gap_24)] items-center justify-end">
     <div (click)="onSaveClick()">
       <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)]  btn-shadow ">
-        <div class="!text-[16px] leading-[21px]  text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+        <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+        2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]
+         text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
       </div>
     </div>
     <div>
       <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow "
           (click)="onCloseSidebar()">
-        <div class="!text-[16px]  leading-[21px] text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
+        <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+        2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]
+         text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
       </div>
     </div>
   </div>

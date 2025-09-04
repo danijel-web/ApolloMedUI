@@ -1,5 +1,7 @@
 <div class="p-[var(--p_24)] w-full">
-	<h2 class="text-[20px] font-[var(--font_medium)] text-[var(--color-content_98)] mb-[var(--mb_24)]">{{ isEditMode ? 'Edit Shortcut' : 'Create New Shortcut' }}</h2>
+	<p class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
+	2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+	 font-[var(--font_medium)] text-[var(--color-content_98)] mb-[var(--mb_24)]">{{ isEditMode ? 'Edit Shortcut' : 'Create New Shortcut' }}</p>
 
 	<div class="flex flex-col gap-[var(--gap_16)]">
 		<div class="w-full flex flex-col gap-y-2">
@@ -28,7 +30,9 @@
 					<mat-icon class="!text-[var(--color-content_97)]">{{ icon.name }}</mat-icon>
 					<span class="text-xs text-[var(--color-content_94)] [var(--mt_4)]">{{ icon.text }}</span>
 					<mat-icon *ngIf="selectedIcon === icon.name"
-						class="absolute top-[var(--top_0)] right-[var(--right_0)] text-[var(--color-content_74)] !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)] !text-green-400">
+						class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+						2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+						absolute top-[var(--top_0)] right-[var(--right_0)] text-[var(--color-content_74)]  !w-[var(--w_16)] !h-[var(--h_16)] !text-green-400">
 						check_circle
 					</mat-icon>
 				</div>

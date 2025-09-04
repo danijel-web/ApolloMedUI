@@ -4,7 +4,9 @@
       <mat-icon class="mr-[var(--mr_8)]">{{prefixIcon}}</mat-icon>
     </ng-container>
     <ng-container *ngIf="isOpen">
-      <input type="text" [(ngModel)]="filterText" (focus)="onInputFocus()" class="flex-grow border-none outline-none bg-transparent text-left text-[15px] text-[var(--color-content_97)]" (click)="$event.stopPropagation()" />
+      <input type="text" [(ngModel)]="filterText" (focus)="onInputFocus()" class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+      2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
+      flex-grow border-none outline-none bg-transparent text-left  text-[var(--color-content_97)]" (click)="$event.stopPropagation()" />
     </ng-container>
     <ng-container *ngIf="!isOpen">
       <span class="flex-grow text-left" *ngIf="selected.length; else placeholderBlock">

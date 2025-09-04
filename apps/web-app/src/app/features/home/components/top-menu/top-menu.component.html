@@ -21,10 +21,14 @@
             [class.text-[var(--color-content_94)]]="activeMenuValue === item.value"
           >
             <div class="relative rounded-[var(--rounded_12)] px-[var(--px_12)] pb-[var(--pb_8)] pt-[var(--pt_9)]" style="background: linear-gradient(to bottom, var(--color-content_40), var(--color-content_70));">
-              <mat-icon class="!text-[40px] !w-[var(--w_40)] !h-[var(--h_40)] rounded-[var(--rounded_12)] !text-[var(--color-content_68)]">{{ item.icon }}</mat-icon>
-              <span *ngIf="item.badge" class="absolute -top-1 -right-[var(--right_4)] bg-blue-600 text-[var(--color-content_73)] text-[10px] rounded-[var(--rounded_full)] px-[var(--px_4)]">{{ item.badge }}</span>
+              <mat-icon class="2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] !text-[20.5px] 
+                               !w-[var(--w_40)] !h-[var(--h_40)] rounded-[var(--rounded_12)] !text-[var(--color-content_68)]">{{ item.icon }}</mat-icon>
+              <span *ngIf="item.badge" class="2xl:!text-[10px] xl:!text-[9px] lg:!text-[8px] md:!text-[7px] sm:!text-[6px] !text-[5.5px]
+              2xl:!leading-[13px] xl:!leading-[11.5px] lg:!leading-[10.5px] md:!leading-[9px] sm:!leading-[7.5px] !leading-[6.5px] 
+              absolute -top-1 -right-[var(--right_4)] bg-blue-600 text-[var(--color-content_73)] rounded-[var(--rounded_full)] px-[var(--px_4)]">{{ item.badge }}</span>
             </div>
-            <span class="mt-[var(--mt_10)] text-[15px] text-[var(--color-content_76)]  text-center">{{ item.label | translate }}</span>
+            <span class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+            2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] mt-[var(--mt_10)] text-[var(--color-content_76)]  text-center">{{ item.label | translate }}</span>
           </div>
         </a>
       </ng-container>

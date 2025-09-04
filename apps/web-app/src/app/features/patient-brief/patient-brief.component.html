@@ -14,14 +14,19 @@
 	<div *ngIf="!isLoading && !error && patient" class="w-[var(--w_530)]  bg-[var(--color-content_40)] border-[1px] border-[var(--color-content_4)] rounded-[var(--rounded_12)] shadow-sm mb-[var(--mb_16)] p-[var(--p_24)] flex flex-col">
 		<div class="flex flex-row justify-between items-start">
 			<div>
-				<div class="font-[var(--font_semi)] text-[var(--color-content_76)] text-[20px]">
+				<div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
+				            2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+				            font-[var(--font_semi)] text-[var(--color-content_76)]">
 					{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} v {{ patient.gender }}
 				</div>
-				<div class="text-[var(--color-content_96)] text-[15px] mt-[var(--mt_10)]">
+				<div class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+				2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] text-[var(--color-content_96)] mt-[var(--mt_10)]">
 					{{ 'PATIENT_ID' | translate }}: {{ patient.patientId }}
 				</div>
 			</div>
-			<div class="text-[var(--color-content_96)] text-[15px]">
+			<div class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+			2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
+			text-[var(--color-content_96)]">
 				{{ 'LAST_VISIT' | translate }}:<br>
 				<span class="font-[var(--font_normal)]">{{ patient.lastVisitDate || ('NO_VISITS' | translate) }}</span>
 			</div>
@@ -30,17 +35,22 @@
 
 	<!-- Action Card -->
 	<div *ngIf="!isLoading && !error && patient" class="w-[var(--w_530)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_16)] shadow-sm px-[var(--px_72)] pt-[var(--pt_64)] pb-[var(--pb_48)] text-center">
-		<div class="text-[20px] font-[var(--font_medium)] text-[var(--color-content_76)] mb-[var(--mb_32)]">
-			{{ 'CREATE_NEW_EVENT' | translate }}
+		<div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
+		            2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+		            font-[var(--font_medium)] text-[var(--color-content_76)] mb-[var(--mb_32)]">{{ 'CREATE_NEW_EVENT' | translate }}
 		</div>
 		<div class="flex flex-row gap-[var(--gap_16)] justify-center mt-[var(--mt_40)]">
 			<button mat-flat-button color="primary"
-				class="!bg-[var(--color-content_83)] !text-[var(--color-content_73)] !rounded !px-[var(--px_18)] !py-[var(--py_12)] !text-[15px] !font-[var(--font_semi)] !cursor-pointer"
+				class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+				2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
+				!bg-[var(--color-content_83)] !text-[var(--color-content_73)] !rounded !px-[var(--px_18)] !py-[var(--py_12)] !font-[var(--font_semi)] !cursor-pointer"
 				(click)="createVisit()">
 				{{ 'CREATE_NEW_VISIT_BUTTON' | translate }}
 			</button>
 			<button mat-flat-button color="primary"
-				class="!bg-[var(--color-content_84)] !text-[var(--color-content_73)] !rounded !px-[var(--px_18)] !py-[var(--py_12)] !text-[15px] !font-[var(--font_semi)] !cursor-pointer"
+				class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
+				2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
+				!bg-[var(--color-content_84)] !text-[var(--color-content_73)] !rounded !px-[var(--px_18)] !py-[var(--py_12)] !font-[var(--font_semi)] !cursor-pointer"
 				(click)="viewPatient()">
 				{{ 'VIEW_PATIENT_BUTTON' | translate }}
 			</button>
