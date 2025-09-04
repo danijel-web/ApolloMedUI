@@ -12,11 +12,10 @@
 
   <!-- Patient Data -->
   <div *ngIf="!isLoading && !error && patient" class="flex w-full gap-[var(--gap_8)] relative">
-    <div *ngIf="currentOpenSidebar === null; else showSidebarButtons" class="flex flex-col !flex-shrink-0 gap-[var(--gap_24)] hidden xl:flex 2xl:w-[var(--w_350)] w-[var(--w_250)] overflow-y-auto hide-scrollbar pb-[var(--pb_40)]" 
+    <div *ngIf="currentOpenSidebar === null; else showSidebarButtons" class="flex flex-col !flex-shrink-0 gap-[var(--gap_24)] flex w-[var(--w_350)] overflow-y-auto hide-scrollbar pb-[var(--pb_40)]" 
     [ngStyle]="{ height: 'calc(100vh - 96px)' }">
       <mat-card class="!rounded-[var(--rounded_12)] !bg-[var(--color-content_40)] !border-[var(--color-content_4)] !border-[1px] !rounded-[var(--rounded_12)] !shadow-none p-[var(--p_24)]">
-        <div class="font-[var(--font_bold)] text-[20px] text-[var(--color-content_76)] leading-[27px]">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }}
-          v {{ patient.gender }}</div>
+        <div class="font-[var(--font_bold)] text-[20px] text-[var(--color-content_76)] leading-[27px]">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} y {{ patient.gender }}</div>
         <div class="text-[18px] text-[var(--color-content_1)] mt-[var(--mt_8)] leading-6">{{ 'SOTU' | translate }}: {{ patient.patientId }}</div>
         <div class="mt-[var(--mt_14)] flex flex-col gap-[var(--gap_12)]">
           <app-diagnosis-info [label]="'PHONE_NUMBER' | translate" [value]="patient.phoneNumber"></app-diagnosis-info>
@@ -24,14 +23,14 @@
           <app-diagnosis-info [label]="'LANGUAGE' | translate" [value]="patient.language"></app-diagnosis-info>
         </div>
 
-        <div *ngIf="eventId" class="flex 2xl:flex-row flex-col items-center gap-[var(--gap_16)] mt-[var(--mt_21)]">
-          <div class="flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_47)] transition pt-[var(--pt_12)] pb-[var(--pb_13)]  rounded-[var(--rounded_6)] w-[var(--w_143)] btn-shadow ">
-            <mat-icon class="!text-[var(--color-content_73)]">forum</mat-icon>
-            <div class="!text-[16px] text-[var(--color-content_73)] text-center ml-[var(--ml_8)]">{{ 'MESSAGE' | translate }}</div>
+        <div *ngIf="eventId" class="flex flex-row items-center gap-[var(--gap_16)] mt-[var(--mt_21)]">
+          <div class="flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_47)] gap-[var(--gap_8)] transition py-[var(--pt_12)] px-[var(--px_25)]  rounded-[var(--rounded_6)] btn-shadow ">
+            <mat-icon class="!text-[var(--color-content_73)] !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">forum</mat-icon>
+            <div class="!text-[16px] text-[var(--color-content_73)] text-center">{{ 'MESSAGE' | translate }}</div>
           </div>
-          <div class="flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_12)] transition pt-[var(--pt_12)] pb-[var(--pb_13)] rounded-[var(--rounded_6)] w-[var(--w_143)] btn-shadow ">
-            <mat-icon class="!text-[var(--color-content_73)]">videocam</mat-icon>
-            <div class="!text-[16px] text-[var(--color-content_73)] text-center ml-[var(--ml_6)]">{{ 'VIDEO_CALL' | translate }}</div>
+          <div class="flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_12)] gap-[var(--gap_8)] transition py-[var(--pt_12)] px-[var(--px_25)]  rounded-[var(--rounded_6)] btn-shadow ">
+            <mat-icon class="!text-[var(--color-content_73)] !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">videocam</mat-icon>
+            <div class="!text-[16px] text-[var(--color-content_73)] text-center">{{ 'VIDEO_CALL' | translate }}</div>
           </div>
         </div>
       </mat-card>
@@ -103,28 +102,26 @@
             <div class="flex flex-col gap-[var(--gap_24)] mt-[var(--mt_24)]">
               <p class="text-[24px] text-[var(--color-content_76)] font-[var(--font_semi)] leading-8">{{ 'PREVIOUS_EVENTS' | translate }}</p>
               <mat-card class="!rounded-[var(--rounded_12)] !shadow-none !border-[var(--color-content_39)] !border-[1px] !p-[var(--p_24)] !bg-[var(--color-content_58)]">
-                <div class="flex flex-col md:flex-row gap-[var(--gap_24)]">
-                  <div class="relative md:w-2/3 w-full">
+                <div class="flex flex-row gap-[var(--gap_24)]">
+                  <div class="relative w-2/3">
                     <input type="text" [placeholder]="'SEARCH_PATIENT' | translate"
                       class="w-full h-[var(--h_42)] shadow-[1px] rounded-[var(--rounded_4)] p-[var(--p_8)] outline-none border-[1px] border-[var(--color-content_39)] focus:border-[var(--color-content_94)] focus:shadow-[1px] focus:shadow-[var(--color-content_94)] px-[var(--px_16)] py-[var(--py_9)] placeholder-[var(--color-content_2)] text-[15px] bg-[var(--color-content_73)]"
                       [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
                     <mat-icon class="absolute right-[var(--right_8)] top-1/2 -translate-y-1/2 z-100 !text-[var(--color-content_85)]">search</mat-icon>
                   </div>
-                  <app-select class="md:w-1/3 w-full !h-[var(--h_42)] text-[15px] text-[var(--color-content_9)]" [options]="dateOptions"
+                  <app-select class="w-1/3 !h-[var(--h_42)] text-[15px] text-[var(--color-content_9)]" [options]="dateOptions"
                   placeholder="{{ 'SELECT' | translate }}" [value]="selectedDate"
                     (valueChange)="onSelectDateChange($event)"></app-select>
                 </div>
-                <div class="w-full mt-[var(--mt_24)] flex flex-col gap-[6px]">
+                <div class="w-full mt-[var(--mt_14)] flex flex-col gap-[6px]">
                   <div class="flex flex-row items-center justify-between">
                     <p class="text-[15px] text-[var(--color-content_76)] font-[var(--font_semi)] leading-5">{{ 'FILTER' | translate }}:</p>
-                    <div class="md:mt-[var(--mt_0)] mt-[var(--mt_16)]">
-                      <app-expand-toggle-button [label]="'EXPAND_ALL' | translate" [expanded]="isExpanded"
-                        (expandedChange)="onExpandToggle($event)"class="mb-[var(--mb_16)]"></app-expand-toggle-button>
-                    </div>
+                    <app-expand-toggle-button [label]="'EXPAND_ALL' | translate" [expanded]="isExpanded"
+                      (expandedChange)="onExpandToggle($event)"></app-expand-toggle-button>
                   </div>
-                  <div class="w-full flex 3xl:flex-row flex-col 3xl:items-center 3xl:justify-between">
-                    <div class="flex 2xl:flex-row flex-col gap-[var(--gap_16)] 3xl:gap-[var(--gap_24)]">
-                      <div class="flex sm:flex-row flex-col gap-[var(--gap_8)]">
+                  <div class="w-full flex flex-row">
+                    <div class="flex flex-row gap-[var(--gap_24)]">
+                      <div class="flex flex-row gap-[var(--gap_8)]">
                         <button mat-stroked-button
                           class="!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[15px] !text-[var(--color-content_76)] !h-[var(--h_31)]" (click)="showLabResults()">{{
                             'LAB_RESULTS' | translate }}</button>
@@ -132,7 +129,7 @@
                           class="!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[15px] !text-[var(--color-content_76)] !h-[var(--h_31)]">{{
                           'IMAGING_REPORTS' | translate }}</button>
                       </div>
-                      <div class="flex sm:flex-row flex-col gap-[var(--gap_8)]">
+                      <div class="flex flex-row gap-[var(--gap_8)]">
                         <button mat-stroked-button (click)="openMedicationList()"
                           class="!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[15px] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
                           'MEDICATION_LIST' | translate }}</button>
@@ -148,7 +145,7 @@
                       </div>
                     </div>  
                   </div>
-                  <div class="mt-[var(--mt_34)]">
+                  <div class="mt-[var(--mt_30)]">
                     <app-accordian-table [data]="tableData" [expandedIndexes]="expandedIndexes"
                       (expandedIndexesChange)="onExpandedIndexesChange($event)">
                     </app-accordian-table>
@@ -162,8 +159,8 @@
     </ng-template>
     
 
-    <div class="overflow-y-auto w-[var(--w_280)] pb-[var(--pb_40)] hide-scrollbar !hidden xl:!block" [ngStyle]="{ height: eventId ? 'calc(100vh - 96px)' : '192px' }">
-      <mat-card class="!rounded-[var(--rounded_12)] !shadow-none !hidden xl:!block !flex !flex-shrink-0 !w-[var(--w_280)] items-center !bg-[var(--color-content_73)] !border-[var(--color-content_39)] !border-[1px]">
+    <div class="overflow-y-auto w-[var(--w_280)] pb-[var(--pb_40)] hide-scrollbar !block" [ngStyle]="{ height: eventId ? 'calc(100vh - 96px)' : '192px' }">
+      <mat-card class="!rounded-[var(--rounded_12)] !shadow-none !block !flex !flex-shrink-0 !w-[var(--w_280)] items-center !bg-[var(--color-content_73)] !border-[var(--color-content_39)] !border-[1px]">
         <div class="w-full px-[var(--px_24)] h-full flex flex-col gap-[var(--gap_24)] items-center" [ngClass]="{'justify-center py-[var(--py_32)]': !eventId, 'justify-start py-[var(--py_24)]': eventId}">
           <ng-container *ngIf="!eventId">
             <div class="text-[20px] text-[var(--color-content_5)] font-[var(--font_semi)] text-center">{{ 'CREATE_NEW_DIAGNOSIS' | translate }}</div>
@@ -226,7 +223,7 @@
           </ng-container>
         </div>
       </mat-card>
-      <div *ngIf="eventId" class="!hidden xl:!block">
+      <div *ngIf="eventId" class="!block">
         <div class="btn-shadow w-full flex flex-row mt-[var(--mt_24)] items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)]" (click)="onOpenCloseEventModal()"
       >
           <div class="!text-[16px] text-[var(--color-content_73)] font-[var(--font_semi)] flex text-center items-center">{{ 'CLOSE_THIS_EVENT' | translate }}</div>
@@ -419,8 +416,8 @@
   </div>
 
   <!-- Overlay -->
-  <div *ngIf="isSidebarOpen" class="fixed inset-0 bg-opacity-10 z-40 xl:hidden" (click)="closeSidebar()">
-  </div>
+  <!-- <div *ngIf="isSidebarOpen" class="fixed inset-0 bg-opacity-10 z-40 xl:hidden" (click)="closeSidebar()">
+  </div> -->
 
   <!-- Sidebar -->
   <div [class]="'fixed top-[65px] left-0 h-full px-[var(--px_16)] py-[var(--py_24)] z-50 transform transition-transform duration-300 ease-in-out xl:hidden bg-[var(--color-content_58)] shadow-lg border-r-[1px] border-[var(--color-content_39)] ' + 
@@ -457,7 +454,7 @@
   </div>
 
   <!-- Floating Buttons -->
-  <div class="xl:hidden fixed bottom-[var(--bottom_24)] right-[var(--right_24)] z-50 flex flex-col gap-[var(--gap_16)]">
+  <!-- <div class="xl:hidden fixed bottom-[var(--bottom_24)] right-[var(--right_24)] z-50 flex flex-col gap-[var(--gap_16)]">
     <button
       class="w-[var(--w_56)] h-[var(--h_56)] z-50 bg-[var(--color-content_74)] cursor-pointer text-[var(--color-content_73)] rounded-[var(--rounded_full)] p-[var(--p_16)] shadow-lg hover:bg-[var(--color-content_65)] transition-colors duration-200"
       (click)="showMobileMedicalSidebar = true">
@@ -467,18 +464,18 @@
       class="w-[var(--w_56)] h-[var(--h_56)] z-50 bg-[var(--color-content_74)] cursor-pointer text-[var(--color-content_73)] rounded-[var(--rounded_full)] p-[var(--p_16)] shadow-lg hover:bg-[var(--color-content_65)] transition-colors duration-200">
       <mat-icon class="!text-[24px] !w-[var(--w_24)] !h-[var(--h_24)]">account_circle</mat-icon>
     </button>
-  </div>
+  </div> -->
 
   <!-- Mobile Medical Services Sidebar -->
-  <div *ngIf="showMobileMedicalSidebar" class="fixed top-[65px] right-[var(--right_0)] h-full w-[var(--w_260)] lg:w-[var(--w_320)] bg-[var(--color-content_73)] shadow-lg border-l border-[var(--color-content_39)] z-150 xl:hidden transition-transform duration-300">
+  <!-- <div *ngIf="showMobileMedicalSidebar" class="fixed top-[65px] right-[var(--right_0)] h-full w-[var(--w_260)] lg:w-[var(--w_320)] bg-[var(--color-content_73)] shadow-lg border-l border-[var(--color-content_39)] z-150 xl:hidden transition-transform duration-300">
     <div class="flex flex-col h-full">
       <div class="flex items-center p-[var(--p_16)] border-b border-[var(--color-content_39)]">
         <mat-icon (click)="showMobileMedicalSidebar = false" class="!rotate-180 !cursor-pointer">arrow_forward</mat-icon>
         <span class="[var(--ml_2)] text-[16px] font-[var(--font_semi)] text-[var]">{{ 'QUICK_ACTIONS' | translate }}</span>
       </div>
-      <div class="flex-1 overflow-y-auto p-[var(--p_16)] flex flex-col gap-[var(--gap_16)] hide-scrollbar">
+      <div class="flex-1 overflow-y-auto p-[var(--p_16)] flex flex-col gap-[var(--gap_16)] hide-scrollbar"> -->
         <!-- Copy the button block from line 121 (the one hidden on xl) -->
-        <div class="flex flex-col w-full">
+        <!-- <div class="flex flex-col w-full">
           <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_12)] gap-[var(--gap_12)] tab-shadow bg-[var(--color-content_35)] transition p-[var(--p_11)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
           (click)="openRightSidebar('create_visit_text'); showMobileMedicalSidebar = false" >
             <mat-icon class="!text-blue-600 !text-[40px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">edit_document</mat-icon>
@@ -526,7 +523,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </div> -->
 
   <!-- Overlay and Sidebar for First Card -->
   <div *ngIf="openPatientInfo" class="fixed inset-0 z-40">
@@ -546,13 +543,13 @@
           <div class="mt-[var(--mt_8)] leading-[24px] text-[17px] text-[var(--color-content_1)]">{{ 'PRE_MESSAGE_DESCRIPTION' | translate }}</div>
         </div>
         <div class="flex flex-row items-center gap-[var(--gap_16)] mt-[var(--mt_25)]">
-          <div class="flex flex-row items-center justify-center btn-shadow  cursor-pointer bg-[var(--color-content_47)] transition py-[var(--py_11)]  rounded-[var(--rounded_6)] w-[var(--w_143)]">
-            <mat-icon class="!text-[var(--color-content_73)]">forum</mat-icon>
-            <div class="!text-[16px] text-[var(--color-content_73)] text-center ml-[var(--ml_8)]">{{ 'MESSAGE' | translate }}</div>
+          <div class="flex flex-row items-center justify-center btn-shadow gap-[var(--gap_8)] cursor-pointer bg-[var(--color-content_47)] transition rounded-[var(--rounded_6)] py-[var(--py_12)] px-[var(--px_25)]">
+            <mat-icon class="!text-[var(--color-content_73)] !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">forum</mat-icon>
+            <div class="!text-[16px] text-[var(--color-content_73)] text-center">{{ 'MESSAGE' | translate }}</div>
           </div>
-          <div class="flex flex-row items-center justify-center btn-shadow  cursor-pointer bg-[var(--color-content_12)] transition py-[var(--py_11)] rounded-[var(--rounded_6)] w-[var(--w_143)]">
-            <mat-icon class="!text-[var(--color-content_73)]">videocam</mat-icon>
-            <div class="!text-[16px] text-[var(--color-content_73)] text-center ml-[var(--ml_6)]">{{ 'VIDEO_CALL' | translate }}</div>
+          <div class="flex flex-row items-center justify-center btn-shadow gap-[var(--gap_8)] cursor-pointer bg-[var(--color-content_12)] transition rounded-[var(--rounded_6)] py-[var(--py_12)] px-[var(--px_25)]">
+            <mat-icon class="!text-[var(--color-content_73)] !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">videocam</mat-icon>
+            <div class="!text-[16px] text-[var(--color-content_73)] text-center">{{ 'VIDEO_CALL' | translate }}</div>
           </div>
         </div>
       </div>
@@ -629,7 +626,7 @@
   <!-- Alert Modal -->
   <div *ngIf="showAlert" class="fixed inset-0 z-150 flex items-center justify-center bg-[var(--color-content_95)]/30 backdrop-blur-sm">
     <!-- Modal content -->
-    <div class="relative w-[var(--w_350)] h-[var(--h_270)] lg:w-[var(--w_684)] lg:h-[var(--h_419)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-[var(--p_48)] flex items-center justify-center">
+    <div class="relative w-[var(--w_684)] h-[var(--h_419)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-[var(--p_48)] flex items-center justify-center">
       <!-- Close button at top-right corner of modal content -->
       <div class="text-[32px] font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'VISIT_SUCCESSFULLY_CLOSED' | translate }}</div>
     </div>

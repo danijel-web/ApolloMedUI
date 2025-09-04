@@ -20,8 +20,8 @@
       <!-- Table of responsible nurses and doctors -->
       <div class="overflow-x-auto">
         <!-- Table for xl and up -->
-        <ng-container *ngIf="responsibleList.length > 0; else noResponsible">
-          <table class="table-shadow min-w-full bg-[var(--color-content_73)] border border-[var(--color-content_4)] hidden xl:table" >
+        <ng-container *ngIf="responsibleList.length > 0;">
+          <table class="table-shadow min-w-full bg-[var(--color-content_73)] border border-[var(--color-content_4)] table mt-[var(--mt_16)]" >
             <thead>
               <tr class="bg-[var(--color-content_40)] text-[var(--color-content_76)] text-[16px] font-[var(--font_semi)] leading-[21px]">
                 <th class="px-[var(--px_16)] py-[var(--py_8)] text-left w-[var(--w_50)]"></th>
@@ -51,11 +51,8 @@
             </tbody>
           </table>
         </ng-container>
-        <ng-template #noResponsible>
-          <div class="hidden xl:block text-center text-[var(--color-content_94)] py-[var(--py_32)]"></div>
-        </ng-template>
         <!-- Card view for < xl screens -->
-        <div class="flex flex-col gap-[var(--gap_16)] xl:hidden [var(--mt_16)]">
+        <!-- <div class="flex flex-col gap-[var(--gap_16)] xl:hidden [var(--mt_16)]">
           <div *ngFor="let person of responsibleList; let i = index" class="bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] shadow-sm p-[var(--p_16)] flex flex-col mb-[var(--mb_8)]">
             <div class="flex items-center gap-[var(--gap_12)] mb-[var(--mb_8)]">
               <div class="bg-[var(--color-content_55)] rounded-[var(--rounded_6)]">
@@ -76,12 +73,12 @@
               </div>
             </div>
           </div>
-        </div>
+        </div> -->
       </div>
     </ng-template>
 
     <div
-      class="btn-shadow mt-[var(--mt_16)] inline-flex flex-row items-center cursor-pointer gap-[var(--gap_4)] text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_6)] w-fit"
+      class="flex w-fit btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_12)] py-[var(--py_5)] rounded-[var(--rounded_6)] mt-[var(--mt_16)]"  
       (click)="openAddModal()">
       <mat-icon class="text-base !text-[12px] !w-[var(--w_12)] !h-[var(--h_12)]">add</mat-icon>
       {{ 'ADD' | translate }}
@@ -92,10 +89,10 @@
   <div class="w-full mt-[var(--mt_48)]">
     <div class="w-full h-[var(--h_1)] bg-[var(--color-content_16)] my-[var(--my_16)]"></div>
     <div class="flex justify-start gap-[var(--gap_16)]">
-      <button class="btn-shadow px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition" type="button" (click)="save()">
+      <button class="btn-shadow px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded-[var(--rounded_6)] hover:bg-blue-700 transition" type="button" (click)="save()">
         {{ 'SAVE' | translate }}
       </button>
-      <button class="btn-shadow px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_75)] font-[var(--font_semi)] text-[var(--color-content_98)] rounded hover:bg-[var(--color-content_94)] transition" type="button">
+      <button class="btn-shadow px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_75)] font-[var(--font_semi)] text-[var(--color-content_98)] rounded-[var(--rounded_6)] hover:bg-[var(--color-content_94)] transition" type="button">
         {{ 'CLOSE' | translate }}
       </button>
     </div>

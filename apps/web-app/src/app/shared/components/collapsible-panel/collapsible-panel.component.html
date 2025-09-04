@@ -1,23 +1,25 @@
 <div class="group">
     <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_6)] flex flex-row collapsible-border">
         <div class="w-[var(--w_6)] rounded-l-[var(--rounded_6)] h-auto group-hover:bg-[var(--color-content_47)] transition-colors duration-200"></div>
-        <div class="w-full p-[var(--p_16)] group-hover:bg-[var(--color-content_66)] transition-colors rounded-r-[var(--rounded_6)] duration-200">
-            <div class="md:flex grid grid-cols-1 md:flex-row items-center justify-between">
+        <div class="w-full px-[var(--px_16)] py-[var(--py_24)] group-hover:bg-[var(--color-content_66)] transition-colors rounded-r-[var(--rounded_6)] duration-200">
+            <div class="flex flex-row items-center justify-between">
                 <div class="flex flex-row items-center gap-[var(--gap_16)]" (click)="expanded = !expanded">
                     <mat-icon class="!text-[var(--color-content_7)] cursor-pointer">{{ expanded ? 'expand_less' : 'expand_more' }}</mat-icon>
-                    <div class="text-[var(--color-content_7)] text-[18px] flex flex-row gap-[var(--gap_8)]">{{ 'PATIENT_NAME' | translate }}: <p class="font-[var(--font_semi)]">{{ data.patientName }}</p></div>
+                    <div class="text-[var(--color-content_7)] text-[18px] flex flex-row gap-[var(--gap_10)]">{{ 'PATIENT_NAME' | translate }}: <p class="font-[var(--font_semi)]">{{ data.patientName }}</p></div>
                 </div>
-                <button class="text-[var(--color-content_73)] text-[16px] bg-[var(--color-content_74)] rounded-[var(--rounded_6)] px-[var(--px_16)] py-[var(--py_8)] cursor-pointer btn-shadow" (click)="onButtonClick()" >{{ 'ACTIVATE_TO_MEDICATION_LIST' | translate }}</button>
+                <button class="text-[var(--color-content_73)] text-[16px] bg-[var(--color-content_74)] rounded-[var(--rounded_6)] px-[var(--px_18)] py-[var(--py_12)] cursor-pointer btn-shadow" (click)="onButtonClick()" >
+                    {{ 'ACTIVATE_TO_MEDICATION_LIST' | translate }}
+                </button>
             </div>
-            <div *ngIf="expanded" class="flex flex-1 flex-col gap-[var(--gap_8)]">
-                <div class="text-[var(--color-content_7)] text-[18px] mt-[var(--mt_8)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'MEDICINE' | translate }}: <p class="font-[var(--font_semi)]">{{ data.drug }}</p></div>
-                <div class="md:flex grid grid-cols-1 md:flex-row gap-[var(--gap_8)]">
-                    <div class="text-[var(--color-content_7)] text-[18px] mt-[var(--mt_8)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'AMOUNT' | translate }}: {{ data.quantity }},  {{ 'TABLETS' | translate }}: {{ data.quality }}</div>
-                    <div class="text-[var(--color-content_7)] text-[18px] mt-[var(--mt_8)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'NUMBER_OF_PACKAGES'|  translate}}: {{ data.numberOfPackages }}</div>
+            <div *ngIf="expanded" class="flex flex-1 flex-col gap-[var(--gap_10)]">
+                <div class="text-[var(--color-content_7)] text-[18px] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'MEDICINE' | translate }}: <p class="font-[var(--font_semi)]">{{ data.drug }}</p></div>
+                <div class="flex  flex-row gap-[var(--gap_8)]">
+                    <div class="text-[var(--color-content_7)] text-[18px] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'AMOUNT' | translate }}: {{ data.quantity }},  {{ 'TABLETS' | translate }}: {{ data.quality }}</div>
+                    <div class="text-[var(--color-content_7)] text-[18px] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'NUMBER_OF_PACKAGES'|  translate}}: {{ data.numberOfPackages }}</div>
                 </div>
-                <div class="text-[var(--color-content_7)] text-[18px] mt-[var(--mt_8)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'PRESCRIPTION_DATE' | translate }}: {{ data.deadline }}</div>
-                <div class="md:flex grid grid-cols-1 md:flex-row items-center justify-between">
-                    <div class="text-[var(--color-content_7)] text-[18px] mt-[var(--mt_8)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'VALIDITY_PERIOD' | translate }}: {{ data.validityPeriod }}</div>
+                <div class="text-[var(--color-content_7)] text-[18px] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'PRESCRIPTION_DATE' | translate }}: {{ data.deadline }}</div>
+                <div class="flex flex-row items-center justify-between">
+                    <div class="text-[var(--color-content_7)] text-[18px] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'VALIDITY_PERIOD' | translate }}: {{ data.validityPeriod }}</div>
                     <div class="flex flex-row items-center gap-[var(--gap_8)]">
                         <mat-icon class="cursor-pointer" [ngClass]="{
                           '!text-[var(--color-content_36)]': data.alertType === 1,

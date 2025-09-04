@@ -1,7 +1,7 @@
-<div *ngIf="!notesDrawerVisible" class="md:col-span-2 bg-[var(--color-content_73)] rounded-[var(--rounded_12)]">
+<div *ngIf="!notesDrawerVisible" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)]">
   <div class="flex items-center gap-[var(--gap_24)] pt-[var(--pt_24)] pl-[var(--pl_24)]">
     <span class="font-[var(--font_semi)] text-[20px] leading-[27px] text-[var(--color-content_76)]">{{ 'WORK_LIST' | translate }}</span>
-    <div class="flex items-center pl-[var(--pl_6)] pr-[var(--pr_8)] pb-[var(--pb_4)] pt-[var(--pt_3)] rounded-[var(--rounded_8)] gap-[var(--gap_6)] note-button bg-[var(--color-content_50)]"
+    <div class="flex items-center px-[var(--pr_8)] py-[var(--pb_4)] rounded-[var(--rounded_8)] gap-[var(--gap_6)] note-button bg-[var(--color-content_50)]"
       (click)="openCalendar()">
       <mat-icon class="!text-[var(--color-content_6)] !text-[15px] !w-[var(--w_15)] !h-[var(--h_15)]">calendar_today</mat-icon>
       <div class="text-[15px] font-[var(--font_semi)] text-[var(--color-content_6)] leading-[20px]">{{ 'CALENDAR' | translate }}</div>
@@ -23,7 +23,7 @@
   </div>
 
   <!-- Work List Items -->
-  <div class="divide-y divide-[var(--color-content_80)] text-sm overflow-y-auto hide-scrollbar h-[calc(100vh-715px)]" [ngClass]="workList.length > 0 ? '' : 'flex justify-center items-center'">
+  <div class="divide-y divide-[var(--color-content_80)] overflow-y-auto  hide-scrollbar h-[calc(100vh-690px)]" [ngClass]="workList.length > 0 ? '' : 'flex justify-center items-center'">
     <div *ngIf="workList.length > 0; else emptyWorkList" >
       <div *ngFor="let item of workList" class="px-[var(--px_14)]">
         <div class="flex items-center worklist-row pt-[var(--pt_4)] pb-[var(--pb_3)] border-b border-[var(--color-content_46)] "
@@ -38,17 +38,17 @@
           </div>
           
           <!-- Button group for sm and up, hidden on <sm, show on hover -->
-          <div class="hidden sm:flex items-center gap-[var(--gap_10)] flex-shrink-0 ml-[var(--ml_2)] worklist-action-group">
-            <button class="text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_12)] hover:bg-[var(--color-content_81)] text-[13px] leading-[17px]  rounded-[var(--rounded_6)] px-[var(--px_10)] pt-[var(--pt_5)] pb-[var(--pb_6)] font-[var(--font_semi)] cursor-pointer" 
+          <div class="flex items-center gap-[var(--gap_10)] flex-shrink-0 ml-[var(--ml_2)] worklist-action-group">
+            <button class="text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_12)] hover:bg-[var(--color-content_81)] text-[13px] leading-[17px] px-[var(--px_10)] py-[var(--pt_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)] cursor-pointer" 
           >
               {{ item.type === 'Remote Appointment' ? ('START_REMOTE' | translate) : ('START_VISIT' | translate) }}
             </button>
             <button
-              class="text-[var(--color-content_73)] bg-[var(--color-content_74)] worklist-action-btn px-[var(--px_10)] py-[var(--py_4)] text-[13px] leading-[17px]  rounded-[var(--rounded_6)] cursor-pointer px-[var(--px_10)] pt-[var(--pt_5)] pb-[var(--pb_6)] font-[var(--font_semi)]"
+              class="text-[var(--color-content_73)] bg-[var(--color-content_74)] worklist-action-btn px-[var(--px_10)] py-[var(--py_4)] text-[13px] leading-[17px] cursor-pointer px-[var(--px_10)] py-[var(--pt_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)]"
               (click)="viewPatient(item)">
               {{ 'OPEN_PATIENT' | translate }}
             </button>
-            <button class="text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] px-[var(--px_10)] py-[var(--py_4)] text-[13px] leading-[17px]  rounded-[var(--rounded_6)] cursor-pointer px-[var(--px_10)] pt-[var(--pt_5)] pb-[var(--pb_6)] font-[var(--font_semi)]" 
+            <button class="text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] px-[var(--px_10)] py-[var(--py_4)] text-[13px] leading-[17px] cursor-pointer px-[var(--px_10)] py-[var(--pt_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)]" 
           >
               {{ 'MESSAGES' | translate }}
             </button>
@@ -60,7 +60,7 @@
             </div>
           </div>
           <!-- Button group for <sm, hidden by default, show on hover -->
-          <div class="flex sm:hidden items-center gap-[var(--gap_10)] flex-shrink-0 [var(--ml_2)] worklist-action-group-mobile">
+          <!-- <div class="flex sm:hidden items-center gap-[var(--gap_10)] flex-shrink-0 [var(--ml_2)] worklist-action-group-mobile">
             <button class="text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_12)] hover:bg-[var(--color-content_81)] text-[13px] leading-[17px] font-[var(--font_semi)] rounded-[var(--rounded_6)] px-[var(--px_10)] py-[var(--py_4)] cursor-pointer" 
           >
               {{ item.type === 'Remote Appointment' ? ('START_REMOTE' | translate) : ('START_VISIT' | translate) }}
@@ -81,7 +81,7 @@
                 {{ item.showNotes ? 'expand_less' : 'expand_more' }}
               </mat-icon>
             </div>
-          </div>
+          </div> -->
         </div>
   
         <!-- Notes Section -->
@@ -109,21 +109,21 @@
   </div>
 
   <!-- Print Button -->
-  <div class="mx-[var(--mx_24)] my-[var(--my_12)]">
+  <div class="ml-[var(--ml_24)] mb-[var(--mb_12)]">
     <button
-      class="flex flex-row gap-[var(--gap_1)] items-center gap-[var(--gap_8)] bg-[var(--color-content_48)] px-[var(--px_12)] py-[var(--py_8)] rounded-[var(--rounded_8)] text-[15px] leading-[20px] font-[var(--font_semi)] text-[var(--color-content_3)]">
-      <mat-icon class="text-sm text-[var(--color-content_95)]">print</mat-icon>
-      {{ 'PRINT' | translate }}
+      class="flex flex-row items-center bg-[var(--color-content_48)] px-[var(--px_10)] py-[var(--py_8)] rounded-[var(--rounded_8)]">
+      <mat-icon class="!text-[15px] !w-[var(--w_15)] !h-[var(--h_15)] !text-[var(--color-content_3)]">print</mat-icon>
+      <p class="text-[15px] leading-[20px] font-[var(--font_semi)] text-[var(--color-content_3)]">{{ 'PRINT' | translate }}</p>
     </button>
   </div>
 </div>
 
 <!-- USER NOTES SECTION -->
-<div *ngIf="!notesDrawerVisible" class="border-t border-[var(--color-content_38)] bg-[var(--color-content_73)]">
+<div *ngIf="!notesDrawerVisible" class="border-t border-[var(--color-content_38)] bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)] p-[var(--p_24)] flex flex-col gap-[var(--gap_24)]">
 
   <!-- HEADER with Download All / Delete All -->
-  <div class="flex justify-between items-center m-[var(--m_24)]">
-    <h3 class="text-[20px] text-[var(--color-content_76)] leading-[27px]">{{ 'NOTES' | translate }}</h3>
+  <div class="flex justify-between items-center">
+    <p class="text-[20px] text-[var(--color-content_76)] leading-[27px]">{{ 'NOTES' | translate }}</p>
 
     <div class="flex items-center">
       <div matTooltip="Download all" class="rounded-[var(--rounded_8)] bg-[var(--color-content_51)] w-[var(--w_27)] h-[var(--h_27)] mr-[var(--mr_6)] flex items-center justify-center">
@@ -136,7 +136,7 @@
   </div>
 
   <!-- DOCTOR NOTES BLOCK -->
-  <div class="flex items-center gap-[var(--gap_12)] flex-wrap mx-[var(--mx_24)]">
+  <div class="flex items-center gap-[var(--gap_12)] flex-wrap">
 
     <!-- Add Note Button -->
     <button class="flex justify-center items-center w-[var(--w_64)] h-[var(--h_64)] rounded-[var(--rounded_12)] bg-[var(--color-content_51)] hover:bg-[var(--color-content_82)] cursor-pointer"

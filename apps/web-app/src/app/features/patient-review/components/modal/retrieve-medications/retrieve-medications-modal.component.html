@@ -1,6 +1,6 @@
 <div class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">
   <!-- Modal content -->
-  <div class="relative w-[var(--w_350)] sm:w-[var(--w_500)] md:w-[var(--w_700)] xl:w-[var(--w_1168)] min-h-[var(--h_200)] rounded-[var(--rounded_12)] bg-[var(--color-content_73)]">
+  <div class="relative w-[var(--w_1168)] min-h-[var(--h_200)] rounded-[var(--rounded_12)] bg-[var(--color-content_73)]">
     <!-- Close button with adjusted styling -->
     <button (click)="onClose()" class="absolute top-[var(--top_0)] right-[var(--right_0)] text-[var(--color-content_98)] rounded-[var(--rounded_full)] w-[var(--w_40)] p-[var(--p_8)] hover:bg-[var(--color-content_93)] flex flex-row items-center gap-[var(--gap_4)] cursor-pointer z-160" aria-label="Close modal">
       <mat-icon class="!text-[var(--color-content_22)] !w-[var(--w_20)] !h-[var(--h_20)]">close</mat-icon>
@@ -18,13 +18,13 @@
     </div>
     <div class="px-[var(--px_32)] py-[var(--py_16)] bg-[var(--color-content_61)] rounded-b-[var(--rounded_12)] max-h-[calc(90vh-140px)] overflow-y-auto hide-scrollbar">
       <div class="flex">
-        <div *ngIf="!isCompare" class="flex flex-row items-center gap-[var(--gap_8)] bg-[var(--color-content_75)] shadow-sm py-[var(--py_12)] px-[var(--px_16)] rounded-[var(--rounded_6)] mb-[var(--mb_16)] cursor-pointer" (click)="isCompare = !isCompare">
-          <mat-icon class="!text-[var(--color-content_76)]">compare_arrows</mat-icon>
-          <p class="text-[var(--color-content_76)]">{{ 'COMPARE_PRESCRIPTIONS' | translate }}</p>
+        <div *ngIf="!isCompare" class="flex flex-row items-center gap-[var(--gap_12)] bg-[var(--color-content_75)] btn-shadow py-[var(--py_12)] px-[var(--px_18)] rounded-[var(--rounded_6)] mb-[var(--mb_40)] cursor-pointer" (click)="isCompare = !isCompare">
+          <mat-icon class="!text-[var(--color-content_76)] !w-[var(--w_17)] !h-[var(--h_17)] !text-[17px] ">compare_arrows</mat-icon>
+          <p class="text-[var(--color-content_76)] !text-[16px] font-[var(--font_semi)]">{{ 'COMPARE_PRESCRIPTIONS' | translate }}</p>
         </div>
       </div>
 
-      <div class="flex flex-col xl:flex-row items-start justify-between gap-[var(--gap_16)]">
+      <div class="flex flex-row items-start justify-between gap-[var(--gap_16)]">
         <div class="flex flex-1 flex-col w-full">
           <div *ngIf="isCompare" class="text-[24px] text-[var(--color-content_76)] font-[var(--font_semi)] mb-[var(--mb_8)]">{{ 'MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</div>
           <div *ngFor="let prescription of data.prescriptions" class="mb-[var(--mb_16)] w-full">

@@ -1,11 +1,11 @@
 <div class="flex flex-col gap-[var(--gap_24)]">
-  <div class="xl:flex grid xl:flex-row grid-cols-1 gap-[var(--gap_16)]">
-    <div class="xl:w-3/4 w-full">
+  <div class="flex flex-row gap-[var(--gap_16)]">
+    <div class="w-3/4">
       <label class="block mb-[var(--mb_10)] text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PATIENT_NAME' | translate }}</label>
       <app-input [(value)]="data.patientName" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="patientNameError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
-    <div class="xl:w-1/4 w-full">
+    <div class="w-1/4">
       <label class="block mb-[var(--mb_10)] text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
       <app-input [(value)]="data.personalId" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="personalIdError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ personalIdErrorMessage | translate }}</div>
@@ -14,7 +14,7 @@
 
   <div class="flex flex-col border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_24)] gap-[var(--gap_19)]">
     <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'THE_MATTER_CONCERNS' | translate }}</label>
-    <div class="xl:flex grid xl:flex-row grid-cols-1 gap-[var(--gap_16)] items-center">
+    <div class="flex flex-row gap-[var(--gap_16)] items-center">
       <div class="flex items-start gap-[var(--gap_8)]">
           <input type="radio" class="mt-[var(--mt_6)]" [(ngModel)]="data.theMatterConcerns" (ngModalChange)="onFieldChange()" name="theMatterConcerns" value="diseaseTreatment"  />
           <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'ILLNESS_OR_DENTAL_CARE' | translate }}</label>
@@ -39,7 +39,7 @@
   <div class="flex flex-col border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_24)]">
       <label class="block text-[18px] leading-[24px] mb-[var(--mb_12)] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'ENTER_IN_THE_TABLE_THE_CODE' | translate }}.</label>
       <!-- Table for xl and up -->
-      <table class="w-full border border-[var(--color-content_39)] rounded-[var(--rounded_12)] hidden xl:table">
+      <table class="w-full border border-[var(--color-content_39)] rounded-[var(--rounded_12)] table">
         <thead>
           <tr class="bg-[var(--color-content_59)]">
             <th class="px-[var(--px_24)] py-[var(--py_9)] border border-[var(--color-content_39)] text-[18px] leading-[24px] text-[var(--color-content_5)] text-left w-1/6">{{ 'CODE' | translate }}</th>
@@ -155,7 +155,7 @@
         </tbody>
       </table>
       <!-- Card layout for smaller screens -->
-      <div class="flex flex-col gap-[var(--gap_16)] xl:hidden mt-[var(--mt_16)]">
+      <!-- <div class="flex flex-col gap-[var(--gap_16)] xl:hidden mt-[var(--mt_16)]">
         <div *ngFor="let row of data.fiveData; let i = index" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)]">
           <div class="mb-[var(--mb_8)]">
             <span class="font-[var(--font_semi)]">{{ 'CODE' | translate }}:</span> 
@@ -182,9 +182,9 @@
             <app-input [(value)]="row.col5" (valueChange)="onFieldChange()" />
             <div *ngIf="i === 0 && firstItemCol5Error" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
-        </div>
+        </div> -->
         <!-- Summary/info cards for smaller screens -->
-        <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)]">
+        <!-- <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)]">
           <div class="mb-[var(--mb_8)] font-[var(--font_semi)]">{{ 'NAME_OF_THE_EXAMINING_UNIT' | translate }}</div>
           <div class="mb-[var(--mb_8)]"><label class="text-[18px]  leading-[24px] text-[var(--color-content_5)]">{{ 'NAME_OF_THE_EXAMINING_UNIT_IF_THE_SAMPLE' | translate }}</label>
             <textarea [(ngModel)]="data.nameOfTheExaminingUnit1" (ngModalChange)="onFieldChange()" rows="5" 
@@ -232,7 +232,7 @@
             <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PUBLIC_HEALTHCARE' | translate }}</label>
           </div>
         </div>
-      </div>
+      </div> -->
       <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)]">
         <div class="mb-[var(--mb_8)] font-[var(--font_semi)]">{{ 'SIGNATURE_OF_THE_PERSON_WHO_TOOK' | translate }}</div>
         <div class="mb-[var(--mb_8)]"><label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PLACE_AND_TIME_NAME_AND_REGISTRATION_NUMBER' | translate }}</label>

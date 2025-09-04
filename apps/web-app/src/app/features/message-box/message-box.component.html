@@ -1,6 +1,6 @@
 <app-top-menu></app-top-menu>
 
-<div class="flex gap-[var(--gap_32)] 2xl:px-[var(--px_180)] xl:px-[var(--px_100)] lg:px-[var(--px_60)] px-[var(--px_20)] py-[var(--py_32)] h-[var(--h_80vh)]">
+<div class="flex gap-[var(--gap_32)] px-[var(--px_180)] py-[var(--py_32)] h-[var(--h_80vh)]">
 
     <!-- Loading State -->
     <div *ngIf="isLoading" class="w-full text-center">
@@ -14,7 +14,7 @@
     </div>
 
   <!-- Floating Button for Mobile (screen < 1024px) -->
-  <div class="xl:hidden fixed bottom-[var(--bottom_24)] left-6 z-50">
+  <!-- <div class="xl:hidden fixed bottom-[var(--bottom_24)] left-6 z-50">
     <button
       class="w-14 h-[var(--h_56)] z-50 bg-[var(--color-content_74)] cursor-pointer text-[var(--color-content_73)] rounded-[var(--rounded_full)] p-[var(--p_16)] shadow-lg hover:bg-[var(--color-content_65)] transition-colors duration-200"
       *ngIf="screenWidth < 1024 && !showUserList"
@@ -23,7 +23,7 @@
     >
       <mat-icon>menu</mat-icon>
     </button>
-    </div> 
+  </div>  -->
 
   <!-- Mobile User List Overlay (screen < 1024px) -->
   <div *ngIf="screenWidth < 1024 && showUserList" class="fixed z-40 top-[var(--top_0)] left-0 w-[var(--w_300)] h-full bg-[var(--color-content_73)] overflow-y-auto p-[var(--p_16)] border border-[var(--color-content_4)] rounded-tr-[var(--rounded_12)] rounded-tb-[var(--rounded_12)]">
@@ -49,11 +49,12 @@
   </div>
 
   <!-- Desktop user List Sidebar (screen >= 1024px) -->
-  <div *ngIf="!isLoading && !error && messages.length > 0 && screenWidth >= 1024" class="rounded-[var(--rounded_12)] bg-[var(--color-content_73)] px-[var(--px_24)] py-[var(--py_16)] flex flex-col w-1/4 border border-[var(--color-content_4)] h-full min-h-[var(--h_0)] lg:min-w-[var(--w_300)] min-w-[var(--w_200)]">
+  <div *ngIf="!isLoading && !error && messages.length > 0 && screenWidth >= 1024" 
+    class="rounded-[var(--rounded_12)] bg-[var(--color-content_73)] px-[var(--px_24)] py-[var(--py_16)] flex flex-col w-1/4 border border-[var(--color-content_4)] h-full  min-w-[var(--w_300)]">
     <div class="text-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
     <app-input class="mt-[var(--mt_16)]" [(value)]="searchTerm" placeholder="{{ 'SEARCH_FOR_A_PATIENT_OR_DOCTOR_CONVERSATION' | translate }}" suffixIcon="search"></app-input>
     <div *ngFor="let user of userList">
-      <div class="border-b border-[var(--color-content_4)] py-[var(--py_16)] gap-[var(--gap_8)] mt-[var(--mt_8)] cursor-pointer" (click)="selectUser(user.name)">
+      <div class="flex flex-col border-b border-[var(--color-content_4)] py-[var(--py_16)] gap-[var(--gap_8)] mt-[var(--mt_8)] cursor-pointer" (click)="selectUser(user.name)">
         <div class="flex flex-row justify-between items-center" >
           <span class="font-[var(--font_semi)] text-[var(--color-content_76)] text-[16px]">{{ user.name }} - {{ user.age }} y</span>
           <span class="text-[14px] text-[var(--color-content_8)]">{{ user.date | date:'shortTime' }}</span>
@@ -80,7 +81,7 @@
   </div>
 
   <!-- Chat Component for Desktop (original) -->
-  <div *ngIf="screenWidth >= 1024" class="rounded-[var(--rounded_12)] bg-[var(--color-content_73)] w-3/4 border border-[var(--color-content_4)] flex flex-col justify-between p-[var(--p_24)] h-full min-h-[var(--h_0)] relative">
+  <div *ngIf="screenWidth >= 1024" class="rounded-[var(--rounded_12)] bg-[var(--color-content_73)] w-3/4 border border-[var(--color-content_4)] flex flex-col justify-between px-[var(--px_24)] py-[var(--py_16)] h-full min-h-[var(--h_0)] relative">
     <ng-container *ngIf="selectedSender; else noSelection">
       <ng-container *ngTemplateOutlet="chatContent"></ng-container>
     </ng-container>
@@ -91,7 +92,7 @@
   </div>
 
   <ng-template #chatContent>
-    <div class="flex flex-row items-center justify-between border-b border-[var(--color-content_4)] pb-[var(--pb_24)]">
+    <div class="flex flex-row items-center justify-between border-b border-[var(--color-content_4)] pb-[var(--pb_16)]">
       <div class="flex flex-col gap-[var(--gap_2)]">
         <div class="font-[var(--font_semi)] text-[18px] text-[var(--color-content_76)] cursor-pointer">{{ selectedSender }} - 25 - {{ 'YEAR_OLD' | translate }}</div>
         <div *ngIf="currentUrl === 'patient'" class="text-[11px] font-[var(--font_semi)] text-[var(--color-content_9)] py-[var(--py_2)] px-[var(--px_6)] bg-[var(--color-content_75)] rounded-[var(--rounded_10)] w-fit">{{ 'PATIENT_BIG' | translate }}</div>
@@ -116,7 +117,7 @@
       </div>
     </div>
     <div class="flex-1 py-[var(--py_24)] flex flex-col gap-[var(--gap_8)] overflow-y-auto">
-      <div class="flex flex-row items-center justify-between m-[var(--m_16)]">
+      <div class="flex flex-row items-center justify-between my-[var(--my_16)]">
         <div class="h-[var(--h_1)] w-[40%] bg-[var(--color-content_39)]"></div>
         <div class="text-[14px] text-[var(--color-content_2)] text-[16px]">{{ 'TODAY' | translate }}</div>
         <div class="h-[var(--h_1)] w-[40%] bg-[var(--color-content_39)]"></div>

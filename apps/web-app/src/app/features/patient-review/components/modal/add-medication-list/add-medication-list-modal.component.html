@@ -1,5 +1,5 @@
 <div class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">
-    <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] relative flex flex-col w-[var(--w_330)] sm:w-[var(--w_500)] md:w-[var(--w_700)] xl:w-[var(--w_1210)] max-w-full max-h-[var(--h_90vh)] h-[var(--h_700)] xl:h-[var(--h_894)] p-[var(--p_0)]">
+    <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] relative flex flex-col w-[var(--w_1210)] max-h-[var(--h_90vh)] h-[var(--h_894)] p-[var(--p_0)]">
       <div class="flex-shrink-0 px-[var(--px_24)] pt-[var(--pt_24)] pb-[var(--pb_16)] rounded-t-[var(--rounded_12)] bg-[var(--color-content_73)] z-10 sticky top-[var(--top_0)]">
         <button (click)="closeAddMedicineModal()" class="absolute top-[var(--top_8)] right-[var(--right_8)] text-[var(--color-content_94)] hover:text-[var(--color-content_96)]">
           <mat-icon>close</mat-icon>
@@ -13,7 +13,7 @@
             <mat-icon class="!text-[var(--color-content_34)] text-[15px]">present_to_all</mat-icon>
             <div class="text-[15px] text-[var(--color-content_34)]">{{ 'SORT' | translate }}</div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:flex xl:flex-row items-start gap-[var(--gap_24)] ">
+          <div class="flex flex-row items-start gap-[var(--gap_24)] ">
             <div class="flex flex-col gap-[var(--gap_8)]">
               <label class="block text-[18px] text-[var(--color-content_5)]">{{ 'MEDICATION_GROUP' | translate }}</label>
               <div class="flex flex-row items-start gap-[var(--gap_6)]">
@@ -136,7 +136,7 @@
               <div *ngIf="lastModifiedDateError" class="text-red-500 text-sm">{{ lastModifiedDateErrorMessage | translate }}</div>
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:flex xl:flex-row items-end mt-[var(--mt_24)] gap-[var(--gap_24)]">
+          <div class="flex flex-row items-end mt-[var(--mt_24)] gap-[var(--gap_24)]">
             <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-[var(--w_0)]">
               <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'BY_DIAGNOSIS' | translate }}</label>
               <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</label>
@@ -169,9 +169,9 @@
             </div>
           </div>
         </div>
-        <div class="rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] p-[var(--p_8)] xl:p-[var(--p_0)] mt-[var(--mt_24)] overflow-x-auto">
+        <div class="rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] p-[var(--p_0)] mt-[var(--mt_24)] overflow-x-auto">
           <!-- Table for large screens -->
-          <table class="min-w-full divide-y divide-[var(--color-content_39)] hidden xl:table">
+          <table class="min-w-full divide-y divide-[var(--color-content_39)] table">
             <thead>
               <tr class="bg-[var(--color-content_40)] border-[1px] border-[var(--color-content_39)]">
                 <th></th>
@@ -237,7 +237,7 @@
             </tbody>
           </table>
           <!-- Card layout for small screens -->
-          <div class="flex flex-col gap-[var(--gap_16)] xl:hidden">
+          <!-- <div class="flex flex-col gap-[var(--gap_16)] xl:hidden">
             <div *ngFor="let row of medicineTableData; let i = index" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)]">
               <div class="flex items-center gap-[var(--gap_8)] mb-[var(--mb_8)]">
                 <input type="checkbox" [(ngModel)]="row.checked" />
@@ -260,7 +260,7 @@
                 <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-[var(--px_12)] shadow-sm py-[var(--py_4)] rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)]">{{ 'RECIPE' | translate }}</button>
               </div>
             </div>
-          </div>
+          </div> -->
         </div>
         <div class="flex flex-row items-center justify-start mt-[var(--mt_16)]">
           <button class="bg-[var(--color-content_12)] text-[var(--color-content_73)] px-[var(--px_12)] shadow-sm py-[var(--py_4)] rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)]">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>

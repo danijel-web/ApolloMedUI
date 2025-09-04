@@ -21,7 +21,7 @@
 
 		<div class="w-full flex flex-col gap-y-2">
 			<label class="block text-sm text-[var(--color-content_97)]">Icon:</label>
-			<div class="grid sm:grid-cols-5 grid-cols-4 gap-[var(--gap_8)] p-[var(--p_8)] border border-[var(--color-content_39)] rounded">
+			<div class="grid grid-cols-5 gap-[var(--gap_8)] p-[var(--p_8)] border border-[var(--color-content_39)] rounded">
 				<div *ngFor="let icon of iconList"
 					class="relative p-[var(--p_8)] rounded cursor-pointer hover:bg-[var(--color-content_93)] flex flex-col items-center"
 					(click)="selectIcon(icon.name)">

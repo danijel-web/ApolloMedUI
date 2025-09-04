@@ -1,6 +1,6 @@
 <app-top-menu></app-top-menu>
 
-<div class="flex flex-col gap-[var(--gap_29)] 2xl:px-[var(--px_180)] xl:px-[var(--px_100)] lg:px-[var(--px_60)] px-[var(--px_20)] py-[var(--py_32)]">
+<div class="flex flex-col gap-[var(--gap_29)] px-[var(--px_180)] py-[var(--py_32)]">
 
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
@@ -13,7 +13,8 @@
     {{ error }}
   </div>
 
-  <div *ngIf="!isLoading && !error" class="flex flex-col py-[var(--py_24)] px-[var(--px_20)] md:px-[var(--px_40)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_4)] relative" 
+  <div *ngIf="!isLoading && !error" 
+  class="flex flex-col py-[var(--py_24)] px-[var(--px_40)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_4)] relative" 
   [ngClass]="
     screenWidth < 550
       ? 'gap-[var(--gap_16)]'
@@ -77,7 +78,7 @@
         <div class=" w-full bg-[var(--color-content_73)] rounded-[var(--rounded_12)] flex flex-row">
           
           <!-- Time labels -->
-          <div class="flex flex-col items-start min-w-[var(--w_64)] lg:min-w-[var(--w_112)] pt-[var(--pt_53)] flex flex-col gap-[var(--gap_4)]">
+          <div class="flex flex-col items-start min-w-[var(--w_112)] pt-[var(--pt_53)] flex flex-col gap-[var(--gap_4)]">
             <div class="h-[var(--h_11)] flex w-full relative">
               <div class="text-[var(--color-content_1)] text-[18px]"> </div>
               <div class="absolute top-[14px] right-[var(--right_0)] w-[var(--w_10)] h-[var(--h_11)] bg-[var(--color-content_4)]"></div>
@@ -98,7 +99,7 @@
             'w-[calc(100vw-565px)]'" ></div>
           </div>
           <!-- Calendar grid -->
-          <div class=" ml-[var(--ml_20)] lg:ml-[var(--ml_64)] overflow-x-auto">
+          <div class="ml-[var(--ml_64)] overflow-x-auto">
             <div style="width:1300px">
               <div class="grid grid-cols-6 gap-[var(--gap_44)]">
                 <div *ngFor="let day of weekDays"

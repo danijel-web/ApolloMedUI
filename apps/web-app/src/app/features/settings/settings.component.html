@@ -1,6 +1,6 @@
 <app-top-menu></app-top-menu>
 
-<div class="flex gap-[var(--gap_32)] 2xl:px-[var(--px_180)] xl:px-[var(--px_100)] lg:px-[var(--px_60)] px-[var(--px_20)] py-[var(--py_32)] h-[var(--h_80vh)]">
+<div class="flex gap-[var(--gap_32)] px-[var(--px_180)] py-[var(--py_32)] h-[var(--h_80vh)]">
   <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_4)] w-full flex flex-col px-[var(--px_32)] py-[var(--py_24)] gap-[var(--gap_16)]">
     <div class="font-[var(--font_semi)] text-[24px] text-[var(--color-content_76)]">{{ 'EMPLOYEE_PROFILE' | translate }}</div>
     <div class="flex border-b mb-[var(--mb_16)] border-[var(--color-content_4)]">
@@ -15,7 +15,7 @@
         (click)="selectedTab = 2"
       >{{ 'PASSWORD' | translate }}</button>
     </div>
-    <div *ngIf="selectedTab === 1" class="sm:w-[60%] w-full flex flex-col gap-[var(--gap_24)]">
+    <div *ngIf="selectedTab === 1" class="w-[60%] flex flex-col gap-[var(--gap_24)]">
       <div class="flex flex-row gap-[var(--gap_32)]">
         <div class="flex flex-col gap-[var(--gap_10)] flex-1">
           <div class="text-[18px] text-[var(--color-content_1)]">{{ 'VRK_NUMBERS' | translate }}</div>
@@ -37,7 +37,7 @@
       </div>
       <div class="mt-[var(--mt_8)] text-[var(--color-content_73)] text-[16px] font-[var(--font_semi)] rounded-[var(--rounded_6)] bg-[var(--color-content_74)] py-[var(--py_12)] px-[var(--px_18)] flex w-fit">{{ 'SAVE_CHANGES' | translate }}</div>
     </div>
-    <div *ngIf="selectedTab === 2" class="sm:w-[60%] w-full flex flex-col gap-[var(--gap_24)]">
+    <div *ngIf="selectedTab === 2" class="w-[60%]  flex flex-col gap-[var(--gap_24)]">
       <div class="flex flex-col gap-[var(--gap_10)]">
         <div class="text-[18px] text-[var(--color-content_1)]">{{ 'CURRENT_PASSWORD' | translate }}</div>
         <app-input type="password" [value]="currentPassword"></app-input>

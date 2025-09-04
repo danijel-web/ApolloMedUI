@@ -13,7 +13,7 @@
   <div>
     <p class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'DISCLOSURES' | translate }}</p>
     <p class="text-[var(--color-content_76)] text-[16px] font-[var(--font_semi)]  leading-[21px] mt-[var(--mt_10)]">{{ 'THE_PATIENT_HAS_BEEB_INFORMED' | translate }}</p>
-    <div class="mt-[var(--mt_16)] space-y-3">
+    <div class="mt-[var(--mt_16)] flex flex-col gap-[var(--gap_15)]">
       <div class="flex items-center cursor-pointer text-[16px] text-[var(--color-content_1)] leading-[21px]">
         <input type="checkbox" [(ngModel)]="informedAboutNPDR" class="mr-[var(--mr_11)]">
         {{ 'ABOUT_THE_NATIONAL_PATIENT_DATA_REPOSITORY' | translate }}
@@ -28,27 +28,27 @@
     <p class="text-[20px] font-[var(--font_semi)] leading-[27px] text-[var(--color-content_76)]">{{ 'CONSENTS' | translate }}</p>
     <p class="text-[var(--color-content_76)] text-[16px] font-[var(--font_semi)] mt-[var(--mt_10)] leading-[21px]">{{ 'THE_PATIENT_CONSENTS_TO_THE_DISCLOSURE_OF_INFORMATION' | translate }}</p>
     <p class=" text-[16px] text-[var(--color-content_1)] mt-[var(--mt_24)] leading-[21px]">{{ 'DISCLOSURE_OF_INFORMATION' | translate }}:</p>
-    <div class="mt-[var(--mt_12)] space-y-3">
+    <div class="mt-[var(--mt_12)] flex flex-col gap-[var(--gap_16)]">
       <div class="flex items-center cursor-pointer ">
         <input type="checkbox" [(ngModel)]="betweenProviders" class="mr-[var(--mr_11)]">
-        <div class="flex flex-col lg:flex-row gap-[var(--gap_8)] lg:gap-[var(--gap_56)]">
+        <div class="flex flex-row gap-[var(--gap_56)]">
           <div class="text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ 'BETWEEN_HEALTHCARE_SERVICE_PROVIDERS' | translate }}</div>
           <div class="text-[16px] text-[var(--color-content_1)] leading-[21px]">{{ 'DATE' | translate }}: {{ formattedApprovalDate }}, {{ 'APPROVER' | translate }}: {{ approvedBy }}</div>
         </div>
       </div>
 
-      <div class=" btn-shadow text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_6)] w-fit" >
+      <div class=" btn-shadow text-[13px] font-[var(--font_semi)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_10)] py-[var(--py_5)] rounded-[var(--rounded_6)] w-fit" >
         {{ 'WITHDRAW_CONSENT' | translate }}
       </div>
     </div>
-    <p class=" text-[16px] text-[var(--color-content_1)] text-black mt-[var(--mt_24)] leading-[21px]">{{ 'VISIBILITY_OF_SOCIAL_AND_HEALTHCARE_DATA' | translate }}:</p>
-    <div class="mt-[var(--mt_17)] space-y-3">
+    <p class=" text-[16px] text-[var(--color-content_1)] mt-[var(--mt_24)] leading-[21px]">{{ 'VISIBILITY_OF_SOCIAL_AND_HEALTHCARE_DATA' | translate }}:</p>
+    <div class="mt-[var(--mt_17)]">
       <div class="cursor-pointer text-[16px] text-[var(--color-content_1)]">
         <input type="checkbox" [(ngModel)]="visibilityOfData" class="mr-[var(--mr_8)]">
       </div>
     </div>
   </div>
-  <div class="w-full h-[var(--h_1)] bg-[var(--color-content_16)] my-[var(--my_16)]"></div>
+  <div class="w-full h-[var(--h_1)] bg-[var(--color-content_16)] mt-[var(--mt_24)] mb-[var(--mb_12)]"></div>
   <div class=" w-full flex flex-row items-center justify-start rounded-[var(--rounded_28)] bg-slate-200 h-[var(--h_56)] px-[var(--px_2)] gap-[var(--gap_8)]">
     <img class="w-[var(--w_48)] h-[var(--h_48)] rounded-[var(--rounded_full)]" src="../../../../../assets/icons/info_icon.png" alt="">
     <p class="text-[16px] text-[var(--color-content_14)] leading-[21px]">
@@ -58,7 +58,7 @@
   <div class="mt-[var(--mt_32)]">
     <p class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'SMS_AND_EMAIL_CONSENTS' | translate }}</p>
     <p class="text-[16px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[21px] mt-[var(--mt_16)]">{{ 'THE_PATIENT_ALLOWS' | translate }}:</p>
-    <div class="mt-[var(--mt_16)] space-y-3">
+    <div class="mt-[var(--mt_16)] flex flex-col gap-[var(--gap_15)]">
       <div class="flex items-center  cursor-pointer text-[16px] text-[var(--color-content_1)]">
         <input type="checkbox" [(ngModel)]="remindersBySms" class="mr-[var(--mr_8)]">
         {{ 'SENDING_REMINDERS_VIA_TEXT_MESSAGE' | translate }} ({{formattedReminderConsentDate}}, {{ 'SYSTEM' | translate }})
@@ -73,13 +73,17 @@
       </div>
     </div>
   </div>
-  <div class="w-full h-[var(--h_1)] bg-[var(--color-content_16)] my-[var(--my_16)]"></div>
-  <div class="flex justify-start gap-[var(--gap_16)]">
-    <button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition btn-shadow " type="button" (click)="save()" >
-      {{ 'SAVE' | translate }}
-    </button>
-    <button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_75)] font-[var(--font_semi)] text-[var(--color-content_98)] rounded hover:bg-[var(--color-content_94)] transition btn-shadow " type="button" >
-      {{ 'CLOSE' | translate }}
-    </button>
-  </div>
+
+  <div>
+		<!-- Divider and buttons at the bottom -->
+		<div class="w-full h-[var(--h_1)] bg-[var(--color-content_16)] mt-[var(--mt_40)] mb-[var(--mb_24)]"></div>
+		<div class="flex justify-start gap-[var(--gap_16)]">
+			<button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] font-[var(--font_semi)] rounded-[var(--rounded_6)] hover:bg-blue-700 transition btn-shadow " type="button" (click)="save()">
+				{{ 'SAVE' | translate }}
+			</button>
+			<button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_98)] font-[var(--font_semi)] rounded-[var(--rounded_6)] hover:bg-[var(--color-content_94)] transition btn-shadow " type="button" >
+				{{ 'CLOSE' | translate }}
+			</button>
+		</div>
+	</div>
 </div>

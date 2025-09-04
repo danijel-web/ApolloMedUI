@@ -1,5 +1,5 @@
 <div class="flex flex-row gap-[var(--gap_32)]">
-  <div class="flex flex-col gap-[var(--gap_24)] w-1/2 hidden lg:flex ">
+  <div class="flex flex-col gap-[var(--gap_24)] w-1/2 ">
     <div class="flex flex-row justify-between items-center">
       <p class="text-[24px] text-[var(--color-content_22)] font-[var(--font_semi)] leading-8">{{ 'PREVIOUS_EVENTS' | translate }}</p>
       <button class="text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="onClose()">
@@ -7,7 +7,7 @@
       </button>
     </div>
     <mat-card class="!rounded-[var(--rounded_12)] !shadow-none !bg-[var(--color-content_58)] !border-[var(--color-content_39)] !border-[1px] !p-[var(--p_24)]">
-      <div class="flex flex-col lg:flex-row gap-[var(--gap_16)]">
+      <div class="flex flex-row gap-[var(--gap_16)]">
         <div class="relative w-2/3">
           <app-input placeholder="{{ 'SEARCH' | translate }}" suffixIcon="search" [(value)]="historySearchTerm" (valueChange)="onHistorySearchTermChange($event)"></app-input>
         </div>
@@ -15,15 +15,15 @@
         placeholder="{{ 'SELECT' | translate }}" [(value)]="historySelectedDate"
           (valueChange)="onHistorySelectDateChange($event)"></app-select>
       </div>
-      <div class="w-full mt-[var(--mt_24)] flex flex-col">
+      <div class="w-full mt-[var(--mt_18)] flex flex-col">
         <div class="flex items-center justify-between leading-5">
           <p class="text-[15px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'FILTER' | translate }}:</p>
           <app-expand-toggle-button [expanded]="isHistoryExpanded"
               (expandedChange)="onHistoryExpandToggle($event)"></app-expand-toggle-button>
         </div>
-        <div class="w-full flex 3xl:flex-row flex-col 3xl:items-center 3xl:justify-between">
-          <div class="flex flex-col sm:gap-[var(--gap_16)] gap-[var(--gap_24)]">
-            <div class="flex 2xl:flex-row flex-col gap-[var(--gap_8)]">
+        <div class="w-full flex flex-row items-center justify-between">
+          <div class="flex flex-col gap-[var(--gap_18)]">
+            <div class="flex flex-row gap-[var(--gap_8)]">
               <button mat-stroked-button
                 class="!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_4)] !text-[15px] !text-[var(--color-content_76)]" (click)="showLabResultsInPreviousEventsClick()">{{
                 'LAB_RESULTS' | translate }}</button>
@@ -31,7 +31,7 @@
                 class="!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[15px] !text-[var(--color-content_76)]">{{
                 'IMAGING_REPORTS' | translate }}</button>
             </div>
-            <div class="flex 2xl:flex-row flex-col gap-[var(--gap_8)]">
+            <div class="flex flex-row gap-[var(--gap_8)]">
               <button mat-stroked-button
                 class="!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[15px] !text-[var(--color-content_5)]"
                 (click)="openMedicationListClick()">{{
@@ -57,7 +57,7 @@
     </mat-card>
   </div>
 
-  <div class="flex flex-col gap-[var(--gap_24)] w-full lg:w-1/2">
+  <div class="flex flex-col gap-[var(--gap_24)] w-1/2">
     <div class="flex flex-row justify-between items-center">
       <p class="text-[24px] text-[var(--color-content_22)] font-[var(--font_semi)] leading-8">{{ tableTitle(selectedDepartmentCode) | translate }} ({{ selectedDepartmentCode }})</p>
       <button class="text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="onClose()">
@@ -65,23 +65,23 @@
       </button>
     </div>
     <mat-card class="!rounded-[var(--rounded_12)] !shadow-none !bg-[var(--color-content_58)] !border-[var(--color-content_39)] !border-[1px] !p-[var(--p_24)]">
-      <div class="flex flex-col lg:flex-row gap-[var(--gap_24)]">
-        <div class=" lg:w-2/3 w-full">
+      <div class="flex flex-row gap-[var(--gap_24)]">
+        <div class=" w-2/3">
           <app-input placeholder="{{ 'SEARCH' | translate }}" suffixIcon="search" [(value)]="filterSearchTerm" (valueChange)="onFilterSearchTermChange($event)"></app-input>
         </div>
-        <app-select class="text-[15px] lg:w-1/3 w-full" [options]="dateOptions"
+        <app-select class="text-[15px] w-1/3" [options]="dateOptions"
         placeholder="{{ 'SELECT' | translate }}" [(value)]="filterSelectedDate"
           (valueChange)="onFilterSelectDateChange($event)"></app-select>
       </div>
-      <div class="w-full mt-[var(--mt_24)] flex flex-col">
+      <div class="w-full mt-[var(--mt_18)] flex flex-col">
         <div class="flex items-center justify-between leading-5">
           <p class="text-[15px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'FILTER' | translate }}:</p>
           <app-expand-toggle-button [expanded]="isFilterExpanded"
               (expandedChange)="onFilterExpandToggle($event)"></app-expand-toggle-button>
         </div>
-        <div class="w-full flex 3xl:flex-row flex-col 3xl:items-center 3xl:justify-between">
-          <div class="flex flex-col sm:gap-[var(--gap_16)] gap-[var(--gap_24)]">
-            <div class="flex 2xl:flex-row flex-col gap-[var(--gap_8)]">
+        <div class="w-full flex flex-row items-center justify-between">
+          <div class="flex flex-col gap-[var(--gap_18)]">
+            <div class="flex flex-row gap-[var(--gap_8)]">
               <button mat-stroked-button
                 class="!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_4)] !text-[15px] !text-[var(--color-content_76)]" (click)="showLabResultsInFilterEventsClick()">{{
                 'LAB_RESULTS' | translate }}</button>
@@ -89,7 +89,7 @@
                 class="!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[15px] !text-[var(--color-content_76)]">{{
                 'IMAGING_REPORTS' | translate }}</button>
             </div>
-            <div class="flex 2xl:flex-row flex-col gap-[var(--gap_8)]">
+            <div class="flex flex-row gap-[var(--gap_8)]">
               <button mat-stroked-button
                 class="!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[15px] !text-[var(--color-content_5)]"
                 (click)="openMedicationListClick()">{{

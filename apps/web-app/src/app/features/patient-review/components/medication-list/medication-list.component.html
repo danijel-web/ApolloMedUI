@@ -2,8 +2,8 @@
   <div class="flex flex-row">
     <div class="flex flex-row items-center cursor-pointer p-[var(--p_8)] gap-[var(--gap_6)] transition bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_10)] btn-shadow "
       (click)="closeMedicationList()">
-      <mat-icon class="!text-[15px] !w-[var(--w_15)] !h-[var(--h_15)] !text-[var(--color-content_9)]">arrow_back</mat-icon>
-      <div class="!text-[15px] text-[var(--color-content_9)]">{{ 'BACK' | translate }}</div>
+      <mat-icon class="!text-[11px] !w-[var(--w_11)] !h-[var(--h_11)] !text-[var(--color-content_9)]">arrow_back</mat-icon>
+      <div class="!text-[14px] leading-[19px] text-[var(--color-content_9)] font-[var(--font_semi)]">{{ 'BACK' | translate }}</div>
     </div>
   </div>
 
@@ -17,167 +17,167 @@
   <p class="text-[24px] text-[var(--color-content_22)] font-[var(--font_semi)] mt-[var(--mt_24)]">{{ 'MEDICATION_LIST' | translate }}</p>
   <div class="mt-[var(--mt_24)] bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] p-[var(--p_24)]">
     
-    <div class="lg:flex grid grid-cols-1 md:grid-cols-2 lg:flex-row items-center justify-start gap-[var(--gap_12)] mb-[var(--mb_24)]">
-      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-[var(--px_16)] py-[var(--py_12)] rounded-[var(--rounded_6)] text-[15px] font-[var(--font_semi)] cursor-pointer" (click)="showAddDrugModal = true">{{ 'NEW_MEDICINE' | translate }}</button>
-      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-[var(--px_16)] py-[var(--py_12)] rounded-[var(--rounded_6)] text-[15px] font-[var(--font_semi)] cursor-pointer"  (click)="showApplyPrescriptionCenterModal = true">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</button>
-      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-[var(--px_16)] py-[var(--py_12)] rounded-[var(--rounded_6)] text-[15px] font-[var(--font_semi)] cursor-pointer"  (click)="showRetrieveMedicationsModal = true">{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</button>
-      <button class="btn-shadow bg-[var(--color-content_43)] text-[var(--color-content_76)] px-[var(--px_16)] py-[var(--py_12)] rounded-[var(--rounded_6)] text-[15px] font-[var(--font_semi)] cursor-pointer"  (click)="onTestInteractions()">{{ 'TEST_INTERACTIONS' | translate }}</button>
+    <div class="flex flex-row items-center justify-start gap-[var(--gap_12)] mb-[var(--mb_22)]">
+      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-[var(--px_16)] py-[var(--py_11)] rounded-[var(--rounded_6)] text-[15px] font-[var(--font_semi)] cursor-pointer" (click)="showAddDrugModal = true">{{ 'NEW_MEDICINE' | translate }}</button>
+      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-[var(--px_16)] py-[var(--py_11)] rounded-[var(--rounded_6)] text-[15px] font-[var(--font_semi)] cursor-pointer"  (click)="showApplyPrescriptionCenterModal = true">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</button>
+      <button class="btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-[var(--px_16)] py-[var(--py_11)] rounded-[var(--rounded_6)] text-[15px] font-[var(--font_semi)] cursor-pointer"  (click)="showRetrieveMedicationsModal = true">{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</button>
+      <button class="btn-shadow bg-[var(--color-content_43)] text-[var(--color-content_76)] px-[var(--px_16)] py-[var(--py_11)] rounded-[var(--rounded_6)] text-[15px] font-[var(--font_semi)] cursor-pointer"  (click)="onTestInteractions()">{{ 'TEST_INTERACTIONS' | translate }}</button>
     </div>
       <!-- Add your form fields here -->
-      <div class="bg-[var(--color-content_35)] rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] p-[var(--p_12)]">
+      <div class="bg-[var(--color-content_35)] rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] px-[var(--px_16)] py-[var(--py_13)]">
         <div class="flex flex-row items-center gap-[var(--gap_4)] mb-[var(--mb_12)]">
           <mat-icon class="!text-[var(--color-content_34)] text-[15px]">present_to_all</mat-icon>
           <div class="text-[15px] text-[var(--color-content_34)]">{{ 'SORT' | translate }}</div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:flex xl:flex-row items-start gap-[var(--gap_24)]">
-          <div class="flex flex-col gap-[var(--gap_8)]">
-            <label class="block text-[18px] text-[var(--color-content_5)]">{{ 'MEDICATION_GROUP' | translate }}</label>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+        <div class="grid grid-cols-5 items-start justify-between">
+          <div class="flex flex-col gap-[var(--gap_4)]">
+            <label class="block text-[15px] text-[var(--color-content_5)] font-[var(--font_semi)]">{{ 'MEDICATION_GROUP' | translate }}</label>
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.medicationGroup_all" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'ALL' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.medicationGroup_antibiotics" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'ANTIBIOTICS' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.medicationGroup_heartMedicines" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'HEART_MEDICATION_ETC.' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.medicationGroup_farmacaFennia" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'FARMACA_FENNIA' | translate }}</label>
             </div>
           </div>
-          <div class="flex flex-col gap-[var(--gap_8)]">
-            <label class="block text-[18px] text-[var(--color-content_5)]">{{ 'SELF_PRESCRIBED' | translate }}</label>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+          <div class="flex flex-col gap-[var(--gap_4)]">
+            <label class="block text-[15px] text-[var(--color-content_5)] font-[var(--font_semi)]">{{ 'SELF_PRESCRIBED' | translate }}</label>
+            <div class="flex flex-row items-start gap-[var(--gap_6)]  mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.selfPrescribed_all" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'ALL' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.selfPrescribed_selfDetermined" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'SELF_PRESCRIBED' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.selfPrescribed_confirmedByDoctor" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'PHYSICIAN_VERIFIED' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.selfPrescribed_awaitingRevision" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'PENDING_REVIEW' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.selfPrescribed_discontinuedByPatient" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'DISCONTINUED_BY_PATIENT' | translate }}</label>
             </div>
           </div>
-          <div class="flex flex-col gap-[var(--gap_8)]">
-            <label class="block text-[18px] text-[var(--color-content_5)]">{{ 'DURATION' | translate }}</label>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+          <div class="flex flex-col gap-[var(--gap_4)]">
+            <label class="block text-[15px] text-[var(--color-content_5)] font-[var(--font_semi)]">{{ 'DURATION' | translate }}</label>
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.duration_all" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'ALL_DURATIONS' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.duration_brief" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'SHORT_TERM' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.duration_prolonged" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'LONG_TERM' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.duration_temporary" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'TEMPORARY' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.duration_continuous" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'CONTINUOUS' | translate }}</label>
             </div>
           </div>
-          <div class="flex flex-col gap-[var(--gap_8)]">
-            <label class="block text-[18px] text-[var(--color-content_5)]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</label>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+          <div class="flex flex-col gap-[var(--gap_4)]">
+            <label class="block text-[15px] text-[var(--color-content_5)] font-[var(--font_semi)]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</label>
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.routeOfAdministration_oral" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'ORAL' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.routeOfAdministration_injection" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'INJECTION' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.routeOfAdministration_locally" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'TOPICAL' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.routeOfAdministration_inhaling" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'INHALATION' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.routeOfAdministration_familyBusiness" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'SUPPOSITORY' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.routeOfAdministration_skinSurgery" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'DERMATOLOGICAL_SURGERY' | translate }}</label>
             </div>
           </div>
-          <div class="flex flex-col gap-[var(--gap_8)]">
-            <label class="block text-[18px] text-[var(--color-content_5)]">{{ 'LAST_MODIFIED' | translate }}</label>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+          <div class="flex flex-col gap-[var(--gap_4)]">
+            <label class="block text-[15px] text-[var(--color-content_5)] font-[var(--font_semi)]">{{ 'LAST_MODIFIED' | translate }}</label>
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.lastModified_all" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'ALL' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.lastModified_lastWeek" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'LAST_WEEK' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.lastModified_lastMonth" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'LAST_MONTH' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.lastModified_last3Months" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'LAST_3_MONTHS' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.lastModified_last6Months" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'LAST_6_MONTHS' | translate }}</label>
             </div>
-            <div class="flex flex-row items-start gap-[var(--gap_6)]">
+            <div class="flex flex-row items-start gap-[var(--gap_6)] mt-[var(--mt_2)]">
               <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.lastModified_customInterval" (ngModelChange)="onFieldChange()" />
               <label class="block text-[15px] text-[var(--color-content_5)]">{{ 'LAST_YEAR' | translate }}</label>
             </div>
-            <app-date-picker [(value)]="data.lastModifiedDate" placeholder="{{ 'CUSTOM_TIME_RANGE' | translate }}" (valueChange)="onFieldChange()"></app-date-picker>
+            <app-date-picker [(value)]="data.lastModifiedDate" placeholder="{{ 'CUSTOM_TIME_RANGE' | translate }}" (valueChange)="onFieldChange()" class="mt-[var(--mt_4)]"></app-date-picker>
             <div *ngIf="lastModifiedDateError" class="text-red-500 text-xs">{{ lastModifiedDateErrorMessage | translate }}</div>
           </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:flex xl:flex-row items-end mt-[var(--mt_24)] gap-[var(--gap_24)]">
-          <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-[var(--w_0)]">
+        <div class="flex flex-row items-end mt-[var(--mt_24)] justify-between gap-[var(--gap_12)]">
+          <div class="flex flex-col items-start gap-[var(--gap_6)] flex-1 min-w-[var(--w_0)]">
             <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'BY_DIAGNOSIS' | translate }}</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</label>
             <app-input [(value)]="data.routeOfAdministration" class="w-full h-[var(--h_42)]" (valueChange)="onFieldChange()"></app-input>
             <div [ngClass]="routeOfAdministrationError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
-          <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-[var(--w_0)]">
+          <div class="flex flex-col items-start gap-[var(--gap_6)] flex-1 min-w-[var(--w_0)]">
             <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">&nbsp;</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'DIAGNOSIS' | translate }}</label>
             <app-input [(value)]="data.diagnosis" class="w-full h-[var(--h_42)]" (valueChange)="onFieldChange()"></app-input>
             <div [ngClass]="diagnosisError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
-          <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-[var(--w_0)]">
+          <div class="flex flex-col items-start gap-[var(--gap_6)] flex-1 min-w-[var(--w_0)]">
             <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'IF_NEEDED' | translate }}</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'ADD_ADDITIONAL_INFORMATION' | translate }}</label>
             <app-input [(value)]="data.addAdditionalInformation" class="w-full h-[var(--h_42)]" (valueChange)="onFieldChange()"></app-input>
             <div [ngClass]="addAdditionalInformationError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
-          <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-[var(--w_0)]">
+          <div class="flex flex-col items-start gap-[var(--gap_6)] flex-1 min-w-[var(--w_0)]">
             <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">&nbsp;</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'SELECT_TIME_RANGE_IF_NEEDED' | translate }}</label>
             <app-date-picker plceholder="" [(value)]="data.selectTimeRange" class="w-full h-[var(--h_42)]" (valueChange)="onFieldChange()"></app-date-picker>
             <div [ngClass]="selectTimeRangeError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ selectTimeRangeErrorMessage | translate }}</div>
           </div>
-          <div class="flex flex-col items-start gap-[var(--gap_8)] flex-1 min-w-[var(--w_0)]">
+          <div class="flex flex-col items-start gap-[var(--gap_6)] flex-1 min-w-[var(--w_0)]">
             <label class="block text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'SELECT_TIME' | translate }}</label>
             <label class="block text-[15px] text-[var(--color-content_7)]">{{ 'SELECT_START_DATE' | translate }}</label>
             <app-date-picker plceholder="" [(value)]="data.startDate" class="w-full h-[var(--h_42)]" (valueChange)="onFieldChange()"></app-date-picker>
@@ -185,11 +185,11 @@
           </div>
         </div>
       </div>
-      <div class="rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] p-[var(--p_8)] xl:p-[var(--p_0)] mt-[var(--mt_24)] overflow-x-auto">
+      <div class="rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] p-[var(--p_0)] mt-[var(--mt_24)] overflow-x-auto">
         <!-- Table for large screens -->
-        <table class="min-w-full divide-y divide-[var(--color-content_39)] hidden lg:table">
+        <table class="min-w-full divide-y divide-[var(--color-content_39)] table">
           <thead>
-            <tr class="bg-[var(--color-content_40)9] border-[1px] border-[var(--color-content_39)]">
+            <tr class="bg-[var(--color-content_40)] border-[1px] border-[var(--color-content_39)]">
               <th></th>
               <th class="p-[var(--p_6)] text-left text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'MEDICINE' | translate }}</th>
               <th class="p-[var(--p_6)] text-left text-[15px] font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'TABLET' | translate }}</th>
@@ -246,7 +246,7 @@
           </tbody>
         </table>
         <!-- Card layout for small screens -->
-        <div class="flex flex-col gap-[var(--gap_16)] lg:hidden">
+        <!-- <div class="flex flex-col gap-[var(--gap_16)] lg:hidden">
           <div *ngFor="let row of data.medicineTableData; let i = index" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] [var(--p_16)]">
             <div class="flex items-center gap-[var(--gap_8)] mb-[var(--mb_8)]">
               <input type="checkbox" [(ngModel)]="row.checked" />
@@ -267,7 +267,7 @@
               <button class="bg-[var(--color-content_75)] text-[var(--color-content_14)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] btn-shadow " >{{ 'RECIPE' | translate }}</button>
             </div>
           </div>
-        </div>
+        </div> -->
       </div>
     <div class="flex flex-row items-center justify-start mt-[var(--mt_16)] gap-[var(--gap_12)]">
       <button class="bg-[var(--color-content_74)] text-[var(--color-content_73)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)] text-[13px] font-[var(--font_semi)] cursor-pointer btn-shadow "  (click)="onSaveClick()">{{ 'SAVE' | translate }}</button>

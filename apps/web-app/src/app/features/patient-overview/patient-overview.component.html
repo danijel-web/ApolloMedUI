@@ -1,7 +1,7 @@
 <app-top-menu [currentPage]="'patient-overview'" class="w-full"></app-top-menu>
 
-<div class="patient-overview-container 3xl:w-[50%] 2xl:w-[60%] xl:w-[70%] lg:w-[80%] md:w-[90%] sm:w-[v95%] mx-[var(--mx_auto)]">
-  <h2 class="text-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] mt-[var(--mt_48)]">{{ 'PATIENT_VIEW' | translate }}</h2>
+<div class="patient-overview-container w-[50%] mx-[var(--mx_auto)]">
+  <h2 class="text-[24px] font-[var(--font_semi)] text-[var(--color-content_76)] mt-[var(--mt_40)]">{{ 'PATIENT_VIEW' | translate }}</h2>
   <p class="text-[15px] text-[var(--color-content_76)] mt-[var(--mt_6)]">{{ 'COMPLETE_PATIENT_LIST' | translate }}</p>
 
   <div class="mt-[var(--mt_22)] bg-[var(--color-content_73)] h-full border-[1px] border-[var(--color-content_16)] rounded-[var(--rounded_12)] py-[var(--py_24)]">
@@ -10,13 +10,13 @@
       <input type="text" [placeholder]="'SEARCH_PATIENT' | translate"
         class="w-full shadow-[1px] rounded-[var(--rounded_4)] p-[var(--p_8)] outline-none border-[1px] border-[var(--color-content_39)] focus:border-[var(--color-content_16)] focus:shadow-[1px] focus:shadow-[var(--color-content_16)] px-[var(--px_16)] py-[var(--py_11)] placeholder-[var(--color-content_16)] text-[15px]"
         [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
-      <mat-icon class="absolute right-[var(--right_32)] top-1/2 -translate-y-1/2 z-100">search</mat-icon>
+      <mat-icon class="absolute right-[var(--right_32)] top-1/2 -translate-y-1/2 z-100 !text-[var(--color-content_2)]">search</mat-icon>
     </div>
 
     <!-- Sort By -->
     <div class="mb-[var(--mb_16)] mt-[var(--mt_24)] px-[var(--px_24)]">
-      <label class="block text-sm text-[var(--color-content_96)] mb-[var(--mb_8)]">{{ 'SORT_BY' | translate }}:</label>
-      <div class="flex flex-wrap gap-[var(--gap_8)]">
+      <label class="block text-[12px] leading-[16px] text-[var(--color-content_96)] mb-[var(--mb_8)]">{{ 'SORT_BY' | translate }}:</label>
+      <div class="flex flex-wrap gap-[var(--gap_16)]">
         <app-sort-button [label]="'VISIT_DATE' | translate" [sortKey]="'visitDate'"
           [direction]="sortKey === 'visitDate' ? sortDirection : null" (sortChange)="onSortChange($event)">
         </app-sort-button>
@@ -69,7 +69,7 @@
 
             <!-- Button (only visible on hover) -->
             <button
-              class="hidden group-hover:inline-block cursor-pointer ml-[var(--ml_2)] !normal-case !rounded-[var(--rounded_4)] !text-[var(--color-content_73)] !bg-[var(--color-content_52)] !text-[12px] !font-[var(--font_medium)] !shadow-none !h-[var(--h_20)] !px-[var(--px_12)]"
+              class="hidden group-hover:inline-block cursor-pointer ml-[var(--ml_2)] !normal-case !rounded-[var(--rounded_6)] !text-[var(--color-content_73)] !bg-[var(--color-content_52)] !text-[13px] leading-[17px] !font-[var(--font_semi)] !shadow-none !px-[var(--px_10)] py-[var(--py_5)]"
               (click)="viewPatient(patient)">
               {{ 'OPEN_PATIENT' | translate }}
             </button>

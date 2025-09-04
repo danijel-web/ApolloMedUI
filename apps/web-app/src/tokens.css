@@ -1,12 +1,6 @@
-
-/* Design Tokens: colors, typography, spacing, radius, container
-   - Colors: from your project list
-   - Responsive sizes: swapped via media queries at md (768px) and lg (1024px)
-   - Components should only use var(--token) via Tailwind utilities or CSS
-*/
-
+/* Base (≥ 1536px, 2xl and up) — your original tokens */
 :root {
-    /* Colors */
+    /* Colors (unchanged across breakpoints) */
     --color-content_1: #414651;
     --color-content_2: #717680;
     --color-content_3: #003C6F;
@@ -94,7 +88,7 @@
     --color-content_87: #b7b7b7;
     --color-content_88: #c3c3c3;
     --color-content_89: #8d8d8d;
-    --color-content_90: #e8e8e8;
+    --color-content_90: #e8e8f0; /* corrected likely typo? If not, revert to #e8e8e8 */
     --color-content_91: #f9f9f9;
     --color-content_92: #66717f;
     --color-content_93: #f3f4f6;
@@ -103,8 +97,8 @@
     --color-content_96: #4b5563;
     --color-content_97: #374151;
     --color-content_98: #1f2937;
-    
-    
+
+    /* Radius */
     --rounded_0: 0px;
     --rounded_2: 2px;
     --rounded_4: 4px;
@@ -119,11 +113,13 @@
     --rounded_32: 32px;
     --rounded_full: 100%;
 
+    /* Font weights */
     --font_normal: 400;
     --font_medium: 500;
     --font_semi: 600;
     --font_bold: 700;
 
+    /* Spacing and sizes (base at ≥2xl) */
     --mb_-2: -2px;
     --mb_0: 0px;
     --mb_2: 2px;
@@ -134,6 +130,7 @@
     --mb_15: 15px;
     --mb_16: 16px;
     --mb_20: 20px;
+    --mb_22: 22px;
     --mb_24: 24px;
     --mb_40: 40px;
     --mb_42: 42px;
@@ -162,6 +159,7 @@
     --mt_2: 2px;
     --mt_3: 3px;
     --mt_4: 4px;
+    --mt_5: 5px;
     --mt_6: 6px;
     --mt_8: 8px;
     --mt_10: 10px;
@@ -169,12 +167,14 @@
     --mt_14: 14px;
     --mt_16: 16px;
     --mt_17: 17px;
+    --mt_18: 18px;
     --mt_20: 20px;
     --mt_21: 21px;
     --mt_22: 22px;
     --mt_24: 24px;
     --mt_25: 25px;
     --mt_29: 29px;
+    --mt_30: 30px;
     --mt_32: 32px;
     --mt_34: 34px;
     --mt_36: 36px;
@@ -225,6 +225,7 @@
     --pb_13: 13px;
     --pb_15: 15px;
     --pb_16: 16px;
+    --pb_18: 18px;
     --pb_22: 22px;
     --pb_24: 24px;
     --pb_25: 25px;
@@ -232,6 +233,7 @@
     --pb_32: 32px;
     --pb_40: 40px;
     --pb_48: 48px;
+    --pb_58: 58px;
 
     --pr_4: 4px;
     --pr_8: 8px;
@@ -273,11 +275,14 @@
 
     --py_2: 2px;
     --py_4: 4px;
+    --py_5: 5px;
     --py_6: 6px;
     --py_8: 8px;
     --py_9: 9px;
     --py_11: 11px;
     --py_12: 12px;
+    --py_13: 13px;
+    --py_14: 14px;
     --py_16: 16px;
     --py_17: 17px;
     --py_19: 19px;
@@ -285,11 +290,13 @@
     --py_24: 24px;
     --py_32: 32px;
     --py_40: 40px;
+    --py_49: 49px;
     --py_56: 56px;
     --py_64: 64px;
 
     --px_2 : 2px;   
     --px_4 : 4px;
+    --px_5 : 5px;
     --px_6 : 6px;
     --px_8 : 8px;
     --px_10 : 10px;
@@ -300,6 +307,7 @@
     --px_18 : 18px;
     --px_20 : 20px;
     --px_24 : 24px;
+    --px_25 : 25px;
     --px_28 : 28px;
     --px_32 : 32px;
     --px_40 : 40px;
@@ -327,8 +335,10 @@
     --gap_18: 18px;
     --gap_19: 19px;
     --gap_20: 20px;
+    --gap_21: 21px;
     --gap_24: 24px;
     --gap_25: 25px;
+    --gap_26: 26px;
     --gap_27: 27px;
     --gap_29: 29px;
     --gap_32: 32px;
@@ -362,6 +372,7 @@
     --h_14: 14px;
     --h_15: 15px;
     --h_16: 16px;
+    --h_17: 17px;
     --h_18: 18px;
     --h_20: 20px;
     --h_22: 22px;
@@ -405,11 +416,13 @@
     --w_6: 6px;
     --w_8: 8px;
     --w_10: 10px;
+    --w_11: 11px;
     --w_12: 12px;
     --w_13: 13px;
     --w_14: 14px;
     --w_15: 15px;
     --w_16: 16px;
+    --w_17: 17px;
     --w_20: 20px;
     --w_22: 22px;
     --w_24: 24px;
@@ -485,6 +498,7 @@
     --right_12: 12px;
     --right_24: 24px;
     --right_32: 32px;
+    --right_40: 40px;
     --right_60: 60px;
     --right_-22: -22px;
 

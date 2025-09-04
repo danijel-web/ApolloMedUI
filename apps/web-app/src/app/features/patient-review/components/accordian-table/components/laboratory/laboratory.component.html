@@ -1,6 +1,6 @@
-<div class="p-[var(--p_16)] sm:p-[var(--p_24)] border-r border-b border-l border-[var(--color-content_39)] rounded-b-[var(--rounded_12)]">
+<div class="p-[var(--p_24)] border-r border-b border-l border-[var(--color-content_39)] rounded-b-[var(--rounded_12)]">
   <!-- Table for lg and up -->
-  <div class="hidden lg:block overflow-x-auto">
+  <div class="block overflow-x-auto">
     <table class="table-fixed w-full">
       <thead>
         <tr>
@@ -38,7 +38,7 @@
   </div>
 
   <!-- Card layout for small screens -->
-  <div class="flex flex-col gap-[var(--gap_16)] lg:hidden">
+  <!-- <div class="flex flex-col gap-[var(--gap_16)] lg:hidden">
     <div *ngFor="let test of row.testResults" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow p-[var(--p_16)] flex flex-col gap-[var(--gap_8)] border border-[var(--color-content_39)]">
       <div class="flex items-center gap-[var(--gap_8)]">
         <span class="inline-block w-[var(--w_16)] h-[var(--h_16)] rounded-[var(--rounded_full)] bg-[var(--color-content_77)]"></span>
@@ -52,5 +52,5 @@
       </div>
       <div class="pt-[var(--pt_8)]"><app-progress-bar [progress]="test.percent"></app-progress-bar></div>
     </div>
-  </div>
+  </div> -->
 </div>

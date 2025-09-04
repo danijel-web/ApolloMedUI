@@ -7,7 +7,7 @@
     </a>
   </div>
 
-  <div class="flex justify-center lg:w-[var(--w_480)] md:w-[var(--w_320)] sm:w-[var(--w_240)] w-[var(--w_160)]">
+  <div class="flex justify-center w-[var(--w_480)]">
     <!-- <div class="bg-[var(--color-content_93)] border border-[var(--color-content_39)] rounded-[var(--rounded_full)] flex items-center px-4 py-1 w-full max-w-md shadow-sm relative">
       <input type="text" placeholder="Hae avainsanoja..."
         class="w-full outline-none bg-transparent text-sm text-[var(--color-content_97)] pr-8 !placeholder-truncate" />
@@ -18,7 +18,7 @@
     <app-input class="w-full" suffixIcon="search" placeholder="{{ 'SEARCH_KEYWORDS' | translate }}..."></app-input>
   </div>
 
-  <div class="flex flex-row items-center sm:gap-[var(--gap_12)] gap-[var(--gap_4)]">
+  <div class="flex flex-row items-center gap-[var(--gap_12)] ">
     <!-- 🔥 Language Dropdown Button with Flag -->
     <button mat-icon-button [matMenuTriggerFor]="languageMenu" class="w-[var(--w_24)] h-[var(--h_24)] bg-[var(--color-content_93)] hover:bg-[var(--color-content_16)] rounded-[var(--rounded_full)]">
       <img [src]="currentFlag" alt="Lang" class="h-[var(--h_24)] w-[var(--w_24)] rounded-[var(--rounded_full)]" />

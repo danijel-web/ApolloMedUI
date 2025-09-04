@@ -20,7 +20,7 @@
   <div class="mt-[var(--mt_48)]">
     <p class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] leading-[27px]">{{ 'ORGAN_DONATION_WILL' | translate }}</p>
     <div class="mt-[var(--mt_16)] max-w-[var(--w_600)]">
-      <div class="space-y-3">
+      <div class="flex flex-col gap-[var(--gap_15)]">
         <div class="flex items-center cursor-pointer text-[16px] text-[var(--color-content_1)]">
           <input type="radio" [(ngModel)]="organDonationPreference" value="not-expressed" class="mr-[var(--mr_11)]">
           {{ 'THE_PATIENT_HAS_NOT_EXPRESSED_THEIR_ORGAN_DONATION_PREFERENCE' | translate }}
@@ -36,15 +36,17 @@
       </div>
     </div>
   </div>
-  <div class="mt-[var(--mt_48)]">
-    <div class="w-full h-[var(--h_1)] bg-[var(--color-content_16)] my-[var(--my_16)]"></div>
-    <div class="flex justify-start gap-[var(--gap_16)]">
-      <button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded hover:bg-blue-700 transition btn-shadow " type="button" (click)="save()">
-        {{ 'SAVE' | translate }}
-      </button>
-      <button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_75)] font-[var(--font_semi)] text-[var(--color-content_98)] rounded hover:bg-[var(--color-content_94)] transition btn-shadow " type="button">
-        {{ 'CLOSE' | translate }}
-      </button>
-    </div>
-  </div>
+
+  <div>
+		<!-- Divider and buttons at the bottom -->
+		<div class="w-full h-[var(--h_1)] bg-[var(--color-content_16)] mt-[var(--mt_40)] mb-[var(--mb_24)]"></div>
+		<div class="flex justify-start gap-[var(--gap_16)]">
+			<button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] font-[var(--font_semi)] rounded-[var(--rounded_6)] hover:bg-blue-700 transition btn-shadow " type="button" (click)="save()">
+				{{ 'SAVE' | translate }}
+			</button>
+			<button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_98)] font-[var(--font_semi)] rounded-[var(--rounded_6)] hover:bg-[var(--color-content_94)] transition btn-shadow " type="button" >
+				{{ 'CLOSE' | translate }}
+			</button>
+		</div>
+	</div>
 </div>

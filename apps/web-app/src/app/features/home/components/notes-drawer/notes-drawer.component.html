@@ -7,8 +7,8 @@
                 <mat-icon (click)="close.emit()" class="cursor-pointer">chevron_left</mat-icon>
                 <span class="mr-[var(--mr_16)] text-[20px] leading-[27px] text-[var(--color-content_76)]">Notes</span>
                 <app-input *ngIf="assignPatient" [(value)]="assignedPatientName" placeholder="{{ 'SEARCH_BY_PATIENT_NAME_OR_ID' | translate }}..."></app-input>
-                <div class="flex flex-row gap-[var(--gap_4)] px-[var(--px_12)] pt-[var(--pt_7)] pb-[var(--pb_8)] text-[var(--color-content_3)] bg-[var(--color-content_48)] rounded-[var(--rounded_8)] cursor-pointer w-fit" (click)="assignPatient = !assignPatient">
-                    <mat-icon class="!w-[var(--w_16)] !h-[var(--h_16)] !text-[16px] text-[var(--color-content_76)] mt-[var(--mt_2)]">person_edit</mat-icon>
+                <div class="flex flex-row items-center px-[var(--px_12)] py-[var(--py_8)] text-[var(--color-content_3)] bg-[var(--color-content_48)] rounded-[var(--rounded_8)] cursor-pointer w-fit" (click)="assignPatient = !assignPatient">
+                    <mat-icon class="!w-[var(--w_16)] !h-[var(--h_16)] !text-[16px] text-[var(--color-content_76)]">person_edit</mat-icon>
                     <div class="text-[15px] font-[var(--font_semi)] leading-[20px] ml-[var(--ml_4)]">{{ 'ASSIGN_TO_PATIENT' | translate }}</div>
                 </div>
             </div>
@@ -32,7 +32,7 @@
             ></textarea>
         </div>
 
-        <div class="flex items-center justify-between p-[var(--p_16)] bg-[var(--color-content_35)]">
+        <div class="flex items-center justify-between p-[var(--p_16)] bg-[var(--color-content_35)] border-b border-[var(--color-content_16)] rounded-b-[var(--rounded_12)]">
             <div class="flex flex-row gap-[var(--gap_16)]">
                 <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] !text-[24px] !text-[var(--color-content_76)]">check_box</mat-icon>
                 <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] !text-[24px] !text-[var(--color-content_76)]">text_format</mat-icon>

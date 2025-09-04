@@ -1,9 +1,9 @@
-<form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="md:mx-[var(--mx_40)] mx-[var(--mx_20)]">
+<form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="mx-[var(--mx_40)]">
   <div class="max-w-[var(--w_672)] mx-[var(--mx_auto)] px-[var(--px_32)] py-[var(--py_24)] bg-[var(--color-content_73)] [var(--rounded_16)] shadow-md my-[var(--my_24)] flex flex-col gap-[var(--gap_24)]">
     <!-- Header -->
     <div
       class="flex justify-between items-end font-[var(--font_semi)] text-[14px] leading-[19px] text-[var(--color-content_11)] pb-[var(--pb_8)] border-b-[1px] border-[var(--color-content_39)]">
-      <div class="flex sm:flex-row flex-col gap-[var(--gap_4)]"><span class="font-[var(--font_semi)]">{{ practitionerInfo?.fullName }}, </span>
+      <div class="flex flex-row gap-[var(--gap_4)]"><span class="font-[var(--font_semi)]">{{ practitionerInfo?.fullName }}, </span>
         <!-- <span>{{ practitionerInfo?.department }} Department</span> -->
       </div>
       <div class="flex items-center gap-[var(--gap_4)]">
@@ -22,7 +22,7 @@
       </app-input>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-[var(--gap_16)]">
+    <div class="grid grid-cols-2 gap-[var(--gap_16)]">
       <div class="w-full flex flex-col gap-[var(--gap_10)]">
         <label class="block text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'DATE_OF_BIRTH' | translate }}:</label>
         <app-input placeholder="DD/MM/YYYY" type="text" name="birthDate" id="birthDate" [value]="birthDateValue"
@@ -72,7 +72,7 @@
 
     <div class="w-full flex flex-col gap-[var(--gap_10)]">
       <label class="block text-[18px] text-[var(--color-content_5)] leading-[24px]">{{ 'STATUS' | translate }}:</label>
-      <mat-radio-group formControlName="status" class="flex flex-row sm:gap-[var(--gap_16)] gap-[var(--gap_0)]" [disabled]="isEventTypeDisabled">
+      <mat-radio-group formControlName="status" class="flex flex-row gap-[var(--gap_16)]" [disabled]="isEventTypeDisabled">
         <mat-radio-button value="Draft">{{ 'DRAFT' | translate }}</mat-radio-button>
         <mat-radio-button value="Completed">{{ 'COMPLETED' | translate }}</mat-radio-button>
         <mat-radio-button value="Approved">{{ 'APPROVED' | translate }}</mat-radio-button>

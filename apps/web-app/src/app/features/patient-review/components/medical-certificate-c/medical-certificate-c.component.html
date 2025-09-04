@@ -61,7 +61,7 @@
         <div class="flex flex-col gap-[var(--gap_24)] items-center">
             <div class="flex flex-col gap-[var(--gap_16)]">
                 <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'HAS_FUNCTIONAL_CAPACITY_BEEN_IMPAIRED_CONTINUOUSLY' | translate }}</label>
-                <div class="lg:flex grid lg:flex-row grid-cols-1 gap-[var(--gap_16)] items-center">
+                <div class="flex flex-row  gap-[var(--gap_16)] items-center">
                     <div class="flex flex-row items-center gap-[var(--gap_8)]">
                         <input type="radio" [(ngModel)]="data.hasFunctionalCapacity" (ngModelChange)="onFieldChange()" name="hasFunctionalCapacity" value="no" />
                         <label class="block text-[18px] text-[var(--color-content_5)]">{{ 'NO' | translate }}</label>
@@ -81,7 +81,7 @@
             </div>
             <div class="flex flex-col gap-[var(--gap_16)]">
                 <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'DOES_THE_CARE_SUPERVISION' | translate }}</label>
-                <div class="lg:flex grid lg:flex-row grid-cols-1 gap-[var(--gap_16)] items-center">
+                <div class="flex flex-row gap-[var(--gap_16)] items-center">
                     <div class="flex flex-row items-center gap-[var(--gap_8)]">
                         <input type="radio" [(ngModel)]="data.doesTheCareSupervision" (ngModelChange)="onFieldChange()" name="doesTheCareSupervision" value="no" />
                         <label class="block text-[18px] text-[var(--color-content_5)]">{{ 'NO' | translate }}</label>
@@ -279,7 +279,7 @@
         <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">8 {{ 'CARE_AND_REHABILITATION_PLAN'|translate}}</label>
         <div class="flex flex-col gap-[var(--gap_16)]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'SEPARATE_ATTACHMENT' | translate }}</label>
-            <div class="lg:flex lg:flex-row gap-[var(--gap_16)] items-center grid grid-clos-1">
+            <div class="flex flex-row gap-[var(--gap_16)] items-center">
                 <div class="flex flex-row items-center gap-[var(--gap_8)]">
                     <input type="radio" [(ngModel)]="data.separateAttachment" (ngModalChange)="onFieldChange()" name="separateAttachment" value="yes" />
                     <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'YES' | translate }}</label>
@@ -312,7 +312,7 @@
         <label class="block text-[18px] leading-[24px] font-[var(--font_semi)] text-[var(--color-content_5)]">9 {{ 'CONCLUSIONS' | translate }}</label>
         <div class="flex flex-col gap-[var(--gap_16)]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'HAS_FUNCTIONAL_CAPACITY_DECLINED?' | translate }}</label>
-            <div class="lg:flex grid lg:flex-row grid-cols-1 gap-[var(--gap_8)] items-center">
+            <div class="flex flex-row gap-[var(--gap_8)] items-center">
                 <div class="flex flex-row items-center gap-[var(--gap_8)]">
                     <input type="radio" [(ngModel)]="data.hasFunctionalCapacityDeclined" (ngModalChange)="onFieldChange()" name="hasFunctionalCapacityDeclined" value="yes" />
                     <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'YES' | translate }}</label>
@@ -350,7 +350,7 @@
         </div>
         <div class="flex flex-col gap-[var(--gap_16)]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'DOES_THE_TREATMENT_AND_REHABILITATION' | translate }}</label>
-            <div class="lg:flex grid lg:flex-row grid-cols-1 gap-[var(--gap_8)] items-center">
+            <div class="flex flex-row gap-[var(--gap_8)] items-center">
                 <div class="flex flex-row items-center gap-[var(--gap_8)]">
                     <input type="radio" [(ngModel)]="data.greaterStrainAndDependencyFor16" (ngModalChange)="onFieldChange()" name="greaterStrainAndDependencyFor16" value="yes" />
                     <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'YES' | translate }}</label>
@@ -388,7 +388,7 @@
         </div>
         <div class="flex flex-col gap-[var(--gap_16)]">
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'DOES_THE_CARE_AND_REHABILITATION' | translate }}?</label>
-            <div class="lg:flex grid lg:flex-row grid-cols-1 gap-[var(--gap_8)] items-center">
+            <div class="flex flex-row  gap-[var(--gap_8)] items-center">
                 <div class="flex items-center gap-[var(--gap_8)]">
                     <input type="radio" [(ngModel)]="data.doesTheCareAndRehabilitation" (ngModalChange)="onFieldChange()" name="doesTheCareAndRehabilitation" value="yes" />
                     <label class="text-[18px] text-[var(--color-content_5)]">{{ 'YES' | translate }}</label>

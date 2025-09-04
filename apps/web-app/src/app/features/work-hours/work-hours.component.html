@@ -1,6 +1,6 @@
 <app-top-menu></app-top-menu>
 
-<div class="flex flex-col gap-[var(--gap_29)] 2xl:px-[var(--px_180)] xl:px-[var(--px_100)] lg:px-[var(--px_60)] px-[var(--px_20)] py-[var(--py_32)]">
+<div class="flex flex-col gap-[var(--gap_29)] px-[var(--px_180)] py-[var(--py_32)]">
 
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
@@ -37,11 +37,9 @@
     </div>
     <div class="flex flex-col gap-[var(--gap_21)] py-[var(--py_32)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_4)]" [ngClass]="screenWidth < 1100 ? 'px-[var(--px_20)]' : 'px-[var(--px_60)]'">
       <div class="text-[20px] font-[var(--font_semi)] text-[var(--color-content_76)] text-center">{{ 'ADD_AVAILABLE_HOURS_TO_CALENDAR' | translate }}</div>
-      <div class="py-[var(--py_12)] py-[var(--py_16)] bg-[var(--color-content_74)] rounded-[var(--rounded_6)] cursor-pointer">
-        <div class="flex flex-row gap-[var(--gap_6)] items-center justify-center text-[var(--color-content_73)]">
-          <mat-icon>add</mat-icon>
-          <div>{{ 'ADD_NEW_AVAILABILITY' | translate }}</div>
-        </div>
+      <div class="py-[var(--py_12)] px-[var(--px_16)] bg-[var(--color-content_74)] rounded-[var(--rounded_6)] cursor-pointer flex flex-row items-center justify-center">
+        <mat-icon class="!text-[16px] !w-[var(--w_16)] !h-[var(--h_16)] !text-[var(--color-content_73)]">add</mat-icon>
+        <div class="text-[16px] leading-[21px] font-[var(--font_semi)] !text-[var(--color-content_73)]">{{ 'ADD_NEW_AVAILABILITY' | translate }}</div>
       </div>
     </div>
   </div>
