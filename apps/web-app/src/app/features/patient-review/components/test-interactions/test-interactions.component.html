@@ -259,7 +259,7 @@
 
     <div class="flex flex-col gap-[var(--gap_24)]">
       <div class="text-[18px] text-[var(--color-content_5)]">{{ 'MEDICATION_LIST' | translate }}</div>
-      <div [ngClass]="screenWidth > 1300 ? 'block' : 'hidden'">
+      <div class="block">
         <table class="min-w-full divide-y divide-[var(--color-content_72)]">
           <tbody>
             <tr *ngFor="let medication of data.medicationList">
@@ -272,7 +272,7 @@
           </tbody>
         </table>
       </div>
-      <div [ngClass]="screenWidth > 1300 ? 'hidden' : 'block'">
+      <!-- <div [ngClass]="screenWidth > 1300 ? 'hidden' : 'block'">
         <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)] mb-[var(--mb_10)]" *ngFor="let medication of data.medicationList">
           <div class="flex flex-col gap-[var(--gap_4)]">
             <div><span class="font-[var(--font_semi)]">{{ 'MEDICATION' | translate }}:</span> Emconcor</div>
@@ -282,11 +282,11 @@
             <div><span class="font-[var(--font_semi)]">{{ 'STATUS' | translate }}:</span> permanent</div>
           </div>
         </div>
-      </div>
+      </div> -->
     </div>
 
     <div class="flex flex-row gap-[var(--gap_8)]">
-      <div [ngClass]="screenWidth >= 1300 ? 'w-fit' : 'w-full'" 
+      <div class="w-fit" 
         class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition border-[1px] border-[var(--color-content_41)]"
       (click)="onAddMedicineClick()" >
         <mat-icon class="!text-[var(--color-content_73)] !text-[12px] !w-[var(--w_12)] !h-[var(--h_12)]">add</mat-icon>
@@ -294,10 +294,9 @@
       </div>
     </div>
 
-    <div class="flex flex-row gap-[var(--gap_24)] items-center border-t-[1px] border-b-[1px] border-[var(--color-content_41)]"
-    [ngClass]="{'py-[var(--py_24)]': screenWidth >= 1300}">
+    <div class="flex flex-row gap-[var(--gap_24)] items-center border-t-[1px] border-b-[1px] border-[var(--color-content_41)] py-[var(--py_24)]">
      <div>{{ 'EXPORT' | translate }}: </div>
-     <div class="flex flex-col gap-[var(--gap_12)]" [ngClass]="{'flex-row items-center': screenWidth >= 1300}">
+     <div class="flex flex-col gap-[var(--gap_12)] flex-row items-center">
        <div class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]" 
        
        (click)="toggleTakeSource()">

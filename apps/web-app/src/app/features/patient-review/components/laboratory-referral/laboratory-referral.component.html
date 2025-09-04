@@ -10,7 +10,7 @@
       
     </div>
 
-    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)] mt-[var(--mt_8)] items-center' : 'grid grid-cols-1 gap-[var(--gap_16)] mt-[var(--mt_8)] items-center'">
+    <div class="flex flex-row gap-[var(--gap_16)] mt-[var(--mt_8)] items-center">
       <!-- Select component -->
       <div class="flex flex-col gap-[var(--gap_10)] w-full">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'SAMPLE_COLLECTION_SITE' | translate }}:</label>
@@ -79,11 +79,11 @@
   <div class="flex flex-col gap-[var(--gap_24)] border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_24)]">
     <div class="font-[var(--font_semi)] text-[20px] leading-[27px] text-[var(--color-content_5)]">{{ 'SUMMARY' | translate }}</div>
     <div class="flex flex-col gap-[var(--gap_8)]">
-      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_8)]' : 'grid grid-cols-1 gap-[var(--gap_8)]'">
+      <div class="flex flex-row gap-[var(--gap_8)]">
         <div class="w-[var(--w_200)] text-[var(--color-content_15)] text-[18px] leading-[24px]">{{ 'PATIENT' | translate }}:</div>
         <div class="text-[var(--color-content_5)]"> {{ patient?.fullName }}</div>
       </div>
-      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_8)]' : 'grid grid-cols-1 gap-[var(--gap_8)]'">
+      <div class="flex flex-row gap-[var(--gap_8)]">
         <div class="w-[var(--w_200)] text-[var(--color-content_15)] text-[18px] leading-[24px]">{{ 'ORDERED_TESTS' | translate }}:</div> 
         <div class="text-[var(--color-content_5)]">
           <ng-container *ngIf="data.selectedTestOrder?.length; else noTests">
@@ -99,24 +99,24 @@
           </ng-template>
         </div>
       </div>
-      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_8)]' : 'grid grid-cols-1 gap-[var(--gap_8)]'">
+      <div class="flex flex-row gap-[var(--gap_8)]">
         <div class="w-[var(--w_200)] text-[var(--color-content_15)] text-[18px] leading-[24px]">{{ 'PRIORITY' | translate }}:</div>
         <div class="text-[var(--color-content_5)]"></div>
       </div>
-      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_8)]' : 'grid grid-cols-1 gap-[var(--gap_8)]'">
+      <div class="flex flex-row gap-[var(--gap_8)]">
         <div class="w-[var(--w_200)] text-[var(--color-content_15)] text-[18px] leading-[24px]">{{ 'INSTRUCTIONS' | translate }}:</div>
         <div class="text-[var(--color-content_5)]"></div>
       </div>
     </div>
   </div>
 
-  <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_8)] items-center justify-between mb-[var(--mb_20)]' : 'grid grid-cols-1 gap-[var(--gap_8)] items-center justify-between mb-[var(--mb_20)]'">
+  <div class="flex flex-row gap-[var(--gap_8)] items-center justify-between mb-[var(--mb_20)]">
     <div class="flex flex-row gap-[var(--gap_8)] items-center">
       <mat-icon class="!text-[var(--color-content_15)] !text-[16px] !w-[var(--w_16)] !h-[var(--h_16)]">edit</mat-icon>
       <div class="text-[var(--color-content_15)] text-[18px] leading-[24px]">{{ 'SAVE_DRAFT' | translate }}</div>
     </div>
 
-    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_8)] items-center justify-end' : 'grid grid-cols-1 gap-[var(--gap_8)] items-center justify-end'">
+    <div class="flex flex-row gap-[var(--gap_8)] items-center justify-end">
       <div (click)="onSaveClick()">
         <div class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)]">
           <div class="!text-[16px] leading-[21px] text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>

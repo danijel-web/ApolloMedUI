@@ -7,7 +7,7 @@
                 class="w-full bg-[var(--color-content_73)] form-shadow  border-[var(--color-content_39)] border-[1px] rounded-[var(--rounded_6)] p-[var(--p_8)] resize-none placeholder-[var(--color-content_94)] focus:border-[var(--color-content_94)] focus:outline-none focus:ring focus:ring-[var(--color-content_93)]"></textarea>
       <div *ngIf="referingInstitutionError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
-    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)]' : 'grid grid-cols-1 gap-[var(--gap_16)]'">
+    <div class="flex flex-row gap-[var(--gap_16)]">
       <div class="flex flex-col gap-[var(--gap_10)] w-full">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'DATE' | translate }}</label>
         <app-input [(value)]="data.date" (valueChange)="onFieldChange()"></app-input>
@@ -35,7 +35,7 @@
     </div>
     <div class="flex flex-col gap-[var(--gap_8)]">
       <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'URGENCY_CLASSIFICATION_BY_REFERRING_PHYSICIAN' | translate }}</label>
-      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)] items-center justify-start' : 'grid grid-cols-1 gap-[var(--gap_16)] items-center justify-start'">
+      <div class="flex flex-row gap-[var(--gap_16)] items-center justify-start">
         <div class="flex items-center gap-[var(--gap_8)]">
           <input type="radio" [(ngModel)]="data.urgencyClassification" name="urgencyClassification" value="onCall" (ngModelChange)="onFieldChange()" />
           <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'ON_CALL' | translate }}</label>
@@ -81,7 +81,7 @@
       <div *ngIf="patientStreetAddressError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     
-    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)]' : 'grid grid-cols-1 gap-[var(--gap_16)]'">
+    <div class="flex flex-row gap-[var(--gap_16)]">
       <div class="flex flex-col gap-[var(--gap_10)] w-full">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'POSTAL_CODE' | translate }}</label>
         <app-input [(value)]="data.postalCode" (valueChange)="onFieldChange()"></app-input>
@@ -100,7 +100,7 @@
       <div *ngIf="homeMunicipalityError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
-    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)]' : 'grid grid-cols-1 gap-[var(--gap_16)]'">
+    <div class="flex flex-row gap-[var(--gap_16)]">
       <div class="flex flex-col gap-[var(--gap_10)] w-full">
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PHONE_NUMBER_HOME' | translate }}</label>
         <app-input [(value)]="data.phoneNumberHome" (valueChange)="onFieldChange()"></app-input>
@@ -115,7 +115,7 @@
 
     <div class="flex flex-col gap-[var(--gap_10)]">
       <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'EMPLOYMENT_STATUS' | translate }}</label>
-      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)] items-center justify-start' : 'grid grid-cols-1 gap-[var(--gap_16)] items-center justify-start'">
+      <div class="flex flex-row gap-[var(--gap_16)] items-center justify-start">
         <div class="flex items-center gap-[var(--gap_8)]">
           <input type="radio" [(ngModel)]="data.employmentStatus" name="employed" value="yesAtWork" (ngModelChange)="onFieldChange()" />
           <label class="text-[18px] text-[var(--color-content_5)]">{{ 'EMPLOYED' | translate }}</label>
@@ -173,7 +173,7 @@
 
   <div class="flex flex-col gap-[var(--gap_24)] border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_24)]">
     <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PATIENT_BRINGS_ATTACHES' | translate }}</label>
-    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_8)] items-center justify-between' : 'grid grid-cols-1 gap-[var(--gap_8)] items-center justify-between'">
+    <div class="flex flex-row gap-[var(--gap_8)] items-center justify-between">
       <div class="flex items-start gap-[var(--gap_8)]">
         <input type="radio" class="mt-[var(--mt_6)]" [(ngModel)]="data.patientBringsAttaches" name="patientBringsAttaches" value="x-rays/reports" (ngModelChange)="onFieldChange()" />
         <label class="text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'X_RAY_IMAGES_REPORTS' | translate }}</label>

@@ -15,32 +15,14 @@
 
   <div *ngIf="!isLoading && !error" 
   class="flex flex-col py-[var(--py_24)] px-[var(--px_40)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_4)] relative" 
-  [ngClass]="
-    screenWidth < 550
-      ? 'gap-[var(--gap_16)]'
-      : screenWidth < 870 && screenWidth > 550
-        ? 'gap-[var(--gap_60)]'
-        : 'gap-[var(--gap_16)]'
-  ">
+  class="gap-[var(--gap_16)]">
     <div class="text-[24px] font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'CALENDAR' | translate }}</div>
 
-    <div class="flex" [ngClass]="responsiveClasses">
-      <div class="flex"
-        [ngClass]="screenWidth < 550
-                      ? 'flex-col gap-[var(--gap_8)] w-full'
-                      : (screenWidth < 870 && screenWidth > 550
-                          ? 'flex-col gap-[var(--gap_8)]'
-                          : 'flex-row items-center gap-[var(--gap_16)]')">
+    <div class="flex responsiveClasses">
+      <div class="flex flex-row items-center gap-[var(--gap_16)]">
             <div class="text-[18px] text-[var(--color-content_76)]">{{ 'SELECT_USER' | translate }}</div>
         <app-select 
-          [ngClass]="
-            screenWidth < 870
-              ? 'w-full'
-              : (screenWidth < 1170 && screenWidth > 870
-                  ? 'w-[var(--w_265)]'
-                  : 'w-[var(--w_360)]'
-                )
-          "
+          class="w-[var(--w_360)]"
           [options]="userOptions" 
           [(value)]="user" 
           [placeholder]=" 'SELECT_USER' | translate "
@@ -88,15 +70,10 @@
               <div class="absolute top-[14px] right-[var(--right_0)] w-[var(--w_10)] h-[var(--h_221)] bg-[var(--color-content_4)]"></div>
             </div>
           </div>
-          <div *ngIf="timeLineShow" class="absolute z-100 flex items-center" [ngClass]="screenWidth < 768 ? 'left-[var(--left_63)]' : screenWidth < 1024 ? 'left-[var(--left_83)]' : 'left-[var(--left_131)]'"
+          <div *ngIf="timeLineShow" class="absolute z-100 flex items-center left-[var(--left_131)]"
             [style.top]="clickHistory + 'px'">
             <div class="w-[var(--w_32)] h-[var(--h_32)] rounded-[var(--rounded_32)] bg-[var(--color-content_9)]"></div>
-            <div class="h-[var(--h_2)] bg-[var(--color-content_47)] z-100" 
-            [ngClass]="screenWidth < 768 ? 'w-[calc(100vw-157px)]' : 
-            screenWidth < 1024 ? 'w-[calc(100vw-197px)]' : 
-            screenWidth < 1280 ? 'w-[calc(100vw-325px)]' : 
-            screenWidth < 1536 ? 'w-[calc(100vw-405px)]' : 
-            'w-[calc(100vw-565px)]'" ></div>
+            <div class="h-[var(--h_2)] bg-[var(--color-content_47)] z-100 w-[calc(100vw-565px)]" ></div>
           </div>
           <!-- Calendar grid -->
           <div class="ml-[var(--ml_64)] overflow-x-auto">

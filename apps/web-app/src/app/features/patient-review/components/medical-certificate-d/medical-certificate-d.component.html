@@ -19,7 +19,7 @@
             </div>
         </div>
         
-        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)] items-end' : 'grid grid-cols-1 gap-[var(--gap_16)] items-end'">
+        <div class="flex flex-row gap-[var(--gap_16)] items-end">
             <div class="flex flex-col gap-[var(--gap_10)] flex-1">
                 <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'AGE' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.age" (valueChange)="onFieldChange()"></app-input>
@@ -33,7 +33,7 @@
 
     <div class="flex flex-col gap-[var(--gap_24)] border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_24)]">
         <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">2 {{ 'INFORMATION_ABOUT_THE_PARENT' | translate }}</label>
-        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)]' : 'grid grid-cols-1 gap-[var(--gap_16)]'">
+        <div class="flex flex-row gap-[var(--gap_16)]">
             <div class="flex flex-col gap-[var(--gap_10)] flex-1">
               <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'ID' | translate }}</label>
               <app-input [(value)]="data.parentPersonalId" (valueChange)="onFieldChange()"></app-input>
@@ -51,7 +51,7 @@
             </div>
         </div>
         
-        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)]' : 'grid grid-cols-1 gap-[var(--gap_16)]'">
+        <div class="flex flex-row gap-[var(--gap_16)]">
             <div class="flex flex-col gap-[var(--gap_10)] flex-1">
                 <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'ID' | translate }}</label>
                 <app-input [(value)]="data.guardianPersonalId" (valueChange)="onFieldChange()"></app-input>
@@ -256,8 +256,8 @@
             <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'ANY_OTHER_RELEVANT_REMARKS' | translate }}:</label>
             <div class="flex flex-row">
                 <div>
-                    <textarea [(ngModel)]="data.anyOtherRelevantRemarks" (ngModelChange)="onFieldChange()" rows="5" [ngClass]="screenWidth >= 1300 ? 'w-[var(--w_470)]' : 'w-[var(--w_200)]'"
-                        class="form-shadow text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-l-[var(--rounded_12)] p-[var(--p_12)] resize-none placeholder-[var(--color-content_94)]  focus:border-[var(--color-content_94)] focus:outline-none focus:ring focus:ring-[var(--color-content_93)]"></textarea>
+                    <textarea [(ngModel)]="data.anyOtherRelevantRemarks" (ngModelChange)="onFieldChange()" rows="5"
+                        class="form-shadow text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] w-[var(--w_470)] rounded-l-[var(--rounded_12)] p-[var(--p_12)] resize-none placeholder-[var(--color-content_94)]  focus:border-[var(--color-content_94)] focus:outline-none focus:ring focus:ring-[var(--color-content_93)]"></textarea>
                     <div *ngIf="anyOtherRelevantRemarksError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
                 
@@ -271,7 +271,7 @@
     <div class="flex flex-col gap-[var(--gap_24)] border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_24)]">
         <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">7 {{ 'CONTACT_PERSON' | translate }}</label>
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PERSON_TO_CONTACT_FOR_FURTHER_INFORMATION' | translate }}:</label>
-        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)]' : 'grid grid-cols-1 gap-[var(--gap_16)]'">
+        <div class="flex flex-row gap-[var(--gap_16)]">
             <div class="flex flex-col flex-1 gap-[var(--gap_10)]">
                 <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'CONTACT_PERSON_FIRST_NAME' | translate }}</label>
                 <app-input [(value)]="data.contactPersonFirstName" (valueChange)="onFieldChange()"></app-input>
@@ -283,7 +283,7 @@
               <div *ngIf="contactPersonLastNameError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
         </div>
-        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)]' : 'grid grid-cols-1 gap-[var(--gap_16)]'">
+        <div class="flex flex-row gap-[var(--gap_16)]">
             <div class="flex flex-col flex-1 gap-[var(--gap_10)]">
                 <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'CONTACT_PERSON_EMAIL_ADDRESS' | translate }}</label>
                 <app-input [(value)]="data.contactPersonEmailAddress" (valueChange)="onFieldChange()"></app-input>
@@ -300,7 +300,7 @@
     <div class="flex flex-col gap-[var(--gap_24)] border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_24)]">
         <label class="block text-[20px] leading-[27px] font-[var(--font_semi)] text-[var(--color-content_5)]">8 {{ 'SIGNATURE' | translate }}</label>
         <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'I_HEREBY_CERTIFY_THE_ABOVE_TRUTHFULLY_AND_CONSCIENTIOUSLY' | translate }}</label>
-        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)]' : 'grid grid-cols-1 gap-[var(--gap_16)]'">
+        <div class="flex flex-row gap-[var(--gap_16)]">
             <div class="flex flex-col flex-1 gap-[var(--gap_10)]">
                 <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PLACE_OF_SIGNATURE' | translate }}</label>
                 <app-input [(value)]="data.placeOfSignature" (valueChange)="onFieldChange()"></app-input>
@@ -311,13 +311,13 @@
               <app-input [disabled]="true" [(value)]="data.dateOfSignature" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
-        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)] items-center' : 'grid grid-cols-1 gap-[var(--gap_16)] items-center'">
+        <div class="flex flex-row gap-[var(--gap_16)] items-center">
             <div class="flex flex-col flex-1 gap-[var(--gap_10)]">
                 <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'NAME_OF_SIGNER' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.nameOfSigner" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
-        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)] items-center' : 'grid grid-cols-1 gap-[var(--gap_16)] items-center'">
+        <div class="flex flex-row gap-[var(--gap_16)] items-center">
             <div class="flex flex-col flex-1 gap-[var(--gap_10)]">
                 <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'SIGNER_IDENTIFICATION_CODE' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.signerIdentificationCode" (valueChange)="onFieldChange()"></app-input>
@@ -327,7 +327,7 @@
               <app-input [disabled]="true" [(value)]="data.workplace" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
-        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)] items-center' : 'grid grid-cols-1 gap-[var(--gap_16)] items-center'">
+        <div class="flex flex-row gap-[var(--gap_16)] items-center">
             <div class="flex flex-col flex-1 gap-[var(--gap_10)]">
                 <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'TREATING_UNIT' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.treatingUnit" (valueChange)="onFieldChange()"></app-input>
@@ -337,7 +337,7 @@
               <app-input [disabled]="true" [(value)]="data.workplacePhoneNumber" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
-        <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-[var(--gap_16)] items-center' : 'grid grid-cols-1 gap-[var(--gap_16)] items-center'">
+        <div class="flex flex-row gap-[var(--gap_16)] items-center">
             <div class="flex flex-col flex-1 gap-[var(--gap_10)]">
                 <label class="block text-[18px] leading-[24px] text-[var(--color-content_5)]">{{ 'PHYSICIAN_SPECIALTY' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.physicianSpecialty" (valueChange)="onFieldChange()"></app-input>
