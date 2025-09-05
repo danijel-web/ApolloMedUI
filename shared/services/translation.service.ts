@@ -49,13 +49,20 @@ export class TranslationService {
     console.log("selectedLang", this.selectedLang)
     const selected = this.supportedLanguages.find(lang => lang.code === this.selectedLang);
     console.log("selected", selected);
-    return selected ? selected.flag : this.supportedLanguages[0].flag;
+    return selected ? selected.flag : this.supportedLanguages.find(lang => lang.code === this.defaultLang)?.flag || this.supportedLanguages[0].flag;
   }
 
   switchLanguage(langCode: string): void {
     this.selectedLang = langCode;
     this.translate.use(langCode);
 
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem('selectedLang', langCode);
+    }
+  }
+
+  setLanguageOnly(langCode: string): void {
+    this.selectedLang = langCode;
     if (isPlatformBrowser(this.platformId)) {
       localStorage.setItem('selectedLang', langCode);
     }
