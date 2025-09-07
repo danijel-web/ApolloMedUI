@@ -30,9 +30,9 @@ export class RoleGuard implements CanActivate {
 
         // Parse the access token to get role claims
         const accessToken = this.authService.accessToken;
-        // if (!accessToken) {
-        //   return this.router.createUrlTree(['/no-access']);
-        // }
+        if (!accessToken) {
+          return this.router.createUrlTree(['/no-access']);
+        }
 
         try {
           // Decode JWT token
@@ -43,13 +43,13 @@ export class RoleGuard implements CanActivate {
           const roleArray = Array.isArray(roles) ? roles : [roles];
           
           // Filter out empty role claims
-          // const validRoles = roleArray.filter(role => role && role.trim() !== '');
+          const validRoles = roleArray.filter(role => role && role.trim() !== '');
           
-          // if (validRoles.length === 0) {
-          //   // User has no roles - redirect to no access page
-          //   console.warn('User has no roles assigned');
-          //   return this.router.createUrlTree(['/no-access']);
-          // }
+          if (validRoles.length === 0) {
+            // User has no roles - redirect to no access page
+            console.warn('User has no roles assigned');
+            return this.router.createUrlTree(['/no-access']);
+          }
           
           // User has at least one role
           return true;
