@@ -97,38 +97,27 @@ export class CalendarComponent implements OnInit {
 
   }
 
-  getTopFromStartTime(startTime: string): number {
-    // Assumes startTime is in format 'HH:MM' or 'H:MM' (24-hour or 12-hour)
-    if (!startTime) return 0;
-    const [hourStr, minStr] = startTime.split(':');
-    const hour = parseInt(hourStr, 10);
-    const min = parseInt(minStr, 10) || 0;
-    return 26 + 14 + (hour - 8) * (221 + 4) + min / 60 * 225 + 15;
-  }
-
-  getLeftFromDay(year: string, month: string, day: string): number {
-    let monthIndex = this.months.indexOf(month);
-    const date = new Date(parseInt(year, 10), monthIndex, parseInt(day, 10));
-    const dayOfWeek = date.getDay();
-    return (dayOfWeek - 1) * 224;
-  }
-
-  getTopFromEndTime(year: string, month: string, day: string, startTime: string, endTime: string): number {
-    let monthIndex = this.months.indexOf(month);
-
-    const start = new Date(parseInt(year, 10), monthIndex, parseInt(day, 10),  parseInt(startTime.split(':')[0], 10), parseInt(startTime.split(':')[1], 10)).getTime();
-    const end = new Date(parseInt(year, 10), monthIndex, parseInt(day, 10), parseInt(endTime.split(':')[0], 10), parseInt(endTime.split(':')[1], 10)).getTime();
-
-
-    return (end - start) / 1000 / 60 / 60 * 221;
-  }
-
   get clickHistory() {
     if(this.selectedEvent) {
       const [hourStr, minStr] = this.selectedEvent.startTime.split(':');
       const hour = parseInt(hourStr, 10);
       const min = parseInt(minStr, 10) || 0;
-      this.timeLineHeight = Math.round((hour - 8) * 225 + min / 60 * 225 + 245);
+      var height = this.screenWidth > 1536 ? 225 :
+      this.screenWidth > 1280 && this.screenWidth < 1536 ? 202.49 :
+      this.screenWidth > 1024 && this.screenWidth < 1280 ? 179.52 :
+      this.screenWidth > 768 && this.screenWidth < 1024 ? 157.49 :
+      this.screenWidth > 640 && this.screenWidth < 768 ? 134.99 :
+      this.screenWidth < 640 ? 116.99 : 0;
+
+      var delta = this.screenWidth > 1536 ? 245 :
+      this.screenWidth > 1280 && this.screenWidth < 1536 ? 220 :
+      this.screenWidth > 1024 && this.screenWidth < 1280 ? 200 :
+      this.screenWidth > 768 && this.screenWidth < 1024 ? 180 :
+      this.screenWidth > 640 && this.screenWidth < 768 ? 160 :
+      this.screenWidth < 640 && this.screenWidth > 550 ? 140 :
+      this.screenWidth < 550 ? 210 : 0;
+
+      this.timeLineHeight = Math.round((hour - 8) * height + min / 60 * height + delta);
       this.timeLineShow = true;
       return this.timeLineHeight;
     } else {
@@ -138,15 +127,61 @@ export class CalendarComponent implements OnInit {
     
   }
 
+  getTopFromStartTime(startTime: string): number {
+    // Assumes startTime is in format 'HH:MM' or 'H:MM' (24-hour or 12-hour)
+    if (!startTime) return 0;
+    const [hourStr, minStr] = startTime.split(':');
+    const hour = parseInt(hourStr, 10);
+    const min = parseInt(minStr, 10) || 0;
+    //  return 19 + 14 + (hour - 8) * (221 + 4) + min / 60 * 225 + 15;
+
+    return this.screenWidth > 1536 ?  26 + 14 + (hour - 8) * (221 + 4) + min / 60 * 225 + 15 : 
+    this.screenWidth > 1280 && this.screenWidth < 1536 ? 26 + 14 + (hour - 8) * (198.89 + 3.6) + min / 60 * 202.49 + 12.5 :
+    this.screenWidth > 1024 && this.screenWidth < 1280 ? 21.6 + 14 + (hour - 8) * (176.8 + 3.2) + min / 60 * 179.52 + 10 :
+    this.screenWidth > 768 && this.screenWidth < 1024 ? 17.28 + 14 + (hour - 8) * (154.69 + 2.8) + min / 60 * 157.49 + 7.5 :
+    this.screenWidth > 640 && this.screenWidth < 768 ? 12.96 + 14 + (hour - 8) * (132.59 + 2.4) + min / 60 * 134.99 + 6.25 :
+    this.screenWidth < 640 ? 9.72 + 14 + (hour - 8) * (114.91 + 2.08) + min / 60 * 116.99 + 5.2 : 0;
+  }
+
+  getLeftFromDay(year: string, month: string, day: string): number {
+    let monthIndex = this.months.indexOf(month);
+    const date = new Date(parseInt(year, 10), monthIndex, parseInt(day, 10));
+    const dayOfWeek = date.getDay();
+    return this.screenWidth > 1536 ? (dayOfWeek - 1) * 224 : 
+    this.screenWidth > 1280 && this.screenWidth < 1536 ? (dayOfWeek - 1) * 201.6 : 
+    this.screenWidth < 1280 && this.screenWidth > 1024 ? (dayOfWeek - 1) * 179.2 :
+    this.screenWidth < 1024 && this.screenWidth > 768 ? (dayOfWeek - 1) * 156.8 :
+    this.screenWidth < 768 && this.screenWidth > 640 ? (dayOfWeek - 1) * 134.4 :
+    this.screenWidth < 640 ? (dayOfWeek - 1) * 116.47 : 0
+  }
+
+  getTopFromEndTime(year: string, month: string, day: string, startTime: string, endTime: string): number {
+    let monthIndex = this.months.indexOf(month);
+
+    const start = new Date(parseInt(year, 10), monthIndex, parseInt(day, 10),  parseInt(startTime.split(':')[0], 10), parseInt(startTime.split(':')[1], 10)).getTime();
+    const end = new Date(parseInt(year, 10), monthIndex, parseInt(day, 10), parseInt(endTime.split(':')[0], 10), parseInt(endTime.split(':')[1], 10)).getTime();
+
+
+    // return (end - start) / 1000 / 60 / 60 * 221;
+    return this.screenWidth > 1536 ? (end - start) / 1000 / 60 / 60 * 221 : 
+    this.screenWidth > 1280 && this.screenWidth < 1536 ? (end - start) / 1000 / 60 / 60 * 198.89 : 
+    this.screenWidth < 1280 && this.screenWidth > 1024 ? (end - start) / 1000 / 60 / 60 * 176.8 :
+    this.screenWidth < 1024 && this.screenWidth > 768 ? (end - start) / 1000 / 60 / 60 * 154.69 :
+    this.screenWidth < 768 && this.screenWidth > 640 ? (end - start) / 1000 / 60 / 60 * 132.59 :
+    this.screenWidth < 640 ? (end - start) / 1000 / 60 / 60 * 114.91  : 0;
+  }
+
+  
+
   get responsiveClasses(): string {
     if (this.screenWidth < 550) {
       return 'flex-col gap-[var(--gap_8)] items-center';
     } else if (this.screenWidth < 870 && this.screenWidth >= 550) {
-      return 'absolute right-[var(--right_40)] top-10 flex-col gap-[var(--gap_8)]';
+      return 'absolute right-[var(--right_40)] rop-[var(--top_40)] flex-col gap-[var(--gap_8)]';
     } else if (this.screenWidth < 1170 && this.screenWidth >= 870) {
-      return 'gap-[var(--gap_20)] flex-row items-center absolute right-[var(--right_40)] top-10';
+      return 'gap-[var(--gap_20)] flex-row items-center absolute right-[var(--right_40)] rop-[var(--top_40)]';
     } else {
-      return 'gap-[var(--gap_52)] flex-row items-center absolute right-[var(--right_40)] top-10';
+      return 'gap-[var(--gap_52)] flex-row items-center absolute right-[var(--right_40)] rop-[var(--top_40)]';
     }
   }
 

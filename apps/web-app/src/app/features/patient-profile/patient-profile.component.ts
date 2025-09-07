@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -62,6 +62,7 @@ export class PatientProfileComponent implements OnInit {
   error: string | null = null;
   appointments: PatientAppointment[] = [];
   patientImageUrl: string | null = null;
+  screenWidth: number;
 
   // Tab menu state
   menuItems = [
@@ -87,7 +88,13 @@ export class PatientProfileComponent implements OnInit {
     private router: Router
   ) { }
 
+  @HostListener('window:resize', ['$event'])
+ onResize(event: any) {
+  this.screenWidth = event.target.innerWidth;
+ }
+
   ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     if (this.patientId) {

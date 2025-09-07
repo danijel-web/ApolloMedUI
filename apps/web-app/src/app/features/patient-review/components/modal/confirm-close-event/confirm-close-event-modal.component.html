@@ -1,29 +1,25 @@
 <div class="modal-overlay">
   <div class="relative w-[var(--w_628)] min-h-[var(--h_200)] rounded-[var(--rounded_12)] bg-[var(--color-content_73)] p-[var(--p_32)] flex flex-col gap-[var(--gap_32)] max-h-[var(--h_90vh)]">
     <div class="flex flex-col gap-[var(--gap_5)]">
-      <div class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                  2xl:!leading-[32px] xl:!leading-[28.5px] lg:!leading-[25.5px] md:!leading-[22.5px] sm:!leading-[19px] !leading-[16.5px]
+      <div class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px]                   2xl:!leading-[32px] xl:!leading-[28.5px] !leading-[25.5px]
        text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'BEFORE_CLOSING_VISIT' | translate }}</div>
-      <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
- text-[var(--color-content_5)]">{{ 'PREVIEW_BEFORE_CLOSING' | translate }}</div>
+      <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+          text-[var(--color-content_5)]">{{ 'PREVIEW_BEFORE_CLOSING' | translate }}</div>
       <button class="absolute top-[var(--top_0)] right-[var(--right_0)] text-[var(--color-content_98)] rounded-[var(--rounded_full)] w-[var(--w_40)] p-[var(--p_8)] hover:bg-[var(--color-content_93)] flex flex-row items-center gap-[var(--gap_4)] cursor-pointer z-160" aria-label="Close modal" (click)="onClose()">
-        <mat-icon class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px] !text-[var(--color-content_22)] !w-[var(--w_20)] !h-[var(--h_20)]">close</mat-icon>
+        <mat-icon class="2xl:!text-[20px] xl:!text-[18px] !text-[16px] !text-[var(--color-content_22)] !w-[var(--w_20)] !h-[var(--h_20)]">close</mat-icon>
       </button>
     </div>
     <div class="flex-1 min-h-[var(--h_0)] overflow-y-auto hide-scrollbar flex flex-col gap-[var(--gap_32)] pt-2">
       <div class="flex flex-col gap-[var(--gap_24)] pb-[var(--pb_40)] border-b border-[var(--color-content_39)]">
         <div class="flex flex-col gap-[var(--gap_10)]">
-          <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
- text-[var(--color-content_5)]">{{ 'VISIT_CODE' | translate }}</div>
+          <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+             text-[var(--color-content_5)]">{{ 'VISIT_CODE' | translate }}</div>
           <app-input [disabled]="true" [(value)]="visitCode" class="w-full"></app-input>
           <div *ngIf="visitCodeError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col gap-[var(--gap_10)]">
-          <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
- text-[var(--color-content_5)]">{{ 'PROCEDURE_CODE' | translate }}:</div>
+          <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+                text-[var(--color-content_5)]">{{ 'PROCEDURE_CODE' | translate }}:</div>
           <app-input [(value)]="procedureCode" class="w-full"></app-input>
           <div *ngIf="procedureCodeError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
@@ -31,16 +27,14 @@
 
       <div class="flex flex-col gap-[var(--gap_24)] mt-[var(--mt_8)]">
         <div class="flex flex-col gap-[var(--gap_10)]">
-          <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
- text-[var(--color-content_5)]">{{ 'WHO_PAYS' | translate }}</div>
+          <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+             text-[var(--color-content_5)]">{{ 'WHO_PAYS' | translate }}</div>
           <app-select placeholder="{{ 'SELECT' | translate }}" [options]="payers" [(value)]="selectedPayer"></app-select>
           <div *ngIf="selectedPayerError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col gap-[var(--gap_10)]">
-          <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
- text-[var(--color-content_5)]">{{ 'CHOOSE_SERVICE' | translate }}</div>
+          <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+           text-[var(--color-content_5)]">{{ 'CHOOSE_SERVICE' | translate }}</div>
           <app-select 
             placeholder="{{ 'SELECT' | translate }}" 
             [options]="services" 
@@ -51,17 +45,15 @@
           <div *ngIf="chooseServiceError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
 
-        <div class="flex flex-row gap-[var(--gap_16)]">
+        <div class="flex md:flex-row flex-col gap-[var(--gap_16)]">
           <div class="flex flex-col gap-[var(--gap_10)] w-full">
-            <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px] 
-            2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+            <label class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]             2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
             block text-[var(--color-content_5)]">{{ 'SERVICE_DURATION' | translate }}</label>
             <app-input [disabled]="true" [(value)]="serviceDuration"></app-input>
             <div *ngIf="serviceDurationError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex flex-col gap-[var(--gap_10)] w-full">
-            <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px] 
-            2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+            <label class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]             2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
             block text-[var(--color-content_5)]">{{ 'PRICE' | translate }}:</label>
             <app-input [disabled]="true" [(value)]="price"></app-input>
             <div *ngIf="priceError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
@@ -69,8 +61,7 @@
         </div>
 
         <div class="flex flex-col gap-[var(--gap_10)]">
-          <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-          2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+          <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]          2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
            text-[var(--color-content_5)]">{{ 'PAYER' | translate }}</div>
           <app-input [(value)]="payer" class="w-full"></app-input>
           <div *ngIf="payerError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
@@ -81,8 +72,7 @@
         <div>
           <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow " 
             (click)="onConfirm()">
-            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
-            2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]
+              <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px]   2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]
              text-[var(--color-content_73)] flex text-center items-center">{{ 'SEND' | translate }}</div>
           </div>
         </div>

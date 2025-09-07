@@ -1,63 +1,54 @@
 <div>
-  <p class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-  2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+  <p class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
    text-[var(--color-content_5)] mb-[var(--mb_16)]">{{ 'SELECT_TYPE_OF_VISIT_NOTE' | translate }}:</p>
-  <div class="grid grid-cols-2 gap-[var(--gap_16)]">
-    <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-    2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-    flex items-center cursor-pointer text-[var(--color-content_5)]">
+  <div class="grid xl:grid-cols-2 grid-cols-1 gap-[var(--gap_16)]">
+    <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+        flex items-center cursor-pointer text-[var(--color-content_5)]">
       <input type="checkbox" [(ngModel)]="data.visitNote" (ngModelChange)="onFieldChange()" class="mr-[var(--mr_8)]">
       {{ 'VISIT_NOTE' | translate }}
-    </label>
-    <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-flex items-center cursor-pointer text-[var(--color-content_5)]">
+    </div>
+    <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+        flex items-center cursor-pointer text-[var(--color-content_5)]">
       <input type="checkbox" [(ngModel)]="data.nursingCall" (ngModelChange)="onFieldChange()" class="mr-[var(--mr_8)]">
       {{ 'NURSING_CALL' | translate }}
-    </label>
-    <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-flex items-center cursor-pointer text-[var(--color-content_5)]">
+    </div>
+    <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+        flex items-center cursor-pointer text-[var(--color-content_5)]">
       <input type="checkbox" [(ngModel)]="data.interimAssessment" (ngModelChange)="onFieldChange()"
         class="mr-[var(--mr_8)]">
       {{ 'INTERIM_ASSESSMENT' | translate }}
-    </label>
-    <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-flex items-center cursor-pointer text-[var(--color-content_5)]">
+    </div>
+    <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+        flex items-center cursor-pointer text-[var(--color-content_5)]">
       <input type="checkbox" [(ngModel)]="data.consultationRequest" (ngModelChange)="onFieldChange()"
         class="mr-[var(--mr_8)]">
       {{ 'CONSULTATION_REQUEST' | translate }}
-    </label>
-    <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-flex items-center cursor-pointer text-[var(--color-content_5)]">
+    </div>
+    <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+        flex items-center cursor-pointer text-[var(--color-content_5)]">
       <input type="checkbox" [(ngModel)]="data.finalStatement" (ngModelChange)="onFieldChange()"
         class="mr-[var(--mr_8)]">
       {{ 'FINAL_STATEMENT' | translate }}
-    </label>
-    <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-flex items-center cursor-pointer text-[var(--color-content_5)]">
+    </div>
+    <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+        flex items-center cursor-pointer text-[var(--color-content_5)]">
       <input type="checkbox" [(ngModel)]="data.consultationResponse" (ngModelChange)="onFieldChange()"
         class="mr-[var(--mr_8)]">
       {{ 'CONSULTATION_RESPONSE' | translate }}
-    </label>
-    <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-flex items-center cursor-pointer text-[var(--color-content_5)]">
+    </div>
+    <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+        flex items-center cursor-pointer text-[var(--color-content_5)]">
       <input type="checkbox" [(ngModel)]="data.remoteConsulation" (ngModelChange)="onFieldChange()"
         class="mr-[var(--mr_8)]">
       {{ 'REMOTE_CONSULTATION' | translate }}
-    </label>
+    </div>
   </div>
 
   <!-- New 4 input components in one column -->
   <div class="flex flex-col gap-[var(--gap_24)] mt-[var(--mt_29)]">
     <div class="relative">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'REASON_FOR_VISIT' | translate }}:</label>
+      <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+             block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'REASON_FOR_VISIT' | translate }}:</div>
       <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
@@ -66,9 +57,8 @@ block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'REASON_FOR_VISIT' | t
       <div *ngIf="reasonForVisitError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div class="relative">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'MEDICAL_HISTORY' | translate }}:</label>
+      <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+             block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'MEDICAL_HISTORY' | translate }}:</div>
       <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
@@ -78,9 +68,8 @@ block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'MEDICAL_HISTORY' | tr
     </div>
 
     <div class="relative">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'CURRENT_STATUS' | translate }}:</label>
+      <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+             block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'CURRENT_STATUS' | translate }}:</div>
       <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
@@ -90,9 +79,8 @@ block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'CURRENT_STATUS' | tra
     </div>
 
     <div class="relative">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'PLAN' | translate }}:</label>
+      <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+             block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'PLAN' | translate }}:</div>
       <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
@@ -102,10 +90,8 @@ block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'PLAN' | translate }}:
     </div>
 
     <div class="relative">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'DIAGNOSIS' | translate }} ({{ 'ICD_CODE' | translate
-        }})</label>
+      <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+             block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'DIAGNOSIS' | translate }} ({{ 'ICD_CODE' | translate }})</div>
       <app-input [(value)]="data.diagnosis" (valueChange)="onFieldChange()"
         placeholder="{{ 'SEARCH_BY_CODE_OR_NAME' | translate }}" prefixIcon="search" suffixIcon="mic_none"></app-input>
       <div *ngIf="diagnosisError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}
@@ -113,10 +99,8 @@ block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'DIAGNOSIS' | translat
     </div>
 
     <div class="relative">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-      2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
-      block text-[var(--color-content_5)] mb-[var(--mb_8)]">{{ 'PROCEDURES' | translate }} ({{ 'PROCEDURE_CODE' |
-        translate }})</label>
+      <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+      block text-[var(--color-content_5)] mb-[var(--mb_8)]">{{ 'PROCEDURES' | translate }} ({{ 'PROCEDURE_CODE' | translate }})</div>
       <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
@@ -126,41 +110,36 @@ block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'DIAGNOSIS' | translat
     </div>
 
     <div class="flex flex-row">
-      <div class="w-fit"
-        class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition border-[1px] border-[var(--color-content_41)]"
+      <div class="w-fit btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition border-[1px] border-[var(--color-content_41)]"
         (click)="onAddMedicineClick()">
-        <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]">add</mat-icon>
-        <div class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
-2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] text-[var(--color-content_73)]">{{ 'ADD_MEDICATION_LIST' | translate }}
+        <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]">add</mat-icon>
+        <div class="2xl:!text-[13px] xl:!text-[11.5px] !text-[10.5px] 2xl:!leading-[17px] xl:!leading-[15.5px] !leading-[13.5px] text-[var(--color-content_73)]">{{ 'ADD_MEDICATION_LIST' | translate }}
         </div>
       </div>
     </div>
 
     <div
       class="flex flex-row gap-[var(--gap_24)] items-center border-t-[1px] border-b-[1px] border-[var(--color-content_41)] py-[var(--py_24)]">
-      <div class=" 2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-      2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] text-[var(--color-content_5)]">{{ 'EXPORT' | translate }}: </div>
-      <div class="flex gap-[var(--gap_12)] flex-row items-center">
+      <div class=" 2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)]">{{ 'EXPORT' | translate }}: </div>
+      <div class="flex gap-[var(--gap_12)] xl:flex-row flex-col items-center">
         <div
           class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]"
           (click)="toggleTakeSource()">
-          <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !text-[var(--color-content_73)]  !w-[var(--w_12)] !h-[var(--h_12)]"
+          <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !text-[var(--color-content_73)]  !w-[var(--w_12)] !h-[var(--h_12)]"
             *ngIf="!takeSourceChecked">upgrade</mat-icon>
-          <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px]!text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]"
+          <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px]!text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]"
             *ngIf="takeSourceChecked">check</mat-icon>
-          <div class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
-2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] text-[var(--color-content_73)]">{{ 'EXPORT_REFERRAL' | translate }}
+          <div class="2xl:!text-[13px] xl:!text-[11.5px] !text-[10.5px] 2xl:!leading-[17px] xl:!leading-[15.5px] !leading-[13.5px] text-[var(--color-content_73)]">{{ 'EXPORT_REFERRAL' | translate }}
           </div>
         </div>
         <div
           class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]"
           (click)="toggleTakeCertificate()">
-          <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !text-[var(--color-content_73)]  !w-[var(--w_12)] !h-[var(--h_12)]"
+          <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !text-[var(--color-content_73)]  !w-[var(--w_12)] !h-[var(--h_12)]"
             *ngIf="!takeCertificateChecked">upgrade</mat-icon>
-          <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]"
+          <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]"
             *ngIf="takeCertificateChecked">check</mat-icon>
-          <div class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
-2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] text-[var(--color-content_73)]">{{ 'EXPORT_CERTIFICATE' | translate }}
+          <div class="2xl:!text-[13px] xl:!text-[11.5px] !text-[10.5px] 2xl:!leading-[17px] xl:!leading-[15.5px] !leading-[13.5px] text-[var(--color-content_73)]">{{ 'EXPORT_CERTIFICATE' | translate }}
           </div>
         </div>
       </div>
@@ -170,8 +149,7 @@ block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'DIAGNOSIS' | translat
       <div (click)="onSaveClick()">
         <div
           class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_5)]">
-          <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
-          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]
+          <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]
            text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
         </div>
       </div>
@@ -179,8 +157,7 @@ block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'DIAGNOSIS' | translat
         <div
           class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[var(--py_12)] rounded-[var(--rounded_5)]"
           (click)="onCloseSidebar()">
-          <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
-          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]
+          <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]
            text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
         </div>
       </div>

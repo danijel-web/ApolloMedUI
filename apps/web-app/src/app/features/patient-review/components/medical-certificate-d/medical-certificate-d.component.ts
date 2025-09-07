@@ -17,6 +17,7 @@ export class MedicalCertificateDComponent {
   @Output() closeSidebar = new EventEmitter<void>();
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
+  @Input() dontShowMedicationListWidth: string;
 
   showAddDiagnosisModal = false;
 

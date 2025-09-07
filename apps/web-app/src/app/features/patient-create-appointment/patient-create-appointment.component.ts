@@ -12,6 +12,8 @@ import { AppInputComponent } from '../../shared/components/app-input/app-input.c
 import { AppDateTimePickerComponent } from '../../shared/components/app-date-time-picker/app-date-time-picker.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { AppSelectComponent } from '../patient-review/components/app-select/app-select.component';
+import { AppDatePickerComponent } from '../../shared/components/app-date-picker/app-date-picker.component';
+import { AppTimePickerComponent } from '../../shared/components/app-time-picker/app-time-picker.component';
 
 @Component({
     selector: 'app-patient-create-appointment',
@@ -25,7 +27,9 @@ import { AppSelectComponent } from '../patient-review/components/app-select/app-
         AppInputComponent,
         AppDateTimePickerComponent,
         TranslateModule,
-        AppSelectComponent
+        AppSelectComponent,
+        AppDatePickerComponent,
+        AppTimePickerComponent
     ],
     templateUrl: './patient-create-appointment.component.html',
     styleUrls: ['./patient-create-appointment.component.css']
@@ -53,6 +57,8 @@ export class PatientCreateAppointmentComponent implements OnInit {
     practitionerValue = '';
     visitDateValue = this.roundToNextHalfHour(new Date().toISOString());
     noteValue = '';
+    visitDate: string = '';
+    visitTime: string = '';
 
     // Input states
     isEventTypeDisabled = false;
@@ -118,6 +124,8 @@ export class PatientCreateAppointmentComponent implements OnInit {
 
     ngOnInit() {
         this.loadData();
+        // Initialize visitDate and visitTime from visitDateValue
+        this.splitVisitDateTime(this.visitDateValue);
     }
 
     private formatDate(dateString: string): string {
@@ -238,6 +246,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
                 this.visitReasonValue = selectedAppointmentData.reason;
                 console.log(selectedAppointmentData.dateTime);
                 this.visitDateValue = selectedAppointmentData.dateTime;
+                this.splitVisitDateTime(this.visitDateValue);
                 this.noteValue = selectedAppointmentData.note;
                 this.visitForm.patchValue({
                     status: Object.keys(this.STATUS_MAP).find(key =>
@@ -261,6 +270,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
             this.eventTypeValue = '';
             this.visitReasonValue = '';
             this.visitDateValue = this.roundToNextHalfHour(new Date().toISOString());
+            this.splitVisitDateTime(this.visitDateValue);
             this.noteValue = '';
             this.visitForm.patchValue({ status: 'Draft' });
 
@@ -374,6 +384,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
         this.eventTypeValue = '';
         this.visitReasonValue = '';
         this.visitDateValue = this.roundToNextHalfHour(new Date().toISOString());
+        this.splitVisitDateTime(this.visitDateValue);
         this.noteValue = '';
         this.visitForm.patchValue({ status: 'Draft' });
 
@@ -398,11 +409,41 @@ export class PatientCreateAppointmentComponent implements OnInit {
         this.showError.visitReason = !this.isVisitReasonValid;
     }
 
-    onVisitDateChange(value: string) {
-        this.visitDateValue = value;
-        this.isVisitDateValid = value.length > 0;
-        this.visitDateError = this.isVisitDateValid ? '' : 'VISIT_DATE_IS_REQUIRED';
+    onVisitDateChange(value: string, type: 'date' | 'time') {
+        if (type === 'date') {
+            this.visitDate = value;
+        } else {
+            this.visitTime = value;
+        }
+        this.combineVisitDateTime();
+        this.isVisitDateValid = this.visitDate.length > 0 && this.visitTime.length > 0;
+        this.visitDateError = this.isVisitDateValid ? '' : 'VISIT_DATE_TIME_IS_REQUIRED';
         this.showError.visitDate = !this.isVisitDateValid;
+    }
+
+    private splitVisitDateTime(dateTime: string) {
+        if (!dateTime) return;
+        const dateObj = new Date(dateTime);
+        if (!isNaN(dateObj.getTime())) {
+            const yyyy = dateObj.getFullYear();
+            const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const dd = String(dateObj.getDate()).padStart(2, '0');
+            this.visitDate = `${mm}/${dd}/${yyyy}`;
+            const hh = String(dateObj.getHours()).padStart(2, '0');
+            const min = String(dateObj.getMinutes()).padStart(2, '0');
+            this.visitTime = `${hh}:${min}:00`;
+        }
+    }
+
+    private combineVisitDateTime() {
+        // Combine visitDate and visitTime into ISO string for visitDateValue
+        if (this.visitDate && this.visitTime) {
+            // visitDate is MM/DD/YYYY, visitTime is HH:mm:ss
+            const [mm, dd, yyyy] = this.visitDate.split('/');
+            const [hh, min, ss] = this.visitTime.split(':');
+            const dateObj = new Date(`${yyyy}-${mm}-${dd}T${hh}:${min}:${ss}`);
+            this.visitDateValue = dateObj.toISOString();
+        }
     }
 
     isFormValid(): boolean {
@@ -479,7 +520,8 @@ export class PatientCreateAppointmentComponent implements OnInit {
             this.validatePatientId(this.patientIdValue);
             this.onEventTypeChange(this.eventTypeValue);
             this.onVisitReasonChange(this.visitReasonValue);
-            this.onVisitDateChange(this.visitDateValue);
+            this.onVisitDateChange(this.visitDateValue, 'date'); // Pass 'date' type
+            this.onVisitDateChange(this.visitDateValue, 'time'); // Pass 'time' type
         }
     }
 

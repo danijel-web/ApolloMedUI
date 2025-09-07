@@ -22,21 +22,21 @@ import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
 })
 export class WorkListComponent implements OnInit {
   workList: WorkListItem[] = [];
-  worklistDisplayDate: Date = new Date();
+  worklistDisplayDate: Date = new Date()
 
   userNotes: UserNote[] = [];
   selectedUserId: string = '';
   navConfig = {
     yesterday: [
       null,
-      { label: 'TODAYS_LIST', icon: 'chevron_right', select: 'today', delta: 0 }
+      { label: 'TODAYS_LIST', icon: 'chevron_right', select: 'today', delta: 1 }
     ],
     today: [
       { label: 'YESTERDAYS_LIST', icon: 'chevron_left', select: 'yesterday', delta: -1 },
       { label: 'TOMORROWS_LIST', icon: 'chevron_right', select: 'tomorrow', delta: 1 }
     ],
     tomorrow: [
-      { label: 'TODAYS_LIST', icon: 'chevron_left', select: 'today', delta: 0 },
+      { label: 'TODAYS_LIST', icon: 'chevron_left', select: 'today', delta: -1 },
       null
     ]
   };
@@ -101,6 +101,8 @@ export class WorkListComponent implements OnInit {
       d.setDate(d.getDate() + delta);
       this.worklistDisplayDate = d;
     }
+
+    console.log("worklistDisplayDate", this.worklistDisplayDate)
 
     const iso = this.startOfDay(this.worklistDisplayDate).toISOString();
 

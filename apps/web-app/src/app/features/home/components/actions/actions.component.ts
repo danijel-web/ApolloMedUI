@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
@@ -18,6 +18,7 @@ export class ActionsComponent implements OnInit {
   ];
 
   userId = "7CD4B367-3BAA-41D0-641C-08DD9DC5050B";
+  screenWidth: number;
 
   constructor(
     private router: Router,
@@ -25,7 +26,13 @@ export class ActionsComponent implements OnInit {
     private shortcutService: ShortcutService
   ) { }
 
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
   ngOnInit() {
+    this.screenWidth = window.innerWidth;
     this.shortcutService.getShortcutList().subscribe({
       next: (res: any) => {
         const allShortcuts = res.data.map((item: any) => ({

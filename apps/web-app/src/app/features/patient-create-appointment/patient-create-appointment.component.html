@@ -2,25 +2,25 @@
   <div class="max-w-[var(--w_672)] mx-[var(--mx_auto)] px-[var(--px_32)] py-[var(--py_24)] bg-[var(--color-content_73)] [var(--rounded_16)] shadow-md my-[var(--my_24)] flex flex-col gap-[var(--gap_24)]">
     <!-- Header -->
     <div
-      class=" 2xl:!text-[14px] xl:!text-[12.5px] lg:!text-[11px] md:!text-[9.5px] sm:!text-[8.5px] !text-[7.5px]
-      2xl:!leading-[19px] xl:!leading-[17px] lg:!leading-[15px] md:!leading-[13.5px] sm:!leading-[11.5px] !leading-[10px] 
+      class=" 2xl:!text-[14px] !text-[12.5px]
+              2xl:!leading-[19px] !leading-[17px]
       flex justify-between items-end font-[var(--font_semi)] text-[var(--color-content_11)] pb-[var(--pb_8)] border-b-[1px] border-[var(--color-content_39)]">
       <div class="flex flex-row gap-[var(--gap_4)]"><span class="font-[var(--font_semi)]">{{ practitionerInfo?.fullName }}, </span>
         <!-- <span>{{ practitionerInfo?.department }} Department</span> -->
       </div>
       <div class="flex items-center gap-[var(--gap_4)]">
-        <span class=" 2xl:!text-[14px] xl:!text-[12.5px] lg:!text-[11px] md:!text-[9.5px] sm:!text-[8.5px] !text-[7.5px]
-        2xl:!leading-[19px] xl:!leading-[17px] lg:!leading-[15px] md:!leading-[13.5px] sm:!leading-[11.5px] !leading-[10px] 
-        font-[var(--font_semi)] text-[var(--color-content_11)]">29/10/2024 14:49</span>
-        <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-        2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] !w-[var(--w_16)] !h-[var(--h_16)] cursor-pointer">edit</mat-icon>
+        <span class=" 2xl:!text-[14px] !text-[12.5px]
+                      2xl:!leading-[19px] !leading-[17px]
+                      font-[var(--font_semi)] text-[var(--color-content_11)]">29/10/2024 14:49</span>
+        <mat-icon class="2xl:!text-[16px] !text-[14.5px] 
+                         !w-[var(--w_16)] !h-[var(--h_16)] cursor-pointer">edit</mat-icon>
       </div>
     </div>
 
     <div class="w-full flex flex-col gap-[var(--gap_10)]">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-      2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
-       text-[var(--color-content_5)]">{{ 'PATIENT_FULL_NAME' | translate }}:</label>
+      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px]
+                    2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px]
+                    text-[var(--color-content_5)]">{{ 'PATIENT_FULL_NAME' | translate }}:</label>
       <app-input [placeholder]="'ENTER_FULL_NAME' | translate" type="text" name="fullName" id="fullName"
         [validationPattern]="namePattern" errorMessage="Please enter a valid name (2-50 characters, letters only)"
         [value]="fullNameValue" (valueChange)="onFullNameChange($event)" [readonly]="true" [disabled]="true"
@@ -31,9 +31,9 @@
 
     <div class="grid grid-cols-2 gap-[var(--gap_16)]">
       <div class="w-full flex flex-col gap-[var(--gap_10)]">
-        <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px] 
-        2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
-        block text-[var(--color-content_5)]">{{ 'DATE_OF_BIRTH' | translate }}:</label>
+        <label class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 
+                      2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px]
+                      block text-[var(--color-content_5)]">{{ 'DATE_OF_BIRTH' | translate }}:</label>
         <app-input placeholder="DD/MM/YYYY" type="text" name="birthDate" id="birthDate" [value]="birthDateValue"
           (valueChange)="onBirthDateChange($event)" [readonly]="true" [disabled]="true"
           [errorMessage]="birthDateError | translate"
@@ -41,13 +41,13 @@
         </app-input>
       </div>
       <div class="w-full flex flex-col gap-[var(--gap_10)]">
-        <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px] 
-        2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
-        block text-[var(--color-content_5)]">{{ 'PATIENT_ID' | translate }}:</label>
+        <label class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+                      2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+                      block text-[var(--color-content_5)]">{{ 'PATIENT_ID' | translate }}:</label>
         <app-input placeholder="123456-789A" type="text" name="patientId" id="patientId"
           [validationPattern]="patientIdPattern" errorMessage="Please enter a valid patient ID (format: 123456-789A)"
           [value]="patientIdValue" (valueChange)="onPatientIdChange($event)"
-         [readonly]="isPatientIdSet" [disabled]="isPatientIdSet"
+          [readonly]="isPatientIdSet" [disabled]="isPatientIdSet"
           [errorMessage]="patientIdError | translate"
           [showError]="showError.patientId">
         </app-input>
@@ -55,18 +55,18 @@
     </div>
 
     <div class="w-full flex flex-col gap-[var(--gap_10)]" *ngIf="!patientId">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block text-[var(--color-content_5)]">Select appointment</label>
+      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] text-[12.5px]
+                    2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
+                    block text-[var(--color-content_5)]">Select appointment</label>
       <app-select [options]="previousAppointments" [placeholder]="'Select appointment'"
         [value]="selectedAppointment" (valueChange)="onAppointmentSelect($event)">
       </app-select>
     </div>
 
     <div class="w-full flex flex-col gap-[var(--gap_10)]">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block text-[var(--color-content_5)]">{{ 'EVENT_TYPE' | translate }}:</label>
+      <label class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 
+                    2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+                    block text-[var(--color-content_5)]">{{ 'EVENT_TYPE' | translate }}:</label>
       <app-input [placeholder]="'ENTER_EVENT_TYPE' | translate" type="text" name="eventType" id="eventType"
         [value]="eventTypeValue" (valueChange)="onEventTypeChange($event)" 
         [readonly]="isEventTypeDisabled" [disabled]="isEventTypeDisabled"
@@ -76,9 +76,9 @@ block text-[var(--color-content_5)]">{{ 'EVENT_TYPE' | translate }}:</label>
     </div>
 
     <div class="w-full flex flex-col gap-[var(--gap_10)]">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block text-[var(--color-content_5)]">{{ 'VISIT_REASON' | translate }}:</label>
+      <label class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 
+                    2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+                    block text-[var(--color-content_5)]">{{ 'VISIT_REASON' | translate }}:</label>
       <app-input [placeholder]="'ENTER_VISIT_REASON' | translate" type="text" name="visitReason" id="visitReason"
         [value]="visitReasonValue" (valueChange)="onVisitReasonChange($event)" 
         [readonly]="isVisitReasonDisabled" [disabled]="isVisitReasonDisabled"
@@ -87,63 +87,97 @@ block text-[var(--color-content_5)]">{{ 'VISIT_REASON' | translate }}:</label>
       </app-input>
     </div>
 
-    <div class="w-full flex flex-col gap-[var(--gap_10)]">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block text-[var(--color-content_5)]">{{ 'STATUS' | translate }}:</label>
-      <mat-radio-group formControlName="status" class="flex flex-row gap-[var(--gap_16)]" [disabled]="isEventTypeDisabled">
-        <mat-radio-button value="Draft">{{ 'DRAFT' | translate }}</mat-radio-button>
-        <mat-radio-button value="Completed">{{ 'COMPLETED' | translate }}</mat-radio-button>
-        <mat-radio-button value="Approved">{{ 'APPROVED' | translate }}</mat-radio-button>
-      </mat-radio-group>
+    <div class="flex flex-col gap-[var(--gap_10)] mt-[var(--mt_10)]">
+      <p class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 
+                2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+                text-[var(--color-content_5)]">{{ 'STATUS' | translate }}:</p>
+      <div class="flex flex-row gap-[var(--gap_16)]">
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 
+                      2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+                      flex items-center  cursor-pointer text-[var(--color-content_5)]">
+          <input type="radio"  name="status" value="0" class="mr-[var(--mr_8)]">
+          {{ 'DRAFT' | translate }}
+        </div>
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 
+                      2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+                      flex items-center  cursor-pointer text-[var(--color-content_5)]">
+          <input type="radio"  name="status" value="1" class="mr-[var(--mr_8)]">
+          {{ 'COMPLETED' | translate }}
+        </div>
+        <div class="2xl:!text-[18px] xl:!text-[16px] text-[14.5px] 
+                    2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+                    flex items-center  cursor-pointer text-[var(--color-content_5)]">
+          <input type="radio"  name="status" value="2" class="mr-[var(--mr_8)]">
+          {{ 'APPROVED' | translate }}
+        </div>
+      </div>
     </div>
 
     <div class="w-full flex flex-col gap-[var(--gap_10)]">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block text-[var(--color-content_5)]">{{ 'DOCTOR' | translate }}:</label>
+      <label class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+                    2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+                    block text-[var(--color-content_5)]">{{ 'DOCTOR' | translate }}:</label>
       <app-input [placeholder]="'DOCTOR_NAME' | translate" type="text" name="practitioner" id="practitioner"
         [value]="practitionerInfo?.fullName" [readonly]="true" [disabled]="true">
       </app-input>
     </div>
 
     <div class="w-full flex flex-col gap-[var(--gap_10)]">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block text-[var(--color-content_5)]">{{ 'APPOINTMENT_DATE_TIME' | translate }}:</label>
-      <app-date-time-picker [value]="visitDateValue" (valueChange)="onVisitDateChange($event)"
-        [disabled]="isVisitDateDisabled">
-      </app-date-time-picker>
+      <label class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 
+                    2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+                     block text-[var(--color-content_5)]">{{ 'APPOINTMENT_DATE_TIME' | translate }}:</label>
+      <div class="flex lg:flex-row flex-col gap-[var(--gap_16)]">
+        <app-date-picker
+          [value]="visitDateValue"
+          (valueChange)="onVisitDateChange($event, 'date')"
+          [disabled]="isVisitDateDisabled"
+          placeholder="{{ 'SELECT_DATE' | translate }}">
+        </app-date-picker>
+        <app-time-picker
+          [value]="visitDateValue"
+          (valueChange)="onVisitDateChange($event, 'time')"
+          [disabled]="isVisitDateDisabled"
+          placeholder="{{ 'SELECT_TIME' | translate }}">
+        </app-time-picker>
+      </div>
       <span *ngIf="visitDateError" class="text-red-500 text-sm mt-[var(--mt_4)]">{{ visitDateError }}</span>
     </div>
 
     <div  class="w-full flex flex-col gap-[var(--gap_10)]">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block text-[var(--color-content_5)]">{{ 'ADDITIONAL_NOTES' | translate }}:</label>
+      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px]
+                    2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px]
+                    block text-[var(--color-content_5)]">{{ 'ADDITIONAL_NOTES' | translate }}:</label>
       <div class="relative">
         <textarea matInput rows="3"
-          class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-          2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
-          form-shadow w-full pl-[var(--pl_8)] py-[var(--py_8)] pr-[var(--pr_24)] rounded-[var(--rounded_4)]  placeholder-[var(--color-content_2)] border border-[var(--color-content_39)]  focus:border-[var(--color-content_94)] focus:ring-2 focus:ring-[var(--color-content_93)] bg-[var(--color-content_73)] text-[var(--color-content_5)] outline-none transition"
+          class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px]
+                 2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px]
+                 form-shadow w-full pl-[var(--pl_8)] py-[var(--py_8)] pr-[var(--pr_24)] rounded-[var(--rounded_4)]  
+                 placeholder-[var(--color-content_2)] border border-[var(--color-content_39)]  focus:border-[var(--color-content_94)]
+                 focus:ring-2 focus:ring-[var(--color-content_93)] bg-[var(--color-content_73)] text-[var(--color-content_5)] 
+                 outline-none transition"
           [(ngModel)]="noteValue" [ngModelOptions]="{standalone: true}"
           [readonly]="isNoteDisabled" [disabled]="isNoteDisabled">
         </textarea>
-        <mat-icon
-          class="!text-[var(--color-content_94)] hover:!text-[var(--color-content_96)] cursor-pointer absolute right-[var(--right_8)] top-1/2 -translate-y-1/2">mic</mat-icon>
+        <mat-icon class="!text-[var(--color-content_94)] hover:!text-[var(--color-content_96)] cursor-pointer absolute right-[var(--right_8)] top-1/2 -translate-y-1/2">mic</mat-icon>
       </div>
     </div>
 
-    <div class="flex justify-end gap-[var(--gap_12)]">
-      <button mat-raised-button color="primary" type="button"
-        class="!bg-[var(--color-content_74)] !rounded-[var(--rounded_6)] !px-[var(--px_16)] !py-[var(--py_8)] !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_65)]"
-        (click)="submitForm()">
-        <p class="py-[var(--py_4)]">{{ (selectedAppointment && selectedAppointment !== 'Create new' ? 'CONTINUE' : 'CREATE_EVENT') | translate }}</p>
-      </button>
-      <button mat-raised-button type="button" (click)="closeForm()"
-        class="!bg-[var(--color-content_75)] !rounded-[var(--rounded_6)] !px-[var(--px_16)] !py-[var(--py_8)] !text-[var(--color-content_9)] cursor-pointer hover:!bg-[var(--color-content_62)]">
-        <p class="py-[var(--py_4)]">{{ 'CLOSE' | translate }}</p>
-      </button>
-    </div>
+    <div class="flex flex-row gap-[var(--gap_16)] items-center justify-end">
+      <div (click)="submitForm()">
+          <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow ">
+              <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px]
+              2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
+              text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+          </div>
+      </div>
+      <div>
+          <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow "
+              (click)="closeForm()">
+              <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px]
+              2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]   
+              text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
+          </div>
+      </div>
+    </div> 
   </div>
 </form>

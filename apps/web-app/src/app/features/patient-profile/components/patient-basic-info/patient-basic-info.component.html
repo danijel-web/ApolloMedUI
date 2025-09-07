@@ -12,8 +12,7 @@
 <div *ngIf="!isLoading && !error" class="flex flex-col gap-[var(--gap_48)]">
 	<div class="flex flex-row gap-[var(--gap_0)] w-full">
 		<div class="flex flex-1 flex-col">
-			<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-			2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+			<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
 			mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'HOME_MUNICIPALITY' | translate }}:</label>
 			<app-select
                 [options]="homeOptions"
@@ -27,16 +26,14 @@
 		<div class="flex-1"></div>
 	</div>
 
-	<div class="flex flex-row gap-[var(--gap_32)] w-full">
+	<div class="flex sm:flex-row flex-col gap-[var(--gap_32)] w-full">
 		<!-- Permanent address part -->
 		<div class="flex-1 flex flex-col gap-[var(--gap_16)]">
-			<div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-			2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
-			font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'PERMANENT_ADDRESS' | translate }}</div>
+			<div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] !text-[14px] 2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] !leading-[19px]
+			           font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'PERMANENT_ADDRESS' | translate }}</div>
 			<div>
-				<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'STREET_ADDRESS' | translate }}:</label>
+				<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
+                        block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'STREET_ADDRESS' | translate }}:</label>
 				<app-input
 					[(value)]="streetAddress"
 					(valueChange)="streetAddress = $event"
@@ -48,9 +45,8 @@ block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'STREET_ADDRESS' | tra
 				></app-input>
 			</div>
 			<div class="mt-[var(--mt_4)]">
-				<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'ZIP_CODE' | translate }}:</label>
+				<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
+                    block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'ZIP_CODE' | translate }}:</label>
 				<app-input
 					[(value)]="zipCode"
 					(valueChange)="zipCode = $event"
@@ -62,9 +58,8 @@ block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'ZIP_CODE' | translate
 				></app-input>
 			</div>
 			<div class="mt-[var(--mt_4)]">
-				<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'COUNTRY' | translate }}:</label>
+				<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
+                  block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'COUNTRY' | translate }}:</label>
 				<app-select
 					[options]="countryOptions"
 					[placeholder]="'SELECT_COUNTRY' | translate "
@@ -72,21 +67,18 @@ block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'COUNTRY' | translate 
 					(valueChange)="onCountryChange($event)"
 					name="country"
 				></app-select>
-				<span *ngIf="homeShowError.country" class="text-red-500 text-xs mt-[var(--mt_4)] leading-[27px]">{{ 'COUNTRY_IS_REQUIRED' | translate }}</span>
+				<span *ngIf="homeShowError.country" class="text-red-500 text-xs mt-[var(--mt_4)]">{{ 'COUNTRY_IS_REQUIRED' | translate }}</span>
 				<!-- Add address button and additional address input -->
 				<div class="flex items-center gap-[var(--gap_8)] mt-[var(--mt_20)]">
-					<div
-						class="flex flex-row items-center cursor-pointer text-xs text-[var(--color-content_96)] hover:text-[var(--color-content_98)] transition"
+					<div class="flex flex-row items-center cursor-pointer text-xs text-[var(--color-content_96)] hover:text-[var(--color-content_98)] transition"
 						(mouseenter)="isAddHovered = true" (mouseleave)="isAddHovered = false"
 						*ngIf="!showAdditionalAddress"
-						(click)="showAdditionalAddress = true"
-					>
+						(click)="showAdditionalAddress = true">
 						<div class="mt-[var(--mt_4)]">
-							<mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="!isAddHovered">add</mat-icon>
-							<mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="isAddHovered">add_circle</mat-icon>
+							<mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="!isAddHovered">add</mat-icon>
+							<mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="isAddHovered">add_circle</mat-icon>
 						</div>
-						<p class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-						2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_15)]">{{ 'ADD_ADDRESS' | translate }}</p>
+						<p class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]  text-[var(--color-content_15)]">{{ 'ADD_ADDRESS' | translate }}</p>
 					</div>
 					<button type="button"
 						class="flex items-center text-xs text-red-500 hover:text-red-700 transition"
@@ -104,13 +96,13 @@ block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'COUNTRY' | translate 
 		</div>
 		<!-- Contact part -->
 		<div class="flex-1 flex flex-col gap-[var(--gap_16)] mt-[var(--mt_0)]">
-			<div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-			2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
-			font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'CONTACT_INFORMATION' | translate }}</div>
+			<div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] !text-[12px]
+			            2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] !leading-[16px] 
+			            font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'CONTACT_INFORMATION' | translate }}</div>
 			<div>
-				<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px] 
-				2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-				block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'PHONE' | translate }}:</label>
+				<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px]  
+				              2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
+				              block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'PHONE' | translate }}:</label>
 				<app-input
 					[(value)]="phone"
 					(valueChange)="phone = $event"
@@ -122,9 +114,9 @@ block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'COUNTRY' | translate 
 				></app-input>
 			</div>
 			<div class="mt-[var(--mt_4)]">
-				<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px] 
-				2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]  
-				block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'E_MAIL' | translate }}:</label>
+				<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px]  
+				             2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px]  
+				             block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'E_MAIL' | translate }}:</label>
 				<app-input
 					[(value)]="email"
 					(valueChange)="email = $event"
@@ -136,18 +128,16 @@ block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'COUNTRY' | translate 
 				></app-input>
 				<!-- Add contact information button and additional contact input -->
 				<div class="flex items-center gap-[var(--gap_8)] mt-[var(--mt_20)]">
-					<div
-						class="flex flex-row items-center cursor-pointer text-xs text-[var(--color-content_96)] hover:text-[var(--color-content_98)] transition"
+					<div class="flex flex-row items-center cursor-pointer text-xs text-[var(--color-content_96)] hover:text-[var(--color-content_98)] transition"
 						(mouseenter)="isAddContactHovered = true" (mouseleave)="isAddContactHovered = false"
 						(click)="showAdditionalContact = true"
-						*ngIf="!showAdditionalContact"
-					>
+						*ngIf="!showAdditionalContact">
 						<div class="mt-[var(--mt_4)]">
-							<mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="!isAddContactHovered">add</mat-icon>
-							<mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="isAddContactHovered">add_circle</mat-icon>
+							<mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="!isAddContactHovered">add</mat-icon>
+							<mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="isAddContactHovered">add_circle</mat-icon>
 						</div>
-						<p class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-						2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_15)]">{{ 'ADD_CONTACT_INFORMATION' | translate }}</p>
+						<p class="2xl:!text-[16px] xl:!text-[14.5px] text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]  
+						text-[var(--color-content_15)]">{{ 'ADD_CONTACT_INFORMATION' | translate }}</p>
 					</div>
 					<button type="button"
 						class="flex items-center text-xs text-red-500 hover:text-red-700 transition"
@@ -166,17 +156,17 @@ block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'COUNTRY' | translate 
 	</div>
 
 	<!-- Third line: Language/Citizenship and Primary Contact Person -->
-	<div class="flex flex-row gap-[var(--gap_32)] w-full mt-[var(--mt_24)]">
+	<div class="flex sm:flex-row flex-col gap-[var(--gap_32)] w-full mt-[var(--mt_24)]">
 		<!-- Language and Citizenship part -->
 		<div class="flex-1 flex flex-col" >
 			<div class="flex flex-col gap-[var(--gap_16)]">
-				<div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-				2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
-				font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'LANGUAGE_AND_CITIZENSHIP' | translate }}</div>
+				<div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] !text-[14px]
+						    2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] !leading-[19px] 
+				            font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'LANGUAGE_AND_CITIZENSHIP' | translate }}</div>
 				<div>
-					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'LANGUAGE' | translate }}:</label>
+					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px] 
+                                  2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
+								  block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'LANGUAGE' | translate }}:</label>
 					<app-select
 						[options]="languageOptions"
 						[placeholder]="'SELECT_LANGUAGE' | translate "
@@ -187,9 +177,9 @@ block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'LANGUAGE' | translate
 					<span *ngIf="homeShowError.language" class="text-red-500 text-xs mt-[var(--mt_4)]">{{ 'LANGUAGE_IS_REQUIRED' | translate }}</span>
 				</div>
 				<div class="mt-[var(--mt_4)]">
-					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'SERVICE_LANGUAGE' | translate }}:</label>
+					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px] 
+                                  2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
+                                  block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'SERVICE_LANGUAGE' | translate }}:</label>
 					<app-select
 						[options]="serviceLanguageOptions"
 						[placeholder]="'SELECT_SERVICE_LANGUAGE' | translate "
@@ -200,9 +190,9 @@ block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'SERVICE_LANGUAGE' | t
 					<span *ngIf="homeShowError.serviceLanguage" class="text-red-500 text-xs mt-[var(--mt_4)]">{{ 'SERVICE_LANGUAGE_IS_REQUIRED' | translate }}</span>
 				</div>
 				<div class="mt-[var(--mt_4)]">
-					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'CITIZENSHIP' | translate }}:</label>
+					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px] 
+                                  2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
+                                  block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'CITIZENSHIP' | translate }}:</label>
 					<app-select
 						[options]="citizenshipOptions"
 						[placeholder]="'SELECT_CITIZENSHIP' | translate "
@@ -213,45 +203,45 @@ block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'CITIZENSHIP' | transl
 					<span *ngIf="homeShowError.citizenship" class="text-red-500 text-xs mt-[var(--mt_4)]">{{ 'CITIZENSHIP_IS_REQUIRED' | translate }}</span>
 				</div>
 				<div class="mt-[var(--mt_4)]">
-					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'INQUIRIES_ABOUT_THE_RIGHT_TO_TREATMENT' | translate }}:</label>
+					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px] 
+                                2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
+                                  block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'INQUIRIES_ABOUT_THE_RIGHT_TO_TREATMENT' | translate }}:</label>
 					<app-select [options]="rightToTreatmentOptions" [placeholder]="'SELECT_OPTION' | translate " [(value)]="rightToTreatment"></app-select>
 				</div>
 				<div class="mt-[var(--mt_4)]">
-					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'INTERPRETING_LANGUAGE' | translate }}:</label>
+					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px] 
+                                  2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
+                                  block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'INTERPRETING_LANGUAGE' | translate }}:</label>
 					<app-select [options]="interpretingLanguageOptions" [placeholder]="'SELECT_INTERPRETING_LANGUAGE' | translate " [(value)]="interpretingLanguage"></app-select>
 				</div>
 			</div>
 			<div class="flex-1 flex flex-col gap-[var(--gap_16)] mt-[var(--mt_40)]">
-				<div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-				2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px] 
-				font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'OCCUPATIONAL_INFORMATION' | translate }}</div>
+				<div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] !text-[14px]
+				            2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] !leading-[19px] 
+				            font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'OCCUPATIONAL_INFORMATION' | translate }}</div>
 				<div>
-					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'OCCUPATION' | translate }}:</label>
+					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px] 
+                                  2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
+                                  block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'OCCUPATION' | translate }}:</label>
 					<app-select [options]="occupationOptions" [placeholder]="'SELECT_OCCUPATION' | translate "
 						[(value)]="occupation"></app-select>
 				</div>
 				<div class="mt-[var(--mt_4)]">
-					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'EMPLOYED' | translate }}:</label>
+					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px] 
+                                    2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
+                                  block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'EMPLOYED' | translate }}:</label>
 					<app-select [options]="employedOptions" [placeholder]="'SELECT_OPTION' | translate " [(value)]="employed"></app-select>
 				</div>
 			</div>
 		</div>
 		<div class="flex flex-1 flex-col justify-start">
 			<div class="flex flex-col gap-[var(--gap_16)]">
-				<div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-				2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px] 
-				font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'PRIMARY_CONTACT_PERSON' | translate }}</div>
-				<div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-				2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
-				mt-[var(--mt_36)] text-[var(--color-content_1)]">
+				<div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] !text-[12px]
+				            2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] !leading-[16px]  
+				            font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'PRIMARY_CONTACT_PERSON' | translate }}</div>
+				<div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px] 
+				            2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
+				            mt-[var(--mt_36)] text-[var(--color-content_1)]">
 					{{ 'NO_CONTACT_PERSON_HAS_BEEN_ADDED_FOR_THE_PATIENT' | translate }}
 				</div>
 				<!-- Add contact person button and additional contact person input -->
@@ -263,11 +253,11 @@ block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'EMPLOYED' | translate
 						*ngIf="!showAdditionalContactPerson"
 					>
 						<div class="mt-[var(--mt_4)]">
-							<mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="!isAddContactPersonHovered">add</mat-icon>
-							<mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="isAddContactPersonHovered">add_circle</mat-icon>
+							<mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="!isAddContactPersonHovered">add</mat-icon>
+							<mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="isAddContactPersonHovered">add_circle</mat-icon>
 						</div>
-						<p class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-						2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_15)]">{{ 'ADD_CONTACT_PERSON' | translate }}</p>
+						<p class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
+								text-[var(--color-content_15)]">{{ 'ADD_CONTACT_PERSON' | translate }}</p>
 					</div>
 					<button type="button"
 						class="flex items-center text-xs text-red-500 hover:text-red-700 transition"
@@ -283,20 +273,20 @@ block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'EMPLOYED' | translate
 				</div>
 			</div>
 			<div class="flex flex-col gap-[var(--gap_16)] mt-[var(--mt_42)]">
-				<div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-				2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
-				font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'MORE_INFORMATION' | translate }}</div>
+				<div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14.5px] !text-[12.5px]
+				            2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] !leading-[19px] 
+							font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'MORE_INFORMATION' | translate }}</div>
 				<div>
-					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px] 
-					2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
-					block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'RESIDENT_OF_A_CARE_HOME' | translate }}:</label>
+					<label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px]  
+								  2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px]
+					    		  block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'RESIDENT_OF_A_CARE_HOME' | translate }}:</label>
 					<app-select [options]="residentOfCareHomeOptions" [placeholder]="'SELECT_OPTION' | translate "
 						[(value)]="residentOfCareHome"></app-select>
 				</div>
 				<div class="mt-[var(--mt_4)]">
-					<label class=" 2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px] 
-					2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
-					block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'RESEARCH_PATIENT' | translate }}:</label>
+					<label class=" 2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px]  
+					               2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px]
+					               block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'RESEARCH_PATIENT' | translate }}:</label>
 					<app-select [options]="researchPatientOptions" [placeholder]="'SELECT_OPTION' | translate "
 						[(value)]="researchPatient"></app-select>
 				</div>
@@ -309,12 +299,10 @@ block mb-[var(--mb_10)] text-[var(--color-content_1)]">{{ 'EMPLOYED' | translate
 		<div class="w-full h-[var(--h_1)] bg-[var(--color-content_16)] mb-[var(--mb_24)]"></div>
 		<div class="flex justify-start gap-[var(--gap_16)]">
 			<button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] font-[var(--font_semi)] rounded-[var(--rounded_6)] hover:bg-blue-700 transition btn-shadow " type="button" (click)="savePatientInfo()">
-				<p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-				2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]">{{ 'SAVE' | translate }}</p>
+				<p class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]">{{ 'SAVE' | translate }}</p>
 			</button>
 			<button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_98)] font-[var(--font_semi)] rounded-[var(--rounded_6)] hover:bg-[var(--color-content_94)] transition btn-shadow " type="button" >
-				<p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-				2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]">{{ 'CLOSE' | translate }}</p>
+				<p class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px] ">{{ 'CLOSE' | translate }}</p>
 			</button>
 		</div>
 	</div>

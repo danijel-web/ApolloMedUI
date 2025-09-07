@@ -4,7 +4,7 @@
     [ngClass]="iconShow ? 'py-[var(--py_19)]' : 'pt-[var(--pt_40)] pb-[var(--pb_32)] py-[var(--py_8)]'"
   >
     <div
-      class="grid grid-cols-6 gap-[var(--gap_24)]"
+      class="grid sm:grid-cols-6 grid-cols-3 sm:gap-[var(--gap_24)] gap-x-[50px] gap-y-[var(--gap_32)]"
       *ngIf="menuShow"
     >
       <ng-container *ngFor="let item of filteredTopMenu()">
@@ -20,15 +20,17 @@
             class="flex flex-col items-center  cursor-pointer w-[var(--w_130)]"
             [class.text-[var(--color-content_94)]]="activeMenuValue === item.value"
           >
-            <div class="relative rounded-[var(--rounded_12)] px-[var(--px_12)] pb-[var(--pb_8)] pt-[var(--pt_9)]" style="background: linear-gradient(to bottom, var(--color-content_40), var(--color-content_70));">
-              <mat-icon class="2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] !text-[20.5px] 
+          <div class="relative rounded-[var(--rounded_12)] px-[var(--px_12)] py-[var(--py_8) !w-[var(--w_64)] !h-[var(--h_64)] flex items-center justify-center" style="background: linear-gradient(to bottom, var(--color-content_40), var(--color-content_70));">
+              <mat-icon class="2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px]  
                                !w-[var(--w_40)] !h-[var(--h_40)] rounded-[var(--rounded_12)] !text-[var(--color-content_68)]">{{ item.icon }}</mat-icon>
-              <span *ngIf="item.badge" class="2xl:!text-[10px] xl:!text-[9px] lg:!text-[8px] md:!text-[7px] sm:!text-[6px] !text-[5.5px]
-              2xl:!leading-[13px] xl:!leading-[11.5px] lg:!leading-[10.5px] md:!leading-[9px] sm:!leading-[7.5px] !leading-[6.5px] 
-              absolute -top-1 -right-[var(--right_4)] bg-blue-600 text-[var(--color-content_73)] rounded-[var(--rounded_full)] px-[var(--px_4)]">{{ item.badge }}</span>
+              <span *ngIf="item.badge" 
+              class="2xl:!text-[10px] !text-[9px]
+                     2xl:!leading-[13px] !leading-[11.5px] 
+                     absolute -top-1 -right-[var(--right_4)] bg-blue-600 text-[var(--color-content_73)] rounded-[var(--rounded_full)] px-[var(--px_4)]">{{ item.badge }}</span>
             </div>
-            <span class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-            2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] mt-[var(--mt_10)] text-[var(--color-content_76)]  text-center">{{ item.label | translate }}</span>
+            <span class="2xl:!text-[15px] !text-[13.5px] 
+                         2xl:!leading-[20px] !leading-[18px] 
+                         mt-[var(--mt_10)] text-[var(--color-content_76)]  text-center">{{ item.label | translate }}</span>
           </div>
         </a>
       </ng-container>

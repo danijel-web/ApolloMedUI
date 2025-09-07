@@ -40,6 +40,7 @@ import { ConfirmCloseEventModalComponent } from './components/modal/confirm-clos
 import { FilterEventComponent } from './components/filter-event/filter-event.component';
 import { TestOrderModalComponent } from './components/modal/test-order/test-order-modal.component';
 import { AddMedicationListModalComponent } from './components/modal/add-medication-list/add-medication-list-modal.component';
+import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
 @Component({
   selector: 'app-patient-review',
   standalone: true,
@@ -82,7 +83,8 @@ import { AddMedicationListModalComponent } from './components/modal/add-medicati
     ConfirmCloseEventModalComponent,
     FilterEventComponent,
     TestOrderModalComponent,
-    AddMedicationListModalComponent
+    AddMedicationListModalComponent,
+    AppInputComponent
   ],
   templateUrl: './patient-review.component.html',
   styleUrls: ['./patient-review.component.css']
@@ -103,7 +105,7 @@ export class PatientReviewComponent implements OnInit {
   openPatientDiag : boolean = false;
   showMobileMedicalSidebar = false;
 
-  screenWidth: number;
+
 
   constructor(
     private route: ActivatedRoute,
@@ -357,7 +359,7 @@ export class PatientReviewComponent implements OnInit {
       return 'calc(100vw - 100px)';
     } else if(this.currentOpenSidebar === null){
       return '0';
-    } else if(this.windowWidth < 1300) {
+    } else if(this.windowWidth < 1280) {
       return '300px';
     } else {
       return '612px';
@@ -366,18 +368,16 @@ export class PatientReviewComponent implements OnInit {
 
   get dontShowMedicationListWidth(): string {
     if (this.currentOpenSidebar !== null) {
-      if (this.windowWidth > 1300) {
-        return `calc(100vw - 642px)`;
-      } else if(this.windowWidth < 1275) {
-        return `calc(100vw - 330px)`;
+      if (this.windowWidth > 1280) {
+        return `calc(100vw - 640px)`;
       } else {
-        return `calc(100vw - 305px)`;
+        return `calc(100vw - 310px)`;
       }
     } else {
       if(this.windowWidth > 1536) {
-        return `calc(100vw - 707px)`
+        return `calc(100vw - 700px)`
       } else if(this.windowWidth > 1280) {
-        return `calc(100vw - 607px)`
+        return `calc(100vw - 600px)`
       } else {
         return '100%'
       }

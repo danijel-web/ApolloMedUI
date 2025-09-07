@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatCardModule } from '@angular/material/card';
@@ -23,6 +23,9 @@ export class FilterEventComponent {
   @Input() selectedDepartmentCode: string = '';
   @Output() close = new EventEmitter<void>();
   @Output() openMedicationList = new EventEmitter<void>();
+
+  screenWidth: number;
+
   public historySearchTerm: string = '';
   public historySelectedDate: string | null = null;
   public isHistoryExpanded: boolean = false;
@@ -36,6 +39,11 @@ export class FilterEventComponent {
   patientId = this.route.snapshot.paramMap.get('patientId');
   showLabResultsInPreviousEvents = false;
   showLabResultsInFilterEvents = false;
+
+  @HostListener('window:resize', ['$event'])
+onResize(event: any) {
+  this.screenWidth = event.target.innerWidth;
+}
 
   constructor(
     private route: ActivatedRoute,
@@ -79,6 +87,7 @@ export class FilterEventComponent {
 
   
   ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
     this.loadAppointments();
   }
 

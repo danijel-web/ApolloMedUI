@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, HostListener } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
@@ -38,6 +38,8 @@ export class MedicationListComponent implements OnInit {
   @Input() data: any;
   @Input() dontShowMedicationListWidth: string;
 
+  screenWidth: number;
+
   constructor(private router: Router, private route: ActivatedRoute) {}
 
   eventId: string;
@@ -62,7 +64,24 @@ export class MedicationListComponent implements OnInit {
   selectTimeRangeErrorMessage = 'VALUE_IS_REQUIRED';
   startDateErrorMessage = 'VALUE_IS_REQUIRED';
 
+  get gridColsClass(): string {
+    if (this.screenWidth < 620) {
+      return 'grid-cols-2';
+    } else if (this.screenWidth >= 620 && this.screenWidth < 1100) {
+      return 'grid-cols-3';
+    } else {
+      return 'grid-cols-5';
+    }
+  }
+
+  @HostListener('window:resize', ['$event'])
+onResize(event: any) {
+  this.screenWidth = event.target.innerWidth;
+}
+
   ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId');
   }

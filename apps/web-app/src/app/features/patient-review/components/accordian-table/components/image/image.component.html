@@ -1,89 +1,89 @@
 <div class="flex flex-col gap-[var(--gap_32)] py-[var(--py_32)] px-[var(--px_24)] border-r border-b border-l border-[var(--color-content_39)] rounded-b-[var(--rounded_12)]">
-  <div class="flex flex-row  gap-[var(--gap_16)] border-b border-[var(--color-content_39)] pb-[var(--pb_32)]">
-    <div class="flex flex-col w-1/2">
-      <div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-      2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px] 
+  <div class="flex  gap-[var(--gap_16)] border-b border-[var(--color-content_39)] pb-[var(--pb_32)]" [ngClass]="screenWidth > 680 ? 'flex-row' : 'flex-col'">
+    <div class="flex flex-col w-1/2" [ngClass]="screenWidth > 680 ? 'w-1/2' : 'w-full'">
+      <div class="2xl:!text-[20px] xl:!text-[18px] !text-[16px]
+      2xl:!leading-[27px] xl:!leading-[24.5px] !leading-[21.5px]
       font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'REFERRAL' | translate }}</div>
       <div class="flex flex-row gap-[var(--gap_8)] mt-[var(--mt_12)]">
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
  text-[var(--color-content_5)] ">{{ 'DATE' | translate }}:</div>
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
  text-[var(--color-content_5)] font-[var(--font_semi)]">{{ row.referral.date }}</div>
       </div>
       <div class="flex flex-row gap-[var(--gap_8)]  mt-[var(--mt_10)]">
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
  text-[var(--color-content_5)]">{{ 'EXAMINATION' | translate }}:</div>
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
  text-[var(--color-content_5)] font-[var(--font_semi)]">{{ row.referral.examination }}</div>
       </div>
       <div class="flex flex-row gap-[var(--gap_8)]  mt-[var(--mt_10)]">
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
  text-[var(--color-content_5)]">{{ 'PRIORITY' | translate }}:</div>
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
  text-[var(--color-content_5)] font-[var(--font_semi)]">{{ row.referral.priority }}</div>
       </div>
     </div>
-    <div class="flex flex-col w-1/2">
-      <div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-      2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+    <div class="flex flex-col w-1/2" [ngClass]="screenWidth > 680 ? 'w-1/2' : 'w-full'">
+      <div class="2xl:!text-[20px] xl:!text-[18px] !text-[16px]
+      2xl:!leading-[27px] xl:!leading-[24.5px] !leading-[21.5px]
        font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'STATEMENT' | translate }}</div>
       <div class="flex flex-row gap-[var(--gap_8)] mt-[var(--mt_12)]">
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
  text-[var(--color-content_5)]">{{ 'RADIOLOGIST' | translate }}:</div>
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
  text-[var(--color-content_5)] font-[var(--font_semi)]">{{ row.statement.radiologist }}</div>
       </div>
       <div class="flex flex-row gap-[var(--gap_8)] mt-[var(--mt_10)]">
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
  text-[var(--color-content_5)]">{{ 'DATE' | translate }}:</div>
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
  text-[var(--color-content_5)] font-[var(--font_semi)]">{{ row.statement.date }}</div>
       </div>
       <div class="flex flex-row gap-[var(--gap_8)] mt-[var(--mt_10)]">
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
  text-[var(--color-content_5)]">{{ 'SUMMARY' | translate }}:</div>
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
  text-[var(--color-content_5)] font-[var(--font_semi)]">{{ row.statement.summary }}</div>
       </div>
     </div>
   </div>
   <div class="flex flex-row gap-[var(--gap_16)] border-[var(--color-content_39)]">
-    <div class="flex flex-col gap-[var(--gap_12)] w-1/2">
-      <div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-      2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+    <div class="flex flex-col gap-[var(--gap_12)] w-1/2" [ngClass]="screenWidth > 680 ? 'w-1/2' : 'w-full'">
+      <div class="2xl:!text-[20px] xl:!text-[18px] !text-[16px]
+      2xl:!leading-[27px] xl:!leading-[24.5px] !leading-[21.5px]
        font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'LINK_TO_IMAGES' | translate }}</div>
       <div class="flex flex-row gap-[var(--gap_8)]">
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-        2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+        2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
          text-[var(--color-content_5)]">{{ 'IMAGE_NAME' | translate }}:</div>
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-        2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
+        2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
          text-[var(--color-content_5)] font-[var(--font_semi)]">{{ row.imageName }}</div>
       </div>
 
       <div class="flex flex-row gap-[var(--gap_8)] mt-[var(--mt_12)]">
         <div class="flex flex-row items-center cursor-pointer py-[var(--py_5)] px-[var(--px_10)] btn-shadow bg-[var(--color-content_74)] transition rounded-[var(--rounded_6)] gap-[var(--gap_4)]">
-          <mat-icon class="!text-[var(--color-content_73)] 2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px] !w-[var(--w_13)] !h-[var(--h_13)] !font-[var(--font_semi)]">open_in_full</mat-icon>
-          <div class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
-          2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] text-[var(--color-content_73)] font-[var(--font_semi)]">{{ 'OPEN_IMAGE_IN_A_NEW_TAB' | translate }}</div>
+          <mat-icon class="!text-[var(--color-content_73)] 2xl:!text-[13px] xl:!text-[11.5px] !text-[10.5px] !w-[var(--w_13)] !h-[var(--h_13)] !font-[var(--font_semi)]">open_in_full</mat-icon>
+          <div class="2xl:!text-[13px] xl:!text-[11.5px] !text-[10.5px]
+          2xl:!leading-[17px] xl:!leading-[15.5px] !leading-[13.5px] text-[var(--color-content_73)] font-[var(--font_semi)]">{{ 'OPEN_IMAGE_IN_A_NEW_TAB' | translate }}</div>
         </div>
 
         <div class="flex flex-row items-center cursor-pointer py-[var(--py_5)] px-[var(--px_10)] btn-shadow bg-[var(--color-content_12)] transition rounded-[var(--rounded_6)] gap-[var(--gap_4)]">
-          <mat-icon class="!text-[var(--color-content_73)] 2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px] !w-[var(--w_13)] !h-[var(--h_13)] !font-[var(--font_semi)]">download</mat-icon>
-          <div class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
-          2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] text-[var(--color-content_73)] font-[var(--font_semi)]">{{ 'DOWNLOAD_IMAGE' | translate }}</div>
+          <mat-icon class="!text-[var(--color-content_73)] 2xl:!text-[13px] xl:!text-[11.5px] !text-[10.5px] !w-[var(--w_13)] !h-[var(--h_13)] !font-[var(--font_semi)]">download</mat-icon>
+          <div class="2xl:!text-[13px] xl:!text-[11.5px] !text-[10.5px]
+          2xl:!leading-[17px] xl:!leading-[15.5px] !leading-[13.5px] text-[var(--color-content_73)] font-[var(--font_semi)]">{{ 'DOWNLOAD_IMAGE' | translate }}</div>
         </div>
       </div>
     </div>

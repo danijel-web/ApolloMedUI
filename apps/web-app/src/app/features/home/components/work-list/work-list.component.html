@@ -1,15 +1,16 @@
+
 <div *ngIf="!notesDrawerVisible" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)]">
   <div class="flex items-center gap-[var(--gap_24)] pt-[var(--pt_24)] pl-[var(--pl_24)]">
-    <span class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-                 2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
-                 font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'WORK_LIST' | translate }}</span>
+    <span class="2xl:!text-[20px] xl:!text-[18px] !text-[16px]
+                  2xl:!leading-[27px] xl:!leading-[24.5px] !leading-[21.5px]
+                  font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'WORK_LIST' | translate }}</span>
     <div class="flex items-center px-[var(--pr_8)] py-[var(--pb_4)] rounded-[var(--rounded_8)] gap-[var(--gap_6)] note-button bg-[var(--color-content_50)]"
       (click)="openCalendar()">
-      <mat-icon class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-      !text-[var(--color-content_6)]  !w-[var(--w_15)] !h-[var(--h_15)]">calendar_today</mat-icon>
-      <div class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-      2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]
-       font-[var(--font_semi)] text-[var(--color-content_6)]">{{ 'CALENDAR' | translate }}</div>
+      <mat-icon class="2xl:!text-[15px] !text-[13.5px]
+                        !text-[var(--color-content_6)]  !w-[var(--w_15)] !h-[var(--h_15)]">calendar_today</mat-icon>
+      <div class="2xl:!text-[15px] !text-[13.5px]
+                  2xl:!leading-[20px] !leading-[18px]  
+                  font-[var(--font_semi)] text-[var(--color-content_6)]">{{ 'CALENDAR' | translate }}</div>
     </div>
   </div>
   <!-- Header Section -->
@@ -17,32 +18,35 @@
     <ng-container *ngFor="let btn of navConfig[selectDay]; let i = index">
       <div
         *ngIf="btn"
-        class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-        2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
-        flex items-center gap-[var(--gap_6)] cursor-pointer  text-[var(--color-content_76)]"
+        class="2xl:!text-[16px] !text-[14.5px] 
+                2xl:!leading-[21px] !leading-[19px] 
+                flex items-center gap-[var(--gap_6)] cursor-pointer  text-[var(--color-content_76)]"
         (click)="navigate(btn)">
-        <mat-icon class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px] !w-[var(--w_20)] !h-[var(--h_20)] mb-[var(--mb_2)]" *ngIf="btn.icon === 'chevron_left'">chevron_left</mat-icon>
+        <mat-icon class="2xl:!text-[20px] xl:!text-[18px] !text-[16px]  
+        !w-[var(--w_20)] !h-[var(--h_20)] mb-[var(--mb_2)]" *ngIf="btn.icon === 'chevron_left'">chevron_left</mat-icon>
         {{ btn.label | translate }}
-        <mat-icon class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px] !w-[var(--w_20)] !h-[var(--h_20)] mb-[var(--mb_2)]" *ngIf="btn.icon === 'chevron_right'">chevron_right</mat-icon>
+        <mat-icon class="2xl:!text-[20px] xl:!text-[18px] !text-[16px] 
+                          !w-[var(--w_20)] !h-[var(--h_20)] mb-[var(--mb_2)]" *ngIf="btn.icon === 'chevron_right'">chevron_right</mat-icon>
       </div>
-      <div *ngIf="!btn" class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-      2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+      <div *ngIf="!btn" class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px]
+      2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
       flex items-center gap-[var(--gap_6)] text-[var(--color-content_76)]"></div>
     </ng-container>
   </div>
 
   <!-- Work List Items -->
-  <div class="divide-y divide-[var(--color-content_80)] overflow-y-auto  hide-scrollbar h-[calc(100vh-690px)]" [ngClass]="workList.length > 0 ? '' : 'flex justify-center items-center'">
+  <div class="divide-y divide-[var(--color-content_80)] overflow-y-auto hide-scrollbar flex-1 flex flex-col" [ngClass]="workList.length > 0 ? '' : 'flex justify-center items-center'">
     <div *ngIf="workList.length > 0; else emptyWorkList" >
       <div *ngFor="let item of workList" class="px-[var(--px_14)]">
         <div class="flex items-center worklist-row pt-[var(--pt_4)] pb-[var(--pb_3)] border-b border-[var(--color-content_46)] "
           [ngClass]="{'border-b-0': item.showNotes}">
           <div class="flex items-center worklist-row-main">
             <span  class="mt-[var(--mt_6)]" (click)="openNotes(item)" matTooltip="Add Note">
-              <mat-icon class="!w-[var(--w_22)] !h-[var(--h_22)] 2xl:!text-[22px] xl:!text-[19.8px] lg:!text-[17.6px] md:!text-[15.4px] sm:!text-[13.2px] !text-[11.44px]">note_add_none</mat-icon>
+              <mat-icon class="!w-[var(--w_22)] !h-[var(--h_22)] 
+                                2xl:!text-[22px] xl:!text-[19.8px] lg:!text-[17.6px] !text-[15.4px]">note_add_none</mat-icon>
             </span>
-            <span class="2xl:!text-[17px] xl:!text-[15.5px] lg:!text-[13.5px] md:!text-[12px] sm:!text-[10px] !text-[8.5px]
-            2xl:!leading-[22px] xl:!leading-[19.5px] lg:!leading-[17.5px] md:!leading-[15.5px] sm:!leading-[13px] !leading-[11.5px] 
+            <span class="2xl:!text-[17px] xl:!text-[15.5px] !text-[13.5px] 
+                          2xl:!leading-[22px] xl:!leading-[19.5px] !leading-[17.5px] 
             ml-[var(--ml_12)] text-[var(--color-content_76)] truncate whitespace-nowrap overflow-hidden">
               {{ item.time }} - {{ item.fullName }} - {{ item.identifier }} <span class="mx-[var(--mx_8)]">|</span> {{ item.type }}
             </span>
@@ -50,61 +54,32 @@
           
           <!-- Button group for sm and up, hidden on <sm, show on hover -->
           <div class="flex items-center gap-[var(--gap_10)] flex-shrink-0 ml-[var(--ml_2)] worklist-action-group">
-            <button class=" 2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
-            2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px]
-            text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_12)] hover:bg-[var(--color-content_81)] px-[var(--px_10)] py-[var(--pt_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)] cursor-pointer" 
+            <button class=" 2xl:!text-[13px] !text-[11.5px]
+                            2xl:!leading-[17px] !leading-[15.5px] 
+                            text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_12)] hover:bg-[var(--color-content_81)] px-[var(--px_10)] py-[var(--py_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)] cursor-pointer" 
           >
               {{ item.type === 'Remote Appointment' ? ('START_REMOTE' | translate) : ('START_VISIT' | translate) }}
             </button>
             <button
-              class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
-              2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] 
-              text-[var(--color-content_73)] bg-[var(--color-content_74)] worklist-action-btn px-[var(--px_10)] py-[var(--py_4)] cursor-pointer px-[var(--px_10)] py-[var(--pt_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)]"
+              class="2xl:!text-[13px] !text-[11.5px]
+                      2xl:!leading-[17px] !leading-[15.5px]  
+                      text-[var(--color-content_73)] bg-[var(--color-content_74)] worklist-action-btn px-[var(--px_10)]  cursor-pointer px-[var(--px_10)] py-[var(--py_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)]"
               (click)="viewPatient(item)">
               {{ 'OPEN_PATIENT' | translate }}
             </button>
-            <button class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
-            2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] 
-            text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] px-[var(--px_10)] py-[var(--py_4)] cursor-pointer px-[var(--px_10)] py-[var(--pt_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)]" 
+            <button class="2xl:!text-[13px] !text-[11.5px] 
+                            2xl:!leading-[17px] !leading-[15.5px] 
+                            text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] px-[var(--px_10)]  cursor-pointer px-[var(--px_10)] py-[var(--py_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)]" 
           >
               {{ 'MESSAGES' | translate }}
             </button>
             <div class="ml-[var(--ml_20)] icon-hover-hide" (click)="item.notes?.length > 0 && (item.showNotes = !item.showNotes)"
               [style.visibility]="item.notes?.length > 0 ? 'visible' : 'hidden'">
-              <mat-icon class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px] text-[var(--color-content_95)] mt-[var(--mt_4)] !w-[var(--w_20)] !h-[var(--h_20)]">
+              <mat-icon class="2xl:!text-[20px] xl:!text-[18px] !text-[16px] text-[var(--color-content_95)] mt-[var(--mt_4)] !w-[var(--w_20)] !h-[var(--h_20)]">
                 {{ item.showNotes ? 'expand_less' : 'expand_more' }}
               </mat-icon>
             </div>
           </div>
-          <!-- Button group for <sm, hidden by default, show on hover -->
-          <!-- <div class="flex sm:hidden items-center gap-[var(--gap_10)] flex-shrink-0 [var(--ml_2)] worklist-action-group-mobile">
-            <button class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
-2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] 
-text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_12)] hover:bg-[var(--color-content_81)]  font-[var(--font_semi)] rounded-[var(--rounded_6)] px-[var(--px_10)] py-[var(--py_4)] cursor-pointer" 
-          >
-              {{ item.type === 'Remote Appointment' ? ('START_REMOTE' | translate) : ('START_VISIT' | translate) }}
-            </button>
-            <button
-              class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
-2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] 
-text-[var(--color-content_73)] bg-[var(--color-content_74)] px-[var(--px_10)] py-[var(--py_4)]  font-[var(--font_semi)] rounded-[var(--rounded_6)] cursor-pointer worklist-action-btn"
-            
-              (click)="viewPatient(item)">
-              {{ 'OPEN_PATIENT' | translate }}
-            </button>
-            <button class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
-2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] 
-text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] px-[var(--px_10)] py-[var(--py_4)]  font-[var(--font_semi)] rounded-[var(--rounded_6)] cursor-pointer" 
-          >
-              {{ 'MESSAGES' | translate }}
-            </button>
-            <div class="ml-[var(--ml_20)]" (click)="item.notes?.length > 0 && (item.showNotes = !item.showNotes)"
-              [style.visibility]="item.notes?.length > 0 ? 'visible' : 'hidden'">
-              <mat-icon class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px] text-[var(--color-content_95)] mt-[var(--mt_4)] !w-[var(--w_20)] !h-[var(--h_20)]">
-                {{ item.showNotes ? 'expand_less' : 'expand_more' }}
-              </mat-icon>
-            </div>
-          </div> -->
         </div>
   
         <!-- Notes Section -->
@@ -112,8 +87,8 @@ text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] 
           <div *ngFor="let note of item.notes" class="relative">
             <div class="flex flex-col items-start">
               <div class="w-[var(--w_8)] h-[var(--h_0)] border-l-8 border-l-transparent border-r-8 border-r-transparent border-b-8 border-b-[var(--color-content_35)] [var(--ml_16)] mb-[var(--mb_-2)]"></div>
-              <div class="2xl:!text-[17px] xl:!text-[15.5px] lg:!text-[13.5px] md:!text-[12px] sm:!text-[10px] !text-[8.5px]
-              2xl:!leading-[22px] xl:!leading-[19.5px] lg:!leading-[17.5px] md:!leading-[15.5px] sm:!leading-[13px] !leading-[11.5px] 
+              <div class="2xl:!text-[17px] xl:!text-[15.5px] !text-[13.5px] 
+              2xl:!leading-[22px] xl:!leading-[19.5px] !leading-[17.5px] 
               bg-[var(--color-content_35)] rounded-[var(--rounded_12)] p-[var(--p_16)] text-[var(--color-content_7)] w-full">
                 {{ note.comment }}
               </div>
@@ -126,46 +101,46 @@ text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] 
     <ng-template #emptyWorkList>
       <div>
         <div class="flex justify-center">
-          <mat-icon class="!text-[var(--color-content_4)] !text-[86px] !w-[var(--w_86)] !h-[var(--h_86)]">content_paste_off</mat-icon>
+          <mat-icon class="!text-[var(--color-content_4)] 2xl:!text-[86px] xl:!text-[77.4px] !text-[68.8px] !w-[var(--w_86)] !h-[var(--h_86)]">content_paste_off</mat-icon>
         </div>
-        <p class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-                  2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+        <p class="2xl:!text-[20px] xl:!text-[18px] !text-[16px] 
+                  2xl:!leading-[27px] xl:!leading-[24.5px] !leading-[21.5px]
                   text-[var(--color-content_4)] font-[var(--font_semi)] text-center">No tasks at the moment</p> 
       </div>
     </ng-template>
   </div>
 
-  <!-- Print Button -->
-  <div class="ml-[var(--ml_24)] mb-[var(--mb_12)]">
-    <button
-      class="flex flex-row items-center bg-[var(--color-content_48)] px-[var(--px_10)] py-[var(--py_8)] rounded-[var(--rounded_8)]">
-      <mat-icon class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-      2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] !w-[var(--w_15)] !h-[var(--h_15)] !text-[var(--color-content_3)]">print</mat-icon>
-      <p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-      2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] font-[var(--font_semi)] text-[var(--color-content_3)]">{{ 'PRINT' | translate }}</p>
-    </button>
-  </div>
-</div>
-
-<!-- USER NOTES SECTION -->
-<div *ngIf="!notesDrawerVisible" class="border-t border-[var(--color-content_38)] bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)] p-[var(--p_24)] flex flex-col gap-[var(--gap_24)]">
+  <div>
+    <!-- Print Button -->
+    <div class="ml-[var(--ml_24)] mb-[var(--mb_12)]">
+      <button
+        class="flex flex-row items-center bg-[var(--color-content_48)] px-[var(--px_10)] py-[var(--py_8)] rounded-[var(--rounded_8)]">
+        <mat-icon class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px]
+                          !w-[var(--w_15)] !h-[var(--h_15)] !text-[var(--color-content_3)]">print</mat-icon>
+        <p class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 
+                  2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px] 
+                  font-[var(--font_semi)] text-[var(--color-content_3)]">{{ 'PRINT' | translate }}</p>
+      </button>
+    </div>
+    <!-- USER NOTES SECTION -->
+  <div *ngIf="!notesDrawerVisible" 
+  class="border-t border-[var(--color-content_38)] bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)] 
+          p-[var(--p_24)] flex flex-col gap-[var(--gap_24)] ">
 
   <!-- HEADER with Download All / Delete All -->
   <div class="flex justify-between items-center">
-    <p class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-              2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+    <p class="2xl:!text-[20px] xl:!text-[18px] !text-[16px]
+              2xl:!leading-[27px] xl:!leading-[24.5px] !leading-[21.5px]
               text-[var(--color-content_76)]">{{ 'NOTES' | translate }}</p>
 
     <div class="flex items-center">
       <div matTooltip="Download all" class="rounded-[var(--rounded_8)] bg-[var(--color-content_51)] w-[var(--w_27)] h-[var(--h_27)] mr-[var(--mr_6)] flex items-center justify-center">
-        <mat-icon class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-        2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]
-         !w-[var(--w_15)] !h-[var(--h_15)]">download</mat-icon>
+        <mat-icon class="2xl:!text-[15px] !text-[13.5px] 
+                          !w-[var(--w_15)] !h-[var(--h_15)]">download</mat-icon>
       </div>
       <div matTooltip="Delete all" class="rounded-[var(--rounded_8)] bg-[var(--color-content_51)]  w-[var(--w_27)] h-[var(--h_27)] flex items-center justify-center">
-        <mat-icon class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-        2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]
-         !w-[var(--w_15)] !h-[var(--h_15)]">delete</mat-icon>
+        <mat-icon class="2xl:!text-[15px] !text-[13.5px] 
+          !w-[var(--w_15)] !h-[var(--h_15)]">delete</mat-icon>
       </div>
     </div>
   </div>
@@ -188,10 +163,15 @@ text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] 
     </ng-container>
 
     <ng-template #noNotes>
-      <div class="text-[var(--color-content_94)] text-sm">Empty Notes</div>
+      <div class="text-[var(--color-content_94)] 
+                  2xl:!text-[14px] xl:!text-[12.5px] text-[11px] 
+                  2xl:!leading-[19px] xl:!leading-[17px] !leading-[15px] ">Empty Notes</div>
     </ng-template>
   </div>
 </div>
+  </div>
+</div>
+
 
 <!-- Notes Drawer -->
 <app-notes-drawer 

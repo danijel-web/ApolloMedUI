@@ -1,6 +1,6 @@
 <div class="border border-[var(--color-content_38)] rounded-[var(--rounded_16)] px-[var(--px_24)] pt-[var(--pt_24)] bg-[var(--color-content_73)] mb-[var(--mb_40)]">
-  <p class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-            2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+  <p class="2xl:!text-[20px] xl:!text-[18px] !text-[16px]
+            2xl:!leading-[27px] xl:!leading-[24.5px] !leading-[21.5px] 
             font-[var(--font_semi)] mb-[var(--mb_24)] text-[var(--color-content_76)]">{{ 'RECENT_PATIENTS' | translate }}</p>
   <div class="relative mb-[var(--mb_24)]">
     <app-input placeholder="{{ 'SEARCH_PATIENT' | translate }}" [(value)]="searchPatient" suffixIcon="search"></app-input>
@@ -8,14 +8,14 @@
   <ul class="divide-y divide-[var(--color-content_46)] h-[calc(100vh-755px)] overflow-y-auto hide-scrollbar">
     <ng-container *ngIf="filteredPatientData.length > 0; else noPatient">
       <li *ngFor="let p of filteredPatientData" class="py-[var(--py_12)] flex items-center gap-[var(--gap_6)]">
-        <mat-icon class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
+        <mat-icon class="2xl:!text-[20px] xl:!text-[18px] !text-[16px]
                          !w-[var(--w_20)] !h-[var(--h_20)]">chevron_right</mat-icon> 
-        <div class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] text-[var(--color-content_76)]">{{ p.name }}</div>
-        <div class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] text-[var(--color-content_76)] hover-show-test">|</div>
-        <div class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] text-[var(--color-content_76)] test-on-hover">{{ p.test }}</div>
+        <div class="2xl:!text-[15px] !text-[13.5px] 
+                    2xl:!leading-[20px] !leading-[18px] text-[var(--color-content_76)]">{{ p.name }}</div>
+        <div class="2xl:!text-[15px] !text-[13.5px] 
+                    2xl:!leading-[20px] !leading-[18px] text-[var(--color-content_76)] hover-show-test">|</div>
+        <div class="2xl:!text-[15px] !text-[13.5px]  
+                    2xl:!leading-[20px] !leading-[18px] text-[var(--color-content_76)] test-on-hover">{{ p.test }}</div>
       </li>
     </ng-container>
     <ng-template #noPatient>

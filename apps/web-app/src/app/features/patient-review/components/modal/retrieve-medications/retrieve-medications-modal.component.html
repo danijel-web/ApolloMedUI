@@ -3,49 +3,49 @@
   <div class="relative w-[var(--w_1168)] min-h-[var(--h_200)] rounded-[var(--rounded_12)] bg-[var(--color-content_73)]">
     <!-- Close button with adjusted styling -->
     <button (click)="onClose()" class="absolute top-[var(--top_0)] right-[var(--right_0)] text-[var(--color-content_98)] rounded-[var(--rounded_full)] w-[var(--w_40)] p-[var(--p_8)] hover:bg-[var(--color-content_93)] flex flex-row items-center gap-[var(--gap_4)] cursor-pointer z-160" aria-label="Close modal">
-      <mat-icon class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px] !text-[var(--color-content_22)] !w-[var(--w_20)] !h-[var(--h_20)]">close</mat-icon>
+      <mat-icon class="2xl:!text-[20px] xl:!text-[18px] !text-[16px]  !text-[var(--color-content_22)] !w-[var(--w_20)] !h-[var(--h_20)]">close</mat-icon>
     </button>
     <div *ngIf="!isCompare" class="px-[var(--px_32)] py-[var(--py_16)] bg-[var(--color-content_35)] rounded-t-[var(--rounded_12)] border border-[var(--color-content_39)]">
-      <div class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                  2xl:!leading-[32px] xl:!leading-[28.5px] lg:!leading-[25.5px] md:!leading-[22.5px] sm:!leading-[19px] !leading-[16.5px] 
+      <div class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] 
+                  2xl:!leading-[32px] xl:!leading-[28.5px] !leading-[25.5px] 
                   text-[var(--color-content_22)] font-[var(--font_semi)]">{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</div>
-      <div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px] 
+      <div class="2xl:!text-[20px] xl:!text-[18px] !text-[16px]  
       text-[var(--color-content_22)] mt-[var(--mt_4)]">{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT_AND_ADD_THEM_TO_THE_MEDICAION_LIST' | translate }}.</div>
     </div>
     <div *ngIf="isCompare" class="px-[var(--px_32)] py-[var(--py_16)] bg-[var(--color-content_35)] rounded-t-[var(--rounded_12)] border border-[var(--color-content_39)]">
       <div class="flex flex-row items-center gap-[var(--gap_8)]">
-        <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
+        <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] 
                          text-[var(--color-content_22)] font-[var(--font_semi)] cursor-pointer" (click)="isCompare = false">arrow_back</mat-icon>
-        <div class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                    2xl:!leading-[32px] xl:!leading-[28.5px] lg:!leading-[25.5px] md:!leading-[22.5px] sm:!leading-[19px] !leading-[16.5px]
+        <div class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] 
+                    2xl:!leading-[32px] xl:!leading-[28.5px] !leading-[25.5px]
                     text-[var(--color-content_22)] font-[var(--font_semi)]">{{ 'COMPARE_PRESCRIPTIONS_WITH_THE_PRESCRIPTION_CENTER' | translate }}</div>
       </div>
-      <div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-      2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+      <div class="2xl:!text-[20px] xl:!text-[18px] !text-[16px] 
+      2xl:!leading-[27px] xl:!leading-[24.5px] !leading-[21.5px]
       text-[var(--color-content_22)] mt-[var(--mt_4)] ml-[var(--ml_32)]">{{ 'IN_THE_LIST_BELOW' | translate }}.</div>
     </div>
     <div class="px-[var(--px_32)] py-[var(--py_16)] bg-[var(--color-content_61)] rounded-b-[var(--rounded_12)] max-h-[calc(90vh-140px)] overflow-y-auto hide-scrollbar">
       <div class="flex">
         <div *ngIf="!isCompare" class="flex flex-row items-center gap-[var(--gap_12)] bg-[var(--color-content_75)] btn-shadow py-[var(--py_12)] px-[var(--px_18)] rounded-[var(--rounded_6)] mb-[var(--mb_40)] cursor-pointer" (click)="isCompare = !isCompare">
-          <mat-icon class="!text-[var(--color-content_76)] !w-[var(--w_17)] !h-[var(--h_17)] 2xl:!text-[17px] xl:!text-[15.5px] lg:!text-[13.5px] md:!text-[12px] sm:!text-[10px] !text-[8.5px]">compare_arrows</mat-icon>
-          <p class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
-          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'COMPARE_PRESCRIPTIONS' | translate }}</p>
+          <mat-icon class="!text-[var(--color-content_76)] !w-[var(--w_17)] !h-[var(--h_17)] 2xl:!text-[17px] xl:!text-[15.5px] !text-[13.5px]">compare_arrows</mat-icon>
+          <p class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 
+          2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'COMPARE_PRESCRIPTIONS' | translate }}</p>
         </div>
       </div>
 
       <div class="flex flex-row items-start justify-between gap-[var(--gap_16)]">
         <div class="flex flex-1 flex-col w-full">
-          <div *ngIf="isCompare" class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                                        2xl:!leading-[32px] xl:!leading-[28.5px] lg:!leading-[25.5px] md:!leading-[22.5px] sm:!leading-[19px] !leading-[16.5px]
+          <div *ngIf="isCompare" class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] 
+                                        2xl:!leading-[32px] xl:!leading-[28.5px] !leading-[25.5px]
                                         text-[var(--color-content_76)] font-[var(--font_semi)] mb-[var(--mb_8)]">{{ 'MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</div>
           <div *ngFor="let prescription of data.prescriptions" class="mb-[var(--mb_16)] w-full">
             <app-collapsible-panel [data]="prescription" class="w-full"></app-collapsible-panel>
           </div>
         </div>
         
-        <div *ngIf="isCompare" class="flex flex-1 flex-col w-full">
-          <div class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                      2xl:!leading-[32px] xl:!leading-[28.5px] lg:!leading-[25.5px] md:!leading-[22.5px] sm:!leading-[19px] !leading-[16.5px]
+        <div *ngIf="isCompare && screenWidth > 768" class="flex flex-1 flex-col w-full">
+          <div class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] 
+                      2xl:!leading-[32px] xl:!leading-[28.5px] !leading-[25.5px]
                       text-[var(--color-content_76)] font-[var(--font_semi)] mb-[var(--mb_8)]">{{ 'FROM_THE_PRESCRIPTION_CENTER' | translate }}</div>
           <div *ngFor="let prescription of data.prescriptions" class="mb-[var(--mb_16)] w-full">
             <app-collapsible-panel [data]="prescription" class="w-full"></app-collapsible-panel>

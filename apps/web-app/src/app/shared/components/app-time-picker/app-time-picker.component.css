@@ -1,0 +1,13 @@
+:host ::ng-deep .mat-form-field-infix {
+  min-height: 40px !important;
+  display: flex;
+  align-items: center;
+}
+:host ::ng-deep .mat-form-field.w-full {
+  height: 42px !important;
+  min-height: 42px !important;
+} 
+
+:host ::ng-deep .mat-mdc-notch-piece {
+  display: none !important;
+}

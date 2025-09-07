@@ -10,16 +10,16 @@
     {{ error }}
   </div>
 
-  <!-- Patient Data -->
-  <div *ngIf="!isLoading && !error && patient" class="flex w-full gap-[var(--gap_8)] relative">
-    <div *ngIf="currentOpenSidebar === null; else showSidebarButtons" class="flex flex-col !flex-shrink-0 gap-[var(--gap_24)] flex w-[var(--w_350)] overflow-y-auto hide-scrollbar pb-[var(--pb_40)]" 
+
+  <div *ngIf="!isLoading && !error && patient" class="flex w-full gap-[var(--gap_8)] relative min-w-0">
+    
+    <!-- leftSidebar start -->
+    <div *ngIf="currentOpenSidebar === null; else showSidebarButtons" class="hidden xl:flex flex-col !flex-shrink-0 gap-[var(--gap_24)] w-[var(--w_350)] overflow-y-auto hide-scrollbar pb-[var(--pb_40)]" 
     [ngStyle]="{ height: 'calc(100vh - 96px)' }">
       <mat-card class="!rounded-[var(--rounded_12)] !bg-[var(--color-content_40)] !border-[var(--color-content_4)] !border-[1px] !rounded-[var(--rounded_12)] !shadow-none p-[var(--p_24)]">
-        <div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-        2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+        <div class="2xl:!text-[20px] xl:!text-[18px] !text-[16px] 2xl:!leading-[27px] xl:!leading-[24.5px] leading-[21.5px]
         font-[var(--font_bold)] text-[var(--color-content_76)]">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} y {{ patient.gender }}</div>
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-        2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
          text-[var(--color-content_1)] mt-[var(--mt_8)]">{{ 'SOTU' | translate }}: {{ patient.patientId }}</div>
         <div class="mt-[var(--mt_14)] flex flex-col gap-[var(--gap_12)]">
           <app-diagnosis-info [label]="'PHONE_NUMBER' | translate" [value]="patient.phoneNumber"></app-diagnosis-info>
@@ -28,29 +28,25 @@
         </div>
 
         <div *ngIf="eventId" class="flex flex-row items-center gap-[var(--gap_16)] mt-[var(--mt_21)]">
-          <div class="flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_47)] gap-[var(--gap_8)] transition py-[var(--pt_12)] px-[var(--px_25)]  rounded-[var(--rounded_6)] btn-shadow ">
-            <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !text-[var(--color-content_73)] !w-[var(--w_16)] !h-[var(--h_16)]">forum</mat-icon>
-            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-            2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_73)] text-center">{{ 'MESSAGE' | translate }}</div>
+          <div class="flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_47)] gap-[var(--gap_8)] transition py-[var(--py_12)] px-[var(--px_25)]  rounded-[var(--rounded_6)] btn-shadow ">
+            <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] !text-[var(--color-content_73)] !w-[var(--w_16)] !h-[var(--h_16)]">forum</mat-icon>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px]  2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_73)] text-center">{{ 'MESSAGE' | translate }}</div>
           </div>
-          <div class="flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_12)] gap-[var(--gap_8)] transition py-[var(--pt_12)] px-[var(--px_25)]  rounded-[var(--rounded_6)] btn-shadow ">
-            <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !text-[var(--color-content_73)]  !w-[var(--w_16)] !h-[var(--h_16)]">videocam</mat-icon>
-            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-            2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_73)] text-center">{{ 'VIDEO_CALL' | translate }}</div>
+          <div class="flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_12)] gap-[var(--gap_8)] transition py-[var(--py_12)] px-[var(--px_25)]  rounded-[var(--rounded_6)] btn-shadow ">
+            <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] !text-[var(--color-content_73)]  !w-[var(--w_16)] !h-[var(--h_16)]">videocam</mat-icon>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_73)] text-center">{{ 'VIDEO_CALL' | translate }}</div>
           </div>
         </div>
       </mat-card>
       <mat-card *ngIf="eventId" class="!rounded-[var(--rounded_12)] !bg-[var(--color-content_40)] !border-[var(--color-content_4)] !border-[1px] !rounded-[var(--rounded_12)] !shadow-none px-[var(--px_24)] pt-[var(--pt_24)] pb-[var(--pb_15)] flex flex-col gap-[var(--gap_16)]">
-        <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-        2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
-        flex  text-[var(--color-content_1)] font-[var(--font_bold)] ">{{ 'PRE_MESSAGE' | translate }}</div>
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-        2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
+        <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
+        flex text-[var(--color-content_1)] font-[var(--font_bold)] ">{{ 'PRE_MESSAGE' | translate }}</div>
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
          text-[var(--color-content_1)]">{{ 'PRE_MESSAGE_DESCRIPTION' | translate }}</div>
       </mat-card>
       <mat-card class="!rounded-[var(--rounded_12)] !bg-[var(--color-content_40)] !border-[var(--color-content_4)] !border-[1px] !rounded-[var(--rounded_12)] !shadow-none px-[var(--px_24)] pt-[var(--pt_25)] pb-[var(--pb_29)]">
         <div class="absolute right-[var(--right_8)] top-[var(--top_8)] cursor-pointer text-[var(--color-content_9)]" (click)="viewPatientProfile()">
-          <mat-icon>open_in_new</mat-icon>
+          <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px]">open_in_new</mat-icon>
         </div>
         <div class="flex flex-col gap-[var(--gap_16)]">
           <app-diagnosis-info [label]="'DIAGNOSES_AND_PERMANENT' | translate"
@@ -79,29 +75,30 @@
         <mat-icon class="!mr-[var(--mr_0)] !text-[var(--color-content_9)]">keyboard_double_arrow_right</mat-icon>
       </button>
     </ng-template>
+    <!-- leftSidebar end -->
 
-    
-    <div *ngIf="openMedication === true; else dontShowMedicationList" class="flex flex-1">
-      <app-medication-list class="w-full" 
-        [patient]="patient" 
-        (close)="openMedication = false" 
-        (testInteractions)="openRightSidebar('test_interactions')" 
+    <!-- main content start -->
+    <div *ngIf="openMedication === true; else dontShowMedicationList">
+      <app-medication-list
+        [patient]="patient"
+        (close)="openMedication = false"
+        (testInteractions)="openRightSidebar('test_interactions')"
         (dataChange)="onMedicationListDataChange($event)"
         [data]="medicationListData"
-        [dontShowMedicationListWidth]="dontShowMedicationListWidth"
       />
     </div>
 
     <ng-template #dontShowMedicationList>
-      <div class="flex flex-col overflow-hidden px-[var(--px_24)]" [ngStyle]="{ width: dontShowMedicationListWidth }">
+      <div class="flex flex-col overflow-hidden min-w-0"
+      [ngClass]=" currentOpenSidebar != null ? 'pl-[50px] pr-[30px]': 'px-[24px]'"
+      [ngStyle]="{ width: dontShowMedicationListWidth }">
         <app-department-h-bar
           class="w-full relative sticky top-[var(--top_0)] z-10 bg-[var(--color-content_73)] rounded-[var(--rounded_12)]"
           (specialtyClick)="onDepartmentCodeSelected($event)"
           [selectedCode]="selectedDepartmentCode">
         </app-department-h-bar>
         <div class="mt-[var(--mt_40)] overflow-y-auto pb-[var(--pb_40)] hide-scrollbar" [ngStyle]="{ height: 'calc(100vh - 328px)' }">
-          <p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-          2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] text-[var(--color-content_5)]">
+          <p class="2xl:!text-[15px] !text-[13.5px] 2xl:!leading-[20px] !leading-[18px] text-[var(--color-content_5)]">
             {{ 'PATIENT_DISPLAY' | translate }} &gt;
             <a class="cursor-pointer hover:text-[var(--color-content_74)] hover:underline" (click)="navigateToPatient()">{{ patient.fullName }}</a>
             <span *ngIf="eventId" class="text-[var(--color-content_5)]">&gt; {{ 'EVENT_ID' | translate }}: {{ eventId }}</span>
@@ -111,66 +108,63 @@
           </div>
           <ng-template #showPreviousEvents>
             <div class="flex flex-col gap-[var(--gap_24)] mt-[var(--mt_24)]">
-              <p class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                        2xl:!leading-[32px] xl:!leading-[28.5px] lg:!leading-[25.5px] md:!leading-[22.5px] sm:!leading-[19px] !leading-[16.5px]
+              <p class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] 2xl:!leading-[32px] xl:!leading-[28.5px] !leading-[25.5px] 
                         text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'PREVIOUS_EVENTS' | translate }}</p>
               <mat-card class="!rounded-[var(--rounded_12)] !shadow-none !border-[var(--color-content_39)] !border-[1px] !p-[var(--p_24)] !bg-[var(--color-content_58)]">
                 <div class="flex flex-row gap-[var(--gap_24)]">
                   <div class="relative w-2/3">
                     <input type="text" [placeholder]="'SEARCH_PATIENT' | translate"
-                      class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-                      2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
+                      class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]
                       w-full h-[var(--h_42)] shadow-[1px] rounded-[var(--rounded_4)] p-[var(--p_8)] outline-none border-[1px] border-[var(--color-content_39)] focus:border-[var(--color-content_94)] focus:shadow-[1px] focus:shadow-[var(--color-content_94)] px-[var(--px_16)] py-[var(--py_9)] placeholder-[var(--color-content_2)] bg-[var(--color-content_73)]"
                       [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
                     <mat-icon class="absolute right-[var(--right_8)] top-1/2 -translate-y-1/2 z-100 !text-[var(--color-content_85)]">search</mat-icon>
                   </div>
-                  <app-select class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-                  2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
+                  <app-select class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px] 
                   w-1/3 !h-[var(--h_42)]  text-[var(--color-content_9)]" [options]="dateOptions"
                   placeholder="{{ 'SELECT' | translate }}" [value]="selectedDate"
                     (valueChange)="onSelectDateChange($event)"></app-select>
                 </div>
                 <div class="w-full mt-[var(--mt_14)] flex flex-col gap-[6px]">
                   <div class="flex flex-row items-center justify-between">
-                    <p class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-                    2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'FILTER' | translate }}:</p>
+                    <p class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]
+                     text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'FILTER' | translate }}:</p>
                     <app-expand-toggle-button [label]="'EXPAND_ALL' | translate" [expanded]="isExpanded"
                       (expandedChange)="onExpandToggle($event)"></app-expand-toggle-button>
                   </div>
                   <div class="w-full flex flex-row">
-                    <div class="flex flex-row gap-[var(--gap_24)]">
+                    <div class="flex 2xl:flex-row xl:flex-col md:flex-row flex-col gap-[var(--gap_24)]">
                       <div class="flex flex-row gap-[var(--gap_8)]">
                         <button mat-stroked-button
-                          class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
-!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]" (click)="showLabResults()">{{
+                          class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px]
+                            !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
+                            !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]" (click)="showLabResults()">{{
                             'LAB_RESULTS' | translate }}</button>
                         <button mat-stroked-button
-                          class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
-!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]">{{
+                          class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px]
+                            !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
+                            !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]">{{
                           'IMAGING_REPORTS' | translate }}</button>
                       </div>
                       <div class="flex flex-row gap-[var(--gap_8)]">
                         <button mat-stroked-button (click)="openMedicationList()"
-                          class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
-!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
+                          class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px]
+                            !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
+                            !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
                           'MEDICATION_LIST' | translate }}</button>
                         <button mat-stroked-button
-                          class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
-!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
+                          class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px]
+                            !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
+                            !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
                           'REFERRALS' | translate }}</button>
                         <button mat-stroked-button
-                          class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
-!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
+                          class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px]
+                            !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
+                            !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
                           'PROCEDURES' | translate }}</button>
                         <button mat-stroked-button
-                          class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
-!bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
+                          class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px]
+                            !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
+                            !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
                           'FINAL_REPORTS' | translate }}</button>
                       </div>
                     </div>  
@@ -187,99 +181,75 @@
         </div>
       </div>
     </ng-template>
+    <!-- main content end -->
     
-
-    <div class="overflow-y-auto w-[var(--w_280)] pb-[var(--pb_40)] hide-scrollbar !block" [ngStyle]="{ height: eventId ? 'calc(100vh - 96px)' : '192px' }">
+    <!-- quick action start-->
+    <div class="overflow-y-auto w-[var(--w_280)] pb-[var(--pb_40)] hide-scrollbar flex-shrink-0 hidden lg:block" [ngStyle]="{ height: eventId ? 'calc(100vh - 96px)' : '192px' }">
       <mat-card class="!rounded-[var(--rounded_12)] !shadow-none !block !flex !flex-shrink-0 !w-[var(--w_280)] items-center !bg-[var(--color-content_73)] !border-[var(--color-content_39)] !border-[1px]">
         <div class="w-full px-[var(--px_24)] h-full flex flex-col gap-[var(--gap_24)] items-center" [ngClass]="{'justify-center py-[var(--py_32)]': !eventId, 'justify-start py-[var(--py_24)]': eventId}">
           <ng-container *ngIf="!eventId">
-            <div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-            2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+            <div class="2xl:!text-[20px] xl:!text-[18px] !text-[16px] 
+            2xl:!leading-[27px] xl:!leading-[24.5px] !leading-[21.5px]
             text-[var(--color-content_5)] font-[var(--font_semi)] text-center">{{ 'CREATE_NEW_DIAGNOSIS' | translate }}</div>
             <button mat-raised-button color="primary" class="!bg-[var(--color-content_74)] !rounded-[var(--rounded_6)] !py-[var(--py_8)] !text-[var(--color-content_73)] btn-shadow " (click)="goToCreateNewVisit()">
               <p class="py-[var(--py_4)]">{{ 'CREATE_NEW_APPOINTMENT' | translate }}</p>
             </button>
           </ng-container>
           <ng-container *ngIf="eventId">
-            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-            2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] w-full text-[var(--color-content_86)] text-left font-[var(--font_semi)]">{{ 'QUICK_ACTIONS' | translate }}</div>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px]  2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]  
+            w-full text-[var(--color-content_86)] text-left font-[var(--font_semi)]">{{ 'QUICK_ACTIONS' | translate }}</div>
             <div class="flex flex-col w-full">
               <div class=" flex flex-row items-center cursor-pointer gap-[var(--gap_12)] tab-shadow bg-[var(--color-content_35)] transition py-[var(--py_11)] px-[var(--px_12)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
-              (click)="openRightSidebar('create_visit_text')"
-              >
-                <mat-icon class="!text-[var(--color-content_17)] 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] !text-[20.5px] 
-                !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">edit_document</mat-icon>
-                <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_VISIT_NOTE' | translate }}</div>
+              (click)="openRightSidebar('create_visit_text')">
+                <mat-icon class="!text-[var(--color-content_17)] 2xl:!text-[40px] xl:!text-[36px] !text-[32px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">edit_document</mat-icon>
+                <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
+                 text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_VISIT_NOTE' | translate }}</div>
               </div>
               <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_12)] gap-[var(--gap_12)] tab-shadow bg-[var(--color-content_35)] transition py-[var(--py_11)] px-[var(--px_12)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
-              (click)="openRightSidebar('create_certificate')"
-              >
-                <mat-icon class="!text-[var(--color-content_17)] 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] !text-[20.5px] 
-                !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">assignment_add</mat-icon>
-                <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_STATEMENT' | translate }}</div>
+              (click)="openRightSidebar('create_certificate')">
+                <mat-icon class="!text-[var(--color-content_17)] 2xl:!text-[40px] xl:!text-[36px] !text-[32px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">assignment_add</mat-icon>
+                <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]  text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_STATEMENT' | translate }}</div>
               </div>
               <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_12)] gap-[var(--gap_12)] tab-shadow  bg-[var(--color-content_35)] transition py-[var(--py_11)] px-[var(--px_12)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
-              (click)="openRightSidebar('way_you_go')"
-              >
-                <mat-icon class="!text-[var(--color-content_17)] 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] !text-[20.5px] 
-                !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">outbox</mat-icon>
-                <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_REFERRAL' | translate }}</div>
+              (click)="openRightSidebar('way_you_go')">
+                <mat-icon class="!text-[var(--color-content_17)] 2xl:!text-[40px] xl:!text-[36px] !text-[32px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">outbox</mat-icon>
+                <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_REFERRAL' | translate }}</div>
               </div>
               <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_32)] gap-[var(--gap_12)] tab-shadow transition py-[var(--py_11)] px-[var(--px_12)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
-              (click)="openMedicationList()" [ngStyle]="openMedication ? {'background': 'var(--color-content_40)', 'border': '2px solid #C6C6C6'} : {'background': 'var(--color-content_35)'}"
-              >
-                <mat-icon class="!text-[var(--color-content_18)] 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] !text-[20.5px] 
-                !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">medication</mat-icon>
-                <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'MEDICATION_LIST' | translate }}</div>
+              (click)="openMedicationList()" [ngStyle]="openMedication ? {'background': 'var(--color-content_40)', 'border': '2px solid #C6C6C6'} : {'background': 'var(--color-content_35)'}">
+                <mat-icon class="!text-[var(--color-content_18)] 2xl:!text-[40px] xl:!text-[36px] !text-[32px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">medication</mat-icon>
+                <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'MEDICATION_LIST' | translate }}</div>
               </div>
               <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_12)] gap-[var(--gap_12)] tab-shadow bg-[var(--color-content_35)] transition py-[var(--py_11)] px-[var(--px_12)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
-              (click)="openRightSidebar('create_prescription')"
-              >
-                <mat-icon class="!text-[var(--color-content_18)] 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] !text-[20.5px] 
-                !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">sticky_note_2</mat-icon>
-                <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_PRESCRIPTION' | translate }}</div>
+              (click)="openRightSidebar('create_prescription')">
+                <mat-icon class="!text-[var(--color-content_18)] 2xl:!text-[40px] xl:!text-[36px] !text-[32px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">sticky_note_2</mat-icon>
+                <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_PRESCRIPTION' | translate }}</div>
               </div>
               <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_32)] gap-[var(--gap_12)] tab-shadow bg-[var(--color-content_35)] transition py-[var(--py_11)] px-[var(--px_12)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
-              (click)="openRightSidebar('laboratory_referral')"
-              >
-                <mat-icon class="!text-[var(--color-content_19)] 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] !text-[20.5px] 
-                !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">science</mat-icon>
-                <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'LABORATORY_REFERRAL' | translate }}</div>
+              (click)="openRightSidebar('laboratory_referral')">
+                <mat-icon class="!text-[var(--color-content_19)] 2xl:!text-[40px] xl:!text-[36px] !text-[32px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">science</mat-icon>
+                <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'LABORATORY_REFERRAL' | translate }}</div>
               </div>
               <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_32)] gap-[var(--gap_12)] tab-shadow bg-[var(--color-content_35)] transition py-[var(--py_11)] px-[var(--px_12)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
-              (click)="openRightSidebar('imaging_referral')"
-              >
-                <mat-icon class="!text-[var(--color-content_20)] 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] !text-[20.5px] 
-                !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">monitor_heart</mat-icon>
-                <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'IMAGING_REFERRAL' | translate }}</div>
+              (click)="openRightSidebar('imaging_referral')">
+                <mat-icon class="!text-[var(--color-content_20)] 2xl:!text-[40px] xl:!text-[36px] !text-[32px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">monitor_heart</mat-icon>
+                <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'IMAGING_REFERRAL' | translate }}</div>
               </div>
-              <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_32)] gap-[var(--gap_12)] tab-shadow bg-[var(--color-content_35)] transition py-[var(--py_11)] px-[var(--px_12)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
-              >
-                <mat-icon class="!text-[var(--color-content_21)] 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] !text-[20.5px] 
-                !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">medical_services</mat-icon>
-                <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'PRESCRIPTIONS' | translate }}</div>
+              <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_32)] gap-[var(--gap_12)] tab-shadow bg-[var(--color-content_35)] transition py-[var(--py_11)] px-[var(--px_12)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]">
+                <mat-icon class="!text-[var(--color-content_21)] 2xl:!text-[40px] xl:!text-[36px] !text-[32px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">medical_services</mat-icon>
+                <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'PRESCRIPTIONS' | translate }}</div>
               </div>
-              
             </div>
           </ng-container>
         </div>
       </mat-card>
       <div *ngIf="eventId" class="!block">
-        <div class="btn-shadow w-full flex flex-row mt-[var(--mt_24)] items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)]" (click)="onOpenCloseEventModal()"
-      >
-          <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_73)] font-[var(--font_semi)] flex text-center items-center">{{ 'CLOSE_THIS_EVENT' | translate }}</div>
+        <div class="btn-shadow w-full flex flex-row mt-[var(--mt_24)] items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)]" (click)="onOpenCloseEventModal()">
+          <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_73)] font-[var(--font_semi)] flex text-center items-center">{{ 'CLOSE_THIS_EVENT' | translate }}</div>
         </div>
       </div>
     </div>
+    <!-- quik action end -->
   </div>
 
   <!-- Right Sidebar -->
@@ -288,23 +258,22 @@
     [class.translate-x-full]="currentOpenSidebar === null"
     [ngStyle]="{ width: rightSidebarWidth, height: rightSidebarHeight }">
     <div class="h-full flex flex-col">
-      <div class="pl-6 pt-[var(--pt_10)] pb-[var(--pb_9)] pr-[var(--pr_21)] flex items-center bg-[var(--color-content_35)]">
+      <div class="pl-[var(--pl_24)] pt-[var(--pt_10)] pb-[var(--pb_9)] pr-[var(--pr_21)] flex items-center bg-[var(--color-content_35)]">
         <mat-icon (click)="closeRightSidebar()" class="!rotate-180 !cursor-pointer">arrow_forward</mat-icon>
-        <p class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px] 
-                  2xl:!leading-[32px] xl:!leading-[28.5px] lg:!leading-[25.5px] md:!leading-[22.5px] sm:!leading-[19px] !leading-[16.5px]
+        <p class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] 2xl:!leading-[32px] xl:!leading-[28.5px] !leading-[25.5px]
                   ml-[var(--ml_12)]  font-[var(--font_semi)] text-[var(--color-content_22)]">{{ sidebarTitle | translate }}</p>
       </div>
       <div class="border-b-[1px] border-[var(--color-content_41)] ml-[var(--ml_24)] pb-[var(--pb_7)] pt-[var(--pt_24)] mr-[var(--mr_21)] flex flex-row items-center justify-between">
         <div class="flex flex-row items-center gap-[var(--gap_4)]">
-          <span class=" 2xl:!text-[14px] xl:!text-[12.5px] lg:!text-[11px] md:!text-[9.5px] sm:!text-[8.5px] !text-[7.5px]
-          2xl:!leading-[19px] xl:!leading-[17px] lg:!leading-[15px] md:!leading-[13.5px] sm:!leading-[11.5px] !leading-[10px] font-[var(--font_semi)] text-[var(--color-content_11)] ">{{ patient?.fullName }}</span>
-          <span class=" 2xl:!text-[14px] xl:!text-[12.5px] lg:!text-[11px] md:!text-[9.5px] sm:!text-[8.5px] !text-[7.5px]
-          2xl:!leading-[19px] xl:!leading-[17px] lg:!leading-[15px] md:!leading-[13.5px] sm:!leading-[11.5px] !leading-[10px] text-[var(--color-content_11)] ">, {{ patient?.city }}</span>
+          <span class=" 2xl:!text-[14px] xl:!text-[12.5px] !text-[11px] 2xl:!leading-[19px] xl:!leading-[17px] !leading-[15px] 
+           font-[var(--font_semi)] text-[var(--color-content_11)] ">{{ patient?.fullName }}</span>
+          <span class=" 2xl:!text-[14px] xl:!text-[12.5px] !text-[11px] 2xl:!leading-[19px] xl:!leading-[17px] !leading-[15px]
+           text-[var(--color-content_11)] ">, {{ patient?.city }}</span>
         </div>
         <div class="flex flex-row items-center gap-[var(--gap_8)]">
-          <span class=" 2xl:!text-[14px] xl:!text-[12.5px] lg:!text-[11px] md:!text-[9.5px] sm:!text-[8.5px] !text-[7.5px]
-          2xl:!leading-[19px] xl:!leading-[17px] lg:!leading-[15px] md:!leading-[13.5px] sm:!leading-[11.5px] !leading-[10px] font-[var(--font_semi)] text-[var(--color-content_11)] ">{{ calculateTime(patient?.updatedAt) }}</span>
-          <mat-icon class="2xl:!text-[14px] xl:!text-[12.5px] lg:!text-[11px] md:!text-[9.5px] sm:!text-[8.5px] !text-[7.5px] !text-[var(--color-content_11)] !cursor-pointer !w-[var(--w_14)] !h-[var(--h_14)]">edit</mat-icon>
+          <span class=" 2xl:!text-[14px] xl:!text-[12.5px] !text-[11px] 2xl:!leading-[19px] xl:!leading-[17px] !leading-[15px] 
+          font-[var(--font_semi)] text-[var(--color-content_11)] ">{{ calculateTime(patient?.updatedAt) }}</span>
+          <mat-icon class="2xl:!text-[14px] xl:!text-[12.5px] !text-[11px] !text-[var(--color-content_11)] !cursor-pointer !w-[var(--w_14)] !h-[var(--h_14)]">edit</mat-icon>
         </div>
       </div>
       <div class="flex-1 overflow-y-auto pl-[var(--pl_24)] pr-[var(--pr_21)] pt-[var(--pt_32)] hide-scrollbar">
@@ -318,81 +287,60 @@
            />
           </div>
           <div *ngSwitchCase="'create_certificate'">
-            <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
- text-[var(--color-content_5)]  mb-[var(--mb_10)]">{{ 'SELECT_MEDICAL_CERTIFICATE' | translate }}:</div>
+            <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+                     text-[var(--color-content_5)]  mb-[var(--mb_10)]">{{ 'SELECT_MEDICAL_CERTIFICATE' | translate }}:</div>
             <div class="flex flex-col gap-[var(--gap_16)]">
               
-              <button class="btn-shadow w-full flex flex-row items-center justify-between px-[var(--px_24)] pt-[var(--pt_27)] pb-[var(--pb_29)] cursor-pointer bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_39)] "
+              <button class="btn-shadow w-full flex flex-row items-center justify-between px-[var(--px_24)] pt-[var(--pt_27)] pb-[var(--pb_29)] cursor-pointer bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_39)]"
               (click)="openRightSidebar('medical_certificate_a')" >
-                <span class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
- text-[var(--color-content_7)] font-[var(--font_semi)]">{{ 'MEDICAL_CERTIFICATE_A' | translate }}</span>
-                <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                                 !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
+                <span class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+                  text-[var(--color-content_7)] font-[var(--font_semi)]">{{ 'MEDICAL_CERTIFICATE_A' | translate }}</span>
+                <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
               </button>
-              <button class="btn-shadow w-full flex flex-row items-center justify-between px-[var(--px_24)] pt-[var(--pt_27)] pb-[var(--pb_29)] cursor-pointer bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_39)] "
+              <button class="btn-shadow w-full flex flex-row items-center justify-between px-[var(--px_24)] pt-[var(--pt_27)] pb-[var(--pb_29)] cursor-pointer bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_39)]"
               (click)="openRightSidebar('medical_certificate_b')" >
-                <span class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
- text-[var(--color-content_7)] font-[var(--font_semi)]">{{ 'MEDICAL_CERTIFICATE_B' | translate }}</span>
-                <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                                 !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
+                <span class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+                  text-[var(--color-content_7)] font-[var(--font_semi)]">{{ 'MEDICAL_CERTIFICATE_B' | translate }}</span>
+                <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
               </button>
-              <button class="btn-shadow w-full flex flex-row items-center justify-between px-[var(--px_24)] pt-[var(--pt_27)] pb-[var(--pb_29)] cursor-pointer bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_39)] "
+              <button class="btn-shadow w-full flex flex-row items-center justify-between px-[var(--px_24)] pt-[var(--pt_27)] pb-[var(--pb_29)] cursor-pointer bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_39)]"
               (click)="openRightSidebar('medical_certificate_c')" >
-                <span class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
- text-[var(--color-content_7)] font-[var(--font_semi)]">{{ 'MEDICAL_CERTIFICATE_C' | translate }}</span>
-                <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                                 !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
+                <span class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+                  text-[var(--color-content_7)] font-[var(--font_semi)]">{{ 'MEDICAL_CERTIFICATE_C' | translate }}</span>
+                <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
               </button>
-              <button class="btn-shadow w-full flex flex-row items-center justify-between px-[var(--px_24)] pt-[var(--pt_27)] pb-[var(--pb_29)] cursor-pointer bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_39)] "
-              >
-                <span class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
- text-[var(--color-content_7)] font-[var(--font_semi)]">{{ 'TRAVEL_COMPENSATION_FORM' | translate }}</span>
-                <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                                 !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
+              <button class="btn-shadow w-full flex flex-row items-center justify-between px-[var(--px_24)] pt-[var(--pt_27)] pb-[var(--pb_29)] cursor-pointer bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_39)]">
+                <span class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+                  text-[var(--color-content_7)] font-[var(--font_semi)]">{{ 'TRAVEL_COMPENSATION_FORM' | translate }}</span>
+                <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
               </button>
-              <button class="btn-shadow w-full flex flex-row items-center justify-between px-[var(--px_24)] pt-[var(--pt_27)] pb-[var(--pb_29)] cursor-pointer bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_39)] "
-              >
-                <span class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
- text-[var(--color-content_7)] font-[var(--font_semi)]">{{ 'DRIVER_LICENSE_CERTIFICATE' | translate }}</span>
-                <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                                 !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
+              <button class="btn-shadow w-full flex flex-row items-center justify-between px-[var(--px_24)] pt-[var(--pt_27)] pb-[var(--pb_29)] cursor-pointer bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_39)]">
+                <span class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+                   text-[var(--color-content_7)] font-[var(--font_semi)]">{{ 'DRIVER_LICENSE_CERTIFICATE' | translate }}</span>
+                <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
               </button>
               <button class="btn-shadow w-full flex flex-row items-center justify-between px-[var(--px_24)] pt-[var(--pt_27)] pb-[var(--pb_29)] cursor-pointer bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_39)] "
               (click)="openRightSidebar('examination_treatment_certificate_kela')" >
-                <span class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
- text-[var(--color-content_7)] font-[var(--font_semi)]">{{ 'EXAMINATION_OR_TREATMENT_ORDER_KELA' | translate }}</span>
-                <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                                 !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
+                <span class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+                   text-[var(--color-content_7)] font-[var(--font_semi)]">{{ 'EXAMINATION_OR_TREATMENT_ORDER_KELA' | translate }}</span>
+                <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
               </button>
               <div class="my-[var(--my_16)]">
-                <div *ngIf="!showMore"  class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-                2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]
+                <div *ngIf="!showMore"  class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]
                  font-[var(--font_bold)] text-[var(--color-content_5)] cursor-pointer " (click)="showMore = !showMore">{{ 'SEE_MORE' | translate }}</div>
-                <div *ngIf="showMore"  class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-                2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
+                <div *ngIf="showMore"  class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]
                  font-[var(--font_bold)] text-[var(--color-content_5)] cursor-pointer " (click)="showMore = !showMore">{{ 'SHOW_LESS' | translate }}</div>
                 <button *ngIf="showMore" class="btn-shadow w-full flex flex-row items-center  cursor-pointer mt-[var(--mt_10)] justify-between px-[var(--px_24)] py-[var(--py_17)] bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_39)]"
                 (click)="openRightSidebar('statement_treatment_fees_kela')" >
-                  <span class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
- text-[var(--color-content_7)] font-[var(--font_semi)] text-left">{{ 'STATEMENT_ON_TREATMENT' | translate }}</span>
-                  <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                                   !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
+                  <span class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+                    text-[var(--color-content_7)] font-[var(--font_semi)] text-left">{{ 'STATEMENT_ON_TREATMENT' | translate }}</span>
+                  <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
                 </button>
                 <button *ngIf="showMore" class="btn-shadow w-full flex flex-row items-center  cursor-pointer mt-[var(--mt_16)] justify-between px-[var(--px_24)] pt-[var(--pt_27)] pb-[var(--pb_29)] bg-[var(--color-content_73)] rounded-[var(--rounded_6)] border-[1px] border-[var(--color-content_39)]"
                 (click)="openRightSidebar('medical_certificate_d')" >
-                  <span class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
- text-[var(--color-content_7)] font-[var(--font_semi)]">{{ 'MEDICAL_CERTIFICATE_D' | translate }}</span>
-                  <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                                   !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
+                  <span class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+                      text-[var(--color-content_7)] font-[var(--font_semi)]">{{ 'MEDICAL_CERTIFICATE_D' | translate }}</span>
+                  <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_23)]">arrow_forward_ios</mat-icon>
                 </button>
               </div>
             </div> 
@@ -508,12 +456,10 @@
   <div [class]="'fixed top-[65px] left-0 h-full px-[var(--px_16)] py-[var(--py_24)] z-50 transform transition-transform duration-300 ease-in-out xl:hidden bg-[var(--color-content_58)] shadow-lg border-r-[1px] border-[var(--color-content_39)] ' + 
     (isSidebarOpen ? 'translate-x-0' : '-translate-x-full') + 
     ' flex flex-shrink-0 flex-col gap-[var(--gap_24)] w-[var(--w_350)] '">
-    <div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-    2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px] 
+    <div class="2xl:!text-[20px] xl:!text-[18px] !text-[16px] 2xl:!leading-[27px] xl:!leading-[24.5px] !leading-[21.5px] 
     font-[var(--font_bold)] text-[var(--color-content_76)]">{{ patient?.fullName }} - {{ calculateAge(patient?.birthday) }}
       v {{ patient?.gender }}</div>
-    <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-    2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+    <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
      text-[var(--color-content_1)]">{{ 'SOTU' | translate }}: {{ patient?.patientId }}</div>
     <div class="mt-[var(--mt_8)] flex flex-col gap-[var(--gap_8)]">
       <app-diagnosis-info [label]="'PHONE_NUMBER' | translate" [value]="patient?.phoneNumber"></app-diagnosis-info>
@@ -525,7 +471,7 @@
         <app-diagnosis-info [label]="'DIAGNOSES_AND_PERMANENT' | translate"
           [value]="patient?.diagnoses"></app-diagnosis-info>
         <div class="cursor-pointer text-[var(--color-content_9)] " (click)="viewPatientProfile()">
-          <mat-icon>open_in_new</mat-icon>
+          <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px]">open_in_new</mat-icon>
         </div>
       </div>
       <app-diagnosis-info [label]="'HYPERSENSITIVITY' | translate"
@@ -542,108 +488,85 @@
     </div>
   </div>
 
-  <!-- Floating Buttons -->
-  <!-- <div class="xl:hidden fixed bottom-[var(--bottom_24)] right-[var(--right_24)] z-50 flex flex-col gap-[var(--gap_16)]">
-    <button
-      class="w-[var(--w_56)] h-[var(--h_56)] z-50 bg-[var(--color-content_74)] cursor-pointer text-[var(--color-content_73)] rounded-[var(--rounded_full)] p-[var(--p_16)] shadow-lg hover:bg-[var(--color-content_65)] transition-colors duration-200"
-      (click)="showMobileMedicalSidebar = true">
-      <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                       !w-[var(--w_24)] !h-[var(--h_24)]">medical_services</mat-icon>
-    </button>
-    <button (click)="toggleSidebar()"
-      class="w-[var(--w_56)] h-[var(--h_56)] z-50 bg-[var(--color-content_74)] cursor-pointer text-[var(--color-content_73)] rounded-[var(--rounded_full)] p-[var(--p_16)] shadow-lg hover:bg-[var(--color-content_65)] transition-colors duration-200">
-      <mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-                       !w-[var(--w_24)] !h-[var(--h_24)]">account_circle</mat-icon>
-    </button>
-  </div> -->
-
   <!-- Mobile Medical Services Sidebar -->
-  <!-- <div *ngIf="showMobileMedicalSidebar" class="fixed top-[65px] right-[var(--right_0)] h-full w-[var(--w_260)] lg:w-[var(--w_320)] bg-[var(--color-content_73)] shadow-lg border-l border-[var(--color-content_39)] z-150 xl:hidden transition-transform duration-300">
+  <div *ngIf="showMobileMedicalSidebar" class="fixed top-[65px] right-[var(--right_0)] h-full w-[var(--w_260)] lg:w-[var(--w_320)] bg-[var(--color-content_73)] shadow-lg border-l border-[var(--color-content_39)] z-150 xl:hidden transition-transform duration-300">
     <div class="flex flex-col h-full">
-      <div class="flex items-center p-[var(--p_16)] border-b border-[var(--color-content_39)]">
-        <mat-icon (click)="showMobileMedicalSidebar = false" class="!rotate-180 !cursor-pointer">arrow_forward</mat-icon>
-        <span class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] 
-[var(--ml_2)] font-[var(--font_semi)] text-[var]">{{ 'QUICK_ACTIONS' | translate }}</span>
+      <div class="flex items-center p-[var(--p_16)] border-b border-[var(--color-content_39)] text-[var(--color-content_76)]">
+        <mat-icon (click)="showMobileMedicalSidebar = false" class="!rotate-180 !cursor-pointer 2xl:!text-[16px]">arrow_forward</mat-icon>
+        <span class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21px] !leading-[19px]
+        ml-[var(--ml_2)] font-[var(--font_semi)] text-[var]">{{ 'QUICK_ACTIONS' | translate }}</span>
       </div>
-      <div class="flex-1 overflow-y-auto p-[var(--p_16)] flex flex-col gap-[var(--gap_16)] hide-scrollbar"> -->
+      <div class="flex-1 overflow-y-auto p-[var(--p_16)] flex flex-col gap-[var(--gap_16)] hide-scrollbar">
         <!-- Copy the button block from line 121 (the one hidden on xl) -->
-        <!-- <div class="flex flex-col w-full">
+        <div class="flex flex-col w-full">
           <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_12)] gap-[var(--gap_12)] tab-shadow bg-[var(--color-content_35)] transition p-[var(--p_11)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
           (click)="openRightSidebar('create_visit_text'); showMobileMedicalSidebar = false" >
-            <mat-icon class="!text-blue-600 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] !text-[20.5px] 
-            !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">edit_document</mat-icon>
-            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_VISIT_NOTE' | translate }}</div>
+            <mat-icon class="!text-blue-600 2xl:!text-[40px] xl:!text-[36px] !text-[32px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">edit_document</mat-icon>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
+            text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_VISIT_NOTE' | translate }}</div>
           </div>
           <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_12)] gap-[var(--gap_12)] tab-shadow bg-[var(--color-content_35)] transition p-[var(--p_11)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
           (click)="openRightSidebar('create_certificate'); showMobileMedicalSidebar = false" >
-            <mat-icon class="!text-blue-600 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] !text-[20.5px] 
-            !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">assignment_add</mat-icon>
-            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_STATEMENT' | translate }}</div>
+            <mat-icon class="!text-blue-600 2xl:!text-[40px] xl:!text-[36px] !text-[32px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">assignment_add</mat-icon>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
+            text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_STATEMENT' | translate }}</div>
           </div>
           <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_12)] gap-[var(--gap_12)] tab-shadow  bg-[var(--color-content_35)] transition p-[var(--p_11)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
           (click)="openRightSidebar('way_you_go'); showMobileMedicalSidebar = false" >
-            <mat-icon class="!text-blue-600 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] !text-[20.5px] 
-            !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">outbox</mat-icon>
-            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_REFERRAL' | translate }}</div>
+            <mat-icon class="!text-blue-600 2xl:!text-[40px] xl:!text-[36px] !text-[32px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">outbox</mat-icon>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
+            text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_REFERRAL' | translate }}</div>
           </div>
           <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_32)] gap-[var(--gap_12)] tab-shadow transition p-[var(--p_11)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
           (click)="openMedicationList(); showMobileMedicalSidebar = false"  [ngStyle]="openMedication ? {'background': 'var(--color-content_40)', 'border': '2px solid #C6C6C6'} : {'background': 'var(--color-content_35)'}">
-            <mat-icon class="!text-[var(--color-content_18)] 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] 
-            !text-[20.5px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">medication</mat-icon>
-            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'MEDICATION_LIST' | translate }}</div>
+            <mat-icon class="!text-[var(--color-content_18)] 2xl:!text-[40px] xl:!text-[36px] !text-[32px] !text-[20.5px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">medication</mat-icon>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
+            text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'MEDICATION_LIST' | translate }}</div>
           </div>
           <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_12)] gap-[var(--gap_12)] tab-shadow bg-[var(--color-content_35)] transition p-[var(--p_11)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
           (click)="openRightSidebar('create_prescription'); showMobileMedicalSidebar = false" >
-            <mat-icon class="!text-[var(--color-content_18)] 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] 
+            <mat-icon class="!text-[var(--color-content_18)] 2xl:!text-[40px] xl:!text-[36px] !text-[32px] 
             !text-[20.5px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">sticky_note_2</mat-icon>
-            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_PRESCRIPTION' | translate }}</div>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
+            text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'CREATE_PRESCRIPTION' | translate }}</div>
           </div>
           <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_32)] gap-[var(--gap_12)] tab-shadow bg-[var(--color-content_35)] transition p-[var(--p_11)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
           (click)="openRightSidebar('laboratory_referral'); showMobileMedicalSidebar = false" >
-            <mat-icon class="!text-[var(--color-content_19)] 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px]
+            <mat-icon class="!text-[var(--color-content_19)] 2xl:!text-[40px] xl:!text-[36px] !text-[32px]
              !text-[20.5px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">science</mat-icon>
-            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'LABORATORY_REFERRAL' | translate }}</div>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
+            text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'LABORATORY_REFERRAL' | translate }}</div>
           </div>
           <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_32)] gap-[var(--gap_12)] tab-shadow bg-[var(--color-content_35)] transition p-[var(--p_11)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
           (click)="openRightSidebar('imaging_referral'); showMobileMedicalSidebar = false" >
-            <mat-icon class="!text-[var(--color-content_20)] 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] 
+            <mat-icon class="!text-[var(--color-content_20)] 2xl:!text-[40px] xl:!text-[36px] !text-[32px] 
             !text-[20.5px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">monitor_heart</mat-icon>
-            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'IMAGING_REFERRAL' | translate }}</div>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
+            text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'IMAGING_REFERRAL' | translate }}</div>
           </div>
           <div class="flex flex-row items-center cursor-pointer mt-[var(--mt_32)] gap-[var(--gap_12)] tab-shadow bg-[var(--color-content_35)] transition p-[var(--p_11)] rounded-[var(--rounded_5)] border-[1px] border-[var(--color-content_41)]"
           (click)="showMobileMedicalSidebar = false" >
-            <mat-icon class="!text-[var(--color-content_21)] 2xl:!text-[40px] xl:!text-[36px] lg:!text-[32px] md:!text-[28px] sm:!text-[24px] 
+            <mat-icon class="!text-[var(--color-content_21)] 2xl:!text-[40px] xl:!text-[36px] !text-[32px] 
             !text-[20.5px] !w-[var(--w_40)] !h-[var(--h_40)] !rounded-[var(--rounded_8)]">medical_services</mat-icon>
-            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'PRESCRIPTIONS' | translate }}</div>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
+            text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'PRESCRIPTIONS' | translate }}</div>
           </div>
         </div>
-        <div class="btn-shadow w-full flex flex-row mt-[var(--mt_24)] items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)]" (click)="onOpenCloseEventModal()"
-      >
-          <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--color-content_73)] font-[var(--font_semi)] flex text-center items-center">{{ 'CLOSE_THIS_EVENT' | translate }}</div>
+        <div class="btn-shadow w-full flex flex-row mt-[var(--mt_24)] items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)]" (click)="onOpenCloseEventModal()">
+          <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
+          text-[var(--color-content_73)] font-[var(--font_semi)] flex text-center items-center">{{ 'CLOSE_THIS_EVENT' | translate }}</div>
         </div>
       </div>
     </div>
-  </div> -->
+  </div>
 
-  <!-- Overlay and Sidebar for First Card -->
+  <!-- Overlay and leftSidebar for First Card  -->
   <div *ngIf="openPatientInfo" class="fixed inset-0 z-40">
     <div class="fixed top-[95px] left-0 z-50 flex flex-row">
       <div class="!rounded-[var(--rounded_0)] !bg-[var(--color-content_73)] p-[var(--p_24)] !w-[var(--w_350)]">
-        <div class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-        2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px] 
+        <div class="2xl:!text-[20px] xl:!text-[18px] !text-[16px] 2xl:!leading-[27px] xl:!leading-[24.5px] !leading-[21.5px] 
         font-[var(--font_bold)] text-[var(--color-content_76)]">{{ patient?.fullName }} - {{ calculateAge(patient?.birthday) }} v {{ patient?.gender }}</div>
-        <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
-        2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px] 
+        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
          text-[var(--color-content_1)] mt-[var(--mt_8)]">{{ 'SOTU' | translate }}: {{ patient?.patientId }}</div>
         <div class="mt-[var(--mt_16)] flex flex-col gap-[var(--gap_12)]">
           <app-diagnosis-info [label]="'PHONE_NUMBER' | translate" [value]="patient?.phoneNumber"></app-diagnosis-info>
@@ -653,23 +576,19 @@
       </div>
       <div class="p-[var(--p_24)] !w-[var(--w_367)] !rounded-[var(--rounded_0)] !bg-[var(--color-content_73)]">
         <div class="bg-[var(--color-content_35)] rounded-[var(--rounded_6)] pt-[var(--pt_18)] px-[var(--px_24)] pb-[var(--pb_25)]">
-          <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-          2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px] text-[var(--font_bold)] text-[var(--color-content_76)]">{{ 'PRE_MESSAGE' | translate }}</div>
-          <div class="2xl:!text-[17px] xl:!text-[15.5px] lg:!text-[13.5px] md:!text-[12px] sm:!text-[10px] !text-[8.5px]
-          2xl:!leading-[22px] xl:!leading-[19.5px] lg:!leading-[17.5px] md:!leading-[15.5px] sm:!leading-[13px] !leading-[11.5px] 
+          <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] text-[var(--font_bold)] text-[var(--color-content_76)]">{{ 'PRE_MESSAGE' | translate }}</div>
+          <div class="2xl:!text-[17px] xl:!text-[15.5px] !text-[13.5px] 2xl:!leading-[22px] xl:!leading-[19.5px] !leading-[17.5px] 
           mt-[var(--mt_8)] text-[var(--color-content_1)]">{{ 'PRE_MESSAGE_DESCRIPTION' | translate }}</div>
         </div>
         <div class="flex flex-row items-center gap-[var(--gap_16)] mt-[var(--mt_25)]">
           <div class="flex flex-row items-center justify-center btn-shadow gap-[var(--gap_8)] cursor-pointer bg-[var(--color-content_47)] transition rounded-[var(--rounded_6)] py-[var(--py_12)] px-[var(--px_25)]">
-            <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]  !text-[var(--color-content_73)] !w-[var(--w_16)] !h-[var(--h_16)]">forum</mat-icon>
-            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
-            2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]
+            <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] !text-[var(--color-content_73)] !w-[var(--w_16)] !h-[var(--h_16)]">forum</mat-icon>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]
              text-[var(--color-content_73)] text-center">{{ 'MESSAGE' | translate }}</div>
           </div>
           <div class="flex flex-row items-center justify-center btn-shadow gap-[var(--gap_8)] cursor-pointer bg-[var(--color-content_12)] transition rounded-[var(--rounded_6)] py-[var(--py_12)] px-[var(--px_25)]">
-            <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]  !text-[var(--color-content_73)] !w-[var(--w_16)] !h-[var(--h_16)]">videocam</mat-icon>
-            <div class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
-            2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]
+            <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] !text-[var(--color-content_73)] !w-[var(--w_16)] !h-[var(--h_16)]">videocam</mat-icon>
+            <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]
              text-[var(--color-content_73)] text-center">{{ 'VIDEO_CALL' | translate }}</div>
           </div>
         </div>
@@ -679,7 +598,7 @@
       </button>
     </div>
   </div>
-  <!-- Overlay and Sidebar for Second Card -->
+  <!-- Overlay and leftSidebar for Second Card -->
   <div *ngIf="openPatientDiag" class="fixed inset-0 z-40">
     <div class="fixed top-[410px] left-0 z-50 flex flex-row">
       <mat-card class="!rounded-[var(--rounded_0)] !bg-[var(--color-content_73)] p-[var(--p_24)] !w-[var(--w_350)]">
@@ -749,9 +668,24 @@
     <!-- Modal content -->
     <div class="relative w-[var(--w_684)] h-[var(--h_419)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-[var(--p_48)] flex items-center justify-center">
       <!-- Close button at top-right corner of modal content -->
-      <div class="2xl:!text-[32px] xl:!text-[28.5px] lg:!text-[25.5px] md:!text-[22.5px] sm:!text-[19px] !text-[16.5px] 
-                  2xl:!leading-[43px] xl:!leading-[38.5px] lg:!leading-[34.5px] md:!leading-[30px] sm:!leading-[25.5px] !leading-[22.5px] 
+      <div class="2xl:!text-[32px] xl:!text-[28.5px] !text-[25.5px] 2xl:!leading-[43px] xl:!leading-[38.5px] !leading-[34.5px]
                   font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'VISIT_SUCCESSFULLY_CLOSED' | translate }}</div>
     </div>
+  </div>
+
+  <!-- Floating Button for Patient Info (show <1280px) -->
+  <div class="fixed bottom-[24px] right-[24px] z-50 flex flex-col gap-[16px] xl:hidden">
+    <button (click)="toggleSidebar()"
+      class="lg:w-[56px] lg:h-[56px] w-[42px] h-[42px] z-50 bg-[var(--color-content_74)] cursor-pointer text-[var(--color-content_73)] rounded-full lg:p-[16px] pt-[10px] shadow-lg hover:bg-[var(--color-content_65)] transition-colors duration-200">
+      <mat-icon class="lg:!text-[24px] !text-[20px] !mr-[0px]">account_circle</mat-icon>
+    </button>
+  </div>
+  <!-- Floating Button for Quick Actions (show <1024px) -->
+  <div class="fixed bottom-[96px] right-[24px] z-50 flex flex-col gap-[16px] lg:hidden">
+    <button
+      class="lg:w-[56px] lg:h-[56px] w-[42px] h-[42px] z-50 bg-[var(--color-content_74)] cursor-pointer text-[var(--color-content_73)] rounded-full lg:p-[16px] pt-[10px] shadow-lg hover:bg-[var(--color-content_65)] transition-colors duration-200"
+      (click)="showMobileMedicalSidebar = true">
+      <mat-icon class="lg:!text-[24px] !text-[20px] !mr-[0px]">medical_services</mat-icon>
+    </button>
   </div>
 </div>
