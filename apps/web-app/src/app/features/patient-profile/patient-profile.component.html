@@ -65,7 +65,7 @@
       </div>
       <div class="flex md:flex-row flex-col !rounded-b-[var(--rounded_12)]">
         <!-- Left vertical menu / Horizontal menu for responsive -->
-        <div class="w-full md:w-[var(--w_288)] bg-[var(--color-content_58)] py-[var(--py_16)] sm:py-[var(--py_24)] flex flex-row md:flex-col rounded-b-[var(--rounded_12)] overflow-x-auto flex-nowrap gap-[var(--gap_8)] md:gap-[var(--gap_0)] patient-profile-horizontal-menu">
+        <div class="w-full md:w-[var(--w_288)] bg-[var(--color-content_58)] py-[var(--py_16)] sm:py-[var(--py_24)] flex flex-row md:flex-col rounded-b-[var(--rounded_12)] overflow-x-auto flex-nowrap gap-[var(--gap_8)] md:gap-[var(--gap_0)] patient-profile-horizontal-menu ">
           <ng-container *ngFor="let item of menuItems; let i = index">
             <div
               class="flex flex-row items-center gap-[var(--gap_15)] mx-[var(--mx_4)] md:mx-[var(--mx_0)] md:py-[var(--py_8)] h-[var(--h_37)] rounded-[var(--rounded_12)] shadow-sm bg-[var(--color-content_73)] text-[16px] font-[var(--font_medium)] transition-colors focus:outline-none cursor-pointer select-none border border-[var(--color-content_16)] md:border-0 md:bg-transparent md:shadow-none md:rounded-l-[var(--rounded_12)] patient-profile-horizontal-menu-item"
@@ -81,33 +81,33 @@
           </ng-container>
         </div>
         <!-- Right content area -->
-        <div class="flex-1 p-[var(--p_24)] overflow-y-auto bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)] hide-scrollbar">
+        <div class="flex-1 p-[var(--p_24)] overflow-y-auto bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)]" [ngStyle]="{ height: patientProfileHeight }">
           <ng-container [ngSwitch]="selectedMenuIndex">
-            <div *ngSwitchCase="0">
+            <div *ngSwitchCase="0"  class="scrollableHeight">
               <app-patient-basic-info [patient]="patient"></app-patient-basic-info>
             </div>
-            <div *ngSwitchCase="1">
+            <div *ngSwitchCase="1"  class="scrollableHeight">
                 <app-contacts-organizations [patient]="patient" />
             </div>
-            <div *ngSwitchCase="2">
+            <div *ngSwitchCase="2" class="scrollableHeight">
                 <app-disclusures-consents [patient]="patient" />
             </div>
-            <div *ngSwitchCase="3">
+            <div *ngSwitchCase="3" class="scrollableHeight">
               <app-expressions-of-will [patient]="patient" />
             </div>
-            <div *ngSwitchCase="4">
+            <div *ngSwitchCase="4" class="scrollableHeight">
               <app-responsible-nurses-doctors [patient]="patient" />
             </div>
-            <div *ngSwitchCase="5">
+            <div *ngSwitchCase="5" class="scrollableHeight">
               <app-client-groups [patient]="patient" />
             </div>
-            <div *ngSwitchCase="6">
+            <div *ngSwitchCase="6" class="scrollableHeight">
               <app-prohibitions [patient]="patient" />
             </div>
-            <div *ngSwitchCase="7">
+            <div *ngSwitchCase="7" class="scrollableHeight">
               <app-prescription-related-restrictions [patient]="patient" />
             </div>
-            <div *ngSwitchCase="8">
+            <div *ngSwitchCase="8" class="scrollableHeight">
               <app-other-info [patient]="patient" />
             </div>
           </ng-container>

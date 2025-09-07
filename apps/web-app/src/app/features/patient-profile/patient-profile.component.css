@@ -21,6 +21,22 @@
     color: #414651;
 }
 
+.active-drag {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+.draggable-content-area {
+  cursor: grab;
+}
+.draggable-content-area:active {
+  cursor: grabbing !important;
+  user-select: none;
+}
+.draggable-content-area:hover {
+  cursor: pointer;
+}
+
 @media (max-width: 1279px) {
   .xl\:flex-row {
     flex-direction: column !important;
@@ -63,7 +79,29 @@
     min-width: 120px;
     width: auto;
   }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;     /* Firefox */
+  }
+
+  .scrollableHeight {
+    height: calc(100vh - 370px);
+  }
 }
+
+@media (max-width: 768px) {
+  .scrollableHeight {
+    height: calc(100vh - 420px);
+  }
+}
+
+
 
 .max-w-screen-xl {
   max-width: 1280px;
@@ -188,5 +226,18 @@
   .patient-info-title .patient-info-text {
     margin-left: 0 !important;
     margin-top: 0 !important;
+  }
+}
+
+@media (max-width: 770px) {
+  .draggable-horizontal-menu {
+    cursor: grab;
+  }
+  .draggable-horizontal-menu.active-drag {
+    cursor: grabbing !important;
+    user-select: none;
+  }
+  .patient-profile-horizontal-menu-item {
+    cursor: pointer;
   }
 }

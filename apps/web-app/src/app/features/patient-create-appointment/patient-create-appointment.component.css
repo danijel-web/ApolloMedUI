@@ -22,3 +22,9 @@
 ::ng-deep .success-snackbar .mat-simple-snackbar-action {
   color: white;
 }
+
+.main-scrollable-content {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}

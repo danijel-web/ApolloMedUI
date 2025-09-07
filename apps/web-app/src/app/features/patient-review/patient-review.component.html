@@ -14,8 +14,12 @@
   <div *ngIf="!isLoading && !error && patient" class="flex w-full gap-[var(--gap_8)] relative min-w-0">
     
     <!-- leftSidebar start -->
-    <div *ngIf="currentOpenSidebar === null; else showSidebarButtons" class="hidden xl:flex flex-col !flex-shrink-0 gap-[var(--gap_24)] w-[var(--w_350)] overflow-y-auto hide-scrollbar pb-[var(--pb_40)]" 
-    [ngStyle]="{ height: 'calc(100vh - 96px)' }">
+    <div *ngIf="currentOpenSidebar === null; else showSidebarButtons" class="hidden xl:flex flex-col !flex-shrink-0 gap-[var(--gap_24)] w-[var(--w_350)] overflow-y-auto hide-scrollbar pb-[var(--pb_40)] left-sidebar-drag-scroll cursor-grab" 
+    [ngStyle]="{ height: 'calc(100vh - 96px)' }"
+    (mousedown)="onLeftSidebarMouseDown($event)"
+    (mousemove)="onLeftSidebarMouseMove($event)"
+    (mouseup)="onLeftSidebarMouseUp($event)"
+    (mouseleave)="onLeftSidebarMouseUp($event)">
       <mat-card class="!rounded-[var(--rounded_12)] !bg-[var(--color-content_40)] !border-[var(--color-content_4)] !border-[1px] !rounded-[var(--rounded_12)] !shadow-none p-[var(--p_24)]">
         <div class="2xl:!text-[20px] xl:!text-[18px] !text-[16px] 2xl:!leading-[27px] xl:!leading-[24.5px] leading-[21.5px]
         font-[var(--font_bold)] text-[var(--color-content_76)]">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} y {{ patient.gender }}</div>
@@ -93,11 +97,19 @@
       [ngClass]=" currentOpenSidebar != null ? 'pl-[50px] pr-[30px]': 'px-[24px]'"
       [ngStyle]="{ width: dontShowMedicationListWidth }">
         <app-department-h-bar
-          class="w-full relative sticky top-[var(--top_0)] z-10 bg-[var(--color-content_73)] rounded-[var(--rounded_12)]"
+          class="w-full relative sticky top-[var(--top_0)] z-10 bg-[var(--color-content_73)] rounded-[var(--rounded_12)] department-h-bar-drag-scroll cursor-pointer"
+          (mousedown)="onDepartmentHBarMouseDown($event)"
+          (mousemove)="onDepartmentHBarMouseMove($event)"
+          (mouseup)="onDepartmentHBarMouseUp($event)"
+          (mouseleave)="onDepartmentHBarMouseUp($event)"
           (specialtyClick)="onDepartmentCodeSelected($event)"
           [selectedCode]="selectedDepartmentCode">
         </app-department-h-bar>
-        <div class="mt-[var(--mt_40)] overflow-y-auto pb-[var(--pb_40)] hide-scrollbar" [ngStyle]="{ height: 'calc(100vh - 328px)' }">
+        <div class="mt-[var(--mt_40)] overflow-y-auto pb-[var(--pb_40)] hide-scrollbar dontshowmedicationlist-main-drag-scroll cursor-pointer" [ngStyle]="{ height: dontShowMedicationListMainHeight }"
+          (mousedown)="onDontShowMedicationListMainMouseDown($event)"
+          (mousemove)="onDontShowMedicationListMainMouseMove($event)"
+          (mouseup)="onDontShowMedicationListMainMouseUp($event)"
+          (mouseleave)="onDontShowMedicationListMainMouseUp($event)">
           <p class="2xl:!text-[15px] !text-[13.5px] 2xl:!leading-[20px] !leading-[18px] text-[var(--color-content_5)]">
             {{ 'PATIENT_DISPLAY' | translate }} &gt;
             <a class="cursor-pointer hover:text-[var(--color-content_74)] hover:underline" (click)="navigateToPatient()">{{ patient.fullName }}</a>
@@ -184,7 +196,11 @@
     <!-- main content end -->
     
     <!-- quick action start-->
-    <div class="overflow-y-auto w-[var(--w_280)] pb-[var(--pb_40)] hide-scrollbar flex-shrink-0 hidden lg:block" [ngStyle]="{ height: eventId ? 'calc(100vh - 96px)' : '192px' }">
+    <div class="overflow-y-auto w-[var(--w_280)] pb-[var(--pb_40)] hide-scrollbar flex-shrink-0 hidden lg:block quick-actions-drag-scroll cursor-grab" [ngStyle]="{ height: eventId ? 'calc(100vh - 96px)' : '192px' }"
+      (mousedown)="onQuickActionsMouseDown($event)"
+      (mousemove)="onQuickActionsMouseMove($event)"
+      (mouseup)="onQuickActionsMouseUp($event)"
+      (mouseleave)="onQuickActionsMouseUp($event)">
       <mat-card class="!rounded-[var(--rounded_12)] !shadow-none !block !flex !flex-shrink-0 !w-[var(--w_280)] items-center !bg-[var(--color-content_73)] !border-[var(--color-content_39)] !border-[1px]">
         <div class="w-full px-[var(--px_24)] h-full flex flex-col gap-[var(--gap_24)] items-center" [ngClass]="{'justify-center py-[var(--py_32)]': !eventId, 'justify-start py-[var(--py_24)]': eventId}">
           <ng-container *ngIf="!eventId">
@@ -276,7 +292,11 @@
           <mat-icon class="2xl:!text-[14px] xl:!text-[12.5px] !text-[11px] !text-[var(--color-content_11)] !cursor-pointer !w-[var(--w_14)] !h-[var(--h_14)]">edit</mat-icon>
         </div>
       </div>
-      <div class="flex-1 overflow-y-auto pl-[var(--pl_24)] pr-[var(--pr_21)] pt-[var(--pt_32)] hide-scrollbar">
+      <div class="flex-1 overflow-y-auto pl-[var(--pl_24)] pr-[var(--pr_21)] pt-[var(--pt_32)] hide-scrollbar cursor-grab"
+           (mousedown)="onSidebarContentMouseDown($event)"
+           (mousemove)="onSidebarContentMouseMove($event)"
+           (mouseup)="onSidebarContentMouseUp($event)"
+           (mouseleave)="onSidebarContentMouseUp($event)">
         <ng-container [ngSwitch]="currentOpenSidebar">
           <div *ngSwitchCase="'create_visit_text'">
            <app-create-visit-note 

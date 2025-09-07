@@ -43,6 +43,47 @@ export class DepartmentHBarComponent {
 
     @Output() specialtyClick = new EventEmitter<string>();
 
+    // --- Drag-to-scroll for specialties scroll container ---
+    private isDragging = false;
+    private dragStartX = 0;
+    private scrollStart = 0;
+
+    onScrollContainerMouseDown(event: MouseEvent) {
+        if (event.button !== 0) return;
+        this.isDragging = true;
+        this.dragStartX = event.clientX;
+        const el = this.getScrollContainerElement();
+        if (el) {
+            this.scrollStart = el.scrollLeft;
+            document.body.style.userSelect = 'none';
+            el.classList.add('dragging');
+        }
+    }
+
+    onScrollContainerMouseMove(event: MouseEvent) {
+        if (!this.isDragging) return;
+        const el = this.getScrollContainerElement();
+        if (el) {
+            const deltaX = event.clientX - this.dragStartX;
+            el.scrollLeft = this.scrollStart - deltaX;
+        }
+    }
+
+    onScrollContainerMouseUp(event: MouseEvent) {
+        if (this.isDragging) {
+            this.isDragging = false;
+            document.body.style.userSelect = '';
+            const el = this.getScrollContainerElement();
+            if (el) {
+                el.classList.remove('dragging');
+            }
+        }
+    }
+
+    private getScrollContainerElement(): HTMLElement | null {
+        return document.querySelector('.department-h-bar-scrollable') as HTMLElement;
+    }
+
     scrollBy(offset: number, duration = 100) {
         const container = this.scrollContainer.nativeElement;
         const start = container.scrollLeft;

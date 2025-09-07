@@ -1,19 +1,20 @@
 <!-- Top Menu Component -->
 
-<div class="w-full">
+<div class="w-full h-full">
 
   <app-top-menu></app-top-menu>
-  <div class="gap-[var(--gap_32)] mt-[var(--mt_32)] px-[var(--px_180)]" [ngClass]="screenWidth < 900 ? 'flex flex-col' : 'grid [grid-template-columns:2fr_1fr]'">
+  <div class="gap-[var(--gap_32)] pt-[var(--pt_32)] px-[var(--px_180)]" 
+  [ngClass]="screenWidth < 1000 ? 'flex flex-col' : 'grid [grid-template-columns:2fr_1fr]'">
     <!-- Left Content: Work List -->
-    <div class="work-list-section !rounded-[var(--rounded_12)]">
+    <div class="work-list-section !rounded-[var(--rounded_12)]" [ngStyle]="{ height: workListHeight }">
       <app-work-list></app-work-list>
     </div>
     <!-- Right Content: Actions and Recent Patients -->
-    <div class="flex flex-col gap-[var(--gap_32)]">
+    <div class="flex flex-col gap-[var(--gap_32)] mb-[var(--mb_32)]" [ngStyle]="{ height: workListHeight }">
       <!-- Actions Section -->
       <app-actions></app-actions>
       <!-- Recent Patients Section (Placed below Actions) -->
-      <app-recent-patients></app-recent-patients>
+      <app-recent-patients [ngStyle]="{ height: recentPatientsHeight }"></app-recent-patients>
     </div>
     <!-- <app-notes></app-notes> -->
   </div>

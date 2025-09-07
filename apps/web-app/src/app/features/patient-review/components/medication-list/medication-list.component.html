@@ -17,7 +17,7 @@
   <p class="2xl:!text-[24px] xl:!text-[21.5px] !text-[19px] 2xl:!leading-[32px] xl:!leading-[28.5px] !leading-[25.5px]
             text-[var(--color-content_22)] font-[var(--font_semi)] mt-[var(--mt_24)]">{{ 'MEDICATION_LIST' | translate }}</p>
   <div class="mt-[var(--mt_24)] bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] p-[var(--p_24)]">
-    <div class="grid items-center justify-start gap-[var(--gap_12)] mb-[var(--mb_22)]" [ngClass]="screenWidth > 910 ? 'grid-cols-4' : screenWidth < 910 && screenWidth >= 500 ? 'grid-cols-2' : 'grid-cols-1'">
+    <div class="justify-start gap-[var(--gap_12)] mb-[var(--mb_22)]" [ngClass]="screenWidth > 910 ? 'flex' : screenWidth < 910 && screenWidth >= 500 ? 'grid grid-cols-2' : 'flex'">
       <button class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px] 
                 btn-shadow  bg-[var(--color-content_75)] text-[var(--color-content_9)] px-[var(--px_16)] py-[var(--py_11)] rounded-[var(--rounded_6)] font-[var(--font_semi)] cursor-pointer" (click)="showAddDrugModal = true">{{ 'NEW_MEDICINE' | translate }}</button>
       <button class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px] 
@@ -157,7 +157,7 @@
             <div *ngIf="lastModifiedDateError" class="text-red-500 text-xs">{{ lastModifiedDateErrorMessage | translate }}</div>
           </div>
         </div>
-        <div class="grid items-start justify-between gap-[var(--gap_24)]" [ngClass]="gridColsClass">
+        <div class="grid items-end justify-between gap-[var(--gap_24)]" [ngClass]="gridColsClass">
           <div class="flex flex-col items-start gap-[var(--gap_6)] flex-1 min-w-[var(--w_0)]">
             <div class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px] block font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'BY_DIAGNOSIS' | translate }}</div>
             <div class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px] block text-[var(--color-content_7)]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</div>

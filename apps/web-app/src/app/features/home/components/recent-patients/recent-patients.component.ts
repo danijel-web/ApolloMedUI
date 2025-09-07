@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit, HostListener } from '@angular/core';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { AppInputComponent } from 'apps/web-app/src/app/shared/components/app-input/app-input.component';
@@ -10,7 +10,9 @@ import { AppInputComponent } from 'apps/web-app/src/app/shared/components/app-in
   styleUrl: './recent-patients.component.css'
 
 })
-export class RecentPatientsComponent {
+export class RecentPatientsComponent implements OnInit {
+
+  screenWidth: number;
 
   patientData = [
     {name: '1 – 240545-23Y', test: 'Blood pressure measurement'},
@@ -30,6 +32,15 @@ export class RecentPatientsComponent {
     {name:  '15 – 010141-321N', test: 'Blood pressure measurement'},
   ];
 
+  @HostListener('window:resize', ['$event'])
+onResize(event: any) {
+  this.screenWidth = event.target.innerWidth;
+}
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
+
   searchPatient = '';
 
   get filteredPatientData() {
@@ -39,5 +50,17 @@ export class RecentPatientsComponent {
       p.name.toLowerCase().includes(search) ||
       p.test.toLowerCase().includes(search)
     );
+  }
+
+  get recentPatientsHeight(): string {
+    if( this.screenWidth > 1536) {
+      return 'calc(100vh - 755px)';
+    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
+      return 'calc(100vh - 695px)';
+    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
+      return 'calc(100vh - 655px)';
+    } else {
+      return 'calc(100vh - 635px)';
+    }
   }
 }

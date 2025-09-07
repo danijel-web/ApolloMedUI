@@ -6,7 +6,11 @@
 
 <div class="relative bg-[var(--color-content_73)] rounded-[var(--rounded_12)] bg-[var(--color-content_73)] border-[var(--color-content_39)] border items-center">
   <!-- Scrollable container -->
-  <div #scrollContainer class="flex overflow-x-auto gap-[var(--gap_8)] px-[var(--px_8)] pt-[var(--pt_40)] pb-[var(--pb_18)] scrollbar-hide ">
+  <div #scrollContainer class="flex overflow-x-auto gap-[var(--gap_8)] px-[var(--px_8)] pt-[var(--pt_40)] pb-[var(--pb_18)] scrollbar-hide department-h-bar-scrollable cursor-pointer"
+    (mousedown)="onScrollContainerMouseDown($event)"
+    (mousemove)="onScrollContainerMouseMove($event)"
+    (mouseup)="onScrollContainerMouseUp($event)"
+    (mouseleave)="onScrollContainerMouseUp($event)">
     <ng-container *ngFor="let s of specialties">
       <div class="flex flex-col items-center w-[96px] min-w-[128px]">
         <div class="w-[var(--w_64)] h-[var(--h_64)] flex items-center justify-center rounded-[var(--rounded_12)] bg-gradient-to-b from-[var(--color-content_73)] to-[var(--color-content_35)] cursor-pointer"

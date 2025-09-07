@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
@@ -42,6 +42,8 @@ export class WorkListComponent implements OnInit {
   };
   
   selectDay = 'today';
+
+  screenWidth: number;
   
   navigate(btn) {
     if (!btn) return;
@@ -65,7 +67,13 @@ export class WorkListComponent implements OnInit {
     private homeService: HomeService
   ) {}
 
+  @HostListener('window:resize', ['$event'])
+onResize(event: any) {
+  this.screenWidth = event.target.innerWidth;
+}
+
   ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
     this.loadWorkList();
     this.homeService.getCurrentUser().subscribe(user => {
       this.selectedUserId = user.userId;
@@ -201,4 +209,23 @@ export class WorkListComponent implements OnInit {
 
   // ngFor trackBy
   trackByAppointment = (_: number, item: WorkListItem) => item.appointmentId;
+
+  get workListItemsHeight(): string {
+    if (this.screenWidth > 1536) {
+      return 'calc(100vh - 680px)';
+    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
+      return 'calc(100vh - 620px)';
+    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
+      return 'calc(100vh - 585px)';
+    } else if (this.screenWidth > 1000 && this.screenWidth < 1024) {
+      return 'calc(100vh - 565px)';
+    } else if (this.screenWidth > 768 && this.screenWidth < 1000) {
+      return 'calc(100vh - 640px)';
+    } else if (this.screenWidth > 640 && this.screenWidth < 768) {
+      return 'calc(100vh - 545px)';
+    } else { 
+      return 'calc(100vh - 605px)'; 
+    }
+  }
+
 }

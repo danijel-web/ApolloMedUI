@@ -287,7 +287,7 @@ block text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'PROCEDURES' | transla
       <div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] md:!text-[12.5px] sm:!text-[11px] !text-[9.5px]
       2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] md:!leading-[16.5px] sm:!leading-[14.5px] !leading-[12.5px]
        text-[var(--color-content_5)]">{{ 'MEDICATION_LIST' | translate }}</div>
-      <div class="block">
+      <div class="xl:block hidden">
         <table class="min-w-full divide-y divide-[var(--color-content_72)]">
           <tbody>
             <tr *ngFor="let medication of data.medicationList">
@@ -310,7 +310,7 @@ p-[var(--p_8)] border-[1px] border-[var(--color-content_39)] text-[var(--color-c
           </tbody>
         </table>
       </div>
-      <!-- <div [ngClass]="screenWidth > 1300 ? 'hidden' : 'block'">
+      <div class="xl:hidden block">
         <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)] mb-[var(--mb_10)]" *ngFor="let medication of data.medicationList">
           <div class="flex flex-col gap-[var(--gap_4)]">
             <div><span class="font-[var(--font_semi)]">{{ 'MEDICATION' | translate }}:</span> Emconcor</div>
@@ -320,7 +320,7 @@ p-[var(--p_8)] border-[1px] border-[var(--color-content_39)] text-[var(--color-c
             <div><span class="font-[var(--font_semi)]">{{ 'STATUS' | translate }}:</span> permanent</div>
           </div>
         </div>
-      </div> -->
+      </div>
     </div>
 
     <div class="flex flex-row gap-[var(--gap_8)]">
@@ -333,27 +333,32 @@ p-[var(--p_8)] border-[1px] border-[var(--color-content_39)] text-[var(--color-c
       </div>
     </div>
 
-    <div class="flex flex-row gap-[var(--gap_24)] items-center border-t-[1px] border-b-[1px] border-[var(--color-content_41)] py-[var(--py_24)]">
-     <div>{{ 'EXPORT' | translate }}: </div>
-     <div class="flex flex-col gap-[var(--gap_12)] flex-row items-center">
-       <div class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]" 
-       
-       (click)="toggleTakeSource()">
-         <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="!takeSourceChecked">upgrade</mat-icon>
-         <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="takeSourceChecked">check</mat-icon>
-         <div class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
-2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] text-[var(--color-content_73)]">{{ 'EXPORT_REFERRAL' | translate }}</div>
-       </div>
-       <div class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]" 
-       
-       (click)="toggleTakeCertificate()">
-         <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="!takeCertificateChecked">upgrade</mat-icon>
-         <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px] !text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]" *ngIf="takeCertificateChecked">check</mat-icon>
-         <div class="2xl:!text-[13px] xl:!text-[11.5px] lg:!text-[10.5px] md:!text-[9px] sm:!text-[7.5px] !text-[6.5px]
-2xl:!leading-[17px] xl:!leading-[15.5px] lg:!leading-[13.5px] md:!leading-[12px] sm:!leading-[10px] !leading-[9px] text-[var(--color-content_73)]">{{ 'EXPORT_CERTIFICATE' | translate }}</div>
-       </div>
-     </div>
-   </div>
+    <div
+      class="flex flex-row gap-[var(--gap_24)] items-center border-t-[1px] border-b-[1px] border-[var(--color-content_41)] py-[var(--py_24)]">
+      <div class=" 2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)]">{{ 'EXPORT' | translate }}: </div>
+      <div class="flex gap-[var(--gap_12)] xl:flex-row flex-col items-center">
+        <div
+          class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]"
+          (click)="toggleTakeSource()">
+          <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !text-[var(--color-content_73)]  !w-[var(--w_12)] !h-[var(--h_12)]"
+            *ngIf="!takeSourceChecked">upgrade</mat-icon>
+          <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px]!text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]"
+            *ngIf="takeSourceChecked">check</mat-icon>
+          <div class="2xl:!text-[13px] xl:!text-[11.5px] !text-[10.5px] 2xl:!leading-[17px] xl:!leading-[15.5px] !leading-[13.5px] text-[var(--color-content_73)]">{{ 'EXPORT_REFERRAL' | translate }}
+          </div>
+        </div>
+        <div
+          class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]"
+          (click)="toggleTakeCertificate()">
+          <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !text-[var(--color-content_73)]  !w-[var(--w_12)] !h-[var(--h_12)]"
+            *ngIf="!takeCertificateChecked">upgrade</mat-icon>
+          <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]"
+            *ngIf="takeCertificateChecked">check</mat-icon>
+          <div class="2xl:!text-[13px] xl:!text-[11.5px] !text-[10.5px] 2xl:!leading-[17px] xl:!leading-[15.5px] !leading-[13.5px] text-[var(--color-content_73)]">{{ 'EXPORT_CERTIFICATE' | translate }}
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="flex flex-row gap-[var(--gap_8)] items-center mb-[var(--mb_16)] justify-end">
       <div (click)="onSaveClick()">
