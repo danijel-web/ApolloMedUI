@@ -1,5 +1,5 @@
-<form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="mx-[var(--mx_40)]">
-  <div class="max-w-[var(--w_672)] mx-[var(--mx_auto)] px-[var(--px_32)] py-[var(--py_24)] bg-[var(--color-content_73)] [var(--rounded_16)] shadow-md my-[var(--my_24)] flex flex-col gap-[var(--gap_24)]">
+<form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="md:mx-10 mx-5">
+  <div class="max-w-2xl mx-auto px-8 py-6 bg-white rounded-xl shadow-md my-6 flex flex-col gap-y-6">
     <!-- Header -->
     <div
       class=" 2xl:!text-[14px] !text-[12.5px]
@@ -54,10 +54,8 @@
       </div>
     </div>
 
-    <div class="w-full flex flex-col gap-[var(--gap_10)]" *ngIf="!patientId">
-      <label class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] text-[12.5px]
-                    2xl:!leading-[24px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] 
-                    block text-[var(--color-content_5)]">Select appointment</label>
+    <div class="w-full flex flex-col gap-[10px]" *ngIf="!patientId">
+      <label class="block text-[18px] text-[#464646] leading-[24px]">Select appointment</label>
       <app-select [options]="previousAppointments" [placeholder]="'Select appointment'"
         [value]="selectedAppointment" (valueChange)="onAppointmentSelect($event)">
       </app-select>
@@ -128,12 +126,14 @@
                      block text-[var(--color-content_5)]">{{ 'APPOINTMENT_DATE_TIME' | translate }}:</label>
       <div class="flex lg:flex-row flex-col gap-[var(--gap_16)]">
         <app-date-picker
+        class="w-full"
           [value]="visitDateValue"
           (valueChange)="onVisitDateChange($event, 'date')"
           [disabled]="isVisitDateDisabled"
           placeholder="{{ 'SELECT_DATE' | translate }}">
         </app-date-picker>
         <app-time-picker
+          class="w-full"
           [value]="visitDateValue"
           (valueChange)="onVisitDateChange($event, 'time')"
           [disabled]="isVisitDateDisabled"
@@ -162,22 +162,16 @@
       </div>
     </div>
 
-    <div class="flex flex-row gap-[var(--gap_16)] items-center justify-end">
-      <div (click)="submitForm()">
-          <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow ">
-              <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px]
-              2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
-              text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
-          </div>
-      </div>
-      <div>
-          <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow "
-              (click)="closeForm()">
-              <div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px]
-              2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]   
-              text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
-          </div>
-      </div>
-    </div> 
+    <div class="flex justify-end gap-3">
+      <button mat-raised-button color="primary" type="button"
+        class="!bg-[#0880EA] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#0769c5]"
+        (click)="submitForm()">
+        <p class="py-1">{{ (selectedAppointment && selectedAppointment !== 'Create new' ? 'CONTINUE' : 'CREATE_EVENT') | translate }}</p>
+      </button>
+      <button mat-raised-button type="button" (click)="closeForm()"
+        class="!bg-[#C6CED9] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#b5bec9]">
+        <p class="py-1">{{ 'CLOSE' | translate }}</p>
+      </button>
+    </div>
   </div>
 </form>

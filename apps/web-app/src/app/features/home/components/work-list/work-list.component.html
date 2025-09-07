@@ -34,9 +34,11 @@
   [ngClass]="workList.length > 0 ? '' : 'flex justify-center items-center'"  [ngStyle]="{ height: workListItemsHeight }">
     <div *ngIf="workList.length > 0; else emptyWorkList" >
       <div *ngFor="let item of workList" class="px-[var(--px_14)]">
-        <div class="flex items-center worklist-row pt-[var(--pt_4)] pb-[var(--pb_3)] border-b border-[var(--color-content_46)] "
+        <div class="flex  worklist-row pt-[var(--pt_4)] pb-[var(--pb_3)] border-b border-[var(--color-content_46)] justify-between"
           [ngClass]="{'border-b-0': item.showNotes}">
-          <div class="flex items-center worklist-row-main">
+
+          <!-- patient info -->
+          <div class="flex items-center worklist-row-main min-w-0">
             <span  class="mt-[var(--mt_6)]" (click)="openNotes(item)" matTooltip="Add Note">
               <mat-icon class="!w-[var(--w_22)] !h-[var(--h_22)]  2xl:!text-[22px] xl:!text-[19.8px] lg:!text-[17.6px] !text-[15.4px]">note_add_none</mat-icon>
             </span>
@@ -165,14 +167,8 @@
 </div>
 
 
-<!-- Notes Drawer -->
-<app-notes-drawer 
-  *ngIf="notesDrawerVisible"
-  (close)="closeNotesDrawer()"
-  >
-</app-notes-drawer>
 <!-- Doctor Notes Drawer -->
-<!-- <app-doctor-notes-drawer *ngIf="doctorNotesDrawerVisible" [visible]="doctorNotesDrawerVisible" [userId]="selectedUserId"
+<app-doctor-notes-drawer *ngIf="doctorNotesDrawerVisible" [visible]="doctorNotesDrawerVisible" [userId]="selectedUserId"
   [editingNote]="editingNote" (close)="closeDoctorNotesDrawer()" (noteAdded)="onDoctorNoteAdded($event)"
   (noteEdited)="onDoctorNoteEdited($event)">
-</app-doctor-notes-drawer> -->
+</app-doctor-notes-drawer>

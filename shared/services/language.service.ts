@@ -1,6 +1,7 @@
 import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
+import { TranslationService } from './translation.service';
 
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
@@ -8,6 +9,7 @@ export class LanguageService {
 
   constructor(
     private translate: TranslateService,
+    private translationService: TranslationService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
@@ -22,6 +24,10 @@ export class LanguageService {
       ? decodeURIComponent(langCookie.split('=')[1]).match(/c=([a-zA-Z-]+)/)?.[1]
       : null;
 
-    this.translate.use(langCode || this.fallbackLang);
+    const finalLangCode = langCode || this.fallbackLang;
+    this.translate.use(finalLangCode);
+    
+    // Also update the TranslationService to keep the flag in sync
+    this.translationService.setLanguageOnly(finalLangCode);
   }
 }

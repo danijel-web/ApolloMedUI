@@ -7,22 +7,32 @@ import { CalendarDialogComponent } from '../calendar-dialog/calendar-dialog.comp
 import { MatDialog } from '@angular/material/dialog';
 import { NotesDrawerComponent } from '../notes-drawer/notes-drawer.component';
 import { Router } from '@angular/router';
-// import { DoctorNotesDrawerComponent } from '../doctor-notes-drawer/doctor-notes-drawer.component';
+import { DoctorNotesDrawerComponent } from '../doctor-notes-drawer/doctor-notes-drawer.component';
 import { UserNote } from 'apps/web-app/src/app/services/api/user-notes.service';
 import { UserNotesService } from 'apps/web-app/src/app/services/api/user-notes.service';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
+import { th } from 'date-fns/locale';
 
 @Component({
   selector: 'app-work-list',
   standalone: true,
-  imports: [TranslateModule, SharedUiModule, NotesDrawerComponent, MatTooltipModule],
-  templateUrl: './work-list.component.html',
-  styleUrl: './work-list.component.css'
+  imports: [
+    TranslateModule,
+    SharedUiModule,
+    NotesDrawerComponent,
+    DoctorNotesDrawerComponent,
+    MatTooltipModule
+  ],
+  templateUrl: './work-list.component.html'
 })
 export class WorkListComponent implements OnInit {
   workList: WorkListItem[] = [];
   worklistDisplayDate: Date = new Date()
+
+  // Loading states for navigation
+  isLoadingYesterday = false;
+  isLoadingTomorrow = false;
 
   userNotes: UserNote[] = [];
   selectedUserId: string = '';
@@ -65,7 +75,7 @@ export class WorkListComponent implements OnInit {
     private router: Router,
     private userNotesService: UserNotesService,
     private homeService: HomeService
-  ) {}
+  ) { }
 
   @HostListener('window:resize', ['$event'])
 onResize(event: any) {
@@ -122,7 +132,14 @@ onResize(event: any) {
           showNotes: false
         }));
       },
-      error: (err) => console.error('Failed to load work list', err)
+      error: (err) => {
+        console.error('Failed to load work list', err);
+      },
+      complete: () => {
+        // Clear loading states when request completes
+        this.isLoadingYesterday = false;
+        this.isLoadingTomorrow = false;
+      }
     });
   }
 
