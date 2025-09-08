@@ -175,17 +175,17 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
 
   get patientProfileHeight(): string {
     if (this.screenWidth > 1536) {
-      return 'calc(100vh - 350px)';
-    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
       return 'calc(100vh - 320px)';
-    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
+    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
       return 'calc(100vh - 295px)';
-    } else if (this.screenWidth > 785 && this.screenWidth < 1024) {
+    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
       return 'calc(100vh - 280px)';
+    } else if (this.screenWidth > 785 && this.screenWidth < 1024) {
+      return 'calc(100vh - 270px)';
     } else if (this.screenWidth > 768 && this.screenWidth < 785) {
-      return 'calc(100vh - 310px)';
+      return 'calc(100vh - 270px)';
     } else {
-      return null;
+      return 'calc(100vh - 280px)';
     }
   }
 

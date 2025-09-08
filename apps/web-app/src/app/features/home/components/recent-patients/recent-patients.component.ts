@@ -54,13 +54,15 @@ onResize(event: any) {
 
   get recentPatientsHeight(): string {
     if( this.screenWidth > 1536) {
-      return 'calc(100vh - 755px)';
+      return 'calc(100vh - 545px)';
     } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
-      return 'calc(100vh - 695px)';
+      return 'calc(100vh - 520px)';
     } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
-      return 'calc(100vh - 655px)';
+      return 'calc(100vh - 495px)';
+    } else if (this.screenWidth > 1000 && this.screenWidth < 1024) {
+      return 'calc(100vh - 460px)';
     } else {
-      return 'calc(100vh - 635px)';
+      return 'calc(100vh - 495px)';
     }
   }
 }

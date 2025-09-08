@@ -2,8 +2,7 @@
 	<mat-card class="max-w-[var(--w_540)] w-[90%] min-h-[var(--h_360)] !bg-[var(--color-content_73)]">
 		<div class=" w-full h-full flex flex-col p-[var(--p_24)] gap-y-4">
 			<div class="w-full flex flex-row justify-between items-center">
-				<p class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
-				          2xl:!leading-[32px] xl:!leading-[28.5px] lg:!leading-[25.5px] md:!leading-[22.5px] sm:!leading-[19px] !leading-[16.5px]
+				<p class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
 				          text-[var(--color-content_98)]">Shortcuts</p>
 				<div class="cursor-pointer w-[var(--w_40)] h-[var(--h_40)] rounded-[var(--rounded_full)] p-[var(--p_8)] hover:bg-[var(--color-content_93)]" (click)="openCreateDialog()">
 					<mat-icon>add</mat-icon>
@@ -13,26 +12,24 @@
 				<ng-container *ngFor="let action of actions; let i = index">
 					<div class="w-full flex flex-row gap-x-4 items-center">
 						<div class="flex-shrink-0 bg-[var(--color-content_40)] p-[var(--p_16)] rounded-[var(--rounded_12)] shadow-sm w-[var(--w_64)] h-[var(--h_64)] cursor-pointer">
-							<mat-icon class="2xl:!text-[32px] xl:!text-[28.5px] lg:!text-[25.5px] md:!text-[22.5px] sm:!text-[19px] !text-[16.5px]
+							<mat-icon class="3xl:!text-[32px] 2xl:!text-[28.5px] !text-[25.5px]
 							                 !text-[var(--color-content_98)] text-[var(--color-content_68)] !w-[var(--w_32)] !h-[var(--h_32)]">{{ action.icon }}</mat-icon>
 						</div>
 						<div class="flex-grow min-w-[var(--w_0)] flex flex-col">
-							<p class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
-							2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]
+							<p class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] 
 							 text-[var(--color-content_98)] truncate">{{ action.name }}</p>
-							<p class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] md:!text-[8.5px] sm:!text-[7px] !text-[6px]
-							2xl:!leading-[16px] xl:!leading-[14.5px] lg:!leading-[12.5px] md:!leading-[11px] sm:!leading-[9.5px] !leading-[8.5px]
+							<p class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] 3xl:!leading-[16px] 2xl:!leading-[14.5px] !leading-[12.5px]
 							 text-[var(--color-content_98)] truncate">{{ action.url }}</p>
 						</div>
 						<div class="flex-shrink-0 flex flex-row gap-x-2  w-[var(--w_136)] items-center justify-end">
 							<mat-checkbox [checked]="action.isActive" (change)="onCheckboxChange(i, $event.checked)">
 							</mat-checkbox>
 							<div class="cursor-pointer w-[var(--w_40)] h-[var(--h_40)] rounded-[var(--rounded_full)] p-[var(--p_8)] hover:bg-[var(--color-content_93)]" (click)="openEditDialog(i)">
-								<mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
+								<mat-icon class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 
 								                 !text-[var(--color-content_97)] cursor-pointer hover:!text-[var(--color-content_76)]">edit</mat-icon>
 							</div>
 							<div class="cursor-pointer w-[var(--w_40)] h-[var(--h_40)] rounded-[var(--rounded_full)] p-[var(--p_8)] hover:bg-[var(--color-content_93)]" (click)="deleteShortcut(i)">
-								<mat-icon class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px]
+								<mat-icon class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 
 								                 !text-[var(--color-content_97)] cursor-pointer hover:!text-[var(--color-content_76)]">delete</mat-icon>
 							</div>
 						</div>

@@ -10,11 +10,11 @@
       <app-work-list></app-work-list>
     </div>
     <!-- Right Content: Actions and Recent Patients -->
-    <div class="flex flex-col gap-[var(--gap_32)] mb-[var(--mb_32)]" [ngStyle]="{ height: workListHeight }">
+    <div class="flex flex-col gap-[var(--gap_32)] mb-[var(--mb_32)]">
       <!-- Actions Section -->
       <app-actions></app-actions>
       <!-- Recent Patients Section (Placed below Actions) -->
-      <app-recent-patients [ngStyle]="{ height: recentPatientsHeight }"></app-recent-patients>
+      <app-recent-patients></app-recent-patients>
     </div>
     <!-- <app-notes></app-notes> -->
   </div>

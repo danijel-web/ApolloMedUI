@@ -3,8 +3,9 @@
         <mat-label>Select a time</mat-label>
         <input matInput [matTimepicker]="timePicker" placeholder="HH:MM" [(ngModel)]="timeString"
             (ngModelChange)="onValueChange($event)"
-            class="!hidden w-full h-[var(--h_40)] rounded-[var(--rounded_12)] border bordervar(--color-content_40)] px-[var(--px_16)] bg-[var(--color-content_73)] text-[var(--color-content_5)] 2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-            2xl:!text-[15px] !text-[13.5px] 2xl:!leading-[20px] !leading-[18px]  shadow-sm focus:border-[var(--color-content_94)] focus:ring-2 focus:ring-[var(--color-content_93)] transition">
+            class="!hidden w-full h-[var(--h_40)] rounded-[var(--rounded_12)] border bordervar(--color-content_40)] px-[var(--px_16)] bg-[var(--color-content_73)] text-[var(--color-content_5)] 
+            3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px]  
+            shadow-sm focus:border-[var(--color-content_94)] focus:ring-2 focus:ring-[var(--color-content_93)] transition">
         <mat-timepicker-toggle matSuffix [for]="timePicker">
             <mat-icon matTimepickerToggleIcon>access_time</mat-icon>
         </mat-timepicker-toggle>

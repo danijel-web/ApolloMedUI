@@ -10,7 +10,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
-import { AppDateTimePickerComponent } from '../../shared/components/app-date-time-picker/app-date-time-picker.component';
+// import { AppDateTimePickerComponent } from '../../shared/components/app-date-time-picker/app-date-time-picker.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { AppSelectComponent } from '../patient-review/components/app-select/app-select.component';
 import { AppDatePickerComponent } from '../../shared/components/app-date-picker/app-date-picker.component';
@@ -27,7 +27,7 @@ import { AppTimePickerComponent } from '../../shared/components/app-time-picker/
         MatRadioModule,
         MatProgressSpinnerModule,
         AppInputComponent,
-        AppDateTimePickerComponent,
+        // AppDateTimePickerComponent,
         TranslateModule,
         AppSelectComponent,
         AppDatePickerComponent,

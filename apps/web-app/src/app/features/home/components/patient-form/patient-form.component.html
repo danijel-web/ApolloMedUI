@@ -1,14 +1,13 @@
 <form [formGroup]="visitForm" (ngSubmit)="submitForm()">
   <div class="max-w-[var(--w_672)] mx-[var(--mx_auto)] px-[var(--px_32)] py-[var(--py_24)] bg-[var(--color-content_73)] rounded-[var(--rounded_16)] shadow-md mt-[var(--mt_24)] flex flex-col gap-y-6">
     <!-- Header -->
-    <div class="flex justify-between font-[var(--font_medium)]  2xl:!text-[14px] xl:!text-[12.5px] lg:!text-[11px] md:!text-[9.5px] sm:!text-[8.5px] !text-[7.5px]
-    2xl:!leading-[19px] xl:!leading-[17px] lg:!leading-[15px] md:!leading-[13.5px] sm:!leading-[11.5px] !leading-[10px]
+    <div class="flex justify-between font-[var(--font_medium)]  3xl:!text-[14px] 2xl:!text-[12.5px] !!text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]
      text-[var(--color-content_11)] pb-[var(--pb_8)] border-b-[1px] border-[var(--color-content_39)]">
       <p><span class="font-semibold">Tuomas Veikko Kerola, Helsinki Hospital, </span> <span>Cardiology
           Department</span></p>
       <div class="flex items-center gap-[var(--gap_4)]">
         <span>29/10/2024 14:49</span>
-        <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !w-[var(--w_16)] !h-[var(--h_16)] cursor-pointer">edit</mat-icon>
+        <mat-icon class="3xl:!text-[16px] 2xl:!text-[14.5px]!text-[12.5px] !w-[var(--w_16)] !h-[var(--h_16)] cursor-pointer">edit</mat-icon>
       </div>
     </div>
 
@@ -78,8 +77,7 @@
       <label class="block text-sm text-[var(--color-content_97)]">Additional Notes:</label>
       <div class="relative">
         <textarea formControlName="notes" rows="3" name="notes" id="notes"
-          class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-          2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px] 
+          class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px]  3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
           w-full pl-[var(--pl_8)] py-[var(--py_8)] pr-[var(--pr_24)] rounded-rounded-[var(--rounded_4)] shadow-sm placeholder-[var(--color-content_2)] border border-[var(--color-content_39)] focus:border-[var(--color-content_94)] focus:ring-2 focus:ring-[var(--color-content_93)] bg-[var(--color-content_73)] text-[var(--color-content_5)] outline-none transition"></textarea>
 
         <mat-icon

@@ -3,8 +3,8 @@
     <div class="w-full flex flex-row justify-end">
       <mat-icon class="!text-[var(--color-content_97)] hover:!text-[var(--color-content_76)] cursor-pointer " (click)="dialogRef.close()">close</mat-icon>
     </div>
-    <p class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-              2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+    <p class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px]
+              3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
               font-[var(--font_medium)] text-[var(--color-content_98)] mt-[var(--mt_8)] mb-[var(--mb_24)]">{{ 'MANAGE_SHORTCUTS' |  translate }}</p>
 
     <div class="flex flex-col gap-[var(--gap_16)]">
@@ -13,8 +13,7 @@
         <div class="flex items-center gap-[var(--gap_16)]">
           <mat-icon class="text-[var(--color-content_97)]">{{ action.icon | translate }}</mat-icon>
           <div class="flex flex-col">
-            <p class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px]
-            2xl:!leading-[21px] xl:!leading-[19px] lg:!leading-[16.5px] md:!leading-[14.5px] sm:!leading-[12.5px] !leading-[11px]
+            <p class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
              text-[var(--color-content_98)] truncate">{{ action.name | translate }}</p>
             <p class="text-[12px] text-[var(--color-content_98)] truncate">{{ action.destination | translate }}</p>
           </div>

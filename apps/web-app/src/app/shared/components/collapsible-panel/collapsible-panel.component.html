@@ -5,44 +5,36 @@
             <div class="flex flex-row items-center justify-between">
                 <div class="flex flex-row items-center gap-[var(--gap_16)]" (click)="expanded = !expanded">
                     <mat-icon class="!text-[var(--color-content_7)] cursor-pointer">{{ expanded ? 'expand_less' : 'expand_more' }}</mat-icon>
-                    <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
-text-[var(--color-content_7)] flex flex-row gap-[var(--gap_10)]">{{ 'PATIENT_NAME' | translate }}: <p class="font-[var(--font_semi)]">{{ data.patientName }}</p></div>
+                    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                      text-[var(--color-content_7)] flex flex-row gap-[var(--gap_10)]">{{ 'PATIENT_NAME' | translate }}: <p class="font-[var(--font_semi)]">{{ data.patientName }}</p></div>
                 </div>
-                <button class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 
-                2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]
+                <button class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
                 text-[var(--color-content_73)] bg-[var(--color-content_74)] rounded-[var(--rounded_6)] px-[var(--px_18)] py-[var(--py_12)] cursor-pointer btn-shadow" (click)="onButtonClick()" >
                     {{ 'ACTIVATE_TO_MEDICATION_LIST' | translate }}
                 </button>
             </div>
             <div *ngIf="expanded" class="flex flex-1 flex-col gap-[var(--gap_10)]">
-                <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
-text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'MEDICINE' | translate }}: <p class="font-[var(--font_semi)]">{{ data.drug }}</p></div>
+                <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                   text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'MEDICINE' | translate }}: <p class="font-[var(--font_semi)]">{{ data.drug }}</p></div>
                 <div class="flex  flex-row gap-[var(--gap_8)]">
-                    <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
-text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'AMOUNT' | translate }}: {{ data.quantity }},  {{ 'TABLETS' | translate }}: {{ data.quality }}</div>
-                    <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
-text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'NUMBER_OF_PACKAGES'|  translate}}: {{ data.numberOfPackages }}</div>
+                    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                   text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'AMOUNT' | translate }}: {{ data.quantity }},  {{ 'TABLETS' | translate }}: {{ data.quality }}</div>
+                    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                   text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'NUMBER_OF_PACKAGES'|  translate}}: {{ data.numberOfPackages }}</div>
                 </div>
-                <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
-text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'PRESCRIPTION_DATE' | translate }}: {{ data.deadline }}</div>
+                <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                   text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'PRESCRIPTION_DATE' | translate }}: {{ data.deadline }}</div>
                 <div class="flex flex-row items-center justify-between">
-                    <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
-text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'VALIDITY_PERIOD' | translate }}: {{ data.validityPeriod }}</div>
+                    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                   text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'VALIDITY_PERIOD' | translate }}: {{ data.validityPeriod }}</div>
                     <div class="flex flex-row items-center gap-[var(--gap_8)]">
                         <mat-icon class="cursor-pointer" [ngClass]="{
                           '!text-[var(--color-content_36)]': data.alertType === 1,
                           '!text-[var(--color-content_37)]': data.alertType === 2,
                           '!text-[var(--color-content_74)]': data.alertType === 3
                         }">warning</mat-icon>
-                        <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px]
-2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
-text-[var(--color-content_7)] flex flex-row">{{ data.alert }}</div>
+                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                            text-[var(--color-content_7)] flex flex-row">{{ data.alert }}</div>
                     </div>
                 </div>
             </div>

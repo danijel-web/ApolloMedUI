@@ -13,18 +13,18 @@
   <div class=" w-full flex flex-row gap-[var(--gap_24)]">
     <div class=" flex flex-1 flex-col">
       <div class=" w-full">
-        <p class="2xl:!text-[20px] xl:!text-[18px] !text-[16px] 2xl:!leading-[27px] xl:!leading-[24.5px] !leading-[21.5px]
+        <p class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
                   font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'CLIENT_GROUPS' | translate }}</p>
-        <p class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px]  2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]
-        text-[var(--color-content_1)] mt-[var(--mt_16)]">{{ 'THIS_SECTION_LISTS_THE_PATIENT_POSSIBLE_CLIENT_GROUPS' | translate }}.
+        <p class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px]  3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+              text-[var(--color-content_1)] mt-[var(--mt_16)]">{{ 'THIS_SECTION_LISTS_THE_PATIENT_POSSIBLE_CLIENT_GROUPS' | translate }}.
           <br />
           {{ 'THE_GROUP_MAY_AFFECT_THE_ORGANIZATION_OF_CARE_AND_THE_PATIENT_INFORMATION' | translate }}.
         </p>
       </div>
 
       <ng-container *ngIf="clientGroups.length === 0; else clientGroupsTable">
-        <p class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
-        text-[var(--color-content_1)] mt-[var(--mt_40)]">{{ 'NO_CLIENT_GROUP_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS' | translate }}</p>
+        <p class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] 
+           text-[var(--color-content_1)] mt-[var(--mt_40)]">{{ 'NO_CLIENT_GROUP_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS' | translate }}</p>
       </ng-container>
       <ng-template #clientGroupsTable>
         <!-- Client groups table -->
@@ -32,8 +32,8 @@
           <!-- Table for lg and up -->
           <table class="min-w-full bg-[var(--color-content_73)] border border-[var(--color-content_4)] table table-shadow table-view">
             <thead>
-              <tr class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px] 
-              bg-[var(--color-content_40)] text-[var(--color-content_76)]  font-[var(--font_semi)]">
+              <tr class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] 
+                 bg-[var(--color-content_40)] text-[var(--color-content_76)]  font-[var(--font_semi)]">
                 <th class="px-[var(--px_16)] py-[var(--py_8)] text-left w-[var(--w_64)]"></th>
                 <th class="px-[var(--px_16)] py-[var(--py_8)] text-left">{{ 'GROUP_NAME' | translate }}</th>
                 <th class="px-[var(--px_16)] py-[var(--py_8)] text-left">{{ 'CATEGORY' | translate }}</th>
@@ -49,15 +49,15 @@
                     [ngClass]="group.status === 'Active' ? 'bg-[var(--color-content_56)]' : 'bg-[var(--color-content_57)]'"
                   ></div>
                 </td>
-                <td class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]
+                <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
                    px-[var(--px_16)] py-[var(--py_8)] text-[var(--color-content_1)]">{{ group.groupName }}</td>
-                <td class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]
+                <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
                    px-[var(--px_16)] py-[var(--py_8)] text-[var(--color-content_1)]">{{ group.category }}</td>
-                <td class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]
+                <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
                     px-[var(--px_16)] py-[var(--py_8)] text-[var(--color-content_1)] hidden-starting-col">{{ group.startDate.split('T')[0] }}</td>
-                <td class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]
+                <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
                     px-[var(--px_16)] py-[var(--py_8)] text-[var(--color-content_1)] hidden-ending-col">{{ group.endDate ? (group.endDate.split('T')[0]) : '-' }}</td>
-                <td class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21px] xl:!leading-[19px] !leading-[16.5px]
+                <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
                     px-[var(--px_16)] py-[var(--py_8)] text-[var(--color-content_1)]">{{ group.status }}</td>
               </tr>
             </tbody>
@@ -70,21 +70,21 @@
                 <div class="font-[var(--font_medium)] text-base">{{ group.groupName }}</div>
                 <div class="ml-[var(--ml_auto)] text-xs px-[var(--px_8)] py-[var(--py_4)] rounded" [ngClass]="group.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-[var(--color-content_16)] text-[var(--color-content_95)]'">{{ group.status }}</div>
               </div>
-              <div class="2xl:!text-[14px] xl:!text-[12.5px] !text-[11px] 2xl:!leading-[19px] xl:!leading-[17px] !leading-[15px]"><span class="font-[var(--font_semi)]">{{ 'CATEGORY' | translate }}:</span> {{ group.category }}</div>
-              <div class="2xl:!text-[14px] xl:!text-[12.5px] !text-[11px] 2xl:!leading-[19px] xl:!leading-[17px] !leading-[15px]"><span class="font-[var(--font_semi)]">{{ 'STARTING' | translate }}:</span> {{ group.startDate.split('T')[0] }}</div>
-              <div class="2xl:!text-[14px] xl:!text-[12.5px] !text-[11px] 2xl:!leading-[19px] xl:!leading-[17px] !leading-[15px]"><span class="font-[var(--font_semi)]">{{ 'ENDING' | translate }}:</span> {{ group.endDate ? (group.endDate.split('T')[0]) : '-' }}</div>
-              <div class="2xl:!text-[14px] xl:!text-[12.5px] !text-[11px] 2xl:!leading-[19px] xl:!leading-[17px] !leading-[15px]"><span class="font-[var(--font_semi)]">{{ 'ADDED_BY' | translate }}:</span> {{ group.addedBy }}</div>
-              <div class="2xl:!text-[14px] xl:!text-[12.5px] !text-[11px] 2xl:!leading-[19px] xl:!leading-[17px] !leading-[15px]"><span class="font-[var(--font_semi)]">{{ 'NOTES' | translate }}:</span> {{ group.notes }}</div>
-              <div class="2xl:!text-[14px] xl:!text-[12.5px] !text-[11px] 2xl:!leading-[19px] xl:!leading-[17px] !leading-[15px]"><span class="font-[var(--font_semi)]">{{ 'RELATED_SERVICES' | translate }}:</span> {{ group.relatedServices }}</div>
+              <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]"><span class="font-[var(--font_semi)]">{{ 'CATEGORY' | translate }}:</span> {{ group.category }}</div>
+              <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]"><span class="font-[var(--font_semi)]">{{ 'STARTING' | translate }}:</span> {{ group.startDate.split('T')[0] }}</div>
+              <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]"><span class="font-[var(--font_semi)]">{{ 'ENDING' | translate }}:</span> {{ group.endDate ? (group.endDate.split('T')[0]) : '-' }}</div>
+              <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]"><span class="font-[var(--font_semi)]">{{ 'ADDED_BY' | translate }}:</span> {{ group.addedBy }}</div>
+              <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]"><span class="font-[var(--font_semi)]">{{ 'NOTES' | translate }}:</span> {{ group.notes }}</div>
+              <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]"><span class="font-[var(--font_semi)]">{{ 'RELATED_SERVICES' | translate }}:</span> {{ group.relatedServices }}</div>
               <div class="flex justify-between gap-[var(--gap_8)] mt-[var(--mt_12)] opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-0 right-[var(--right_0)] bottom-[var(--bottom_16)] px-[var(--px_16)]">
-                <button class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] 2xl:!leading-[16px] xl:!leading-[14.5px] !leading-[12.5px] 
+                <button class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] 3xl:!leading-[16px] 2xl:!leading-[14.5px] !leading-[12.5px] 
                    cursor-pointer inline-flex flex-row items-center gap-[var(--gap_4)]  text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_4)]" (click)="openAddGroupModal(true)">
-                  <mat-icon class=" 2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !w-[var(--w_12)] !h-[var(--h_12)]">edit</mat-icon>
+                  <mat-icon class=" 3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] !w-[var(--w_12)] !h-[var(--h_12)]">edit</mat-icon>
                   {{ 'EDIT_GROUP' | translate }}
                 </button>
-                <button class="2xl:!text-[12px] xl:!text-[10.5px] lg:!text-[9.5px] 2xl:!leading-[16px] xl:!leading-[14.5px] !leading-[12.5px]
+                <button class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] 3xl:!leading-[16px] 2xl:!leading-[14.5px] !leading-[12.5px]
                   cursor-pointer inline-flex flex-row items-center gap-[var(--gap_4)] text-[var(--color-content_12)] bg-[var(--color-content_40)] transition px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_4)]" (click)="removeSelectedGroup()">
-                  <mat-icon class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] !w-[var(--w_12)] !h-[var(--h_12)]">delete</mat-icon>
+                  <mat-icon class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] !w-[var(--w_12)] !h-[var(--h_12)]">delete</mat-icon>
                   {{ 'REMOVE_FROM_GROUP' | translate }}
                 </button>
               </div>
@@ -94,10 +94,11 @@
       </ng-template>
       
       <div
-        class="2xl:!text-[13px] !text-[11.5px]  2xl:!leading-[17px] !leading-[15.5px] 
-        inline-flex flex-row items-center cursor-pointer gap-[var(--gap_4)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_4)] w-fit mt-[var(--mt_12)] btn-shadow"
+        class="3xl:!text-[13px] !text-[11.5px]  3xl:!leading-[17px] !leading-[15.5px] 
+          inline-flex flex-row items-center cursor-pointer gap-[var(--gap_4)] text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_8)] 
+          py-[var(--py_4)] rounded-[var(--rounded_4)] w-fit mt-[var(--mt_12)] btn-shadow"
         (click)="openAddGroupModal()">
-        <mat-icon class="2xl:!text-[12px] !text-[10.5px] !w-[var(--w_12)] !h-[var(--h_12)]">add</mat-icon>
+        <mat-icon class="3xl:!text-[12px] !text-[10.5px] !w-[var(--w_12)] !h-[var(--h_12)]">add</mat-icon>
         {{ 'ADD_A_NEW_CLIENT_GROUP' | translate }}
       </div>
       <!-- Add Client Group Modal -->
@@ -106,11 +107,11 @@
           <button class="absolute top-[var(--top_8)] right-[var(--right_8)] text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="closeAddGroupModal()">
             <mat-icon>close</mat-icon>
           </button>
-          <h2 class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]
+          <h2 class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
            font-[var(--font_semi)] mb-[var(--mb_16)]">{{ 'ADD_CLIENT_GROUP' | translate }}</h2>
           <form (ngSubmit)="saveNewGroup()" autocomplete="off">
             <div class="mb-[var(--mb_12)]">
-              <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]">{{ 'GROUP_NAME' | translate }}</label>
+              <label class="block text-sm mb-[var(--mb_4)] 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]">{{ 'GROUP_NAME' | translate }}</label>
               <app-input
                 [value]="newGroup.groupName"
                 (valueChange)="newGroup.groupName = $event"
@@ -121,7 +122,7 @@
               ></app-input>
             </div>
             <div class="mb-[var(--mb_12)]">
-              <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]">{{ 'CATEGORY' | translate }}</label>
+              <label class="block text-sm mb-[var(--mb_4)] 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]">{{ 'CATEGORY' | translate }}</label>
               <app-select
                 [options]="filterOptions"
                 [placeholder]="'SELECT_CATEGORY' | translate"
@@ -132,7 +133,7 @@
               <span *ngIf="groupShowError.category" class="text-red-500 text-xs mt-[var(--mt_4)]">{{ 'CATEGORY_IS_REQUIRED' | translate }}</span>
             </div>
             <div class="mb-[var(--mb_12)]">
-              <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]">{{ 'STARTING_DATE' | translate }}</label>
+              <label class="block text-sm mb-[var(--mb_4)] 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]">{{ 'STARTING_DATE' | translate }}</label>
               <app-input
                 [(value)]="newGroup['startDate'].split('T')[0]"
                 (valueChange)="newGroup['startDate'] = $event"
@@ -144,7 +145,7 @@
               ></app-input>
             </div>
             <div class="mb-[var(--mb_12)]">
-              <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]">{{ 'ENDING_DATE' | translate }}</label>
+              <label class="block text-sm mb-[var(--mb_4)] 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]">{{ 'ENDING_DATE' | translate }}</label>
               <app-input
                 [(value)]="newGroup['endDate'].split('T')[0]"
                 (valueChange)="newGroup['endDate'] = $event"
@@ -156,7 +157,7 @@
               ></app-input>
             </div>
             <div class="mb-[var(--mb_12)]">
-              <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]">{{ 'STATUS' | translate }}</label>
+              <label class="block text-sm mb-[var(--mb_4)] 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]">{{ 'STATUS' | translate }}</label>
               <app-select
                 [options]="['Active', 'Inactive']"
                 [placeholder]="'Select status'"
@@ -166,7 +167,7 @@
               ></app-select>
             </div>
             <div class="mb-[var(--mb_12)]">
-              <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]">{{ 'ADDED_BY' | translate }}</label>
+              <label class="block text-sm mb-[var(--mb_4)] 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]">{{ 'ADDED_BY' | translate }}</label>
               <app-input
                 [value]="newGroup.addedBy"
                 (valueChange)="newGroup.addedBy = $event"
@@ -177,7 +178,7 @@
               ></app-input>
             </div>
             <div class="mb-[var(--mb_12)]">
-              <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]">{{ 'NOTES' | translate }}</label>
+              <label class="block text-sm mb-[var(--mb_4)] 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]">{{ 'NOTES' | translate }}</label>
               <app-input
                 [value]="newGroup.notes"
                 (valueChange)="newGroup.notes = $event"
@@ -188,7 +189,7 @@
               ></app-input>
             </div>
             <div class="mb-[var(--mb_12)]">
-              <label class="block text-sm mb-[var(--mb_4)] 2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]">{{ 'RELATED_SERVICES' | translate }}</label>
+              <label class="block text-sm mb-[var(--mb_4)] 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]">{{ 'RELATED_SERVICES' | translate }}</label>
               <app-input
                 [value]="newGroup.relatedServices"
                 (valueChange)="newGroup.relatedServices = $event"
@@ -200,9 +201,9 @@
             </div>
             <div class="flex justify-end gap-[var(--gap_8)] mt-[var(--mt_16)]">
               <button type="button" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_9)] rounded-[var(--rounded_6)]" (click)="closeAddGroupModal()">
-                <p class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]">{{ 'CANCEL' | translate }}</p></button>
+                <p class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]">{{ 'CANCEL' | translate }}</p></button>
               <button type="submit" class="px-[var(--px_16)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] rounded-[var(--rounded_6)]">
-                <p class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]">{{ 'SAVE' | translate }}</p></button>
+                <p class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]">{{ 'SAVE' | translate }}</p></button>
             </div>
           </form>
         </div>
@@ -213,51 +214,51 @@
       <div class="w-[var(--w_296)] border-[1px] border-[var(--color-content_16)] rounded-[var(--rounded_12)]">
         <ng-container *ngIf="selectedGroup; else noGroupSelected">
           <div class="mb-[var(--mb_20)] ml-[var(--ml_16)] mt-[var(--mt_16)]">
-            <div class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px] 
+            <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
                  text-[var(--color-content_5)] mb-[var(--mb_4)]">{{ 'GROUP_NAME' | translate }}</div>
-            <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
                  text-[var(--color-content_5)]">{{ selectedGroup.groupName }}</div>
           </div>
           <div class="mb-[var(--mb_20)] ml-[var(--ml_16)]">
-            <div class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px] 
+            <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
                  text-[var(--color-content_5)] mb-[var(--mb_4)]">{{ 'CATEGORY' | translate }}</div>
-            <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
                  text-[var(--color-content_5)]">{{ selectedGroup.category }}</div>
           </div>
           <div class="mb-[var(--mb_20)] ml-[var(--ml_16)]">
-            <div class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]
+            <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
                  text-[var(--color-content_5)] mb-[var(--mb_4)]">{{ 'ADDED_BY' | translate }}</div>
-            <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
                  text-[var(--color-content_5)]">{{ selectedGroup.addedBy }}</div>
           </div>
           <div class="mb-[var(--mb_20)] ml-[var(--ml_16)]">
-            <div class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]
+            <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
                  text-[var(--color-content_5)] mb-[var(--mb_4)]">{{ 'DATE_ADDED' | translate }}</div>
-            <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
                  text-[var(--color-content_5)]">{{ selectedGroup.startDate.split('T')[0] }}</div>
           </div>
           <div class="mb-[var(--mb_20)] ml-[var(--ml_16)]">
-            <div class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]
+            <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
                  text-[var(--color-content_5)] mb-[var(--mb_4)]">{{ 'NOTES' | translate }}</div>
-            <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
                  text-[var(--color-content_5)]">{{ selectedGroup.notes }}</div>
           </div>
           <div class="mb-[var(--mb_20)] ml-[var(--ml_16)]">
-            <div class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]
+            <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
                  text-[var(--color-content_5)] mb-[var(--mb_4)]">{{ 'RELATED_SERVICES' | translate }}</div>
-            <div class="2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px] 
+            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
                  text-[var(--color-content_5)]">{{ selectedGroup.relatedServices }}</div>
           </div>
           <div class="border-t-[1px] border-[var(--color-content_16)] p-[var(--p_12)] flex justify-between">
-            <div class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] 2xl:!leading-[16px] xl:!leading-[14.5px] !leading-[12.5px]
+            <div class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] 3xl:!leading-[16px] 2xl:!leading-[14.5px] !leading-[12.5px]
             cursor-pointer inline-flex flex-row items-center cursor-pointer text-[var(--color-content_73)] bg-[var(--color-content_12)] transition px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_6)] btn-shadow" (click)="openAddGroupModal(true)">{{ 'EDIT_GROUP' | translate }}</div>
-            <div class="2xl:!text-[12px] xl:!text-[10.5px] !text-[9.5px] 2xl:!leading-[16px] xl:!leading-[14.5px] !leading-[12.5px]
+            <div class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] 3xl:!leading-[16px] 2xl:!leading-[14.5px] !leading-[12.5px]
             cursor-pointer inline-flex flex-row items-center cursor-pointer  text-[var(--color-content_12)] bg-[var(--color-content_40)] transition px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_6)] btn-shadow" (click)="removeSelectedGroup()">{{ 'REMOVE_FROM_GROUP' | translate }}</div>
           </div>
         </ng-container>
         <ng-template #noGroupSelected>
           <div class="text-[var(--color-content_94)] text-center mt-[var(--mt_128)] 
-          2xl:!text-[18px] xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] xl:!leading-[21.5px] !leading-[19px]">{{ 'SELECT_A_CLIENT_GROUP_TO_SEE_DETAILS' | translate }}</div>
+          3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]">{{ 'SELECT_A_CLIENT_GROUP_TO_SEE_DETAILS' | translate }}</div>
         </ng-template>
       </div>
     </div>
@@ -267,10 +268,10 @@
     <div class="flex justify-start gap-[var(--gap_16)]">
 
       <button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] font-[var(--font_semi)] text-[var(--color-content_73)] rounded-[var(--rounded_6)] hover:bg-blue-700 transition btn-shadow" type="button" (click)="save()">
-        <p class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]">{{ 'SAVE' | translate }}</p>
+        <p class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]">{{ 'SAVE' | translate }}</p>
       </button>
       <button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_75)] font-[var(--font_semi)] text-[var(--color-content_98)] rounded-[var(--rounded_6)] hover:bg-[var(--color-content_94)] transition btn-shadow" type="button">
-        <p class="2xl:!text-[15px] xl:!text-[13.5px] !text-[12px] 2xl:!leading-[20px] xl:!leading-[18px] !leading-[16px]">{{ 'CLOSE' | translate }}</p>
+        <p class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]">{{ 'CLOSE' | translate }}</p>
       </button>
     </div>
   </div>

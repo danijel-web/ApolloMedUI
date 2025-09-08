@@ -90,15 +90,6 @@
     scrollbar-width: none;     /* Firefox */
   }
 
-  .scrollableHeight {
-    height: calc(100vh - 370px);
-  }
-}
-
-@media (max-width: 768px) {
-  .scrollableHeight {
-    height: calc(100vh - 420px);
-  }
 }
 
 

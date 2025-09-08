@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Output, EventEmitter, Input, OnChanges, SimpleChanges, HostListener, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
@@ -11,10 +11,12 @@ import { TranslateModule } from '@ngx-translate/core';
   templateUrl: './examination-treatment-kela.component.html',
   styleUrls: ['./examination-treatment-kela.component.css']
 })
-export class ExaminationTreatmentKelaComponent {
+export class ExaminationTreatmentKelaComponent implements OnInit {
   @Output() closeSidebar = new EventEmitter<void>();
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
+
+  screenWidth: number;
 
   patientNameError = false;
   personalIdError = false;
@@ -31,6 +33,15 @@ export class ExaminationTreatmentKelaComponent {
   firstItemCol5Error = false;
 
   personalIdErrorMessage = '';
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
 
   private isEmpty(value: any): boolean {
     return value === undefined || value === null || (typeof value === 'string' && value.trim() === '');

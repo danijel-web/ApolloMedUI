@@ -5,22 +5,19 @@
         <div class="flex items-center justify-between p-[var(--p_12)] border-b border-[var(--color-content_4)]">
             <div class="flex items-center  gap-[var(--gap_8)]">
                 <mat-icon (click)="close.emit()" class="cursor-pointer">chevron_left</mat-icon>
-                <span class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px]
-                             2xl:!leading-[27px] xl:!leading-[24.5px] lg:!leading-[21.5px] md:!leading-[19px] sm:!leading-[16px] !leading-[14px]
+                <span class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
                              mr-[var(--mr_16)] text-[var(--color-content_76)]">Notes</span>
                 <app-input *ngIf="assignPatient" [(value)]="assignedPatientName" placeholder="{{ 'SEARCH_BY_PATIENT_NAME_OR_ID' | translate }}..."></app-input>
                 <div class="flex flex-row items-center px-[var(--px_12)] py-[var(--py_8)] text-[var(--color-content_3)] bg-[var(--color-content_48)] rounded-[var(--rounded_8)] cursor-pointer w-fit" (click)="assignPatient = !assignPatient">
-                    <mat-icon class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] !w-[var(--w_16)] !h-[var(--h_16)] text-[var(--color-content_76)]">person_edit</mat-icon>
-                    <div class="2xl:!text-[15px] xl:!text-[13.5px] lg:!text-[12px] md:!text-[10.5px] sm:!text-[9px] !text-[7.5px]
-                    2xl:!leading-[20px] xl:!leading-[18px] lg:!leading-[16px] md:!leading-[14px] sm:!leading-[12px] !leading-[10.5px]
+                    <mat-icon class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] !w-[var(--w_16)] !h-[var(--h_16)] text-[var(--color-content_76)]">person_edit</mat-icon>
+                    <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px]
+                    3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
                      font-[var(--font_semi)]  ml-[var(--ml_4)]">{{ 'ASSIGN_TO_PATIENT' | translate }}</div>
                 </div>
             </div>
             <div class="flex gap-[var(--gap_16)] mr-[var(--mr_8)]">
-                <mat-icon class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px] 
-                                 !w-[var(--w_20)] !h-[var(--h_20)] !text-[var(--color-content_2)]">search</mat-icon>
-                <mat-icon class="2xl:!text-[20px] xl:!text-[18px] lg:!text-[16px] md:!text-[14px] sm:!text-[12px] !text-[10.5px] 
-                                 !w-[var(--w_20)] !h-[var(--h_20)] !text-[var(--color-content_2)]">delete</mat-icon>
+                <mat-icon class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] !w-[var(--w_20)] !h-[var(--h_20)] !text-[var(--color-content_2)]">search</mat-icon>
+                <mat-icon class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] !w-[var(--w_20)] !h-[var(--h_20)] !text-[var(--color-content_2)]">delete</mat-icon>
             </div>
             <ng-template #loadingTpl>
                 <mat-spinner diameter="20"></mat-spinner>
@@ -29,12 +26,11 @@
 
         <!-- Body -->
         <div class="flex-1 px-[var(--px_28)] py-[var(--py_20)]">
-            <p class="2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px] 
-                      2xl:!leading-[32px] xl:!leading-[28.5px] lg:!leading-[25.5px] md:!leading-[22.5px] sm:!leading-[19px] !leading-[16.5px]
+            <p class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
                       font-[var(--font_semi)] text-[var(--color-content_4)] mb-[var(--mb_8)]">{{ 'NEW_NOTE' | translate }}</p>
             <textarea 
             [rows]="rows" 
-            class="2xl:!text-[16px] xl:!text-[14.5px] lg:!text-[12.5px] md:!text-[11px] sm:!text-[9.5px] !text-[8.5px] 
+            class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 
             w-full bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] p-[var(--p_12)] resize-none placeholder-[var(--color-content_94)] form-shadow focus:outline-none  focus:border-[var(--color-content_94)] focus:ring-2 focus:ring-[var(--color-content_93)]"
             [(ngModel)]="notesText" 
             placeholder="{{ 'WRITE_SOMETHING' | translate }}..." 
@@ -43,12 +39,12 @@
 
         <div class="flex items-center justify-between p-[var(--p_16)] bg-[var(--color-content_35)] border-b border-[var(--color-content_16)] rounded-b-[var(--rounded_12)]">
             <div class="flex flex-row gap-[var(--gap_16)]">
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px] !text-[var(--color-content_76)]">check_box</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px] !text-[var(--color-content_76)]">text_format</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px] !text-[var(--color-content_76)]">edit</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px] !text-[var(--color-content_76)]">fullscreen</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px] !text-[var(--color-content_76)] ml-[var(--ml_28)]">undo</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 2xl:!text-[24px] xl:!text-[21.5px] lg:!text-[19px] md:!text-[16.5px] sm:!text-[14.5px] !text-[12.5px] !text-[var(--color-content_4)]">redo</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">check_box</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">text_format</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">edit</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">fullscreen</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)] ml-[var(--ml_28)]">undo</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_4)]">redo</mat-icon>
             </div>
             
         </div>

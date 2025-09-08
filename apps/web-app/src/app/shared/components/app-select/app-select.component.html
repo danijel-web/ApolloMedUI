@@ -3,10 +3,10 @@
         (click)="toggleDropdown()">
         {{ value || placeholder }}
         <ng-container *ngIf="suffixIcon && suffixIcon.length > 0; else defaultSuffixIcon">
-            <mat-icon class="float-right !text-[var(--color-content_11)] 2xl:!text-[20px] !text-[18px]">{{suffixIcon}}</mat-icon>
+            <mat-icon class="float-right !text-[var(--color-content_11)] 3xl:!text-[20px] !text-[18px]">{{suffixIcon}}</mat-icon>
         </ng-container>
         <ng-container *ngIf="prefixIcon && prefixIcon.length > 0; else defaultPrefixIcon">
-            <mat-icon class="float-left !text-[var(--color-content_11)] 2xl:!text-[20px] !text-[18px]">{{prefixIcon}}</mat-icon>
+            <mat-icon class="float-left !text-[var(--color-content_11)] 3xl:!text-[20px] !text-[18px]">{{prefixIcon}}</mat-icon>
         </ng-container>
         <ng-template #defaultSuffixIcon>
             <span class="float-right">&#9662;</span>

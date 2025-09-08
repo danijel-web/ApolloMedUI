@@ -64,15 +64,7 @@ export class MedicationListComponent implements OnInit {
   selectTimeRangeErrorMessage = 'VALUE_IS_REQUIRED';
   startDateErrorMessage = 'VALUE_IS_REQUIRED';
 
-  get gridColsClass(): string {
-    if (this.screenWidth < 620) {
-      return 'grid-cols-2';
-    } else if (this.screenWidth >= 620 && this.screenWidth < 1100) {
-      return 'grid-cols-3';
-    } else {
-      return 'grid-cols-5';
-    }
-  }
+
 
   @HostListener('window:resize', ['$event'])
 onResize(event: any) {
@@ -184,4 +176,27 @@ onResize(event: any) {
     console.log("save action go")
   }
 
+  get gridColsClass(): string {
+    if (this.screenWidth < 1200 && this.screenWidth > 550) {
+      return 'grid-cols-3';
+    } else if (this.screenWidth < 550) {
+      return 'grid-cols-2'
+    } else {
+      return 'grid-cols-5';
+    }
+  }
+
+  get medicationListWidth(): string {
+    if(this.screenWidth < 1180 && this.screenWidth > 1045) {
+      return 'calc(100vw - 490px)'
+    } else if (this.screenWidth < 1045 && this.screenWidth > 1024) {
+      return 'calc(100vw - 240px)'
+    } else if (this.screenWidth < 1024 && this.screenWidth > 875) {
+      return 'calc(100vw - 210px)'
+    } else if (this.screenWidth < 875) {
+      return '100%'
+    } else {
+      return '100%'
+    }
+  }
 } 

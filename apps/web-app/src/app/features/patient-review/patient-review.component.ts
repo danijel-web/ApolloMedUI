@@ -40,7 +40,7 @@ import { ConfirmCloseEventModalComponent } from './components/modal/confirm-clos
 import { FilterEventComponent } from './components/filter-event/filter-event.component';
 import { TestOrderModalComponent } from './components/modal/test-order/test-order-modal.component';
 import { AddMedicationListModalComponent } from './components/modal/add-medication-list/add-medication-list-modal.component';
-import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
+// import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
 @Component({
   selector: 'app-patient-review',
   standalone: true,
@@ -84,7 +84,7 @@ import { AppInputComponent } from '../../shared/components/app-input/app-input.c
     FilterEventComponent,
     TestOrderModalComponent,
     AddMedicationListModalComponent,
-    AppInputComponent
+    // AppInputComponent
   ],
   templateUrl: './patient-review.component.html',
   styleUrls: ['./patient-review.component.css']
@@ -359,7 +359,7 @@ export class PatientReviewComponent implements OnInit {
       return 'calc(100vw - 100px)';
     } else if(this.currentOpenSidebar === null){
       return '0';
-    } else if(this.windowWidth < 1280) {
+    } else if(this.windowWidth < 1340) {
       return '300px';
     } else {
       return '612px';
@@ -368,16 +368,18 @@ export class PatientReviewComponent implements OnInit {
 
   get dontShowMedicationListWidth(): string {
     if (this.currentOpenSidebar !== null) {
-      if (this.windowWidth > 1280) {
-        return `calc(100vw - 640px)`;
-      } else {
+      if (this.windowWidth > 1340) {
+        return `calc(100vw - 630px)`;
+      } else if (this.windowWidth < 750) {
+        return '100%'
+     } else {
         return `calc(100vw - 310px)`;
       }
     } else {
       if(this.windowWidth > 1536) {
-        return `calc(100vw - 700px)`
+        return `calc(100vw - 625px)`
       } else if(this.windowWidth > 1280) {
-        return `calc(100vw - 600px)`
+        return `calc(100vw - 560px)`
       } else {
         return '100%'
       }
@@ -1354,17 +1356,48 @@ export class PatientReviewComponent implements OnInit {
 
   get dontShowMedicationListMainHeight(): string {
     if (this.windowWidth > 1536) {
-      return 'calc(100vh - 330px)';
-    } else if (this.windowWidth > 1280) {
       return 'calc(100vh - 305px)';
-    } else if (this.windowWidth > 1024) {
+    } else if (this.windowWidth > 1280) {
       return 'calc(100vh - 280px)';
-    } else if (this.windowWidth > 768) {
+    } else if (this.windowWidth > 1024) {
       return 'calc(100vh - 260px)';
+    } else if (this.windowWidth > 768) {
+      return 'calc(100vh - 245px)';
     } else if (this.windowWidth > 640) {
-      return 'calc(100vh - 255px)';
-    } else {
       return 'calc(100vh - 235px)';
+    } else {
+      return 'calc(100vh - 225px)';
+    }
+  }
+
+  /**
+   * Returns the flex direction for the filter buttons based on sidebar and window width rules.
+   */
+  get filterButtonFlexDirection(): 'row' | 'col' {
+    if (this.currentOpenSidebar == null) {
+      if (this.windowWidth > 1175) {
+        return 'row';
+      } else if (this.windowWidth <= 1175 && this.windowWidth > 1045) {
+        return 'col';
+      } else if (this.windowWidth <= 1045 && this.windowWidth > 1000) {
+        return 'row';
+      } else if (this.windowWidth <= 1000 && this.windowWidth > 875) {
+        return 'col';
+      } else if (this.windowWidth <= 875 && this.windowWidth > 660) {
+        return 'row';
+      } else {
+        return 'col';
+      }
+    } else {
+      if (this.windowWidth > 1370) {
+        return 'row';
+      } else if (this.windowWidth <= 1370 && this.windowWidth > 1340) {
+        return 'col';
+      } else if ( this.windowWidth <= 1000 ) {
+        return 'col';
+      } else {
+        return 'row';
+      }
     }
   }
 
