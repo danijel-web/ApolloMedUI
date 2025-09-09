@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
@@ -28,14 +28,38 @@ import { th } from 'date-fns/locale';
 })
 export class WorkListComponent implements OnInit {
   workList: WorkListItem[] = [];
-  worklistDisplayDate: Date = new Date();
+  worklistDisplayDate: Date = new Date()
 
   // Loading states for navigation
   isLoadingYesterday = false;
   isLoadingTomorrow = false;
 
   userNotes: UserNote[] = [];
-  selectedUserId = '';
+  selectedUserId: string = '';
+  navConfig = {
+    yesterday: [
+      null,
+      { label: 'TODAYS_LIST', icon: 'chevron_right', select: 'today', delta: 1 }
+    ],
+    today: [
+      { label: 'YESTERDAYS_LIST', icon: 'chevron_left', select: 'yesterday', delta: -1 },
+      { label: 'TOMORROWS_LIST', icon: 'chevron_right', select: 'tomorrow', delta: 1 }
+    ],
+    tomorrow: [
+      { label: 'TODAYS_LIST', icon: 'chevron_left', select: 'today', delta: -1 },
+      null
+    ]
+  };
+  
+  selectDay = 'today';
+
+  screenWidth: number;
+  
+  navigate(btn) {
+    if (!btn) return;
+    this.loadWorkList(btn.delta);
+    this.selectDay = btn.select;
+  }
 
   // Patient notes drawer state
   selectedPatient: WorkListItem | null = null;
@@ -53,7 +77,13 @@ export class WorkListComponent implements OnInit {
     private homeService: HomeService
   ) { }
 
+  @HostListener('window:resize', ['$event'])
+onResize(event: any) {
+  this.screenWidth = event.target.innerWidth;
+}
+
   ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
     this.loadWorkList();
     this.homeService.getCurrentUser().subscribe(user => {
       this.selectedUserId = user.userId;
@@ -84,25 +114,15 @@ export class WorkListComponent implements OnInit {
   }
 
   loadWorkList(delta: number = 0) {
-    // Prevent multiple simultaneous requests
-    if ((delta === -1 && this.isLoadingYesterday) || (delta === 1 && this.isLoadingTomorrow)) {
-      return;
-    }
-
-    // Set loading states based on navigation direction
-    if (delta === -1) {
-      this.isLoadingYesterday = true;
-    } else if (delta === 1) {
-      this.isLoadingTomorrow = true;
-    }
-
     if (delta !== 0) {
       const d = new Date(this.worklistDisplayDate);
       d.setDate(d.getDate() + delta);
       this.worklistDisplayDate = d;
     }
 
-    const iso = this.startOfDay(this.worklistDisplayDate).toLocaleString('sv-SE').replace(' ', 'T') + '.000Z';
+    console.log("worklistDisplayDate", this.worklistDisplayDate)
+
+    const iso = this.startOfDay(this.worklistDisplayDate).toISOString();
 
     this.patientService.getWorkList(iso).subscribe({
       next: (res) => {
@@ -206,4 +226,23 @@ export class WorkListComponent implements OnInit {
 
   // ngFor trackBy
   trackByAppointment = (_: number, item: WorkListItem) => item.appointmentId;
+
+  get workListItemsHeight(): string {
+    if (this.screenWidth > 1536) {
+      return 'calc(100vh - 620px)';
+    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
+      return 'calc(100vh - 585px)';
+    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
+      return 'calc(100vh - 565px)';
+    } else if (this.screenWidth > 1000 && this.screenWidth < 1024) {
+      return 'calc(100vh - 640px)';
+    } else if (this.screenWidth > 768 && this.screenWidth < 1000) {
+      return 'calc(100vh - 545px)';
+    } else if (this.screenWidth > 640 && this.screenWidth < 768) {
+      return 'calc(100vh - 605px)';
+    } else { 
+      return 'calc(100vh - 605px)'; 
+    }
+  }
+
 }

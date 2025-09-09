@@ -40,6 +40,7 @@ import { ConfirmCloseEventModalComponent } from './components/modal/confirm-clos
 import { FilterEventComponent } from './components/filter-event/filter-event.component';
 import { TestOrderModalComponent } from './components/modal/test-order/test-order-modal.component';
 import { AddMedicationListModalComponent } from './components/modal/add-medication-list/add-medication-list-modal.component';
+// import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
 @Component({
   selector: 'app-patient-review',
   standalone: true,
@@ -82,7 +83,8 @@ import { AddMedicationListModalComponent } from './components/modal/add-medicati
     ConfirmCloseEventModalComponent,
     FilterEventComponent,
     TestOrderModalComponent,
-    AddMedicationListModalComponent
+    AddMedicationListModalComponent,
+    // AppInputComponent
   ],
   templateUrl: './patient-review.component.html',
   styleUrls: ['./patient-review.component.css']
@@ -103,7 +105,7 @@ export class PatientReviewComponent implements OnInit {
   openPatientDiag : boolean = false;
   showMobileMedicalSidebar = false;
 
-  screenWidth: number;
+
 
   constructor(
     private route: ActivatedRoute,
@@ -357,7 +359,7 @@ export class PatientReviewComponent implements OnInit {
       return 'calc(100vw - 100px)';
     } else if(this.currentOpenSidebar === null){
       return '0';
-    } else if(this.windowWidth < 1300) {
+    } else if(this.windowWidth < 1340) {
       return '300px';
     } else {
       return '612px';
@@ -366,18 +368,18 @@ export class PatientReviewComponent implements OnInit {
 
   get dontShowMedicationListWidth(): string {
     if (this.currentOpenSidebar !== null) {
-      if (this.windowWidth > 1300) {
-        return `calc(100vw - 642px)`;
-      } else if(this.windowWidth < 1275) {
-        return `calc(100vw - 330px)`;
-      } else {
-        return `calc(100vw - 305px)`;
+      if (this.windowWidth > 1340) {
+        return `calc(100vw - 630px)`;
+      } else if (this.windowWidth < 750) {
+        return '100%'
+     } else {
+        return `calc(100vw - 310px)`;
       }
     } else {
       if(this.windowWidth > 1536) {
-        return `calc(100vw - 707px)`
+        return `calc(100vw - 625px)`
       } else if(this.windowWidth > 1280) {
-        return `calc(100vw - 607px)`
+        return `calc(100vw - 560px)`
       } else {
         return '100%'
       }
@@ -1140,6 +1142,263 @@ export class PatientReviewComponent implements OnInit {
   openMedication: boolean = false;
   openMedicationList() {
     this.openMedication = !this.openMedication;
+  }
+
+  // --- Drag-to-scroll for right sidebar main content ---
+  private isSidebarDragging = false;
+  private sidebarDragStartY = 0;
+  private sidebarScrollStart = 0;
+
+  onSidebarContentMouseDown(event: MouseEvent) {
+    const target = event.target as HTMLElement;
+    // Only activate for left mouse button
+    if (event.button !== 0) return;
+    this.isSidebarDragging = true;
+    this.sidebarDragStartY = event.clientY;
+    // Find the sidebar content div
+    const sidebarContent = this.getSidebarContentElement();
+    if (sidebarContent) {
+      this.sidebarScrollStart = sidebarContent.scrollTop;
+      // Prevent text selection while dragging
+      document.body.style.userSelect = 'none';
+      sidebarContent.classList.add('dragging');
+    }
+  }
+
+  onSidebarContentMouseMove(event: MouseEvent) {
+    if (!this.isSidebarDragging) return;
+    const sidebarContent = this.getSidebarContentElement();
+    if (sidebarContent) {
+      const deltaY = event.clientY - this.sidebarDragStartY;
+      sidebarContent.scrollTop = this.sidebarScrollStart - deltaY;
+    }
+  }
+
+  onSidebarContentMouseUp(event: MouseEvent) {
+    if (this.isSidebarDragging) {
+      this.isSidebarDragging = false;
+      document.body.style.userSelect = '';
+      const sidebarContent = this.getSidebarContentElement();
+      if (sidebarContent) {
+        sidebarContent.classList.remove('dragging');
+      }
+    }
+  }
+
+  private getSidebarContentElement(): HTMLElement | null {
+    // Query for the sidebar content div using a unique class or structure
+    return document.querySelector('.flex-1.overflow-y-auto.hide-scrollbar') as HTMLElement;
+  }
+
+  // --- Drag-to-scroll for left sidebar ---
+  private isLeftSidebarDragging = false;
+  private leftSidebarDragStartY = 0;
+  private leftSidebarScrollStart = 0;
+
+  onLeftSidebarMouseDown(event: MouseEvent) {
+    if (event.button !== 0) return;
+    this.isLeftSidebarDragging = true;
+    this.leftSidebarDragStartY = event.clientY;
+    const sidebarContent = this.getLeftSidebarContentElement();
+    if (sidebarContent) {
+      this.leftSidebarScrollStart = sidebarContent.scrollTop;
+      document.body.style.userSelect = 'none';
+      sidebarContent.classList.add('dragging');
+    }
+  }
+
+  onLeftSidebarMouseMove(event: MouseEvent) {
+    if (!this.isLeftSidebarDragging) return;
+    const sidebarContent = this.getLeftSidebarContentElement();
+    if (sidebarContent) {
+      const deltaY = event.clientY - this.leftSidebarDragStartY;
+      sidebarContent.scrollTop = this.leftSidebarScrollStart - deltaY;
+    }
+  }
+
+  onLeftSidebarMouseUp(event: MouseEvent) {
+    if (this.isLeftSidebarDragging) {
+      this.isLeftSidebarDragging = false;
+      document.body.style.userSelect = '';
+      const sidebarContent = this.getLeftSidebarContentElement();
+      if (sidebarContent) {
+        sidebarContent.classList.remove('dragging');
+      }
+    }
+  }
+
+  private getLeftSidebarContentElement(): HTMLElement | null {
+    return document.querySelector('.left-sidebar-drag-scroll') as HTMLElement;
+  }
+
+  // --- Drag-to-scroll for quick actions sidebar ---
+  private isQuickActionsDragging = false;
+  private quickActionsDragStartY = 0;
+  private quickActionsScrollStart = 0;
+
+  onQuickActionsMouseDown(event: MouseEvent) {
+    if (event.button !== 0) return;
+    this.isQuickActionsDragging = true;
+    this.quickActionsDragStartY = event.clientY;
+    const quickActions = this.getQuickActionsElement();
+    if (quickActions) {
+      this.quickActionsScrollStart = quickActions.scrollTop;
+      document.body.style.userSelect = 'none';
+      quickActions.classList.add('dragging');
+    }
+  }
+
+  onQuickActionsMouseMove(event: MouseEvent) {
+    if (!this.isQuickActionsDragging) return;
+    const quickActions = this.getQuickActionsElement();
+    if (quickActions) {
+      const deltaY = event.clientY - this.quickActionsDragStartY;
+      quickActions.scrollTop = this.quickActionsScrollStart - deltaY;
+    }
+  }
+
+  onQuickActionsMouseUp(event: MouseEvent) {
+    if (this.isQuickActionsDragging) {
+      this.isQuickActionsDragging = false;
+      document.body.style.userSelect = '';
+      const quickActions = this.getQuickActionsElement();
+      if (quickActions) {
+        quickActions.classList.remove('dragging');
+      }
+    }
+  }
+
+  private getQuickActionsElement(): HTMLElement | null {
+    return document.querySelector('.quick-actions-drag-scroll') as HTMLElement;
+  }
+
+  // --- Drag-to-scroll for dontShowMedicationList main content ---
+  private isDontShowMedicationListMainDragging = false;
+  private dontShowMedicationListMainDragStartY = 0;
+  private dontShowMedicationListMainScrollStart = 0;
+
+  onDontShowMedicationListMainMouseDown(event: MouseEvent) {
+    if (event.button !== 0) return;
+    this.isDontShowMedicationListMainDragging = true;
+    this.dontShowMedicationListMainDragStartY = event.clientY;
+    const el = this.getDontShowMedicationListMainElement();
+    if (el) {
+      this.dontShowMedicationListMainScrollStart = el.scrollTop;
+      document.body.style.userSelect = 'none';
+      el.classList.add('dragging');
+    }
+  }
+
+  onDontShowMedicationListMainMouseMove(event: MouseEvent) {
+    if (!this.isDontShowMedicationListMainDragging) return;
+    const el = this.getDontShowMedicationListMainElement();
+    if (el) {
+      const deltaY = event.clientY - this.dontShowMedicationListMainDragStartY;
+      el.scrollTop = this.dontShowMedicationListMainScrollStart - deltaY;
+    }
+  }
+
+  onDontShowMedicationListMainMouseUp(event: MouseEvent) {
+    if (this.isDontShowMedicationListMainDragging) {
+      this.isDontShowMedicationListMainDragging = false;
+      document.body.style.userSelect = '';
+      const el = this.getDontShowMedicationListMainElement();
+      if (el) {
+        el.classList.remove('dragging');
+      }
+    }
+  }
+
+  private getDontShowMedicationListMainElement(): HTMLElement | null {
+    return document.querySelector('.dontshowmedicationlist-main-drag-scroll') as HTMLElement;
+  }
+
+  // --- Drag-to-scroll for department-h-bar ---
+  private isDepartmentHBarDragging = false;
+  private departmentHBarDragStartX = 0;
+  private departmentHBarScrollStart = 0;
+
+  onDepartmentHBarMouseDown(event: MouseEvent) {
+    if (event.button !== 0) return;
+    this.isDepartmentHBarDragging = true;
+    this.departmentHBarDragStartX = event.clientX;
+    const el = this.getDepartmentHBarElement();
+    if (el) {
+      this.departmentHBarScrollStart = el.scrollLeft;
+      document.body.style.userSelect = 'none';
+      el.classList.add('dragging');
+    }
+  }
+
+  onDepartmentHBarMouseMove(event: MouseEvent) {
+    if (!this.isDepartmentHBarDragging) return;
+    const el = this.getDepartmentHBarElement();
+    if (el) {
+      const deltaX = event.clientX - this.departmentHBarDragStartX;
+      el.scrollLeft = this.departmentHBarScrollStart - deltaX;
+    }
+  }
+
+  onDepartmentHBarMouseUp(event: MouseEvent) {
+    if (this.isDepartmentHBarDragging) {
+      this.isDepartmentHBarDragging = false;
+      document.body.style.userSelect = '';
+      const el = this.getDepartmentHBarElement();
+      if (el) {
+        el.classList.remove('dragging');
+      }
+    }
+  }
+
+  private getDepartmentHBarElement(): HTMLElement | null {
+    return document.querySelector('.department-h-bar-drag-scroll') as HTMLElement;
+  }
+
+  get dontShowMedicationListMainHeight(): string {
+    if (this.windowWidth > 1536) {
+      return 'calc(100vh - 305px)';
+    } else if (this.windowWidth > 1280) {
+      return 'calc(100vh - 280px)';
+    } else if (this.windowWidth > 1024) {
+      return 'calc(100vh - 260px)';
+    } else if (this.windowWidth > 768) {
+      return 'calc(100vh - 245px)';
+    } else if (this.windowWidth > 640) {
+      return 'calc(100vh - 235px)';
+    } else {
+      return 'calc(100vh - 225px)';
+    }
+  }
+
+  /**
+   * Returns the flex direction for the filter buttons based on sidebar and window width rules.
+   */
+  get filterButtonFlexDirection(): 'row' | 'col' {
+    if (this.currentOpenSidebar == null) {
+      if (this.windowWidth > 1175) {
+        return 'row';
+      } else if (this.windowWidth <= 1175 && this.windowWidth > 1045) {
+        return 'col';
+      } else if (this.windowWidth <= 1045 && this.windowWidth > 1000) {
+        return 'row';
+      } else if (this.windowWidth <= 1000 && this.windowWidth > 875) {
+        return 'col';
+      } else if (this.windowWidth <= 875 && this.windowWidth > 660) {
+        return 'row';
+      } else {
+        return 'col';
+      }
+    } else {
+      if (this.windowWidth > 1370) {
+        return 'row';
+      } else if (this.windowWidth <= 1370 && this.windowWidth > 1340) {
+        return 'col';
+      } else if ( this.windowWidth <= 1000 ) {
+        return 'col';
+      } else {
+        return 'row';
+      }
+    }
   }
 
   

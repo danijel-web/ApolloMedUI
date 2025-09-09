@@ -1,46 +1,48 @@
-<div class="patient-brief-container mt-32">
+<div class="patient-brief-container mt-[var(--mt_128)]">
 	<!-- Loading State -->
-	<div *ngIf="isLoading" class="w-[530px] text-center">
-		<mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-		<p class="mt-2 text-gray-600">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
+	<div *ngIf="isLoading" class="w-[var(--w_530)] text-center">
+		<mat-spinner diameter="30" class="mx-[var(--mx_auto)]"></mat-spinner>
+		<p class="mt-[var(--mt_8)] text-[var(--color-content_96)]">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
 	</div>
 
 	<!-- Error State -->
-	<div *ngIf="error" class="w-[530px] text-center text-red-600">
+	<div *ngIf="error" class="w-[var(--w_530)] text-center text-red-600">
 		{{ error }}
 	</div>
 
 	<!-- Patient Info Card -->
-	<div *ngIf="!isLoading && !error && patient" class="md:w-[530px] sm:w-[400px] w-[300px] bg-[#E2E5E9] border-[1px] border-[#D5D7DA] rounded-lg shadow-sm mb-6 px-6 py-4 flex flex-col">
-		<div class="flex sm:flex-row flex-col gap-y-2 justify-between items-start">
+	<div *ngIf="!isLoading && !error && patient" class="w-[var(--w_530)]  bg-[var(--color-content_40)] border-[1px] border-[var(--color-content_4)] rounded-[var(--rounded_12)] shadow-sm mb-[var(--mb_16)] p-[var(--p_24)] flex flex-col">
+		<div class="flex flex-row justify-between items-start">
 			<div>
-				<div class="font-semibold text-gray-900 text-[17px]">
+				<div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]  font-[var(--font_semi)] text-[var(--color-content_76)]">
 					{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} v {{ patient.gender }}
 				</div>
-				<div class="text-gray-600 text-[15px] mt-2">
+				<div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] text-[var(--color-content_96)] mt-[var(--mt_10)]">
 					{{ 'PATIENT_ID' | translate }}: {{ patient.patientId }}
 				</div>
 			</div>
-			<div class="text-gray-600 text-[15px]">
+			<div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] leading-[16px] text-[var(--color-content_96)]">
 				{{ 'LAST_VISIT' | translate }}:<br>
-				<span class="font-normal">{{ patient.lastVisitDate || ('NO_VISITS' | translate) }}</span>
+				<span class="font-[var(--font_normal)]">{{ patient.lastVisitDate || ('NO_VISITS' | translate) }}</span>
 			</div>
 		</div>
 	</div>
 
 	<!-- Action Card -->
-	<div *ngIf="!isLoading && !error && patient" class="md:w-[530px] sm:w-[400px] w-[300px] bg-white rounded-lg border border-gray-200 shadow-sm px-6 py-10 text-center">
-		<div class="text-[20px] font-medium text-gray-900 mb-8">
-			{{ 'CREATE_NEW_EVENT' | translate }}
+	<div *ngIf="!isLoading && !error && patient" class="w-[var(--w_530)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_16)] shadow-sm px-[var(--px_72)] pt-[var(--pt_64)] pb-[var(--pb_48)] text-center">
+		<div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px] 
+		            font-[var(--font_medium)] text-[var(--color-content_76)] mb-[var(--mb_32)]">{{ 'CREATE_NEW_EVENT' | translate }}
 		</div>
-		<div class="flex sm:flex-row flex-col gap-y-2 justify-center gap-4">
+		<div class="flex flex-row gap-[var(--gap_16)] justify-center mt-[var(--mt_40)]">
 			<button mat-flat-button color="primary"
-				class="!bg-[#0A89FF] !text-white !rounded !px-6 !py-2 !text-[15px] !font-medium !cursor-pointer"
+				class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
+				!bg-[var(--color-content_83)] !text-[var(--color-content_73)] !rounded !px-[var(--px_18)] !py-[var(--py_12)] !font-[var(--font_semi)] !cursor-pointer"
 				(click)="createVisit()">
 				{{ 'CREATE_NEW_VISIT_BUTTON' | translate }}
 			</button>
 			<button mat-flat-button color="primary"
-				class="!bg-[#103A5C] !text-white !rounded !px-6 !py-2 !text-[15px] !font-medium !cursor-pointer"
+				class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
+				!bg-[var(--color-content_84)] !text-[var(--color-content_73)] !rounded !px-[var(--px_18)] !py-[var(--py_12)] !font-[var(--font_semi)] !cursor-pointer"
 				(click)="viewPatient()">
 				{{ 'VIEW_PATIENT_BUTTON' | translate }}
 			</button>

@@ -14,7 +14,7 @@ import { TopMenuComponent } from '../home/components/top-menu/top-menu.component
 export class SettingsComponent implements OnInit {
   constructor() { }
   selectedTab = 1;
-  virkNumber = '';
+  vrkNumber = '';
   skNumber = '';
   specialization = '';
   otherInfo = '';

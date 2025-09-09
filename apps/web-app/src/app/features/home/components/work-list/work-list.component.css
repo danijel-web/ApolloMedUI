@@ -40,7 +40,7 @@
 /* Hide desktop action group on <sm */
 @media (max-width: 639px) {
   .worklist-action-group {
-    display: none !important;
+    display: flex !important;
   }
 }
 

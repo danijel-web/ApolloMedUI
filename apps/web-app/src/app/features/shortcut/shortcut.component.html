@@ -1,30 +1,36 @@
-<div class="w-full h-full flex justify-center items-center mt-[100px]">
-	<mat-card class="max-w-[540px] w-[90%] min-h-[360px] !bg-white">
-		<div class=" w-full h-full flex flex-col sm:p-6 p-4 gap-y-4">
+<div class="w-full h-full flex justify-center items-center mt-[var(--mt_100)]">
+	<mat-card class="max-w-[var(--w_540)] w-[90%] min-h-[var(--h_360)] !bg-[var(--color-content_73)]">
+		<div class=" w-full h-full flex flex-col p-[var(--p_24)] gap-y-4">
 			<div class="w-full flex flex-row justify-between items-center">
-				<p class="text-[24px] text-gray-800">Shortcuts</p>
-				<div class="cursor-pointer w-10 h-10 rounded-full p-2 hover:bg-gray-100" (click)="openCreateDialog()">
+				<p class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
+				          text-[var(--color-content_98)]">Shortcuts</p>
+				<div class="cursor-pointer w-[var(--w_40)] h-[var(--h_40)] rounded-[var(--rounded_full)] p-[var(--p_8)] hover:bg-[var(--color-content_93)]" (click)="openCreateDialog()">
 					<mat-icon>add</mat-icon>
 				</div>
 			</div>
 			<div class=" w-full flex flex-col gap-y-4">
 				<ng-container *ngFor="let action of actions; let i = index">
-					<div class="w-full flex flex-row md:gap-x-4 gap-x-2 items-center">
-						<div class="flex-shrink-0 bg-[#E2E5E9] p-4 rounded-[12px] shadow-sm w-16 h-16 cursor-pointer">
-							<mat-icon class="!text-[32px] !text-gray-800 text-[#5f6b7c] !w-8 !h-8">{{ action.icon }}</mat-icon>
+					<div class="w-full flex flex-row gap-x-4 items-center">
+						<div class="flex-shrink-0 bg-[var(--color-content_40)] p-[var(--p_16)] rounded-[var(--rounded_12)] shadow-sm w-[var(--w_64)] h-[var(--h_64)] cursor-pointer">
+							<mat-icon class="3xl:!text-[32px] 2xl:!text-[28.5px] !text-[25.5px]
+							                 !text-[var(--color-content_98)] text-[var(--color-content_68)] !w-[var(--w_32)] !h-[var(--h_32)]">{{ action.icon }}</mat-icon>
 						</div>
-						<div class="flex-grow min-w-0 flex flex-col">
-							<p class="text-[16px] text-gray-800 truncate">{{ action.name }}</p>
-							<p class="text-[12px] text-gray-800 truncate">{{ action.url }}</p>
+						<div class="flex-grow min-w-[var(--w_0)] flex flex-col">
+							<p class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] 
+							 text-[var(--color-content_98)] truncate">{{ action.name }}</p>
+							<p class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] 3xl:!leading-[16px] 2xl:!leading-[14.5px] !leading-[12.5px]
+							 text-[var(--color-content_98)] truncate">{{ action.url }}</p>
 						</div>
-						<div class="flex-shrink-0 flex flex-row sm:gap-x-2 gap-x-1 w-[136px] items-center justify-end">
+						<div class="flex-shrink-0 flex flex-row gap-x-2  w-[var(--w_136)] items-center justify-end">
 							<mat-checkbox [checked]="action.isActive" (change)="onCheckboxChange(i, $event.checked)">
 							</mat-checkbox>
-							<div class="cursor-pointer w-10 h-10 rounded-full p-2 hover:bg-gray-100" (click)="openEditDialog(i)">
-								<mat-icon class="!text-[24px] !text-gray-700 cursor-pointer hover:!text-gray-900">edit</mat-icon>
+							<div class="cursor-pointer w-[var(--w_40)] h-[var(--h_40)] rounded-[var(--rounded_full)] p-[var(--p_8)] hover:bg-[var(--color-content_93)]" (click)="openEditDialog(i)">
+								<mat-icon class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 
+								                 !text-[var(--color-content_97)] cursor-pointer hover:!text-[var(--color-content_76)]">edit</mat-icon>
 							</div>
-							<div class="cursor-pointer w-10 h-10 rounded-full p-2 hover:bg-gray-100" (click)="deleteShortcut(i)">
-								<mat-icon class="!text-[24px] !text-gray-700 cursor-pointer hover:!text-gray-900">delete</mat-icon>
+							<div class="cursor-pointer w-[var(--w_40)] h-[var(--h_40)] rounded-[var(--rounded_full)] p-[var(--p_8)] hover:bg-[var(--color-content_93)]" (click)="deleteShortcut(i)">
+								<mat-icon class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 
+								                 !text-[var(--color-content_97)] cursor-pointer hover:!text-[var(--color-content_76)]">delete</mat-icon>
 							</div>
 						</div>
 					</div>

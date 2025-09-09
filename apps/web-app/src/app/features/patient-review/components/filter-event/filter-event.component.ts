@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatCardModule } from '@angular/material/card';
@@ -23,6 +23,9 @@ export class FilterEventComponent {
   @Input() selectedDepartmentCode: string = '';
   @Output() close = new EventEmitter<void>();
   @Output() openMedicationList = new EventEmitter<void>();
+
+  screenWidth: number;
+
   public historySearchTerm: string = '';
   public historySelectedDate: string | null = null;
   public isHistoryExpanded: boolean = false;
@@ -36,6 +39,11 @@ export class FilterEventComponent {
   patientId = this.route.snapshot.paramMap.get('patientId');
   showLabResultsInPreviousEvents = false;
   showLabResultsInFilterEvents = false;
+
+  @HostListener('window:resize', ['$event'])
+onResize(event: any) {
+  this.screenWidth = event.target.innerWidth;
+}
 
   constructor(
     private route: ActivatedRoute,
@@ -51,34 +59,35 @@ export class FilterEventComponent {
     'LAST_YEAR',
   ];
 
-  filterKeys = [{ code: 'YLE', name: 'GENERAL_MEDICINE', color: 'text-[#FFA500]' },
-        { code: 'TYÖ', name: 'OCCUPATIONAL_HEALTH_CARE', color: 'text-[#FFA500]'},
-        { code: 'SIS', name: 'INTERNAL_MEDICINE', color: 'text-[#FFA500]'},
-        { code: 'KAR', name: 'CARDIOLOGY', color: 'text-[#FFA500]'},
-        { code: 'KEU', name: 'PULMONARY_DISEASES', color: 'text-[#FFA500]'},
-        { code: 'NEU', name: 'NEUROLOGY', color: 'text-[#4CAF50]'},
-        { code: 'LAS', name: 'PEDIATRICS', color: 'text-[#5B9BD5]'},
-        { code: 'NAI', name: 'GYNECOLOGY_AND_OBSTETRICS', color: 'text-[#F7A8B8]'},
-        { code: 'SIL', name: 'OPHTHALMOLOGY', color: 'text-[#5B9BD5]'},
-        { code: 'KNK', name: 'EAR_NOSE_AND_THROAT_DISEASES', color: 'text-[#F1C40F]'},
-        { code: 'FON', name: 'PHONIATRICS', color: 'text-[#F1C40F]'},
-        { code: 'IHO', name: 'DERMATOLOGY_AND_ALLERGLOGY', color: 'text-[#FFA500]'},
-        { code: 'ONK', name: 'ONCOLOGY', color: 'text-[#FFA500]'},
-        { code: 'GER', name: 'GERIATRICS', color: 'text-[#FFA500]'},
-        { code: 'PSY', name: 'PSYCHIATRY', color: 'text-[#7F8C8D]'},
-        { code: 'KIR', name: 'SURGERY', color: 'text-[#8E735B]'},
-        { code: 'NKIR', name: 'NEUROSURGERY', color: 'text-[#8E735B]'},
-        { code: 'AKU', name: 'EMERGENCY_MEDICINE', color: 'text-[#E74C3C]'},
-        { code: 'ANE', name: 'ANESTHESIOLOGY_AND_INTENSIVE_CARE', color: 'text-[#E74C3C]'},
-        { code: 'KLF', name: 'CLINICAL_PHYSIOLOGY_AND_NUCLEAR_MEDICINE', color: 'text-[#FFA500]'},
-        { code: 'KNF', name: 'CLINICAL_NEUROPHYSIOLOGY', color: 'text-[#4CAF50]'},
-        { code: 'PAT', name: 'PATHOLOGY', color: 'text-[#FFA500]'},
-        { code: 'RAD', name: 'RADIOLOGY', color: 'text-[#2ECC71]'},
-        { code: 'PER', name: 'MEDICAL_GENETICS', color: 'text-[#FFA500]'},
-        { code: 'OIK', name: 'FORENSIC_MEDICINE', color: 'text-[#E74C3C]'}]
+  filterKeys = [{ code: 'YLE', name: 'GENERAL_MEDICINE', color: 'text-[var(--color-content_24)]' },
+        { code: 'TYÖ', name: 'OCCUPATIONAL_HEALTH_CARE', color: 'text-[var(--color-content_24)]'},
+        { code: 'SIS', name: 'INTERNAL_MEDICINE', color: 'text-[var(--color-content_24)]'},
+        { code: 'KAR', name: 'CARDIOLOGY', color: 'text-[var(--color-content_24)]'},
+        { code: 'KEU', name: 'PULMONARY_DISEASES', color: 'text-[var(--color-content_24)]'},
+        { code: 'NEU', name: 'NEUROLOGY', color: 'text-[var(--color-content_25)]'},
+        { code: 'LAS', name: 'PEDIATRICS', color: 'text-[var(--color-content_26)]'},
+        { code: 'NAI', name: 'GYNECOLOGY_AND_OBSTETRICS', color: 'text-[var(--color-content_27)]'},
+        { code: 'SIL', name: 'OPHTHALMOLOGY', color: 'text-[var(--color-content_26)]'},
+        { code: 'KNK', name: 'EAR_NOSE_AND_THROAT_DISEASES', color: 'text-[var(--color-content_28)]'},
+        { code: 'FON', name: 'PHONIATRICS', color: 'text-[var(--color-content_28)]'},
+        { code: 'IHO', name: 'DERMATOLOGY_AND_ALLERGLOGY', color: 'text-[var(--color-content_24)]'},
+        { code: 'ONK', name: 'ONCOLOGY', color: 'text-[var(--color-content_24)]'},
+        { code: 'GER', name: 'GERIATRICS', color: 'text-[var(--color-content_24)]'},
+        { code: 'PSY', name: 'PSYCHIATRY', color: 'text-[var(--color-content_29)]'},
+        { code: 'KIR', name: 'SURGERY', color: 'text-[var(--color-content_30)]'},
+        { code: 'NKIR', name: 'NEUROSURGERY', color: 'text-[var(--color-content_30)]'},
+        { code: 'AKU', name: 'EMERGENCY_MEDICINE', color: 'text-[var(--color-content_31)]'},
+        { code: 'ANE', name: 'ANESTHESIOLOGY_AND_INTENSIVE_CARE', color: 'text-[var(--color-content_31)]'},
+        { code: 'KLF', name: 'CLINICAL_PHYSIOLOGY_AND_NUCLEAR_MEDICINE', color: 'text-[var(--color-content_24)]'},
+        { code: 'KNF', name: 'CLINICAL_NEUROPHYSIOLOGY', color: 'text-[var(--color-content_25)]'},
+        { code: 'PAT', name: 'PATHOLOGY', color: 'text-[var(--color-content_24)]'},
+        { code: 'RAD', name: 'RADIOLOGY', color: 'text-[var(--color-content_32)]'},
+        { code: 'PER', name: 'MEDICAL_GENETICS', color: 'text-[var(--color-content_24)]'},
+        { code: 'OIK', name: 'FORENSIC_MEDICINE', color: 'text-[var(--color-content_31)]'}]
 
   
   ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
     this.loadAppointments();
   }
 

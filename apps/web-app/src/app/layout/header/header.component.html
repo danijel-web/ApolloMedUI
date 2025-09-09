@@ -1,36 +1,36 @@
-<mat-toolbar class="bg-white shadow-sm h-16 !pl-6 !pr-10 flex justify-between items-center !w-full">
+<mat-toolbar class="bg-[var(--color-content_73)] shadow-sm h-[64px] !pl-6 !pr-[40px] flex justify-between items-center !w-full">
 
-  <div class="flex items-center gap-2">
+  <div class="flex items-center gap-[8px]">
     <a [routerLink]="['/home']" class="cursor-pointer" (click)="logoClick()">
-      <img src="/assets/logos/logo-web-dark.png" alt="ApolloMed Logo" class="hidden lg:block h-10 w-44 rounded-full" />
-      <img src="/assets/logos/logo-web-dark-sm.png" alt="ApolloMed Logo" class="block lg:hidden h-10 w-10 rounded-full" />
+      <img src="/assets/logos/logo-web-dark.png" alt="ApolloMed Logo" class="hidden lg:block h-[40px] w-[176px]" />
+      <img src="/assets/logos/logo-web-dark-sm.png" alt="ApolloMed Logo" class="block lg:hidden h-[40px] w-[40px] rounded-full" />
     </a>
   </div>
 
-  <div class="flex justify-center lg:w-[480px] md:w-[320px] sm:w-[240px] w-[160px]">
-    <!-- <div class="bg-gray-100 border border-gray-300 rounded-full flex items-center px-4 py-1 w-full max-w-md shadow-sm relative">
+  <div class="flex justify-center w-[40%]">
+    <!-- <div class="bg-[var(--color-content_93)] border border-[var(--color-content_39)] rounded-full flex items-center px-4 py-1 w-full max-w-md shadow-sm relative">
       <input type="text" placeholder="Hae avainsanoja..."
-        class="w-full outline-none bg-transparent text-sm text-gray-700 pr-8 !placeholder-truncate" />
-      <button class="p-0 h-6 w-6 absolute right-1">
-        <mat-icon class="text-gray-500 w-6 h-6 !m-0">search</mat-icon>
+        class="w-full outline-none bg-transparent text-sm text-[var(--color-content_97)] pr-8 !placeholder-truncate" />
+      <button class="p-0 h-6 w-[var(--w_24)] absolute right-1">
+        <mat-icon class="text-gray-500 w-[var(--w_24)] h-6 !m-0">search</mat-icon>
       </button>
     </div> -->
     <app-input class="w-full" suffixIcon="search" placeholder="{{ 'SEARCH_KEYWORDS' | translate }}..."></app-input>
   </div>
 
-  <div class="flex flex-row items-center sm:gap-3 gap-1">
+  <div class="flex flex-row items-center gap-[12px] ">
     <!-- 🔥 Language Dropdown Button with Flag -->
-    <button mat-icon-button [matMenuTriggerFor]="languageMenu" class="w-6 h-6bg-gray-100 hover:bg-gray-200 rounded-full">
-      <img [src]="currentFlag" alt="Lang" class="h-6 w-6 rounded-full" />
+    <button mat-icon-button [matMenuTriggerFor]="languageMenu" class="w-[24px] h-[24px] bg-[var(--color-content_93)] hover:bg-[var(--color-content_16)] rounded-full">
+      <img [src]="currentFlag" alt="Lang" class="h-[24px] w-[24px] rounded-full" />
     </button>
 
-    <mat-menu #languageMenu="matMenu" class="min-w-[180px] py-2 px-1 rounded-lg shadow-lg">
+    <mat-menu #languageMenu="matMenu" class="min-w-[180px] py-[8px] px-[4px] rounded-[12px] shadow-lg">
       <button mat-menu-item *ngFor="let lang of languages" (click)="switchLanguage(lang.code)"
-        class="group flex items-center justify-between w-full rounded-md px-3 py-2 transition duration-150 ease-in-out hover:bg-gray-100 focus:outline-none">
+        class="group flex items-center justify-between w-full rounded-rounded-[10px] px-[12px] py-[8px] transition duration-150 ease-in-out hover:bg-[var(--color-content_93)] focus:outline-none">
 
-        <div class="flex items-center gap-3">
-          <img [src]="lang.flag" alt="{{ lang.label }}" class="h-5 w-5 rounded-full shadow-sm" />
-          <span class="text-sm font-medium text-gray-800 group-hover:text-blue-600">{{ lang.label }}</span>
+        <div class="flex items-center gap-[12px]">
+          <img [src]="lang.flag" alt="{{ lang.label }}" class="!text-[20px] h-[20px] w-[20px] rounded-full shadow-sm" />
+          <span class="text-sm font-medium text-[var(--color-content_98)] group-hover:text-blue-600">{{ lang.label }}</span>
         </div>
 
         <!-- ✅ Selected check icon -->
@@ -39,18 +39,18 @@
     </mat-menu>
 
     <!-- Notifications -->
-    <button mat-icon-button class="bg-gray-100 hover:bg-gray-200 rounded-full p-1">
+    <button mat-icon-button class="bg-[var(--color-content_93)] hover:bg-[var(--color-content_16)] rounded-full p-[4px]">
       <mat-icon>notifications_none</mat-icon>
     </button>
 
     <!-- User Profile Dropdown -->
-    <button mat-icon-button class="bg-gray-100 hover:bg-gray-200 rounded-full p-1" [matMenuTriggerFor]="userMenu">
+    <button mat-icon-button class="bg-[var(--color-content_93)] hover:bg-[var(--color-content_16)] rounded-full p-[4px]" [matMenuTriggerFor]="userMenu">
       <mat-icon>account_circle</mat-icon>
       <mat-icon>arrow_drop_down</mat-icon>
     </button>
 
     <mat-menu #userMenu="matMenu">
-      <div class="px-4 py-2 text-sm text-muted" style="font-weight: 500;">
+      <div class="px-[16px] py-[8px] text-sm text-muted font-medium">
         {{ userName }}!
       </div>
       <button mat-menu-item (click)="goToProfile()">

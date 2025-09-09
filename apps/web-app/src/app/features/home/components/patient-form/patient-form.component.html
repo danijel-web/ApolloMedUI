@@ -1,17 +1,18 @@
 <form [formGroup]="visitForm" (ngSubmit)="submitForm()">
-  <div class="max-w-2xl mx-auto px-8 py-6 bg-white rounded-xl shadow-md mt-6 flex flex-col gap-y-6">
+  <div class="max-w-[var(--w_672)] mx-[var(--mx_auto)] px-[var(--px_32)] py-[var(--py_24)] bg-[var(--color-content_73)] rounded-[var(--rounded_16)] shadow-md mt-[var(--mt_24)] flex flex-col gap-y-6">
     <!-- Header -->
-    <div class="flex justify-between font-medium text-[14px] text-[#757575] pb-2 border-b-[1px] border-[#DFDFDF]">
+    <div class="flex justify-between font-[var(--font_medium)]  3xl:!text-[14px] 2xl:!text-[12.5px] !!text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]
+     text-[var(--color-content_11)] pb-[var(--pb_8)] border-b-[1px] border-[var(--color-content_39)]">
       <p><span class="font-semibold">Tuomas Veikko Kerola, Helsinki Hospital, </span> <span>Cardiology
           Department</span></p>
-      <div class="flex items-center gap-1">
+      <div class="flex items-center gap-[var(--gap_4)]">
         <span>29/10/2024 14:49</span>
-        <mat-icon class="!text-[16px] !w-4 !h-4 cursor-pointer">edit</mat-icon>
+        <mat-icon class="3xl:!text-[16px] 2xl:!text-[14.5px]!text-[12.5px] !w-[var(--w_16)] !h-[var(--h_16)] cursor-pointer">edit</mat-icon>
       </div>
     </div>
 
     <div class="w-full flex flex-col gap-y-2">
-      <label class="block text-sm text-gray-700">Patient Full Name:</label>
+      <label class="block text-sm text-[var(--color-content_97)]">Patient Full Name:</label>
       <app-input placeholder="Enter full name" type="text" name="fullName" id="fullName"
         [validationPattern]="namePattern" errorMessage="Please enter a valid name (2-50 characters, letters only)"
         [value]="fullNameValue" (valueChange)="onFullNameChange($event)"
@@ -19,15 +20,15 @@
       </app-input>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="grid grid-cols-2 gap-[var(--gap_16)]">
       <div class="w-full flex flex-col gap-y-2">
-        <label class="block text-sm text-gray-700">Date of Birth:</label>
+        <label class="block text-sm text-[var(--color-content_97)]">Date of Birth:</label>
         <app-input placeholder="DD/MM/YYYY" type="text" name="birthDate" id="birthDate" [value]="birthDateValue"
           (valueChange)="onBirthDateChange($event)" [readonly]="false" [disabled]="false">
         </app-input>
       </div>
       <div class="w-full flex flex-col gap-y-2">
-        <label class="block text-sm text-gray-700">Patient ID:</label>
+        <label class="block text-sm text-[var(--color-content_97)]">Patient ID:</label>
         <app-input placeholder="123456-789A" type="text" name="patientId" id="patientId"
           [validationPattern]="patientIdPattern" errorMessage="Please enter a valid patient ID (format: 123456-789A)"
           [value]="patientIdValue" (valueChange)="onPatientIdChange($event)"
@@ -37,22 +38,22 @@
     </div>
 
     <div class="w-full flex flex-col gap-y-2">
-      <label class="block text-sm text-gray-700">Event Type:</label>
+      <label class="block text-sm text-[var(--color-content_97)]">Event Type:</label>
       <app-input placeholder="Enter event type" type="text" name="eventType" id="eventType" [value]="eventTypeValue"
         (valueChange)="onEventTypeChange($event)" [readonly]="false" [disabled]="false">
       </app-input>
     </div>
 
     <div class="w-full flex flex-col gap-y-2">
-      <label class="block text-sm text-gray-700">Visit Reason:</label>
+      <label class="block text-sm text-[var(--color-content_97)]">Visit Reason:</label>
       <app-input placeholder="Enter visit reason" type="text" name="visitReason" id="visitReason"
         [value]="visitReasonValue" (valueChange)="onVisitReasonChange($event)" [readonly]="false" [disabled]="false">
       </app-input>
     </div>
 
     <div>
-      <label class="block text-sm text-gray-700">Status:</label>
-      <mat-radio-group formControlName="status" class="flex gap-4">
+      <label class="block text-sm text-[var(--color-content_97)]">Status:</label>
+      <mat-radio-group formControlName="status" class="flex gap-[var(--gap_16)]">
         <mat-radio-button value="Draft">Draft</mat-radio-button>
         <mat-radio-button value="Completed">Completed</mat-radio-button>
         <mat-radio-button value="Approved">Approved</mat-radio-button>
@@ -60,40 +61,41 @@
     </div>
 
     <div class="w-full flex flex-col gap-y-2">
-      <label class="block text-sm text-gray-700">Doctor:</label>
+      <label class="block text-sm text-[var(--color-content_97)]">Doctor:</label>
       <app-input placeholder="Doctor name" type="text" name="doctor" id="doctor" [value]="doctorValue" [readonly]="true"
         [disabled]="true">
       </app-input>
     </div>
 
     <div>
-      <label class="block text-sm text-gray-700 mb-2">Appointment Date & Time:</label>
+      <label class="block text-sm text-[var(--color-content_97)] mb-[var(--mb_8)]">Appointment Date & Time:</label>
       <app-date-time-picker [value]="visitDateValue" (valueChange)="onVisitDateChange($event)">
       </app-date-time-picker>
     </div>
 
     <div>
-      <label class="block text-sm text-gray-700">Additional Notes:</label>
+      <label class="block text-sm text-[var(--color-content_97)]">Additional Notes:</label>
       <div class="relative">
         <textarea formControlName="notes" rows="3" name="notes" id="notes"
-          class="w-full pl-2 py-2 pr-6 rounded-sm shadow-sm placeholder-[#717680] border border-[#dfdfdf] focus:border-gray-400 focus:ring-2 focus:ring-gray-100 bg-white text-[#464646] outline-none transition text-[15px]"></textarea>
+          class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px]  3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
+          w-full pl-[var(--pl_8)] py-[var(--py_8)] pr-[var(--pr_24)] rounded-rounded-[var(--rounded_4)] shadow-sm placeholder-[var(--color-content_2)] border border-[var(--color-content_39)] focus:border-[var(--color-content_94)] focus:ring-2 focus:ring-[var(--color-content_93)] bg-[var(--color-content_73)] text-[var(--color-content_5)] outline-none transition"></textarea>
 
         <mat-icon
-          class="!text-gray-400 hover:!text-gray-600 cursor-pointer absolute right-2 top-1/2 -translate-y-1/2">mic</mat-icon>
+          class="!text-[var(--color-content_94)] hover:!text-[var(--color-content_96)] cursor-pointer absolute right-[var(--right_8)] top-1/2 -translate-y-1/2">mic</mat-icon>
       </div>
     </div>
 
-    <div class="flex justify-end gap-3">
+    <div class="flex justify-end gap-[var(--gap_12)]">
       <button mat-raised-button color="primary" type="submit"
-        class="!bg-[#0880EA] !rounded-md !px-4 !py-2 !text-white flex items-center justify-center gap-2"
+        class="!bg-[var(--color-content_74)] !rounded-[var(--rounded_10)] !px-[var(--px_16)] !py-[var(--py_8)] !text-[var(--color-content_73)] flex items-center justify-center gap-[var(--gap_8)]"
         [disabled]="loading">
         <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
-        <p *ngIf="!loading" class="py-1">Create Event</p>
+        <p *ngIf="!loading" class="py-[var(--py_4)]">Create Event</p>
       </button>
 
       <button mat-raised-button type="button" (click)="closeForm()"
-        class="!bg-[#C6CED9] !rounded-md !px-4 !py-2 !py- !text-white">
-        <p class="py-1">Close</p>
+        class="!bg-[var(--color-content_75)] !rounded-[var(--rounded_10)] !px-[var(--px_16)] !py-[var(--py_8)] !py- !text-[var(--color-content_73)]">
+        <p class="py-[var(--py_4)]">Close</p>
       </button>
     </div>
   </div>

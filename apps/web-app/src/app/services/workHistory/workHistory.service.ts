@@ -12,7 +12,6 @@ export class WorkHistoryService {
     let workHistorys = dummyWorkHistory
     .filter(workData => workData.user === user && workData.year === year && workData.month === month)
     .filter(workData => parseInt(workData.day) >= parseInt(startDay) && parseInt(workData.day) <= parseInt(endDay));
-    console.log(workHistorys)
     return of (workHistorys ? workHistorys : []);
   }
 }

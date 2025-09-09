@@ -1,19 +1,23 @@
-<div class="border border-[#DBDEE2] rounded-xl px-6 pt-6 bg-white mb-10">
-  <h3 class="text-[20px] font-semibold mb-6">{{ 'RECENT_PATIENTS' | translate }}</h3>
-  <div class="relative mb-6">
+<div class="border border-[var(--color-content_38)] rounded-[var(--rounded_16)] px-[var(--px_24)] pt-[var(--pt_24)] bg-[var(--color-content_73)] flex flex-col"
+     [ngStyle]="{ height: recentPatientsHeight }">
+  <p class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px] 
+           font-[var(--font_semi)] mb-[var(--mb_24)] text-[var(--color-content_76)]">{{ 'RECENT_PATIENTS' | translate }}</p>
+  <div class="relative mb-[var(--mb_24)]">
     <app-input placeholder="{{ 'SEARCH_PATIENT' | translate }}" [(value)]="searchPatient" suffixIcon="search"></app-input>
   </div>
-  <ul class="divide-y divide-[#efefef] h-[calc(100vh-755px)] overflow-y-auto hide-scrollbar">
-    <ng-container *ngIf="filteredPatientData.length > 0; else noPatient">
-      <li *ngFor="let p of filteredPatientData" class="py-3 flex items-center gap-[6px]">
-        <mat-icon class="!text-[20px] !w-[20px] !h-[20px]">chevron_right</mat-icon> 
-        <div class="text-[15px] text-[#111320] leading-[20px]">{{ p.name }}</div>
-        <div class="text-[15px] text-[#111320] leading-[20px] hover-show-test">|</div>
-        <div class="text-[15px] text-[#111320] leading-[20px] test-on-hover">{{ p.test }}</div>
-      </li>
-    </ng-container>
-    <ng-template #noPatient>
-      <li class="py-3 text-center text-[#888]">{{ 'NO_PATIENT' | translate }}</li>
-    </ng-template>
-  </ul>
+  <div  class="overflow-y-auto hide-scrollbar flex-1 min-h-0">
+    <ul class="divide-y divide-[var(--color-content_46)]">
+      <ng-container *ngIf="filteredPatientData.length > 0; else noPatient">
+        <li *ngFor="let p of filteredPatientData" class="py-[var(--py_12)] flex items-center gap-[var(--gap_6)]">
+          <mat-icon class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] !w-[var(--w_20)] !h-[var(--h_20)]">chevron_right</mat-icon> 
+          <div class="3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px] text-[var(--color-content_76)]">{{ p.name }}</div>
+          <div class="3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px] text-[var(--color-content_76)] hover-show-test">|</div>
+          <div class="3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px] text-[var(--color-content_76)] test-on-hover">{{ p.test }}</div>
+        </li>
+      </ng-container>
+      <ng-template #noPatient>
+        <li class="[var(--py_12)] text-center text-[var(--color-content_79)]">{{ 'NO_PATIENT' | translate }}</li>
+      </ng-template>
+    </ul>
+  </div>
 </div>

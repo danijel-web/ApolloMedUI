@@ -1,9 +1,10 @@
 <div class="relative w-full">
-    <mat-form-field appearance="outline" class="w-15 !h-[42px] mt-2">
+    <mat-form-field appearance="outline" class="w-[var(--w_60)] !h-[var(--h_42)] mt-[var(--mt_8)]">
         <input matInput [matDatepicker]="datePicker" [(ngModel)]="date" (ngModelChange)="onValueChange($event)"
-            class="!hidden w-[0px] h-[40px] rounded-lg border border-[#E2E5E9] px-4 bg-white text-[#464646] text-[15px] shadow-sm focus:border-blue-400 focus:ring-2 focus:ring-gray-100 transition"
+            class="3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px]
+            !hidden w-[var(--w_0)] h-[var(--h_40)] rounded-[var(--rounded_12)] border border-[var(--color-content_40)] px-[var(--px_16)] bg-[var(--color-content_73)] text-[var(--color-content_5)]  shadow-sm focus:border-blue-400 focus:ring-2 focus:ring-[var(--color-content_93)] transition"
             [placeholder]="placeholder" autocomplete="off">
-        <mat-datepicker-toggle class="p-[0px]" matSuffix [for]="datePicker">
+        <mat-datepicker-toggle class="p-[var(--p_0)]" matSuffix [for]="datePicker">
             <mat-icon class="!z-100">calendar_today</mat-icon>
         </mat-datepicker-toggle>
         <mat-datepicker #datePicker></mat-datepicker>

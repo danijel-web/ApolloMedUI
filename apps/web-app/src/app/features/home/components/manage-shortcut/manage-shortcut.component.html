@@ -1,18 +1,21 @@
-<mat-card class="max-w-[540px] w-[100%] min-h-[360px] !bg-white">
-  <div class="p-6">
+<mat-card class="max-w-[var(--w_540)] w-full min-h-[var(--h_360)] !bg-[var(--color-content_73)]">
+  <div class="p-[var(--p_24)]">
     <div class="w-full flex flex-row justify-end">
-      <mat-icon class="!text-gray-700 hover:!text-gray-900 cursor-pointer " (click)="dialogRef.close()">close</mat-icon>
+      <mat-icon class="!text-[var(--color-content_97)] hover:!text-[var(--color-content_76)] cursor-pointer " (click)="dialogRef.close()">close</mat-icon>
     </div>
-    <h2 class="text-[20px] font-medium text-gray-800 mt-2 mb-6">{{ 'MANAGE_SHORTCUTS' |  translate }}</h2>
+    <p class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px]
+              3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
+              font-[var(--font_medium)] text-[var(--color-content_98)] mt-[var(--mt_8)] mb-[var(--mb_24)]">{{ 'MANAGE_SHORTCUTS' |  translate }}</p>
 
-    <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-[var(--gap_16)]">
       <div *ngFor="let action of actions; let i = index"
-        class="flex items-center justify-between p-4 border border-gray-200 rounded">
-        <div class="flex items-center gap-4">
-          <mat-icon class="text-gray-700">{{ action.icon | translate }}</mat-icon>
+        class="flex items-center justify-between p-[var(--p_16)] border border-[var(--color-content_16)] rounded">
+        <div class="flex items-center gap-[var(--gap_16)]">
+          <mat-icon class="text-[var(--color-content_97)]">{{ action.icon | translate }}</mat-icon>
           <div class="flex flex-col">
-            <p class="text-[16px] text-gray-800 truncate">{{ action.name | translate }}</p>
-            <p class="text-[12px] text-gray-800 truncate">{{ action.destination | translate }}</p>
+            <p class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+             text-[var(--color-content_98)] truncate">{{ action.name | translate }}</p>
+            <p class="text-[12px] text-[var(--color-content_98)] truncate">{{ action.destination | translate }}</p>
           </div>
         </div>
         <mat-checkbox [checked]="action.isActive" (change)="onCheckboxChange(i, $event.checked)">

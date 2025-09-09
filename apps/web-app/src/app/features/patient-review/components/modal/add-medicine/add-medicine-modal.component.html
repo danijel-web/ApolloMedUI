@@ -1,48 +1,58 @@
 <div class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">
-  <div class="relative w-[300px] md:w-[628px] min-h-[200px] rounded-[12px] bg-white">
-    <div class="px-8 py-4 bg-[#F2F4F7] rounded-t-[12px] border border-[#DFDFDF]">
-      <div class="text-[#343434] text-[24px] font-semibold">{{ 'PRESCRIBE_NEW_MEDICATION' | translate }}</div>
-      <div class="text-[#343434] text-[18px] mt-1">{{ 'FILL_IN_THE_FORM_BELOW_TO_PRESCRIBE_A_NEW_MEDICATION' | translate }}.</div>
+  <div class="relative w-[var(--w_628)] min-h-[var(--h_200)] rounded-[var(--rounded_12)] bg-[var(--color-content_73)]">
+    <div class="px-[var(--px_32)] py-[var(--py_24)] bg-[var(--color-content_35)] rounded-t-[var(--rounded_12)] border border-[var(--color-content_39)]">
+      <div class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
+                  text-[var(--color-content_22)] font-[var(--font_semi)]">{{ 'PRESCRIBE_NEW_MEDICATION' | translate }}</div>
+      <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+      3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+      text-[var(--color-content_22)] mt-[var(--mt_5)]">{{ 'FILL_IN_THE_FORM_BELOW_TO_PRESCRIBE_A_NEW_MEDICATION' | translate }}.</div>
     </div>
-    <div class="px-8 py-4 bg-white rounded-b-[12px] border border-[#DFDFDF] max-h-[calc(90vh-160px)] overflow-y-auto hode-scrollbar">
-      <div class="flex flex-row items-center justify-between border-b-[1px] border-[#DFDFDF] pb-2">
-        <span class="text-[14px] text-[#757575] font-semibold">{{ patient?.fullName }}, {{ patient?.city }}</span>
-        <div class="flex flex-row items-center gap-2">
-          <span class="text-[14px] text-[#757575] font-semibold">{{ patient?.updatedAt }}</span>
-          <mat-icon class="!text-[14px] !text-[#757575] !cursor-pointer !w-[14px] !h-[14px]">edit</mat-icon>
+    <div class="px-[var(--px_32)] py-[var(--py_24)] bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)] border border-[var(--color-content_39)] max-h-[calc(90vh-160px)] overflow-y-auto ">
+      <div class="flex flex-row items-center justify-between border-b-[1px] border-[var(--color-content_39)] pb-[var(--pb_8)]">
+        <span class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] text-[var(--color-content_11)] font-[var(--font_semi)]">{{ patient?.fullName }}, {{ patient?.city }}</span>
+        <div class="flex flex-row items-center gap-[var(--gap_8)]">
+          <span class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] text-[var(--color-content_11)] font-[var(--font_semi)]">{{ patient?.updatedAt }}</span>
+          <mat-icon class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] !text-[var(--color-content_11)] !cursor-pointer !w-[var(--w_14)] !h-[var(--h_14)]">edit</mat-icon>
         </div>
       </div>
-      <div class="mt-6 flex flex-col gap-4 border-b-[1px] border-[#DFDFDF] pb-4">
-        <div class="text-[20px] text-[#111320] font-semibold">{{ 'PATIENT_INFORMATION' | translate }}</div>
-        <div class="md:flex grid grid-cols-1 md:flex-row gap-4 items-center">
+      <div class="mt-[var(--mt_24)] flex flex-col gap-[var(--gap_24)] border-b-[1px] border-[var(--color-content_39)] pb-[var(--pb_24)]">
+        <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
+         text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'PATIENT_INFORMATION' | translate }}</div>
+        <div class="flex md:flex-row flex-col gap-[var(--gap_16)] md:items-end">
           <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'NAME' | translate }}:</label>
+            <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+               block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'NAME' | translate }}:</label>
             <app-input [disabled]="true" [(value)]="patient.fullName"></app-input>
           </div>
           <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}:</label>
+            <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+               block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}:</label>
             <app-input [disabled]="true"[(value)]="patient.patientId"></app-input>
           </div>
         </div>
-        <div class="md:flex grid grid-cols-1 md:flex-row gap-4">
+        <div class="flex md:flex-row flex-col gap-[var(--gap_16)] md:items-end">
           <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'IDENTIFICATION_METHOD' | translate }}:</label>
+            <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+               block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'IDENTIFICATION_METHOD' | translate }}:</label>
             <app-select placeholder="{{ 'SELECT' | translate }}" [options]="identificationMethodOptions" [(value)]="identificationMethod"></app-select>
-            <div *ngIf="identificationMethodError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            <div *ngIf="identificationMethodError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'ADDITIONAL_EXPLANATION' | translate }}:</label>
+            <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+               block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'ADDITIONAL_EXPLANATION' | translate }}:</label>
             <app-input [(value)]="additionalExplanation"></app-input>
-            <div *ngIf="additionalExplanationError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            <div *ngIf="additionalExplanationError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
         </div>
       </div>
 
-      <div class="mt-6 flex flex-col gap-4 border-b-[1px] border-[#DFDFDF] pb-4">
-        <div class="text-[20px] text-[#111320] font-semibold">{{ 'PRESCRIBE_MEDICATION' | translate }}</div>
-        <div class="flex flex-row gap-4 items-center">
+      <div class="mt-[var(--mt_24)] flex flex-col gap-[var(--gap_24)] border-b-[1px] border-[var(--color-content_39)] pb-[var(--pb_24)]">
+        <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
+         text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'PRESCRIBE_MEDICATION' | translate }}</div>
+        <div class="flex flex-row gap-[var(--gap_16)] items-center">
           <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'CHOOSE_MEDICINE' | translate }}:</label>
+            <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+               block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'CHOOSE_MEDICINE' | translate }}:</label>
             <app-autocomplete-select
               [options]="medicineOptions"
               [(value)]="medicine"
@@ -50,45 +60,49 @@
               suffixIcon="mic_none"
               placeholder="{{ 'WRITE_THE_NAME_OF_THE_INGREDIENT...' | translate }}"
             ></app-autocomplete-select>
-            <div *ngIf="medicineError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            <div *ngIf="medicineError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
         </div>
-        <div class="md:flex grid grid-cols-1 md:flex-row gap-4">
+        <div class="flex md:flex-row flex-col gap-[var(--gap_16)]">
           <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'TABLET' | translate }}:</label>
+            <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+              block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'TABLET' | translate }}:</label>
             <app-input [(value)]="tablet"></app-input>
-            <div *ngIf="tabletError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            <div *ngIf="tabletError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'DOSE' | translate }}:</label>
+            <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+              block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'DOSE' | translate }}:</label>
             <app-input [(value)]="dose"></app-input>
-            <div *ngIf="doseError" class="text-red-500 text-sm mt-2">{{ doseErrorMessage | translate }}</div>
+            <div *ngIf="doseError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ doseErrorMessage | translate }}</div>
           </div>
         </div>
-        <div class="md:flex grid grid-cols-1 md:flex-row gap-4">
+        <div class="flex md:flex-row flex-col gap-[var(--gap_16)]">
           <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">{{ 'ROUTE' | translate }}:</label>
+            <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+              block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'ROUTE' | translate }}:</label>
             <app-input [(value)]="route"></app-input>
-            <div *ngIf="routeError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            <div *ngIf="routeError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
           <div class="flex-1">
-            <label class="block mb-2 text-[18px] text-[#464646]">Status:</label>
+            <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+              block mb-[var(--mb_10)] text-[var(--color-content_5)]">Status:</label>
             <app-input [(value)]="status"></app-input>
-            <div *ngIf="statusError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            <div *ngIf="statusError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           </div>
         </div>
       </div>
 
-      <div class="flex flex-row gap-2 items-center justify-end mt-4">
+      <div class="flex flex-row gap-[var(--gap_26)] items-center justify-end mt-[var(--mt_24)]">
         <div>
-          <div class="p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]" (click)="save()" style="box-shadow: 0px 1px 2px #46464614;">
-            <div class="!text-[16px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+          <div class="p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow" (click)="save()">
+            <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
           </div>
         </div>
         <div>
-          <div class="p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #46464614;"
+          <div class="p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow"
                 (click)="closeModal()">
-            <div class="!text-[16px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
+            <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
           </div>
         </div>
       </div>

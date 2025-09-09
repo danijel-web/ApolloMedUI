@@ -1,4 +1,24 @@
 /* Custom styles for app-select component can be added here if needed */
 .app-select-root {
   box-shadow: 0px 3px 6px #32323214;
+}
+
+:host {
+  display: block;
+}
+
+@media (max-width: 1279px) {
+  .app-select-root,
+  .app-select-root > button {
+    height: 37.8px !important;
+    font-size: 13.5px !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .app-select-root,
+  .app-select-root > button {
+    height: 42px !important;
+    font-size: 15px !important;
+  }
 } 

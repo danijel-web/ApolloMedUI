@@ -1,92 +1,101 @@
-<div class="flex flex-col gap-6">
+<div class="flex flex-col gap-[var(--gap_24)]">
 
-  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
-    <div class="flex flex-col gap-4">
-      <label class="block text-[18px] leading-[24px] font-semibold text-[#464646]">{{ 'CHOOSING_A_LABORATORY_TEST' | translate }}</label>
+  <div class="flex flex-col gap-[var(--gap_24)] border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_24)]">
+    <div class="flex flex-col gap-[var(--gap_16)]">
+      <label class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
+      block font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'CHOOSING_A_LABORATORY_TEST' | translate }}</label>
       <div>
         <app-select [options]="data.laboratoryTestOptions" [(value)]="data.laboratoryTest" (valueChange)="onFieldChange()" placeholder="{{ 'UNIT_INFORMATION' | translate }}" suffixIcon="edit"></app-select>
-        <div *ngIf="laboratoryTestError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+        <div *ngIf="laboratoryTestError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
-      
     </div>
 
-    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 mt-2 items-center' : 'grid grid-cols-1 gap-4 mt-2 items-center'">
+    <div class="flex gap-[var(--gap_16)] mt-[var(--mt_8)]" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
       <!-- Select component -->
-      <div class="flex flex-col gap-[10px] w-full">
-        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'SAMPLE_COLLECTION_SITE' | translate }}:</label>
+      <div class="flex flex-col gap-[var(--gap_10)] w-full">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+        block text-[var(--color-content_5)]">{{ 'SAMPLE_COLLECTION_SITE' | translate }}:</label>
         <div >
-          <app-select placeholder="{{ 'SELECT' | translate }}" class="!h-[42px]" [options]="data.sampleCollectionOptions" [(value)]="data.sampleCollection" (valueChange)="onFieldChange()"></app-select>
-          <div *ngIf="sampleCollectionError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+          <app-select placeholder="{{ 'SELECT' | translate }}" class="!h-[var(--h_42)]" [options]="data.sampleCollectionOptions" [(value)]="data.sampleCollection" (valueChange)="onFieldChange()"></app-select>
+          <div *ngIf="sampleCollectionError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         
       </div>
       <!-- Radio group -->
-      <div class="flex flex-col gap-[19px] w-full">
-        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'REFERRAL_TYPE' | translate }}</label>
-        <div class="flex flex-row gap-4 items-center">
-          <div class="flex flex-row items-center gap-2 cursor-pointer text-[18px] leading-[24px] text-[#464646]">
+      <div class="flex flex-col gap-[var(--gap_19)] w-full">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+        block text-[var(--color-content_5)]">{{ 'REFERRAL_TYPE' | translate }}</label>
+        <div class="flex flex-row gap-[var(--gap_8)] items-center">
+          <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+          flex flex-row items-center gap-[var(--gap_8)] cursor-pointer text-[var(--color-content_5)]">
             <input type="radio" [(ngModel)]="data.referralType" name="referralType" value="single" (ngModelChange)="onFieldChange()">
-            <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'SINGLE' | translate }}</label>
+            <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)]">{{ 'SINGLE' | translate }}</label>
           </div>
-          <div class="flex flex-row items-center gap-2 cursor-pointer text-[18px] leading-[24px] text-[#464646]">
+          <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]  flex flex-row items-center gap-[var(--gap_8)] cursor-pointer text-[var(--color-content_5)]">
             <input type="radio" [(ngModel)]="data.referralType" name="referralType" value="series" (ngModelChange)="onFieldChange()">
-            <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'SERIES' | translate }}</label>
+            <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)]">{{ 'SERIES' | translate }}</label>
           </div>
-          <div class="flex flex-row items-center gap-2 cursor-pointer text-[18px] leading-[24px] text-[#464646]">
+          <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+          flex flex-row items-center gap-[var(--gap_8)] cursor-pointer text-[var(--color-content_5)]">
             <input type="radio" [(ngModel)]="data.referralType" name="referralType" value="duration" (ngModelChange)="onFieldChange()">
-            <label class="text-[18px] leading-[24px] text-[#464646]">{{ 'DURATION' | translate }}</label>
+            <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)]">{{ 'DURATION' | translate }}</label>
           </div>
         </div>
       </div> 
     </div>
 
-    <div class="flex flex-row gap-4">
-      <div class="flex flex-col gap-[10px] flex-1">
-        <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'SAMPLE_COLLECTION_TIME' | translate }}:*</label>
+    <div class="flex flex-row gap-[var(--gap_10)]">
+      <div class="flex flex-col gap-[var(--gap_10)] flex-1">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+        block text-[var(--color-content_5)]">{{ 'SAMPLE_COLLECTION_TIME' | translate }}:*</label>
         <div>
-          <app-date-picker class="!h-[42px]" 
+          <app-date-picker class="!h-[var(--h_42)]" 
             placeholder="{{ 'SELECT_SAMPLE_COLLECTION_TIME' | translate }}" 
             [(value)]="data.sampleCollectionTime" 
             (valueChange)="onFieldChange()"></app-date-picker>
-            <div *ngIf="sampleCollectionTimeError" class="text-red-500 text-sm mt-2">{{ 'INVALID_INPUT' | translate }}</div>
+            <div *ngIf="sampleCollectionTimeError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'INVALID_INPUT' | translate }}</div>
         </div>
       </div>
       <div class="flex-1"></div>
     </div>
     
-    <div class="flex flex-col gap-[10px]">
-      <label class="block text-[18px] leading-[24px] text-[#464646]">{{ 'ADDITIONAL_INFORMATION' | translate }} *</label>
+    <div class="flex flex-col gap-[var(--gap_10)]">
+      <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+      block text-[var(--color-content_5)]">{{ 'ADDITIONAL_INFORMATION' | translate }} *</label>
       <textarea 
       [(ngModel)]="data.additionalInformation" 
       placeholder="{{ 'ADDITIONAL_INFORMATION' | translate }}..." 
       rows="5"
-      style="box-shadow: 0px 3px 6px #32323214;"
-       class="w-full border border-[#dfdfdf] rounded px-4 py-2 focus:outline-none focus:border-blue-400 resize-none" 
+       class=" box-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] focus:outline-none focus:border-blue-400 resize-none" 
       (ngModelChange)="onFieldChange()"></textarea>
     </div>
   </div>
 
-  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
-    <div class="text-[20px] leading-[27px] text-[#464646] font-semibold">{{ 'LAB_TEST_ORDER' | translate }}</div>
+  <div class="flex flex-col gap-[var(--gap_24)] border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_32)]">
+    <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
+     text-[var(--color-content_5)] font-[var(--font_semi)]">{{ 'LAB_TEST_ORDER' | translate }}</div>
     <div class="flex">
-      <div class="flex flex-row items-center justify-start shadow-sm cursor-pointer bg-[#00447f] transition gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[10px] rounded-[6px]"
+      <div class="flex flex-row items-center justify-start shadow-sm cursor-pointer bg-[var(--color-content_12)] transition gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--pl_10)] rounded-[var(--rounded_6)]"
           (click)="onOpenTestOrderModal()">
-        <mat-icon class="!text-white !text-[12px] !w-[12px] !h-[12px]">add</mat-icon>
-        <div class="!text-[13px] leading-[17px] text-white text-center">{{ 'SELECT_TESTS_FROM_LIST' | translate }}</div>
+        <mat-icon class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] !text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]">add</mat-icon>
+        <div class="3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] text-[var(--color-content_73)] text-center">{{ 'SELECT_TESTS_FROM_LIST' | translate }}</div>
       </div>
     </div>
   </div>
 
-  <div class="flex flex-col gap-6 border-b-[1px] border-[#e1e1e1] pb-6">
-    <div class="font-semibold text-[20px] leading-[27px] text-[#464646]">{{ 'SUMMARY' | translate }}</div>
-    <div class="flex flex-col gap-2">
-      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
-        <div class="w-[200px] text-[#8C8C8C] text-[18px] leading-[24px]">{{ 'PATIENT' | translate }}:</div>
-        <div class="text-[#464646]"> {{ patient?.fullName }}</div>
+  <div class="flex flex-col gap-[var(--gap_24)] border-b-[1px] border-[var(--color-content_72)] pb-[var(--pb_24)]">
+    <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px] 
+    font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'SUMMARY' | translate }}</div>
+    <div class="flex flex-col gap-[var(--gap_8)]">
+      <div class="flex flex-row gap-[var(--gap_8)]">
+        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+            w-[var(--w_200)] text-[var(--color-content_15)]">{{ 'PATIENT' | translate }}:</div>
+        <div class="text-[var(--color-content_5)]"> {{ patient?.fullName }}</div>
       </div>
-      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
-        <div class="w-[200px] text-[#8C8C8C] text-[18px] leading-[24px]">{{ 'ORDERED_TESTS' | translate }}:</div> 
-        <div class="text-[#464646]">
+      <div class="flex flex-row gap-[var(--gap_8)]">
+        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+            w-[var(--w_200)] text-[var(--color-content_15)]">{{ 'ORDERED_TESTS' | translate }}:</div> 
+        <div class="text-[var(--color-content_5)]">
           <ng-container *ngIf="data.selectedTestOrder?.length; else noTests">
             <ul>
               <li *ngFor="let test of data.selectedTestOrder">
@@ -100,38 +109,45 @@
           </ng-template>
         </div>
       </div>
-      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
-        <div class="w-[200px] text-[#8C8C8C] text-[18px] leading-[24px]">{{ 'PRIORITY' | translate }}:</div>
-        <div class="text-[#464646]"></div>
+      <div class="flex flex-row gap-[var(--gap_8)]">
+        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+                w-[var(--w_200)] text-[var(--color-content_15)]">{{ 'PRIORITY' | translate }}:</div>
+        <div class="text-[var(--color-content_5)]"></div>
       </div>
-      <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2' : 'grid grid-cols-1 gap-2'">
-        <div class="w-[200px] text-[#8C8C8C] text-[18px] leading-[24px]">{{ 'INSTRUCTIONS' | translate }}:</div>
-        <div class="text-[#464646]"></div>
+      <div class="flex flex-row gap-[var(--gap_8)]">
+        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+                w-[var(--w_200)] text-[var(--color-content_15)]">{{ 'INSTRUCTIONS' | translate }}:</div>
+        <div class="text-[var(--color-content_5)]"></div>
       </div>
     </div>
   </div>
 
-  <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-4 items-center justify-between mb-5' : 'grid grid-cols-1 gap-4 items-center justify-between mb-5'">
-    <div class="flex flex-row gap-2 items-center">
-      <mat-icon class="!text-[#8c8c8c] !text-[16px] !w-[16px] !h-[16px]">edit</mat-icon>
-      <div class="text-[#8c8c8c] text-[18px] leading-[24px]">{{ 'SAVE_DRAFT' | translate }}</div>
+  <div class="flex gap-[var(--gap_8)] justify-between mb-[var(--mb_20)]"  [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+    <div class="flex flex-row gap-[var(--gap_8)] items-center">
+      <mat-icon class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 
+      !text-[var(--color-content_15)] !w-[var(--w_16)] !h-[var(--h_16)]">edit</mat-icon>
+      <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+      text-[var(--color-content_15)]">{{ 'SAVE_DRAFT' | translate }}</div>
     </div>
 
-    <div [ngClass]="screenWidth >= 1300 ? 'flex flex-row gap-2 items-center justify-end' : 'grid grid-cols-1 gap-2 items-center justify-end'">
+    <div class="flex gap-[var(--gap_8)] justify-end"  [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
       <div (click)="onSaveClick()">
-        <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;">
-          <div class="!text-[16px] leading-[21px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+        <div class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)]">
+          <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+           text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
         </div>
       </div>
       <div>
-          <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#00447f] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;">
-              <div class="!text-[16px] leading-[21px] text-[#f0f7fd] flex text-center items-center">{{ 'EXPORT_VISIT_NOTE' | translate }}</div>
+          <div class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_12)] transition py-[var(--py_12)] rounded-[var(--rounded_6)]">
+              <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_73)] flex text-center items-center">{{ 'EXPORT_VISIT_NOTE' | translate }}</div>
           </div>
+
       </div>
       <div>
-          <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[6px]" style="box-shadow: 0px 1px 2px #4646461A;"
+          <div class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[var(--py_12)] rounded-[var(--rounded_6)]"
               (click)="onCloseSidebar()">
-              <div class="!text-[16px] leading-[21px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
+              <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+               text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
           </div>
       </div>
     </div>

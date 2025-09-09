@@ -76,9 +76,6 @@ export class PermissionService {
       // Update signals
       this._userRoles.set(roles);
       this._userPermissions.set(permissions);
-
-      console.log('Loaded Roles Signal:', this._userRoles());
-      console.log('Loaded Permissions Signal:', this._userPermissions());
     } else {
        // Clear signals if no claims found
       this._userRoles.set([]);

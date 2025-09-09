@@ -10,3 +10,7 @@
     display: none;
     /* Chrome/Safari/Webkit */
 }
+
+.department-h-bar-scrollable.dragging {
+  cursor: grabbing !important;
+}

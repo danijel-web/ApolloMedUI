@@ -1,30 +1,40 @@
 <div class="group">
-    <div class="bg-white rounded-[6px] flex flex-row collapsible-border">
-        <div class="w-[6px] rounded-l-[6px] h-auto group-hover:bg-[#66b5ff] transition-colors duration-200"></div>
-        <div class="w-full p-4 group-hover:bg-[#f7f8fa] transition-colors rounded-r-[6px] duration-200">
-            <div class="md:flex grid grid-cols-1 md:flex-row itms-center justify-between">
-                <div class="flex flex-row items-center gap-4" (click)="expanded = !expanded">
-                    <mat-icon class="!text-[#323232] cursor-pointer">{{ expanded ? 'expand_less' : 'expand_more' }}</mat-icon>
-                    <div class="text-[#323232] text-[18px] flex flex-row gap-2">{{ 'PATIENT_NAME' | translate }}: <p class="font-semibold">{{ data.patientName }}</p></div>
+    <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_6)] flex flex-row collapsible-border">
+        <div class="w-[var(--w_6)] rounded-l-[var(--rounded_6)] h-auto group-hover:bg-[var(--color-content_47)] transition-colors duration-200"></div>
+        <div class="w-full px-[var(--px_16)] py-[var(--py_24)] group-hover:bg-[var(--color-content_66)] transition-colors rounded-r-[var(--rounded_6)] duration-200">
+            <div class="flex flex-row items-center justify-between">
+                <div class="flex flex-row items-center gap-[var(--gap_16)]" (click)="expanded = !expanded">
+                    <mat-icon class="!text-[var(--color-content_7)] cursor-pointer">{{ expanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+                    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                      text-[var(--color-content_7)] flex flex-row gap-[var(--gap_10)]">{{ 'PATIENT_NAME' | translate }}: <p class="font-[var(--font_semi)]">{{ data.patientName }}</p></div>
                 </div>
-                <button class="text-white text-[16px] bg-[#0880EA] rounded-[6px] px-4 py-2 cursor-pointer" (click)="onButtonClick()" style="box-shadow: 0px 1px 2px #46464614;">{{ 'ACTIVATE_TO_MEDICATION_LIST' | translate }}</button>
+                <button class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+                text-[var(--color-content_73)] bg-[var(--color-content_74)] rounded-[var(--rounded_6)] px-[var(--px_18)] py-[var(--py_12)] cursor-pointer btn-shadow" (click)="onButtonClick()" >
+                    {{ 'ACTIVATE_TO_MEDICATION_LIST' | translate }}
+                </button>
             </div>
-            <div *ngIf="expanded" class="flex flex-1 flex-col gap-2">
-                <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'MEDICINE' | translate }}: <p class="font-semibold">{{ data.drug }}</p></div>
-                <div class="md:flex grid grid-cols-1 md:flex-row gap-2">
-                    <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'AMOUNT' | translate }}: {{ data.quantity }},  {{ 'TABLETS' | translate }}: {{ data.quality }}</div>
-                    <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'NUMBER_OF_PACKAGES'|  translate}}: {{ data.numberOfPackages }}</div>
+            <div *ngIf="expanded" class="flex flex-1 flex-col gap-[var(--gap_10)]">
+                <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                   text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'MEDICINE' | translate }}: <p class="font-[var(--font_semi)]">{{ data.drug }}</p></div>
+                <div class="flex  flex-row gap-[var(--gap_8)]">
+                    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                   text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'AMOUNT' | translate }}: {{ data.quantity }},  {{ 'TABLETS' | translate }}: {{ data.quality }}</div>
+                    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                   text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'NUMBER_OF_PACKAGES'|  translate}}: {{ data.numberOfPackages }}</div>
                 </div>
-                <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'PRESCRIPTION_DATE' | translate }}: {{ data.deadline }}</div>
-                <div class="md:flex grid grid-cols-1 md:flex-row items-center justify-between">
-                    <div class="text-[#323232] text-[18px] mt-2 ml-6 flex flex-row gap-2">{{ 'VALIDITY_PERIOD' | translate }}: {{ data.validityPeriod }}</div>
-                    <div class="flex flex-row items-center gap-2">
+                <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                   text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'PRESCRIPTION_DATE' | translate }}: {{ data.deadline }}</div>
+                <div class="flex flex-row items-center justify-between">
+                    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                   text-[var(--color-content_7)] ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)]">{{ 'VALIDITY_PERIOD' | translate }}: {{ data.validityPeriod }}</div>
+                    <div class="flex flex-row items-center gap-[var(--gap_8)]">
                         <mat-icon class="cursor-pointer" [ngClass]="{
-                          '!text-[#f6c845]': data.alertType === 1,
-                          '!text-[#d5452f]': data.alertType === 2,
-                          '!text-[#0880EA]': data.alertType === 3
+                          '!text-[var(--color-content_36)]': data.alertType === 1,
+                          '!text-[var(--color-content_37)]': data.alertType === 2,
+                          '!text-[var(--color-content_74)]': data.alertType === 3
                         }">warning</mat-icon>
-                        <div class="text-[#323232] text-[18px] flex flex-row">{{ data.alert }}</div>
+                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                            text-[var(--color-content_7)] flex flex-row">{{ data.alert }}</div>
                     </div>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, Input } from '@angular/core';
+import { Component, EventEmitter, Output, Input, OnInit, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
@@ -39,11 +39,22 @@ export class CloseEventModalComponent {
     private router: Router
   ) { }
 
+  screenWidth: number;
+
 
   showConfirmModal = false;
 
   data = {
     assignmentAndPlan: '123123',
+  }
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
   }
 
   confirmCloseEvent() {

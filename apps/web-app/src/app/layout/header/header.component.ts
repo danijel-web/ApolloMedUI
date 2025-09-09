@@ -35,7 +35,6 @@ export class HeaderComponent {
   }
 
   get currentFlag(): string {
-    console.log("flag", this.translationService.getCurrentFlag())
     return this.translationService.getCurrentFlag();
   }
 

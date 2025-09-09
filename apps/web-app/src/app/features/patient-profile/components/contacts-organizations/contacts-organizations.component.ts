@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, HostListener, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
@@ -32,6 +32,7 @@ export class ContactsOrganizationsComponent {
   
   error: string | null = null;
   isLoading: boolean = false;
+  screenWidth: number;
 
   showAddModal = false;
   newContact: Partial<any> = {
@@ -98,7 +99,13 @@ export class ContactsOrganizationsComponent {
 
   editIndex: number | null = null;
 
+@HostListener('window:resize', ['$event'])
+ onResize(event: any) {
+  this.screenWidth = event.target.innerWidth;
+ }
+
   ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
     this.isLoading = true;
     this.error = null;
 
