@@ -114,6 +114,13 @@ onResize(event: any) {
   }
 
   loadWorkList(delta: number = 0) {
+    // Set loading state based on navigation direction
+    if (delta === -1) {
+      this.isLoadingYesterday = true;
+    } else if (delta === 1) {
+      this.isLoadingTomorrow = true;
+    }
+
     if (delta !== 0) {
       const d = new Date(this.worklistDisplayDate);
       d.setDate(d.getDate() + delta);
@@ -122,7 +129,7 @@ onResize(event: any) {
 
     console.log("worklistDisplayDate", this.worklistDisplayDate)
 
-    const iso = this.startOfDay(this.worklistDisplayDate).toISOString();
+    const iso = this.startOfDay(this.worklistDisplayDate).toLocaleString('sv-SE').replace(' ', 'T') + '.000Z';
 
     this.patientService.getWorkList(iso).subscribe({
       next: (res) => {
