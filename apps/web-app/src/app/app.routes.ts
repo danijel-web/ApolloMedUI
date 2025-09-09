@@ -64,6 +64,12 @@ export const routes: Routes = [
                 data: { permissions: ['PatientRecord.Read'] }
             },
             {
+                path: 'patient-overview/:appointmentId',
+                component: PatientOverviewComponent,
+                canActivate: [permissionGuard],
+                data: { permissions: ['PatientRecord.Read'] }
+            },
+            {
                 path: 'doctor-messages',
                 component: MessageBoxComponent,
                 canActivate: [permissionGuard],

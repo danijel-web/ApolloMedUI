@@ -74,26 +74,13 @@
       </app-input>
     </div>
 
-    <div class="flex flex-col gap-[var(--gap_10)] mt-[var(--mt_10)]">
-      <p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-                text-[var(--color-content_5)]">{{ 'STATUS' | translate }}:</p>
-      <div class="flex flex-row gap-[var(--gap_16)]">
-        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]  3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-                      flex items-center  cursor-pointer text-[var(--color-content_5)]">
-          <input type="radio"  name="status" value="0" class="mr-[var(--mr_8)]">
-          {{ 'DRAFT' | translate }}
-        </div>
-        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]  3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                      flex items-center  cursor-pointer text-[var(--color-content_5)]">
-          <input type="radio"  name="status" value="1" class="mr-[var(--mr_8)]">
-          {{ 'COMPLETED' | translate }}
-        </div>
-        <div class="3xl:!text-[18px] 2xl:!text-[16px] text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-                    flex items-center  cursor-pointer text-[var(--color-content_5)]">
-          <input type="radio"  name="status" value="2" class="mr-[var(--mr_8)]">
-          {{ 'APPROVED' | translate }}
-        </div>
-      </div>
+    <div class="w-full flex flex-col gap-[10px]">
+      <label class="block text-[18px] text-[#464646] leading-[24px]">{{ 'STATUS' | translate }}:</label>
+      <mat-radio-group formControlName="status" class="flex sm:gap-4 gap-x-1" [disabled]="isEventTypeDisabled">
+        <mat-radio-button value="Draft">{{ 'DRAFT' | translate }}</mat-radio-button>
+        <mat-radio-button value="Completed" [disabled]="true">{{ 'COMPLETED' | translate }}</mat-radio-button>
+        <mat-radio-button value="Approved" [disabled]="true">{{ 'APPROVED' | translate }}</mat-radio-button>
+      </mat-radio-group>
     </div>
 
     <div class="w-full flex flex-col gap-[var(--gap_10)]">

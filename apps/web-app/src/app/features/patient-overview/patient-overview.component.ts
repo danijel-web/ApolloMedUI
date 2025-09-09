@@ -8,7 +8,7 @@ import { Title } from '@angular/platform-browser';
 import { LanguageService } from '@shared/services/language.service';
 import { TopMenuComponent } from '../home/components/top-menu/top-menu.component';
 import { SortButtonComponent } from './components/sort-button/sort-button.component';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { PatientService, Patient } from '../../services/patient/patient.service';
 import { debounceTime, distinctUntilChanged, Subject, catchError, of } from 'rxjs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -38,6 +38,7 @@ export class PatientOverviewComponent implements OnInit {
     private authService: AuthService,
     private titleService: Title,
     private router: Router,
+    private route: ActivatedRoute,
     private patientService: PatientService
   ) { }
 
@@ -49,10 +50,18 @@ export class PatientOverviewComponent implements OnInit {
   patients: Patient[] = [];
   isLoading: boolean = false;
   error: string | null = null;
+  appointmentId: string | null = null;
   private searchSubject = new Subject<string>();
 
   async ngOnInit(): Promise<void> {
     this.titleService.setTitle('ApolloMed | Patient Overview');
+
+    // Get appointment ID from route parameter
+    this.appointmentId = this.route.snapshot.paramMap.get('appointmentId');
+    
+    if (this.appointmentId) {
+      console.log('Appointment ID from URL:', this.appointmentId);
+    }
 
     if (isPlatformBrowser(this.platformId)) {
       await this.authService.initializeAuth();
