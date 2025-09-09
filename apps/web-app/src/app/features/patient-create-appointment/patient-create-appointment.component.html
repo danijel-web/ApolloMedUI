@@ -88,8 +88,8 @@
       <label class="block text-[18px] text-[#464646] leading-[24px]">{{ 'STATUS' | translate }}:</label>
       <mat-radio-group formControlName="status" class="flex sm:gap-4 gap-x-1" [disabled]="isEventTypeDisabled">
         <mat-radio-button value="Draft">{{ 'DRAFT' | translate }}</mat-radio-button>
-        <mat-radio-button value="Completed">{{ 'COMPLETED' | translate }}</mat-radio-button>
-        <mat-radio-button value="Approved">{{ 'APPROVED' | translate }}</mat-radio-button>
+        <mat-radio-button value="Completed" [disabled]="true">{{ 'COMPLETED' | translate }}</mat-radio-button>
+        <mat-radio-button value="Approved" [disabled]="true">{{ 'APPROVED' | translate }}</mat-radio-button>
       </mat-radio-group>
     </div>
 
