@@ -57,7 +57,7 @@ export class NotesDrawerComponent implements OnInit {
         this.loading = false;
         this.snackBar.open('Note added successfully!', 'Close', {
           duration: 3000,
-          panelClass: ['bg-green-600', 'text-white']
+          panelClass: ['bg-green-600', 'text-[var(--color-content_73)]']
         });
         this.noteAdded.emit(this.notesText.trim());
         this.close.emit();
@@ -66,7 +66,7 @@ export class NotesDrawerComponent implements OnInit {
         this.loading = false;
         this.snackBar.open('Failed to add note. Try again.', 'Close', {
           duration: 3000,
-          panelClass: ['bg-red-600', 'text-white']
+          panelClass: ['bg-red-600', 'text-[var(--color-content_73)]']
         });
         console.error('Failed to save note:', err);
       }

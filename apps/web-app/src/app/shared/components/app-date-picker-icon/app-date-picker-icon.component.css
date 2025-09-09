@@ -11,3 +11,25 @@
 :host ::ng-deep .mat-mdc-notch-piece {
   display: none !important;
 } 
+
+@media (max-width: 1279px) {
+  :host ::ng-deep .mat-form-field.w-full {
+    height: 37.8px !important;
+    min-height: 37.8px !important;
+  }
+  :host ::ng-deep input.mat-input-element {
+    font-size: 13.5px !important;
+    height: 37.8px !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  :host ::ng-deep .mat-form-field.w-full {
+    height: 42px !important;
+    min-height: 42px !important;
+  }
+  :host ::ng-deep input.mat-input-element {
+    font-size: 15px !important;
+    height: 42px !important;
+  }
+} 

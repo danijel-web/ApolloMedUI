@@ -13,6 +13,7 @@ import { PatientService, Patient } from '../../services/patient/patient.service'
 import { debounceTime, distinctUntilChanged, Subject, catchError, of } from 'rxjs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatIconModule } from '@angular/material/icon';
+import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
 
 @Component({
   selector: 'app-patient-overview',
@@ -25,7 +26,8 @@ import { MatIconModule } from '@angular/material/icon';
     MatIconModule,
     MatProgressSpinnerModule,
     TopMenuComponent,
-    SortButtonComponent
+    SortButtonComponent,
+    AppInputComponent
   ],
   templateUrl: './patient-overview.component.html',
   styleUrl: './patient-overview.component.css'

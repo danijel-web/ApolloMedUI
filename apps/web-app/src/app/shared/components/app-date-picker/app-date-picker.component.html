@@ -1,14 +1,15 @@
-<div class="relative w-full !h-[42px]">
-    <mat-form-field appearance="outline" class="w-full !h-[42px]">
+<div class="relative w-full !h-[var(--h_42)]">
+    <mat-form-field appearance="outline" class="w-full !h-[var(--h_42)]">
         <input matInput [matDatepicker]="datePicker" [(ngModel)]="date" (ngModelChange)="onValueChange($event)"
-            class="!hidden w-full h-[40px] rounded-lg border border-[#E2E5E9] px-4 bg-white text-[#464646] text-[15px] shadow-sm focus:border-blue-400 focus:ring-2 focus:ring-gray-100 transition"
+            class="3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px] 
+            !hidden w-full h-[var(--h_40)] rounded-[var(--rounded_12)] border border-[var(--color-content_40)] px-[var(--px_16)] bg-[var(--color-content_73)] text-[var(--color-content_5)] shadow-sm focus:border-blue-400 focus:ring-2 focus:ring-[var(--color-content_93)] transition"
             [placeholder]="placeholder" autocomplete="off">
         <mat-datepicker-toggle matSuffix [for]="datePicker">
             <mat-icon class="!z-100">calendar_today</mat-icon>
         </mat-datepicker-toggle>
         <mat-datepicker #datePicker></mat-datepicker>
     </mat-form-field>
-    <app-input class="!absolute left-0 top-0 w-full " [placeholder]="placeholder" type="text" name="visitDate"
+    <app-input class="!absolute left-0 top-[var(--top_0)] w-full " [placeholder]="placeholder" type="text" name="visitDate"
         id="visitDate" [value]="stringDateValue" (valueChange)="onDateChange($event)" [readonly]="disabled"
         [disabled]="disabled" suffixIcon="calendar_today" [hasSuffixClick]="true" (suffixClick)="onDateSuffixClick()">
     </app-input>

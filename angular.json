@@ -28,6 +28,7 @@
               }
             ],
             "styles": [
+              "apps/web-app/src/tokens.css",
               "node_modules/angular-calendar/css/angular-calendar.css",
               "apps/web-app/src/custom-theme.scss",
               "apps/web-app/src/styles.css",

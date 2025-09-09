@@ -1,4 +1,4 @@
-import { Component, computed, Inject, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { Component, computed, HostListener, Inject, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { HomeService } from '../../services/api/home.service';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -44,8 +44,10 @@ export class HomeComponent implements OnInit {
   apiMessage: string | null = null;
   apiError: string | null = null;
   isLoading: boolean = false;
+  screenWidth: number;
 
   async ngOnInit(): Promise<void> {
+    this.screenWidth = window.innerWidth;
 
     this.titleService.setTitle('ApolloMed | Client');
 
@@ -55,6 +57,11 @@ export class HomeComponent implements OnInit {
       this.languageService.initLanguageFromCookie();
     }
   }
+
+  @HostListener('window:resize', ['$event'])
+ onResize(event: any) {
+  this.screenWidth = event.target.innerWidth;
+ }
 
   logout() {
     console.log('Logout clicked');
@@ -81,5 +88,33 @@ export class HomeComponent implements OnInit {
         this.isLoading = false;
       }
     });
+  }
+
+  get workListHeight(): string {
+    if (this.screenWidth > 1536) {
+      return 'calc(100vh - 305px)';
+    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
+      return 'calc(100vh - 300px)';
+    } else if(this.screenWidth > 1024 && this.screenWidth < 1280) {
+      return 'calc(100vh -275px)';
+    } else {
+      return 'calc(100vh - 275px)';
+    }
+  }
+
+  get recentPatientsHeight(): string {
+    if (this.screenWidth > 1536) {
+      return 'calc(100vh - 595px)';
+    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
+      return 'calc(100vh - 545px)';
+    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
+      return 'calc(100vh - 520px)';
+    } else if (this.screenWidth > 768 && this.screenWidth < 1024) {
+      return 'calc(100vh - 475px)';
+    } else if (this.screenWidth > 640 && this.screenWidth < 768) {
+      return 'calc(100vh - 390px)';
+    } else {
+      return 'calc(100vh - 387px)';
+    }
   }
 }

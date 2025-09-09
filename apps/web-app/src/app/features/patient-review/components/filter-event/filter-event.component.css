@@ -9,4 +9,9 @@
 .filtered-events-placeholder {
   margin-top: 16px;
   color: #6b7280;
+}
+.responsive-btn {
+  flex: 1 1 180px;
+  min-width: 120px;
+  max-width: 100%;
 } 

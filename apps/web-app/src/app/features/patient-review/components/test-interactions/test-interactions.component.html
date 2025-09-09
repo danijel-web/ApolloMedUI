@@ -1,18 +1,20 @@
-  <div class="flex flex-col gap-6">
+  <div class="flex flex-col gap-[var(--gap_24)]">
     <div class="relative">
-      <div class="flex flex-row items-start gap-x-2 mb-[10px]">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.visitNote" (ngModelChange)="onDataChange()">
-        <label class="block text-[18px] text-[#464646]">{{ 'VISIT_NOTE' | translate }}</label>
+      <div class="flex flex-row items-start gap-[var(--gap_8)] mb-[var(--mb_10)]">
+        <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.visitNote" (ngModelChange)="onDataChange()">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+block text-[var(--color-content_5)]">{{ 'VISIT_NOTE' | translate }}</label>
       </div>
-      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea 
         [(ngModel)]="data.visitNoteDesc" 
         [disabled]="!data.visitNote" 
         rows="3"
-        style="box-shadow: 0px 3px 6px #32323214;" 
-        class="w-full border  border-[#dfdfdf] rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+         
+        class="form-shadow w-full border  border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] pr-[var(--pr_40)] focus:outline-none focus:border-blue-400 resize-none" 
         (focus)="onTextareaFocus('visitText')"
         (ngModelChange)="onDataChange()"
         >
@@ -21,19 +23,21 @@
     </div>
 
     <div class="relative">
-      <div class="flex flex-row items-start gap-x-2 mb-[10px]">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.interimAssessment" (ngModelChange)="onDataChange()">
-        <label class="block text-[18px] text-[#464646]">{{ 'INTERIM_ASSESSMENT' | translate }}</label>
+      <div class="flex flex-row items-start gap-[var(--gap_8)] mb-[var(--mb_10)]">
+        <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.interimAssessment" (ngModelChange)="onDataChange()">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+block text-[var(--color-content_5)]">{{ 'INTERIM_ASSESSMENT' | translate }}</label>
       </div>
-      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea 
         [(ngModel)]="data.interimAssessmentDesc" 
         [disabled]="!data.interimAssessment" 
         rows="3" 
-        style="box-shadow: 0px 3px 6px #32323214;"
-        class="w-full border  border-[#dfdfdf] rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        
+        class="form-shadow w-full border  border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] pr-[var(--pr_40)] focus:outline-none focus:border-blue-400 resize-none" 
         (focus)="onTextareaFocus('interimAssessment')"
         (ngModelChange)="onDataChange()"
         >
@@ -42,19 +46,21 @@
     </div>
 
     <div class="relative">
-      <div class="flex flex-row items-start gap-x-2 mb-[10px]">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.finalReport" (ngModelChange)="onDataChange()">
-        <label class="block text-[18px] text-[#464646]">{{ 'FINAL_REPORT' | translate }}</label>
+      <div class="flex flex-row items-start gap-[var(--gap_8)] mb-[var(--mb_10)]">
+        <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.finalReport" (ngModelChange)="onDataChange()">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+block text-[var(--color-content_5)]">{{ 'FINAL_REPORT' | translate }}</label>
       </div>
-      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea 
         [(ngModel)]="data.finalReportDesc" 
         [disabled]="!data.finalReport" 
         rows="3" 
-        style="box-shadow: 0px 3px 6px #32323214;"
-        class="w-full border  border-[#dfdfdf] rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        
+        class="form-shadow w-full border  border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] pr-[var(--pr_40)] focus:outline-none focus:border-blue-400 resize-none" 
         (focus)="onTextareaFocus('finalStatement')"
         (ngModelChange)="onDataChange()"
         >
@@ -63,19 +69,21 @@
     </div>
 
     <div class="relative">
-      <div class="flex flex-row items-start gap-x-2 mb-[10px]">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.remoteReception" (ngModelChange)="onDataChange()">
-        <label class="block text-[18px] text-[#464646]">{{ 'REMOTE_RECEPTION' | translate }}</label>
+      <div class="flex flex-row items-start gap-[var(--gap_8)] mb-[var(--mb_10)]">
+        <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.remoteReception" (ngModelChange)="onDataChange()">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+block text-[var(--color-content_5)]">{{ 'REMOTE_RECEPTION' | translate }}</label>
       </div>
-      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea
         [(ngModel)]="data.remoteReceptionDesc"
         [disabled]="!data.remoteReception" 
         rows="3" 
-        style="box-shadow: 0px 3px 6px #32323214;"
-        class="w-full border  border-[#dfdfdf] rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        
+        class="form-shadow w-full border  border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] pr-[var(--pr_40)] focus:outline-none focus:border-blue-400 resize-none" 
         (focus)="onTextareaFocus('remoteReception')"
         (ngModelChange)="onDataChange()"
         >
@@ -84,19 +92,21 @@
     </div>
 
     <div class="relative">
-      <div class="flex flex-row items-start gap-x-2 mb-[10px]">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.nursingCall" (ngModelChange)="onDataChange()">
-        <label class="block text-[18px] text-[#464646]">{{ 'NURSING_CALL' | translate }}</label>
+      <div class="flex flex-row items-start gap-[var(--gap_8)] mb-[var(--mb_10)]">
+        <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.nursingCall" (ngModelChange)="onDataChange()">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+block text-[var(--color-content_5)]">{{ 'NURSING_CALL' | translate }}</label>
       </div>
-      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea 
         [(ngModel)]="data.nursingCallDesc" 
         [disabled]="!data.nursingCall" 
         rows="3"
-        style="box-shadow: 0px 3px 6px #32323214;" 
-        class="w-full border  border-[#dfdfdf] rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none"
+         
+        class="form-shadow w-full border  border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] pr-[var(--pr_40)] focus:outline-none focus:border-blue-400 resize-none"
         (focus)="onTextareaFocus('careCall')"
         (ngModelChange)="onDataChange()"
         >
@@ -105,19 +115,21 @@
     </div>
 
     <div class="relative">
-      <div class="flex flex-row items-start gap-x-2 mb-[10px]">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.consultationRequest" (ngModelChange)="onDataChange()">
-        <label class="block text-[18px] text-[#464646]">{{ 'CONSULTATION_REQUEST' | translate }}</label>
+      <div class="flex flex-row items-start gap-[var(--gap_8)] mb-[var(--mb_10)]">
+        <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.consultationRequest" (ngModelChange)="onDataChange()">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+block text-[var(--color-content_5)]">{{ 'CONSULTATION_REQUEST' | translate }}</label>
       </div>
-      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea 
         [(ngModel)]="data.consultationRequestDesc" 
         [disabled]="!data.consultationRequest" 
         rows="3" 
-        style="box-shadow: 0px 3px 6px #32323214;"
-        class="w-full border  border-[#dfdfdf] rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        
+        class="form-shadow w-full border  border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] pr-[var(--pr_40)] focus:outline-none focus:border-blue-400 resize-none" 
         (focus)="onTextareaFocus('consultationRequest')"
         (ngModelChange)="onDataChange()"
         >
@@ -126,19 +138,21 @@
     </div>
 
     <div class="relative">
-      <div class="flex flex-row items-start gap-x-2 mb-[10px]">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.consultationResponse" (ngModelChange)="onDataChange()">
-        <label class="block text-[18px] text-[#464646]">{{ 'CONSULTATION_RESPONSE' | translate }}</label>
+      <div class="flex flex-row items-start gap-[var(--gap_8)] mb-[var(--mb_10)]">
+        <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.consultationResponse" (ngModelChange)="onDataChange()">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+block text-[var(--color-content_5)]">{{ 'CONSULTATION_RESPONSE' | translate }}</label>
       </div>
-      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea 
         [(ngModel)]="data.consultationResponseDesc" 
         [disabled]="!data.consultationResponse" 
         rows="3" 
-        style="box-shadow: 0px 3px 6px #32323214;"
-        class="w-full border  border-[#dfdfdf] rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        
+        class="form-shadow w-full border  border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] pr-[var(--pr_40)] focus:outline-none focus:border-blue-400 resize-none" 
         (focus)="onTextareaFocus('consultationRequest')"
         (ngModelChange)="onDataChange()"
         >
@@ -147,17 +161,19 @@
     </div>
 
     <div class="relative">
-      <div class="flex flex-row items-start gap-x-2 mb-[10px]">
-        <label class="block text-[18px] text-[#464646]">{{ 'REASON_FOR_VISIT' | translate }}:</label>
+      <div class="flex flex-row items-start gap-[var(--gap_8)] mb-[var(--mb_10)]">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+block text-[var(--color-content_5)]">{{ 'REASON_FOR_VISIT' | translate }}:</label>
       </div>
-      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea 
         [(ngModel)]="data.reasonForVisit" 
         rows="3"
-        style="box-shadow: 0px 3px 6px #32323214;" 
-        class="w-full border  border-[#dfdfdf] rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+         
+        class="form-shadow w-full border  border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] pr-[var(--pr_40)] focus:outline-none focus:border-blue-400 resize-none" 
         (focus)="onTextareaFocus('consultationRequest')"
         (ngModelChange)="onDataChange()"
         >
@@ -166,17 +182,19 @@
     </div>
 
     <div class="relative">
-      <div class="flex flex-row items-start gap-x-2 mb-[10px]">
-        <label class="block text-[18px] text-[#464646]">{{ 'MEDICAL_HISTORY' | translate }}:</label>
+      <div class="flex flex-row items-start gap-[var(--gap_8)] mb-[var(--mb_10)]">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+block text-[var(--color-content_5)]">{{ 'MEDICAL_HISTORY' | translate }}:</label>
       </div>
-      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea 
         [(ngModel)]="data.medicalHistory"  
         rows="3" 
-        style="box-shadow: 0px 3px 6px #32323214;"
-        class="w-full border  border-[#dfdfdf] rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        
+        class="form-shadow w-full border  border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] pr-[var(--pr_40)] focus:outline-none focus:border-blue-400 resize-none" 
         (focus)="onTextareaFocus('consultationRequest')"
         (ngModelChange)="onDataChange()"
         >
@@ -185,17 +203,19 @@
     </div>
 
     <div class="relative">
-      <div class="flex flex-row items-start gap-x-2 mb-[10px]">
-        <label class="block text-[18px] text-[#464646]">{{ 'CURRENT_STATUS' | translate }}:</label>
+      <div class="flex flex-row items-start gap-[var(--gap_8)] mb-[var(--mb_10)]">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+block text-[var(--color-content_5)]">{{ 'CURRENT_STATUS' | translate }}:</label>
       </div>
-      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea
         [(ngModel)]="data.currentStatus" 
         rows="3" 
-        style="box-shadow: 0px 3px 6px #32323214;"
-        class="w-full border  border-[#dfdfdf] rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+        
+        class="form-shadow w-full border  border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] pr-[var(--pr_40)] focus:outline-none focus:border-blue-400 resize-none" 
         (focus)="onTextareaFocus('consultationRequest')"
         (ngModelChange)="onDataChange()"
       >
@@ -204,17 +224,19 @@
     </div>
 
     <div class="relative">
-      <div class="flex flex-row items-start gap-x-2 mb-[10px]">
-        <label class="block text-[18px] text-[#464646]">{{ 'PLAN' | translate }}:</label>
+      <div class="flex flex-row items-start gap-[var(--gap_8)] mb-[var(--mb_10)]">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+block text-[var(--color-content_5)]">{{ 'PLAN' | translate }}:</label>
       </div>
-      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea 
         [(ngModel)]="data.plan" 
         rows="3" 
-        style="box-shadow: 0px 3px 6px #32323214;"
-        class="w-full border  border-[#dfdfdf] rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none"
+        
+        class="form-shadow w-full border  border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] pr-[var(--pr_40)] focus:outline-none focus:border-blue-400 resize-none"
         (focus)="onTextareaFocus('consultationRequest')"
         (ngModelChange)="onDataChange()"
         >
@@ -223,11 +245,13 @@
     </div>
 
     <div class="relative">
-      <div class="flex flex-row items-start gap-x-2 mb-[10px]">
-        <input type="checkbox" class="mt-[6px]" [(ngModel)]="data.diagnosis" (ngModelChange)="onDataChange()">
-        <label class="block text-[18px] text-[#464646]">{{ 'DIAGNOSIS' | translate }} ({{ 'ICD_CODE' | translate }})</label>
+      <div class="flex flex-row items-start gap-[var(--gap_8)] mb-[var(--mb_10)]">
+        <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.diagnosis" (ngModelChange)="onDataChange()">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+block text-[var(--color-content_5)]">{{ 'DIAGNOSIS' | translate }} ({{ 'ICD_CODE' | translate }})</label>
       </div>
-      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <app-input 
@@ -237,19 +261,21 @@
         suffixIcon="mic_none"
         (ngModelChange)="onDataChange()"
       ></app-input>
-      <div *ngIf="diagnosisDescError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+      <div *ngIf="diagnosisDescError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
     <div class="relative">
-      <label class="block text-[18px] text-[#464646] mb-[10px]">{{ 'PROCEDURES' | translate }} ({{ 'PROCEDURE_CODE' | translate }})</label>
-      <span class="absolute right-1 top-10 text-[#c2c2c2] cursor-pointer">
+      <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+block text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'PROCEDURES' | translate }} ({{ 'PROCEDURE_CODE' | translate }})</label>
+      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
       <textarea 
         [(ngModel)]="data.procedures" 
         rows="5"
-        style="box-shadow: 0px 3px 6px #32323214;" 
-        class="w-full border  border-[#dfdfdf] rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-400 resize-none" 
+         
+        class="form-shadow w-full border  border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] pr-[var(--pr_40)] focus:outline-none focus:border-blue-400 resize-none" 
         (focus)="onTextareaFocus('action')"
         (ngModelChange)="onDataChange()"
       >
@@ -257,73 +283,88 @@
     <div *ngIf="proceduresError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
-    <div class="flex flex-col gap-6">
-      <div class="text-[18px] text-[#464646]">{{ 'MEDICATION_LIST' | translate }}</div>
-      <div [ngClass]="screenWidth > 1300 ? 'block' : 'hidden'">
-        <table class="min-w-full divide-y divide-[#e1e1e1]">
+    <div class="flex flex-col gap-[var(--gap_24)]">
+      <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
+      3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+       text-[var(--color-content_5)]">{{ 'MEDICATION_LIST' | translate }}</div>
+      <div [ngClass]="screenWidth > 1340 ? 'block' : 'hidden'">
+        <table class="min-w-full divide-y divide-[var(--color-content_72)]">
           <tbody>
             <tr *ngFor="let medication of data.medicationList">
-              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{medication.name}}</td>
-              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{medication.tablet}}</td>
-              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{medication.dosage}}</td>
-              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{medication.route}}</td>
-              <td class="p-2 border-[1px] border-[#DFDFDF] text-[18px] text-[#464646] align-top">{{medication.status}}</td>
+              <td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                  p-[var(--p_8)] border-[1px] border-[var(--color-content_39)] text-[var(--color-content_5)] align-top">{{medication.name}}</td>
+              <td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                  p-[var(--p_8)] border-[1px] border-[var(--color-content_39)] text-[var(--color-content_5)] align-top">{{medication.tablet}}</td>
+              <td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                  p-[var(--p_8)] border-[1px] border-[var(--color-content_39)] text-[var(--color-content_5)] align-top">{{medication.dosage}}</td>
+              <td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                  p-[var(--p_8)] border-[1px] border-[var(--color-content_39)] text-[var(--color-content_5)] align-top">{{medication.route}}</td>
+              <td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                  p-[var(--p_8)] border-[1px] border-[var(--color-content_39)] text-[var(--color-content_5)] align-top">{{medication.status}}</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div [ngClass]="screenWidth > 1300 ? 'hidden' : 'block'">
-        <div class="bg-white rounded-lg shadow border border-[#DFDFDF] p-4 mb-[10px]" *ngFor="let medication of data.medicationList">
-          <div class="flex flex-col gap-1">
-            <div><span class="font-semibold">{{ 'MEDICATION' | translate }}:</span> Emconcor</div>
-            <div><span class="font-semibold">{{ 'TABLET' | translate }}:</span> 2.5mg</div>
-            <div><span class="font-semibold">{{ 'DOSAGE' | translate }}:</span> 1x1</div>
-            <div><span class="font-semibold">{{ 'ROUTE' | translate }}:</span> PO</div>
-            <div><span class="font-semibold">{{ 'STATUS' | translate }}:</span> permanent</div>
+      <div [ngClass]="screenWidth > 1340 ? 'hidden' : 'block'">
+        <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)] mb-[var(--mb_10)]" *ngFor="let medication of data.medicationList">
+          <div class="flex flex-col gap-[var(--gap_4)]">
+            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]"><span class="font-[var(--font_semi)]">{{ 'MEDICATION' | translate }}:</span> Emconcor</div>
+            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]"><span class="font-[var(--font_semi)]">{{ 'TABLET' | translate }}:</span> 2.5mg</div>
+            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]"><span class="font-[var(--font_semi)]">{{ 'DOSAGE' | translate }}:</span> 1x1</div>
+            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]"><span class="font-[var(--font_semi)]">{{ 'ROUTE' | translate }}:</span> PO</div>
+            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]"><span class="font-[var(--font_semi)]">{{ 'STATUS' | translate }}:</span> permanent</div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="flex flex-row gap-x-2">
-      <div [ngClass]="screenWidth >= 1300 ? 'w-fit' : 'w-full'" class="flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[10px] rounded-[6px] bg-[#00447f] transition rounded-[6px] border-[1px] border-[#EBEBEB]"
-      (click)="onAddMedicineClick()" style="box-shadow: 0px 1px 2px #4646461A;">
-        <mat-icon class="!text-white !text-[12px] !w-[12px] !h-[12px]">add</mat-icon>
-        <div class="!text-[13px] leading-[17px] text-white">{{ 'ADD_MEDICATION_LIST' | translate }}</div>
+    <div class="flex flex-row gap-[var(--gap_8)]">
+      <div class="w-fit btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition border-[1px] border-[var(--color-content_41)]"
+      (click)="onAddMedicineClick()" >
+        <mat-icon class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] !text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]">add</mat-icon>
+        <div class="3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] text-[var(--color-content_73)]">{{ 'ADD_MEDICATION_LIST' | translate }}</div>
       </div>
     </div>
 
-    <div class="flex flex-row gap-x-6 items-center border-t-[1px] border-b-[1px] border-[#EBEBEB]"
-    [ngClass]="{'py-6': screenWidth >= 1300}">
-     <div>{{ 'EXPORT' | translate }}: </div>
-     <div class="flex flex-col gap-3" [ngClass]="{'flex-row items-center': screenWidth >= 1300}">
-       <div class="flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[10px] rounded-[6px] bg-[#00447f] transition  border-[1px] border-[#EBEBEB]" 
-       style="box-shadow: 0px 1px 2px #4646461A;"
-       (click)="toggleTakeSource()">
-         <mat-icon class="!text-white !text-[12px] !w-[12px] !h-[12px]" *ngIf="!takeSourceChecked">upgrade</mat-icon>
-         <mat-icon class="!text-white !text-[12px] !w-[12px] !h-[12px]" *ngIf="takeSourceChecked">check</mat-icon>
-         <div class="!text-[13px] leading-[17px] text-white">{{ 'EXPORT_REFERRAL' | translate }}</div>
-       </div>
-       <div class="flex flex-row items-center cursor-pointer gap-1 pt-[5px] pr-[23px] pb-[6px] pl-[10px] rounded-[6px] bg-[#00447f] transition  border-[1px] border-[#EBEBEB]" 
-       style="box-shadow: 0px 1px 2px #4646461A;"
-       (click)="toggleTakeCertificate()">
-         <mat-icon class="!text-white !text-[12px] !w-[12px] !h-[12px]" *ngIf="!takeCertificateChecked">upgrade</mat-icon>
-         <mat-icon class="!text-white !text-[12px] !w-[12px] !h-[12px]" *ngIf="takeCertificateChecked">check</mat-icon>
-         <div class="!text-[13px] leading-[17px] text-white">{{ 'EXPORT_CERTIFICATE' | translate }}</div>
-       </div>
-     </div>
-   </div>
+    <div
+      class="flex flex-row gap-[var(--gap_24)] items-center border-t-[1px] border-b-[1px] border-[var(--color-content_41)] py-[var(--py_24)]">
+      <div class=" 3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)]">{{ 'EXPORT' | translate }}: </div>
+      <div class="flex gap-[var(--gap_12)] items-center"  [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div
+          class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]"
+          (click)="toggleTakeSource()">
+          <mat-icon class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] !text-[var(--color-content_73)]  !w-[var(--w_12)] !h-[var(--h_12)]"
+            *ngIf="!takeSourceChecked">upgrade</mat-icon>
+          <mat-icon class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px]!text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]"
+            *ngIf="takeSourceChecked">check</mat-icon>
+          <div class="3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] text-[var(--color-content_73)]">{{ 'EXPORT_REFERRAL' | translate }}
+          </div>
+        </div>
+        <div
+          class="btn-shadow flex flex-row items-center cursor-pointer gap-[var(--gap_4)] pt-[var(--pt_5)] pr-[var(--pr_23)] pb-[var(--pb_6)] pl-[var(--mb_10)] rounded-[var(--rounded_6)] bg-[var(--color-content_12)] transition  border-[1px] border-[var(--color-content_41)]"
+          (click)="toggleTakeCertificate()">
+          <mat-icon class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] !text-[var(--color-content_73)]  !w-[var(--w_12)] !h-[var(--h_12)]"
+            *ngIf="!takeCertificateChecked">upgrade</mat-icon>
+          <mat-icon class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] !text-[var(--color-content_73)] !w-[var(--w_12)] !h-[var(--h_12)]"
+            *ngIf="takeCertificateChecked">check</mat-icon>
+          <div class="3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] text-[var(--color-content_73)]">{{ 'EXPORT_CERTIFICATE' | translate }}
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <div class="flex flex-row gap-x-2 items-center mb-4 justify-end">
+    <div class="flex flex-row gap-[var(--gap_8)] items-center mb-[var(--mb_16)] justify-end">
       <div (click)="onSaveClick()">
-        <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#0880ea] transition py-[12px] rounded-[5px]"  style="box-shadow: 0px 1px 2px #4646461A;">
-          <div class="!text-[16px] leading-[21px] text-[#f0f7fd] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+        <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_5)] btn-shadow" >
+          <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 
+          3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
         </div>
       </div>
       <div>
-        <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[#c6ced9] transition py-[12px] rounded-[5px]" style="box-shadow: 0px 1px 2px #4646461A;"
+        <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[var(--py_12)] rounded-[var(--rounded_5)] btn-shadow"
              (click)="onCloseSidebar()">
-          <div class="!text-[16px] leading-[21px] text-[#66717f] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
+          <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 
+          3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
         </div>
       </div>
     </div>

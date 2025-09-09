@@ -40,6 +40,35 @@
   scrollbar-width: none;     /* Firefox */
 }
 
+.left-sidebar-drag-scroll.cursor-grab {
+  cursor: grab;
+}
+.left-sidebar-drag-scroll.dragging {
+  cursor: grabbing !important;
+}
+
+.flex-1.overflow-y-auto.hide-scrollbar.cursor-grab {
+  cursor: grab;
+}
+.flex-1.overflow-y-auto.hide-scrollbar.dragging {
+  cursor: grabbing !important;
+}
+
+.quick-actions-drag-scroll.cursor-grab {
+  cursor: grab;
+}
+.quick-actions-drag-scroll.dragging {
+  cursor: grabbing !important;
+}
+
+.dontshowmedicationlist-main-drag-scroll.dragging {
+  cursor: grabbing !important;
+}
+
+.department-h-bar-drag-scroll.dragging {
+  cursor: grabbing !important;
+}
+
 @media (max-width: 1700px) {
   .filter-buttons {
     flex-direction: column;

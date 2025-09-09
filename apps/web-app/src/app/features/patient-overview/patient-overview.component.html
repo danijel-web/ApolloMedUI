@@ -1,22 +1,26 @@
 <app-top-menu [currentPage]="'patient-overview'" class="w-full"></app-top-menu>
 
-<div class="patient-overview-container 3xl:w-[50%] 2xl:w-[60%] xl:w-[70%] lg:w-[80%] md:w-[90%] sm:w-[95%] mx-auto">
-  <h2 class="text-[24px] font-semibold text-gray-900 mt-12">{{ 'PATIENT_VIEW' | translate }}</h2>
-  <p class="text-[15px] text-gray-900 mt-[6px]">{{ 'COMPLETE_PATIENT_LIST' | translate }}</p>
+<div class="patient-overview-container 3xl:!w-[50%] 2xl:!w-[60%] lg:!w-[65%] md:!w-[70%] sm:!w-[75%] w-[85%] mx-[var(--mx_auto)]">
+  <p class="4xl:!text-[24px] 3xl:!text-[21.5px] !text-[19px] 4xl:!leading-[32px] 3xl:!leading-[28.5px] !leading-[25.5px] 
+            font-[var(--font_semi)] text-[var(--color-content_76)] mt-[var(--mt_40)]">{{ 'PATIENT_VIEW' | translate }}</p>
+  <p class="4xl:!text-[15px] !text-[13.5px]  4xl:!leading-[20px] !leading-[18px] text-[var(--color-content_76)] mt-[var(--mt_6)]">{{ 'COMPLETE_PATIENT_LIST' | translate }}</p>
 
-  <div class="mt-[22px] bg-white h-full border-[1px] border-gray-200 rounded-lg py-6">
+  <div class="mt-[var(--mt_22)] bg-[var(--color-content_73)] h-full border-[1px] border-[var(--color-content_16)] rounded-[var(--rounded_12)] py-[var(--py_24)]">
     <!-- Search Bar -->
-    <div class="relative px-6">
-      <input type="text" [placeholder]="'SEARCH_PATIENT' | translate"
-        class="w-full shadow-[1px] rounded-sm p-2 outline-none border-[1px] border-gray-300 focus:border-gray-400 focus:shadow-[1px] focus:shadow-gray-400 px-4 py-[11px] placeholder-[#717680] text-[15px]"
-        [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
-      <mat-icon class="absolute right-8 top-1/2 -translate-y-1/2 z-100">search</mat-icon>
+    <div class="relative px-[var(--px_24)]">
+      <app-input
+        [placeholder]="'SEARCH_PATIENT' | translate"
+        [value]="searchTerm"
+        (valueChange)="onSearchTermChange($event)"
+        [suffixIcon]="'search'"
+      ></app-input>
     </div>
 
     <!-- Sort By -->
-    <div class="mb-4 mt-6 px-6">
-      <label class="block text-sm text-gray-600 mb-2">{{ 'SORT_BY' | translate }}:</label>
-      <div class="flex flex-wrap gap-2">
+    <div class="mb-[var(--mb_16)] mt-[var(--mt_24)] px-[var(--px_24)]">
+      <label class="block 4xl:!text-[12px] !text-[10.5px]
+      4xl:!leading-[16px] 3xl:!leading-[14.5px] !leading-[12.5px]  text-[var(--color-content_96)] mb-[var(--mb_8)]">{{ 'SORT_BY' | translate }}:</label>
+      <div class="flex flex-wrap gap-[var(--gap_16)]">
         <app-sort-button [label]="'VISIT_DATE' | translate" [sortKey]="'visitDate'"
           [direction]="sortKey === 'visitDate' ? sortDirection : null" (sortChange)="onSortChange($event)">
         </app-sort-button>
@@ -33,45 +37,44 @@
     </div>
 
     <!-- Patient List -->
-    <div class="mt-6 text-[#323232] text-[15px]">
-      <!-- Loading State -->
-      <div *ngIf="isLoading" class="px-6 py-4 text-center">
-        <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-        <p class="mt-2 text-gray-600">{{ 'LOADING_PATIENTS' | translate }}</p>
+    <div class="mt-[var(--mt_24)] text-[var(--color-content_7)] 4xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px] 4xl:!leading-[20px] 3xl:!leading-[18px] !leading-[16px]">      <!-- Loading State -->
+      <div *ngIf="isLoading" class="px-[var(--px_24)] py-[var(--py_16)] text-center">
+        <mat-spinner diameter="30" class="mx-[var(--mx_auto)]"></mat-spinner>
+        <p class="mt-[var(--mt_8)] text-[var(--color-content_96)]">{{ 'LOADING_PATIENTS' | translate }}</p>
       </div>
 
       <!-- Error State -->
-      <div *ngIf="error" class="px-6 py-4 text-center text-red-600">
+      <div *ngIf="error" class="px-[var(--px_24)] py-[var(--py_16)] text-center text-red-600">
         {{ error }}
       </div>
 
       <!-- Empty State -->
-      <div *ngIf="!isLoading && !error && patients.length === 0" class="px-6 py-4 text-center text-gray-600">
+      <div *ngIf="!isLoading && !error && patients.length === 0" class="px-[var(--px_24)] py-[var(--py_16)] text-center text-[var(--color-content_96)]">
         {{ 'NO_PATIENTS_FOUND' | translate }}
       </div>
 
       <!-- Patient List -->
       <div *ngIf="!isLoading && !error && patients.length > 0">
-        <div *ngFor="let patient of patients" class="group px-6 text-gray-900 transition-all duration-150
-             bg-transparent hover:bg-white hover:shadow hover:z-10 relative">
+        <div *ngFor="let patient of patients" class="group px-[var(--px_24)] text-[var(--color-content_76)] transition-all duration-150
+             bg-transparent hover:bg-[var(--color-content_73)] hover:shadow hover:z-10 relative">
 
-          <div class="flex items-center justify-between w-full h-full border-b border-gray-100 py-3">
+          <div class="flex items-center justify-between w-full h-full border-b border-[var(--color-content_93)] py-[var(--py_12)]">
             <!-- Patient name (always visible) -->
-            <div class="flex-1 flex items-center min-w-0">
-              <span class="truncate">{{patient.fullName}} - {{patient.patientId}}</span>
+            <div class="flex-1 flex items-center min-w-[var(--w_0)]">
+              <span class="truncate 4xl:!text-[15px] !text-[13.5px]  4xl:!leading-[20px] !leading-[18px]">{{patient.fullName}} - {{patient.patientId}}</span>
 
               <!-- Last visit (only visible on hover) -->
-              <span class="mx-3 text-gray-800 hidden group-hover:inline-block whitespace-nowrap">
+              <span class="mx-[var(--mx_12)] text-[var(--color-content_98)] hidden group-hover:inline-block whitespace-nowrap">
                 |
-                <span class="ml-2">{{ 'LAST_VISIT_LABEL' | translate }}: {{patient.lastVisitDate}}</span>
+                <span class="ml-[var(--ml_2)] 4xl:!text-[15px] !text-[13.5px]  4xl:!leading-[20px] !leading-[18px]">{{ 'LAST_VISIT_LABEL' | translate }}: {{patient.lastVisitDate}}</span>
               </span>
             </div>
 
             <!-- Button (only visible on hover) -->
             <button
-              class="hidden group-hover:inline-block cursor-pointer ml-2 !normal-case !rounded-sm !text-white !bg-[#2599FF] !text-[12px] !font-medium !shadow-none !h-5 !px-3"
-              (click)="viewPatient(patient)">
-              {{ 'OPEN_PATIENT' | translate }}
+              class="4xl:!text-[13px] 3xl:!text-[11.5px] !text-[10.5px] 4xl:!leading-[17px] 3xl:!leading-[15.5px] !leading-[13.5px]
+              hidden group-hover:inline-block cursor-pointer ml-[var(--ml_2)] !normal-case !rounded-[var(--rounded_6)] !text-[var(--color-content_73)] !bg-[var(--color-content_52)]  !font-[var(--font_semi)] !shadow-none !px-[var(--px_10)] py-[var(--py_5)]"
+              (click)="viewPatient(patient)"> {{ 'OPEN_PATIENT' | translate }}
             </button>
           </div>
         </div>

@@ -1,55 +1,75 @@
 <app-top-menu></app-top-menu>
 
-<div class="flex gap-8 2xl:px-45 xl:px-25 lg:px-15 px-5 py-8 h-[80vh]">
-  <div class="bg-white rounded-[12px] border border-[#D5D7DA] w-full flex flex-col px-8 py-6 gap-4">
-    <div class="font-semibold text-[24px] text-[#111320]">{{ 'EMPLOYEE_PROFILE' | translate }}</div>
-    <div class="flex border-b mb-4 border-[#D5D7DA]">
-      <button
-        class="px-3 py-1"
-        [ngClass]="{'border-b-2 border-[#0880ea] border-solid': selectedTab === 1}"
-        (click)="selectedTab = 1"
-      >{{ 'DETAILS' | translate }}</button>
-      <button
-        class="px-3 py-1"
-        [ngClass]="{'border-b-2 border-[#0880ea] border-solid': selectedTab === 2}"
-        (click)="selectedTab = 2"
-      >{{ 'PASSWORD' | translate }}</button>
+<div class="flex gap-[var(--gap_32)] px-[var(--px_180)] py-[var(--py_32)] h-[var(--h_80vh)]">
+  <div
+    class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_4)] w-full flex flex-col px-[var(--px_32)] py-[var(--py_24)] gap-[var(--gap_16)]">
+    <div class="3xl:!text-[24px] 2xl:!text-[21.5px] lg:!text-[19px] !text-[16.5px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] lg:!leading-[25.5px] !leading-[22.5px]
+                font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'EMPLOYEE_PROFILE' | translate }}</div>
+    <div class="flex border-b mb-[var(--mb_16)] border-[var(--color-content_4)]">
+      <button class="px-[var(--px_12)] py-[var(--py_4)]"
+        [ngClass]="{'border-b-2 border-[var(--color-content_74)] border-solid': selectedTab === 1}"
+        (click)="selectedTab = 1">{{ 'DETAILS' | translate }}</button>
+      <button class="px-[var(--px_12)] py-[var(--py_4)]"
+        [ngClass]="{'border-b-2 border-[var(--color-content_74)] border-solid': selectedTab === 2}"
+        (click)="selectedTab = 2">{{ 'PASSWORD' | translate }}</button>
     </div>
-    <div *ngIf="selectedTab === 1" class="sm:w-[60%] w-full flex flex-col gap-6">
-      <div class="flex flex-row gap-8">
-        <div class="flex flex-col gap-[10px] flex-1">
-          <div class="text-[18px] text-[#414651]">{{ 'VRK_NUMBERS' | translate }}</div>
-          <app-input [value]="virkNumber" placeholder="12345678"></app-input>
+    <div *ngIf="selectedTab === 1" class="w-[60%] flex flex-col gap-[var(--gap_24)]">
+      <div class="flex flex-row gap-[var(--gap_32)]">
+        <div class="flex flex-col gap-[var(--gap_10)] flex-1">
+          <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+               text-[var(--color-content_1)]">
+            {{ 'VRK_NUMBERS' | translate }}</div>
+          <app-input [value]="vrkNumber" placeholder="12345678"></app-input>
         </div>
-        <div class="flex flex-col gap-[10px] flex-1">
-          <div class="text-[18px] text-[#414651]">{{ 'SK_NUMBERS' | translate }}</div>
+        <div class="flex flex-col gap-[var(--gap_10)] flex-1">
+          <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+               text-[var(--color-content_1)]">
+            {{ 'SK_NUMBERS' | translate }}</div>
           <app-input [value]="skNumber" placeholder="SK-987654"></app-input>
         </div>
       </div>
-      <div class="flex flex-col gap-[10px]">
-        <div class="text-[18px] text-[#414651]">{{ 'SPECIALIZATION' | translate }}</div>
+      <div class="flex flex-col gap-[var(--gap_10)]">
+        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+             text-[var(--color-content_1)]">
+          {{ 'SPECIALIZATION' | translate }}</div>
         <app-input [value]="specialization" placeholder="{{ 'CARDIOLOGY' | translate }}"></app-input>
       </div>
-      <div class="flex flex-col gap-[10px]">
-        <div class="text-[18px] text-[#414651]">{{ 'OTHER_INFORMATION' | translate }}</div>
-        <textarea [(ngModel)]="otherInfo" rows="3" style="box-shadow: 0px 3px 6px #32323214;" placeholder="{{ 'AVAILABLE_FOR_CONSULTATIONS_ON_WEEKENDS' | translate }}" class="w-full border  border-[#dfdfdf] rounded-[6px] px-4 py-2 focus:outline-none focus:border-blue-400 resize-none text-[18px] text-[#414651]" ></textarea>
+      <div class="flex flex-col gap-[var(--gap_10)]">
+        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+             text-[var(--color-content_1)]">
+          {{ 'OTHER_INFORMATION' | translate }}</div>
+        <textarea [(ngModel)]="otherInfo" rows="3" placeholder="{{ 'AVAILABLE_FOR_CONSULTATIONS_ON_WEEKENDS' | translate }}" 
+        class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+        form-shadow w-full border  border-[var(--color-content_39)] rounded-[var(--rounded_6)] px-[var(--px_16)] py-[var(--py_8)] focus:outline-none
+         focus:border-blue-400 resize-none text-[var(--color-content_1)]"></textarea>
       </div>
-      <div class="mt-2 text-white text-[16px] font-semibold rounded-[6px] bg-[#0880ea] py-3 px-[18px] flex w-fit">{{ 'SAVE_CHANGES' | translate }}</div>
+      <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] 
+         mt-[var(--mt_8)] text-[var(--color-content_73)] font-[var(--font_semi)] rounded-[var(--rounded_6)] bg-[var(--color-content_74)] py-[var(--py_12)] px-[var(--px_18)] flex w-fit">
+        {{ 'SAVE_CHANGES' | translate }}</div>
     </div>
-    <div *ngIf="selectedTab === 2" class="sm:w-[60%] w-full flex flex-col gap-6">
-      <div class="flex flex-col gap-[10px]">
-        <div class="text-[18px] text-[#414651]">{{ 'CURRENT_PASSWORD' | translate }}</div>
+    <div *ngIf="selectedTab === 2" class="w-[60%]  flex flex-col gap-[var(--gap_24)]">
+      <div class="flex flex-col gap-[var(--gap_10)]">
+        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+           text-[var(--color-content_1)]">
+          {{ 'CURRENT_PASSWORD' | translate }}</div>
         <app-input type="password" [value]="currentPassword"></app-input>
       </div>
-      <div class="flex flex-col gap-[10px]">
-        <div class="text-[18px] text-[#414651]">{{ 'NEW_PASSWORD' | translate }}</div>
+      <div class="flex flex-col gap-[var(--gap_10)]">
+        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+            text-[var(--color-content_1)]">
+          {{ 'NEW_PASSWORD' | translate }}</div>
         <app-input type="password" [value]="newPassword"></app-input>
       </div>
-      <div class="flex flex-col gap-[10px]">
-        <div class="text-[18px] text-[#414651]">{{ 'CONFIRM_NEW_PASSWORD' | translate }}</div>
+      <div class="flex flex-col gap-[var(--gap_10)]">
+        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+           text-[var(--color-content_1)]">
+          {{ 'CONFIRM_NEW_PASSWORD' | translate }}</div>
         <app-input type="password" [value]="confirmNewPassword"></app-input>
       </div>
-      <div class="mt-2 text-white text-[16px] font-semibold rounded-[6px] bg-[#0880ea] py-3 px-[18px] flex w-fit">{{ 'SAVE_CHANGES' | translate }}</div>
+      <div
+        class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px]3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] 
+            mt-[var(--mt_8)] text-[var(--color-content_73)] font-[var(--font_semi)] rounded-[var(--rounded_6)] bg-[var(--color-content_74)] py-[var(--py_12)] px-[var(--px_18)] flex w-fit">
+        {{ 'SAVE_CHANGES' | translate }}</div>
 
     </div>
   </div>

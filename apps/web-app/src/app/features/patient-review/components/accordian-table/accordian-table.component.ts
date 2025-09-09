@@ -17,6 +17,8 @@ export class AccordianTableComponent {
   @Input() data: any[] = [];
   @Input() expandedIndexes: number[] = [];
   @Output() expandedIndexesChange = new EventEmitter<number[]>();
+  @Input() currentOpenSidebar: string;
+  
   sortDirection: 'asc' | 'desc' = 'asc';
   screenWidth: number;
 

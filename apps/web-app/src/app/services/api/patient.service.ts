@@ -27,7 +27,6 @@ export class PatientService {
   getWorkList(date?: string): Observable<ApiResponse<WorkListItem[]>> {
     const url = `${this.apiUrl}/Patient/worklist`;
     const options = date ? { params: { date } } : {};
-    console.log("options", options);
     return this.http.get<ApiResponse<WorkListItem[]>>(url, options);
   }
 

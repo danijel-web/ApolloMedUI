@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener, AfterViewInit, OnDestroy, ElementRef, ViewChild, Renderer2 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -54,7 +54,7 @@ import { OtherInfoComponent } from './components/other-info/other-info.component
   templateUrl: './patient-profile.component.html',
   styleUrls: ['./patient-profile.component.css']
 })
-export class PatientProfileComponent implements OnInit {
+export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy {
   patientId: string | null = null;
   eventId: string | null = null;
   patient: PatientDto | null = null;
@@ -62,6 +62,7 @@ export class PatientProfileComponent implements OnInit {
   error: string | null = null;
   appointments: PatientAppointment[] = [];
   patientImageUrl: string | null = null;
+  screenWidth: number;
 
   // Tab menu state
   menuItems = [
@@ -84,10 +85,17 @@ export class PatientProfileComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private patientService: PatientService,
-    private router: Router
+    private router: Router,
+    private renderer: Renderer2
   ) { }
 
+  @HostListener('window:resize', ['$event'])
+ onResize(event: any) {
+  this.screenWidth = event.target.innerWidth;
+ }
+
   ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     if (this.patientId) {
@@ -163,5 +171,130 @@ export class PatientProfileComponent implements OnInit {
     console.log('Image removed');
     this.patientImageUrl = null;
     // Here you would typically remove the image from your server
+  }
+
+  get patientProfileHeight(): string {
+    if (this.screenWidth > 1536) {
+      return 'calc(100vh - 320px)';
+    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
+      return 'calc(100vh - 295px)';
+    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
+      return 'calc(100vh - 280px)';
+    } else if (this.screenWidth > 785 && this.screenWidth < 1024) {
+      return 'calc(100vh - 270px)';
+    } else if (this.screenWidth > 768 && this.screenWidth < 785) {
+      return 'calc(100vh - 270px)';
+    } else {
+      return 'calc(100vh - 280px)';
+    }
+  }
+
+  @ViewChild('draggableContent', { static: false }) draggableContentRef!: ElementRef;
+  private _dragHandler: any;
+  private _menuDragHandler: any;
+  private _menuMouseMoveHandler: any;
+  private _menuMouseLeaveHandler: any;
+  private _contentDragHandler: any;
+  private _contentMouseMoveHandler: any;
+  private _contentMouseLeaveHandler: any;
+
+  ngAfterViewInit(): void {
+    // Horizontal menu drag-to-scroll for < 770px
+    if (window.innerWidth < 770) {
+      const menu = document.querySelector('.draggable-horizontal-menu') as HTMLElement;
+      if (menu) {
+        let isDown = false;
+        let startX: number, scrollLeft: number;
+        const mouseDownHandler = (e: MouseEvent) => {
+          isDown = true;
+          menu.classList.add('active-drag');
+          startX = e.pageX - menu.offsetLeft;
+          scrollLeft = menu.scrollLeft;
+        };
+        const mouseLeaveHandler = () => {
+          isDown = false;
+          menu.classList.remove('active-drag');
+        };
+        const mouseUpHandler = () => {
+          isDown = false;
+          menu.classList.remove('active-drag');
+        };
+        const mouseMoveHandler = (e: MouseEvent) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - menu.offsetLeft;
+          const walk = (x - startX);
+          menu.scrollLeft = scrollLeft - walk;
+        };
+        menu.addEventListener('mousedown', mouseDownHandler);
+        menu.addEventListener('mouseleave', mouseLeaveHandler);
+        menu.addEventListener('mouseup', mouseUpHandler);
+        menu.addEventListener('mousemove', mouseMoveHandler);
+        this._menuDragHandler = mouseUpHandler;
+        this._menuMouseMoveHandler = mouseMoveHandler;
+        this._menuMouseLeaveHandler = mouseLeaveHandler;
+        window.addEventListener('mouseup', mouseUpHandler);
+      }
+    }
+
+    // Right content area drag-to-scroll (horizontal)
+    if (this.draggableContentRef && this.draggableContentRef.nativeElement) {
+      const content = this.draggableContentRef.nativeElement as HTMLElement;
+      let isDown = false;
+      let startX: number, scrollLeft: number;
+      const mouseDownHandler = (e: MouseEvent) => {
+        // Only allow drag if content is scrollable horizontally
+        if (content.scrollWidth <= content.clientWidth) return;
+        isDown = true;
+        content.classList.add('active-drag');
+        startX = e.pageX - content.offsetLeft;
+        scrollLeft = content.scrollLeft;
+      };
+      const mouseLeaveHandler = () => {
+        isDown = false;
+        content.classList.remove('active-drag');
+      };
+      const mouseUpHandler = () => {
+        isDown = false;
+        content.classList.remove('active-drag');
+      };
+      const mouseMoveHandler = (e: MouseEvent) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - content.offsetLeft;
+        const walk = (x - startX);
+        content.scrollLeft = scrollLeft - walk;
+      };
+      content.addEventListener('mousedown', mouseDownHandler);
+      content.addEventListener('mouseleave', mouseLeaveHandler);
+      content.addEventListener('mouseup', mouseUpHandler);
+      content.addEventListener('mousemove', mouseMoveHandler);
+      window.addEventListener('mouseup', mouseUpHandler);
+      this._contentDragHandler = mouseUpHandler;
+      this._contentMouseMoveHandler = mouseMoveHandler;
+      this._contentMouseLeaveHandler = mouseLeaveHandler;
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (window.innerWidth < 770) {
+      const menu = document.querySelector('.draggable-horizontal-menu') as HTMLElement;
+      if (menu) {
+        menu.removeEventListener('mousedown', this._menuDragHandler);
+        menu.removeEventListener('mouseleave', this._menuMouseLeaveHandler);
+        menu.removeEventListener('mouseup', this._menuDragHandler);
+        menu.removeEventListener('mousemove', this._menuMouseMoveHandler);
+        window.removeEventListener('mouseup', this._menuDragHandler);
+      }
+    }
+    // Remove right content area drag listeners
+    if (this.draggableContentRef && this.draggableContentRef.nativeElement) {
+      const content = this.draggableContentRef.nativeElement as HTMLElement;
+      content.removeEventListener('mousedown', this._contentDragHandler);
+      content.removeEventListener('mouseleave', this._contentMouseLeaveHandler);
+      content.removeEventListener('mouseup', this._contentDragHandler);
+      content.removeEventListener('mousemove', this._contentMouseMoveHandler);
+      window.removeEventListener('mouseup', this._contentDragHandler);
+    }
   }
 } 

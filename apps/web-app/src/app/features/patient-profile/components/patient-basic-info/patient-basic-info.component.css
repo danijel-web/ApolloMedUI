@@ -19,3 +19,15 @@
   margin-bottom: 20px;
   font-weight: 600;
 }
+
+.patient-basic-info-draggable {
+  overflow: auto;
+  max-height: 80vh;
+  cursor: grab;
+}
+.patient-basic-info-draggable:active {
+  cursor: grabbing;
+}
+.patient-basic-info-draggable:hover {
+  cursor: pointer;
+}

@@ -1,56 +1,70 @@
-<div class="p-4 sm:p-6 border-r border-b border-l border-[#dfdfdf] rounded-b-[12px]">
+<div class="p-[var(--p_24)] border-r border-b border-l border-[var(--color-content_39)] rounded-b-[var(--rounded_12)]">
   <!-- Table for lg and up -->
-  <div class="hidden lg:block overflow-x-auto">
-    <table class="table-fixed w-full">
+  <div class="block overflow-x-auto" [ngClass]="screenWidth > 600 ? 'block' : 'hidden'">
+    <table class="table-fixed w-full" >
       <thead>
         <tr>
-          <th class="text-left text-[16px] font-semibold text-[#464646] w-6"></th>
-          <th class="text-left text-[16px] font-semibold text-[#464646] leading-[21px] w-[150px]">{{ 'TEST' | translate }}</th>
-          <th class="text-left text-[16px] font-semibold text-[#464646] leading-[21px] w-[100px]">{{ 'DATE' | translate }}</th>
-          <th class="text-left text-[16px] font-semibold text-[#464646] leading-[21px] w-[60px]">{{ 'RESULT' | translate }}</th>
-          <th class="text-left text-[16px] font-semibold text-[#464646] leading-[21px] w-[150px]">{{ 'REFERENCE_VALUE' | translate }}</th>
-          <th class="text-left text-[16px] font-semibold text-[#464646] leading-[21px] w-[100px]">{{ 'UNIT' | translate }}</th>
-          <th class="text-left text-[16px] font-semibold text-[#464646] leading-[21px] flex flex-1"></th>
+          <th class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+            text-left font-[var(--font_semi)] text-[var(--color-content_5)] w-[var(--w_24)]"></th>
+          <th class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+            text-left font-[var(--font_semi)] text-[var(--color-content_5)] w-[var(--w_150)]">{{ 'TEST' | translate }}</th>
+          <th class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+            text-left font-[var(--font_semi)] text-[var(--color-content_5)] w-[var(--w_100)]">{{ 'DATE' | translate }}</th>
+          <th class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+            text-left font-[var(--font_semi)] text-[var(--color-content_5)] w-[var(--w_60)]">{{ 'RESULT' | translate }}</th>
+          <th class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+            text-left font-[var(--font_semi)] text-[var(--color-content_5)] w-[var(--w_150)]">{{ 'REFERENCE_VALUE' | translate }}</th>
+          <th class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+            text-left font-[var(--font_semi)] text-[var(--color-content_5)] w-[var(--w_100)]">{{ 'UNIT' | translate }}</th>
+          <th class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+            text-left font-[var(--font_semi)] text-[var(--color-content_5)] flex flex-1"></th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let test of row.testResults; let i = index" class="transition border-b border-[#DFDFDF]">
-          <td class="text-[#464646] py-2">
+        <tr *ngFor="let test of row.testResults; let i = index" class="transition border-b border-[var(--color-content_39)]">
+          <td class="text-[var(--color-content_5)] py-[var(--py_8)]">
             <div class="flex items-center justify-center">
-              <span class="inline-block w-4 h-4 rounded-full bg-[#C8FFBB]"></span>
+              <span class="inline-block w-[var(--w_16)] h-[var(--h_16)] rounded-[var(--rounded_full)] bg-[var(--color-content_56)]"></span>
             </div>
           </td>
           <!-- Test -->
-          <td class="text-[16px] text-[#464646] leading-[21px] py-2">{{ test.test }}</td>
+          <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
+             text-[var(--color-content_5)] py-[var(--py_8)]">{{ test.test }}</td>
           <!-- Date -->
-          <td class="text-[16px] text-[#464646] leading-[21px] py-2">{{ test.date }}</td>
+          <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
+             text-[var(--color-content_5)] py-[var(--py_8)]">{{ test.date }}</td>
           <!-- Result -->
-          <td class="text-[16px] text-[#464646] leading-[21px] py-2">{{ test.result }}</td>
+          <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
+             text-[var(--color-content_5)] py-[var(--py_8)]">{{ test.result }}</td>
           <!-- Reference Value -->
-          <td class="text-[16px] text-[#464646] leading-[21px] py-2">{{ test.referenceValue }}</td>
+          <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
+             text-[var(--color-content_5)] py-[var(--py_8)]">{{ test.referenceValue }}</td>
           <!-- Unit -->
-          <td class="text-[16px] text-[#464646] leading-[21px] py-2">{{ test.unit }}</td>
+          <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
+             text-[var(--color-content_5)] py-[var(--py_8)]">{{ test.unit }}</td>
           <!-- Progress Bar -->
-          <td class="text-[16px] text-[#464646] leading-[21px] py-2"><app-progress-bar [progress]="test.percent"></app-progress-bar></td>
+          <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
+             text-[var(--color-content_5)] py-[var(--py_8)]"><app-progress-bar [progress]="test.percent"></app-progress-bar></td>
         </tr>
       </tbody>
     </table>
   </div>
 
   <!-- Card layout for small screens -->
-  <div class="flex flex-col gap-4 lg:hidden">
-    <div *ngFor="let test of row.testResults" class="bg-white rounded-lg shadow p-4 flex flex-col gap-2 border border-[#DFDFDF]">
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-4 h-4 rounded-full bg-[#00FF00]"></span>
-        <span class="font-semibold text-[#464646]">{{ test.test }}</span>
+  <div class="flex flex-col gap-[var(--gap_16)]" [ngClass]="screenWidth > 600 ? 'hidden' : 'block'">
+    <div *ngFor="let test of row.testResults" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow p-[var(--p_16)] flex flex-col gap-[var(--gap_8)] border border-[var(--color-content_39)]">
+      <div class="flex items-center gap-[var(--gap_8)]">
+        <span class="inline-block w-[var(--w_16)] h-[var(--h_16)] rounded-[var(--rounded_full)] bg-[var(--color-content_77)]"></span>
+        <span class="font-[var(--font_semi)] text-[var(--color-content_5)]">{{ test.test }}</span>
       </div>
-      <div class="flex flex-wrap gap-2 text-[15px] text-[#464646]">
-        <div><span class="font-semibold">{{ 'DATE' | translate }}:</span> {{ test.date }}</div>
-        <div><span class="font-semibold">{{ 'RESULT' | translate }}:</span> {{ test.result }}</div>
-        <div><span class="font-semibold">{{ 'REFERENCE_VALUE' | translate }}:</span> {{ test.referenceValue }}</div>
-        <div><span class="font-semibold">{{ 'UNIT' | translate }}:</span> {{ test.unit }}</div>
+      <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
+            flex flex-wrap gap-[var(--gap_8)] text-[var(--color-content_5)]">
+        <div><span class="font-[var(--font_semi)]">{{ 'DATE' | translate }}:</span> {{ test.date }}</div>
+        <div><span class="font-[var(--font_semi)]">{{ 'RESULT' | translate }}:</span> {{ test.result }}</div>
+        <div><span class="font-[var(--font_semi)]">{{ 'REFERENCE_VALUE' | translate }}:</span> {{ test.referenceValue }}</div>
+        <div><span class="font-[var(--font_semi)]">{{ 'UNIT' | translate }}:</span> {{ test.unit }}</div>
       </div>
-      <div class="pt-2"><app-progress-bar [progress]="test.percent"></app-progress-bar></div>
+      <div class="pt-[var(--pt_8)]"><app-progress-bar [progress]="test.percent"></app-progress-bar></div>
     </div>
   </div>
 </div>

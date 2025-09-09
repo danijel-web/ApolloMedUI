@@ -172,7 +172,6 @@ export class PatientService {
   getPatientAppointments(patientId: string): Observable<PatientAppointment[]> {
     // For demo, assign appointments by patientId: odd id gets first, even id gets second
     let appointments: any[] = [];
-    console.log("patientId-appointyment", patientId)
     appointments = dummyPatientAppointments.filter(a => a.patientId === patientId);
 
     return new Observable(observer => {

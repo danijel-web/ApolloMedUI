@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, HostListener } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -24,7 +24,18 @@ export class RetrieveMedicationsModalComponent {
   @Input() patient: any;
   @Output() close = new EventEmitter<void>();
 
+  screenWidth: number;
+
   isCompare = false;
+
+  @HostListener('window:resize', ['$event'])
+onResize(event: any) {
+  this.screenWidth = event.target.innerWidth;
+}
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+  }
 
   onClose() {
     this.close.emit();

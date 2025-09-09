@@ -1,4 +1,4 @@
-import { Component, Input, OnInit} from '@angular/core';
+import { Component, HostListener, Input, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PatientService } from '../../../../services/patient/patient.service';
@@ -19,7 +19,7 @@ export class DisclusuresConsentsComponent {
     private patientService: PatientService,
     private notificationService: NotificationService
   ) {}
-
+  screenWidth: number;
   error: string | null = null;
   isLoading: boolean = false;
   @Input() patient: any;
@@ -36,7 +36,13 @@ export class DisclusuresConsentsComponent {
   sendingEmails: boolean = false;
   reminderConsentDate: string = "2017-09-01 10:00:00";
 
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
   ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
     this.isLoading = true;
     this.error = null;
 

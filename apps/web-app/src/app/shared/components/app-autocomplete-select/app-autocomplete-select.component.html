@@ -1,6 +1,6 @@
 <div class="relative w-full">
-  <div class="flex items-center w-full border rounded px-3 py-2 focus-within:ring transition">
-    <span *ngIf="prefixIcon" class="material-icons text-gray-400 mr-2">{{ prefixIcon }}</span>
+  <div class="flex items-center w-full border rounded px-[var(--px_12)] py-[var(--py_8)] focus-within:ring transition">
+    <span *ngIf="prefixIcon" class="material-icons text-[var(--color-content_94)] mr-[var(--mr_8)]">{{ prefixIcon }}</span>
     <input
       type="text"
       class="w-full outline-none bg-transparent"
@@ -10,13 +10,13 @@
       (blur)="onBlur()"
       [placeholder]="placeholder"
     />
-    <span *ngIf="suffixIcon" class="material-icons text-gray-400 ml-2">{{ suffixIcon }}</span>
+    <span *ngIf="suffixIcon" class="material-icons text-[var(--color-content_94)] ml-[var(--ml_2)]">{{ suffixIcon }}</span>
   </div>
-  <ul *ngIf="showDropdown && filteredOptions.length" class="absolute left-0 border-[1px] border-[#e1e1e1] right-0 bg-white border rounded shadow z-10 mt-1 max-h-48 overflow-auto">
+  <ul *ngIf="showDropdown && filteredOptions.length" class="absolute left-0 border-[1px] border-[var(--color-content_72)] right-[var(--right_0)] bg-[var(--color-content_73)] border rounded shadow z-10 mt-[var(--mt_4)] max-h-[var(--h_192)] overflow-auto">
     <li
       *ngFor="let option of filteredOptions"
       (mousedown)="onSelect(option)"
-      class="px-3 py-2 cursor-pointer hover:bg-blue-100 border-b-[1px] border-[#e1e1e1]"
+      class="px-[var(--px_12)] py-[var(--py_8)] cursor-pointer hover:bg-blue-100 border-b-[1px] border-[var(--color-content_72)]"
     >
       {{ option }}
     </li>
