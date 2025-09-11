@@ -1,12 +1,28 @@
 <!-- Left Arrow -->
-<button (click)="scrollBy(-200, 100)"
+<button (click)="scrollBy(-200, 100)" *ngIf="!isLoading && !error && specialties.length > 0"
   class="absolute left-[var(--left_-22)] top-1/2 -translate-y-1/2 z-10 bg-[var(--color-content_73)] shadow-md rounded-[var(--rounded_full)] border-[var(--color-content_10)] border-[1px] w-[var(--w_48)] h-[var(--h_48)] cursor-pointer flex items-center justify-center hover:bg-[var(--color-content_93)] transition">
   <mat-icon class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !p-[var(--p_0)] !m-[var(--m_0)]">chevron_left</mat-icon>
 </button>
 
 <div class="relative bg-[var(--color-content_73)] rounded-[var(--rounded_12)] bg-[var(--color-content_73)] border-[var(--color-content_39)] border items-center">
+  
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="flex items-center justify-center py-[var(--py_40)]">
+    <div class="text-[var(--color-content_76)]">Loading specialties...</div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="flex items-center justify-center py-[var(--py_40)]">
+    <div class="text-red-500 text-center px-[var(--px_24)]">{{ error }}</div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && !error && specialties.length === 0" class="flex items-center justify-center py-[var(--py_40)]">
+    <div class="text-[var(--color-content_76)]">No specialties available</div>
+  </div>
+
   <!-- Scrollable container -->
-  <div #scrollContainer class="flex overflow-x-auto gap-[var(--gap_8)] px-[var(--px_8)] pt-[var(--pt_40)] pb-[var(--pb_18)] scrollbar-hide department-h-bar-scrollable cursor-pointer"
+  <div *ngIf="!isLoading && !error && specialties.length > 0" #scrollContainer class="flex overflow-x-auto gap-[var(--gap_8)] px-[var(--px_8)] pt-[var(--pt_40)] pb-[var(--pb_18)] scrollbar-hide department-h-bar-scrollable cursor-pointer"
     (mousedown)="onScrollContainerMouseDown($event)"
     (mousemove)="onScrollContainerMouseMove($event)"
     (mouseup)="onScrollContainerMouseUp($event)"
@@ -14,20 +30,19 @@
     <ng-container *ngFor="let s of specialties">
       <div class="flex flex-col items-center w-[96px] min-w-[128px]">
         <div class="w-[var(--w_64)] h-[var(--h_64)] flex items-center justify-center rounded-[var(--rounded_12)] bg-gradient-to-b from-[var(--color-content_73)] to-[var(--color-content_35)] cursor-pointer"
-          (click)="onSpecialtyClick(s.code)" [ngClass]="{'ring-2 ring-blue-500 bg-blue-50': s.code === selectedCode}">
+          (click)="onSpecialtyClick(s.specialtyCode)" [ngClass]="{'ring-2 ring-blue-500 bg-blue-50': s.specialtyCode === selectedCode}">
           <span class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px] 
-                       font-[var(--font_semi)]" [ngClass]="s.color">{{ s.code }}</span>
+                       font-[var(--font_semi)]" [ngClass]="s.specialtyColor">{{ s.specialtyCode }}</span>
         </div>
         <span class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-         mt-[var(--mt_10)] text-[var(--color-content_76)] text-center">{{ s.name | translate }}</span>
+         mt-[var(--mt_10)] text-[var(--color-content_76)] text-center">{{ s.specialtyName | translate }}</span>
       </div>
     </ng-container>
   </div>
 
-
 </div>
 <!-- Right Arrow -->
-<button (click)="scrollBy(200, 100)"
+<button (click)="scrollBy(200, 100)" *ngIf="!isLoading && !error && specialties.length > 0"
   class="absolute right-[var(--right_-22)] top-1/2 -translate-y-1/2 z-10 bg-[var(--color-content_73)] shadow-md rounded-[var(--rounded_full)] border-[var(--color-content_10)] border-[1px] w-[var(--w_48)] h-[var(--h_48)] cursor-pointer flex items-center justify-center hover:bg-[var(--color-content_93)] transition">
   <mat-icon class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !p-[var(--p_0)] !m-[var(--m_0)]">chevron_right</mat-icon>
 </button>

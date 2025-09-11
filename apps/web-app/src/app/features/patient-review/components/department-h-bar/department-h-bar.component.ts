@@ -1,7 +1,9 @@
-import { Component, Input, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
+import { Component, Input, ViewChild, ElementRef, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
+import { PatientService, Specialty } from '../../../../services/patient/patient.service';
+import { Subject, takeUntil, catchError, of } from 'rxjs';
 @Component({
     selector: 'app-department-h-bar',
     standalone: true,
@@ -9,39 +11,91 @@ import { TranslateModule } from '@ngx-translate/core';
     templateUrl: './department-h-bar.component.html',
     styleUrls: ['./department-h-bar.component.css']
 })
-export class DepartmentHBarComponent {
+export class DepartmentHBarComponent implements OnInit, OnDestroy {
     @ViewChild('scrollContainer', { static: false }) scrollContainer!: ElementRef<HTMLDivElement>;
-    @Input() specialties = [
-        { code: 'YLE', name: 'GENERAL_MEDICINE', color: 'text-[var(--color-content_24)]' },
-        { code: 'TYÖ', name: 'OCCUPATIONAL_HEALTH_CARE', color: 'text-[var(--color-content_24)]'},
-        { code: 'SIS', name: 'INTERNAL_MEDICINE', color: 'text-[var(--color-content_24)]'},
-        { code: 'KAR', name: 'CARDIOLOGY', color: 'text-[var(--color-content_24)]'},
-        { code: 'KEU', name: 'PULMONARY_DISEASES', color: 'text-[var(--color-content_24)]'},
-        { code: 'NEU', name: 'NEUROLOGY', color: 'text-[var(--color-content_25)]'},
-        { code: 'LAS', name: 'PEDIATRICS', color: 'text-[var(--color-content_26)]'},
-        { code: 'NAI', name: 'GYNECOLOGY_AND_OBSTETRICS', color: 'text-[var(--color-content_27)]'},
-        { code: 'SIL', name: 'OPHTHALMOLOGY', color: 'text-[var(--color-content_26)]'},
-        { code: 'KNK', name: 'EAR_NOSE_AND_THROAT_DISEASES', color: 'text-[var(--color-content_28)]'},
-        { code: 'FON', name: 'PHONIATRICS', color: 'text-[var(--color-content_28)]'},
-        { code: 'IHO', name: 'DERMATOLOGY_AND_ALLERGLOGY', color: 'text-[var(--color-content_24)]'},
-        { code: 'ONK', name: 'ONCOLOGY', color: 'text-[var(--color-content_24)]'},
-        { code: 'GER', name: 'GERIATRICS', color: 'text-[var(--color-content_24)]'},
-        { code: 'PSY', name: 'PSYCHIATRY', color: 'text-[var(--color-content_29)]'},
-        { code: 'KIR', name: 'SURGERY', color: 'text-[var(--color-content_30)]'},
-        { code: 'NKIR', name: 'NEUROSURGERY', color: 'text-[var(--color-content_30)]'},
-        { code: 'AKU', name: 'EMERGENCY_MEDICINE', color: 'text-[var(--color-content_31)]'},
-        { code: 'ANE', name: 'ANESTHESIOLOGY_AND_INTENSIVE_CARE', color: 'text-[var(--color-content_31)]'},
-        { code: 'KLF', name: 'CLINICAL_PHYSIOLOGY_AND_NUCLEAR_MEDICINE', color: 'text-[var(--color-content_24)]'},
-        { code: 'KNF', name: 'CLINICAL_NEUROPHYSIOLOGY', color: 'text-[var(--color-content_25)]'},
-        { code: 'PAT', name: 'PATHOLOGY', color: 'text-[var(--color-content_24)]'},
-        { code: 'RAD', name: 'RADIOLOGY', color: 'text-[var(--color-content_32)]'},
-        { code: 'PER', name: 'MEDICAL_GENETICS', color: 'text-[var(--color-content_24)]'},
-        { code: 'OIK', name: 'FORENSIC_MEDICINE', color: 'text-[var(--color-content_31)]'}
-    ];
+    
+    specialties: Specialty[] = [];
+    isLoading: boolean = false;
+    error: string | null = null;
+    private destroy$ = new Subject<void>();
 
     @Input() selectedCode: string | null = null;
 
     @Output() specialtyClick = new EventEmitter<string>();
+
+    constructor(private patientService: PatientService) {}
+
+    ngOnInit(): void {
+        this.loadSpecialties();
+    }
+
+    ngOnDestroy(): void {
+        this.destroy$.next();
+        this.destroy$.complete();
+    }
+
+    private loadSpecialties(): void {
+        this.isLoading = true;
+        this.error = null;
+
+        this.patientService.getSpecialties()
+            .pipe(
+                takeUntil(this.destroy$),
+                catchError(error => {
+                    console.error('Error loading specialties:', error);
+                    this.error = 'Failed to load specialties. Please try again later.';
+                    return of([]);
+                })
+            )
+            .subscribe({
+                next: (specialties) => {
+                    this.specialties = specialties.filter(s => s.isActive).map(specialty => ({
+                        ...specialty,
+                        specialtyColor: this.mapColorToCssClass(specialty.specialtyColor)
+                    }));
+                    this.isLoading = false;
+                },
+                error: (error) => {
+                    console.error('Error loading specialties:', error);
+                    this.error = 'Failed to load specialties. Please try again later.';
+                    this.isLoading = false;
+                }
+            });
+    }
+
+    private mapColorToCssClass(backendColor: string | undefined | null): string {
+        // Handle null, undefined, or empty color values
+        if (!backendColor || backendColor.trim() === '') {
+            return 'text-[var(--color-content_24)]';
+        }
+
+        // Map backend color values to frontend CSS classes
+        const colorMap: { [key: string]: string } = {
+            'content_24': 'text-[var(--color-content_24)]',
+            'content_25': 'text-[var(--color-content_25)]',
+            'content_26': 'text-[var(--color-content_26)]',
+            'content_27': 'text-[var(--color-content_27)]',
+            'content_28': 'text-[var(--color-content_28)]',
+            'content_29': 'text-[var(--color-content_29)]',
+            'content_30': 'text-[var(--color-content_30)]',
+            'content_31': 'text-[var(--color-content_31)]',
+            'content_32': 'text-[var(--color-content_32)]',
+            // Add more mappings as needed
+        };
+
+        // If the backend color is already a CSS class, return it as is
+        if (backendColor.startsWith('text-[var(--color-')) {
+            return backendColor;
+        }
+
+        // If it's a color reference like 'content_24', map it to the CSS class
+        if (colorMap[backendColor]) {
+            return colorMap[backendColor];
+        }
+
+        // Default fallback color
+        return 'text-[var(--color-content_24)]';
+    }
 
     // --- Drag-to-scroll for specialties scroll container ---
     private isDragging = false;

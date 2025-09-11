@@ -15,6 +15,22 @@ export interface Patient {
   lastVisitDate: string;
 }
 
+export interface Specialty {
+  specialtyId: string;
+  patientId?: string;
+  appointmentId?: string;
+  practitionerId?: string;
+  specialtyCode: string;
+  specialtyName: string;
+  specialtyColor: string;
+  description?: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt?: string;
+  createdBy?: string;
+  updatedBy?: string;
+}
+
 export interface PatientVisit {
   visitId: number;
   visitDate: string;
@@ -305,6 +321,11 @@ export class PatientService {
 
   savePatientClientGroups(clientGroups: any): Observable<ApiResponse<any>> {
     return this.http.post<ApiResponse<any>>(`${this.apiUrl}/client-groups/bulk`, clientGroups);
+  }
+
+  // Specialty endpoints (from PatientEventVisitController)
+  getSpecialties(): Observable<Specialty[]> {
+    return this.http.get<Specialty[]>(`${environment.apiBaseUrl}/PatientEventVisit/specialty`);
   }
   
 }
