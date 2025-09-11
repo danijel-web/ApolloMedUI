@@ -2,67 +2,141 @@ import { Component, Input, OnInit, HostListener } from '@angular/core';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { AppInputComponent } from 'apps/web-app/src/app/shared/components/app-input/app-input.component';
+import { RouterModule } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { PatientService } from '../../../../services/patient/patient.service';
+import { ShortcutService } from 'apps/web-app/src/app/services/shortcut/shortcut.service';
+
 
 @Component({
   selector: 'app-recent-patients',
-  imports: [SharedUiModule, TranslateModule, AppInputComponent],
+  imports: [SharedUiModule, TranslateModule, AppInputComponent, RouterModule],
   templateUrl: './recent-patients.component.html',
   styleUrl: './recent-patients.component.css'
 
 })
 export class RecentPatientsComponent implements OnInit {
 
-  screenWidth: number;
+  constructor(
+		private route: ActivatedRoute,
+		private router: Router,
+    private patientService: PatientService,
+    private shortcutService: ShortcutService
 
-  patientData = [
-    {name: '1 – 240545-23Y', test: 'Blood pressure measurement'},
-    {name: '2 – 010132-44Y', test: 'Blood pressure measurement'},
-    {name: '3 – 150242-56K', test: 'Blood pressure measurement'},
-    {name: '4 – 300630-789P', test: 'Blood pressure measurement'},
-    {name: '5 – 010141-321N', test: 'Blood pressure measurement'},
-    {name: '6 – 240545-23Y', test: 'Blood pressure measurement'},
-    {name: '7 – 010132-44Y', test: 'Blood pressure measurement'},
-    {name: '8 – 150242-56K', test: 'Blood pressure measurement'},
-    {name: '9 – 300630-789P', test: 'Blood pressure measurement'},
-    {name: '10 – 010141-321N', test: 'Blood pressure measurement'},
-    {name: '11 – 240545-23Y', test: 'Blood pressure measurement'},
-    {name: '12 – 010132-44Y', test: 'Blood pressure measurement'},
-    {name: '13 – 150242-56K', test: 'Blood pressure measurement'},
-    {name:  '14 – 300630-789P', test: 'Blood pressure measurement'},
-    {name:  '15 – 010141-321N', test: 'Blood pressure measurement'},
-  ];
+	) {}
+  isLoading: boolean = false;
+  error: string | null = null;
+
+  screenWidth: number;
+  expandedIndex: number | null = null;
+
+  actions = [];
+  userId = "7CD4B367-3BAA-41D0-641C-08DD9DC5050B";
+
+
+  private _searchPatient = '';
+  get searchPatient() {
+    return this._searchPatient;
+  }
+  set searchPatient(value: string) {
+    this._searchPatient = value;
+    this.getRecentPatients(this._searchPatient);
+  }
+
+  patientData: any[] = [];
+
+  onToggleExpand(idx: number) {
+    this.expandedIndex = this.expandedIndex === idx ? null : idx;
+  }
 
   @HostListener('window:resize', ['$event'])
-onResize(event: any) {
-  this.screenWidth = event.target.innerWidth;
-}
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
 
   ngOnInit(): void {
     this.screenWidth = window.innerWidth;
+    this.getRecentPatients(this.searchPatient);
+
+    this.shortcutService.getShortcutList().subscribe({
+      next: (res: any) => {
+        const allShortcuts = res.data.map((item: any) => ({
+          icon: item.icon,
+          destination: item.screenUrl,
+          isActive: false,
+          name: item.name
+        }));
+
+        this.shortcutService.getShortcutListByUser(this.userId).subscribe({
+          next: (userRes: any) => {
+            const userShortcuts = userRes.data;
+            // Update isActive for shortcuts that exist in user's list
+            this.actions = allShortcuts.map(shortcut => ({
+              ...shortcut,
+              isActive: userShortcuts.some((userShortcut: any) => 
+                userShortcut.screenUrl === shortcut.destination
+              )
+            }));
+          },
+          error: (err) => {
+            console.error('Error loading user shortcuts:', err);
+            this.actions = allShortcuts;
+          }
+        });
+      },
+      error: (err) => {
+        console.error('Error loading shortcuts:', err);
+      }
+    });
   }
 
-  searchPatient = '';
-
-  get filteredPatientData() {
-    const search = this.searchPatient.trim().toLowerCase();
-    if (!search) return this.patientData;
-    return this.patientData.filter(p =>
-      p.name.toLowerCase().includes(search) ||
-      p.test.toLowerCase().includes(search)
-    );
+  getRecentPatients(searchPatient: string) {
+    this.isLoading = true;
+    this.error = null;
+    this.patientService.getRecentPatients_notif(searchPatient).subscribe({
+      next: (data)=> {
+        this.patientData = data;
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.log('Error loading recent patients:', error);
+        this.error = "Failed to load recent patients. Please try again later.";
+        this.isLoading = false;
+      }
+    })
   }
+
 
   get recentPatientsHeight(): string {
-    if( this.screenWidth > 1536) {
-      return 'calc(100vh - 545px)';
-    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
-      return 'calc(100vh - 520px)';
-    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
-      return 'calc(100vh - 495px)';
-    } else if (this.screenWidth > 1000 && this.screenWidth < 1024) {
-      return 'calc(100vh - 460px)';
+    var actionHeight = 0;
+    if(this.actions.length > 4) {
+      actionHeight = 0;
     } else {
-      return 'calc(100vh - 495px)';
+      actionHeight = this.screenWidth > 1536 ? 100.78 : 
+      this.screenWidth > 1280 && this.screenWidth < 1536 ? 92.78 : 
+      this.screenWidth > 1024 && this.screenWidth < 1280 ? 80.78 : 
+      this.screenWidth > 1000 && this.screenWidth < 1024 ? 89.78 : 0;
+    }
+
+
+    if( this.screenWidth > 1536) {
+      return 'calc(100vh - 545px + ' + actionHeight + 'px)';
+    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
+      return 'calc(100vh - 520px + ' + actionHeight + 'px)';
+    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
+      return 'calc(100vh - 473px + ' + actionHeight + 'px)';
+    } else if (this.screenWidth > 1000 && this.screenWidth < 1024) {
+      return 'calc(100vh - 460px + ' + actionHeight + 'px)';
+    } else {
+      return 'calc(100vh - 495px + ' + actionHeight + 'px)';
     }
   }
+
+  createVisit(patientId: string) {
+			this.router.navigate(['/patient', patientId, 'create-appointment']);
+	}
+
+	viewPatient(patientId: string) {
+			this.router.navigate(['/patient-review', patientId]);
+	}
 }
