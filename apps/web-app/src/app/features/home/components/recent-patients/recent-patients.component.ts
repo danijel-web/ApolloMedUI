@@ -111,13 +111,17 @@ export class RecentPatientsComponent implements OnInit {
     var actionHeight = 0;
     if(this.actions.length > 4) {
       actionHeight = 0;
-    } else {
+    } else if (this.actions.length > 0 && this.actions.length < 4) {
       actionHeight = this.screenWidth > 1536 ? 100.78 : 
       this.screenWidth > 1280 && this.screenWidth < 1536 ? 92.78 : 
       this.screenWidth > 1024 && this.screenWidth < 1280 ? 80.78 : 
       this.screenWidth > 1000 && this.screenWidth < 1024 ? 89.78 : 0;
+    } else {
+      actionHeight = this.screenWidth > 1536 ? 118.78 : 
+      this.screenWidth > 1280 && this.screenWidth < 1536 ? 110.78 : 
+      this.screenWidth > 1024 && this.screenWidth < 1280 ? 98.78 : 
+      this.screenWidth > 1000 && this.screenWidth < 1024 ? 107.78 : 0;
     }
-
 
     if( this.screenWidth > 1536) {
       return 'calc(100vh - 545px + ' + actionHeight + 'px)';

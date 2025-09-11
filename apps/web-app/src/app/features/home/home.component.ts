@@ -90,17 +90,17 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  get workListHeight(): string {
-    if (this.screenWidth > 1536) {
-      return 'calc(100vh - 305px)';
-    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
-      return 'calc(100vh - 300px)';
-    } else if(this.screenWidth > 1024 && this.screenWidth < 1280) {
-      return 'calc(100vh -275px)';
-    } else {
-      return 'calc(100vh - 275px)';
-    }
-  }
+  // get workListHeight(): string {
+  //   if (this.screenWidth > 1536) {
+  //     return 'calc(100vh - 305px)';
+  //   } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
+  //     return 'calc(100vh - 300px)';
+  //   } else if(this.screenWidth > 1024 && this.screenWidth < 1280) {
+  //     return 'calc(100vh -275px)';
+  //   } else {
+  //     return 'calc(100vh - 275px)';
+  //   }
+  // }
 
   get recentPatientsHeight(): string {
     if (this.screenWidth > 1536) {
