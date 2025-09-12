@@ -107,11 +107,11 @@ export interface PatientAppointment {
 
 // Unified Patient Events Interfaces
 export interface PatientEventViewModel {
-  id: string;
+  id: string; // Guid serialized as string
   type: string;
-  timestamp: string;
+  timestamp: string; // DateTime serialized as string
   title: string;
-  payload: VisitNotePayload | LabReferralPayload | ImagingPayload;
+  payload: any; // Changed to any to handle the dynamic payload structure
 }
 
 // Visit Note Payload Interface
@@ -458,7 +458,7 @@ export class PatientService {
       case 'Imaging':
         return this.mapToImagingEvent(event);
       default:
-        console.warn('Unknown event type:', event.type);
+        console.warn('Unknown event type:', event.type, 'for event:', event.id);
         return null;
     }
   }

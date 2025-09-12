@@ -279,6 +279,7 @@ export class PatientReviewComponent implements OnInit {
         // If this is pagination, append to the existing events
         if (!cursor) {
           this.patientEvents = response.events;
+          
           // Map to typed events for first load
           this.typedEvents = this.patientService.getTypedEvents(response.events);
           this.visitNoteEvents = this.patientService.getVisitNotes(response.events);
@@ -338,6 +339,7 @@ export class PatientReviewComponent implements OnInit {
   getImagingResultById(id: string): ImagingEvent | undefined {
     return this.imagingEvents.find(event => event.id === id);
   }
+
 
   // right sidebar create certificate
   showMore = false;
