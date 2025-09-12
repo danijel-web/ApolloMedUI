@@ -236,13 +236,13 @@ onResize(event: any) {
 
   get workListItemsHeight(): string {
     if (this.screenWidth > 1536) {
-      return 'calc(100vh - 620px)';
+      return 'calc(100vh - 546px)';
     } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
-      return 'calc(100vh - 585px)';
+      return 'calc(100vh - 540px)';
     } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
-      return 'calc(100vh - 565px)';
+      return 'calc(100vh - 499px)';
     } else if (this.screenWidth > 1000 && this.screenWidth < 1024) {
-      return 'calc(100vh - 640px)';
+      return 'calc(100vh - 470px)';
     } else if (this.screenWidth > 768 && this.screenWidth < 1000) {
       return 'calc(100vh - 545px)';
     } else if (this.screenWidth > 640 && this.screenWidth < 768) {

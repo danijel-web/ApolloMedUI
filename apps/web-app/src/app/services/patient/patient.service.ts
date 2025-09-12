@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { dummyPatients, dummyPatientBriefs, dummyPatientReviews, dummyPatientAppointments, dummyDraftData } from '../../utils/dummy';
+import { dummyRecentPatients } from '../../utils/dummyRecentPatient';
 import { Appointment } from '@shared/models/appointment.model';
 import { CreateAppointmentDto } from '../appointment/appointment.service';
 
@@ -278,6 +279,19 @@ export class PatientService {
       observer.next(review);
       observer.complete();
     });
+  }
+
+  getRecentPatients_notif(searchPatient : string): Observable<any[]> {
+    let recentPatients: any [] = [];
+    const search = searchPatient.toLowerCase();
+    recentPatients = dummyRecentPatients.filter(p =>
+      p.patientId.toLowerCase().includes(search) ||
+      p.name.toLowerCase().includes(search)
+    );
+    return new Observable(Observer => {
+      Observer.next(recentPatients);
+      Observer.complete();
+    })
   }
 
   // getPatientAppointments(patientId: string): Observable<PatientAppointment[]> {

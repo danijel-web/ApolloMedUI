@@ -6,7 +6,7 @@
   <div class="gap-[var(--gap_32)] pt-[var(--pt_32)] px-[var(--px_180)]" 
   [ngClass]="screenWidth < 1000 ? 'flex flex-col' : 'grid [grid-template-columns:2fr_1fr]'">
     <!-- Left Content: Work List -->
-    <div class="work-list-section !rounded-[var(--rounded_12)]" [ngStyle]="{ height: workListHeight }">
+    <div class="work-list-section !rounded-[var(--rounded_12)] " [ngClass]="screenWidth < 1000 ? 'mb-[var(--mb_0)]' : 'mb-[var(--mb_32)]'">
       <app-work-list></app-work-list>
     </div>
     <!-- Right Content: Actions and Recent Patients -->

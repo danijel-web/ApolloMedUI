@@ -14,8 +14,7 @@ import { ShortcutService } from 'apps/web-app/src/app/services/shortcut/shortcut
 })
 export class ActionsComponent implements OnInit {
 
-  actions = [
-  ];
+  actions = [];
 
   userId = "7CD4B367-3BAA-41D0-641C-08DD9DC5050B";
   screenWidth: number;
