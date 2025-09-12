@@ -536,6 +536,7 @@ export class PatientReviewComponent implements OnInit {
   public selectedDate: string | null = null;
   public isExpanded: boolean = false;
   showLabResult = false;
+  showImagingResult = false;
   dateOptions = ['ALL_TIME_RANGES', 'LAST_7_DAYS', 'LAST_30_DAYS', 'LAST_6_MONTHS', 'LAST_YEAR'];
   
   get tableData() {
@@ -580,6 +581,23 @@ export class PatientReviewComponent implements OnInit {
         } else {
           // Legacy appointment
           return (item as PatientAppointment).eventType === '3';
+        }
+      });
+    }
+
+    // Filter by imaging results
+    if(this.showImagingResult) {
+      filteredData = filteredData.filter(item => {
+        if ('type' in item) {
+          // Unified event - check if it's an imaging-related event
+          return item.type.toLowerCase().includes('imaging') || 
+                 item.type.toLowerCase().includes('radiology');
+        } else {
+          // Legacy appointment - check for imaging event types
+          const eventType = (item as PatientAppointment).eventType?.toLowerCase() || '';
+          return eventType === 'imaging' || 
+                 eventType.includes('imaging') ||
+                 eventType.includes('radiology');
         }
       });
     }
@@ -658,6 +676,9 @@ export class PatientReviewComponent implements OnInit {
 
   showLabResults() {
     this.showLabResult = !this.showLabResult;
+  }
+  showImagingResults() {
+    this.showImagingResult = !this.showImagingResult;
   }
 
   // add medicine modal
