@@ -32,7 +32,9 @@
 					<div class="px-[var(--px_12)] py-[var(--py_16)] border-l-[1px] border-b-[1px] border-t-[1px] border-[var(--color-content_39)] rounded-tl-[var(--rounded_12)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'rounded-bl-[var(--rounded_12)]'">
 						<p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 	3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-						w-full pr-[var(--pr_4)] pl-[var(--pl_12)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-[var(--h_24)] text-[var(--color-content_5)]">{{ row.doctorName }}</p>
+						w-full pr-[var(--pr_4)] pl-[var(--pl_12)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-[var(--h_24)] text-[var(--color-content_5)]">
+							{{ getDoctorName(row) }}
+						</p>
 					</div>
 				</td>
 				<td class="table-cell">
@@ -40,7 +42,7 @@
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : ''">
 						<p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]	3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
 						w-full pr-[var(--pr_4)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-[var(--h_24)] text-[var(--color-content_5)]">
-							{{ (row.eventType === '1' ? 'VISIT_NOTE' : row.eventType === '2' ? 'IMAGING' : 'LABORATORY_REFERRAL') | translate }}
+							{{ getEventType(row) | translate }}
 						</p>
 					</div>
 				</td>
@@ -48,14 +50,16 @@
 					<div class="px-[var(--px_12)] py-[var(--py_16)] h-full border-b-[1px] border-t-[1px] border-[var(--color-content_39)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : ''">
 						<p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-						w-full h-full pr-[var(--pr_4)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-[var(--h_24)] text-[var(--color-content_5)] ">{{ row.doctorDepartment.split(' ')[0] | translate }} {{ row.doctorDepartment.split(' ')[1] }}</p>
+						w-full h-full pr-[var(--pr_4)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-[var(--h_24)] text-[var(--color-content_5)] ">
+							{{ getDepartment(row) }}
+						</p>
 					</div>
 				</td>
 				<td *ngIf="(currentOpenSidebar == null && (screenWidth > 1165 || (screenWidth < 1045 && screenWidth > 682))) || (currentOpenSidebar != null && screenWidth >= 970)">
 					<div class="px-[var(--px_12)] py-[var(--py_16)] border-b-[1px] border-t-[1px] border-[var(--color-content_39)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : ''">
 						<p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-						w-full pr-[var(--pr_4)] truncate min-h-[var(--h_24)] text-[var(--color-content_5)]">{{ row.appointmentDateTime.split('T')[0] }}</p>
+						w-full pr-[var(--pr_4)] truncate min-h-[var(--h_24)] text-[var(--color-content_5)]">{{ getEventDate(row) }}</p>
 					</div>
 				</td>
 				<td>
@@ -72,10 +76,14 @@
 			</tr>
 			<tr *ngIf="expandedIndexes.includes(i)" class="bg-[var(--color-content_73)]">
 				<td colspan="5">
-					<ng-container [ngSwitch]="row.eventType">
+					<ng-container [ngSwitch]="getEventTypeCode(row)">
 						<app-visit-note *ngSwitchCase="'1'" [row]="row"></app-visit-note>
+						<app-visit-note *ngSwitchCase="'VisitNote'" [row]="row"></app-visit-note>
 						<app-image *ngSwitchCase="'2'" [row]="row"></app-image>
+						<app-image *ngSwitchCase="'Imaging'" [row]="row"></app-image>
 						<app-laboratory *ngSwitchCase="'3'" [row]="row"></app-laboratory>
+						<app-laboratory *ngSwitchCase="'LabReferral'" [row]="row"></app-laboratory>
+						<app-laboratory *ngSwitchCase="'Laboratory'" [row]="row"></app-laboratory>
 					</ng-container>
 				</td>
 			</tr>

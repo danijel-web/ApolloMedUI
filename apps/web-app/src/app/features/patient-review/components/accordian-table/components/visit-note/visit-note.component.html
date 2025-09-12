@@ -5,21 +5,21 @@
       <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
                   font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'VISIT_SUMMARY' | translate }}</div>
       <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-       text-[var(--color-content_5)]">{{ row.visitSummary }}</div>
+       text-[var(--color-content_5)]">{{ getVisitSummary() }}</div>
     </div>
     <!-- Diagnosis -->
     <div class="flex flex-col gap-[var(--gap_12)] border-b border-[var(--color-content_78)] pb-[var(--pb_24)]">
       <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
                   font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'DIAGNOSIS' | translate }}</div>
       <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-       text-[var(--color-content_5)]">{{ row.diagnosis }}</div>
+       text-[var(--color-content_5)]">{{ getDiagnosis() }}</div>
     </div>
     <!-- Assessment and Plan (full width) -->
     <div class="flex flex-col gap-[var(--gap_12)] border-b border-[var(--color-content_78)] pb-[var(--pb_24)] col-span-2">
       <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
                   font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'ASSESSMENT_AND_PLAN' | translate }}</div>
       <ul class="list-disc ml-[var(--ml_20)]">
-        <li *ngFor="let plan of row.assessmentPlan" 
+        <li *ngFor="let plan of getAssessmentPlan()" 
         class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)]">{{ plan }}</li>
       </ul>
     </div>
@@ -28,7 +28,7 @@
       <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
                   font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'ADDITIONAL_NOTES' | translate }}</div>
       <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-       text-[var(--color-content_5)]">{{ row.additionalNotes }}</div>
+       text-[var(--color-content_5)]">{{ getAdditionalNotes() }}</div>
     </div>
   </div>
 </div>

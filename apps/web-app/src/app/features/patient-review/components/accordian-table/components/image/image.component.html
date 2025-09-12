@@ -7,19 +7,19 @@
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
              text-[var(--color-content_5)] ">{{ 'DATE' | translate }}:</div>
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-             text-[var(--color-content_5)] font-[var(--font_semi)]">{{ row.referral.date }}</div>
+             text-[var(--color-content_5)] font-[var(--font_semi)]">{{ getReferral().date }}</div>
       </div>
       <div class="flex flex-row gap-[var(--gap_8)]  mt-[var(--mt_10)]">
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
              text-[var(--color-content_5)]">{{ 'EXAMINATION' | translate }}:</div>
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-             text-[var(--color-content_5)] font-[var(--font_semi)]">{{ row.referral.examination }}</div>
+             text-[var(--color-content_5)] font-[var(--font_semi)]">{{ getReferral().examination }}</div>
       </div>
       <div class="flex flex-row gap-[var(--gap_8)]  mt-[var(--mt_10)]">
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
              text-[var(--color-content_5)]">{{ 'PRIORITY' | translate }}:</div>
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-             text-[var(--color-content_5)] font-[var(--font_semi)]">{{ row.referral.priority }}</div>
+             text-[var(--color-content_5)] font-[var(--font_semi)]">{{ getReferral().priority }}</div>
       </div>
     </div>
     <div class="flex flex-col w-1/2" [ngClass]="screenWidth > 680 ? 'w-1/2' : 'w-full'">
@@ -29,19 +29,19 @@
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
             text-[var(--color-content_5)]">{{ 'RADIOLOGIST' | translate }}:</div>
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-            text-[var(--color-content_5)] font-[var(--font_semi)]">{{ row.statement.radiologist }}</div>
+            text-[var(--color-content_5)] font-[var(--font_semi)]">{{ getStatement().radiologist }}</div>
       </div>
       <div class="flex flex-row gap-[var(--gap_8)] mt-[var(--mt_10)]">
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]  3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
             text-[var(--color-content_5)]">{{ 'DATE' | translate }}:</div>
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-            text-[var(--color-content_5)] font-[var(--font_semi)]">{{ row.statement.date }}</div>
+            text-[var(--color-content_5)] font-[var(--font_semi)]">{{ getStatement().date }}</div>
       </div>
       <div class="flex flex-row gap-[var(--gap_8)] mt-[var(--mt_10)]">
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
             text-[var(--color-content_5)]">{{ 'SUMMARY' | translate }}:</div>
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-            text-[var(--color-content_5)] font-[var(--font_semi)]">{{ row.statement.summary }}</div>
+            text-[var(--color-content_5)] font-[var(--font_semi)]">{{ getStatement().summary }}</div>
       </div>
     </div>
   </div>
@@ -54,7 +54,7 @@
              text-[var(--color-content_5)]">{{ 'IMAGE_NAME' | translate }}:</div>
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]
         3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-             text-[var(--color-content_5)] font-[var(--font_semi)]">{{ row.imageName }}</div>
+             text-[var(--color-content_5)] font-[var(--font_semi)]">{{ getImageName() }}</div>
       </div>
 
       <div class="flex flex-row gap-[var(--gap_8)] mt-[var(--mt_12)]">

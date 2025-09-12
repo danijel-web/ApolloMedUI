@@ -21,7 +21,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let test of row.testResults; let i = index" class="transition border-b border-[var(--color-content_39)]">
+        <tr *ngFor="let test of getTestResults(); let i = index" class="transition border-b border-[var(--color-content_39)]">
           <td class="text-[var(--color-content_5)] py-[var(--py_8)]">
             <div class="flex items-center justify-center">
               <span class="inline-block w-[var(--w_16)] h-[var(--h_16)] rounded-[var(--rounded_full)] bg-[var(--color-content_56)]"></span>
@@ -52,7 +52,7 @@
 
   <!-- Card layout for small screens -->
   <div class="flex flex-col gap-[var(--gap_16)]" [ngClass]="screenWidth > 600 ? 'hidden' : 'block'">
-    <div *ngFor="let test of row.testResults" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow p-[var(--p_16)] flex flex-col gap-[var(--gap_8)] border border-[var(--color-content_39)]">
+    <div *ngFor="let test of getTestResults()" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow p-[var(--p_16)] flex flex-col gap-[var(--gap_8)] border border-[var(--color-content_39)]">
       <div class="flex items-center gap-[var(--gap_8)]">
         <span class="inline-block w-[var(--w_16)] h-[var(--h_16)] rounded-[var(--rounded_full)] bg-[var(--color-content_77)]"></span>
         <span class="font-[var(--font_semi)] text-[var(--color-content_5)]">{{ test.test }}</span>

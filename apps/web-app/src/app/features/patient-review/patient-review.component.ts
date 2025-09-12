@@ -25,7 +25,7 @@ import { MedicalCertificateAComponent } from './components/medical-certificate-a
 import { MedicalCertificateBComponent } from './components/medical-certificate-b/medical-certificate-b.component';
 import { MedicalCertificateCComponent } from './components/medical-certificate-c/medical-certificate-c.component';
 import { MedicalCertificateDComponent } from './components/medical-certificate-d/medical-certificate-d.component';
-import { PatientService, PatientDto, PatientAppointment } from '../../services/patient/patient.service';
+import { PatientService, PatientDto, PatientAppointment, PatientEventViewModel, PagedEventsResponse, TypedPatientEvent, VisitNoteEvent, LabReferralEvent, ImagingEvent } from '../../services/patient/patient.service';
 import { CommonModule } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SharedUiModule } from '../../shared/angular-material.module';
@@ -102,6 +102,14 @@ export class PatientReviewComponent implements OnInit {
   patient: PatientDto | null = null;
   
   appointments: PatientAppointment[] = [];
+  patientEvents: PatientEventViewModel[] = [];
+  eventsResponse: PagedEventsResponse | null = null;
+  
+  // Typed events for better type safety
+  typedEvents: TypedPatientEvent[] = [];
+  visitNoteEvents: VisitNoteEvent[] = [];
+  labReferralEvents: LabReferralEvent[] = [];
+  imagingEvents: ImagingEvent[] = [];
   openPatientDiag : boolean = false;
   showMobileMedicalSidebar = false;
 
@@ -246,18 +254,92 @@ export class PatientReviewComponent implements OnInit {
   private loadAppointments(): void {
     if (!this.patientId) return;
     
-    // console.log('Loading appointments for patientId:', this.patientId);
+    // Load legacy appointments (keeping for backward compatibility)
     this.patientService.getPatientAppointments(this.patientId).subscribe({
       next: (data) => {
-        // console.log('Appointments data received:', JSON.stringify(data));
         this.appointments = data;
-        // console.log('Appointments array after assignment:', JSON.stringify(this.appointments));
       },
       error: (error) => {
         console.error('Error loading appointments:', error);
       }
     });
+
+    // Load unified patient events
+    this.loadPatientEvents();
   }
+
+  private loadPatientEvents(cursor?: string, pageSize: number = 20): void {
+    if (!this.patientId) return;
+    
+    this.patientService.getPatientEvents(this.patientId, cursor, pageSize).subscribe({
+      next: (response) => {
+        this.eventsResponse = response;
+        
+        // If this is the first load, replace the events array
+        // If this is pagination, append to the existing events
+        if (!cursor) {
+          this.patientEvents = response.events;
+          
+          // Map to typed events for first load
+          this.typedEvents = this.patientService.getTypedEvents(response.events);
+          this.visitNoteEvents = this.patientService.getVisitNotes(response.events);
+          this.labReferralEvents = this.patientService.getLabReferrals(response.events);
+          this.imagingEvents = this.patientService.getImagingResults(response.events);
+        } else {
+          this.patientEvents = [...this.patientEvents, ...response.events];
+          // Append to typed events for pagination
+          const newTypedEvents = this.patientService.getTypedEvents(response.events);
+          this.typedEvents = [...this.typedEvents, ...newTypedEvents];
+          this.visitNoteEvents = [...this.visitNoteEvents, ...this.patientService.getVisitNotes(response.events)];
+          this.labReferralEvents = [...this.labReferralEvents, ...this.patientService.getLabReferrals(response.events)];
+          this.imagingEvents = [...this.imagingEvents, ...this.patientService.getImagingResults(response.events)];
+        }
+      },
+      error: (error) => {
+        console.error('Error loading patient events:', error);
+      }
+    });
+  }
+
+  loadMoreEvents(): void {
+    if (this.eventsResponse?.hasMore && this.eventsResponse?.nextCursor) {
+      this.loadPatientEvents(this.eventsResponse.nextCursor);
+    }
+  }
+
+  // Helper methods to get specific event types
+  getVisitNotes(): VisitNoteEvent[] {
+    return this.visitNoteEvents;
+  }
+
+  getLabReferrals(): LabReferralEvent[] {
+    return this.labReferralEvents;
+  }
+
+  getImagingResults(): ImagingEvent[] {
+    return this.imagingEvents;
+  }
+
+  // Helper method to get events by type
+  getEventsByType(type: 'VisitNote' | 'LabReferral' | 'Imaging'): TypedPatientEvent[] {
+    return this.patientService.getEventsByType(this.patientEvents, type);
+  }
+
+  // Helper method to get a specific visit note by ID
+  getVisitNoteById(id: string): VisitNoteEvent | undefined {
+    return this.visitNoteEvents.find(event => event.id === id);
+  }
+
+  // Helper method to get a specific lab referral by ID
+  getLabReferralById(id: string): LabReferralEvent | undefined {
+    return this.labReferralEvents.find(event => event.id === id);
+  }
+
+  // Helper method to get a specific imaging result by ID
+  getImagingResultById(id: string): ImagingEvent | undefined {
+    return this.imagingEvents.find(event => event.id === id);
+  }
+
 
   // right sidebar create certificate
   showMore = false;
@@ -457,27 +539,49 @@ export class PatientReviewComponent implements OnInit {
   dateOptions = ['ALL_TIME_RANGES', 'LAST_7_DAYS', 'LAST_30_DAYS', 'LAST_6_MONTHS', 'LAST_YEAR'];
   
   get tableData() {
-    if (!this.appointments || !Array.isArray(this.appointments)) {
+    // Use unified events if available, otherwise fall back to appointments
+    const dataSource = this.patientEvents.length > 0 ? this.patientEvents : this.appointments;
+    
+    if (!dataSource || !Array.isArray(dataSource)) {
       return [];
     }
 
-    let filteredAppointments = this.appointments;
+    let filteredData = [...dataSource];
 
     // Filter by search term
     if (this.searchTerm) {
       const searchTermLower = this.searchTerm.toLowerCase();
-      filteredAppointments = filteredAppointments.filter(appointment =>
-        appointment.doctorName.toLowerCase().includes(searchTermLower) ||
-        appointment.eventType.toLowerCase().includes(searchTermLower) ||
-        appointment.doctorDepartment.toLowerCase().includes(searchTermLower) ||
-        appointment.appointmentDateTime.toLowerCase().includes(searchTermLower) ||
-        (appointment.note || '').toLowerCase().includes(searchTermLower)
-      );
+      filteredData = filteredData.filter(item => {
+        // Handle both unified events and legacy appointments
+        if ('title' in item) {
+          // Unified event
+          return item.title.toLowerCase().includes(searchTermLower) ||
+                 item.type.toLowerCase().includes(searchTermLower) ||
+                 (item.payload?.doctorName || '').toLowerCase().includes(searchTermLower) ||
+                 (item.payload?.note || '').toLowerCase().includes(searchTermLower);
+        } else {
+          // Legacy appointment
+          return (item as PatientAppointment).doctorName.toLowerCase().includes(searchTermLower) ||
+                 (item as PatientAppointment).eventType.toLowerCase().includes(searchTermLower) ||
+                 (item as PatientAppointment).doctorDepartment.toLowerCase().includes(searchTermLower) ||
+                 (item as PatientAppointment).appointmentDateTime.toLowerCase().includes(searchTermLower) ||
+                 ((item as PatientAppointment).note || '').toLowerCase().includes(searchTermLower);
+        }
+      });
     }
 
     // Filter by lab results
     if(this.showLabResult) {
-      filteredAppointments = filteredAppointments.filter(appointment => appointment.eventType === '3');
+      filteredData = filteredData.filter(item => {
+        if ('type' in item) {
+          // Unified event - check if it's a lab-related event
+          return item.type.toLowerCase().includes('lab') || 
+                 item.type.toLowerCase().includes('laboratory');
+        } else {
+          // Legacy appointment
+          return (item as PatientAppointment).eventType === '3';
+        }
+      });
     }
 
     // Filter by selected date
@@ -487,46 +591,43 @@ export class PatientReviewComponent implements OnInit {
       switch (this.selectedDate) {
         case 'LAST_7_DAYS':
           const sevenDaysAgo = new Date(today.setDate(today.getDate() - 7));
-          filteredAppointments = filteredAppointments.filter(appointment =>
-            new Date(appointment.appointmentDateTime) >= sevenDaysAgo
-          );
+          filteredData = filteredData.filter(item => {
+            const itemDate = 'timestamp' in item ? new Date(item.timestamp) : new Date((item as PatientAppointment).appointmentDateTime);
+            return itemDate >= sevenDaysAgo;
+          });
           break;
         case 'LAST_30_DAYS':
           const thirtyDaysAgo = new Date(today.setDate(today.getDate() - 30));
-          filteredAppointments = filteredAppointments.filter(appointment =>
-            new Date(appointment.appointmentDateTime) >= thirtyDaysAgo
-          );
+          filteredData = filteredData.filter(item => {
+            const itemDate = 'timestamp' in item ? new Date(item.timestamp) : new Date((item as PatientAppointment).appointmentDateTime);
+            return itemDate >= thirtyDaysAgo;
+          });
           break;
         case 'LAST_6_MONTHS':
           const sixMonthsAgo = new Date(today.setMonth(today.getMonth() - 6));
-          filteredAppointments = filteredAppointments.filter(appointment =>
-            new Date(appointment.appointmentDateTime) >= sixMonthsAgo
-          );
+          filteredData = filteredData.filter(item => {
+            const itemDate = 'timestamp' in item ? new Date(item.timestamp) : new Date((item as PatientAppointment).appointmentDateTime);
+            return itemDate >= sixMonthsAgo;
+          });
           break;
         case 'LAST_YEAR':
           const oneYearAgo = new Date(today.setFullYear(today.getFullYear() - 1));
-          filteredAppointments = filteredAppointments.filter(appointment =>
-            new Date(appointment.appointmentDateTime) >= oneYearAgo
-          );
+          filteredData = filteredData.filter(item => {
+            const itemDate = 'timestamp' in item ? new Date(item.timestamp) : new Date((item as PatientAppointment).appointmentDateTime);
+            return itemDate >= oneYearAgo;
+          });
           break;
       }
     }
 
-    filteredAppointments.sort((a, b) => {
-      const dateA = new Date(a.appointmentDateTime);
-      const dateB = new Date(b.appointmentDateTime);
+    // Sort by date (most recent first)
+    filteredData.sort((a, b) => {
+      const dateA = 'timestamp' in a ? new Date(a.timestamp) : new Date((a as PatientAppointment).appointmentDateTime);
+      const dateB = 'timestamp' in b ? new Date(b.timestamp) : new Date((b as PatientAppointment).appointmentDateTime);
       return dateB.getTime() - dateA.getTime();
     });
 
-
-    // return filteredAppointments.map(appointment => ({
-    //   doctor: appointment.doctorName || '',
-    //   eventType: appointment.eventType || '',
-    //   doctorDepartment: appointment.doctorDepartment || '',
-    //   appointmentDateTime: appointment.appointmentDateTime ? new Date(appointment.appointmentDateTime).toISOString().split('T')[0] : '',
-    //   note: appointment.note || ''
-    // }));
-    return filteredAppointments;
+    return filteredData;
   }
 
   onSearchTermChange(value: string) {
@@ -542,7 +643,8 @@ export class PatientReviewComponent implements OnInit {
   onExpandToggle(state: boolean) {
     this.isExpanded = state;
     if (state) {
-      this.expandedIndexes = this.appointments.map((_, i) => i);
+      const dataSource = this.patientEvents.length > 0 ? this.patientEvents : this.appointments;
+      this.expandedIndexes = dataSource.map((_, i) => i);
     } else {
       this.expandedIndexes = [];
     }
@@ -550,7 +652,8 @@ export class PatientReviewComponent implements OnInit {
 
   onExpandedIndexesChange(indexes: number[]) {
     this.expandedIndexes = indexes;
-    this.isExpanded = indexes.length === this.appointments.length;
+    const dataSource = this.patientEvents.length > 0 ? this.patientEvents : this.appointments;
+    this.isExpanded = indexes.length === dataSource.length;
   }
 
   showLabResults() {
