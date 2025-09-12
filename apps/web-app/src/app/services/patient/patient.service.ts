@@ -105,6 +105,113 @@ export interface PatientAppointment {
   updatedAt: string;
 }
 
+// Unified Patient Events Interfaces
+export interface PatientEventViewModel {
+  id: string;
+  type: string;
+  timestamp: string;
+  title: string;
+  payload: VisitNotePayload | LabReferralPayload | ImagingPayload;
+}
+
+// Visit Note Payload Interface
+export interface VisitNotePayload {
+  id: string;
+  patientEventVisitNotesId: string;
+  patientId: string;
+  appointmentId: string;
+  practitionerId: string;
+  visitSummary: string;
+  diagnosis: string;
+  assessmentAndPlan: string;
+  additionalNotes: string;
+  medicalHistory: string;
+  currentStatus: string;
+  plan: string;
+  icd: string;
+  procedures: string;
+  isChecked: boolean;
+  createdAt: string;
+  updatedAt: string;
+  // Additional fields that might be present
+  doctorName?: string;
+  note?: string;
+  eventType?: string;
+}
+
+// Lab Referral Payload Interface
+export interface LabReferralPayload {
+  id: string;
+  patientId: string;
+  appointmentId: string;
+  practitionerId: string;
+  testName: string;
+  testResults: string;
+  normalRange: string;
+  unit: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+  // Additional fields
+  doctorName?: string;
+  note?: string;
+  eventType?: string;
+}
+
+// Imaging Payload Interface
+export interface ImagingPayload {
+  id: string;
+  patientId: string;
+  appointmentId: string;
+  practitionerId: string;
+  imagingType: string;
+  findings: string;
+  impression: string;
+  recommendation: string;
+  createdAt: string;
+  updatedAt: string;
+  // Additional fields
+  doctorName?: string;
+  note?: string;
+  eventType?: string;
+}
+
+export interface PagedEventsResponse {
+  events: PatientEventViewModel[];
+  nextCursor: string | null;
+  totalCount?: number;
+  pageSize: number;
+  hasMore: boolean;
+}
+
+// Type-specific event interfaces for better type safety
+export interface VisitNoteEvent {
+  id: string;
+  type: 'VisitNote';
+  timestamp: string;
+  title: string;
+  payload: VisitNotePayload;
+}
+
+export interface LabReferralEvent {
+  id: string;
+  type: 'LabReferral';
+  timestamp: string;
+  title: string;
+  payload: LabReferralPayload;
+}
+
+export interface ImagingEvent {
+  id: string;
+  type: 'Imaging';
+  timestamp: string;
+  title: string;
+  payload: ImagingPayload;
+}
+
+// Union type for all event types
+export type TypedPatientEvent = VisitNoteEvent | LabReferralEvent | ImagingEvent;
+
 interface ApiResponse<T> {
   data: T;
 }
@@ -326,6 +433,100 @@ export class PatientService {
   // Specialty endpoints (from PatientEventVisitController)
   getSpecialties(): Observable<Specialty[]> {
     return this.http.get<Specialty[]>(`${environment.apiBaseUrl}/PatientEventVisit/specialty`);
+  }
+
+  // Unified Patient Events endpoint
+  getPatientEvents(patientId: string, cursor?: string, pageSize: number = 10): Observable<PagedEventsResponse> {
+    let params = new HttpParams();
+    
+    if (cursor) {
+      params = params.set('cursor', cursor);
+    }
+    
+    params = params.set('pageSize', pageSize.toString());
+
+    return this.http.get<PagedEventsResponse>(`${environment.apiBaseUrl}/PatientEventVisit/patient/${patientId}/events`, { params });
+  }
+
+  // Type-specific mapper functions
+  mapToTypedEvent(event: PatientEventViewModel): TypedPatientEvent | null {
+    switch (event.type) {
+      case 'VisitNote':
+        return this.mapToVisitNoteEvent(event);
+      case 'LabReferral':
+        return this.mapToLabReferralEvent(event);
+      case 'Imaging':
+        return this.mapToImagingEvent(event);
+      default:
+        console.warn('Unknown event type:', event.type);
+        return null;
+    }
+  }
+
+  private mapToVisitNoteEvent(event: PatientEventViewModel): VisitNoteEvent {
+    return {
+      id: event.id,
+      type: 'VisitNote',
+      timestamp: event.timestamp,
+      title: event.title,
+      payload: event.payload as VisitNotePayload
+    };
+  }
+
+  private mapToLabReferralEvent(event: PatientEventViewModel): LabReferralEvent {
+    return {
+      id: event.id,
+      type: 'LabReferral',
+      timestamp: event.timestamp,
+      title: event.title,
+      payload: event.payload as LabReferralPayload
+    };
+  }
+
+  private mapToImagingEvent(event: PatientEventViewModel): ImagingEvent {
+    return {
+      id: event.id,
+      type: 'Imaging',
+      timestamp: event.timestamp,
+      title: event.title,
+      payload: event.payload as ImagingPayload
+    };
+  }
+
+  // Helper method to get typed events from response
+  getTypedEvents(events: PatientEventViewModel[]): TypedPatientEvent[] {
+    return events
+      .map(event => this.mapToTypedEvent(event))
+      .filter((event): event is TypedPatientEvent => event !== null);
+  }
+
+  // Helper method to filter events by type
+  getEventsByType(events: PatientEventViewModel[], type: 'VisitNote' | 'LabReferral' | 'Imaging'): TypedPatientEvent[] {
+    return events
+      .filter(event => event.type === type)
+      .map(event => this.mapToTypedEvent(event))
+      .filter((event): event is TypedPatientEvent => event !== null);
+  }
+
+  // Helper method to get visit notes only
+  getVisitNotes(events: PatientEventViewModel[]): VisitNoteEvent[] {
+    return events
+      .filter(event => event.type === 'VisitNote')
+      .map(event => this.mapToVisitNoteEvent(event));
+  }
+
+  // Helper method to get lab referrals only
+  getLabReferrals(events: PatientEventViewModel[]): LabReferralEvent[] {
+    return events
+      .filter(event => event.type === 'LabReferral')
+      .map(event => this.mapToLabReferralEvent(event));
+  }
+
+  // Helper method to get imaging results only
+  getImagingResults(events: PatientEventViewModel[]): ImagingEvent[] {
+    return events
+      .filter(event => event.type === 'Imaging')
+      .map(event => this.mapToImagingEvent(event));
   }
   
 }
