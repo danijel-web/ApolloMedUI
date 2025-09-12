@@ -1,19 +1,18 @@
 .hide-scrollbar::-webkit-scrollbar {
     display: none;
-  }
-  
-  /* Hide scrollbar for IE, Edge and Firefox */
-  .hide-scrollbar {
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.hide-scrollbar {
     -ms-overflow-style: none;  /* IE and Edge */
     scrollbar-width: none;     /* Firefox */
-  }
+}
 
 /* --- FIXED: Worklist Row Main Content Truncation and Button Visibility --- */
 
 /* Main content truncation for desktop (sm and up) */
 @media (min-width: 640px) {
   .worklist-row-main {
-    min-width: 0;
     flex: 1 1 0%;
     overflow: hidden;
   }
@@ -23,34 +22,6 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     display: block;
-  }
-}
-
-/* For mobile, hide action group by default, show on hover/tap */
-@media (max-width: 639px) {
-  .worklist-action-group-mobile {
-    display: none;
-  }
-  .worklist-row:hover .worklist-action-group-mobile,
-  .worklist-row:active .worklist-action-group-mobile {
-    display: flex;
-  }
-}
-
-/* Hide desktop action group on <sm */
-@media (max-width: 639px) {
-  .worklist-action-group {
-    display: flex !important;
-  }
-}
-
-/* For sm and up, always show desktop action group */
-@media (min-width: 640px) {
-  .worklist-action-group {
-    display: flex;
-  }
-  .worklist-action-group-mobile {
-    display: none !important;
   }
 }
 
@@ -75,7 +46,6 @@
   position: relative;
 }
 
-/* --- FIXED: Mobile worklist row truncation and button visibility --- */
 @media (max-width: 639px) {
   .worklist-row {
     display: flex;
@@ -84,7 +54,6 @@
     align-items: center;
   }
   .worklist-row-main {
-    min-width: 0;
     flex: 1 1 0%;
     overflow: hidden;
   }
@@ -94,9 +63,6 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     display: block;
-  }
-  .worklist-action-group-mobile {
-    flex-shrink: 0;
   }
 }
 
