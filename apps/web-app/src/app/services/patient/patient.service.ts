@@ -3,7 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { dummyPatients, dummyPatientBriefs, dummyPatientReviews, dummyPatientAppointments, dummyDraftData } from '../../utils/dummy';
-import { dummyRecentPatients } from '../../utils/dummyRecentPatients';
+import { dummyRecentPatients } from '../../utils/dummyRecentPatient';
 import { Appointment } from '@shared/models/appointment.model';
 import { CreateAppointmentDto } from '../appointment/appointment.service';
 

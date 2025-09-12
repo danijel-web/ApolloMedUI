@@ -14,4 +14,4 @@ export const dummyRecentPatients: any[] = [
     { patientId: '987654-678A', name: 'Patient_13', test: 'Blood pressure measurement', count: '0'},
     { patientId: '987654-789A', name: 'Patient_14', test: 'Blood pressure measurement', count: '1'},
     { patientId: '987654-890A', name: 'Patient_15', test: 'Blood pressure measurement', count: '2'},
-  ];
+];
