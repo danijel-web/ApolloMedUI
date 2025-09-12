@@ -1,5 +1,6 @@
 <div class="flex gap-[var(--gap_32)]" 
-[ngClass]="screenWidth > 1225 ? 'flex-row' : 'flex-col'">
+[ngClass]="screenWidth > 1225 ? 'flex-row' : 'flex-col'"
+[ngStyle]="{'min-height': selectedDepartmentCode === 'KAR' ? '600px' : 'auto'}">
   <div class="flex flex-col gap-[var(--gap_24)]" 
   [ngClass]="screenWidth > 1225 ? 'w-1/2' :  'w-full'">
     <div class="flex flex-row justify-between items-center">
@@ -28,10 +29,13 @@
           <div class="flex flex-col gap-[var(--gap_18)]">
             <div class="flex flex-wrap gap-[var(--gap_8)]">
               <button mat-stroked-button
-                class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_4)] !text-[var(--color-content_76)]"
+                class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !px-[var(--px_12)] !py-[var(--py_4)] !h-[var(--h_31)]"
+                [ngClass]="showLabResultsInPreviousEvents ? '!bg-blue-100 !border-blue-500 !text-blue-700' : '!bg-[var(--color-content_73)] !border-[var(--color-content_43)] !text-[var(--color-content_76)]'"
                 (click)="showLabResultsInPreviousEventsClick()">{{ 'LAB_RESULTS' | translate }}</button>
               <button mat-stroked-button
-                class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)]">{{ 'IMAGING_REPORTS' | translate }}</button>
+                class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !px-[var(--px_12)] !py-[var(--py_6)] !h-[var(--h_31)]"
+                [ngClass]="showImagingInPreviousEvents ? '!bg-blue-100 !border-blue-500 !text-blue-700' : '!bg-[var(--color-content_73)] !border-[var(--color-content_43)] !text-[var(--color-content_76)]'"
+                (click)="showImagingInPreviousEventsClick()">{{ 'IMAGING_REPORTS' | translate }}</button>
               <button mat-stroked-button
                 class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)]"
                 (click)="openMedicationListClick()">{{ 'MEDICATION_LIST' | translate }}</button>
@@ -56,10 +60,16 @@
   </div>
 
   <div class="flex flex-col gap-[var(--gap_24)]" 
-  [ngClass]="screenWidth > 1225 ? 'w-1/2' : 'w-full'">
+  [ngClass]="screenWidth > 1225 ? 'w-1/2' : 'w-full'"
+  [class.cardiology-panel]="selectedDepartmentCode === 'KAR'">
     <div class="flex flex-row justify-between items-center">
       <p class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
-                text-[var(--color-content_22)] font-[var(--font_semi)]">{{ tableTitle(selectedDepartmentCode) | translate }} ({{ selectedDepartmentCode }})</p>
+                text-[var(--color-content_22)] font-[var(--font_semi)]">
+        <span *ngIf="selectedDepartmentCode === 'KAR'" class="cardiology-title text-[var(--color-content_22)] font-[var(--font_semi)] !text-[var(--color-content_22)] !font-[var(--font_semi)]">
+          {{ 'CARDIOLOGY' | translate }} (CARD)
+        </span>
+        <span *ngIf="selectedDepartmentCode !== 'KAR'">{{ tableTitle(selectedDepartmentCode) | translate }} ({{ selectedDepartmentCode }})</span>
+      </p>
       <button class="text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="onClose()">
         <mat-icon>close</mat-icon>
       </button>
@@ -85,11 +95,15 @@
             <div class="flex flex-wrap gap-[var(--gap_8)]">
               <button mat-stroked-button
                 class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
-               !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_4)] !text-[var(--color-content_76)]" (click)="showLabResultsInFilterEventsClick()">{{
+               !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !px-[var(--px_12)] !py-[var(--py_4)] !h-[var(--h_31)]"
+               [ngClass]="showLabResultsInFilterEvents ? '!bg-blue-100 !border-blue-500 !text-blue-700' : '!bg-[var(--color-content_73)] !border-[var(--color-content_43)] !text-[var(--color-content_76)]'"
+               (click)="showLabResultsInFilterEventsClick()">{{
                 'LAB_RESULTS' | translate }}</button>
               <button mat-stroked-button
                 class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
-               !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)]">{{
+               !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !px-[var(--px_12)] !py-[var(--py_6)] !h-[var(--h_31)]"
+               [ngClass]="showImagingInFilterEvents ? '!bg-blue-100 !border-blue-500 !text-blue-700' : '!bg-[var(--color-content_73)] !border-[var(--color-content_43)] !text-[var(--color-content_76)]'"
+               (click)="showImagingInFilterEventsClick()">{{
                 'IMAGING_REPORTS' | translate }}</button>
             
               <button mat-stroked-button

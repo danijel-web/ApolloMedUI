@@ -157,7 +157,11 @@ export class DepartmentHBarComponent implements OnInit, OnDestroy {
         requestAnimationFrame(animateScroll);
     }
 
-    onSpecialtyClick(code: string) {
-        this.specialtyClick.emit(code);
+  onSpecialtyClick(code: string) {
+    // Add visual feedback for Cardiology selection
+    if (code === 'KAR') {
+      console.log('Cardiology department selected - showing specialized view');
     }
+    this.specialtyClick.emit(code);
+  }
 } 

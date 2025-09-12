@@ -158,7 +158,7 @@
                         <button mat-stroked-button
                           class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
                             !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
-                            !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]">{{
+                            !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]" (click)="showImagingResults()">{{
                           'IMAGING_REPORTS' | translate }}</button>
                       </div>
                       <div class="flex flex-row gap-[var(--gap_8)]">
@@ -191,16 +191,15 @@
                     </app-accordian-table>
                     
                     <!-- Load More Button for Unified Events -->
-        <div *ngIf="eventsResponse?.hasMore" class="mt-[var(--mt_16)] text-center">
-          <button mat-stroked-button 
-            class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
-              !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
-              !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]"
-            (click)="loadMoreEvents()">
-            {{ 'LOAD_MORE_EVENTS' | translate }}
-          </button>
-        </div>
-
+                    <div *ngIf="eventsResponse?.hasMore" class="mt-[var(--mt_16)] text-center">
+                      <button mat-stroked-button 
+                        class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
+                          !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
+                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]"
+                        (click)="loadMoreEvents()">
+                        {{ 'LOAD_MORE_EVENTS' | translate }}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </mat-card>

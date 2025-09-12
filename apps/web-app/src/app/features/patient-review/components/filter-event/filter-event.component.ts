@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatCardModule } from '@angular/material/card';
@@ -19,7 +19,7 @@ import { AppInputComponent } from '../../../../shared/components/app-input/app-i
   templateUrl: './filter-event.component.html',
   styleUrls: ['./filter-event.component.css']
 })
-export class FilterEventComponent {
+export class FilterEventComponent implements OnInit, OnChanges {
   @Input() selectedDepartmentCode: string = '';
   @Output() close = new EventEmitter<void>();
   @Output() openMedicationList = new EventEmitter<void>();
@@ -39,6 +39,8 @@ export class FilterEventComponent {
   patientId = this.route.snapshot.paramMap.get('patientId');
   showLabResultsInPreviousEvents = false;
   showLabResultsInFilterEvents = false;
+  showImagingInPreviousEvents = false;
+  showImagingInFilterEvents = false;
 
   @HostListener('window:resize', ['$event'])
 onResize(event: any) {
@@ -50,6 +52,18 @@ onResize(event: any) {
     private patientService: PatientService,
     private router: Router
   ) { }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+    this.loadAppointments();
+    this.logAppointmentsData();
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['selectedDepartmentCode']) {
+      this.logAppointmentsData();
+    }
+  }
 
   dateOptions = [
     'ALL_TIME_RANGES',
@@ -86,13 +100,14 @@ onResize(event: any) {
         { code: 'OIK', name: 'FORENSIC_MEDICINE', color: 'text-[var(--color-content_31)]'}]
 
   
-  ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
-    this.loadAppointments();
-  }
 
   showLabResultsInPreviousEventsClick() {
     this.showLabResultsInPreviousEvents = !this.showLabResultsInPreviousEvents;
+  }
+
+  showImagingInPreviousEventsClick() {
+    this.showImagingInPreviousEvents = !this.showImagingInPreviousEvents;
+    console.log('Imaging filter toggled:', this.showImagingInPreviousEvents);
   }
 
   private loadAppointments(): void {
@@ -162,7 +177,35 @@ onResize(event: any) {
 
     // Filter by lab results
     if(this.showLabResultsInPreviousEvents) {
-      filteredAppointments = filteredAppointments.filter(appointment => appointment.eventType === '3');
+      console.log('Filtering by lab results, current appointments:', filteredAppointments.length);
+      const beforeFilter = filteredAppointments.length;
+      filteredAppointments = filteredAppointments.filter(appointment => {
+        const eventType = appointment.eventType?.toLowerCase() || '';
+        const isLabResult = eventType.includes('laboratory') || 
+                           eventType.includes('lab') ||
+                           eventType === 'laboratory referral' ||
+                           eventType === 'lab referral' ||
+                           eventType === '3'; // Keep numeric code as fallback
+        console.log('Appointment eventType:', appointment.eventType, 'isLabResult:', isLabResult);
+        return isLabResult;
+      });
+      console.log('After lab results filter:', filteredAppointments.length, 'removed:', beforeFilter - filteredAppointments.length);
+    }
+
+    // Filter by imaging results
+    if(this.showImagingInPreviousEvents) {
+      console.log('Filtering by imaging, current appointments:', filteredAppointments.length);
+      const beforeFilter = filteredAppointments.length;
+      filteredAppointments = filteredAppointments.filter(appointment => {
+        // Look for exact match with "Imaging" event type
+        const eventType = appointment.eventType?.toLowerCase() || '';
+        const isImaging = eventType === 'imaging' || 
+                         eventType.includes('imaging') ||
+                         appointment.eventType === 'Imaging';
+        console.log('Appointment eventType:', appointment.eventType, 'isImaging:', isImaging);
+        return isImaging;
+      });
+      console.log('After imaging filter:', filteredAppointments.length, 'removed:', beforeFilter - filteredAppointments.length);
     }
 
     // Filter by selected date
@@ -211,8 +254,10 @@ onResize(event: any) {
       return [];
     }
 
-    let filteredAppointments = this.appointments;
+    // Start with the same base data as the left panel (tableData)
+    let filteredAppointments = [...this.appointments];
 
+    // Apply the same search and date filtering as the left panel
     // Filter by search term
     if (this.filterSearchTerm) {
       const searchTermLower = this.filterSearchTerm.toLowerCase();
@@ -224,14 +269,40 @@ onResize(event: any) {
       );
     }
 
-
-
-    // filter by lab results
+    // Filter by lab results
     if(this.showLabResultsInFilterEvents) {
-      filteredAppointments = filteredAppointments.filter(appointment => appointment.eventType === '3');
+      console.log('Filtering by lab results (right panel), current appointments:', filteredAppointments.length);
+      const beforeFilter = filteredAppointments.length;
+      filteredAppointments = filteredAppointments.filter(appointment => {
+        const eventType = appointment.eventType?.toLowerCase() || '';
+        const isLabResult = eventType.includes('laboratory') || 
+                           eventType.includes('lab') ||
+                           eventType === 'laboratory referral' ||
+                           eventType === 'lab referral' ||
+                           eventType === '3'; // Keep numeric code as fallback
+        console.log('Appointment eventType (right panel):', appointment.eventType, 'isLabResult:', isLabResult);
+        return isLabResult;
+      });
+      console.log('After lab results filter (right panel):', filteredAppointments.length, 'removed:', beforeFilter - filteredAppointments.length);
     }
 
-    // Filter by selected date
+    // Filter by imaging results
+    if(this.showImagingInFilterEvents) {
+      console.log('Filtering by imaging (right panel), current appointments:', filteredAppointments.length);
+      const beforeFilter = filteredAppointments.length;
+      filteredAppointments = filteredAppointments.filter(appointment => {
+        // Look for exact match with "Imaging" event type
+        const eventType = appointment.eventType?.toLowerCase() || '';
+        const isImaging = eventType === 'imaging' || 
+                         eventType.includes('imaging') ||
+                         appointment.eventType === 'Imaging';
+        console.log('Appointment eventType (right panel):', appointment.eventType, 'isImaging:', isImaging);
+        return isImaging;
+      });
+      console.log('After imaging filter (right panel):', filteredAppointments.length, 'removed:', beforeFilter - filteredAppointments.length);
+    }
+
+    // Filter by selected date (same logic as left panel)
     if (this.filterSelectedDate && this.filterSelectedDate !== 'ALL_TIME_RANGES') {
       const today = new Date();
 
@@ -269,13 +340,37 @@ onResize(event: any) {
       return dateB.getTime() - dateA.getTime();
     });
 
-    let data = filteredAppointments.filter(appointment => appointment.doctorDepartment.includes(this.selectedDepartmentCode));
+    // Enhanced filtering for Cardiology department
+    let data = filteredAppointments.filter(appointment => {
+      if (this.selectedDepartmentCode === 'KAR') {
+        // For Cardiology, show appointments that are specifically Cardiology or related
+        // Check for various Cardiology department codes and names
+        const department = appointment.doctorDepartment?.toLowerCase() || '';
+        const eventType = appointment.eventType?.toLowerCase() || '';
+        
+        // More precise matching for Cardiology
+        return department.includes('kar') || 
+               department.includes('cardiology') ||
+               department.includes('card') ||
+               department.includes('kardiologia') ||
+               // Check if the department code exactly matches KAR
+               appointment.doctorDepartment === 'KAR' ||
+               appointment.doctorDepartment === 'Cardiology' ||
+               appointment.doctorDepartment === 'CARD';
+      }
+      return appointment.doctorDepartment.includes(this.selectedDepartmentCode);
+    });
 
     return data;
   }
 
   showLabResultsInFilterEventsClick() {
     this.showLabResultsInFilterEvents = !this.showLabResultsInFilterEvents;
+  }
+
+  showImagingInFilterEventsClick() {
+    this.showImagingInFilterEvents = !this.showImagingInFilterEvents;
+    console.log('Imaging filter (right panel) toggled:', this.showImagingInFilterEvents);
   }
 
   onHistoryExpandedIndexesChange(indexes: number[]) {
@@ -299,5 +394,16 @@ onResize(event: any) {
 
   openMedicationListClick() {
     this.openMedicationList.emit();
+  }
+
+  // Debug method to help understand the data structure
+  logAppointmentsData() {
+    if (this.appointments && this.appointments.length > 0) {
+      console.log('Sample appointment data:', this.appointments[0]);
+      console.log('Total appointments:', this.appointments.length);
+      console.log('Selected department code:', this.selectedDepartmentCode);
+      console.log('All event types:', this.appointments.map(a => a.eventType));
+      console.log('Unique event types:', [...new Set(this.appointments.map(a => a.eventType))]);
+    }
   }
 } 

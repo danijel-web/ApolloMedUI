@@ -14,4 +14,35 @@
   flex: 1 1 180px;
   min-width: 120px;
   max-width: 100%;
+}
+
+/* Override any red styling for Cardiology panel */
+.cardiology-panel {
+  border-left: none !important;
+  color: var(--color-content_22) !important;
+}
+
+.cardiology-panel .cardiology-title {
+  color: var(--color-content_22) !important;
+  font-weight: var(--font_semi) !important;
+}
+
+.cardiology-panel .cardiology-title mat-icon {
+  display: none !important;
+}
+
+/* Force override any red styling */
+.cardiology-panel * {
+  color: var(--color-content_22) !important;
+}
+
+.cardiology-panel .text-red-600,
+.cardiology-panel .text-red-500,
+.cardiology-panel .text-red-400 {
+  color: var(--color-content_22) !important;
+}
+
+.cardiology-panel .border-red-500,
+.cardiology-panel .border-red-600 {
+  border-color: transparent !important;
 } 
