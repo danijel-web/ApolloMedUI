@@ -113,7 +113,7 @@ onResize(event: any) {
   private loadAppointments(): void {
     if (!this.patientId) return;
     
-    this.patientService.getPatientAppointments(this.patientId).subscribe({
+    this.patientService.getPatientAppointments(this.patientId, this.selectedDepartmentCode).subscribe({
       next: (data) => {
         this.appointments = data;
       },

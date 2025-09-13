@@ -14,6 +14,7 @@ import { FormsModule } from '@angular/forms';
 import { AppSelectComponent } from './components/app-select/app-select.component';
 import { ExpandToggleButtonComponent } from './components/expand-toggle-button/expand-toggle-button.component';
 import { AccordianTableComponent } from './components/accordian-table/accordian-table.component';
+import { EventCardListComponent } from './components/event-card-list/event-card-list.component';
 import { CreateVisitNoteComponent } from './components/create-visit-note/create-visit-note.component';
 import { CreateReferralComponent } from './components/create-referral/create-referral.component';
 import { MedicationListComponent } from './components/medication-list/medication-list.component';
@@ -37,7 +38,6 @@ import { StatementTreatmentKelaComponent } from './components/statement-treatmen
 import { TestInteractionsComponent } from './components/test-interactions/test-interactions.component';
 import { CloseEventModalComponent } from './components/modal/close-event/close-event-modal.component';
 import { ConfirmCloseEventModalComponent } from './components/modal/confirm-close-event/confirm-close-event-modal.component';
-import { FilterEventComponent } from './components/filter-event/filter-event.component';
 import { TestOrderModalComponent } from './components/modal/test-order/test-order-modal.component';
 import { AddMedicationListModalComponent } from './components/modal/add-medication-list/add-medication-list-modal.component';
 // import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
@@ -62,6 +62,7 @@ import { AddMedicationListModalComponent } from './components/modal/add-medicati
     AppSelectComponent,
     ExpandToggleButtonComponent,
     AccordianTableComponent,
+    EventCardListComponent,
     MatProgressSpinnerModule,
     CreateVisitNoteComponent,
     CreateReferralComponent,
@@ -81,7 +82,6 @@ import { AddMedicationListModalComponent } from './components/modal/add-medicati
     TestInteractionsComponent,
     CloseEventModalComponent,
     ConfirmCloseEventModalComponent,
-    FilterEventComponent,
     TestOrderModalComponent,
     AddMedicationListModalComponent,
     // AppInputComponent
@@ -254,10 +254,13 @@ export class PatientReviewComponent implements OnInit {
   private loadAppointments(): void {
     if (!this.patientId) return;
     
-    // Load legacy appointments (keeping for backward compatibility)
+    // Load legacy appointments (keeping for backward compatibility) - always load all appointments for left panel
     this.patientService.getPatientAppointments(this.patientId).subscribe({
       next: (data) => {
         this.appointments = data;
+        console.log('All appointments loaded for left panel:', data);
+        // Refresh department data after loading main data
+        this.filterDepartmentData();
       },
       error: (error) => {
         console.error('Error loading appointments:', error);
@@ -539,6 +542,55 @@ export class PatientReviewComponent implements OnInit {
   showImagingResult = false;
   dateOptions = ['ALL_TIME_RANGES', 'LAST_7_DAYS', 'LAST_30_DAYS', 'LAST_6_MONTHS', 'LAST_YEAR'];
   
+  get departmentTableData() {
+    if (!this._departmentTableData || !Array.isArray(this._departmentTableData)) {
+      return [];
+    }
+
+    let filteredData = [...this._departmentTableData];
+
+    // Apply search term filter
+    if (this.departmentSearchTerm) {
+      const searchTermLower = this.departmentSearchTerm.toLowerCase();
+      filteredData = filteredData.filter(item => {
+        // Handle both unified events and legacy appointments
+        if ('title' in item) {
+          // Unified event
+          return item.title.toLowerCase().includes(searchTermLower) ||
+                 item.type.toLowerCase().includes(searchTermLower) ||
+                 (item.payload?.doctorName || '').toLowerCase().includes(searchTermLower) ||
+                 (item.payload?.note || '').toLowerCase().includes(searchTermLower);
+        } else {
+          // Legacy appointment
+          return (item as PatientAppointment).doctorName.toLowerCase().includes(searchTermLower) ||
+                 (item as PatientAppointment).eventType.toLowerCase().includes(searchTermLower) ||
+                 (item as PatientAppointment).doctorDepartment.toLowerCase().includes(searchTermLower) ||
+                 (item as PatientAppointment).appointmentDateTime.toLowerCase().includes(searchTermLower) ||
+                 ((item as PatientAppointment).note || '').toLowerCase().includes(searchTermLower);
+        }
+      });
+    }
+
+    // Sort by date (most recent first)
+    filteredData.sort((a, b) => {
+      let dateA: Date, dateB: Date;
+      
+      if ('createdAt' in a) {
+        // Unified event
+        dateA = new Date(a.createdAt || 0);
+        dateB = new Date(b.createdAt || 0);
+      } else {
+        // Legacy appointment
+        dateA = new Date((a as PatientAppointment).appointmentDateTime || 0);
+        dateB = new Date((b as PatientAppointment).appointmentDateTime || 0);
+      }
+      
+      return dateB.getTime() - dateA.getTime();
+    });
+
+    return filteredData;
+  }
+
   get tableData() {
     // Use unified events if available, otherwise fall back to appointments
     const dataSource = this.patientEvents.length > 0 ? this.patientEvents : this.appointments;
@@ -651,11 +703,15 @@ export class PatientReviewComponent implements OnInit {
   onSearchTermChange(value: string) {
     this.searchTerm = value;
     console.log('searchTerm updated:', value);
+    // Refresh department data when main search changes
+    this.filterDepartmentData();
   }
 
   onSelectDateChange(value: any) {
     this.selectedDate = value;
     console.log('Date changed:', value);
+    // Refresh department data when main date filter changes
+    this.filterDepartmentData();
   }
 
   onExpandToggle(state: boolean) {
@@ -1208,9 +1264,219 @@ export class PatientReviewComponent implements OnInit {
   
   // department header
   selectedDepartmentCode: string | null = null;
+  
+  // Department panel properties
+  departmentSearchTerm: string = '';
+  departmentSelectedDate: string = '';
+  departmentSelectedFilters: string[] = [];
+  isDepartmentExpanded: boolean = false;
+  departmentExpandedIndexes: number[] = [];
+  private _departmentTableData: any[] = [];
+  
+  // Filter keys for department panel
+  filterKeys = [
+    { code: 'YLE', name: 'GENERAL_MEDICINE', color: 'text-[var(--color-content_24)]' },
+    { code: 'TYÖ', name: 'OCCUPATIONAL_HEALTH_CARE', color: 'text-[var(--color-content_24)]'},
+    { code: 'SIS', name: 'INTERNAL_MEDICINE', color: 'text-[var(--color-content_24)]'},
+    { code: 'KAR', name: 'CARDIOLOGY', color: 'text-[var(--color-content_24)]'},
+    { code: 'KEU', name: 'PULMONARY_DISEASES', color: 'text-[var(--color-content_24)]'},
+    { code: 'NEU', name: 'NEUROLOGY', color: 'text-[var(--color-content_25)]'},
+    { code: 'RAD', name: 'RADIOLOGY', color: 'text-[var(--color-content_24)]'},
+    { code: 'KIR', name: 'SURGERY', color: 'text-[var(--color-content_24)]'},
+    { code: 'ONK', name: 'ONCOLOGY', color: 'text-[var(--color-content_24)]'},
+    { code: 'SIL', name: 'OPHTHALMOLOGY', color: 'text-[var(--color-content_24)]'},
+    { code: 'NAI', name: 'GYNECOLOGY_AND_OBSTETRICS', color: 'text-[var(--color-content_24)]'},
+    { code: 'LAS', name: 'PEDIATRICS', color: 'text-[var(--color-content_24)]'}
+  ];
 
   onDepartmentCodeSelected(code: string) {
     this.selectedDepartmentCode = code;
+    // Reload appointments with the new department filter
+    this.loadAppointments();
+    // Load department-specific data
+    this.loadDepartmentData();
+  }
+
+  // Department panel methods
+  getDepartmentName(code: string): string {
+    const departmentMap: { [key: string]: string } = {
+      'KAR': 'Cardiology',
+      'NEU': 'Neurology', 
+      'RAD': 'Radiology',
+      'KIR': 'Surgery',
+      'ONK': 'Oncology',
+      'SIL': 'Ophthalmology',
+      'KEU': 'Pulmonary Diseases',
+      'TYÖ': 'Occupational Health Care',
+      'SIS': 'Internal Medicine',
+      'YLE': 'General Medicine',
+      'NAI': 'Gynecology and Obstetrics',
+      'LAS': 'Pediatrics'
+    };
+    return departmentMap[code] || code;
+  }
+
+  onDepartmentSearchTermChange(value: string) {
+    this.departmentSearchTerm = value;
+    this.filterDepartmentData();
+  }
+
+  onDepartmentSelectDateChange(value: string) {
+    this.departmentSelectedDate = value;
+    this.filterDepartmentData();
+  }
+
+  onDepartmentExpandToggle(expanded: boolean) {
+    this.isDepartmentExpanded = expanded;
+    if (expanded) {
+      this.departmentExpandedIndexes = this._departmentTableData.map((_, index) => index);
+    } else {
+      this.departmentExpandedIndexes = [];
+    }
+  }
+
+  onDepartmentExpandedIndexesChange(indexes: number[]) {
+    this.departmentExpandedIndexes = indexes;
+  }
+
+  toggleDepartmentFilter(filterCode: string) {
+    const index = this.departmentSelectedFilters.indexOf(filterCode);
+    if (index > -1) {
+      this.departmentSelectedFilters.splice(index, 1);
+    } else {
+      this.departmentSelectedFilters.push(filterCode);
+    }
+    this.filterDepartmentData();
+  }
+
+  private loadDepartmentData() {
+    if (!this.selectedDepartmentCode) return;
+    
+    // Filter the existing tableData by department instead of loading separate data
+    this.filterDepartmentData();
+  }
+
+  private filterDepartmentData() {
+    if (!this.selectedDepartmentCode) {
+      this._departmentTableData = [];
+      return;
+    }
+
+    // Get the current table data (same as left panel)
+    const allData = this.tableData;
+    
+    // Filter by department
+    let filteredData = allData.filter(item => {
+      // Handle both PatientAppointment and PatientEventViewModel types
+      let deptCode: string | undefined;
+      
+      if ('doctorDepartment' in item) {
+        // PatientAppointment type - extract code from parentheses
+        deptCode = item.doctorDepartment?.match(/\(([^)]+)\)/)?.[1];
+        console.log('PatientAppointment item:', item.doctorDepartment, 'extracted code:', deptCode);
+      } else if ('payload' in item && item.payload) {
+        // PatientEventViewModel type - check if payload has department info
+        const payloadDept = (item.payload as any)?.doctorDepartment;
+        console.log('Full payload:', item.payload);
+        console.log('Payload department:', payloadDept);
+        
+        if (payloadDept) {
+          // Try to extract from parentheses first, if not found, use the whole string
+          deptCode = payloadDept.match(/\(([^)]+)\)/)?.[1] || payloadDept;
+          
+          // If we still don't have a code, try to map department names to codes
+          if (!deptCode || deptCode === payloadDept) {
+            const deptMapping: { [key: string]: string } = {
+              'Cardiology': 'KAR',
+              'Neurology': 'NEU',
+              'Radiology': 'RAD',
+              'Surgery': 'KIR',
+              'Oncology': 'ONK',
+              'Ophthalmology': 'SIL',
+              'Pulmonary Diseases': 'KEU',
+              'Occupational Health Care': 'TYÖ',
+              'Internal Medicine': 'SIS',
+              'General Medicine': 'YLE',
+              'Gynecology and Obstetrics': 'NAI',
+              'Pediatrics': 'LAS'
+            };
+            deptCode = deptMapping[payloadDept] || payloadDept;
+          }
+        }
+        console.log('PatientEventViewModel item payload:', payloadDept, 'extracted code:', deptCode);
+      }
+      
+      const matches = deptCode === this.selectedDepartmentCode;
+      console.log('Item matches department filter:', matches);
+      return matches;
+    });
+
+    console.log('Filtered data after department filter:', filteredData);
+
+    // Apply additional filters (search term, date, etc.)
+    if (this.departmentSearchTerm) {
+      const searchTermLower = this.departmentSearchTerm.toLowerCase();
+      filteredData = filteredData.filter(item => {
+        // Handle both types for search
+        if ('doctorName' in item) {
+          // PatientAppointment type - use correct property names
+          return (item.doctorName || '').toLowerCase().includes(searchTermLower) ||
+                 (item.doctorDepartment || '').toLowerCase().includes(searchTermLower) ||
+                 (item.visitReason || '').toLowerCase().includes(searchTermLower) ||
+                 (item.note || '').toLowerCase().includes(searchTermLower);
+        } else {
+          // PatientEventViewModel type
+          return (item.title || '').toLowerCase().includes(searchTermLower) ||
+                 (item.type || '').toLowerCase().includes(searchTermLower) ||
+                 ((item.payload as any)?.doctorName || '').toLowerCase().includes(searchTermLower);
+        }
+      });
+    }
+
+    this._departmentTableData = filteredData;
+    console.log('Final department filtered data for', this.selectedDepartmentCode, ':', filteredData);
+  }
+
+  private transformAppointmentsToTableData(appointments: any[]): any[] {
+    if (!appointments || !Array.isArray(appointments)) {
+      return [];
+    }
+
+    let filteredData = [...appointments];
+
+    // Filter by search term
+    if (this.departmentSearchTerm) {
+      const searchTermLower = this.departmentSearchTerm.toLowerCase();
+      filteredData = filteredData.filter(item => {
+        return (item.doctorName || '').toLowerCase().includes(searchTermLower) ||
+               (item.doctorDepartment || '').toLowerCase().includes(searchTermLower) ||
+               (item.visitReason || '').toLowerCase().includes(searchTermLower) ||
+               (item.note || '').toLowerCase().includes(searchTermLower);
+      });
+    }
+
+    // Filter by selected filters
+    if (this.departmentSelectedFilters.length > 0) {
+      filteredData = filteredData.filter(item => {
+        // Map event types to filter codes
+        const eventTypeMap: { [key: string]: string } = {
+          '1': 'YLE', // Visit note
+          '2': 'YLE', // Imaging
+          '3': 'YLE'  // Laboratory
+        };
+        const itemFilterCode = eventTypeMap[item.eventType] || 'YLE';
+        return this.departmentSelectedFilters.includes(itemFilterCode);
+      });
+    }
+
+    // Sort by date (most recent first)
+    filteredData.sort((a, b) => {
+      const dateA = new Date(a.appointmentDateTime || 0);
+      const dateB = new Date(b.appointmentDateTime || 0);
+      return dateB.getTime() - dateA.getTime();
+    });
+
+    return filteredData;
   }
 
   navigateToPatient() {
