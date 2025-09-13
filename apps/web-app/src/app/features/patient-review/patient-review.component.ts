@@ -13,6 +13,7 @@ import { DepartmentHBarComponent } from './components/department-h-bar/departmen
 import { FormsModule } from '@angular/forms';
 import { AppSelectComponent } from './components/app-select/app-select.component';
 import { ExpandToggleButtonComponent } from './components/expand-toggle-button/expand-toggle-button.component';
+import { AccordianTableComponent } from './components/accordian-table/accordian-table.component';
 import { EventCardListComponent } from './components/event-card-list/event-card-list.component';
 import { CreateVisitNoteComponent } from './components/create-visit-note/create-visit-note.component';
 import { CreateReferralComponent } from './components/create-referral/create-referral.component';
@@ -60,6 +61,7 @@ import { AddMedicationListModalComponent } from './components/modal/add-medicati
     DepartmentHBarComponent,
     AppSelectComponent,
     ExpandToggleButtonComponent,
+    AccordianTableComponent,
     EventCardListComponent,
     MatProgressSpinnerModule,
     CreateVisitNoteComponent,

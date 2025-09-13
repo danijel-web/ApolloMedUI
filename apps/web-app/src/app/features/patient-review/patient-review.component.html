@@ -124,7 +124,7 @@
             <!-- Left Panel: Previous Events (All Events) -->
             <div class="flex flex-col gap-[var(--gap_24)]">
               <p class="3xl:!text-[24px] 3xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 3xl:!leading-[28.5px] !leading-[25.5px] 
-                        text-[var(--color-content_76)] font-[var(--font_semi)]"> okkkk{{ 'PREVIOUS_EVENTS' | translate }}</p>
+                        text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'PREVIOUS_EVENTS' | translate }}</p>
               <mat-card class="!rounded-[var(--rounded_12)] !shadow-none !border-[var(--color-content_39)] !border-[1px] !p-[var(--p_24)] !bg-[var(--color-content_58)]">
                 <div class="flex flex-row gap-[var(--gap_24)]">
                   <div class="relative w-2/3">
@@ -146,46 +146,58 @@
                     <app-expand-toggle-button [label]="'EXPAND_ALL' | translate" [expanded]="isExpanded"
                       (expandedChange)="onExpandToggle($event)"></app-expand-toggle-button>
                   </div>
-                  <div class="w-full flex flex-row">
-                    <div class="flex  gap-[var(--gap_16)]" [ngClass]="filterButtonFlexDirection === 'row' ? 'flex-row' : 'flex-col'">
-                      <div class="flex flex-row gap-[var(--gap_8)]">
-                        <button mat-stroked-button
-                          class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
-                            !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
-                            !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]" (click)="showLabResults()">{{
-                            'LAB_RESULTS' | translate }}</button>
-                        <button mat-stroked-button
-                          class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
-                            !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
-                            !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]" (click)="showImagingResults()">{{
-                          'IMAGING_REPORTS' | translate }}</button>
-                      </div>
-                      <div class="flex flex-row gap-[var(--gap_8)]">
-                        <button mat-stroked-button (click)="openMedicationList()"
-                          class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
-                            !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
-                            !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
-                          'MEDICATION_LIST' | translate }}</button>
-                        <button mat-stroked-button
-                          class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
-                            !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
-                            !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
-                          'REFERRALS' | translate }}</button>
-                        <button mat-stroked-button
-                          class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
-                            !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
-                            !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
-                          'PROCEDURES' | translate }}</button>
+                  <div class="w-full flex flex-col gap-[var(--gap_8)]">
+                    <div class="flex flex-row gap-[var(--gap_8)]">
+                      <button mat-stroked-button
+                        class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
+                          !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] 
+                          !px-[var(--px_12)] !py-[var(--py_6)] !h-[var(--h_31)]"
+                        [ngClass]="showLabResult ? 
+                          '!bg-[var(--color-content_40)] !border-[var(--color-content_94)] !text-[var(--color-content_76)]' : 
+                          '!bg-[var(--color-content_73)] !border-[var(--color-content_43)] !text-[var(--color-content_76)]'"
+                        (click)="showLabResults()">{{
+                          'LAB_RESULTS' | translate }}</button>
+                      <button mat-stroked-button
+                        class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
+                          !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] 
+                          !px-[var(--px_12)] !py-[var(--py_6)] !h-[var(--h_31)]"
+                        [ngClass]="showImagingResult ? 
+                          '!bg-[var(--color-content_40)] !border-[var(--color-content_94)] !text-[var(--color-content_76)]' : 
+                          '!bg-[var(--color-content_73)] !border-[var(--color-content_43)] !text-[var(--color-content_76)]'"
+                        (click)="showImagingResults()">{{
+                        'IMAGING_REPORTS' | translate }}</button>
+                    </div>
+                    <div class="flex flex-row gap-[var(--gap_8)]">
+                      <button mat-stroked-button (click)="openMedicationList()"
+                        class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
+                          !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
+                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]">{{
+                        'MEDICATION_LIST' | translate }}</button>
                       <button mat-stroked-button
                         class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
                           !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
-                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
+                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]">{{
+                        'REFERRALS' | translate }}</button>
+                      <button mat-stroked-button
+                        class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
+                          !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
+                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]">{{
+                        'PROCEDURES' | translate }}</button>
+                      <button mat-stroked-button
+                        class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
+                          !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
+                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]">{{
                         'FINAL_LAB_REPORTS' | translate }}</button>
-                      </div>
-                    </div>  
+                    </div>
                   </div>
                   <div class="mt-[var(--mt_30)]">
-                    <app-event-card-list [events]="tableData" [expandedIndexes]="expandedIndexes"
+                    <!-- Show table format when no specialty is selected -->
+                    <app-accordian-table *ngIf="!selectedDepartmentCode" [data]="tableData" [expandedIndexes]="expandedIndexes" [currentOpenSidebar]="currentOpenSidebar"
+                      (expandedIndexesChange)="onExpandedIndexesChange($event)">
+                    </app-accordian-table>
+                    
+                    <!-- Show card format when specialty is selected (split view) -->
+                    <app-event-card-list *ngIf="selectedDepartmentCode" [events]="tableData" [expandedIndexes]="expandedIndexes"
                       (expandedIndexesChange)="onExpandedIndexesChange($event)">
                     </app-event-card-list>
                     
@@ -236,39 +248,47 @@
                     <app-expand-toggle-button [label]="'EXPAND_ALL' | translate" [expanded]="isDepartmentExpanded"
                       (expandedChange)="onDepartmentExpandToggle($event)"></app-expand-toggle-button>
                   </div>
-                  <div class="flex  gap-[var(--gap_16)]" [ngClass]="filterButtonFlexDirection === 'row' ? 'flex-row' : 'flex-col'">
+                  <div class="flex flex-col gap-[var(--gap_8)]">
                     <div class="flex flex-row gap-[var(--gap_8)]">
                       <button mat-stroked-button
                         class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
-                          !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
-                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]" (click)="showLabResults()">{{
+                          !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] 
+                          !px-[var(--px_12)] !py-[var(--py_6)] !h-[var(--h_31)]"
+                        [ngClass]="showLabResult ? 
+                          '!bg-[var(--color-content_40)] !border-[var(--color-content_94)] !text-[var(--color-content_76)]' : 
+                          '!bg-[var(--color-content_73)] !border-[var(--color-content_43)] !text-[var(--color-content_76)]'"
+                        (click)="showLabResults()">{{
                           'LAB_RESULTS' | translate }}</button>
                       <button mat-stroked-button
                         class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
-                          !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
-                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]" (click)="showImagingResults()">{{
+                          !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] 
+                          !px-[var(--px_12)] !py-[var(--py_6)] !h-[var(--h_31)]"
+                        [ngClass]="showImagingResult ? 
+                          '!bg-[var(--color-content_40)] !border-[var(--color-content_94)] !text-[var(--color-content_76)]' : 
+                          '!bg-[var(--color-content_73)] !border-[var(--color-content_43)] !text-[var(--color-content_76)]'"
+                        (click)="showImagingResults()">{{
                         'IMAGING_REPORTS' | translate }}</button>
                     </div>
                     <div class="flex flex-row gap-[var(--gap_8)]">
                       <button mat-stroked-button (click)="openMedicationList()"
                         class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
                           !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
-                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
+                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]">{{
                         'MEDICATION_LIST' | translate }}</button>
                       <button mat-stroked-button
                         class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
                           !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
-                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
+                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]">{{
                         'REFERRALS' | translate }}</button>
                       <button mat-stroked-button
                         class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
                           !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
-                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
+                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]">{{
                         'PROCEDURES' | translate }}</button>
                       <button mat-stroked-button
                         class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
                           !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
-                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_5)] !h-[var(--h_31)]">{{
+                          !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]">{{
                         'FINAL_LAB_REPORTS' | translate }}</button>
                     </div>
                   </div>
