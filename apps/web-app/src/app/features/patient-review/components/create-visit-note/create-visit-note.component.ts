@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { TranslateModule } from '@ngx-translate/core';
-
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-create-visit-note',
   standalone: true,
@@ -20,6 +20,10 @@ export class CreateVisitNoteComponent {
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
   screenWidth: number;
+
+  constructor(
+    private toastr: ToastrService
+  ) {}
 
   // For check icon toggling on action buttons
   takeSourceChecked: boolean = false;
@@ -44,6 +48,7 @@ export class CreateVisitNoteComponent {
   }
 
   onCloseSidebar() {
+    this.showWarningMessage();
     this.closeSidebar.emit();
   }
 
@@ -65,6 +70,24 @@ export class CreateVisitNoteComponent {
     this.dataChange.emit({ ...this.data });
   }
 
+  private showSuccessMessage() {
+    this.toastr.success('Data saved successfully!', 'Success', {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+  
+  private showWarningMessage() {
+    this.toastr.warning('Close with unsaved data!', 'Error', {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
   onSaveClick() {
     this.reasonForVisitError = !this.data.reasonForVisit || this.data.reasonForVisit.trim() === '';
     this.medicalHistoryError = !this.data.medicalHistory || this.data.medicalHistory.trim() === '';
@@ -76,6 +99,7 @@ export class CreateVisitNoteComponent {
     if (this.reasonForVisitError || this.medicalHistoryError || this.currentStatusError || this.planError || this.proceduresError || this.diagnosisError) {
       return;
     }
-    console.log('Save action is gone');
+    this.showSuccessMessage();
+    this.closeSidebar.emit();
   }
 } 

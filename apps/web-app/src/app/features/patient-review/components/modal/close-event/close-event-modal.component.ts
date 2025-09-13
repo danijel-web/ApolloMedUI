@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { dummyWorkList, dummyDraftData } from '../../../../../utils/dummy';
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
 import { Router } from '@angular/router';
-
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-close-event-modal',
@@ -36,8 +36,11 @@ export class CloseEventModalComponent {
 
   constructor(
     private patientService: PatientService,
-    private router: Router
+    private router: Router,
+    private toastr: ToastrService
+
   ) { }
+
 
   screenWidth: number;
 
@@ -67,6 +70,25 @@ export class CloseEventModalComponent {
 
   cancelCloseEvent() {
     this.closeCloseEventModal.emit();
+    this.showWarningMessage();
+  }
+
+  private showSuccessMessage() {
+    this.toastr.success('Data saved successfully!', 'Success', {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+  
+  private showWarningMessage() {
+    this.toastr.warning('Close with unsaved data!', 'Error', {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
   }
 
   saveAsDraft() {
@@ -116,6 +138,7 @@ export class CloseEventModalComponent {
       dummyDraftData.push(newDraft);
     }
 
+    this.showSuccessMessage();
     this.closeCloseEventModal.emit();
     this.router.navigate(['/home']);
     // Optionally, you can close the modal or show a notification here

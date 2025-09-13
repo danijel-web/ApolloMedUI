@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+
 @Component({
   selector: 'app-test-interactions',
   standalone: true,
@@ -17,6 +19,12 @@ export class TestInteractionsComponent {
   @Output() openAddMedicineModal = new EventEmitter<void>();
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
+
+  constructor(
+    private toastr: ToastrService
+  ) { }
+
+
   
   screenWidth: number;
   // For check icon toggling on action buttons
@@ -57,6 +65,8 @@ export class TestInteractionsComponent {
   }
 
   onCloseSidebar() {
+    this.showWarningMessage();
+
     this.closeSidebar.emit();
   }
 
@@ -81,6 +91,24 @@ export class TestInteractionsComponent {
 
   onDataChange() {
     this.dataChange.emit(this.data);
+  }
+
+  private showSuccessMessage() {
+    this.toastr.success('Data saved successfully!', 'Success', {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+  
+  private showWarningMessage() {
+    this.toastr.warning('Close with unsaved data!', 'Error', {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
   }
 
   onSaveClick() {
@@ -115,6 +143,8 @@ export class TestInteractionsComponent {
     ) {
       return;
     }
-    console.log("save action go")
+    console.log("save action go");
+    this.showSuccessMessage();
+    this.closeSidebar.emit();
   }
 } 

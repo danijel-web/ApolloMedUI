@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-create-referral',
   standalone: true,
@@ -16,6 +17,10 @@ export class CreateReferralComponent {
   @Output() saveCreateReferral = new EventEmitter<any>();
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
+
+  constructor(
+    private toastr: ToastrService
+  ) {}
 
   phoneNumberPattern = /^\+?[0-9]{7,15}$/;
 
@@ -53,6 +58,7 @@ export class CreateReferralComponent {
   screenWidth: number;
 
   onCloseSidebar() {
+    this.showWarningMessage();
     this.closeSidebar.emit();
   }
 
@@ -67,6 +73,24 @@ export class CreateReferralComponent {
 
   isSevenDigitNumber(input: string) {
     return /^\d{7}$/.test(input);
+  }
+
+  private showSuccessMessage() {
+    this.toastr.success('Data saved successfully!', 'Success', {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+  
+  private showWarningMessage() {
+    this.toastr.warning('Close with unsaved data!', 'Error', {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
   }
 
   onSaveClick() {
@@ -186,7 +210,8 @@ export class CreateReferralComponent {
     ) {
       return;
     }
-    console.log("save action go")
+    this.showSuccessMessage();
+  this.closeSidebar.emit();
   }
 
   @HostListener('window:resize', ['$event'])

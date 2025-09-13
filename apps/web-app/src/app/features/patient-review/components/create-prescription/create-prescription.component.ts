@@ -6,7 +6,7 @@ import { AppSelectComponent } from '../app-select/app-select.component';
 import { AppDatePickerComponent } from '../../../../shared/components/app-date-picker/app-date-picker.component';
 import { AppAutocompleteSelectComponent } from '../../../../shared/components/app-autocomplete-select/app-autocomplete-select.component';
 import { TranslateModule } from '@ngx-translate/core';
-
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-create-prescription',
   standalone: true,
@@ -19,6 +19,10 @@ export class CreatePrescriptionComponent implements OnInit {
   @Output() saveCreatePrescription = new EventEmitter<any>();
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
+
+  constructor(
+    private toastr: ToastrService
+  ) {}
 
   identificationMethodError = false;
   additionalExplanationError = false;
@@ -41,6 +45,7 @@ export class CreatePrescriptionComponent implements OnInit {
   screenWidth: number;
 
   onCloseSidebar() {
+    this.showWarningMessage();
     this.closeSidebar.emit();
   }
 
@@ -56,6 +61,24 @@ export class CreatePrescriptionComponent implements OnInit {
   isValidNumber(input: string) {
     const num = Number(input);
     return !isNaN(num) && num >= 1 && num <= 99;
+  }
+
+  private showSuccessMessage() {
+    this.toastr.success('Data saved successfully!', 'Success', {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+  
+  private showWarningMessage() {
+    this.toastr.warning('Close with unsaved data!', 'Error', {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
   }
 
   onSave() {
@@ -122,7 +145,9 @@ export class CreatePrescriptionComponent implements OnInit {
     ) {
       return;
     }
-   console.log("save action go")
+   console.log("save action go");
+   this.showSuccessMessage();
+   this.closeSidebar.emit();
   }
 
   @HostListener('window:resize', ['$event'])

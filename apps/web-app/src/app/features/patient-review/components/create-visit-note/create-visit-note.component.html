@@ -73,9 +73,9 @@
       <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="data.plan" (ngModelChange)="onFieldChange()" rows="3"
+      <textarea [(ngModel)]="data.currentStatus" (ngModelChange)="onFieldChange()" rows="3"
         class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_13)] pr-[var(--pr_28)] focus:outline-none focus:border-blue-400 resize-none"></textarea>
-      <div *ngIf="planError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+      <div *ngIf="currentStatusError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
     <div class="relative">
@@ -84,9 +84,9 @@
       <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
         <mat-icon>mic_none</mat-icon>
       </span>
-      <textarea [(ngModel)]="data.currentStatus" (ngModelChange)="onFieldChange()" rows="3"
+      <textarea [(ngModel)]="data.plan" (ngModelChange)="onFieldChange()" rows="3"
         class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_13)] pr-[var(--pr_28)] focus:outline-none focus:border-blue-400 resize-none"></textarea>
-      <div *ngIf="currentStatusError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+      <div *ngIf="planError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
     <div class="relative">

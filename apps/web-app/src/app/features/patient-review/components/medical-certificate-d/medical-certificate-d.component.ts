@@ -5,6 +5,7 @@ import { AppSelectComponent } from '../app-select/app-select.component';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { AddDiagnosisModalComponent } from '../modal/add-diagnosis/add-diagnosis-modal.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-medical-certificate-d',
@@ -18,6 +19,10 @@ export class MedicalCertificateDComponent {
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
   @Input() dontShowMedicationListWidth: string;
+
+  constructor(
+    private toastr: ToastrService
+  ) {}
 
   showAddDiagnosisModal = false;
 
@@ -59,6 +64,7 @@ export class MedicalCertificateDComponent {
 
  
   onCloseSidebar() {
+    this.showWarningMessage();
     this.closeSidebar.emit();
   }
 
@@ -96,6 +102,24 @@ export class MedicalCertificateDComponent {
 
   isSevenDigitNumber(input: string) {
     return /^\d{7}$/.test(input);
+  }
+
+  private showSuccessMessage() {
+    this.toastr.success('Data saved successfully!', 'Success', {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+  
+  private showWarningMessage() {
+    this.toastr.warning('Close with unsaved data!', 'Error', {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
   }
 
   onSaveClick() {
@@ -175,6 +199,7 @@ export class MedicalCertificateDComponent {
     ) {
       return;
     }
-    console.log("save action go")
+    this.showSuccessMessage();
+    this.closeSidebar.emit();
   }
  } 

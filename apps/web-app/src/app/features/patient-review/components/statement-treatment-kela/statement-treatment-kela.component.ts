@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { TranslateModule } from '@ngx-translate/core';
-
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-statement-treatment-kela',
   standalone: true,
@@ -15,6 +15,10 @@ export class StatementTreatmentKelaComponent {
   @Output() closeSidebar = new EventEmitter<void>();
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
+
+  constructor(
+    private toastr: ToastrService
+  ) {}
 
   patientNameError = false;
   personalIdError = false;
@@ -48,6 +52,7 @@ export class StatementTreatmentKelaComponent {
   }
 
   onCloseSidebar() {
+    this.showWarningMessage();
     this.closeSidebar.emit();
   }
 
@@ -103,6 +108,24 @@ export class StatementTreatmentKelaComponent {
   isSevenDigitNumber(input: string) {
     return /^\d{7}$/.test(input);
   }
+
+  private showSuccessMessage() {
+    this.toastr.success('Data saved successfully!', 'Success', {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+  
+  private showWarningMessage() {
+    this.toastr.warning('Close with unsaved data!', 'Error', {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
   
   onSaveClick() {
     this.patientNameError = this.isEmpty(this.data.patientName);
@@ -143,6 +166,7 @@ export class StatementTreatmentKelaComponent {
     ) {
       return;
     }
-    console.log("save action go")
+    this.showSuccessMessage();
+    this.closeSidebar.emit();
   }
 } 

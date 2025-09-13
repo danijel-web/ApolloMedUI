@@ -512,7 +512,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
                     }, 500);
                 },
                 error: (err) => {
-                    this.showErrorMessage(err);
+                    this.showWarningMessage(err);
                     this.loading = false;
                 },
                 complete: () => {
@@ -546,7 +546,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
         });
     }
 
-    private showErrorMessage(error: any) {
+    private showWarningMessage(error: any) {
         const errorMessage = error?.error?.message || 'Failed to create appointment. Please try again.';
         this.toastr.error(errorMessage, 'Error', {
             timeOut: 5000,
