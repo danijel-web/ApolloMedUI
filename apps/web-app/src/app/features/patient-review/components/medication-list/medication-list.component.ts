@@ -10,6 +10,8 @@ import { TranslateModule } from '@ngx-translate/core';
 import { AddMedicineModalComponent } from '../../components/modal/add-medicine/add-medicine-modal.component';
 import { PrescriptionCenterModalComponent } from '../../components/modal/prescriptionCenter/prescription-center-modal.component';
 import { RetrieveMedicationsModalComponent } from '../../components/modal/retrieve-medications/retrieve-medications-modal.component';
+import { ToastrService } from 'ngx-toastr';
+import { TranslationService } from '@shared/services/translation.service';
 
 @Component({
   selector: 'app-medication-list',
@@ -40,7 +42,12 @@ export class MedicationListComponent implements OnInit {
 
   screenWidth: number;
 
-  constructor(private router: Router, private route: ActivatedRoute) {}
+  constructor(
+    private router: Router, 
+    private route: ActivatedRoute,
+    private toastr: ToastrService,
+    private translationService: TranslationService
+  ) {}
 
   eventId: string;
   patientId: string;
@@ -64,12 +71,10 @@ export class MedicationListComponent implements OnInit {
   selectTimeRangeErrorMessage = 'VALUE_IS_REQUIRED';
   startDateErrorMessage = 'VALUE_IS_REQUIRED';
 
-
-
   @HostListener('window:resize', ['$event'])
-onResize(event: any) {
-  this.screenWidth = event.target.innerWidth;
-}
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
 
   ngOnInit(): void {
     this.screenWidth = window.innerWidth;
@@ -125,6 +130,17 @@ onResize(event: any) {
     return !isNaN(date.getTime());
   }
 
+  private showSuccessMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
   onSaveClick() {
     this.routeOfAdministrationError = !this.data.routeOfAdministration || this.data.routeOfAdministration.trim() === '';
     this.diagnosisError = !this.data.diagnosis || this.data.diagnosis.trim() === '';
@@ -174,6 +190,7 @@ onResize(event: any) {
       return;
     }
     console.log("save action go")
+    this.showSuccessMessage();
   }
 
   get gridColsClass(): string {

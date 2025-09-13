@@ -7,6 +7,7 @@ import { AppInputComponent } from '../../../../../shared/components/app-input/ap
 import { AppSelectComponent } from '../../app-select/app-select.component';
 import { dummyWorkList, dummyDraftData } from '../../../../../utils/dummy';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-confirm-close-event-modal',
@@ -21,7 +22,10 @@ export class ConfirmCloseEventModalComponent implements OnInit {
   @Input() eventId: string;
   @Input() procedures: string;
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private toastr: ToastrService
+    ) {}
 
   visitCode: string = '';
   procedureCode: string = '';
@@ -48,6 +52,17 @@ export class ConfirmCloseEventModalComponent implements OnInit {
 
   onClose() {
     this.closeConfirmModal.emit();
+    this.showWarningMessage();
+
+  }
+  
+  private showWarningMessage() {
+    this.toastr.warning('Close with unsaved data!', 'Error', {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
   }
 
   onServiceSelected(selectedValue: any) {

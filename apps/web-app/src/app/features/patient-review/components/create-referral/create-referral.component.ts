@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+import { TranslationService } from '@shared/services/translation.service';
 @Component({
   selector: 'app-create-referral',
   standalone: true,
@@ -16,6 +18,11 @@ export class CreateReferralComponent {
   @Output() saveCreateReferral = new EventEmitter<any>();
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
+
+  constructor(
+    private toastr: ToastrService,
+    private translationService: TranslationService
+  ) {}
 
   phoneNumberPattern = /^\+?[0-9]{7,15}$/;
 
@@ -53,6 +60,7 @@ export class CreateReferralComponent {
   screenWidth: number;
 
   onCloseSidebar() {
+    this.showWarningMessage();
     this.closeSidebar.emit();
   }
 
@@ -67,6 +75,28 @@ export class CreateReferralComponent {
 
   isSevenDigitNumber(input: string) {
     return /^\d{7}$/.test(input);
+  }
+
+  private showSuccessMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showWarningMessage() {
+    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const title = this.translationService['translate'].instant('WARNING');
+    this.toastr.warning(message, title, {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
   }
 
   onSaveClick() {
@@ -186,7 +216,8 @@ export class CreateReferralComponent {
     ) {
       return;
     }
-    console.log("save action go")
+    this.showSuccessMessage();
+  this.closeSidebar.emit();
   }
 
   @HostListener('window:resize', ['$event'])

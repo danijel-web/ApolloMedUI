@@ -872,6 +872,13 @@
     "Test": "Test",
     "MANAGE_SHORTCUTS": "Manage Shortcuts",
     "EMPTY_NOTES": "Empty Notes",
+    "DATA_SAVED_SUCCESSFULLY!": "Data saved successfully!",
+    "CLOSE_WITH_UNSAVED_DATA!": "Close with unsaved data!",
+    "APPOINTMENT_CREATED_SUCCESSFULLY!": "Appointment created successfully!",
+    "FAILED_TO_CREATE_APPOINTMENT": "Failed to create appointment. Please try again.",
+    "SUCCESS": "Success",
+    "WARNING": "Warning",
+    "ERROR": "Error",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

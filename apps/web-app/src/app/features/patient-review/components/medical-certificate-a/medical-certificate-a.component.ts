@@ -5,7 +5,8 @@ import { AppSelectComponent } from '../app-select/app-select.component';
 import { AppDatePickerComponent } from '../../../../shared/components/app-date-picker/app-date-picker.component';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { TranslateModule } from '@ngx-translate/core';
-
+import { ToastrService } from 'ngx-toastr';
+import { TranslationService } from '@shared/services/translation.service';
 @Component({
   selector: 'app-medical-certificate-a',
   standalone: true,
@@ -17,6 +18,16 @@ export class MedicalCertificateAComponent {
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
   @Output() closeSidebar = new EventEmitter<void>();
+
+  constructor(
+    private toastr: ToastrService,
+    private translationService: TranslationService
+  ) {}
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
 
   phoneNumberPattern = /^\+?[0-9]{7,15}$/;
 
@@ -59,6 +70,7 @@ export class MedicalCertificateAComponent {
   }
 
   onCloseSidebar() {
+    this.showWarningMessage();
     this.closeSidebar.emit();
   }
 
@@ -67,13 +79,30 @@ export class MedicalCertificateAComponent {
     return !isNaN(date.getTime());
   }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
-
   ngOnInit(): void {
     this.screenWidth = window.innerWidth;
+  }
+
+  private showSuccessMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showWarningMessage() {
+    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const title = this.translationService['translate'].instant('WARNING');
+    this.toastr.warning(message, title, {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
   }
 
   onSaveClick() {
@@ -220,7 +249,8 @@ export class MedicalCertificateAComponent {
     ) {
       return;
     }
-    console.log("save action go");
+    this.showSuccessMessage();
+    this.closeSidebar.emit();
   }
 
 }

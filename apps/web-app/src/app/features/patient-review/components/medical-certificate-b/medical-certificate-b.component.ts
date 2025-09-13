@@ -4,6 +4,8 @@ import { CommonModule } from '@angular/common';
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+import { TranslationService } from '@shared/services/translation.service';
 
 @Component({
   selector: 'app-medical-certificate-b',
@@ -16,6 +18,12 @@ export class MedicalCertificateBComponent {
   @Output() closeSidebar = new EventEmitter<void>();
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
+
+  constructor(
+    private toastr: ToastrService,
+    private translationService: TranslationService
+
+  ) {}
 
   delayedDisplayError = false;
   patientNativeLanguageError = false;
@@ -37,6 +45,7 @@ export class MedicalCertificateBComponent {
   }
 
   onCloseSidebar() {
+    this.showWarningMessage();
     this.closeSidebar.emit();
   }
 
@@ -112,6 +121,28 @@ export class MedicalCertificateBComponent {
     this.onFieldChange();
   }
 
+  private showSuccessMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showWarningMessage() {
+    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const title = this.translationService['translate'].instant('WARNING');
+    this.toastr.warning(message, title, {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
   onSaveClick() {
     this.delayedDisplayError = !this.data.delayedDisplay;
     this.patientNativeLanguageError = !this.data.patientNativeLanguage;
@@ -126,7 +157,8 @@ export class MedicalCertificateBComponent {
       return;
     }
     // Save logic here
-    console.log("save action go")
+    this.showSuccessMessage();
+    this.closeSidebar.emit();
   }
 
 } 

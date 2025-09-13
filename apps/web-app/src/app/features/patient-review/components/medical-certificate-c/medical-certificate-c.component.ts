@@ -3,6 +3,9 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+import { TranslationService } from '@shared/services/translation.service';
+
 @Component({
   selector: 'app-medical-certificate-c',
   standalone: true,
@@ -14,6 +17,11 @@ export class MedicalCertificateCComponent {
   @Output() closeSidebar = new EventEmitter<void>();
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
+
+  constructor(
+    private toastr: ToastrService,
+    private translationService: TranslationService
+  ) {}
 
   personalIdError = false;
   lastAndFirstNameError = false;
@@ -62,6 +70,7 @@ export class MedicalCertificateCComponent {
   screenWidth: number;
 
   onCloseSidebar() {
+    this.showWarningMessage();
     this.closeSidebar.emit();
   }
 
@@ -76,6 +85,28 @@ export class MedicalCertificateCComponent {
 
   isSevenDigitNumber(input: string) {
     return /^\d{7}$/.test(input);
+  }
+
+  private showSuccessMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showWarningMessage() {
+    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const title = this.translationService['translate'].instant('WARNING');
+    this.toastr.warning(message, title, {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
   }
 
   onSaveClick() {
@@ -205,8 +236,8 @@ export class MedicalCertificateCComponent {
     ) {
       return;
     }
-    console.log("save action go")
-    // Save logic here
+    this.showSuccessMessage();
+    this.closeSidebar.emit();
   }
 
   @HostListener('window:resize', ['$event'])

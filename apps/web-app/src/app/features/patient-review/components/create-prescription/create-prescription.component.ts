@@ -6,6 +6,8 @@ import { AppSelectComponent } from '../app-select/app-select.component';
 import { AppDatePickerComponent } from '../../../../shared/components/app-date-picker/app-date-picker.component';
 import { AppAutocompleteSelectComponent } from '../../../../shared/components/app-autocomplete-select/app-autocomplete-select.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+import { TranslationService } from '@shared/services/translation.service';
 
 @Component({
   selector: 'app-create-prescription',
@@ -19,6 +21,11 @@ export class CreatePrescriptionComponent implements OnInit {
   @Output() saveCreatePrescription = new EventEmitter<any>();
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
+
+  constructor(
+    private toastr: ToastrService,
+    private translationService: TranslationService
+  ) {}
 
   identificationMethodError = false;
   additionalExplanationError = false;
@@ -41,6 +48,7 @@ export class CreatePrescriptionComponent implements OnInit {
   screenWidth: number;
 
   onCloseSidebar() {
+    this.showWarningMessage();
     this.closeSidebar.emit();
   }
 
@@ -56,6 +64,28 @@ export class CreatePrescriptionComponent implements OnInit {
   isValidNumber(input: string) {
     const num = Number(input);
     return !isNaN(num) && num >= 1 && num <= 99;
+  }
+
+  private showSuccessMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showWarningMessage() {
+    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const title = this.translationService['translate'].instant('WARNING');
+    this.toastr.warning(message, title, {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
   }
 
   onSave() {
@@ -122,7 +152,9 @@ export class CreatePrescriptionComponent implements OnInit {
     ) {
       return;
     }
-   console.log("save action go")
+   console.log("save action go");
+   this.showSuccessMessage();
+   this.closeSidebar.emit();
   }
 
   @HostListener('window:resize', ['$event'])
