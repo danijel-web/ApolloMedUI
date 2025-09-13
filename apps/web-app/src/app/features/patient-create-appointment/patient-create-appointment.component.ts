@@ -15,6 +15,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { AppSelectComponent } from '../patient-review/components/app-select/app-select.component';
 import { AppDatePickerComponent } from '../../shared/components/app-date-picker/app-date-picker.component';
 import { AppTimePickerComponent } from '../../shared/components/app-time-picker/app-time-picker.component';
+import { TranslationService } from '@shared/services/translation.service';
 
 @Component({
     selector: 'app-patient-create-appointment',
@@ -113,7 +114,8 @@ export class PatientCreateAppointmentComponent implements OnInit {
         private practitionerService: PractitionerService,
         private appointmentService: AppointmentService,
         private fb: FormBuilder,
-        private toastr: ToastrService
+        private toastr: ToastrService,
+        private translationService: TranslationService // <-- Inject here
     ) {
         this.patientId = this.route.snapshot.paramMap.get('patientId') || '';
         if (this.patientId) {
@@ -538,7 +540,9 @@ export class PatientCreateAppointmentComponent implements OnInit {
 
 
     private showSuccessMessage() {
-        this.toastr.success('Appointment created successfully!', 'Success', {
+        const message = this.translationService['translate'].instant('APPOINTMENT_CREATED_SUCCESSFULLY');
+        const title = this.translationService['translate'].instant('Success');
+        this.toastr.success(message, title, {
             timeOut: 3000,
             positionClass: 'toast-top-right',
             progressBar: true,
@@ -547,8 +551,12 @@ export class PatientCreateAppointmentComponent implements OnInit {
     }
 
     private showWarningMessage(error: any) {
-        const errorMessage = error?.error?.message || 'Failed to create appointment. Please try again.';
-        this.toastr.error(errorMessage, 'Error', {
+        let errorMessage = error?.error?.message;
+        if (!errorMessage) {
+            errorMessage = this.translationService['translate'].instant('FAILED_TO_CREATE_APPOINTMENT');
+        }
+        const title = this.translationService['translate'].instant('Error');
+        this.toastr.error(errorMessage, title, {
             timeOut: 5000,
             positionClass: 'toast-top-right',
             progressBar: true,

@@ -11,6 +11,7 @@ import { AddMedicineModalComponent } from '../../components/modal/add-medicine/a
 import { PrescriptionCenterModalComponent } from '../../components/modal/prescriptionCenter/prescription-center-modal.component';
 import { RetrieveMedicationsModalComponent } from '../../components/modal/retrieve-medications/retrieve-medications-modal.component';
 import { ToastrService } from 'ngx-toastr';
+import { TranslationService } from '@shared/services/translation.service';
 
 @Component({
   selector: 'app-medication-list',
@@ -44,7 +45,8 @@ export class MedicationListComponent implements OnInit {
   constructor(
     private router: Router, 
     private route: ActivatedRoute,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private translationService: TranslationService
   ) {}
 
   eventId: string;
@@ -129,17 +131,10 @@ export class MedicationListComponent implements OnInit {
   }
 
   private showSuccessMessage() {
-    this.toastr.success('Data saved successfully!', 'Success', {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
       timeOut: 3000,
-      positionClass: 'toast-top-right',
-      progressBar: true,
-      closeButton: true
-    });
-  }
-  
-  private showWarningMessage() {
-    this.toastr.warning('Close with unsaved data!', 'Error', {
-      timeOut: 5000,
       positionClass: 'toast-top-right',
       progressBar: true,
       closeButton: true

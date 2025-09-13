@@ -872,6 +872,13 @@
     "Test": "Testi3",
     "MANAGE_SHORTCUTS": "Hallitse pikanäppäimiä",
     "EMPTY_NOTES": "Tyhjät muistiinpanot",
+    "DATA_SAVED_SUCCESSFULLY!": "Tiedot tallennettu onnistuneesti!",
+    "CLOSE_WITH_UNSAVED_DATA!": "Sulje tallentamattomilla tiedoilla!",
+    "APPOINTMENT_CREATED_SUCCESSFULLY!": "Käynti luotu onnistuneesti!",
+    "FAILED_TO_CREATE_APPOINTMENT": "Käyntiä ei voitu luoda. Yritä uudelleen.",
+    "SUCCESS": "Onnistui",
+    "WARNING": "Varoitus",
+    "ERROR": "Virhe",
 
     "ADD_DIAGNOSIS": "Lisää diagnosi",
     "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"

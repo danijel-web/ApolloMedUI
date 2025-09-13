@@ -7,6 +7,7 @@ import { dummyWorkList, dummyDraftData } from '../../../../../utils/dummy';
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+import { TranslationService } from '@shared/services/translation.service';
 
 @Component({
   selector: 'app-close-event-modal',
@@ -37,7 +38,8 @@ export class CloseEventModalComponent {
   constructor(
     private patientService: PatientService,
     private router: Router,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private translationService: TranslationService
 
   ) { }
 
@@ -74,16 +76,20 @@ export class CloseEventModalComponent {
   }
 
   private showSuccessMessage() {
-    this.toastr.success('Data saved successfully!', 'Success', {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
       timeOut: 3000,
       positionClass: 'toast-top-right',
       progressBar: true,
       closeButton: true
     });
   }
-  
+
   private showWarningMessage() {
-    this.toastr.warning('Close with unsaved data!', 'Error', {
+    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const title = this.translationService['translate'].instant('WARNING');
+    this.toastr.warning(message, title, {
       timeOut: 5000,
       positionClass: 'toast-top-right',
       progressBar: true,

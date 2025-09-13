@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
+import { TranslationService } from '@shared/services/translation.service';
 
 @Component({
   selector: 'app-medical-certificate-c',
@@ -18,7 +19,8 @@ export class MedicalCertificateCComponent {
   @Input() data: any;
 
   constructor(
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private translationService: TranslationService
   ) {}
 
   personalIdError = false;
@@ -86,16 +88,20 @@ export class MedicalCertificateCComponent {
   }
 
   private showSuccessMessage() {
-    this.toastr.success('Data saved successfully!', 'Success', {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
       timeOut: 3000,
       positionClass: 'toast-top-right',
       progressBar: true,
       closeButton: true
     });
   }
-  
+
   private showWarningMessage() {
-    this.toastr.warning('Close with unsaved data!', 'Error', {
+    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const title = this.translationService['translate'].instant('WARNING');
+    this.toastr.warning(message, title, {
       timeOut: 5000,
       positionClass: 'toast-top-right',
       progressBar: true,

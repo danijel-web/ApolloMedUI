@@ -7,6 +7,8 @@ import { AppDatePickerComponent } from '../../../../shared/components/app-date-p
 import { AppAutocompleteSelectComponent } from '../../../../shared/components/app-autocomplete-select/app-autocomplete-select.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
+import { TranslationService } from '@shared/services/translation.service';
+
 @Component({
   selector: 'app-create-prescription',
   standalone: true,
@@ -21,7 +23,8 @@ export class CreatePrescriptionComponent implements OnInit {
   @Output() dataChange = new EventEmitter<any>();
 
   constructor(
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private translationService: TranslationService
   ) {}
 
   identificationMethodError = false;
@@ -64,16 +67,20 @@ export class CreatePrescriptionComponent implements OnInit {
   }
 
   private showSuccessMessage() {
-    this.toastr.success('Data saved successfully!', 'Success', {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
       timeOut: 3000,
       positionClass: 'toast-top-right',
       progressBar: true,
       closeButton: true
     });
   }
-  
+
   private showWarningMessage() {
-    this.toastr.warning('Close with unsaved data!', 'Error', {
+    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const title = this.translationService['translate'].instant('WARNING');
+    this.toastr.warning(message, title, {
       timeOut: 5000,
       positionClass: 'toast-top-right',
       progressBar: true,
