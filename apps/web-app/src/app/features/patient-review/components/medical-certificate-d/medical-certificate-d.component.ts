@@ -5,7 +5,10 @@ import { AppSelectComponent } from '../app-select/app-select.component';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { AddDiagnosisModalComponent } from '../modal/add-diagnosis/add-diagnosis-modal.component';
 import { TranslateModule } from '@ngx-translate/core';
-
+import { PatientService } from '../../../../services/patient/patient.service';
+import { ToastrService } from 'ngx-toastr';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslationService } from '@shared/services/translation.service';
 @Component({
   selector: 'app-medical-certificate-d',
   standalone: true,
@@ -18,6 +21,9 @@ export class MedicalCertificateDComponent {
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
   @Input() dontShowMedicationListWidth: string;
+
+  patientId: string | null = null;
+  eventId: string | null = null;
 
   showAddDiagnosisModal = false;
 
@@ -48,6 +54,13 @@ export class MedicalCertificateDComponent {
 
   screenWidth: number;
 
+  constructor(
+    private route: ActivatedRoute,
+    private patientService: PatientService,
+    private toastr: ToastrService,
+    private translationService: TranslationService
+  ) { }
+
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
     this.screenWidth = event.target.innerWidth;
@@ -55,10 +68,13 @@ export class MedicalCertificateDComponent {
 
   ngOnInit(): void {
     this.screenWidth = window.innerWidth;
+    this.patientId = this.route.snapshot.paramMap.get('patientId');
+    this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
   }
 
  
   onCloseSidebar() {
+    this.showWarningMessage();
     this.closeSidebar.emit();
   }
 
@@ -96,6 +112,39 @@ export class MedicalCertificateDComponent {
 
   isSevenDigitNumber(input: string) {
     return /^\d{7}$/.test(input);
+  }
+
+  private showSuccessMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showWarningMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_AS_DRAFT!');
+    const title = this.translationService['translate'].instant('WARNING');
+    this.toastr.warning(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showErrorMessage(error: any) {
+    const message = this.translationService['translate'].instant('FAILED_TO_SAVE_DATA!');
+    const title = this.translationService['translate'].instant('ERROR');
+    this.toastr.error(message, title, {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
   }
 
   onSaveClick() {
@@ -175,6 +224,75 @@ export class MedicalCertificateDComponent {
     ) {
       return;
     }
-    console.log("save action go")
+    var tempData ={
+      certificateNumber: "string",
+      certificateType: "Medical Certificate D",
+      patientId: this.patientId,
+      practitionerId: "ed09aecd-d1e1-49c3-9f6e-ec56b5c798af",
+      appointmentId: this.eventId,
+      childName: this.data.name,
+      childPersonalIdentificationCode: "s",
+      delayDisplayToPatient: true,
+      delayUntil: "1975-12-05T10:52:47.872Z",
+      delayReason: "string",
+      childAge: this.data.age,
+      parent1Id: this.data.parentPersonalId,
+      parent1FirstName: this.data.parentFirstName,
+      parent1LastName: this.data.parentLastName,
+      parent2Id: this.data.guardianPersonalId,
+      parent2FirstName: this.data.guardianFirstName,
+      parent2LastName: this.data.guardianLastName,
+      diagnosesJson: JSON.stringify(this.data.diagnoses),
+      careInHospital: this.data.inHospital,
+      careAtOutpatientClinic: this.data.atTheHospitalOutpatientClinic,
+      careInHomeCare: this.data.inHomeCareRelatedToHospital,
+      careTrialPeriodAtSchool: this.data.inHomeCareIncludingTemporaryTrialPeriod,
+      careRehabilitation: this.data.parentParticipationInChildRehabilitation,
+      severeLeukemia: this.data.leukemia,
+      severeMalignantTumor: this.data.malignantTumor,
+      severeHeartDefect: this.data.severeHeartFailure,
+      severeAccident: this.data.severeAccident,
+      severeBurnInjury: this.data.severeBurnInjury,
+      severeMentalHealthDisorder: this.data.severeMentalHealthDisorder,
+      severeDevelopmentalDisability: this.data.severeDevelopmentalDisability,
+      severeNeurologicalDisease: this.data.severeNeurologicalDisease,
+      severePulmonaryDisease: this.data.severePulmonaryDisease,
+      severeRheumatoidArthritis: this.data.severeRheumatoidArthritis,
+      difficultToControlDiabetes: this.data.difficultToControlDiabetes,
+      otherSevereIllness: this.data.theChildHasADiseaseIllnessOrInjury,
+      rapidlyProgressingTreatmentPhase: this.data.theChildIllnessIsRapidlyProgressing,
+      specialCareReason: this.data.treatmentOfTheChildIllnessHasStartedAnd,
+      seriousMedicalReason: this.data.theImplementationOfTheChildCareOrUnexpectedWorsening,
+      otherRemarks: this.data.anyOtherRelevantRemarks,
+      contactPersonFirstName: this.data.contactPersonFirstName,
+      contactPersonLastName: this.data.contactPersonLastName,
+      contactPersonEmail: this.data.contactPersonEmailAddress,
+      contactPersonPhone: this.data.contactPersonPhoneNumber,
+      signaturePlace: this.data.placeOfSignature,
+      signatureDate: this.data.dateOfSignature,
+      signerName: this.data.nameOfSigner,
+      signerIdentificationCode: this.data.signerIdentificationCode,
+      workplace: this.data.workplace,
+      treatingUnit: this.data.treatingUnit,
+      workplacePhoneNumber: this.data.workplacePhoneNumber,
+      physicianSpecialty: this.data.physicianSpecialty,
+      specialtyOfPhysicianInTraining: this.data.specialtyOfPhysicianInTraining,
+      status: "string",
+      pdfStoragePath: "string",
+      pdfReference: "string",
+      pdfGeneratedAt: "1952-01-17T08:15:40.342Z"
+    }
+
+    this.patientService.createMedicalCertificateD(tempData).subscribe({
+      next: (data) => {
+        console.log("save medical certificate d data successfully", data);
+        this.showSuccessMessage();
+        this.closeSidebar.emit();
+      },
+      error: (error) => {
+        console.error('Error saving medical certificate d data:', error);
+        this.showErrorMessage(error);
+      }
+    });
   }
  } 

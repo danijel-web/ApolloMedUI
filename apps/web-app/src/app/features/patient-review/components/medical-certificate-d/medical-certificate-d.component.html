@@ -33,7 +33,7 @@
             <div class="flex flex-col gap-[var(--gap_10)] flex-1">
               <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block text-[var(--color-content_5)]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
-              <app-input [disabled]="true" [(value)]="data.personalId" (valueChange)="onFieldChange()"></app-input>
+              <app-input [disabled]="true" [(value)]="data.patientId" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
     </div>
@@ -91,7 +91,7 @@
         block text-[var(--color-content_5)]">{{ 'DIAGNOSES_PRIORITIZED_FOR_THE_STATEMENT' | translate }}</label>
         
         <!-- Table for xl and up -->
-        <table class="w-full !border-[1px] !border-[var(--color-content_39)] !rounded-[var(--rounded_12)] 2xl:table hidden">
+        <table class="w-full !border-[1px] !border-[var(--color-content_39)] !rounded-[var(--rounded_12)]" [ngClass]="screenWidth > 1340 ? 'table' : 'hidden'">
           <thead>
             <tr class="bg-[var(--color-content_59)]">
               <th class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
@@ -119,7 +119,7 @@
           </tbody>
         </table>
         <!-- Card layout for smaller screens -->
-        <div class="flex flex-col gap-[var(--gap_16)] 2xl:hidden block">
+        <div class="flex flex-col gap-[var(--gap_16)] 2xl:hidden block" [ngClass]="screenWidth > 1340 ? 'hidden' : 'block'">
           <div *ngFor="let diagnosis of data.diagnoses" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] gap-[var(--gap_8)] shadow-sm border border-[var(--color-content_39)] p-[var(--p_16)]">
             <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]"><span class="text-[var(--color-content_76)] font-[var(--font_semi)] ">{{ 'ICD_TEXT' | translate }}:</span> <span class="text-[var(--color-content_5)]">{{ diagnosis.icdText }}</span></div>
             <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]"><span class="text-[var(--color-content_76)] font-[var(--font_semi)]">{{ 'ICD_CODE' | translate }}:</span> <span class="text-[var(--color-content_5)]">{{ diagnosis.icdCode }}</span></div>
@@ -314,7 +314,8 @@
             <div class="flex flex-row">
                 <div>
                     <textarea [(ngModel)]="data.anyOtherRelevantRemarks" (ngModelChange)="onFieldChange()" rows="5"
-                        class="form-shadow text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] 2xl:w-[470px] w-[200px] rounded-l-[var(--rounded_12)] p-[var(--p_12)] resize-none placeholder-[var(--color-content_94)]  focus:border-[var(--color-content_94)] focus:outline-none focus:ring focus:ring-[var(--color-content_93)]"></textarea>
+                        class="form-shadow text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)]  rounded-l-[var(--rounded_12)] p-[var(--p_12)] resize-none placeholder-[var(--color-content_94)]  focus:border-[var(--color-content_94)] focus:outline-none focus:ring focus:ring-[var(--color-content_93)]"
+                        [ngClass]="screenWidth > 1340 ? 'w-[470px]' : 'w-[200px]'"></textarea>
                     <div *ngIf="anyOtherRelevantRemarksError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
                 

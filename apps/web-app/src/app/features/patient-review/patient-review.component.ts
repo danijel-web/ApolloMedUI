@@ -210,17 +210,7 @@ export class PatientReviewComponent implements OnInit {
     this.patientService.getPatientBrief(this.patientId!).subscribe({
       next: (data) => {
         this.patient = data;
-        // Update prescription data with patient info
-        this.medicalBData.name = this.patient.fullName;
-        this.medicalBData.age = "66";
-        this.medicalBData.personalId = this.patient.patientId;
-        this.medicalBData.doctorName = "John Smith";
-        this.medicalBData.identificationCode = "1234567890";
-        this.medicalBData.doctorOfficePhone = "11111111";
-        this.medicalBData.specialty = "specialty";
-        this.medicalBData.specialtyOfThePhysician = "specialty of the physician";
-        this.medicalBData.physicianWorkPlace = "physician's workplace";
-        this.medicalBData.treatingUnit = "treating unit";
+
         this.loadAppointments();
         this.isLoading = false;
       },
@@ -244,9 +234,6 @@ export class PatientReviewComponent implements OnInit {
         this.laboratoryReferralData = data?.draft?.laboratoryReferralData || this.laboratoryReferralData;
         this.imagingReferralData = data?.draft?.imagingReferralData || this.imagingReferralData;
         this.testInteractionsData = data?.draft?.testInteractionsData || this.testInteractionsData;
-        this.medicalBData = data?.draft?.medicalBData || this.medicalBData;
-        this.medicalCData = data?.draft?.medicalCData || this.medicalCData;
-        this.medicalDData = data?.draft?.medicalDData || this.medicalDData;
         this.examinationTreatmentKelaData = data?.draft?.examinationTreatmentKelaData || this.examinationTreatmentKelaData;
         this.statementTreatmentKelaData = data?.draft?.statementTreatmentKelaData || this.statementTreatmentKelaData;
         
@@ -444,6 +431,59 @@ export class PatientReviewComponent implements OnInit {
         console.error('Error loading medical certificate c data:', error);
       }
     });
+
+    this.patientService.getMedicalCertificateD("264EF13B-1955-4F27-A38A-D802A52E0DB8").subscribe({
+      next: (data) => {
+        this.medicalDData.patientId = data.data.patientId;
+        this.medicalDData.name = data.data.childName;
+        this.medicalDData.delayedDisplayToPatient = data.data.delayDisplayToPatient;
+        this.medicalDData.age = data.data.childAge;
+        this.medicalDData.parentPersonalId = data.data.parent1Id;
+        this.medicalDData.parentFirstName = data.data.parent1FirstName;
+        this.medicalDData.parentLastName = data.data.parent1LastName;
+        this.medicalDData.guardianPersonalId = data.data.parent2Id;
+        this.medicalDData.guardianFirstName = data.data.parent2FirstName;
+        this.medicalDData.guardianLastName = data.data.parent2LastName;
+        this.medicalDData.diagnoses = JSON.parse(data.data.diagnosesJson);
+        this.medicalDData.inHospital = data.data.careInHospital;
+        this.medicalDData.atTheHospitalOutpatientClinic = data.data.careAtOutpatientClinic;
+        this.medicalDData.inHomeCareRelatedToHospital = data.data.careInHomeCare;
+        this.medicalDData.inHomeCareIncludingTemporaryTrialPeriod = data.data.careTrialPeriodAtSchool;
+        this.medicalDData.parentParticipationInChildRehabilitation = data.data.careRehabilitation;
+        this.medicalDData.leukemia = data.data.severeLeukemia;
+        this.medicalDData.malignantTumor = data.data.severeMalignantTumor;
+        this.medicalDData.severeHeartFailure = data.data.severeHeartDefect;
+        this.medicalDData.severeAccident = data.data.severeAccident;
+        this.medicalDData.severeBurnInjury = data.data.severeBurnInjury;
+        this.medicalDData.severeMentalHealthDisorder = data.data.severeMentalHealthDisorder;
+        this.medicalDData.severeDevelopmentalDisability = data.data.severeDevelopmentalDisability;
+        this.medicalDData.severeNeurologicalDisease = data.data.severeNeurologicalDisease;
+        this.medicalDData.severePulmonaryDisease = data.data.severePulmonaryDisease;
+        this.medicalDData.severeRheumatoidArthritis = data.data.severeRheumatoidArthritis;
+        this.medicalDData.difficultToControlDiabetes = data.data.difficultToControlDiabetes;
+        this.medicalDData.theChildHasADiseaseIllnessOrInjury = data.data.otherSevereIllness;
+        this.medicalDData.theChildIllnessIsRapidlyProgressing = data.data.rapidlyProgressingTreatmentPhase;
+        this.medicalDData.treatmentOfTheChildIllnessHasStartedAnd = data.data.specialCareReason;
+        this.medicalDData.theImplementationOfTheChildCareOrUnexpectedWorsening = data.data.seriousMedicalReason;
+        this.medicalDData.anyOtherRelevantRemarks = data.data.otherRemarks;
+        this.medicalDData.contactPersonFirstName = data.data.contactPersonFirstName;
+        this.medicalDData.contactPersonLastName = data.data.contactPersonLastName;
+        this.medicalDData.contactPersonEmailAddress = data.data.contactPersonEmail;
+        this.medicalDData.contactPersonPhoneNumber = data.data.contactPersonPhone;
+        this.medicalDData.placeOfSignature = data.data.signaturePlace;
+        this.medicalDData.dateOfSignature = data.data.signatureDate;
+        this.medicalDData.nameOfSigner = data.data.signerName;
+        this.medicalDData.signerIdentificationCode = data.data.signerIdentificationCode;
+        this.medicalDData.workplace = data.data.workplace;
+        this.medicalDData.treatingUnit = data.data.treatingUnit;
+        this.medicalDData.workplacePhoneNumber = data.data.workplacePhoneNumber;
+        this.medicalDData.physicianSpecialty = data.data.physicianSpecialty;
+        this.medicalDData.specialtyOfPhysicianInTraining = data.data.specialtyOfPhysicianInTraining;
+      },
+      error: (error) => {
+        console.error('Error loading medical certificate d data:', error);
+      }
+    }); 
   }
 
   private loadAppointments(): void {
@@ -1267,7 +1307,7 @@ export class PatientReviewComponent implements OnInit {
     delayedDisplayToPatient: '',
     name: '',
     age: '',
-    personalId: '',
+    patientId: '',
     parentPersonalId: '',
     parentFirstName: '',
     parentLastName: '',
@@ -1293,13 +1333,14 @@ export class PatientReviewComponent implements OnInit {
     severeMentalHealthDisorder: false,
     severeDevelopmentalDisability: false,
     severeNeurologicalDisease: false,
-    severeRhumonaryDisease: false,
+    severePulmonaryDisease: false,
     severeRheumatoidArthritis: false,
     difficultToControlDiabetes: false,
     theChildHasADiseaseIllnessOrInjury: '',
     theChildIllnessIsRapidlyProgressing: '',
     treatmentOfTheChildIllnessHasStartedAnd: false,
     theImplementationOfTheChildCare: false,
+    theImplementationOfTheChildCareOrUnexpectedWorsening: false,
     anyOtherRelevantRemarks: '',
     contactPersonFirstName: '',
     contactPersonLastName: '',
