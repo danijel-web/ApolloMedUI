@@ -5,7 +5,10 @@ import { AppSelectComponent } from '../app-select/app-select.component';
 import { AppDatePickerComponent } from '../../../../shared/components/app-date-picker/app-date-picker.component';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { TranslateModule } from '@ngx-translate/core';
-
+import { PatientService } from '../../../../services/patient/patient.service';
+import { ToastrService } from 'ngx-toastr';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslationService } from '@shared/services/translation.service';
 @Component({
   selector: 'app-medical-certificate-a',
   standalone: true,
@@ -17,6 +20,9 @@ export class MedicalCertificateAComponent {
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
   @Output() closeSidebar = new EventEmitter<void>();
+
+  patientId: string | null = null;
+  eventId: string | null = null;
 
   phoneNumberPattern = /^\+?[0-9]{7,15}$/;
 
@@ -54,11 +60,19 @@ export class MedicalCertificateAComponent {
 
   screenWidth: number;
 
+  constructor(
+    private route: ActivatedRoute,
+    private patientService: PatientService,
+    private toastr: ToastrService,
+    private translationService: TranslationService
+  ) { }
+
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
   }
 
   onCloseSidebar() {
+    this.showWarningMessage();
     this.closeSidebar.emit();
   }
 
@@ -74,6 +88,41 @@ export class MedicalCertificateAComponent {
 
   ngOnInit(): void {
     this.screenWidth = window.innerWidth;
+    this.patientId = this.route.snapshot.paramMap.get('patientId');
+    this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
+  }
+
+  private showSuccessMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showWarningMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_AS_DRAFT!');
+    const title = this.translationService['translate'].instant('WARNING');
+    this.toastr.warning(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showErrorMessage(error: any) {
+    const message = this.translationService['translate'].instant('FAILED_TO_SAVE_DATA!');
+    const title = this.translationService['translate'].instant('ERROR');
+    this.toastr.error(message, title, {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
   }
 
   onSaveClick() {
@@ -220,7 +269,76 @@ export class MedicalCertificateAComponent {
     ) {
       return;
     }
-    console.log("save action go");
+    var tempData = {
+      certificateNumber: "string",
+      certificateType: "Medical Certificate A",
+      patientId: "69d6bf03-30b1-4029-af8c-472ea7b0ddb1",
+      practitionerId: "ed09aecd-d1e1-49c3-9f6e-ec56b5c798af",
+      appointmentId: this.eventId,
+      workplaceId: "ece8f454-689a-05b7-8879-a05f2fff0f92",
+      workplaceName: this.data.placeOfBusiness,
+      patientPersonalIdentificationCode: this.data.personalId,
+      patientFullName: this.data.surnameAndGivenNames,
+      delayDisplayToPatient: true,
+      delayUntil: "1960-07-16T02:18:39.385Z",
+      delayReason: "string",
+      purposeSicknessAllowance: this.data.sicknessAllowance,
+      purposePartialSicknessAllowance: this.data.partialSicknessAllowance,
+      purposeOccupationalHealthContinueWork: this.data.occupationalHealth,
+      purposeInfectiousDiseaseAllowance: this.data.infectionDiseaseAllowance,
+      purposeDonationAllowance: this.data.donationAllowance,
+      purposeOther: this.data.otherSpecify,
+      purposeOtherText: "string",
+      currentJobRole: this.data.currentJobRole,
+      occupation: this.data.occupation,
+      primaryEmployer: this.data.primaryEmployer,
+      mainDiagnosisCode: "string",
+      mainDiagnosisText: "string",
+      caseInvolvesWorkAccident: this.data.workAccident,
+      caseInvolvesTrafficAccident: this.data.trafficAccident,
+      caseInvolvesLeisureAccident: this.data.leisureAccident,
+      caseInvolvesOtherAccident: this.data.otherAccident,
+      caseInvolvesSuspectedOccupationalDisease: this.data.suspectedOccupationalDisease,
+      caseInvolvesOrganOrTissueDonation: this.data.organOrTissueDonation,
+      infectiousAbsenceFromWorkStart: this.data.startAbsenceFromWork,
+      infectiousAbsenceFromWorkEnd: this.data.endAbsenceFromWork,
+      infectiousQuarantineStart: this.data.startQuarantine,
+      infectiousQuarantineEnd: this.data.endQuarantine,
+      infectiousIsolationStart: this.data.startIsolation,
+      infectiousIsolationEnd: this.data.endIsolation,
+      unableToWorkStart: this.data.startUnableToWork,
+      unableToWorkEnd: this.data.endUnableToWork,
+      diagnosedIncapacityDate: this.data.dateWhenTheDoctorDiagnosed,
+      partialSicknessAllowanceStart: null,
+      partialSicknessAllowanceEnd: null,
+      rehabilitationNeed: this.data.rehabilitationNeed,
+      recommendRehabNeedsAssessment: this.data.forRehabilitationNeedAssessment,
+      recommendMedicalRehabilitation: this.data.forMedicalRehabilitation,
+      recommendVocationalRehabilitation: this.data.forVocationalRehabilitation,
+      additionalInformation: this.data.additionalInformation,
+      signaturePlace: this.data.place,
+      signatureDate: this.data.time,
+      signerName: this.data.nameOfSinger,
+      signerIdentificationCode: this.data.identificationCode,
+      signerSpecialtyCode: this.data.specialty,
+      signerPhoneNumber: this.data.telephoneNumber,
+      status: "string",
+      pdfStoragePath: "string",
+      pdfReference: "string",
+      pdfGeneratedAt: "1998-12-28T16:08:29.051Z"
+    }
+
+    this.patientService.createMedicalCertificateA(tempData).subscribe({
+      next: (data) => {
+        console.log("save prescription data successfully", data);
+        this.showSuccessMessage();
+        this.closeSidebar.emit();  
+      },
+      error: (error) => {
+        console.error('Error saving prescription data:', error);
+        this.showErrorMessage(error);
+      }
+    });
   }
 
 }
