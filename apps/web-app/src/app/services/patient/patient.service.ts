@@ -556,5 +556,13 @@ export class PatientService {
   getMedicalCertificateD(medicalCertificateDId: string): Observable<ApiResponse<any>> {
     return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/certificate-d/${medicalCertificateDId}`);
   }
+
+  savePatientReferral(referral: any): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${this.patientEventVisitUrl}`, referral);
+  }
+
+  getPatientReferral(referralId: string): Observable<ApiResponse<any>> {
+    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/${referralId}`);
+  }
   
 }

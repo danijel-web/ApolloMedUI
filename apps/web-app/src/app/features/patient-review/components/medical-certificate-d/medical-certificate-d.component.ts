@@ -227,7 +227,7 @@ export class MedicalCertificateDComponent {
     var tempData ={
       certificateNumber: "string",
       certificateType: "Medical Certificate D",
-      patientId: this.patientId,
+      patientId: "69d6bf03-30b1-4029-af8c-472ea7b0ddb1",
       practitionerId: "ed09aecd-d1e1-49c3-9f6e-ec56b5c798af",
       appointmentId: this.eventId,
       childName: this.data.name,
