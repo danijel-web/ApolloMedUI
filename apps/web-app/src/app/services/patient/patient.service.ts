@@ -540,5 +540,13 @@ export class PatientService {
   getMedicalCertificateB(medicalCertificateBId: string): Observable<ApiResponse<any>> {
     return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/certificate-b/${medicalCertificateBId}`);
   }
+
+  createMedicalCertificateC(medicalCertificateC: any): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${this.patientEventVisitUrl}/certificate-c`, medicalCertificateC);
+  }
+
+  getMedicalCertificateC(medicalCertificateCId: string): Observable<ApiResponse<any>> {
+    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/certificate-c/${medicalCertificateCId}`);
+  }
   
 }

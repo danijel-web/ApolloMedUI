@@ -3,6 +3,10 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { PatientService } from '../../../../services/patient/patient.service';
+import { ToastrService } from 'ngx-toastr';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslationService } from '@shared/services/translation.service';
 @Component({
   selector: 'app-medical-certificate-c',
   standalone: true,
@@ -14,6 +18,9 @@ export class MedicalCertificateCComponent {
   @Output() closeSidebar = new EventEmitter<void>();
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
+
+  patientId: string | null = null;
+  eventId: string | null = null;
 
   personalIdError = false;
   lastAndFirstNameError = false;
@@ -61,7 +68,26 @@ export class MedicalCertificateCComponent {
   personalIdErrorMessage = '';
   screenWidth: number;
 
+  constructor(
+    private route: ActivatedRoute,
+    private patientService: PatientService,
+    private toastr: ToastrService,
+    private translationService: TranslationService
+  ) { }
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+    this.patientId = this.route.snapshot.paramMap.get('patientId');
+    this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
+  }
+
   onCloseSidebar() {
+    this.showWarningMessage();
     this.closeSidebar.emit();
   }
 
@@ -77,6 +103,40 @@ export class MedicalCertificateCComponent {
   isSevenDigitNumber(input: string) {
     return /^\d{7}$/.test(input);
   }
+
+  private showSuccessMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showWarningMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_AS_DRAFT!');
+    const title = this.translationService['translate'].instant('WARNING');
+    this.toastr.warning(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showErrorMessage(error: any) {
+    const message = this.translationService['translate'].instant('FAILED_TO_SAVE_DATA!');
+    const title = this.translationService['translate'].instant('ERROR');
+    this.toastr.error(message, title, {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
 
   onSaveClick() {
     if (!this.data.personalId) {
@@ -205,16 +265,95 @@ export class MedicalCertificateCComponent {
     ) {
       return;
     }
-    console.log("save action go")
-    // Save logic here
+    var tempData = {
+      certificateNumber: "string",
+      certificateType: "Medical Certificate C",
+      patientId: "69d6bf03-30b1-4029-af8c-472ea7b0ddb1",
+      practitionerId: "ed09aecd-d1e1-49c3-9f6e-ec56b5c798af",
+      appointmentId: this.eventId,
+      patientPersonalIdentificationCode: this.data.personalId,
+      patientLastAndFirstName: this.data.lastAndFirstName,
+      patientStreetAddress: this.data.streetAddress,
+      patientPostalCode: this.data.postalCode,
+      patientPostalCity: this.data.postalCity,
+      guardianOrLegalRepresentativeNameAndAddress: this.data.nameAddressOfGuardian,
+      diseasesAffectingFunctionalCapacity: this.data.diseasesAffectingFunctional,
+      hasFunctionalCapacityBeenImpairedContinuously: this.data.hasFunctionalCapacity == 'yes' ? true : false,
+      functionalCapacityImpairedSince: this.data.hasFunctionalCapacityDesc ? new Date(this.data.hasFunctionalCapacityDesc).toISOString() : null,
+      functionalCapacityDetails: "string",
+      careSupervisionRehabilitationCausesAboveAverageStrain: this.data.doesTheCareSupervision == 'yes' ? true : false,
+      careSupervisionRehabilitationStrainSince: this.data.doesTheCareSupervisionDesc ? new Date(this.data.doesTheCareSupervisionDesc).toISOString() : null,
+      careSupervisionRehabilitationDetails: "string",
+      onsetAndProgressionOfDisease: this.data.onsetAndProgressionOfDisease,
+      previousExaminationsTreatmentsRehabilitation: this.data.previousExaminationsTreatments,
+      currentSymptoms: this.data.currentSymptoms,
+      clinicalExaminationDate: this.data.clinical ? new Date(this.data.clinical).toISOString() : null,
+      weightKg: this.data.weight,
+      heightCm: this.data.height,
+      mentalStateAndMemory: this.data.mentalStateAndMemory,
+      functionalCapacityAssessmentResults: this.data.resultOfFunctionalCapacityAssessment,
+      functionalCapacityDescription: "String",
+      movingIndoorsOrOutdoors: this.data.movingAroundIndoors,
+      dressing: this.data.dressing,
+      personalHygieneWashingToileting: this.data.personalHygieneWashing,
+      eatingCooking: this.data.eatingCooking,
+      interactionWithOtherPeople: this.data.intrectingWithOtherPeople,
+      managingPersonalAffairsMemoryVisionHearing: this.data.managingPersonalAffairsMemoryVisionHearing,
+      takingMedicationsNursingCareOxygenTherapy: this.data.takingMedications,
+      cleaningLaundryErrandsOutsideHome: this.data.cleaningLaundryErrandsOutsideTheHome,
+      wheelchairSelfPropelled: this.data.selfAccessWheelchair,
+      wheelchairAssisted: this.data.assistedWheelchair,
+      walkerRollator: this.data.walkerRollator,
+      crutchesAxillaryCrutches: this.data.cruises,
+      otherAssistiveDevice: this.data.otherSpecify,
+      otherAssistiveDeviceSpecification: this.data.needAssistiveDevicesDesc,
+      hasSeparateAttachment: this.data.separateAttachment == 'yes' ? true : false,
+      careAndRehabilitationPlan: "string",
+      surgeryPlanAndEstimatedTiming: "string",
+      typeOfSpecialDiet: "string",
+      careAndExaminationsPerformedAtHome: this.data.careAndExaminationsPerformed,
+      medicationsInUse: this.data.medicationsInUse,
+      hasFunctionalCapacityDeclined: this.data.hasFunctionalCapacityDeclined == 'yes' ? true : false,
+      functionalCapacityDeclinedTemporarily: this.data.hasFunctionalCapacityDeclined == 'temporarily' ? true : false,
+      functionalCapacityDeclinedPermanently: this.data.hasFunctionalCapacityDeclined == 'permanently' ? true : false,
+      functionalCapacityDeclinedTemporaryStartDate: this.data.hasFunctionalCapacityDeclinedDesc1 ? new Date(this.data.hasFunctionalCapacityDeclinedDesc1).toISOString() : null,
+      functionalCapacityDeclinedTemporaryEndDate: this.data.hasFunctionalCapacityDeclinedDesc2 ? new Date(this.data.hasFunctionalCapacityDeclinedDesc2).toISOString() : null,
+      functionalCapacityDeclinedTemporaryReason: this.data.hasFunctionalCapacityDeclinedDesc3,
+      causesGreaterThanUsualBurdenForMinor: this.data.greaterStrainAndDependencyFor16 == 'yes' ? true : false,
+      burdenForMinorTemporarily: this.data.greaterStrainAndDependencyFor16 == 'temporarily' ? true : false,
+      burdenForMinorPermanently: this.data.greaterStrainAndDependencyFor16 == 'permanently' ? true : false,
+      burdenForMinorTemporaryStartDate: this.data.greaterStrainAndDependencyFor16Desc1 ? new Date(this.data.greaterStrainAndDependencyFor16Desc1).toISOString() : null,
+      burdenForMinorTemporaryEndDate: this.data.greaterStrainAndDependencyFor16Desc2 ? new Date(this.data.greaterStrainAndDependencyFor16Desc2).toISOString() : null,
+      burdenForMinorTemporaryReason: this.data.greaterStrainAndDependencyFor16Desc3,
+      careRehabilitationUnder16CausesAboveAverageStrain: this.data.doesTheCareAndRehabilitation == 'yes' ? true : false,
+      careRehabilitationUnder16Details: this.data.doesTheCareAndRehabilitationDesc,
+      strainFrequency: this.data.howOften,
+      prognosisOfDisease: this.data.prognosisOfTheDisease,
+      additionalInformation: this.data.additionalInformation,
+      doctorName: this.data.doctor,
+      doctorSignatureDate: this.data.signDate ? new Date(this.data.signDate).toISOString() : null,
+      publicHealthNurseName: this.data.publicHealthNurse,
+      publicHealthNurseSignatureDate: this.data.dayNurse ? new Date(this.data.dayNurse).toISOString() : null,
+      healthcareUnitWhereStatementPrepared: this.data.healthcareUnitWhere,
+      applicantConsentsToDirectSending: this.data.applicantAgree == "yes" ? true : false,
+      signerPhoneNumber: "string",
+      status: "string",
+      pdfStoragePath: "string",
+      pdfReference: "string",
+      pdfGeneratedAt: "1971-11-14T20:10:22.354Z"
+    };
+    this.patientService.createMedicalCertificateC(tempData).subscribe({
+      next: (data) => {
+        console.log("save medical certificate c data successfully", data);
+        this.showSuccessMessage();
+        this.closeSidebar.emit();
+      },
+      error: (error) => {
+        console.error('Error saving medical certificate c data:', error);
+        this.showErrorMessage(error);
+      }
+    });
   }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
 
-  ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
-  }
 } 

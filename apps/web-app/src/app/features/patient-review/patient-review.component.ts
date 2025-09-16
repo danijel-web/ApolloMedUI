@@ -375,6 +375,75 @@ export class PatientReviewComponent implements OnInit {
         console.error('Error loading medical certificate b data:', error);
       }
     });
+
+    this.patientService.getMedicalCertificateC("FB21B327-DE6F-43B7-D6D0-08DDF52418B1").subscribe({
+      next: (data) => {
+        this.medicalCData.personalId = data.data.patientPersonalIdentificationCode;
+        this.medicalCData.lastAndFirstName = data.data.patientLastAndFirstName;
+        this.medicalCData.streetAddress = data.data.patientStreetAddress;
+        this.medicalCData.postalCode = data.data.patientPostalCode;
+        this.medicalCData.postalCity = data.data.patientPostalCity;
+        this.medicalCData.nameAddressOfGuardian = data.data.guardianOrLegalRepresentativeNameAndAddress;
+        this.medicalCData.diseasesAffectingFunctional = data.data.diseasesAffectingFunctionalCapacity;
+        this.medicalCData.hasFunctionalCapacity = data.data.hasFunctionalCapacityBeenImpairedContinuously == true ? "yes" : "no";
+        this.medicalCData.hasFunctionalCapacityDesc = data.data.functionalCapacityImpairedSince?.split('T')[0];
+        this.medicalCData.doesTheCareSupervision = data.data.careSupervisionRehabilitationCausesAboveAverageStrain == true ? "yes" : "no";
+        this.medicalCData.doesTheCareSupervisionDesc  = data.data.careSupervisionRehabilitationStrainSince?.split('T')[0];
+        this.medicalCData.onsetAndProgressionOfDisease = data.data.onsetAndProgressionOfDisease;
+        this.medicalCData.previousExaminationsTreatments = data.data.previousExaminationsTreatmentsRehabilitation;
+        this.medicalCData.currentSymptoms = data.data.currentSymptoms;
+        this.medicalCData.clinical = data.data.clinicalExaminationDate?.split('T')[0];
+        this.medicalCData.weight = data.data.weightKg;
+        this.medicalCData.height = data.data.heightCm;
+        this.medicalCData.mentalStateAndMemory = data.data.mentalStateAndMemory;
+        this.medicalCData.resultOfFunctionalCapacityAssessment = data.data.functionalCapacityAssessmentResults;
+        this.medicalCData.movingAroundIndoors = data.data.movingIndoorsOrOutdoors;
+        this.medicalCData.dressing = data.data.dressing;
+        this.medicalCData.personalHygieneWashing = data.data.personalHygieneWashingToileting;
+        this.medicalCData.eatingCooking = data.data.eatingCooking;
+        this.medicalCData.intrectingWithOtherPeople = data.data.interactionWithOtherPeople;
+        this.medicalCData.managingPersonalAffairsMemoryVisionHearing = data.data.managingPersonalAffairsMemoryVisionHearing;
+        this.medicalCData.takingMedications = data.data.takingMedicationsNursingCareOxygenTherapy;
+        this.medicalCData.cleaningLaundryErrandsOutsideTheHome = data.data.cleaningLaundryErrandsOutsideHome;
+        this.medicalCData.selfAccessWheelchair = data.data.wheelchairSelfPropelled;
+        this.medicalCData.assistedWheelchair = data.data.wheelchairAssisted;
+        this.medicalCData.walkerRollator = data.data.walkerRollator;
+        this.medicalCData.cruises = data.data.crutchesAxillaryCrutches;
+        this.medicalCData.otherSpecify = data.data.otherAssistiveDevice;
+        this.medicalCData.needAssistiveDevicesDesc = data.data.otherAssistiveDeviceSpecification;
+        this.medicalCData.separateAttachment = data.data.hasSeparateAttachment == true ? "yes" : "no";
+        this.medicalCData.careAndExaminationsPerformed = data.data.careAndExaminationsPerformedAtHome;
+        this.medicalCData.medicationsInUse = data.data.medicationsInUse;
+        this.medicalCData.hasFunctionalCapacityDeclined = data.data.hasFunctionalCapacityDeclined == true ? "yes" :  
+        data.data.functionalCapacityDeclinedTemporarily == true ? "temporarily" : 
+        data.data.functionalCapacityDeclinedPermanently == true ?  'permanently' : "no";
+
+        this.medicalCData.hasFunctionalCapacityDeclinedDesc1 = data.data.functionalCapacityDeclinedTemporaryStartDate?.split('T')[0];
+        this.medicalCData.hasFunctionalCapacityDeclinedDesc2 = data.data.functionalCapacityDeclinedTemporaryEndDate?.split('T')[0];
+        this.medicalCData.hasFunctionalCapacityDeclinedDesc3 = data.data.functionalCapacityDeclinedTemporaryReason;
+        this.medicalCData.greaterStrainAndDependencyFor16 = data.data.causesGreaterThanUsualBurdenForMinor == true ? "yes" : 
+        data.data.burdenForMinorTemporarily == true ? 'temporarily' : 
+        data.data.burdenForMinorPermanently == true ? 'permanently' : "no";
+
+        this.medicalCData.greaterStrainAndDependencyFor16Desc1 = data.data.burdenForMinorTemporaryStartDate?.split('T')[0];
+        this.medicalCData.greaterStrainAndDependencyFor16Desc2 = data.data.burdenForMinorTemporaryEndDate?.split('T')[0];
+        this.medicalCData.greaterStrainAndDependencyFor16Desc3 = data.data.burdenForMinorTemporaryReason;
+        this.medicalCData.doesTheCareAndRehabilitation = data.data.careRehabilitationUnder16CausesAboveAverageStrain == true ? "yes" : "no";
+        this.medicalCData.doesTheCareAndRehabilitationDesc = data.data.careRehabilitationUnder16Details;
+        this.medicalCData.howOften = data.data.strainFrequency;
+        this.medicalCData.prognosisOfTheDisease = data.data.prognosisOfDisease;
+        this.medicalCData.additionalInformation = data.data.additionalInformation;
+        this.medicalCData.doctor = data.data.doctorName;
+        this.medicalCData.signDate  = data.data.doctorSignatureDate?.split('T')[0];
+        this.medicalCData.publicHealthNurse = data.data.publicHealthNurseName;
+        this.medicalCData.dayNurse = data.data.publicHealthNurseSignatureDate?.split('T')[0];
+        this.medicalCData.healthcareUnitWhere = data.data.healthcareUnitWhereStatementPrepared;
+        this.medicalCData.applicantAgree = data.data.applicantConsentsToDirectSending == true ? "yes" : "no";
+      },
+      error: (error) => {
+        console.error('Error loading medical certificate c data:', error);
+      }
+    });
   }
 
   private loadAppointments(): void {
