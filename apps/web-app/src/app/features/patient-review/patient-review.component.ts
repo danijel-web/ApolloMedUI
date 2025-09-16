@@ -210,6 +210,11 @@ export class PatientReviewComponent implements OnInit {
     this.patientService.getPatientBrief(this.patientId!).subscribe({
       next: (data) => {
         this.patient = data;
+        // Update prescription data with patient info
+        if (this.createPrescriptionData) {
+          this.createPrescriptionData.name = data.fullName;
+          this.createPrescriptionData.personalId = data.patientId;
+        }
         this.loadAppointments();
         this.isLoading = false;
       },
@@ -230,7 +235,6 @@ export class PatientReviewComponent implements OnInit {
         this.createVisitNoteData = data?.draft?.createVisitNoteData || this.createVisitNoteData;
         this.createReferralData = data?.draft?.createReferralData || this.createReferralData;
         this.medicationListData = data?.draft?.medicationListData || this.medicationListData;
-        this.createPrescriptionData = data?.draft?.createPrescriptionData || this.createPrescriptionData;
         this.laboratoryReferralData = data?.draft?.laboratoryReferralData || this.laboratoryReferralData;
         this.imagingReferralData = data?.draft?.imagingReferralData || this.imagingReferralData;
         this.testInteractionsData = data?.draft?.testInteractionsData || this.testInteractionsData;
@@ -240,7 +244,7 @@ export class PatientReviewComponent implements OnInit {
         this.medicalDData = data?.draft?.medicalDData || this.medicalDData;
         this.examinationTreatmentKelaData = data?.draft?.examinationTreatmentKelaData || this.examinationTreatmentKelaData;
         this.statementTreatmentKelaData = data?.draft?.statementTreatmentKelaData || this.statementTreatmentKelaData;
-
+        
         this.isLoading = false;
       },
       error: (error) => {
@@ -249,6 +253,19 @@ export class PatientReviewComponent implements OnInit {
         this.isLoading = false;
       }
     })
+
+    this.patientService.getPatientPrescription("950DC5FE-F2FF-44EC-2100-08DDF4D2FC07").subscribe({
+      next: (data) => {
+        this.createPrescriptionData = data.data || this.createPrescriptionData;
+        if (this.patient && this.createPrescriptionData) {
+          this.createPrescriptionData.name = this.patient.fullName;
+          this.createPrescriptionData.personalId = this.patient.patientId;
+        }
+      },
+      error: (error) => {
+        console.error('Error loading patient prescription data:', error);
+      }
+    });
   }
 
   private loadAppointments(): void {
@@ -794,8 +811,8 @@ export class PatientReviewComponent implements OnInit {
   };
 
   createPrescriptionData = {
-    name : '',
-    personalId : '',
+    name : this.patient?.fullName,
+    personalId : this.patient?.patientId,
     identificationMethodOptions : ['Social Security Number', 'Driver\'s License', 'Passport'],
     identificationMethod : '',
     additionalExplanation : '',

@@ -222,6 +222,7 @@ interface ApiResponse<T> {
 })
 export class PatientService {
   private apiUrl = `${environment.apiBaseUrl}/Patient`;
+  private patientEventVisitUrl = `${environment.apiBaseUrl}/PatientEventVisit`;
 
   constructor(private http: HttpClient) {}
 
@@ -250,28 +251,12 @@ export class PatientService {
     );
   }
 
-  // getPatientDetails(patientId: string): Observable<PatientDetails> {
-  //   return this.http.get<PatientDetails>(`${this.apiUrl}/by-patient-id/${patientId}`);
-  // }
 
   getPatientBrief(patientId: string): Observable<PatientBrief> {
     return this.http.get<ApiResponse<PatientBrief>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
       map(response => response.data)
     );
   }
-  // getPatientBrief(patientId: string): Observable<PatientBrief | undefined> {
-  //   const brief = dummyPatientBriefs.find(p => p.patientId === patientId);
-  //   return new Observable(observer => {
-  //     observer.next(brief);
-  //     observer.complete();
-  //   });
-  // }
-
-  // getPatientReview(patientId: string): Observable<PatientDto> {
-  //   return this.http.get<ApiResponse<PatientDto>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
-  //     map(response => response.data)
-  //   );
-  // }
 
   getPatientReview(patientId: string): Observable<PatientDto | undefined> {
     const review = dummyPatientReviews.find(p => p.patientId === patientId);
@@ -294,17 +279,6 @@ export class PatientService {
     })
   }
 
-  // getPatientAppointments(patientId: string): Observable<PatientAppointment[]> {
-  //   return this.http.get<ApiResponse<Patient>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
-  //     switchMap(response => {
-  //       if (!response.data) {
-  //         throw new Error('Patient not found');
-  //       }
-  //       return this.http.get<ApiResponse<PatientAppointment[]>>(`${environment.apiBaseUrl}/appointment/patient/${response.data.id}`);
-  //     }),
-  //     map(response => response.data)
-  //   );
-  // }
 
   getPatientAppointments(patientId: string): Observable<PatientAppointment[]> {
     // For demo, assign appointments by patientId: odd id gets first, even id gets second
@@ -541,6 +515,14 @@ export class PatientService {
     return events
       .filter(event => event.type === 'Imaging')
       .map(event => this.mapToImagingEvent(event));
+  }
+
+  savePatientPrescription(prescription: any): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${this.patientEventVisitUrl}/prescription`, prescription);
+  }
+
+  getPatientPrescription(prescriptionId: string): Observable<ApiResponse<any>> {
+    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/prescription/${prescriptionId}`);
   }
   
 }

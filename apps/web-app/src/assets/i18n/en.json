@@ -872,6 +872,9 @@
     "Test": "Test",
     "MANAGE_SHORTCUTS": "Manage Shortcuts",
     "EMPTY_NOTES": "Empty Notes",
+    "DATA_SAVED_AS_DRAFT!": "Data saved as draft!",
+    "FAILED_TO_SAVE_DATA!": "Failed to save data!",
+    "DATA_SAVED_SUCCESSFULLY!": "Data saved successfully!",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"
