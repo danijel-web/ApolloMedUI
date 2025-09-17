@@ -5,8 +5,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
 import { AppInputComponent } from '../../../../../shared/components/app-input/app-input.component';
 import { AppSelectComponent } from '../../app-select/app-select.component';
-import { dummyWorkList, dummyDraftData } from '../../../../../utils/dummy';
-import { Router } from '@angular/router';
+import { PatientService } from '../../../../../services/patient/patient.service';
+import { ToastrService } from 'ngx-toastr';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslationService } from '@shared/services/translation.service';
 
 @Component({
   selector: 'app-confirm-close-event-modal',
@@ -21,7 +23,15 @@ export class ConfirmCloseEventModalComponent implements OnInit {
   @Input() eventId: string;
   @Input() procedures: string;
 
-  constructor(private router: Router) {}
+  constructor(
+    private route: ActivatedRoute,
+    private patientService: PatientService,
+    private toastr: ToastrService,
+    private translationService: TranslationService,
+    private router: Router
+  ) { }
+
+  patientId: string | null = null;
 
   visitCode: string = '';
   procedureCode: string = '';
@@ -32,18 +42,21 @@ export class ConfirmCloseEventModalComponent implements OnInit {
   serviceDuration: string = '';
   price: string = '';
   payer: string = '';
+  priceError = false;
+  priceErrorMessage = '';
 
   visitCodeError = false;
   procedureCodeError = false;
   selectedPayerError = false;
   chooseServiceError = false;
   serviceDurationError = false;
-  priceError = false;
   payerError = false;
 
   ngOnInit(): void {
     this.visitCode = this.eventId;
     this.procedureCode = this.procedures;
+    this.patientId = this.route.snapshot.paramMap.get('patientId');
+
   }
 
   onClose() {
@@ -61,13 +74,51 @@ export class ConfirmCloseEventModalComponent implements OnInit {
     this.price = temp.filter(item => item.service === selectedValue)[0].price;
   }
 
+  onPriceChange(value: string) {
+    this.price = value.replace(/[^\d.]/g, '');
+    this.priceError = false;
+    this.priceErrorMessage = '';
+  }
+
+  private showErrorMessage(error: any) {
+    const message = this.translationService['translate'].instant('FAILED_TO_SAVE_DATA!');
+    const title = this.translationService['translate'].instant('ERROR');
+    this.toastr.error(message, title, {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showSuccessMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
   onConfirm() {
     this.visitCodeError = !this.visitCode;
     this.procedureCodeError = !this.procedureCode;
     this.selectedPayerError = !this.selectedPayer;
     this.chooseServiceError = !this.chooseService;
     this.serviceDurationError = !this.serviceDuration;
-    this.priceError = !this.price;
+    // Validate price: must not be empty and must be a valid number
+    if (!this.price) {
+      this.priceError = true;
+      this.priceErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (isNaN(Number(this.price))) {
+      this.priceError = true;
+      this.priceErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.priceError = false;
+      this.priceErrorMessage = '';
+    }
     this.payerError = !this.payer;
 
     if (
@@ -82,21 +133,46 @@ export class ConfirmCloseEventModalComponent implements OnInit {
       return;
     }
 
-    console.log("save action go")
-    // Remove from dummyWorkList
-    const workListIndex = dummyWorkList.findIndex(w => w.appointmentId === this.eventId);
-    if (workListIndex !== -1) {
-      dummyWorkList.splice(workListIndex, 1);
+    var tempData = {
+      patientId: "69d6bf03-30b1-4029-af8c-472ea7b0ddb1",
+      appointmentId: this.eventId,
+      practitionerId: "ed09aecd-d1e1-49c3-9f6e-ec56b5c798af",
+      invoiceNumber: "string",
+      eventType: "string",
+      eventDate: "1995-10-01T08:01:56.673Z",
+      doctorNotes: "string",
+      diagnosisCode: "string",
+      diagnosisDescription: "string",
+      visitCode: this.visitCode,
+      procedureCode: this.procedureCode,
+      serviceDescription: this.serviceDuration,
+      price: this.price,
+      payer: this.payer,
+      status: "string",
+      generatedAt: "1975-04-05T15:09:41.796Z",
+      sentAt: "1965-03-30T20:10:58.155Z",
+      paidAt: "2021-10-18T00:01:44.026Z",
+      isActive: true,
+      createdBy: "5ef7c817-14c0-9db8-087d-151c285e34aa",
+      updatedBy: "1a8669ac-4d77-bc65-7c37-f691d219a228",
+      patientName: "string",
+      patientPersonalId: "string",
+      practitionerName: "string",
+      appointmentDate: "1978-07-17T19:42:04.962Z"
     }
-    // Remove from dummyDraftData
-    const draftIndex = dummyDraftData.findIndex(d => d.draftId === this.eventId);
-    if (draftIndex !== -1) {
-      dummyDraftData.splice(draftIndex, 1);
-    }
-    this.sendConfirmModal.emit();
+    this.patientService.savePatientInvoice(tempData).subscribe({
+      next: (data) => {
+        console.log("save patient invoice data successfully", data);
+        this.showSuccessMessage();
 
-    setTimeout(() => {
-      this.router.navigate(['/home']);
-    }, 1000);
+        setTimeout(() => {
+          this.router.navigate(['/home']);
+        }, 1000);
+      },
+      error: (error) => {
+        console.error('Error saving patient invoice data:', error);
+        this.showErrorMessage(error);
+      }
+    });
   }
 } 
