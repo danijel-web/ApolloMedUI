@@ -271,7 +271,6 @@ export class CreateReferralComponent {
       currentIllness: this.data.medicalHisoryCurrentIllness,
       investigationsAndTreatment: this.data.medicalHisoryCurrentIllness,
       reasonForReferral: this.data.medicalHisoryCurrentIllness,
-      sendingDoctorResponsibleForAftercare: typeof this.data.sendingDoctorResponsibleForAftercare === 'boolean' ? this.data.sendingDoctorResponsibleForAftercare : null,
       needsFinalStatement: this.data.referringPhysicianRequiresFinalReport == "yes" ? true : false,
       attachedRtgsOrReports: this.data.patientBringsAttaches == "x-rays/reports" ? true : false,
       attachedLabResults: this.data.patientBringsAttaches == "labResults" ? true : false,

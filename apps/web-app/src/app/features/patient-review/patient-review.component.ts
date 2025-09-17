@@ -229,7 +229,6 @@ export class PatientReviewComponent implements OnInit {
     this.patientService.getDraftData(this.eventId!).subscribe({
       next: (data) => {
         this.createVisitNoteData = data?.draft?.createVisitNoteData || this.createVisitNoteData;
-        this.createReferralData = data?.draft?.createReferralData || this.createReferralData;
         this.laboratoryReferralData = data?.draft?.laboratoryReferralData || this.laboratoryReferralData;
         this.imagingReferralData = data?.draft?.imagingReferralData || this.imagingReferralData;
         this.testInteractionsData = data?.draft?.testInteractionsData || this.testInteractionsData;
@@ -529,6 +528,47 @@ export class PatientReviewComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error loading patient examination treatment kela:', error);
+      }
+    });
+
+    this.patientService.getPatientReferral("6c387123-0612-4413-8efc-0e6f9f39b77d").subscribe({
+      next: (data) => {
+      this.createReferralData.referingInstitution = data.data.sendingUnitAndAddress,
+      this.createReferralData.date = data.data.referralDate?.split('T')[0],
+      this.createReferralData.dateOfReferralReceipt = data.data.referralArrivalDate?.split('T')[0],
+      this.createReferralData.nameAndAddressOfReceivingHospital = data.data.receivingHospitalAndClinic,
+      this.createReferralData.specialtyToWhichReferred = data.data.targetSpecialty,
+      this.createReferralData.urgencyClassification = data.data.urgencyClass,
+      this.createReferralData.personalId = data.data.nationalId,
+      this.createReferralData.patientLastAndFirstNames = data.data.patientFullName,
+      this.createReferralData.occupation = data.data.profession,
+      this.createReferralData.patientStreetAddress = data.data.patientAddress,
+      this.createReferralData.postalCode = data.data.postalCode,
+      this.createReferralData.postalCity = data.data.postOffice,
+      this.createReferralData.homeMunicipality = data.data.municipality,
+      this.createReferralData.phoneNumberHome = data.data.phoneHome,
+      this.createReferralData.phoneNumberWork = data.data.phoneWork,
+      this.createReferralData.employmentStatus = data.data.employmentStatus,
+      this.createReferralData.diagnosisOrCardinalSymptom = data.data.diagnosisOrMainComplaint,
+      this.createReferralData.medicalHisoryCurrentIllness = data.data.history,
+      this.createReferralData.medicalHisoryCurrentIllness = data.data.currentIllness,
+      this.createReferralData.medicalHisoryCurrentIllness = data.data.investigationsAndTreatment,
+      this.createReferralData.medicalHisoryCurrentIllness = data.data.reasonForReferral,
+      this.createReferralData.referringPhysicianRequiresFinalReport = data.data.needsFinalStatement == true ? "yes" : "no",
+      this.createReferralData.patientBringsAttaches = data.data.attachedRtgsOrReports == true ? "x-rays/reports" : "",
+      this.createReferralData.patientBringsAttaches = data.data.attachedLabResults == true ? "labResults" : "",
+      this.createReferralData.patientBringsAttaches = data.data.attachedOther == "other" ? "other" : "",
+      this.createReferralData.patientBringsAttachesOtherDesc = data.data.attachedOther == "other" ? data.data.attachedOther : "",
+      this.createReferralData.referringPhysicianSignature = data.data.referringDoctorNameAndSVNumber,
+      this.createReferralData.referringPhysicianAddress = data.data.referringDoctorAddressAndPhone,
+      this.createReferralData.specializedLevelHospitalCare = data.data.specializedCare == true ? "yes" : "no",
+      this.createReferralData.careLevelGroup = data.data.careLevelGroup,
+      this.createReferralData.chiefPhysicianApproval = data.data.chiefPhysicianConfirmation,
+      this.createReferralData.hospital = data.data.receivingHospitalList,
+      this.createReferralData.phoneNumber = data.data.receivingPhone
+      },
+      error: (error) => {
+        console.error('Error loading patient referral:', error);
       }
     });
   }
@@ -1005,7 +1045,7 @@ export class PatientReviewComponent implements OnInit {
     date : new Date().toISOString().split('T')[0],
     dateOfReferralReceipt : new Date().toISOString().split('T')[0],
     nameAndAddressOfReceivingHospital : '',
-    urgencyClassification : '',
+    urgencyClassification : 'onCall',
     specialtyToWhichReferred : '',
     personalId : '',
     patientLastAndFirstNames : '',
@@ -1016,7 +1056,7 @@ export class PatientReviewComponent implements OnInit {
     homeMunicipality : '',
     phoneNumberHome : '',
     phoneNumberWork : '',
-    employmentStatus : '',
+    employmentStatus : 'yesAtWork',
     diagnosisOrCardinalSymptom : '',
     medicalHisoryCurrentIllness : '',
     referringPhysicianUnit : '',
