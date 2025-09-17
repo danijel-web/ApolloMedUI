@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  apiBaseUrl: 'http://localhost:5261/api',
+  apiBaseUrl: 'https://localhost:7071/api',
   multiTenant: {
     enabled: true,
     strategy: 'subdomain' as const,
@@ -13,6 +13,6 @@ export const environment = {
     clientId: 'apollo-med-web-client',
     responseType: 'code',
     scope: 'openid profile apollomed_identity apollomed-core-api',
-    allowedUrls: ['http://localhost:5261/api']
+    allowedUrls: ['https://localhost:7071/api']
   }
 };
