@@ -564,5 +564,13 @@ export class PatientService {
   getPatientReferral(referralId: string): Observable<ApiResponse<any>> {
     return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/${referralId}`);
   }
+
+  savePatientExaminationTreatmentKela(examinationTreatmentKela: any): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${this.patientEventVisitUrl}/kela-charged-form`, examinationTreatmentKela);
+  }
+
+  getPatientExaminationTreatmentKela(examinationTreatmentKelaId: string): Observable<ApiResponse<any>> {
+    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/kela-charged-form/${examinationTreatmentKelaId}`);
+  }
   
 }

@@ -106,7 +106,7 @@
               <div>
                 <textarea [(ngModel)]="data.totalCosts" (ngModalChange)="onFieldChange()" rows="5" 
                  class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_12)] py-[var(--py_11)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
-                <div *ngIf="totalCostsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                <div *ngIf="totalCostsError" class="text-red-500 text-sm">{{ totalCostsErrorMessage | translate }}</div>
               </div>
             </td>
             <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top">
@@ -115,7 +115,7 @@
               <div>
                 <textarea [(ngModel)]="data.totalReimbursements" (ngModalChange)="onFieldChange()" rows="5" 
                  class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_12)] py-[var(--py_11)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
-                <div *ngIf="totalReimbursementsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                <div *ngIf="totalReimbursementsError" class="text-red-500 text-sm">{{ totalReimbursementsErrorMessage | translate }}</div>
               </div>
             </td>
           </tr>
@@ -132,12 +132,11 @@
                 </div>
               </td>
               <td class="px-[var(--px_12)] py-[var(--py_11)] border border-[var(--color-content_39)] align-top" colspan="2">
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                 text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'PATIENT_CO_PAYMENT_SHARE' | translate }}</label>
+                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)] mb-[var(--mb_10)]">{{ 'PATIENT_CO_PAYMENT_SHARE' | translate }}</label>
                 <div>
                   <textarea [(ngModel)]="data.patientCoPaymentShare" (ngModalChange)="onFieldChange()" rows="5" 
                    class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_12)] py-[var(--py_11)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
-                  <div *ngIf="patientCoPaymentShareError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                  <div *ngIf="patientCoPaymentShareError" class="text-red-500 text-sm">{{ patientCoPaymentShareErrorMessage | translate }}</div>
                 </div>
               </td>
             </tr>
@@ -219,13 +218,13 @@
                 text-[var(--color-content_5)]">{{ 'TOTAL_COSTS' | translate }}</label>
             <textarea [(ngModel)]="data.totalCosts" (ngModalChange)="onFieldChange()" rows="5" 
              class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_12)] py-[var(--py_11)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
-            <div *ngIf="totalCostsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            <div *ngIf="totalCostsError" class="text-red-500 text-sm">{{ totalCostsErrorMessage | translate }}</div>
           </div>
           <div class="mb-[var(--mb_8)]"><label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
                 text-[var(--color-content_5)]">{{ 'TOTAL_REIMBURSEMENTS' | translate }}</label>
             <textarea [(ngModel)]="data.totalReimbursements" (ngModalChange)="onFieldChange()" rows="5" 
              class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_12)] py-[var(--py_11)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
-            <div *ngIf="totalReimbursementsError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            <div *ngIf="totalReimbursementsError" class="text-red-500 text-sm">{{ totalReimbursementsErrorMessage | translate }}</div>
           </div>
         </div>
         <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)]">
@@ -238,7 +237,7 @@
           <div class="mb-[var(--mb_8)]"><label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)]">{{ 'PATIENT_CO_PAYMENT_SHARE' | translate }}</label>
             <textarea [(ngModel)]="data.patientCoPaymentShare" (ngModalChange)="onFieldChange()" rows="5" 
              class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_12)] py-[var(--py_11)] focus:outline-none focus:border-blue-400 resize-none" ></textarea>
-            <div *ngIf="patientCoPaymentShareError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            <div *ngIf="patientCoPaymentShareError" class="text-red-500 text-sm">{{ patientCoPaymentShareErrorMessage | translate }}</div>
           </div>
         </div>
         <div class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)]">

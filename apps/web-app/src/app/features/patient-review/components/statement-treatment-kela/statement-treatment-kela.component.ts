@@ -20,9 +20,12 @@ export class StatementTreatmentKelaComponent {
   personalIdError = false;
   nameOfTheExaminingUnit1Error = false;
   totalCostsError = false;
+  totalCostsErrorMessage = '';
   totalReimbursementsError = false;
+  totalReimbursementsErrorMessage = '';
   nameOfTheExaminingUnit2Error = false;
   patientCoPaymentShareError = false;
+  patientCoPaymentShareErrorMessage = '';
   placeAndTimeSignatureError = false;
   placeAndTheTimeNameError = false;
   firstItemCol1Error = false;
@@ -106,6 +109,7 @@ export class StatementTreatmentKelaComponent {
   
   onSaveClick() {
     this.patientNameError = this.isEmpty(this.data.patientName);
+
     if (!this.data.personalId) {
       this.personalIdError = true;
       this.personalIdErrorMessage = 'VALUE_IS_REQUIRED';
@@ -115,9 +119,43 @@ export class StatementTreatmentKelaComponent {
     } else {
       this.personalIdError = false;
       this.personalIdErrorMessage = '';
+    } 
+
+    this.nameOfTheExaminingUnit1Error = this.isEmpty(this.data.nameOfTheExaminingUnit1);
+    // Validate totalCosts: must not be empty and must be a valid number
+    if (this.isEmpty(this.data.totalCosts)) {
+      this.totalCostsError = true;
+      this.totalCostsErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (isNaN(Number(this.data.totalCosts))) {
+      this.totalCostsError = true;
+      this.totalCostsErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.totalCostsError = false;
+      this.totalCostsErrorMessage = '';
+    }
+    // Validate totalReimbursements: must not be empty and must be a valid number
+    if (this.isEmpty(this.data.totalReimbursements)) {
+      this.totalReimbursementsError = true;
+      this.totalReimbursementsErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (isNaN(Number(this.data.totalReimbursements))) {
+      this.totalReimbursementsError = true;
+      this.totalReimbursementsErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.totalReimbursementsError = false;
+      this.totalReimbursementsErrorMessage = '';
+    }
+    // Validate patientCoPaymentShare: must not be empty and must be a valid number
+    if (this.isEmpty(this.data.patientCoPaymentShare)) {
+      this.patientCoPaymentShareError = true;
+      this.patientCoPaymentShareErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (isNaN(Number(this.data.patientCoPaymentShare))) {
+      this.patientCoPaymentShareError = true;
+      this.patientCoPaymentShareErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.patientCoPaymentShareError = false;
+      this.patientCoPaymentShareErrorMessage = '';
     }
     this.nameOfTheExaminingUnit2Error = this.isEmpty(this.data.nameOfTheExaminingUnit2);
-    this.patientCoPaymentShareError = this.isEmpty(this.data.patientCoPaymentShare);
     this.placeAndTimeSignatureError = this.isEmpty(this.data.placeAndTimeSignature);
     this.placeAndTheTimeNameError = this.isEmpty(this.data.placeAndTheTimeName);
 
