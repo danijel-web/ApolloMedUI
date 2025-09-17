@@ -9,6 +9,7 @@ import { PatientService } from '../../../../../services/patient/patient.service'
 import { ToastrService } from 'ngx-toastr';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslationService } from '@shared/services/translation.service';
+import { dummyWorkList, dummyDraftData } from '../../../../../utils/dummy';
 
 @Component({
   selector: 'app-confirm-close-event-modal',
@@ -61,6 +62,17 @@ export class ConfirmCloseEventModalComponent implements OnInit {
 
   onClose() {
     this.closeConfirmModal.emit();
+    this.showWarningMessage();
+
+  }
+  
+  private showWarningMessage() {
+    this.toastr.warning('Close with unsaved data!', 'Error', {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
   }
 
   onServiceSelected(selectedValue: any) {

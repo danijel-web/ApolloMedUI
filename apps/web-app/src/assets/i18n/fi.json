@@ -879,6 +879,9 @@
     "SUCCESS": "Onnistui",
     "WARNING": "Varoitus",
     "NO_MEDICATION_DATA": "Ei lääketietoja",
+    "APPOINTMENT_CREATED_SUCCESSFULLY!": "Käynti luotu onnistuneesti!",
+    "FAILED_TO_CREATE_APPOINTMENT": "Käyntiä ei voitu luoda. Yritä uudelleen.",
+
 
     "ADD_DIAGNOSIS": "Lisää diagnosi",
     "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"

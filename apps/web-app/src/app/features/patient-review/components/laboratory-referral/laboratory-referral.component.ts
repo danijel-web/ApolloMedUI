@@ -8,7 +8,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
 import { AppDatePickerComponent } from '../../../../shared/components/app-date-picker/app-date-picker.component';
 import { TranslateModule } from '@ngx-translate/core';
-
+import { ToastrService } from 'ngx-toastr';
+import { TranslationService } from '@shared/services/translation.service';
 @Component({
 
   selector: 'app-laboratory-referral',
@@ -39,6 +40,12 @@ export class LaboratoryReferralComponent {
   @Input() selectedTestOrder: string[] = [];
   @Output() selectedTestOrderChange = new EventEmitter<string[]>();
   @Input() testOrderOptions: any[] = [];
+
+  constructor(
+    private toastr: ToastrService,
+    private translationService: TranslationService
+  ) {}
+
   laboratoryTestError = false;
   sampleCollectionError = false;
   selectedTestOrderError = false;
@@ -55,6 +62,7 @@ export class LaboratoryReferralComponent {
   }
 
   onCloseSidebar() {
+    this.showWarningMessage();
     this.closeSidebar.emit();
   }
 
@@ -82,6 +90,28 @@ export class LaboratoryReferralComponent {
     return !isNaN(date.getTime());
   }
 
+  private showSuccessMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showWarningMessage() {
+    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const title = this.translationService['translate'].instant('WARNING');
+    this.toastr.warning(message, title, {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
   onSaveClick() {
     this.laboratoryTestError = !this.data.laboratoryTest || this.data.laboratoryTest === '';
     this.sampleCollectionError = !this.data.sampleCollection || this.data.sampleCollection === '';
@@ -97,6 +127,8 @@ export class LaboratoryReferralComponent {
       return;
     }
     console.log("save action go")
+    this.showSuccessMessage();
+    this.closeSidebar.emit();
   }
 
 

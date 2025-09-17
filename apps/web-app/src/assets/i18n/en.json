@@ -879,6 +879,8 @@
     "SUCCESS": "Success",
     "WARNING": "Warning",
     "NO_MEDICATION_DATA": "No medicine data",
+    "APPOINTMENT_CREATED_SUCCESSFULLY!": "Appointment created successfully!",
+    "FAILED_TO_CREATE_APPOINTMENT": "Failed to create appointment. Please try again.",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

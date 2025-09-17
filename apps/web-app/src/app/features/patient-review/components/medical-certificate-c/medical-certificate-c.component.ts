@@ -137,7 +137,6 @@ export class MedicalCertificateCComponent {
     });
   }
 
-
   onSaveClick() {
     if (!this.data.personalId) {
       this.personalIdError = true;

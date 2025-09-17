@@ -280,10 +280,19 @@ export class PatientService {
   }
 
 
-  getPatientAppointments(patientId: string): Observable<PatientAppointment[]> {
+  getPatientAppointments(patientId: string, departmentCode?: string): Observable<PatientAppointment[]> {
     // For demo, assign appointments by patientId: odd id gets first, even id gets second
     let appointments: any[] = [];
     appointments = dummyPatientAppointments.filter(a => a.patientId === patientId);
+
+    // Filter by department code if provided
+    if (departmentCode) {
+      appointments = appointments.filter(a => {
+        // Extract department code from doctorDepartment string (e.g., "CARDIOLOGY (KAR)" -> "KAR")
+        const deptCode = a.doctorDepartment?.match(/\(([^)]+)\)/)?.[1];
+        return deptCode === departmentCode;
+      });
+    }
 
     return new Observable(observer => {
       observer.next(appointments);

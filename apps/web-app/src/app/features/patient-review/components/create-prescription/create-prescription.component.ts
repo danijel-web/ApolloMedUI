@@ -26,7 +26,6 @@ export class CreatePrescriptionComponent implements OnInit {
   patientId: string | null = null;
   eventId: string | null = null;
 
-
   identificationMethodError = false;
   additionalExplanationError = false;
   activeIngredientError = false;

@@ -6,7 +6,8 @@ import { FormsModule } from '@angular/forms';
 import { dummyWorkList, dummyDraftData } from '../../../../../utils/dummy';
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
 import { Router } from '@angular/router';
-
+import { ToastrService } from 'ngx-toastr';
+import { TranslationService } from '@shared/services/translation.service';
 
 @Component({
   selector: 'app-close-event-modal',
@@ -36,8 +37,12 @@ export class CloseEventModalComponent {
 
   constructor(
     private patientService: PatientService,
-    private router: Router
+    private router: Router,
+    private toastr: ToastrService,
+    private translationService: TranslationService
+
   ) { }
+
 
   screenWidth: number;
 
@@ -67,6 +72,29 @@ export class CloseEventModalComponent {
 
   cancelCloseEvent() {
     this.closeCloseEventModal.emit();
+    this.showWarningMessage();
+  }
+
+  private showSuccessMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+    const title = this.translationService['translate'].instant('SUCCESS');
+    this.toastr.success(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showWarningMessage() {
+    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const title = this.translationService['translate'].instant('WARNING');
+    this.toastr.warning(message, title, {
+      timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
   }
 
   saveAsDraft() {
@@ -116,6 +144,7 @@ export class CloseEventModalComponent {
       dummyDraftData.push(newDraft);
     }
 
+    this.showSuccessMessage();
     this.closeCloseEventModal.emit();
     this.router.navigate(['/home']);
     // Optionally, you can close the modal or show a notification here

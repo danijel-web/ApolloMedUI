@@ -22,6 +22,7 @@ export class ExaminationTreatmentKelaComponent implements OnInit {
   patientId: string | null = null;
   eventId: string | null = null;
 
+
   screenWidth: number;
 
   patientNameError = false;

@@ -24,6 +24,11 @@ export class MedicalCertificateAComponent {
   patientId: string | null = null;
   eventId: string | null = null;
 
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
   phoneNumberPattern = /^\+?[0-9]{7,15}$/;
 
   // Error state for required fields
@@ -79,11 +84,6 @@ export class MedicalCertificateAComponent {
   isValidDate(input: string) {
     const date = new Date(input);
     return !isNaN(date.getTime());
-  }
-
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
   }
 
   ngOnInit(): void {

@@ -7,7 +7,6 @@ import { PatientService } from '../../../../services/patient/patient.service';
 import { ToastrService } from 'ngx-toastr';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslationService } from '@shared/services/translation.service';
-
 @Component({
   selector: 'app-statement-treatment-kela',
   standalone: true,
