@@ -233,7 +233,6 @@ export class PatientReviewComponent implements OnInit {
         this.laboratoryReferralData = data?.draft?.laboratoryReferralData || this.laboratoryReferralData;
         this.imagingReferralData = data?.draft?.imagingReferralData || this.imagingReferralData;
         this.testInteractionsData = data?.draft?.testInteractionsData || this.testInteractionsData;
-        this.examinationTreatmentKelaData = data?.draft?.examinationTreatmentKelaData || this.examinationTreatmentKelaData;
         this.statementTreatmentKelaData = data?.draft?.statementTreatmentKelaData || this.statementTreatmentKelaData;
         
         this.isLoading = false;
@@ -490,6 +489,46 @@ export class PatientReviewComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error loading patient medication:', error);
+      }
+    });
+
+    this.patientService.getPatientExaminationTreatmentKela("72425bac-5a1d-4ded-93be-c31ebe62f639").subscribe({
+      next: (data) => {
+        this.examinationTreatmentKelaData.patientName = data.data.patientName;
+        this.examinationTreatmentKelaData.personalId = data.data.patientPersonalIdentificationCode;
+        this.examinationTreatmentKelaData.theMatterConcerns = data.data.matterConcerns;
+        this.examinationTreatmentKelaData.fiveData = JSON.parse(data.data.examinationsProceduresJson);
+        this.examinationTreatmentKelaData.nameOfTheExaminingUnit1 = data.data.examiningUnitName;
+        this.examinationTreatmentKelaData.nameOfTheExaminingUnit2 = data.data.externalExaminingUnitName;
+        this.examinationTreatmentKelaData.totalCosts = data.data.totalCosts;
+        this.examinationTreatmentKelaData.totalReimbursements = data.data.totalReimbursements;
+        this.examinationTreatmentKelaData.patientCoPaymentShare = data.data.patientCoPaymentShare;
+        this.examinationTreatmentKelaData.placeAndTimeSignature = data.data.physicianSignatureDetails;
+        this.examinationTreatmentKelaData.physicianOrDentistWorkplace = data.data.physicianWorkplace;
+        this.examinationTreatmentKelaData.placeAndTheTimeName = data.data.sampleTakerSignatureDetails;
+      },
+      error: (error) => {
+        console.error('Error loading patient examination treatment kela:', error);
+      }
+    });
+
+    this.patientService.getPatientExaminationTreatmentKela("72425bac-5a1d-4ded-93be-c31ebe62f639").subscribe({
+      next: (data) => {
+        this.statementTreatmentKelaData.patientName = data.data.patientName;
+        this.statementTreatmentKelaData.personalId = data.data.patientPersonalIdentificationCode;
+        this.statementTreatmentKelaData.theMatterConcerns = data.data.matterConcerns;
+        this.statementTreatmentKelaData.fiveData = JSON.parse(data.data.examinationsProceduresJson);
+        this.statementTreatmentKelaData.nameOfTheExaminingUnit1 = data.data.examiningUnitName;
+        this.statementTreatmentKelaData.nameOfTheExaminingUnit2 = data.data.externalExaminingUnitName;
+        this.statementTreatmentKelaData.totalCosts = data.data.totalCosts;
+        this.statementTreatmentKelaData.totalReimbursements = data.data.totalReimbursements;
+        this.statementTreatmentKelaData.patientCoPaymentShare = data.data.patientCoPaymentShare;
+        this.statementTreatmentKelaData.placeAndTimeSignature = data.data.physicianSignatureDetails;
+        this.statementTreatmentKelaData.physicianOrDentistWorkplace = data.data.physicianWorkplace;
+        this.statementTreatmentKelaData.placeAndTheTimeName = data.data.sampleTakerSignatureDetails;
+      },
+      error: (error) => {
+        console.error('Error loading patient examination treatment kela:', error);
       }
     });
   }
