@@ -230,7 +230,6 @@ export class PatientReviewComponent implements OnInit {
       next: (data) => {
         this.createVisitNoteData = data?.draft?.createVisitNoteData || this.createVisitNoteData;
         this.createReferralData = data?.draft?.createReferralData || this.createReferralData;
-        this.medicationListData = data?.draft?.medicationListData || this.medicationListData;
         this.laboratoryReferralData = data?.draft?.laboratoryReferralData || this.laboratoryReferralData;
         this.imagingReferralData = data?.draft?.imagingReferralData || this.imagingReferralData;
         this.testInteractionsData = data?.draft?.testInteractionsData || this.testInteractionsData;
@@ -484,6 +483,15 @@ export class PatientReviewComponent implements OnInit {
         console.error('Error loading medical certificate d data:', error);
       }
     }); 
+
+    this.patientService.getPatientMedication("ed09aecd-d1e1-49c3-9f6e-ec56b5c798af").subscribe({
+      next: (data) => {
+        this.medicationListData.medicineTableData = data.data;
+      },
+      error: (error) => {
+        console.error('Error loading patient medication:', error);
+      }
+    });
   }
 
   private loadAppointments(): void {
@@ -1020,9 +1028,7 @@ export class PatientReviewComponent implements OnInit {
     addAdditionalInformation: '',
     selectTimeRange: new Date().toISOString().split('T')[0],
     startDate: new Date().toISOString().split('T')[0],
-    medicineTableData: [
-      { identificationMethod: 'Social Security Number', additionalExplanation: 'asd', checked: false, color: '#00FF00', medicine: 'Panadol', tablet: '1g', year: '1x3', route: 'PO', annosraja: 99, status: 'If necessary' }
-    ],
+    medicineTableData: [],
     prescriptions: [
       { patientName: 'John Doe', drug: 'Aspirin', quantity: 30, quality: '500mg', numberOfPackages: 2, deadline: '2024-07-31', validityPeriod: '6 months', alert: 'Expiring soon', alertType: 1 }
     ]

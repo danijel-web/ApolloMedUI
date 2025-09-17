@@ -580,5 +580,14 @@ export class PatientService {
   getPatientInvoice(invoiceId: string): Observable<ApiResponse<any>> {
     return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/invoice/Patient/${invoiceId}`);
   }
+
+  savePatientMedication(medication: any): Observable<ApiResponse<any>> {
+    const id = medication.prescribedByPractitionerId;
+    return this.http.post<ApiResponse<any>>(`${this.patientEventVisitUrl}/${id}/medications`, medication);
+  }
+
+  getPatientMedication(medicationId: string): Observable<ApiResponse<any>> {
+    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/${medicationId}/medications`);
+  }
   
 }

@@ -875,6 +875,10 @@
     "DATA_SAVED_AS_DRAFT!": "Data saved as draft!",
     "FAILED_TO_SAVE_DATA!": "Failed to save data!",
     "DATA_SAVED_SUCCESSFULLY!": "Data saved successfully!",
+    "ERROR": "Error",
+    "SUCCESS": "Success",
+    "WARNING": "Warning",
+    "NO_MEDICATION_DATA": "No medicine data",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required"

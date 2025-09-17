@@ -875,6 +875,10 @@
     "DATA_SAVED_AS_DRAFT!": "Tiedot tallennettu luonnoksena!",
     "FAILED_TO_SAVE_DATA!": "Tiedot ei voitu tallentaa!",
     "DATA_SAVED_SUCCESSFULLY!": "Tiedot tallennettu onnistuneesti!",
+    "ERROR": "Virhe",
+    "SUCCESS": "Onnistui",
+    "WARNING": "Varoitus",
+    "NO_MEDICATION_DATA": "Ei lääketietoja",
 
     "ADD_DIAGNOSIS": "Lisää diagnosi",
     "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"
