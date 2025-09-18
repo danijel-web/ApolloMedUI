@@ -41,6 +41,7 @@ import { ConfirmCloseEventModalComponent } from './components/modal/confirm-clos
 import { TestOrderModalComponent } from './components/modal/test-order/test-order-modal.component';
 import { AddMedicationListModalComponent } from './components/modal/add-medication-list/add-medication-list-modal.component';
 import { LaboratoryReferralViewModel } from '@shared/models/laboratory-referral.model';
+import { ImagingViewModel } from '@shared/models/imaging.model';
 // import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
 @Component({
   selector: 'app-patient-review',
@@ -891,16 +892,25 @@ export class PatientReviewComponent implements OnInit {
     selectedTestOrder: [],
   };
 
-  imagingReferralData = {
-    imagingReferralOptions: ['Requesting unit:P0007 - cardiac outpatient clinic', 'Requesting unit:P0007 - cardiac outpatient clinic'],
-    imagingReferral: '',
-    urgencyExamination: 'urgent',
-    radiologicalExamination: [],
-    radiologicalExaminationOptions: [
-      {title: 'Native images', value: 'Native images', desc: ''},
-      {title: 'CT images', value: 'CT images', desc: ''},
-      {title: 'Analog images', value: 'Analog images', desc: ''},
+  imagingReferralData: ImagingViewModel = {
+    patientId: '',
+    urgency: 'normal',
+    examination: '',
+    imagingReferralOptions: [
+      'Cardiology Unit',
+      'Neurology Unit',
+      'Orthopedics Unit',
+      'Radiology Unit'
     ],
+    radiologicalExaminationOptions: [
+      { title: 'X-Ray', value: 'xray', desc: 'Standard X-Ray examination' },
+      { title: 'CT Scan', value: 'ct', desc: 'Computed Tomography' },
+      { title: 'MRI', value: 'mri', desc: 'Magnetic Resonance Imaging' },
+      { title: 'Ultrasound', value: 'ultrasound', desc: 'Ultrasound examination' }
+    ],
+    radiologicalExamination: [],
+    imagingReferral: '',
+    urgencyExamination: 'normal',
     isThePatientPregnant: 'no',
     text: '',
   };
@@ -1207,7 +1217,7 @@ export class PatientReviewComponent implements OnInit {
     }
   }
 
-  onImagingReferralDataChange(updatedData: any) {
+  onImagingReferralDataChange(updatedData: ImagingViewModel) {
     this.imagingReferralData = { ...updatedData };
   }
 

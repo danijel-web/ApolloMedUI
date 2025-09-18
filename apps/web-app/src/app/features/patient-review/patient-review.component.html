@@ -511,6 +511,8 @@
           </div>
           <div *ngSwitchCase="'imaging_referral'">
             <app-imaging-referral 
+              [patient]="patient"
+              [appointmentId]="eventId"
               (closeSidebar)="closeRightSidebar()"
               [data]="imagingReferralData"
               (dataChange)="onImagingReferralDataChange($event)"
