@@ -33,4 +33,9 @@ export class AppointmentService {
   createAppointment(appointment: CreateAppointmentDto): Observable<ApiResponse<any>> {
     return this.http.post<ApiResponse<any>>(this.apiUrl, appointment);
   }
+
+  getAppointmentById(appointmentId: string): Observable<ApiResponse<any>> {
+    const url = `${this.apiUrl}/${appointmentId}`;
+    return this.http.get<ApiResponse<any>>(url);
+  }
 } 

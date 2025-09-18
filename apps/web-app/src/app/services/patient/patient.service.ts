@@ -3,7 +3,6 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { dummyPatients, dummyPatientBriefs, dummyPatientReviews, dummyPatientAppointments, dummyDraftData } from '../../utils/dummy';
-import { dummyRecentPatients } from '../../utils/dummyRecentPatient';
 import { Appointment } from '@shared/models/appointment.model';
 import { CreateAppointmentDto } from '../appointment/appointment.service';
 
@@ -266,17 +265,26 @@ export class PatientService {
     });
   }
 
-  getRecentPatients_notif(searchPatient : string): Observable<any[]> {
-    let recentPatients: any [] = [];
-    const search = searchPatient.toLowerCase();
-    recentPatients = dummyRecentPatients.filter(p =>
-      p.patientId.toLowerCase().includes(search) ||
-      p.name.toLowerCase().includes(search)
+
+  getRecentPatients(userId: string, search?: string, after?: string, before?: string): Observable<any> {
+    let params = new HttpParams();
+    params = params.set('userId', userId);
+    
+    if (search) {
+      params = params.set('search', search);
+    }
+    
+    if (after) {
+      params = params.set('after', after);
+    }
+    
+    if (before) {
+      params = params.set('before', before);
+    }
+
+    return this.http.get<ApiResponse<any>>(`${this.apiUrl}/recent`, { params }).pipe(
+      map(response => response.data)
     );
-    return new Observable(Observer => {
-      Observer.next(recentPatients);
-      Observer.complete();
-    })
   }
 
 

@@ -6,6 +6,7 @@ import { RouterModule } from '@angular/router';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PatientService } from '../../../../services/patient/patient.service';
 import { ShortcutService } from 'apps/web-app/src/app/services/shortcut/shortcut.service';
+import { HomeService } from '../../../../services/api/home.service';
 
 
 @Component({
@@ -21,7 +22,8 @@ export class RecentPatientsComponent implements OnInit {
 		private route: ActivatedRoute,
 		private router: Router,
     private patientService: PatientService,
-    private shortcutService: ShortcutService
+    private shortcutService: ShortcutService,
+    private homeService: HomeService
 
 	) {}
   isLoading: boolean = false;
@@ -31,7 +33,7 @@ export class RecentPatientsComponent implements OnInit {
   expandedIndex: number | null = null;
 
   actions = [];
-  userId = "7CD4B367-3BAA-41D0-641C-08DD9DC5050B";
+  userId: string | null = null;
 
 
   private _searchPatient = '';
@@ -40,7 +42,9 @@ export class RecentPatientsComponent implements OnInit {
   }
   set searchPatient(value: string) {
     this._searchPatient = value;
-    this.getRecentPatients(this._searchPatient);
+    if (this.userId) {
+      this.getRecentPatients(this._searchPatient);
+    }
   }
 
   patientData: any[] = [];
@@ -56,8 +60,22 @@ export class RecentPatientsComponent implements OnInit {
 
   ngOnInit(): void {
     this.screenWidth = window.innerWidth;
-    this.getRecentPatients(this.searchPatient);
+    
+    // Get current user first, then load recent patients and shortcuts
+    this.homeService.getCurrentUser().subscribe({
+      next: (user) => {
+        this.userId = user.userId;
+        this.getRecentPatients(this.searchPatient);
+        this.loadShortcuts();
+      },
+      error: (err) => {
+        console.error('Error getting current user:', err);
+        this.error = "Failed to load user information. Please try again later.";
+      }
+    });
+  }
 
+  private loadShortcuts(): void {
     this.shortcutService.getShortcutList().subscribe({
       next: (res: any) => {
         const allShortcuts = res.data.map((item: any) => ({
@@ -67,22 +85,24 @@ export class RecentPatientsComponent implements OnInit {
           name: item.name
         }));
 
-        this.shortcutService.getShortcutListByUser(this.userId).subscribe({
-          next: (userRes: any) => {
-            const userShortcuts = userRes.data;
-            // Update isActive for shortcuts that exist in user's list
-            this.actions = allShortcuts.map(shortcut => ({
-              ...shortcut,
-              isActive: userShortcuts.some((userShortcut: any) => 
-                userShortcut.screenUrl === shortcut.destination
-              )
-            }));
-          },
-          error: (err) => {
-            console.error('Error loading user shortcuts:', err);
-            this.actions = allShortcuts;
-          }
-        });
+        if (this.userId) {
+          this.shortcutService.getShortcutListByUser(this.userId).subscribe({
+            next: (userRes: any) => {
+              const userShortcuts = userRes.data;
+              // Update isActive for shortcuts that exist in user's list
+              this.actions = allShortcuts.map(shortcut => ({
+                ...shortcut,
+                isActive: userShortcuts.some((userShortcut: any) => 
+                  userShortcut.screenUrl === shortcut.destination
+                )
+              }));
+            },
+            error: (err) => {
+              console.error('Error loading user shortcuts:', err);
+              this.actions = allShortcuts;
+            }
+          });
+        }
       },
       error: (err) => {
         console.error('Error loading shortcuts:', err);
@@ -91,11 +111,22 @@ export class RecentPatientsComponent implements OnInit {
   }
 
   getRecentPatients(searchPatient: string) {
+    if (!this.userId) {
+      console.error('User ID not available');
+      return;
+    }
+
     this.isLoading = true;
     this.error = null;
-    this.patientService.getRecentPatients_notif(searchPatient).subscribe({
-      next: (data)=> {
-        this.patientData = data;
+    
+    this.patientService.getRecentPatients(this.userId, searchPatient).subscribe({
+      next: (response) => {
+        // Transform the API response to match the expected format
+        this.patientData = response.items?.map((item: any) => ({
+          name: item.patientName || item.fullName,
+          patientId: item.patientId,
+          count: '0' // Since these are recent patients with closed appointments, count is 0
+        })) || [];
         this.isLoading = false;
       },
       error: (error) => {

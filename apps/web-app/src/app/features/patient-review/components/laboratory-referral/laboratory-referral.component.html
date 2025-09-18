@@ -5,7 +5,7 @@
       <label class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
       block font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'CHOOSING_A_LABORATORY_TEST' | translate }}</label>
       <div>
-        <app-select [options]="data.laboratoryTestOptions" [(value)]="data.laboratoryTest" (valueChange)="onFieldChange()" placeholder="{{ 'UNIT_INFORMATION' | translate }}" suffixIcon="edit"></app-select>
+        <app-select [options]="data.laboratoryTestOptions" [(value)]="data.orderedTests" (valueChange)="onFieldChange()" placeholder="{{ 'UNIT_INFORMATION' | translate }}" suffixIcon="edit"></app-select>
         <div *ngIf="laboratoryTestError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
       </div>
     </div>
@@ -16,7 +16,7 @@
         <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
         block text-[var(--color-content_5)]">{{ 'SAMPLE_COLLECTION_SITE' | translate }}:</label>
         <div >
-          <app-select placeholder="{{ 'SELECT' | translate }}" class="!h-[var(--h_42)]" [options]="data.sampleCollectionOptions" [(value)]="data.sampleCollection" (valueChange)="onFieldChange()"></app-select>
+          <app-select placeholder="{{ 'SELECT' | translate }}" class="!h-[var(--h_42)]" [options]="data.sampleCollectionOptions" [(value)]="data.sampleCollectionSite" (valueChange)="onFieldChange()"></app-select>
           <div *ngIf="sampleCollectionError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         
@@ -51,7 +51,7 @@
         <div>
           <app-date-picker class="!h-[var(--h_42)]" 
             placeholder="{{ 'SELECT_SAMPLE_COLLECTION_TIME' | translate }}" 
-            [(value)]="data.sampleCollectionTime" 
+            [(value)]="sampleCollectionTimeString" 
             (valueChange)="onFieldChange()"></app-date-picker>
             <div *ngIf="sampleCollectionTimeError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'INVALID_INPUT' | translate }}</div>
         </div>
@@ -103,21 +103,21 @@
               </li>
             </ul>
           </ng-container>
-          <div *ngIf="selectedTestOrderError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
           <ng-template #noTests>
-            <span></span>
+            <span>{{ data.orderedTests || '' }}</span>
           </ng-template>
+          <div *ngIf="selectedTestOrderError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
       </div>
       <div class="flex flex-row gap-[var(--gap_8)]">
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
                 w-[var(--w_200)] text-[var(--color-content_15)]">{{ 'PRIORITY' | translate }}:</div>
-        <div class="text-[var(--color-content_5)]"></div>
+        <div class="text-[var(--color-content_5)]">{{ data.priority || '' }}</div>
       </div>
       <div class="flex flex-row gap-[var(--gap_8)]">
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
                 w-[var(--w_200)] text-[var(--color-content_15)]">{{ 'INSTRUCTIONS' | translate }}:</div>
-        <div class="text-[var(--color-content_5)]"></div>
+        <div class="text-[var(--color-content_5)]">{{ data.instructions || '' }}</div>
       </div>
     </div>
   </div>

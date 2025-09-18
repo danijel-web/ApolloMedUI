@@ -2,45 +2,14 @@
   <p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
    text-[var(--color-content_5)] mb-[var(--mb_16)]">{{ 'SELECT_TYPE_OF_VISIT_NOTE' | translate }}:</p>
   <div class="grid gap-[var(--gap_16)]" [ngClass]="screenWidth > 1340 ? 'grid-cols-2' : 'grid-cols-1'">
-    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-        flex items-center cursor-pointer text-[var(--color-content_5)]">
-      <input type="checkbox" [(ngModel)]="data.visitNote" (ngModelChange)="onFieldChange()" class="mr-[var(--mr_8)]">
-      {{ 'VISIT_NOTE' | translate }}
-    </div>
-    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-        flex items-center cursor-pointer text-[var(--color-content_5)]">
-      <input type="checkbox" [(ngModel)]="data.nursingCall" (ngModelChange)="onFieldChange()" class="mr-[var(--mr_8)]">
-      {{ 'NURSING_CALL' | translate }}
-    </div>
-    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-        flex items-center cursor-pointer text-[var(--color-content_5)]">
-      <input type="checkbox" [(ngModel)]="data.interimAssessment" (ngModelChange)="onFieldChange()"
-        class="mr-[var(--mr_8)]">
-      {{ 'INTERIM_ASSESSMENT' | translate }}
-    </div>
-    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-        flex items-center cursor-pointer text-[var(--color-content_5)]">
-      <input type="checkbox" [(ngModel)]="data.consultationRequest" (ngModelChange)="onFieldChange()"
-        class="mr-[var(--mr_8)]">
-      {{ 'CONSULTATION_REQUEST' | translate }}
-    </div>
-    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-        flex items-center cursor-pointer text-[var(--color-content_5)]">
-      <input type="checkbox" [(ngModel)]="data.finalStatement" (ngModelChange)="onFieldChange()"
-        class="mr-[var(--mr_8)]">
-      {{ 'FINAL_STATEMENT' | translate }}
-    </div>
-    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-        flex items-center cursor-pointer text-[var(--color-content_5)]">
-      <input type="checkbox" [(ngModel)]="data.consultationResponse" (ngModelChange)="onFieldChange()"
-        class="mr-[var(--mr_8)]">
-      {{ 'CONSULTATION_RESPONSE' | translate }}
-    </div>
-    <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-        flex items-center cursor-pointer text-[var(--color-content_5)]">
-      <input type="checkbox" [(ngModel)]="data.remoteConsulation" (ngModelChange)="onFieldChange()"
-        class="mr-[var(--mr_8)]">
-      {{ 'REMOTE_CONSULTATION' | translate }}
+    <div *ngFor="let visitNoteType of visitNoteTypes" 
+         class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+                flex items-center cursor-pointer text-[var(--color-content_5)]">
+      <input type="checkbox" 
+             [checked]="isVisitNoteTypeSelected(visitNoteType.visitNoteTypeId)"
+             (change)="onVisitNoteTypeChangeEvent($event, visitNoteType.visitNoteTypeId)"
+             class="mr-[var(--mr_8)]">
+      {{ visitNoteType.name | translate }}
     </div>
   </div>
 
@@ -92,21 +61,83 @@
     <div class="relative">
       <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
              block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'DIAGNOSIS' | translate }} ({{ 'ICD_CODE' | translate }})</div>
-      <app-input [(value)]="data.diagnosis" (valueChange)="onFieldChange()"
-        placeholder="{{ 'SEARCH_BY_CODE_OR_NAME' | translate }}" prefixIcon="search" suffixIcon="mic_none"></app-input>
-      <div *ngIf="diagnosisError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}
+      
+      <div class="custom-dropdown-container">
+        <div class="custom-dropdown" 
+             [class.disabled]="loadingICDCodes"
+             (click)="toggleICDDropdown()">
+          <div class="dropdown-content">
+            <div class="placeholder-section" *ngIf="selectedICDCodes.length === 0">
+              <span class="placeholder-text">{{ 'SELECT_ICD_CODE' | translate }}</span>
+              <div class="separator"></div>
+            </div>
+            <div class="selected-chips" *ngIf="selectedICDCodes.length > 0">
+              <div class="chip" *ngFor="let codeId of selectedICDCodes">
+                {{ getICDCodeDescription(codeId) }}
+                <span class="chip-remove" (click)="removeICDCode(codeId, $event)">×</span>
+              </div>
+            </div>
+          </div>
+          <div class="dropdown-arrow">
+            <mat-icon>keyboard_arrow_down</mat-icon>
+          </div>
+        </div>
+        
+        <div class="dropdown-options" *ngIf="showICDDropdown && !loadingICDCodes">
+          <div class="option" 
+               *ngFor="let icdCode of icdCodes" 
+               (click)="selectICDCode(icdCode.icdCodeId)"
+               [class.selected]="selectedICDCodes.includes(icdCode.icdCodeId)">
+            <span class="option-code">{{ icdCode.code }}</span>
+            <span class="option-description">{{ icdCode.description }}</span>
+          </div>
+        </div>
+        
+        <div *ngIf="loadingICDCodes" class="loading-text">{{ 'LOADING' | translate }}...</div>
       </div>
+      
+      <div *ngIf="diagnosisError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
     <div class="relative">
       <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
           block text-[var(--color-content_5)] mb-[var(--mb_8)]">{{ 'PROCEDURES' | translate }} ({{ 'PROCEDURE_CODE' | translate }})</div>
-      <span class="absolute right-[var(--right_4)] top-10 text-[var(--color-content_69)] cursor-pointer">
-        <mat-icon>mic_none</mat-icon>
-      </span>
-      <textarea [(ngModel)]="data.procedures" (ngModelChange)="onFieldChange()" rows="5"
-        class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_13)] pr-[var(--pr_28)] focus:outline-none focus:border-blue-400 resize-none"></textarea>
-      <div *ngIf="proceduresError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+      
+      <div class="custom-dropdown-container">
+        <div class="custom-dropdown" 
+             [class.disabled]="loadingProcedureCodes"
+             (click)="toggleProcedureDropdown()">
+          <div class="dropdown-content">
+            <div class="placeholder-section" *ngIf="selectedProcedureCodes.length === 0">
+              <span class="placeholder-text">{{ 'SELECT_PROCEDURE_CODE' | translate }}</span>
+              <div class="separator"></div>
+            </div>
+            <div class="selected-chips" *ngIf="selectedProcedureCodes.length > 0">
+              <div class="chip" *ngFor="let codeId of selectedProcedureCodes">
+                {{ getProcedureCodeDescription(codeId) }}
+                <span class="chip-remove" (click)="removeProcedureCode(codeId, $event)">×</span>
+              </div>
+            </div>
+          </div>
+          <div class="dropdown-arrow">
+            <mat-icon>keyboard_arrow_down</mat-icon>
+          </div>
+        </div>
+        
+        <div class="dropdown-options" *ngIf="showProcedureDropdown && !loadingProcedureCodes">
+          <div class="option" 
+               *ngFor="let procedureCode of procedureCodes" 
+               (click)="selectProcedureCode(procedureCode.procedureCodeId)"
+               [class.selected]="selectedProcedureCodes.includes(procedureCode.procedureCodeId)">
+            <span class="option-code">{{ procedureCode.code }}</span>
+            <span class="option-description">{{ procedureCode.description }}</span>
+          </div>
+        </div>
+        
+        <div *ngIf="loadingProcedureCodes" class="loading-text">{{ 'LOADING' | translate }}...</div>
+      </div>
+      
+      <div *ngIf="proceduresError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
     <div class="flex flex-row">
@@ -146,11 +177,15 @@
     </div>
 
     <div class="flex flex-row gap-[var(--gap_16)] items-center mb-[var(--mb_16)] justify-end">
-      <div (click)="onSaveClick()">
+      <div (click)="onSaveClick()" [class.pointer-events-none]="saving">
         <div
-          class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_5)]">
+          class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_5)]"
+          [class.opacity-50]="saving">
           <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
-           text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+           text-[var(--color-content_73)] flex text-center items-center">
+            <span *ngIf="!saving">{{ 'SAVE' | translate }}</span>
+            <span *ngIf="saving">{{ 'SAVING' | translate }}...</span>
+          </div>
         </div>
       </div>
       <div>

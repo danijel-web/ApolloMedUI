@@ -60,4 +60,9 @@ export class PatientService {
       comment
     });
   }
+
+  getPatientByPatientId(patientId: string): Observable<ApiResponse<any>> {
+    const url = `${this.apiUrl}/Patient/by-patient-id/${patientId}`;
+    return this.http.get<ApiResponse<any>>(url);
+  }
 }
