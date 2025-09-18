@@ -400,7 +400,7 @@
                 
             </div>
             <div class="flex flex-row items-center gap-[var(--gap_8)] border-b-[1px] border-[var(--color-content_91)] pb-[var(--pb_16)]">
-                <input type="radio" [(ngModel)]="data.hasFunctionalCapacityDeclined" (ngModalChange)="onFieldChange()" name="hasFunctionalCapacityDeclined" value="forNow" />
+                <input type="radio" [(ngModel)]="data.hasFunctionalCapacityDeclined" (ngModalChange)="onFieldChange()" name="hasFunctionalCapacityDeclined" value="permanently" />
                 <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]  text-[var(--color-content_5)]">{{ 'PERMANENTLY' | translate }}</label>
             </div>
         </div>
@@ -439,7 +439,7 @@
                 
             </div>
             <div class="flex flex-row items-center gap-[var(--gap_8)] border-b-[1px] border-[var(--color-content_91)] pb-[var(--pb_16)]">
-                <input type="radio" [(ngModel)]="data.greaterStrainAndDependencyFor16" (ngModalChange)="onFieldChange()" name="greaterStrainAndDependencyFor16" value="forNow" />
+                <input type="radio" [(ngModel)]="data.greaterStrainAndDependencyFor16" (ngModalChange)="onFieldChange()" name="greaterStrainAndDependencyFor16" value="permanently" />
                 <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]  text-[var(--color-content_5)]">{{ 'PERMANENTLY' | translate }}</label>
             </div>
         </div>
@@ -522,8 +522,8 @@
              block font-[var(--font_semi)] text-[var(--color-content_5)]">11 {{ 'SIGNATURE' | translate }}</label>
         <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]  
                     block font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'I_HEREBY_CERTIFY_THE_ABOVE_TRUTHFULLY_AND_CONSCIENTIOUSLY' | translate }}</label>
-        <div class="flex flex-col gap-[var(--gap_16)]">
-            <div  class="flex  :flex-row flex-col  gap-[var(--gap_8)]">
+        <div class="flex flex-col gap-[var(--gap_16)]" >
+            <div  class="flex  gap-[var(--gap_8)]" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
                 <div class="flex flex-col gap-[var(--gap_10)] flex-1">
                     <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]  
                        block text-[var(--color-content_5)]">{{ 'DATE' | translate }}</label>

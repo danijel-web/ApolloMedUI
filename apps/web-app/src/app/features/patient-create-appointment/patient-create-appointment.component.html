@@ -75,7 +75,7 @@
     </div>
 
     <div class="w-full flex flex-col gap-[10px]">
-      <label class="block text-[18px] text-[#464646] leading-[24px]">{{ 'STATUS' | translate }}:</label>
+      <label class="block text-[#464646] 3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]">{{ 'STATUS' | translate }}:</label>
       <mat-radio-group formControlName="status" class="flex sm:gap-4 gap-x-1" [disabled]="isEventTypeDisabled">
         <mat-radio-button value="Draft">{{ 'DRAFT' | translate }}</mat-radio-button>
         <mat-radio-button value="Completed" [disabled]="true">{{ 'COMPLETED' | translate }}</mat-radio-button>

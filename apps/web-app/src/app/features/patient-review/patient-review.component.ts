@@ -212,6 +212,7 @@ export class PatientReviewComponent implements OnInit {
     this.patientService.getPatientBrief(this.patientId!).subscribe({
       next: (data) => {
         this.patient = data;
+
         this.loadAppointments();
         this.isLoading = false;
       },
@@ -230,19 +231,11 @@ export class PatientReviewComponent implements OnInit {
     this.patientService.getDraftData(this.eventId!).subscribe({
       next: (data) => {
         this.createVisitNoteData = data?.draft?.createVisitNoteData || this.createVisitNoteData;
-        this.createReferralData = data?.draft?.createReferralData || this.createReferralData;
-        this.medicationListData = data?.draft?.medicationListData || this.medicationListData;
-        this.createPrescriptionData = data?.draft?.createPrescriptionData || this.createPrescriptionData;
         this.laboratoryReferralData = data?.draft?.laboratoryReferralData || this.laboratoryReferralData;
         this.imagingReferralData = data?.draft?.imagingReferralData || this.imagingReferralData;
         this.testInteractionsData = data?.draft?.testInteractionsData || this.testInteractionsData;
-        this.medicalAData = data?.draft?.medicalAData || this.medicalAData;
-        this.medicalBData = data?.draft?.medicalBData || this.medicalBData;
-        this.medicalCData = data?.draft?.medicalCData || this.medicalCData;
-        this.medicalDData = data?.draft?.medicalDData || this.medicalDData;
-        this.examinationTreatmentKelaData = data?.draft?.examinationTreatmentKelaData || this.examinationTreatmentKelaData;
         this.statementTreatmentKelaData = data?.draft?.statementTreatmentKelaData || this.statementTreatmentKelaData;
-
+        
         this.isLoading = false;
       },
       error: (error) => {
@@ -251,6 +244,335 @@ export class PatientReviewComponent implements OnInit {
         this.isLoading = false;
       }
     })
+
+    this.patientService.getPatientPrescription("950DC5FE-F2FF-44EC-2100-08DDF4D2FC07").subscribe({
+      next: (data) => {
+        this.createPrescriptionData.name = data.data.patientName;
+        this.createPrescriptionData.personalId = data.data.patientPersonalId;
+        this.createPrescriptionData.identificationMethod = data.data.identificationMethod;
+        this.createPrescriptionData.additionalExplanation = data.data.additionalExplanation;
+        this.createPrescriptionData.reasonForTreatment = data.data.reasonForTreatment;
+        this.createPrescriptionData.reasonForTreatmentDesc = data.data.otherReasonText;
+        this.createPrescriptionData.activeIngredient = data.data.activeIngredient;
+        this.createPrescriptionData.purposeOfMedication = data.data.purposeOfMedication;
+        this.createPrescriptionData.entryMethod = data.data.entryMethod;
+        this.createPrescriptionData.dosageInstructions = data.data.dosageInstructions;
+        this.createPrescriptionData.packageSize = data.data.packageSize;
+        this.createPrescriptionData.numberOfPackages = data.data.numberOfPackages;
+        this.createPrescriptionData.permanentMedication = data.data.isPermanentMedication;
+        this.createPrescriptionData.iteration = data.data.iteration;
+        this.createPrescriptionData.expirationDate = data.data.expirationDate;
+        this.createPrescriptionData.medicationSubstitutionProhibition = data.data.medicationSubstitutionProhibition;
+        this.createPrescriptionData.renewProhibited = data.data.renewProhibited;
+        this.createPrescriptionData.doseDispending = data.data.doseDispensing;
+        this.createPrescriptionData.forPurchaseAbroad = data.data.forPurchaseAbroad;
+        this.createPrescriptionData.medicationUnderCommunicableDiseasesLaw = data.data.medicationUnderCommunicableDiseasesLaw;
+        this.createPrescriptionData.messageToPharmacy = data.data.messageToPharmacy;
+      },
+      error: (error) => {
+        console.error('Error loading patient prescription data:', error);
+      }
+    });
+
+    this.patientService.getMedicalCertificateA("6B4A9513-57B9-4C30-A2B5-9972061A901F").subscribe({
+      next: (data) => {
+        this.medicalAData.placeOfBusiness = data.data.workplaceName;
+        this.medicalAData.personalId = data.data.patientPersonalIdentificationCode;
+        this.medicalAData.surnameAndGivenNames = data.data.patientFullName;
+        this.medicalAData.delayedDisplay = "true";
+        this.medicalAData.sicknessAllowance = data.data.purposeSicknessAllowance
+        this.medicalAData.partialSicknessAllowance = data.data.purposePartialSicknessAllowance;
+        this.medicalAData.occupationalHealth = data.data.purposeOccupationalHealthContinueWork
+        this.medicalAData.infectionDiseaseAllowance = data.data.purposeInfectiousDiseaseAllowance;
+        this.medicalAData.donationAllowance = data.data.purposeDonationAllowance;
+        this.medicalAData.otherSpecify = data.data.purposeOther;
+        this.medicalAData.currentJobRole = data.data.currentJobRole;
+        this.medicalAData.occupation = data.data.occupation;
+        this.medicalAData.primaryEmployer = data.data.primaryEmployer;
+        this.medicalAData.workAccident = data.data.caseInvolvesWorkAccident;
+        this.medicalAData.trafficAccident = data.data.caseInvolvesTrafficAccident;
+        this.medicalAData.leisureAccident = data.data.caseInvolvesLeisureAccident;
+        this.medicalAData.otherAccident = data.data.caseInvolvesOtherAccident;
+        this.medicalAData.suspectedOccupationalDisease = data.data.caseInvolvesSuspectedOccupationalDisease;
+        this.medicalAData.organOrTissueDonation = data.data.caseInvolvesOrganOrTissueDonation;
+        this.medicalAData.startAbsenceFromWork = data.data.infectiousAbsenceFromWorkStart?.split('T')[0];
+        this.medicalAData.endAbsenceFromWork = data.data.infectiousAbsenceFromWorkEnd?.split('T')[0];
+        this.medicalAData.startQuarantine = data.data.infectiousQuarantineStart?.split('T')[0];
+        this.medicalAData.endQuarantine = data.data.infectiousQuarantineEnd?.split('T')[0];
+        this.medicalAData.startIsolation = data.data.infectiousIsolationStart?.split('T')[0];
+        this.medicalAData.endIsolation = data.data.infectiousIsolationEnd?.split('T')[0];
+        this.medicalAData.startUnableToWork = data.data.unableToWorkStart;
+        this.medicalAData.endUnableToWork = data.data.unableToWorkEnd;
+        this.medicalAData.dateWhenTheDoctorDiagnosed = data.data.diagnosedIncapacityDate;
+        this.medicalAData.rehabilitationNeed = data.data.rehabilitationNeed;
+        this.medicalAData.forRehabilitationNeedAssessment = data.data.recommendRehabNeedsAssessment;
+        this.medicalAData.forMedicalRehabilitation = data.data.recommendMedicalRehabilitation;
+        this.medicalAData.forVocationalRehabilitation = data.data.recommendVocationalRehabilitation;
+        this.medicalAData.additionalInformation = data.data.additionalInformation;
+        this.medicalAData.place = data.data.signaturePlace;
+        this.medicalAData.time = data.data.signatureDate?.split('T')[0];
+        this.medicalAData.nameOfSinger = data.data.signerName;
+        this.medicalAData.identificationCode = data.data.signerIdentificationCode;
+        this.medicalAData.specialty = data.data.signerSpecialtyCode;
+        this.medicalAData.telephoneNumber = data.data.signerPhoneNumber;
+      },
+      error: (error) => {
+        console.error('Error loading medical certificate a data:', error);
+      }
+    });
+
+    this.patientService.getMedicalCertificateB("784E939D-8BCC-4812-CB0C-08DDF4FEDCA0").subscribe({
+      next: (data) => {
+        this.medicalBData.name = data.data.patientName;
+        this.medicalBData.age = data.data.patientAge;
+        this.medicalBData.personalId = data.data.patientPersonalIdentificationCode;
+        this.medicalBData.patientNativeLanguage = data.data.patientNativeLanguage;
+        this.medicalBData.patientServiceLanguage = data.data.patientServiceLanguage;
+        this.medicalBData.delayedDisplay = data.data.delayDisplayToPatient;
+        this.medicalBData.knowThePatientHealth = data.data.knowPatientHealthConditionPersonally;
+        this.medicalBData.reviewedPatientRecords = data.data.reviewedPatientRecords;
+        this.medicalBData.dontKnowPatientPreviousHealth = data.data.doNotKnowPatientPreviousHealthCondition;
+        this.medicalBData.basedOnRemoteConsultation = data.data.statementBasedOnRemoteConsultation;
+        this.medicalBData.partialSicknessAllowance = data.data.purposePartialSicknessAllowance;
+        this.medicalBData.sicknessAllowance = data.data.purposeSicknessAllowance;
+        this.medicalBData.rehabilitationAllowance = data.data.purposeRehabilitationAllowanceDisabilityPension;
+        this.medicalBData.partialRehabilitationAllowance = data.data.purposePartialRehabilitationAllowancePartialDisabilityPension;
+        this.medicalBData.careerPension = data.data.purposeCareerPension;
+        this.medicalBData.statutoryOccupationalHealthStatement = data.data.purposeStatutoryOccupationalHealthStatement;
+        this.medicalBData.otherBoardStatement = data.data.purposeOtherBroadStatementWorkAbility;
+        this.medicalBData.medicalRehabilitation = data.data.purposeMedicalRehabilitation;
+        this.medicalBData.rehabilitationPsychotherapy = data.data.purposeRehabilitationPsychotherapy;
+        this.medicalBData.vocationalRehabilitation = data.data.purposeVocationalRehabilitation;
+        this.medicalBData.youngPersonRehabilitation = data.data.purposeYoungPersonRehabilitationAllowance;
+        this.medicalBData.reimbursementRightsForMedications = data.data.purposeReimbursementRightsMedications;
+        this.medicalBData.statementForAnotherPurposes = data.data.purposeOther;
+        this.medicalBData.attachmentsToTheStatement = data.data.hasAttachmentsToBeSentByMail;
+        this.medicalBData.doctorName = data.data.doctorName;
+        this.medicalBData.date = data.data.signatureDate?.split('T')[0];
+        this.medicalBData.place = data.data.signaturePlace;
+        this.medicalBData.identificationCode = data.data.doctorIdentificationCode;
+        this.medicalBData.doctorOfficePhone = data.data.doctorWorkplacePhone;
+        this.medicalBData.specialty = data.data.doctorSpecialty;
+        this.medicalBData.specialtyOfThePhysician = data.data.physicianInTrainingSpecialty;
+        this.medicalBData.physicianWorkPlace = data.data.physicianWorkplace;
+        this.medicalBData.treatingUnit = data.data.treatingUnit;
+      },
+      error: (error) => {
+        console.error('Error loading medical certificate b data:', error);
+      }
+    });
+
+    this.patientService.getMedicalCertificateC("FB21B327-DE6F-43B7-D6D0-08DDF52418B1").subscribe({
+      next: (data) => {
+        this.medicalCData.personalId = data.data.patientPersonalIdentificationCode;
+        this.medicalCData.lastAndFirstName = data.data.patientLastAndFirstName;
+        this.medicalCData.streetAddress = data.data.patientStreetAddress;
+        this.medicalCData.postalCode = data.data.patientPostalCode;
+        this.medicalCData.postalCity = data.data.patientPostalCity;
+        this.medicalCData.nameAddressOfGuardian = data.data.guardianOrLegalRepresentativeNameAndAddress;
+        this.medicalCData.diseasesAffectingFunctional = data.data.diseasesAffectingFunctionalCapacity;
+        this.medicalCData.hasFunctionalCapacity = data.data.hasFunctionalCapacityBeenImpairedContinuously == true ? "yes" : "no";
+        this.medicalCData.hasFunctionalCapacityDesc = data.data.functionalCapacityImpairedSince?.split('T')[0];
+        this.medicalCData.doesTheCareSupervision = data.data.careSupervisionRehabilitationCausesAboveAverageStrain == true ? "yes" : "no";
+        this.medicalCData.doesTheCareSupervisionDesc  = data.data.careSupervisionRehabilitationStrainSince?.split('T')[0];
+        this.medicalCData.onsetAndProgressionOfDisease = data.data.onsetAndProgressionOfDisease;
+        this.medicalCData.previousExaminationsTreatments = data.data.previousExaminationsTreatmentsRehabilitation;
+        this.medicalCData.currentSymptoms = data.data.currentSymptoms;
+        this.medicalCData.clinical = data.data.clinicalExaminationDate?.split('T')[0];
+        this.medicalCData.weight = data.data.weightKg;
+        this.medicalCData.height = data.data.heightCm;
+        this.medicalCData.mentalStateAndMemory = data.data.mentalStateAndMemory;
+        this.medicalCData.resultOfFunctionalCapacityAssessment = data.data.functionalCapacityAssessmentResults;
+        this.medicalCData.movingAroundIndoors = data.data.movingIndoorsOrOutdoors;
+        this.medicalCData.dressing = data.data.dressing;
+        this.medicalCData.personalHygieneWashing = data.data.personalHygieneWashingToileting;
+        this.medicalCData.eatingCooking = data.data.eatingCooking;
+        this.medicalCData.intrectingWithOtherPeople = data.data.interactionWithOtherPeople;
+        this.medicalCData.managingPersonalAffairsMemoryVisionHearing = data.data.managingPersonalAffairsMemoryVisionHearing;
+        this.medicalCData.takingMedications = data.data.takingMedicationsNursingCareOxygenTherapy;
+        this.medicalCData.cleaningLaundryErrandsOutsideTheHome = data.data.cleaningLaundryErrandsOutsideHome;
+        this.medicalCData.selfAccessWheelchair = data.data.wheelchairSelfPropelled;
+        this.medicalCData.assistedWheelchair = data.data.wheelchairAssisted;
+        this.medicalCData.walkerRollator = data.data.walkerRollator;
+        this.medicalCData.cruises = data.data.crutchesAxillaryCrutches;
+        this.medicalCData.otherSpecify = data.data.otherAssistiveDevice;
+        this.medicalCData.needAssistiveDevicesDesc = data.data.otherAssistiveDeviceSpecification;
+        this.medicalCData.separateAttachment = data.data.hasSeparateAttachment == true ? "yes" : "no";
+        this.medicalCData.careAndExaminationsPerformed = data.data.careAndExaminationsPerformedAtHome;
+        this.medicalCData.medicationsInUse = data.data.medicationsInUse;
+        this.medicalCData.hasFunctionalCapacityDeclined = data.data.hasFunctionalCapacityDeclined == true ? "yes" :  
+        data.data.functionalCapacityDeclinedTemporarily == true ? "temporarily" : 
+        data.data.functionalCapacityDeclinedPermanently == true ?  'permanently' : "no";
+
+        this.medicalCData.hasFunctionalCapacityDeclinedDesc1 = data.data.functionalCapacityDeclinedTemporaryStartDate?.split('T')[0];
+        this.medicalCData.hasFunctionalCapacityDeclinedDesc2 = data.data.functionalCapacityDeclinedTemporaryEndDate?.split('T')[0];
+        this.medicalCData.hasFunctionalCapacityDeclinedDesc3 = data.data.functionalCapacityDeclinedTemporaryReason;
+        this.medicalCData.greaterStrainAndDependencyFor16 = data.data.causesGreaterThanUsualBurdenForMinor == true ? "yes" : 
+        data.data.burdenForMinorTemporarily == true ? 'temporarily' : 
+        data.data.burdenForMinorPermanently == true ? 'permanently' : "no";
+
+        this.medicalCData.greaterStrainAndDependencyFor16Desc1 = data.data.burdenForMinorTemporaryStartDate?.split('T')[0];
+        this.medicalCData.greaterStrainAndDependencyFor16Desc2 = data.data.burdenForMinorTemporaryEndDate?.split('T')[0];
+        this.medicalCData.greaterStrainAndDependencyFor16Desc3 = data.data.burdenForMinorTemporaryReason;
+        this.medicalCData.doesTheCareAndRehabilitation = data.data.careRehabilitationUnder16CausesAboveAverageStrain == true ? "yes" : "no";
+        this.medicalCData.doesTheCareAndRehabilitationDesc = data.data.careRehabilitationUnder16Details;
+        this.medicalCData.howOften = data.data.strainFrequency;
+        this.medicalCData.prognosisOfTheDisease = data.data.prognosisOfDisease;
+        this.medicalCData.additionalInformation = data.data.additionalInformation;
+        this.medicalCData.doctor = data.data.doctorName;
+        this.medicalCData.signDate  = data.data.doctorSignatureDate?.split('T')[0];
+        this.medicalCData.publicHealthNurse = data.data.publicHealthNurseName;
+        this.medicalCData.dayNurse = data.data.publicHealthNurseSignatureDate?.split('T')[0];
+        this.medicalCData.healthcareUnitWhere = data.data.healthcareUnitWhereStatementPrepared;
+        this.medicalCData.applicantAgree = data.data.applicantConsentsToDirectSending == true ? "yes" : "no";
+      },
+      error: (error) => {
+        console.error('Error loading medical certificate c data:', error);
+      }
+    });
+
+    this.patientService.getMedicalCertificateD("264EF13B-1955-4F27-A38A-D802A52E0DB8").subscribe({
+      next: (data) => {
+        this.medicalDData.patientId = data.data.patientId;
+        this.medicalDData.name = data.data.childName;
+        this.medicalDData.delayedDisplayToPatient = data.data.delayDisplayToPatient;
+        this.medicalDData.age = data.data.childAge;
+        this.medicalDData.parentPersonalId = data.data.parent1Id;
+        this.medicalDData.parentFirstName = data.data.parent1FirstName;
+        this.medicalDData.parentLastName = data.data.parent1LastName;
+        this.medicalDData.guardianPersonalId = data.data.parent2Id;
+        this.medicalDData.guardianFirstName = data.data.parent2FirstName;
+        this.medicalDData.guardianLastName = data.data.parent2LastName;
+        this.medicalDData.diagnoses = JSON.parse(data.data.diagnosesJson);
+        this.medicalDData.inHospital = data.data.careInHospital;
+        this.medicalDData.atTheHospitalOutpatientClinic = data.data.careAtOutpatientClinic;
+        this.medicalDData.inHomeCareRelatedToHospital = data.data.careInHomeCare;
+        this.medicalDData.inHomeCareIncludingTemporaryTrialPeriod = data.data.careTrialPeriodAtSchool;
+        this.medicalDData.parentParticipationInChildRehabilitation = data.data.careRehabilitation;
+        this.medicalDData.leukemia = data.data.severeLeukemia;
+        this.medicalDData.malignantTumor = data.data.severeMalignantTumor;
+        this.medicalDData.severeHeartFailure = data.data.severeHeartDefect;
+        this.medicalDData.severeAccident = data.data.severeAccident;
+        this.medicalDData.severeBurnInjury = data.data.severeBurnInjury;
+        this.medicalDData.severeMentalHealthDisorder = data.data.severeMentalHealthDisorder;
+        this.medicalDData.severeDevelopmentalDisability = data.data.severeDevelopmentalDisability;
+        this.medicalDData.severeNeurologicalDisease = data.data.severeNeurologicalDisease;
+        this.medicalDData.severePulmonaryDisease = data.data.severePulmonaryDisease;
+        this.medicalDData.severeRheumatoidArthritis = data.data.severeRheumatoidArthritis;
+        this.medicalDData.difficultToControlDiabetes = data.data.difficultToControlDiabetes;
+        this.medicalDData.theChildHasADiseaseIllnessOrInjury = data.data.otherSevereIllness;
+        this.medicalDData.theChildIllnessIsRapidlyProgressing = data.data.rapidlyProgressingTreatmentPhase;
+        this.medicalDData.treatmentOfTheChildIllnessHasStartedAnd = data.data.specialCareReason;
+        this.medicalDData.theImplementationOfTheChildCareOrUnexpectedWorsening = data.data.seriousMedicalReason;
+        this.medicalDData.anyOtherRelevantRemarks = data.data.otherRemarks;
+        this.medicalDData.contactPersonFirstName = data.data.contactPersonFirstName;
+        this.medicalDData.contactPersonLastName = data.data.contactPersonLastName;
+        this.medicalDData.contactPersonEmailAddress = data.data.contactPersonEmail;
+        this.medicalDData.contactPersonPhoneNumber = data.data.contactPersonPhone;
+        this.medicalDData.placeOfSignature = data.data.signaturePlace;
+        this.medicalDData.dateOfSignature = data.data.signatureDate;
+        this.medicalDData.nameOfSigner = data.data.signerName;
+        this.medicalDData.signerIdentificationCode = data.data.signerIdentificationCode;
+        this.medicalDData.workplace = data.data.workplace;
+        this.medicalDData.treatingUnit = data.data.treatingUnit;
+        this.medicalDData.workplacePhoneNumber = data.data.workplacePhoneNumber;
+        this.medicalDData.physicianSpecialty = data.data.physicianSpecialty;
+        this.medicalDData.specialtyOfPhysicianInTraining = data.data.specialtyOfPhysicianInTraining;
+      },
+      error: (error) => {
+        console.error('Error loading medical certificate d data:', error);
+      }
+    }); 
+
+    this.patientService.getPatientMedication("ed09aecd-d1e1-49c3-9f6e-ec56b5c798af").subscribe({
+      next: (data) => {
+        this.medicationListData.medicineTableData = data.data;
+      },
+      error: (error) => {
+        console.error('Error loading patient medication:', error);
+      }
+    });
+
+    this.patientService.getPatientExaminationTreatmentKela("72425bac-5a1d-4ded-93be-c31ebe62f639").subscribe({
+      next: (data) => {
+        this.examinationTreatmentKelaData.patientName = data.data.patientName;
+        this.examinationTreatmentKelaData.personalId = data.data.patientPersonalIdentificationCode;
+        this.examinationTreatmentKelaData.theMatterConcerns = data.data.matterConcerns;
+        this.examinationTreatmentKelaData.fiveData = JSON.parse(data.data.examinationsProceduresJson);
+        this.examinationTreatmentKelaData.nameOfTheExaminingUnit1 = data.data.examiningUnitName;
+        this.examinationTreatmentKelaData.nameOfTheExaminingUnit2 = data.data.externalExaminingUnitName;
+        this.examinationTreatmentKelaData.totalCosts = data.data.totalCosts;
+        this.examinationTreatmentKelaData.totalReimbursements = data.data.totalReimbursements;
+        this.examinationTreatmentKelaData.patientCoPaymentShare = data.data.patientCoPaymentShare;
+        this.examinationTreatmentKelaData.placeAndTimeSignature = data.data.physicianSignatureDetails;
+        this.examinationTreatmentKelaData.physicianOrDentistWorkplace = data.data.physicianWorkplace;
+        this.examinationTreatmentKelaData.placeAndTheTimeName = data.data.sampleTakerSignatureDetails;
+      },
+      error: (error) => {
+        console.error('Error loading patient examination treatment kela:', error);
+      }
+    });
+
+    this.patientService.getPatientExaminationTreatmentKela("72425bac-5a1d-4ded-93be-c31ebe62f639").subscribe({
+      next: (data) => {
+        this.statementTreatmentKelaData.patientName = data.data.patientName;
+        this.statementTreatmentKelaData.personalId = data.data.patientPersonalIdentificationCode;
+        this.statementTreatmentKelaData.theMatterConcerns = data.data.matterConcerns;
+        this.statementTreatmentKelaData.fiveData = JSON.parse(data.data.examinationsProceduresJson);
+        this.statementTreatmentKelaData.nameOfTheExaminingUnit1 = data.data.examiningUnitName;
+        this.statementTreatmentKelaData.nameOfTheExaminingUnit2 = data.data.externalExaminingUnitName;
+        this.statementTreatmentKelaData.totalCosts = data.data.totalCosts;
+        this.statementTreatmentKelaData.totalReimbursements = data.data.totalReimbursements;
+        this.statementTreatmentKelaData.patientCoPaymentShare = data.data.patientCoPaymentShare;
+        this.statementTreatmentKelaData.placeAndTimeSignature = data.data.physicianSignatureDetails;
+        this.statementTreatmentKelaData.physicianOrDentistWorkplace = data.data.physicianWorkplace;
+        this.statementTreatmentKelaData.placeAndTheTimeName = data.data.sampleTakerSignatureDetails;
+      },
+      error: (error) => {
+        console.error('Error loading patient examination treatment kela:', error);
+      }
+    });
+
+    this.patientService.getPatientReferral("6c387123-0612-4413-8efc-0e6f9f39b77d").subscribe({
+      next: (data) => {
+      this.createReferralData.referingInstitution = data.data.sendingUnitAndAddress,
+      this.createReferralData.date = data.data.referralDate?.split('T')[0],
+      this.createReferralData.dateOfReferralReceipt = data.data.referralArrivalDate?.split('T')[0],
+      this.createReferralData.nameAndAddressOfReceivingHospital = data.data.receivingHospitalAndClinic,
+      this.createReferralData.specialtyToWhichReferred = data.data.targetSpecialty,
+      this.createReferralData.urgencyClassification = data.data.urgencyClass,
+      this.createReferralData.personalId = data.data.nationalId,
+      this.createReferralData.patientLastAndFirstNames = data.data.patientFullName,
+      this.createReferralData.occupation = data.data.profession,
+      this.createReferralData.patientStreetAddress = data.data.patientAddress,
+      this.createReferralData.postalCode = data.data.postalCode,
+      this.createReferralData.postalCity = data.data.postOffice,
+      this.createReferralData.homeMunicipality = data.data.municipality,
+      this.createReferralData.phoneNumberHome = data.data.phoneHome,
+      this.createReferralData.phoneNumberWork = data.data.phoneWork,
+      this.createReferralData.employmentStatus = data.data.employmentStatus,
+      this.createReferralData.diagnosisOrCardinalSymptom = data.data.diagnosisOrMainComplaint,
+      this.createReferralData.medicalHisoryCurrentIllness = data.data.history,
+      this.createReferralData.medicalHisoryCurrentIllness = data.data.currentIllness,
+      this.createReferralData.medicalHisoryCurrentIllness = data.data.investigationsAndTreatment,
+      this.createReferralData.medicalHisoryCurrentIllness = data.data.reasonForReferral,
+      this.createReferralData.referringPhysicianRequiresFinalReport = data.data.needsFinalStatement == true ? "yes" : "no",
+      this.createReferralData.patientBringsAttaches = data.data.attachedRtgsOrReports == true ? "x-rays/reports" : "",
+      this.createReferralData.patientBringsAttaches = data.data.attachedLabResults == true ? "labResults" : "",
+      this.createReferralData.patientBringsAttaches = data.data.attachedOther == "other" ? "other" : "",
+      this.createReferralData.patientBringsAttachesOtherDesc = data.data.attachedOther == "other" ? data.data.attachedOther : "",
+      this.createReferralData.referringPhysicianSignature = data.data.referringDoctorNameAndSVNumber,
+      this.createReferralData.referringPhysicianAddress = data.data.referringDoctorAddressAndPhone,
+      this.createReferralData.specializedLevelHospitalCare = data.data.specializedCare == true ? "yes" : "no",
+      this.createReferralData.careLevelGroup = data.data.careLevelGroup,
+      this.createReferralData.chiefPhysicianApproval = data.data.chiefPhysicianConfirmation,
+      this.createReferralData.hospital = data.data.receivingHospitalList,
+      this.createReferralData.phoneNumber = data.data.receivingPhone
+      },
+      error: (error) => {
+        console.error('Error loading patient referral:', error);
+      }
+    });
   }
 
   private loadAppointments(): void {
@@ -781,7 +1103,7 @@ export class PatientReviewComponent implements OnInit {
     date : new Date().toISOString().split('T')[0],
     dateOfReferralReceipt : new Date().toISOString().split('T')[0],
     nameAndAddressOfReceivingHospital : '',
-    urgencyClassification : '',
+    urgencyClassification : 'onCall',
     specialtyToWhichReferred : '',
     personalId : '',
     patientLastAndFirstNames : '',
@@ -792,7 +1114,7 @@ export class PatientReviewComponent implements OnInit {
     homeMunicipality : '',
     phoneNumberHome : '',
     phoneNumberWork : '',
-    employmentStatus : '',
+    employmentStatus : 'yesAtWork',
     diagnosisOrCardinalSymptom : '',
     medicalHisoryCurrentIllness : '',
     referringPhysicianUnit : '',
@@ -843,17 +1165,15 @@ export class PatientReviewComponent implements OnInit {
     addAdditionalInformation: '',
     selectTimeRange: new Date().toISOString().split('T')[0],
     startDate: new Date().toISOString().split('T')[0],
-    medicineTableData: [
-      { identificationMethod: 'Social Security Number', additionalExplanation: 'asd', checked: false, color: '#00FF00', medicine: 'Panadol', tablet: '1g', year: '1x3', route: 'PO', annosraja: 99, status: 'If necessary' }
-    ],
+    medicineTableData: [],
     prescriptions: [
       { patientName: 'John Doe', drug: 'Aspirin', quantity: 30, quality: '500mg', numberOfPackages: 2, deadline: '2024-07-31', validityPeriod: '6 months', alert: 'Expiring soon', alertType: 1 }
     ]
   };
 
   createPrescriptionData = {
-    name : '',
-    personalId : '',
+    name : this.patient?.fullName,
+    personalId : this.patient?.patientId,
     identificationMethodOptions : ['Social Security Number', 'Driver\'s License', 'Passport'],
     identificationMethod : '',
     additionalExplanation : '',
@@ -1140,7 +1460,7 @@ export class PatientReviewComponent implements OnInit {
     delayedDisplayToPatient: '',
     name: '',
     age: '',
-    personalId: '',
+    patientId: '',
     parentPersonalId: '',
     parentFirstName: '',
     parentLastName: '',
@@ -1166,13 +1486,14 @@ export class PatientReviewComponent implements OnInit {
     severeMentalHealthDisorder: false,
     severeDevelopmentalDisability: false,
     severeNeurologicalDisease: false,
-    severeRhumonaryDisease: false,
+    severePulmonaryDisease: false,
     severeRheumatoidArthritis: false,
     difficultToControlDiabetes: false,
     theChildHasADiseaseIllnessOrInjury: '',
     theChildIllnessIsRapidlyProgressing: '',
     treatmentOfTheChildIllnessHasStartedAnd: false,
     theImplementationOfTheChildCare: false,
+    theImplementationOfTheChildCareOrUnexpectedWorsening: false,
     anyOtherRelevantRemarks: '',
     contactPersonFirstName: '',
     contactPersonLastName: '',

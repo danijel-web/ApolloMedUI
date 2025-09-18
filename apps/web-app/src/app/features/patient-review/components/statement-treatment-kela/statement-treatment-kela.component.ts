@@ -3,7 +3,9 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { PatientService } from '../../../../services/patient/patient.service';
 import { ToastrService } from 'ngx-toastr';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslationService } from '@shared/services/translation.service';
 @Component({
   selector: 'app-statement-treatment-kela',
@@ -17,18 +19,21 @@ export class StatementTreatmentKelaComponent {
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
 
-  constructor(
-    private toastr: ToastrService,
-    private translationService: TranslationService
-  ) {}
+  patientId: string | null = null;
+  eventId: string | null = null;
+
+  screenWidth: number;
 
   patientNameError = false;
   personalIdError = false;
   nameOfTheExaminingUnit1Error = false;
   totalCostsError = false;
+  totalCostsErrorMessage = '';
   totalReimbursementsError = false;
+  totalReimbursementsErrorMessage = '';
   nameOfTheExaminingUnit2Error = false;
   patientCoPaymentShareError = false;
+  patientCoPaymentShareErrorMessage = '';
   placeAndTimeSignatureError = false;
   placeAndTheTimeNameError = false;
   firstItemCol1Error = false;
@@ -38,15 +43,22 @@ export class StatementTreatmentKelaComponent {
 
   personalIdErrorMessage = '';
 
-  screenWidth: number;
-
-  ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
-  }
-
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
     this.screenWidth = event.target.innerWidth;
+  }
+
+  constructor(
+    private route: ActivatedRoute,
+    private patientService: PatientService,
+    private toastr: ToastrService,
+    private translationService: TranslationService
+  ) { }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+    this.patientId = this.route.snapshot.paramMap.get('patientId');
+    this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
   }
 
   private isEmpty(value: any): boolean {
@@ -123,9 +135,20 @@ export class StatementTreatmentKelaComponent {
   }
 
   private showWarningMessage() {
-    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const message = this.translationService['translate'].instant('DATA_SAVED_AS_DRAFT!');
     const title = this.translationService['translate'].instant('WARNING');
     this.toastr.warning(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showErrorMessage(error: any) {
+    const message = this.translationService['translate'].instant('FAILED_TO_SAVE_DATA!');
+    const title = this.translationService['translate'].instant('ERROR');
+    this.toastr.error(message, title, {
       timeOut: 5000,
       positionClass: 'toast-top-right',
       progressBar: true,
@@ -135,6 +158,7 @@ export class StatementTreatmentKelaComponent {
   
   onSaveClick() {
     this.patientNameError = this.isEmpty(this.data.patientName);
+
     if (!this.data.personalId) {
       this.personalIdError = true;
       this.personalIdErrorMessage = 'VALUE_IS_REQUIRED';
@@ -144,9 +168,43 @@ export class StatementTreatmentKelaComponent {
     } else {
       this.personalIdError = false;
       this.personalIdErrorMessage = '';
+    } 
+
+    this.nameOfTheExaminingUnit1Error = this.isEmpty(this.data.nameOfTheExaminingUnit1);
+    // Validate totalCosts: must not be empty and must be a valid number
+    if (this.isEmpty(this.data.totalCosts)) {
+      this.totalCostsError = true;
+      this.totalCostsErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (isNaN(Number(this.data.totalCosts))) {
+      this.totalCostsError = true;
+      this.totalCostsErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.totalCostsError = false;
+      this.totalCostsErrorMessage = '';
+    }
+    // Validate totalReimbursements: must not be empty and must be a valid number
+    if (this.isEmpty(this.data.totalReimbursements)) {
+      this.totalReimbursementsError = true;
+      this.totalReimbursementsErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (isNaN(Number(this.data.totalReimbursements))) {
+      this.totalReimbursementsError = true;
+      this.totalReimbursementsErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.totalReimbursementsError = false;
+      this.totalReimbursementsErrorMessage = '';
+    }
+    // Validate patientCoPaymentShare: must not be empty and must be a valid number
+    if (this.isEmpty(this.data.patientCoPaymentShare)) {
+      this.patientCoPaymentShareError = true;
+      this.patientCoPaymentShareErrorMessage = 'VALUE_IS_REQUIRED';
+    } else if (isNaN(Number(this.data.patientCoPaymentShare))) {
+      this.patientCoPaymentShareError = true;
+      this.patientCoPaymentShareErrorMessage = 'INVALID_INPUT';
+    } else {
+      this.patientCoPaymentShareError = false;
+      this.patientCoPaymentShareErrorMessage = '';
     }
     this.nameOfTheExaminingUnit2Error = this.isEmpty(this.data.nameOfTheExaminingUnit2);
-    this.patientCoPaymentShareError = this.isEmpty(this.data.patientCoPaymentShare);
     this.placeAndTimeSignatureError = this.isEmpty(this.data.placeAndTimeSignature);
     this.placeAndTheTimeNameError = this.isEmpty(this.data.placeAndTheTimeName);
 
@@ -172,7 +230,47 @@ export class StatementTreatmentKelaComponent {
     ) {
       return;
     }
-    this.showSuccessMessage();
-    this.closeSidebar.emit();
+    var tempData = {
+      formNumber: "string",
+      formType: "string",
+      patientId: "69d6bf03-30b1-4029-af8c-472ea7b0ddb1",
+      practitionerId: "ed09aecd-d1e1-49c3-9f6e-ec56b5c798af",
+      appointmentId: this.eventId,
+      patientName: this.data.patientName,
+      patientPersonalIdentificationCode: this.data.personalId,
+      matterConcerns: this.data.theMatterConcerns,
+      providerName: "string",
+      hospitalName: "string",
+      departmentName: "string",
+      examinationsProceduresJson: JSON.stringify(this.data.fiveData),
+      examiningUnitName: this.data.nameOfTheExaminingUnit1,
+      externalExaminingUnitName: this.data.nameOfTheExaminingUnit2,
+      totalCosts: this.data.totalCosts,
+      totalReimbursements: this.data.totalReimbursements,
+      additionalInformation: "string",
+      patientCoPaymentShare: this.data.patientCoPaymentShare,
+      physicianSignature: "string",
+      physicianSignatureDetails: this.data.placeAndTimeSignature,
+      physicianWorkplace: this.data.physicianOrDentistWorkplace,
+      sampleTakerSignature: "string",
+      sampleTakerSignatureDetails: this.data.placeAndTheTimeName,
+      status: "string",
+      createdBy: "0ccf4d51-8917-25a8-069c-bcc274b1bc8d",
+      updatedBy: "f378d3b4-18c4-2fab-af3a-4414d52091e6",
+      pdfStoragePath: "string",
+      pdfReference: "string",
+      pdfGeneratedAt: "1956-02-19T17:13:08.328Z"
+    }
+    this.patientService.savePatientExaminationTreatmentKela(tempData).subscribe({
+      next: (data) => {
+        console.log("save examination treatment kela data successfully", data);
+        this.showSuccessMessage();
+        this.closeSidebar.emit();
+      },
+      error: (error) => {
+        console.error('Error saving examination treatment kela data:', error);
+        this.showErrorMessage(error);
+      }
+    });
   }
 } 

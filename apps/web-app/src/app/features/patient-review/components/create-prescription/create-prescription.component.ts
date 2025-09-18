@@ -1,14 +1,15 @@
 import { Component, Output, EventEmitter, SimpleChanges, OnChanges, Input, OnInit, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { AppDatePickerComponent } from '../../../../shared/components/app-date-picker/app-date-picker.component';
 import { AppAutocompleteSelectComponent } from '../../../../shared/components/app-autocomplete-select/app-autocomplete-select.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { PatientService } from '../../../../services/patient/patient.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslationService } from '@shared/services/translation.service';
-
 @Component({
   selector: 'app-create-prescription',
   standalone: true,
@@ -22,10 +23,8 @@ export class CreatePrescriptionComponent implements OnInit {
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
 
-  constructor(
-    private toastr: ToastrService,
-    private translationService: TranslationService
-  ) {}
+  patientId: string | null = null;
+  eventId: string | null = null;
 
   identificationMethodError = false;
   additionalExplanationError = false;
@@ -46,6 +45,24 @@ export class CreatePrescriptionComponent implements OnInit {
   numberOfPackagesErrorMessage = '';
 
   screenWidth: number;
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
+
+  constructor(
+    private route: ActivatedRoute,
+    private patientService: PatientService,
+    private toastr: ToastrService,
+    private translationService: TranslationService
+  ) { }
+
+  ngOnInit(): void {
+    this.screenWidth = window.innerWidth;
+    this.patientId = this.route.snapshot.paramMap.get('patientId');
+    this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
+  }
 
   onCloseSidebar() {
     this.showWarningMessage();
@@ -78,9 +95,20 @@ export class CreatePrescriptionComponent implements OnInit {
   }
 
   private showWarningMessage() {
-    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const message = this.translationService['translate'].instant('DATA_SAVED_AS_DRAFT!');
     const title = this.translationService['translate'].instant('WARNING');
     this.toastr.warning(message, title, {
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showErrorMessage(error: any) {
+    const message = this.translationService['translate'].instant('FAILED_TO_SAVE_DATA!');
+    const title = this.translationService['translate'].instant('ERROR');
+    this.toastr.error(message, title, {
       timeOut: 5000,
       positionClass: 'toast-top-right',
       progressBar: true,
@@ -152,17 +180,45 @@ export class CreatePrescriptionComponent implements OnInit {
     ) {
       return;
     }
-   console.log("save action go");
-   this.showSuccessMessage();
-   this.closeSidebar.emit();
-  }
+    var tempData = {
+      prescriptionNumber: "string",
+      patientId: "69d6bf03-30b1-4029-af8c-472ea7b0ddb1",
+      practitionerId: "ed09aecd-d1e1-49c3-9f6e-ec56b5c798af",
+      appointmentId: this.eventId,
+      patientName: this.data.name,
+      patientPersonalId: this.data.personalId,
+      identificationMethod: this.data.identificationMethod,
+      additionalExplanation: this.data.additionalExplanation,
+      reasonForTreatment: this.data.reasonForTreatment,
+      otherReasonText: this.data.reasonForTreatmentDesc,
+      activeIngredient: this.data.activeIngredient,
+      purposeOfMedication: this.data.purposeOfMedication,
+      entryMethod: this.data.entryMethod,
+      dosageInstructions: this.data.dosageInstructions,
+      packageSize:this.data.packageSize,
+      numberOfPackages: this.data.numberOfPackages,
+      isPermanentMedication: this.data.permanentMedication,
+      iteration: this.data.iteration,
+      expirationDate: this.data.expirationDate,
+      medicationSubstitutionProhibition: this.data.medicationSubstitutionProhibition,
+      renewalProhibited: this.data.renewProhibited,
+      doseDispensing: this.data.doseDispending,
+      forPurchaseAbroad: this.data.forPurchaseAbroad,
+      medicationUnderCommunicableDiseasesLaw: this.data.medicationUnderCommunicableDiseasesLaw,
+      messageToPharmacy: this.data.messageToPharmacy,
+      status: "string"
+    }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
-
-  ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
+    this.patientService.savePatientPrescription(tempData).subscribe({
+      next: (data) => {
+        console.log("save prescription data successfully", data);
+        this.showSuccessMessage();
+        this.closeSidebar.emit();  
+      },
+      error: (error) => {
+        console.error('Error saving prescription data:', error);
+        this.showErrorMessage(error);
+      }
+    });
   }
 } 
