@@ -499,6 +499,7 @@
           <div *ngSwitchCase="'laboratory_referral'">
             <app-laboratory-referral 
               [patient]="patient" 
+              [appointmentId]="eventId"
               (closeSidebar)="closeRightSidebar()" 
               (openTestOrderModal)="onOpenTestOrderModal()"
               [data]="laboratoryReferralData"

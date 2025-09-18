@@ -40,6 +40,7 @@ import { CloseEventModalComponent } from './components/modal/close-event/close-e
 import { ConfirmCloseEventModalComponent } from './components/modal/confirm-close-event/confirm-close-event-modal.component';
 import { TestOrderModalComponent } from './components/modal/test-order/test-order-modal.component';
 import { AddMedicationListModalComponent } from './components/modal/add-medication-list/add-medication-list-modal.component';
+import { LaboratoryReferralViewModel } from '@shared/models/laboratory-referral.model';
 // import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
 @Component({
   selector: 'app-patient-review',
@@ -878,15 +879,16 @@ export class PatientReviewComponent implements OnInit {
     messageToPharmacy : '',
   };
 
-  laboratoryReferralData = {
+  laboratoryReferralData: LaboratoryReferralViewModel = {
+    patientId: '',
+    orderedTests: '',
     laboratoryTestOptions: ['requesting unit: P0007 - cardiac outpatient clinic', 'requesting unit: P0007 - cardiac outpatient clinic'],
-    laboratoryTest: '',
     sampleCollectionOptions: ['Outpatient laboratory A', 'Emergency laboratory'],
-    sampleCollection: '',
+    sampleCollectionSite: '',
     referralType: 'single',
     sampleCollectionTime: new Date().toISOString().split('T')[0],
     additionalInformation: '',
-    selectedTestOrder: [], // <-- add this line
+    selectedTestOrder: [],
   };
 
   imagingReferralData = {
@@ -1197,13 +1199,11 @@ export class PatientReviewComponent implements OnInit {
     this.createPrescriptionData = { ...updatedData };
   }
 
-  onLaboratoryReferralDataChange(updatedData: any) {
+  onLaboratoryReferralDataChange(updatedData: LaboratoryReferralViewModel) {
     this.laboratoryReferralData = { ...updatedData };
-    // Sync selectedTestOrder if present in updatedData
-    if (updatedData.selectedTestOrder) {
-      this.selectedTestOrder = [...updatedData.selectedTestOrder];
-    } else {
-      this.laboratoryReferralData.selectedTestOrder = [...this.selectedTestOrder];
+    // Ensure selectedTestOrder is properly initialized
+    if (!this.laboratoryReferralData.selectedTestOrder) {
+      this.laboratoryReferralData.selectedTestOrder = [];
     }
   }
 
