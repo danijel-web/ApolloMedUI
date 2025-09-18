@@ -132,12 +132,14 @@
 
     <div class="flex justify-end gap-3">
       <button mat-raised-button color="primary" type="button"
-        class="!bg-[#0880EA] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#0769c5]"
-        (click)="submitForm()">
-        <p class="py-1">{{ (selectedAppointment && selectedAppointment !== 'Create new' ? 'CONTINUE' : 'CREATE_EVENT') | translate }}</p>
+        class="!bg-[#0880EA] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#0769c5] flex items-center justify-center gap-2"
+        (click)="submitForm()" [disabled]="loading">
+        <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+        <p *ngIf="!loading" class="py-1">{{ (selectedAppointment && selectedAppointment !== 'Create new' ? 'CONTINUE' : 'CREATE_EVENT') | translate }}</p>
       </button>
       <button mat-raised-button type="button" (click)="closeForm()"
-        class="!bg-[#C6CED9] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#b5bec9]">
+        class="!bg-[#C6CED9] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#b5bec9]"
+        [disabled]="loading">
         <p class="py-1">{{ 'CLOSE' | translate }}</p>
       </button>
     </div>

@@ -413,6 +413,10 @@
         <ng-container [ngSwitch]="currentOpenSidebar">
           <div *ngSwitchCase="'create_visit_text'">
            <app-create-visit-note 
+            [patient]="patient"
+            [patientId]="patientId"
+            [appointmentId]="eventId"
+            [practitionerId]="'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595'"
             (closeSidebar)="closeRightSidebar()" 
             (openAddMedicineModal)="onOpenAddMedicineModal()" 
             [data]="createVisitNoteData"
@@ -495,6 +499,7 @@
           <div *ngSwitchCase="'laboratory_referral'">
             <app-laboratory-referral 
               [patient]="patient" 
+              [appointmentId]="eventId"
               (closeSidebar)="closeRightSidebar()" 
               (openTestOrderModal)="onOpenTestOrderModal()"
               [data]="laboratoryReferralData"
@@ -506,6 +511,8 @@
           </div>
           <div *ngSwitchCase="'imaging_referral'">
             <app-imaging-referral 
+              [patient]="patient"
+              [appointmentId]="eventId"
               (closeSidebar)="closeRightSidebar()"
               [data]="imagingReferralData"
               (dataChange)="onImagingReferralDataChange($event)"

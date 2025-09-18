@@ -119,6 +119,7 @@ export class PatientFormComponent {
         error: (err) => {
           this.toastr.error('Failed to submit form');
           console.error('Submission failed', err);
+          this.loading = false;
         },
         complete: () => {
           this.loading = false;
