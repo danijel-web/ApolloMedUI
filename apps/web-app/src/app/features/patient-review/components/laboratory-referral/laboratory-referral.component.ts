@@ -38,14 +38,8 @@ export class LaboratoryReferralComponent implements OnInit {
   @Output() openTestOrderModal = new EventEmitter<void>();
   @Input() patient: any;
   @Input() appointmentId: string = '';
-  @Input() data: LaboratoryReferralViewModel = {
-    patientId: '',
-    orderedTests: '',
-    sampleCollectionTime: new Date().toISOString(),
-    referralType: 'single',
-    additionalInformation: '',
-    selectedTestOrder: []
-  };
+  @Input() data;
+
   @Output() dataChange = new EventEmitter<LaboratoryReferralViewModel>();
   @Input() selectedTestOrder: string[] = [];
   @Output() selectedTestOrderChange = new EventEmitter<string[]>();
@@ -116,11 +110,7 @@ export class LaboratoryReferralComponent implements OnInit {
     if (!this.data.selectedTestOrder) {
       this.data.selectedTestOrder = [];
     }
-    
-    // Load existing laboratory referrals if appointment ID is provided
-    if (this.appointmentId) {
-      this.loadExistingReferrals();
-    }
+  
   }
 
   onCloseSidebar() {
@@ -169,7 +159,7 @@ export class LaboratoryReferralComponent implements OnInit {
   }
 
   private showWarningMessage() {
-    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const message = this.translationService['translate'].instant('DATA_SAVED_AS_DRAFT!');
     const title = this.translationService['translate'].instant('WARNING');
     this.toastr.warning(message, title, {
       timeOut: 5000,
@@ -238,27 +228,7 @@ export class LaboratoryReferralComponent implements OnInit {
     });
   }
 
-  private loadExistingReferrals() {
-    if (!this.appointmentId) return;
-
-    this.laboratoryReferralService.getLaboratoryReferralsByAppointment(this.appointmentId).subscribe({
-      next: (referrals) => {
-        if (referrals && referrals.length > 0) {
-          // Load the first referral or merge data
-          const existingReferral = referrals[0];
-          this.data = {
-            ...this.data,
-            ...existingReferral,
-            selectedTestOrder: existingReferral.orderedTests ? existingReferral.orderedTests.split(', ') : []
-          };
-          this.dataChange.emit(this.data);
-        }
-      },
-      error: (error) => {
-        console.error('Error loading existing referrals:', error);
-      }
-    });
-  }
+  
 
   private showErrorMessage() {
     const message = this.translationService['translate'].instant('ERROR_SAVING_DATA');

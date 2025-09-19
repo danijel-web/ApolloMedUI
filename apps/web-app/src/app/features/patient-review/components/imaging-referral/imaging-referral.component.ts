@@ -66,7 +66,7 @@ export class ImagingReferralComponent implements OnInit {
   }
 
   private showWarningMessage() {
-    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const message = this.translationService['translate'].instant('DATA_SAVED_AS_DRAFT!');
     const title = this.translationService['translate'].instant('WARNING');
     this.toastr.warning(message, title, {
       timeOut: 5000,
@@ -111,32 +111,6 @@ export class ImagingReferralComponent implements OnInit {
       error: (error) => {
         console.error('Error creating imaging referral:', error);
         this.showErrorMessage();
-      }
-    });
-  }
-
-  private loadExistingImaging() {
-    if (!this.appointmentId) return;
-
-    this.imagingService.getImagingByAppointment(this.appointmentId).subscribe({
-      next: (imaging) => {
-        if (imaging && imaging.length > 0) {
-          // Load the first imaging or merge data
-          const existingImaging = imaging[0];
-          this.data = {
-            ...this.data,
-            ...existingImaging,
-            imagingReferral: existingImaging.unit || '',
-            urgencyExamination: existingImaging.urgency || 'normal',
-            radiologicalExamination: existingImaging.examination ? existingImaging.examination.split(', ') : [],
-            isThePatientPregnant: existingImaging.isPregnant ? 'yes' : 'no',
-            text: existingImaging.notes || ''
-          };
-          this.dataChange.emit(this.data);
-        }
-      },
-      error: (error) => {
-        console.error('Error loading existing imaging:', error);
       }
     });
   }
@@ -187,11 +161,6 @@ export class ImagingReferralComponent implements OnInit {
         { title: 'MRI', value: 'mri', desc: 'Magnetic Resonance Imaging' },
         { title: 'Ultrasound', value: 'ultrasound', desc: 'Ultrasound examination' }
       ];
-    }
-    
-    // Load existing imaging referrals if appointment ID is provided
-    if (this.appointmentId) {
-      this.loadExistingImaging();
     }
   }
 }

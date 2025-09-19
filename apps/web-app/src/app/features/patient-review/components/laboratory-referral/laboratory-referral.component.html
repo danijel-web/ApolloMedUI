@@ -51,7 +51,7 @@
         <div>
           <app-date-picker class="!h-[var(--h_42)]" 
             placeholder="{{ 'SELECT_SAMPLE_COLLECTION_TIME' | translate }}" 
-            [(value)]="sampleCollectionTimeString" 
+            [(value)]="data.sampleCollectionTime" 
             (valueChange)="onFieldChange()"></app-date-picker>
             <div *ngIf="sampleCollectionTimeError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'INVALID_INPUT' | translate }}</div>
         </div>
@@ -96,9 +96,9 @@
         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
             w-[var(--w_200)] text-[var(--color-content_15)]">{{ 'ORDERED_TESTS' | translate }}:</div> 
         <div class="text-[var(--color-content_5)]">
-          <ng-container *ngIf="data.selectedTestOrder?.length; else noTests">
+          <ng-container *ngIf="data.orderedTests.split(', ').length; else noTests">
             <ul>
-              <li *ngFor="let test of data.selectedTestOrder">
+              <li *ngFor="let test of data.orderedTests.split(', ')">
                 {{ getTestOrderTitle(test) }}
               </li>
             </ul>

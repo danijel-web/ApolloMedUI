@@ -33,14 +33,19 @@
                     <div class="flex flex-col">
                         <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
                       text-[var(--color-content_76)] pt-[var(--pt_11)] pb-[var(--pb_10)] pl-[var(--pl_24)] bg-[var(--color-content_35)]">{{ 'DIAGNOSIS_1' | translate }}:</div>
-                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                            text-[var(--color-content_5)] px-[var(--px_24)] pt-[var(--pt_12)] pb-[var(--pb_32)]">{{ createVisitNoteData?.diagnosis || '-' }}</div>
+                        <div  *ngIf="createVisitNoteData?.selectedICDCodesText" class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                            text-[var(--color-content_5)] px-[var(--px_24)] pt-[var(--pt_12)] pb-[var(--pb_32)]">
+                            <p *ngFor="let item of createVisitNoteData?.selectedICDCodesText.split(', ')" class="flex items-center p-[var(--p_4)]">
+                                <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
+                                {{ getICDCodesDescription(item) }}
+                            </p>
+                        </div>
                     </div>
                     <div class="flex flex-col">
                         <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
                              text-[var(--color-content_76)] pt-[var(--pt_11)] pb-[var(--pb_10)] pl-[var(--pl_24)] bg-[var(--color-content_35)]">{{  'ASSIGNMENT_AND_PLAN' | translate }}:</div>
                         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)] px-[var(--px_24)] pt-[var(--pt_12)] pb-[var(--pb_32)]">
-                            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)]">{{ createVisitNoteData?.assignmentAndPlan || '-' }}</div>
+                            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)]">{{ createVisitNoteData?.plan || '-' }}</div>
                         </div>
                     </div>
                     <div class="flex flex-col">
@@ -51,7 +56,6 @@
                     </div>
                 </div>
             </div>
-
             <!-- hospital referral -->
             <div
                 class="mt-[var(--mt_48)] pb-[var(--pb_32)] flex flex-col gap-[var(--gap_24)] border-b border-[var(--color-content_90)]">
@@ -71,14 +75,14 @@
                                         <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]
                                                 font-[var(--font_semi)]">{{ 'NAME' | translate }}:</div>
                                         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]  mt-[var(--mt_6)]">
-                                            {{ createReferralData?.name }}</div>
+                                            {{ patient?.firstName }} {{ patient?.lastName }}</div>
                                     </td>
                                     <td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]   3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
                                      modal-td py-[var(--py_12)] px-[var(--px_24)] align-top">
                                         <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]
                                             font-[var(--font_semi)]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}:</div>
                                         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                                mt-[var(--mt_6)]">{{ createReferralData?.personalId }}</div>
+                                                mt-[var(--mt_6)]">{{ patient?.patientId }}</div>
                                     </td>
                                 </tr>
                                 <tr class="text-[var(--color-content_5)]">
@@ -86,13 +90,13 @@
                                         <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]
                                             font-[var(--font_semi)]">{{ 'IDENTIFICATION_METHOD' | translate }}:</div>
                                         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                            mt-[var(--mt_6)]">{{ createReferralData?.identificationMethod }}</div>
+                                            mt-[var(--mt_6)]">{{ createPrescriptionData?.identificationMethod }}</div>
                                     </td>
                                     <td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] modal-td py-[var(--py_12)] px-[var(--px_24)] align-top">
                                         <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px]  3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]
                                             font-[var(--font_semi)]">{{ 'ADDITIONAL_EXPLANATION_FOR_IDENTIFICATION' | translate }}:</div>
                                         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                            mt-[var(--mt_6)]">{{ createReferralData?.additionalExplanation }}</div>
+                                            mt-[var(--mt_6)]">{{ createPrescriptionData?.additionalExplanation }}</div>
                                     </td>
                                 </tr>
                             </tbody>
@@ -102,10 +106,10 @@
                             <div class="bg-[var(--color-content_73)] shadow p-[var(--p_16)]">
                                 <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
                                     flex flex-wrap gap-[var(--gap_8)] text-[var(--color-content_5)] mb-[var(--mb_8)] flex-col gap-[var(--gap_8)]">
-                                    <span><b>{{ 'NAME' | translate }}:</b> {{ createReferralData?.name }}</span>
-                                    <span><b>{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}:</b> {{ createReferralData?.personalId }}</span>
-                                    <span><b>{{ 'IDENTIFICATION_METHOD' | translate }}:</b> {{ createReferralData?.identificationMethod }}</span>
-                                    <span><b>{{ 'ADDITIONAL_EXPLANATION_FOR_IDENTIFICATION' | translate }}:</b> {{ createReferralData?.additionalExplanation }}</span>
+                                    <span><b>{{ 'NAME' | translate }}:</b> {{ patient?.firstName }} {{ patient?.lastName }}</span>
+                                    <span><b>{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}:</b> {{ patient?.patientId }}</span>
+                                    <span><b>{{ 'IDENTIFICATION_METHOD' | translate }}:</b> {{ createPrescriptionData?.identificationMethod }}</span>
+                                    <span><b>{{ 'ADDITIONAL_EXPLANATION_FOR_IDENTIFICATION' | translate }}:</b> {{ createPrescriptionData?.additionalExplanation }}</span>
                                 </div>
                             </div>
                         </div>
@@ -230,7 +234,7 @@
                                         <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] font-[var(--font_semi)]">
                                             {{ 'EXPIRATION_DATE' | translate }}:</div>
                                         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                            mt-[var(--mt_6)]">{{ createPrescriptionData?.expirationDate }}</div>
+                                            mt-[var(--mt_6)]">{{ createPrescriptionData?.expirationDate.split('T')[0] }}</div>
                                     </td>
                                 </tr>
                             </tbody>
@@ -243,9 +247,9 @@
                                     <span><b>{{ 'PACKAGE_SIZE' | translate }}:</b> {{ createPrescriptionData?.packageSize }}</span>
                                     <span><b>{{ 'NUMBER_OF_PACKAGES' | translate }}:</b> {{ createPrescriptionData?.numberOfPackages }}</span>
                                     <span><b>{{ 'MEDICATION_START_DATE' | translate }}:</b> {{ createPrescriptionData?.medicationStartDate }}</span>
-                                    <span><b>{{ 'PERMANENT_MEDICATION' | translate }}:</b> {{ createPrescriptionData?.permanentMedicaion }}</span>
+                                    <span><b>{{ 'PERMANENT_MEDICATION' | translate }}:</b> {{ createPrescriptionData?.permanentMedication }}</span>
                                     <span><b>{{ 'ITERATION' | translate }}:</b> {{ createPrescriptionData?.iteration }}</span>
-                                    <span><b>{{ 'EXPIRATION_DATE' | translate }}:</b> {{ createPrescriptionData?.expirationDate }}</span>
+                                    <span><b>{{ 'EXPIRATION_DATE' | translate }}:</b> {{ createPrescriptionData?.expirationDate.split('T')[0] }}</span>
                                 </div>
                             </div>
                         </div>
@@ -307,10 +311,38 @@
                         </table>
 
                         <div class="flex flex-col gap-[var(--gap_16)] 2xl:hidden block">
-                            <div class="bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)] shadow border border-[var(--color-content_39)] p-[var(--p_16)]">
+                            <div class="bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)] shadow p-[var(--p_16)]">
                                 <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-                                flex flex-wrap gap-[var(--gap_8)] text-[var(--color-content_5)] mb-[var(--mb_8)] w-full flex-col gap-[var(--gap_8)]"> 
-                        <!-- <span><b>{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</b> {{ data.restrictionsAndScecialMarkings }}</span> -->
+                                    flex flex-wrap gap-[var(--gap_8)] text-[var(--color-content_5)] mb-[var(--mb_8)] w-full flex-col gap-[var(--gap_8)]"> 
+                                    <div>
+                                        <b>{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</b> 
+                                        <div *ngIf="createPrescriptionData?.medicationSubstitutionProhibition"
+                                            class="flex items-center">
+                                            <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
+                                            <div>{{ 'MEDICATION_SUBSTITUTION_PROHIBITION' | translate }}</div>
+                                        </div>
+                                        <div *ngIf="createPrescriptionData?.renewProhibited"
+                                            class="flex items-center">
+                                            <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
+                                            <div>{{ 'RENEWAL_PROHIBITED' | translate }}</div>
+                                        </div>
+                                        <div *ngIf="createPrescriptionData?.doseDispending"
+                                            class="flex items-center">
+                                            <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
+                                            <div>{{ 'DOSE_DISPENSING' | translate }}</div>
+                                        </div>
+                                        <div *ngIf="createPrescriptionData?.forPurchaseAbroad"
+                                            class="flex items-center">
+                                            <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
+                                            <div>{{ 'FOR_PURCHASE_ABROAD' | translate }}</div>
+                                        </div>
+                                        <div *ngIf="createPrescriptionData?.medicationUnderCommunicableDiseasesLaw"
+                                            class="flex items-center">
+                                            <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
+                                            <div>{{ 'MEDICATION_UNDER_COMMUNICABLE_DISEASES_LAW' | translate }}
+                                            </div>
+                                        </div>
+                                    </div>
                                    <span><b>{{ 'MESSAGE_TO_PHARMACY' | translate }}:</b> {{ createPrescriptionData?.messageToPharmacy }}</span>
                                 </div>
                             </div>

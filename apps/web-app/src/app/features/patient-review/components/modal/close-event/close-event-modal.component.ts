@@ -8,6 +8,8 @@ import { PatientService } from 'apps/web-app/src/app/services/api/patient.servic
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslationService } from '@shared/services/translation.service';
+import { VisitNoteService } from '../../../../../services/api/visit-note.service';
+
 
 @Component({
   selector: 'app-close-event-modal',
@@ -39,19 +41,20 @@ export class CloseEventModalComponent {
     private patientService: PatientService,
     private router: Router,
     private toastr: ToastrService,
-    private translationService: TranslationService
+    private translationService: TranslationService,
+    private visitNoteService: VisitNoteService
 
   ) { }
 
-
   screenWidth: number;
-
 
   showConfirmModal = false;
 
   data = {
     assignmentAndPlan: '123123',
   }
+
+  icdCodes: any[] = [];
 
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
@@ -60,6 +63,8 @@ export class CloseEventModalComponent {
 
   ngOnInit(): void {
     this.screenWidth = window.innerWidth;
+    console.log('createVisitNoteData', this.createVisitNoteData)
+    this.loadICDCodes();
   }
 
   confirmCloseEvent() {
@@ -87,7 +92,7 @@ export class CloseEventModalComponent {
   }
 
   private showWarningMessage() {
-    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const message = this.translationService['translate'].instant('DATA_SAVED_AS_DRAFT!');
     const title = this.translationService['translate'].instant('WARNING');
     this.toastr.warning(message, title, {
       timeOut: 5000,
@@ -95,6 +100,24 @@ export class CloseEventModalComponent {
       progressBar: true,
       closeButton: true
     });
+  }
+
+  private loadICDCodes(): void {
+    this.visitNoteService.getICDCodes().subscribe({
+      next: (codes) => {
+        console.log('ICD codes loaded:', codes);
+        this.icdCodes = codes;
+      },
+      error: (error) => {
+        console.error('Error loading ICD codes:', error);
+        this.toastr.error(`Failed to load ICD codes: ${error.message || error.statusText}`);
+      }
+    });
+  }
+
+  getICDCodesDescription(codeDescription: string): string {
+    const code = this.icdCodes.find(proc => proc.description === codeDescription);
+    return code ? `${code.code} - ${code.description}` : codeDescription;
   }
 
   saveAsDraft() {

@@ -148,21 +148,42 @@ export class CreateVisitNoteComponent implements OnInit {
     });
   }
 
-      private loadVisitNoteTypes(): void {
-        this.loadingVisitNoteTypes = true;
-        this.visitNoteService.getVisitNoteTypes().subscribe({
-          next: (types) => {
-            console.log('Visit note types loaded:', types);
-            this.visitNoteTypes = types;
-            this.loadingVisitNoteTypes = false;
-          },
-          error: (error) => {
-            console.error('Error loading visit note types:', error);
-            this.loadingVisitNoteTypes = false;
-            this.toastr.error(`Failed to load visit note types: ${error.message || error.statusText}`);
-          }
-        });
+  private convertDiagnosis(): void {
+    // selectedICDCodesText is a string, split into array
+    let selectedTexts: string[] = this.data.selectedICDCodesText.split(',').map(t => t.trim());
+
+    this.selectedICDCodes = selectedTexts
+      .map(text => {
+        const found = this.icdCodes.find(icd => icd.description == text);
+        console.log('Diagnosis text:', text, 'Found ICD:', found);
+        return found ? found.icdCodeId : null;
+      })
+  }
+
+  private convertProcedures(): void {
+    let selectedTexts: string[] = this.data.selectedProcedureCodesText.split(',').map(t => t.trim());
+    this.selectedProcedureCodes = selectedTexts
+      .map(text => {
+        const found = this.procedureCodes.find(proc => proc.description == text);
+        return found ? found.procedureCodeId : null;
+      })
+  }
+
+  private loadVisitNoteTypes(): void {
+    this.loadingVisitNoteTypes = true;
+    this.visitNoteService.getVisitNoteTypes().subscribe({
+      next: (types) => {
+        console.log('Visit note types loaded:', types);
+        this.visitNoteTypes = types;
+        this.loadingVisitNoteTypes = false;
+      },
+      error: (error) => {
+        console.error('Error loading visit note types:', error);
+        this.loadingVisitNoteTypes = false;
+        this.toastr.error(`Failed to load visit note types: ${error.message || error.statusText}`);
       }
+    });
+  }
 
   private loadICDCodes(): void {
     this.loadingICDCodes = true;
@@ -171,6 +192,9 @@ export class CreateVisitNoteComponent implements OnInit {
         console.log('ICD codes loaded:', codes);
         this.icdCodes = codes;
         this.loadingICDCodes = false;
+        if (this.icdCodes && this.icdCodes.length > 0) {
+          this.convertDiagnosis();
+        }
       },
       error: (error) => {
         console.error('Error loading ICD codes:', error);
@@ -187,6 +211,9 @@ export class CreateVisitNoteComponent implements OnInit {
         console.log('Procedure codes loaded:', codes);
         this.procedureCodes = codes;
         this.loadingProcedureCodes = false;
+        if (this.procedureCodes && this.procedureCodes.length > 0) {
+          this.convertProcedures();
+        }
       },
       error: (error) => {
         console.error('Error loading procedure codes:', error);
@@ -245,7 +272,7 @@ export class CreateVisitNoteComponent implements OnInit {
   }
 
   private showWarningMessage() {
-    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const message = this.translationService['translate'].instant('DATA_SAVED_AS_DRAFT!');
     const title = this.translationService['translate'].instant('WARNING');
     this.toastr.warning(message, title, {
       timeOut: 5000,
@@ -284,42 +311,42 @@ export class CreateVisitNoteComponent implements OnInit {
 
     this.saving = true;
     
-        const visitNoteRequest: CreateVisitNoteRequest = {
-          patientId: this.patientGuid || this.patientId || this.patient?.id || this.patient?.patientId,
-          appointmentId: this.appointmentId || this.patient?.appointmentId,
-          practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
-          patientName: this.patientName || this.patient?.fullName || this.patient?.FullName,
-          practitionerName: this.practitionerName || this.patient?.practitionerName || this.patient?.PractitionerName,
-          reasonForVisit: this.data.reasonForVisit,
-          medicalHistory: this.data.medicalHistory,
-          currentStatus: this.data.currentStatus,
-          plan: this.data.plan,
-          diagnosis: this.selectedICDCodesText, // Store as text
-          procedures: this.selectedProcedureCodesText, // Store as text
-          visitNoteType: this.selectedVisitNoteTypesText, // Store as text
-          visitNoteTypeIds: this.selectedVisitNoteTypes,
-          icdCodeIds: this.selectedICDCodes,
-          procedureCodeIds: this.selectedProcedureCodes
-        };
+    const visitNoteRequest: CreateVisitNoteRequest = {
+      patientId: this.patientGuid || this.patientId || this.patient?.id || this.patient?.patientId,
+      appointmentId: this.appointmentId || this.patient?.appointmentId,
+      practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
+      patientName: this.patientName || this.patient?.fullName || this.patient?.FullName,
+      practitionerName: this.practitionerName || this.patient?.practitionerName || this.patient?.PractitionerName,
+      reasonForVisit: this.data.reasonForVisit,
+      medicalHistory: this.data.medicalHistory,
+      currentStatus: this.data.currentStatus,
+      plan: this.data.plan,
+      diagnosis: this.selectedICDCodesText, // Store as text
+      procedures: this.selectedProcedureCodesText, // Store as text
+      visitNoteType: this.selectedVisitNoteTypesText, // Store as text
+      visitNoteTypeIds: this.selectedVisitNoteTypes,
+      icdCodeIds: this.selectedICDCodes,
+      procedureCodeIds: this.selectedProcedureCodes
+    };
 
-        // Validate required fields
-        if (!visitNoteRequest.patientId) {
-          this.toastr.error('Patient GUID is required. Please ensure patient data is loaded.');
-          this.saving = false;
-          return;
-        }
+    // Validate required fields
+    if (!visitNoteRequest.patientId) {
+      this.toastr.error('Patient GUID is required. Please ensure patient data is loaded.');
+      this.saving = false;
+      return;
+    }
 
-        if (!visitNoteRequest.practitionerId) {
-          this.toastr.error('Practitioner ID is required. Please ensure appointment data is loaded.');
-          this.saving = false;
-          return;
-        }
+    if (!visitNoteRequest.practitionerId) {
+      this.toastr.error('Practitioner ID is required. Please ensure appointment data is loaded.');
+      this.saving = false;
+      return;
+    }
 
-        if (!visitNoteRequest.patientName) {
-          this.toastr.error('Patient name is required. Please ensure patient data is loaded.');
-          this.saving = false;
-          return;
-        }
+    if (!visitNoteRequest.patientName) {
+      this.toastr.error('Patient name is required. Please ensure patient data is loaded.');
+      this.saving = false;
+      return;
+    }
 
     this.visitNoteService.createVisitNote(visitNoteRequest).subscribe({
       next: (response) => {
