@@ -65,15 +65,6 @@ export class ConfirmCloseEventModalComponent implements OnInit {
     this.showWarningMessage();
 
   }
-  
-  private showWarningMessage() {
-    this.toastr.warning('Close with unsaved data!', 'Error', {
-      timeOut: 5000,
-      positionClass: 'toast-top-right',
-      progressBar: true,
-      closeButton: true
-    });
-  }
 
   onServiceSelected(selectedValue: any) {
     const temp = [
@@ -97,6 +88,17 @@ export class ConfirmCloseEventModalComponent implements OnInit {
     const title = this.translationService['translate'].instant('ERROR');
     this.toastr.error(message, title, {
       timeOut: 5000,
+      positionClass: 'toast-top-right',
+      progressBar: true,
+      closeButton: true
+    });
+  }
+
+  private showWarningMessage() {
+    const message = this.translationService['translate'].instant('DATA_SAVED_AS_DRAFT!');
+    const title = this.translationService['translate'].instant('WARNING');
+    this.toastr.warning(message, title, {
+      timeOut: 3000,
       positionClass: 'toast-top-right',
       progressBar: true,
       closeButton: true
