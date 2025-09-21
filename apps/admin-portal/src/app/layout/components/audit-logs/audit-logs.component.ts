@@ -55,7 +55,6 @@ export class AuditLogsComponent implements OnInit {
     this.isLoading = true; // Show spinner
     this.logService.getLogs(pageNumber, pageSize).subscribe({
       next: (response: any) => {
-        debugger
         this.dataSource = response.data.items || [];
         this.totalLogs = response.data.totalCount || 0; // Assuming the API provides totalCount
         this.isLoading = false; // Hide spinner

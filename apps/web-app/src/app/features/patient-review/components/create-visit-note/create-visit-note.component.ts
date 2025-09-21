@@ -158,6 +158,7 @@ export class CreateVisitNoteComponent implements OnInit {
         console.log('Diagnosis text:', text, 'Found ICD:', found);
         return found ? found.icdCodeId : null;
       })
+      .filter(id => id !== null && id !== undefined); // Filter out null values
   }
 
   private convertProcedures(): void {
@@ -167,6 +168,7 @@ export class CreateVisitNoteComponent implements OnInit {
         const found = this.procedureCodes.find(proc => proc.description == text);
         return found ? found.procedureCodeId : null;
       })
+      .filter(id => id !== null && id !== undefined); // Filter out null values
   }
 
   private loadVisitNoteTypes(): void {
@@ -283,7 +285,6 @@ export class CreateVisitNoteComponent implements OnInit {
   }
 
   onSaveClick() {
-    
     this.reasonForVisitError = !this.data.reasonForVisit || this.data.reasonForVisit.trim() === '';
     this.medicalHistoryError = !this.data.medicalHistory || this.data.medicalHistory.trim() === '';
     this.currentStatusError = !this.data.currentStatus || this.data.currentStatus.trim() === '';
@@ -293,8 +294,9 @@ export class CreateVisitNoteComponent implements OnInit {
     this.diagnosisError = this.selectedICDCodes.length === 0;
     this.proceduresError = this.selectedProcedureCodes.length === 0;
     
-    // Optionally, prevent save if any error
+    // Prevent save if any error
     if (this.reasonForVisitError || this.medicalHistoryError || this.currentStatusError || this.planError || this.proceduresError || this.diagnosisError) {
+      console.log('Validation failed, preventing save');
       return;
     }
 
@@ -302,7 +304,6 @@ export class CreateVisitNoteComponent implements OnInit {
   }
 
   private saveVisitNote(): void {
-    debugger
     // Check if patient GUID is loaded
     if (!this.patientGuid && this.loadingPatient) {
       this.toastr.warning('Please wait while patient data is loading...');
@@ -316,7 +317,6 @@ export class CreateVisitNoteComponent implements OnInit {
       appointmentId: this.appointmentId || this.patient?.appointmentId,
       practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
       patientName: this.patientName || this.patient?.fullName || this.patient?.FullName,
-      practitionerName: this.practitionerName || this.patient?.practitionerName || this.patient?.PractitionerName,
       reasonForVisit: this.data.reasonForVisit,
       medicalHistory: this.data.medicalHistory,
       currentStatus: this.data.currentStatus,
@@ -328,6 +328,9 @@ export class CreateVisitNoteComponent implements OnInit {
       icdCodeIds: this.selectedICDCodes,
       procedureCodeIds: this.selectedProcedureCodes
     };
+
+    // Debug: Log the request being sent
+    console.log('Visit note request being sent:', visitNoteRequest);
 
     // Validate required fields
     if (!visitNoteRequest.patientId) {
@@ -344,6 +347,31 @@ export class CreateVisitNoteComponent implements OnInit {
 
     if (!visitNoteRequest.patientName) {
       this.toastr.error('Patient name is required. Please ensure patient data is loaded.');
+      this.saving = false;
+      return;
+    }
+
+    // Additional validation for required text fields
+    if (!visitNoteRequest.reasonForVisit || visitNoteRequest.reasonForVisit.trim() === '') {
+      this.toastr.error('Reason for visit is required.');
+      this.saving = false;
+      return;
+    }
+
+    if (!visitNoteRequest.medicalHistory || visitNoteRequest.medicalHistory.trim() === '') {
+      this.toastr.error('Medical history is required.');
+      this.saving = false;
+      return;
+    }
+
+    if (!visitNoteRequest.currentStatus || visitNoteRequest.currentStatus.trim() === '') {
+      this.toastr.error('Current status is required.');
+      this.saving = false;
+      return;
+    }
+
+    if (!visitNoteRequest.plan || visitNoteRequest.plan.trim() === '') {
+      this.toastr.error('Plan is required.');
       this.saving = false;
       return;
     }
