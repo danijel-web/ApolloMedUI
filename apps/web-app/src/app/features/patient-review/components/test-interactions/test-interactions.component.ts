@@ -107,7 +107,7 @@ export class TestInteractionsComponent {
   }
 
   private showWarningMessage() {
-    const message = this.translationService['translate'].instant('CLOSE_WITH_UNSAVED_DATA!');
+    const message = this.translationService['translate'].instant('DATA_SAVED_AS_DRAFT!');
     const title = this.translationService['translate'].instant('WARNING');
     this.toastr.warning(message, title, {
       timeOut: 5000,

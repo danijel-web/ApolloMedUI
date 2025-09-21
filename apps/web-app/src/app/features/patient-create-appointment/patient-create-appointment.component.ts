@@ -514,7 +514,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
                     }, 500);
                 },
                 error: (err) => {
-                    this.showWarningMessage(err);
+                    this.showErrorMessage(err);
                     this.loading = false;
                 },
                 complete: () => {
@@ -540,7 +540,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
 
 
     private showSuccessMessage() {
-        const message = this.translationService['translate'].instant('APPOINTMENT_CREATED_SUCCESSFULLY');
+        const message = this.translationService['translate'].instant('APPOINTMENT_CREATED_SUCCESSFULLY!');
         const title = this.translationService['translate'].instant('Success');
         this.toastr.success(message, title, {
             timeOut: 3000,
@@ -550,10 +550,10 @@ export class PatientCreateAppointmentComponent implements OnInit {
         });
     }
 
-    private showWarningMessage(error: any) {
+    private showErrorMessage(error: any) {
         let errorMessage = error?.error?.message;
         if (!errorMessage) {
-            errorMessage = this.translationService['translate'].instant('FAILED_TO_CREATE_APPOINTMENT');
+            errorMessage = this.translationService['translate'].instant('FAILED_TO_CREATE_APPOINTMENT!');
         }
         const title = this.translationService['translate'].instant('Error');
         this.toastr.error(errorMessage, title, {
