@@ -150,9 +150,9 @@ export class PatientReviewComponent implements OnInit {
       this.error = 'Patient ID is required';
     }
 
-    if (this.eventId) {
-      this.loadQuickActionsData();
-    }
+    // if (this.eventId) {
+    //   this.loadQuickActionsData();
+    // }
     
     // Check if there's a shortcut destination in localStorage
     const stDest = localStorage.getItem('shortcut_destination');
