@@ -100,7 +100,6 @@ export class UserListComponent {
   }
 
  changeRole(user:string,role: string, element:any) : void {
-    debugger
     this.roleAdminService.setSystemRoles(this.roles)
     this.roleAdminService.setUsername(element)
     this.roleAdminService.setUserRole(role)
@@ -109,7 +108,6 @@ export class UserListComponent {
   }
   editUserRole(user: any): void {
     console.log('Edit user role:', user);
-    debugger
     this.openCreateUserDialog()
     // Add logic to edit the user's role
   }

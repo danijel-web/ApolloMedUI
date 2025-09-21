@@ -62,7 +62,6 @@ export interface CreateVisitNoteRequest {
   appointmentId?: string;
   practitionerId: string;
   patientName: string;
-  practitionerName: string;
   reasonForVisit: string;
   medicalHistory: string;
   currentStatus: string;
