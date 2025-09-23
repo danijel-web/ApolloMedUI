@@ -9,7 +9,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslationService } from '@shared/services/translation.service';
 import { AppointmentService } from '../../../../services/appointment/appointment.service';
-
+import { PatientService as ApiPatientService } from '../../../../services/api/patient.service';
 @Component({
   selector: 'app-create-referral',
   standalone: true,
@@ -63,12 +63,18 @@ export class CreateReferralComponent {
 
   screenWidth: number;
 
+  patientGuid: string | null = null;
+  patientName: string | null = null;
+
+  loadingPatient = false;
+
   constructor(
     private route: ActivatedRoute,
     private patientService: PatientService,
     private toastr: ToastrService,
     private translationService: TranslationService,
-    private appointmentService: AppointmentService
+    private appointmentService: AppointmentService,
+    private apiPatientService: ApiPatientService
   ) { }
 
   @HostListener('window:resize', ['$event'])
@@ -80,7 +86,30 @@ export class CreateReferralComponent {
     this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
-  this.loadAppointmentDetails();
+    this.loadAppointmentDetails();
+    this.loadPatientGuid();
+  }
+
+  private loadPatientGuid(): void {
+    if (!this.patientId) {
+      console.warn('No patientId available to load patient GUID');
+      return;
+    }
+
+    this.loadingPatient = true;
+    this.apiPatientService.getPatientByPatientId(this.patientId).subscribe({
+      next: (response) => {
+        console.log('Patient data loaded:', response);
+        this.patientGuid = response.data?.id || response.data?.Id;
+        this.patientName = response.data?.fullName || response.data?.FullName;
+        this.loadingPatient = false;
+      },
+      error: (error) => {
+        console.error('Error loading patient data:', error);
+        this.loadingPatient = false;
+        this.toastr.error('Failed to load patient data');
+      }
+    });
   }
 
   private loadAppointmentDetails(): void {
@@ -271,7 +300,7 @@ export class CreateReferralComponent {
       return;
     }
     var tempData = {
-      patientId: this.data.patientId,
+      patientId: this.patientGuid || this.patientId || this.patient?.id || this.patient?.patientId,
       practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
       appointmentId: this.eventId,
       sendingUnitAndAddress: this.data.referingInstitution,
@@ -280,7 +309,7 @@ export class CreateReferralComponent {
       receivingHospitalAndClinic: this.data.nameAndAddressOfReceivingHospital,
       targetSpecialty: this.data.specialtyToWhichReferred,
       urgencyClass: this.data.urgencyClassification,
-      nationalId: this.data.personalId,
+      nationalId: this.patientGuid || this.patientId || this.patient?.id || this.patient?.patientId,
       patientFullName: this.data.patientLastAndFirstNames,
       profession: this.data.occupation,
       patientAddress: this.data.patientStreetAddress,

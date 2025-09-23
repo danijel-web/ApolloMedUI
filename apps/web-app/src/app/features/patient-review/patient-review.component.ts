@@ -230,6 +230,7 @@ export class PatientReviewComponent implements OnInit {
     this.patientService.getPatientBrief(this.patientId!).subscribe({
       next: (data) => {
         this.patient = data;
+        console.log('Patient data loaded:', data);
 
         this.loadAppointments();
         this.isLoading = false;

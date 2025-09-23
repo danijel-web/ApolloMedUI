@@ -5,6 +5,7 @@ import { AppSelectComponent } from '../app-select/app-select.component';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { PatientService } from '../../../../services/patient/patient.service';
+import { PatientService as ApiPatientService } from '../../../../services/api/patient.service';
 import { ToastrService } from 'ngx-toastr';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslationService } from '@shared/services/translation.service';
@@ -25,7 +26,10 @@ export class MedicalCertificateBComponent {
   @Input() data: any;
 
   practitionerName: string | null = null;
+  patientGuid: string | null = null;
   patientName: string | null = null;
+  age: string | null = null;
+  loadingPatient = false;
   patientId: string | null = null;
   eventId: string | null = null;
 
@@ -36,12 +40,14 @@ export class MedicalCertificateBComponent {
   placeError = false;
   screenWidth: number;
 
+
   constructor(
     private route: ActivatedRoute,
     private patientService: PatientService,
     private toastr: ToastrService,
     private translationService: TranslationService,
-    private appointmentService: AppointmentService
+    private appointmentService: AppointmentService,
+    private apiPatientService: ApiPatientService
   ) { }
 
   @HostListener('window:resize', ['$event'])
@@ -58,6 +64,29 @@ export class MedicalCertificateBComponent {
     this.updateMedicines();
     this.updateOtherPurpose();
     this.loadAppointmentDetails();
+    this.loadPatientGuid();
+  }
+
+  private loadPatientGuid(): void {
+    if (!this.patientId) {
+      console.warn('No patientId available to load patient GUID');
+      return;
+    }
+
+    this.loadingPatient = true;
+    this.apiPatientService.getPatientByPatientId(this.patientId).subscribe({
+      next: (response) => {
+        console.log('Patient data loaded:', response);
+        this.patientGuid = response.data?.id || response.data?.Id;
+        this.patientName = response.data?.fullName || response.data?.FullName;
+        this.loadingPatient = false;
+      },
+      error: (error) => {
+        console.error('Error loading patient data:', error);
+        this.loadingPatient = false;
+        this.toastr.error('Failed to load patient data');
+      }
+    });
   }
 
   private loadAppointmentDetails(): void {
@@ -193,6 +222,35 @@ export class MedicalCertificateBComponent {
     });
   }
 
+  calculateAge(birthday: string): number {
+    const birthDate = new Date(birthday);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+
+    return age;
+  }
+
+  // Add a getter to calculate age from birthday
+  get patientAge(): string | null {
+    const birthday = this.patient?.birthday;
+    if (!birthday) return null;
+    const birthDate = new Date(birthday);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const m = today.getMonth() - birthDate.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+
+    this.age = age + '';
+    return age + '';
+  }
+
   onSaveClick() {
     this.delayedDisplayError = !this.data.delayedDisplay;
     this.patientNativeLanguageError = !this.data.patientNativeLanguage;
@@ -210,11 +268,11 @@ export class MedicalCertificateBComponent {
     var tempData = {
       certificateNumber: "string",
       certificateType: "Medical Certificate B",
-      patientId: this.data.patientId,
+      patientId: this.patientGuid || this.patientId || this.patient?.id || this.patient?.patientId,
       practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
       appointmentId: this.eventId || this.data.appointmentId,
       patientName: this.data.name,
-      patientAge: this.data.age,
+      patientAge: this.age,
       patientPersonalIdentificationCode: this.data.personalId,
       patientNativeLanguage: this.data.patientNativeLanguage,
       patientServiceLanguage: this.data.patientServiceLanguage,

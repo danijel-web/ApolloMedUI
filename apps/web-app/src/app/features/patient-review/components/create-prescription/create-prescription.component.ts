@@ -246,7 +246,7 @@ export class CreatePrescriptionComponent implements OnInit {
       practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
       appointmentId: this.eventId || this.patient?.appointmentId,
       patientName: this.patientName || this.patient?.fullName || this.patient?.FullName,
-      patientPersonalId: this.data.personalId,
+      patientPersonalId: this.patientId,
       identificationMethod: this.data.identificationMethod,
       additionalExplanation: this.data.additionalExplanation,
       reasonForTreatment: this.data.reasonForTreatment,

@@ -10,6 +10,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslationService } from '@shared/services/translation.service';
 import { AppointmentService } from '../../../../services/appointment/appointment.service';
+import { PatientService as ApiPatientService } from '../../../../services/api/patient.service';
 @Component({
   selector: 'app-medical-certificate-d',
   standalone: true,
@@ -58,12 +59,20 @@ export class MedicalCertificateDComponent {
 
   screenWidth: number;
 
+  patientGuid: string | null = null;
+  patientName: string | null = null;
+
+  loadingPatient = false;
+
+  childAge: string | null = null;
+
   constructor(
     private route: ActivatedRoute,
     private patientService: PatientService,
     private toastr: ToastrService,
     private translationService: TranslationService,
-    private appointmentService: AppointmentService
+    private appointmentService: AppointmentService,
+    private apiPatientService: ApiPatientService
   ) { }
 
   @HostListener('window:resize', ['$event'])
@@ -76,6 +85,63 @@ export class MedicalCertificateDComponent {
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     this.loadAppointmentDetails();
+    this.loadPatientGuid();
+    // Set default name and age from patient if not already set
+    if (this.patient) {
+      if (!this.data.name && (this.patient.fullName || this.patient.name)) {
+        this.data.name = this.patient.fullName || this.patient.name;
+      }
+      if (!this.data.age && this.patient.birthday) {
+        this.data.age = this.calculateAge(this.patient.birthday).toString();
+      }
+    }
+  }
+
+  calculateAge(birthday: string): number {
+    const birthDate = new Date(birthday);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    return age;
+  }
+
+  get childAgeValue(): string | null {
+    const birthday = this.patient?.birthday;
+    if (!birthday) return null;
+    const birthDate = new Date(birthday);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const m = today.getMonth() - birthDate.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    this.childAge = age + '';
+    return age + '';
+  }
+
+  private loadPatientGuid(): void {
+    if (!this.patientId) {
+      console.warn('No patientId available to load patient GUID');
+      return;
+    }
+
+    this.loadingPatient = true;
+    this.apiPatientService.getPatientByPatientId(this.patientId).subscribe({
+      next: (response) => {
+        console.log('Patient data loaded:', response);
+        this.patientGuid = response.data?.id || response.data?.Id;
+        this.patientName = response.data?.fullName || response.data?.FullName;
+        this.loadingPatient = false;
+      },
+      error: (error) => {
+        console.error('Error loading patient data:', error);
+        this.loadingPatient = false;
+        this.toastr.error('Failed to load patient data');
+      }
+    });
   }
 
   private loadAppointmentDetails(): void {
@@ -252,7 +318,7 @@ export class MedicalCertificateDComponent {
     var tempData ={
       certificateNumber: "string",
       certificateType: "Medical Certificate D",
-      patientId: this.data.patientId,
+      patientId: this.patientGuid || this.patientId || this.patient?.id || this.patient?.patientId,
       practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
       appointmentId: this.eventId,
       childName: this.data.name,

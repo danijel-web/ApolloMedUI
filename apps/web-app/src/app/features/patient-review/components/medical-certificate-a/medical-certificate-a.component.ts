@@ -6,6 +6,7 @@ import { AppDatePickerComponent } from '../../../../shared/components/app-date-p
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { PatientService } from '../../../../services/patient/patient.service';
+import { PatientService as ApiPatientService } from '../../../../services/api/patient.service';
 import { ToastrService } from 'ngx-toastr';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslationService } from '@shared/services/translation.service';
@@ -68,6 +69,10 @@ export class MedicalCertificateAComponent {
   dateWhenTheDoctorDiagnosedErrorMessage = '';
   telephoneNumberErrorMessage = '';
 
+  patientGuid: string | null = null;
+  patientName: string | null = null;
+  loadingPatient = false;
+
   screenWidth: number;
 
   constructor(
@@ -75,7 +80,8 @@ export class MedicalCertificateAComponent {
     private patientService: PatientService,
     private toastr: ToastrService,
     private translationService: TranslationService,
-    private appointmentService: AppointmentService
+    private appointmentService: AppointmentService,
+    private apiPatientService: ApiPatientService
   ) { }
 
   onFieldChange() {
@@ -97,6 +103,29 @@ export class MedicalCertificateAComponent {
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     this.loadAppointmentDetails();
+    this.loadPatientGuid();
+  }
+
+  private loadPatientGuid(): void {
+    if (!this.patientId) {
+      console.warn('No patientId available to load patient GUID');
+      return;
+    }
+
+    this.loadingPatient = true;
+    this.apiPatientService.getPatientByPatientId(this.patientId).subscribe({
+      next: (response) => {
+        console.log('Patient data loaded:', response);
+        this.patientGuid = response.data?.id || response.data?.Id;
+        this.patientName = response.data?.fullName || response.data?.FullName;
+        this.loadingPatient = false;
+      },
+      error: (error) => {
+        console.error('Error loading patient data:', error);
+        this.loadingPatient = false;
+        this.toastr.error('Failed to load patient data');
+      }
+    });
   }
 
   private loadAppointmentDetails(): void {
@@ -298,7 +327,7 @@ export class MedicalCertificateAComponent {
     var tempData = {
       certificateNumber: "string",
       certificateType: "Medical Certificate A",
-      patientId: this.data.patientId,
+      patientId: this.patientGuid || this.patientId || this.patient?.id || this.patient?.patientId,
       practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
       appointmentId: this.eventId || this.patient?.appointmentId,
       workplaceId: "ece8f454-689a-05b7-8879-a05f2fff0f92",
