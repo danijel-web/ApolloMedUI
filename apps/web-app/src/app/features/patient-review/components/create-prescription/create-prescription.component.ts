@@ -9,7 +9,7 @@ import { AppAutocompleteSelectComponent } from '../../../../shared/components/ap
 import { TranslateModule } from '@ngx-translate/core';
 import { PatientService } from '../../../../services/patient/patient.service';
 import { PatientService as ApiPatientService } from '../../../../services/api/patient.service';
-
+import { AppointmentService } from '../../../../services/appointment/appointment.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslationService } from '@shared/services/translation.service';
 @Component({
@@ -30,6 +30,7 @@ export class CreatePrescriptionComponent implements OnInit {
 
   patientGuid: string | null = null;
   patientName: string | null = null;
+  practitionerName: string | null = null;
 
   patientId: string | null = null;
   eventId: string | null = null;
@@ -67,7 +68,8 @@ export class CreatePrescriptionComponent implements OnInit {
     private patientService: PatientService,
     private apiPatientService: ApiPatientService,
     private toastr: ToastrService,
-    private translationService: TranslationService
+    private translationService: TranslationService,
+    private appointmentService: AppointmentService
   ) { }
 
   ngOnInit(): void {
@@ -75,7 +77,27 @@ export class CreatePrescriptionComponent implements OnInit {
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     this.loadPatientGuid();
+    this.loadAppointmentDetails();
     
+  }
+
+  private loadAppointmentDetails(): void {
+    if (!this.eventId) {
+      console.warn('No appointmentId available to load appointment details');
+      return;
+    }
+
+    this.appointmentService.getAppointmentById(this.eventId).subscribe({
+      next: (response) => {
+        console.log('Appointment data loaded:', response);
+        this.practitionerId = response.data?.practitionerId || response.data?.PractitionerId;
+        this.practitionerName = response.data?.practitionerName || response.data?.PractitionerName;
+      },
+      error: (error) => {
+        console.error('Error loading appointment data:', error);
+        this.toastr.error('Failed to load appointment data');
+      }
+    });
   }
 
   private loadPatientGuid(): void {

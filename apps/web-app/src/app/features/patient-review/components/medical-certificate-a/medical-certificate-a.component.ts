@@ -9,6 +9,7 @@ import { PatientService } from '../../../../services/patient/patient.service';
 import { ToastrService } from 'ngx-toastr';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslationService } from '@shared/services/translation.service';
+import { AppointmentService } from '../../../../services/appointment/appointment.service';
 @Component({
   selector: 'app-medical-certificate-a',
   standalone: true,
@@ -25,8 +26,10 @@ export class MedicalCertificateAComponent {
 
   patientId: string | null = null;
   eventId: string | null = null;
+  practitionerName: string | null = null;
 
   @HostListener('window:resize', ['$event'])
+
   onResize(event: any) {
     this.screenWidth = event.target.innerWidth;
   }
@@ -71,7 +74,8 @@ export class MedicalCertificateAComponent {
     private route: ActivatedRoute,
     private patientService: PatientService,
     private toastr: ToastrService,
-    private translationService: TranslationService
+    private translationService: TranslationService,
+    private appointmentService: AppointmentService
   ) { }
 
   onFieldChange() {
@@ -92,6 +96,26 @@ export class MedicalCertificateAComponent {
     this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
+    this.loadAppointmentDetails();
+  }
+
+  private loadAppointmentDetails(): void {
+    if (!this.eventId) {
+      console.warn('No appointmentId available to load appointment details');
+      return;
+    }
+
+    this.appointmentService.getAppointmentById(this.eventId).subscribe({
+      next: (response) => {
+        console.log('Appointment data loaded:', response);
+        this.practitionerId = response.data?.practitionerId || response.data?.PractitionerId;
+        this.practitionerName = response.data?.practitionerName || response.data?.PractitionerName;
+      },
+      error: (error) => {
+        console.error('Error loading appointment data:', error);
+        this.toastr.error('Failed to load appointment data');
+      }
+    });
   }
 
   private showSuccessMessage() {

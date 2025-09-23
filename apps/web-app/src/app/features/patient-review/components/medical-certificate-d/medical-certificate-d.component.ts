@@ -9,6 +9,7 @@ import { PatientService } from '../../../../services/patient/patient.service';
 import { ToastrService } from 'ngx-toastr';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslationService } from '@shared/services/translation.service';
+import { AppointmentService } from '../../../../services/appointment/appointment.service';
 @Component({
   selector: 'app-medical-certificate-d',
   standalone: true,
@@ -21,9 +22,12 @@ export class MedicalCertificateDComponent {
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
   @Input() dontShowMedicationListWidth: string;
+  @Input() practitionerId: string | null = null;
+  @Input() patient: any; 
 
   patientId: string | null = null;
   eventId: string | null = null;
+  practitionerName: string | null = null;
 
   showAddDiagnosisModal = false;
 
@@ -58,7 +62,8 @@ export class MedicalCertificateDComponent {
     private route: ActivatedRoute,
     private patientService: PatientService,
     private toastr: ToastrService,
-    private translationService: TranslationService
+    private translationService: TranslationService,
+    private appointmentService: AppointmentService
   ) { }
 
   @HostListener('window:resize', ['$event'])
@@ -70,6 +75,26 @@ export class MedicalCertificateDComponent {
     this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
+    this.loadAppointmentDetails();
+  }
+
+  private loadAppointmentDetails(): void {
+    if (!this.eventId) {
+      console.warn('No appointmentId available to load appointment details');
+      return;
+    }
+
+    this.appointmentService.getAppointmentById(this.eventId).subscribe({
+      next: (response) => {
+        console.log('Appointment data loaded:', response);
+        this.practitionerId = response.data?.practitionerId || response.data?.PractitionerId;
+        this.practitionerName = response.data?.practitionerName || response.data?.PractitionerName;
+      },
+      error: (error) => {
+        console.error('Error loading appointment data:', error);
+        this.toastr.error('Failed to load appointment data');
+      }
+    });
   }
 
  
@@ -227,8 +252,8 @@ export class MedicalCertificateDComponent {
     var tempData ={
       certificateNumber: "string",
       certificateType: "Medical Certificate D",
-      patientId: "69d6bf03-30b1-4029-af8c-472ea7b0ddb1",
-      practitionerId: "ed09aecd-d1e1-49c3-9f6e-ec56b5c798af",
+      patientId: this.data.patientId,
+      practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
       appointmentId: this.eventId,
       childName: this.data.name,
       childPersonalIdentificationCode: "s",
