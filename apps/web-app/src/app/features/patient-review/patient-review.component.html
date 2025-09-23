@@ -491,6 +491,8 @@
           </div>
           <div *ngSwitchCase="'create_prescription'">
             <app-create-prescription 
+              [patient]="patient"
+              [practitionerId]="'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595'"
               (closeSidebar)="closeRightSidebar()"
               [data]="createPrescriptionData"
               (dataChange)="onCreatePrescriptionDataChange($event)"
