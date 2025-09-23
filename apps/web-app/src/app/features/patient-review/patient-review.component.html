@@ -525,6 +525,8 @@
           </div>
           <div *ngSwitchCase="'medical_certificate_a'">
             <app-medical-certificate-a 
+              [patient]="patient"
+              [practitionerId]="'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595'"
               (closeSidebar)="closeRightSidebar()" 
               [data]="medicalAData"
               (dataChange)="onMedicalADataChange($event)"

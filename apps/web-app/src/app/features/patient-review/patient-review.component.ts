@@ -247,34 +247,34 @@ export class PatientReviewComponent implements OnInit {
     this.error = null;
 
     const observables = [
-      this.patientService.getPatientPrescription("950DC5FE-F2FF-44EC-2100-08DDF4D2FC07").pipe(
+      this.patientService.getPatientPrescription(this.eventId!).pipe(
         catchError(error => { console.error('Error loading patient prescription data:', error); return of(null); })
       ),
-      this.patientService.getMedicalCertificateA("6B4A9513-57B9-4C30-A2B5-9972061A901F").pipe(
+      this.patientService.getMedicalCertificateA(this.eventId!).pipe(
         catchError(error => { console.error('Error loading medical certificate a data:', error); return of(null); })
       ),
-      this.patientService.getMedicalCertificateB("784E939D-8BCC-4812-CB0C-08DDF4FEDCA0").pipe(
+      this.patientService.getMedicalCertificateB(this.eventId!).pipe(
         catchError(error => { console.error('Error loading medical certificate b data:', error); return of(null); })
       ),
-      this.patientService.getMedicalCertificateC("FB21B327-DE6F-43B7-D6D0-08DDF52418B1").pipe(
+      this.patientService.getMedicalCertificateC(this.eventId!).pipe(
         catchError(error => { console.error('Error loading medical certificate c data:', error); return of(null); })
       ),
-      this.patientService.getMedicalCertificateD("264EF13B-1955-4F27-A38A-D802A52E0DB8").pipe(
+      this.patientService.getMedicalCertificateD(this.eventId!).pipe(
         catchError(error => { console.error('Error loading medical certificate d data:', error); return of(null); })
       ),
-      this.patientService.getPatientMedication("ed09aecd-d1e1-49c3-9f6e-ec56b5c798af").pipe(
+      this.patientService.getPatientMedication(this.eventId!).pipe(
         catchError(error => { console.error('Error loading patient medication:', error); return of(null); })
       ),
-      this.patientService.getPatientExaminationTreatmentKela("72425bac-5a1d-4ded-93be-c31ebe62f639").pipe(
+      this.patientService.getPatientExaminationTreatmentKela(this.eventId!).pipe(
         catchError(error => { console.error('Error loading patient examination treatment kela:', error); return of(null); })
       ),
-      this.patientService.getPatientExaminationTreatmentKela("72425bac-5a1d-4ded-93be-c31ebe62f639").pipe(
+      this.patientService.getPatientExaminationTreatmentKela(this.eventId!).pipe(
         catchError(error => { console.error('Error loading patient examination treatment kela:', error); return of(null); })
       ),
-      this.patientService.getPatientReferral("6c387123-0612-4413-8efc-0e6f9f39b77d").pipe(
+      this.patientService.getPatientReferral(this.eventId!).pipe(
         catchError(error => { console.error('Error loading patient referral:', error); return of(null); })
       ),
-      this.visitNoteService.getVisitNotesByAppointment("c5abd71b-4d4e-4b4e-82f0-edc401f0ebdc").pipe(
+      this.visitNoteService.getVisitNotesByAppointment(this.eventId!).pipe(
         catchError(error => { console.error('Error loading visit notes:', error); return of(null); })
       ),
       this.imagingService.getImagingByAppointment(this.eventId!).pipe(

@@ -18,6 +18,8 @@ import { TranslationService } from '@shared/services/translation.service';
 })
 export class MedicalCertificateAComponent {
   @Input() data: any;
+  @Input() patient: any;
+  @Input() practitionerId: string | null = null;
   @Output() dataChange = new EventEmitter<any>();
   @Output() closeSidebar = new EventEmitter<void>();
 
@@ -272,9 +274,9 @@ export class MedicalCertificateAComponent {
     var tempData = {
       certificateNumber: "string",
       certificateType: "Medical Certificate A",
-      patientId: "69d6bf03-30b1-4029-af8c-472ea7b0ddb1",
-      practitionerId: "ed09aecd-d1e1-49c3-9f6e-ec56b5c798af",
-      appointmentId: this.eventId,
+      patientId: this.data.patientId,
+      practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
+      appointmentId: this.eventId || this.patient?.appointmentId,
       workplaceId: "ece8f454-689a-05b7-8879-a05f2fff0f92",
       workplaceName: this.data.placeOfBusiness,
       patientPersonalIdentificationCode: this.data.personalId,
