@@ -293,7 +293,7 @@ export class PatientReviewComponent implements OnInit {
 
         // Prescription
         if (hasData(prescription)) {
-          this.createPrescriptionData.name = prescription.data[0].patientName;
+          this.createPrescriptionData.name = prescription.data[0]?.patientName || "";
           this.createPrescriptionData.personalId = prescription.data[0].patientPersonalId;
           this.createPrescriptionData.identificationMethod = prescription.data[0].identificationMethod;
           this.createPrescriptionData.additionalExplanation = prescription.data[0].additionalExplanation;
@@ -363,7 +363,7 @@ export class PatientReviewComponent implements OnInit {
         }
         // Medical Certificate B
         if (hasData(certB)) {
-          this.medicalBData.name = certB.data[0].patientName;
+          this.medicalBData.name = certB.data[0]?.patientName || "";
           this.medicalBData.age = certB.data[0].patientAge;
           this.medicalBData.personalId = certB.data[0].patientPersonalIdentificationCode;
           this.medicalBData.patientNativeLanguage = certB.data[0].patientNativeLanguage;
@@ -402,7 +402,7 @@ export class PatientReviewComponent implements OnInit {
         // Medical Certificate C
         if (hasData(certC)) {
           this.medicalCData.personalId = certC.data.patientPersonalIdentificationCode;
-          this.medicalCData.lastAndFirstName = certC.data[0].patientLastAndFirstName;
+          this.medicalCData.lastAndFirstName = certC.data[0].patientLastAndFirstName || "";
           this.medicalCData.streetAddress = certC.data[0].patientStreetAddress;
           this.medicalCData.postalCode = certC.data[0].patientPostalCode;
           this.medicalCData.postalCity = certC.data[0].patientPostalCity;
@@ -520,7 +520,7 @@ export class PatientReviewComponent implements OnInit {
         const examKelaData = this.extractApiData(examKela);
         if (examKelaData) {
           console.log("examKelaData", examKelaData)
-          this.examinationTreatmentKelaData.patientName = examKelaData[0].patientName;
+          this.examinationTreatmentKelaData.patientName = examKelaData[0]?.patientName || "";
           this.examinationTreatmentKelaData.personalId = examKelaData[0].patientPersonalIdentificationCode;
           this.examinationTreatmentKelaData.theMatterConcerns = examKelaData[0].matterConcerns;
           this.examinationTreatmentKelaData.fiveData = examKelaData[0].examinationsProceduresJson ? JSON.parse(examKelaData[0].examinationsProceduresJson) : [];
@@ -538,7 +538,7 @@ export class PatientReviewComponent implements OnInit {
         // Statement Treatment Kela
         const stmtKelaData = this.extractApiData(stmtKela);
         if (stmtKelaData) {
-          this.statementTreatmentKelaData.patientName = stmtKelaData[0].patientName;
+          this.statementTreatmentKelaData.patientName = stmtKelaData[0]?.patientName || "";
           this.statementTreatmentKelaData.personalId = stmtKelaData[0].patientPersonalIdentificationCode;
           this.statementTreatmentKelaData.theMatterConcerns = stmtKelaData[0].matterConcerns;
           this.statementTreatmentKelaData.fiveData = stmtKelaData[0].examinationsProceduresJson ? JSON.parse(stmtKelaData[0].examinationsProceduresJson) : [];
