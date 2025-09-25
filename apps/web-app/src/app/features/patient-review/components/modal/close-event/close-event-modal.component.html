@@ -27,19 +27,25 @@
                            text-[var(--color-content_76)] pt-[var(--pt_11)] pb-[var(--pb_10)] pl-[var(--pl_24)] rounded-t-[var(--rounded_12)] bg-[var(--color-content_35)]">
                             {{ 'VISIT_SUMMARY' | translate }}</div>
                         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                             text-[var(--color-content_5)] px-[var(--px_24)] pt-[var(--pt_12)] pb-16">{{ createVisitNoteData?.reasonForVisit }}
+                             text-[var(--color-content_5)] px-[var(--px_24)] pt-[var(--pt_12)] pb-16">{{ createVisitNoteData?.reasonForVisit || '-' }}
                         </div>
                     </div>
                     <div class="flex flex-col">
                         <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
                       text-[var(--color-content_76)] pt-[var(--pt_11)] pb-[var(--pb_10)] pl-[var(--pl_24)] bg-[var(--color-content_35)]">{{ 'DIAGNOSIS_1' | translate }}:</div>
-                        <div  *ngIf="createVisitNoteData?.selectedICDCodesText" class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                        <div  *ngIf="createVisitNoteData?.selectedICDCodesText else noDiagnosis" class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
                             text-[var(--color-content_5)] px-[var(--px_24)] pt-[var(--pt_12)] pb-[var(--pb_32)]">
                             <p *ngFor="let item of createVisitNoteData?.selectedICDCodesText.split(', ')" class="flex items-center p-[var(--p_4)]">
                                 <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
                                 {{ getICDCodesDescription(item) }}
                             </p>
                         </div>
+                        <ng-template #noDiagnosis>
+                            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+                                text-[var(--color-content_5)] px-[var(--px_24)] pt-[var(--pt_12)] pb-[var(--pb_32)]">
+                                {{ '-' }}
+                            </div>
+                        </ng-template>
                     </div>
                     <div class="flex flex-col">
                         <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
@@ -234,7 +240,7 @@
                                         <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] font-[var(--font_semi)]">
                                             {{ 'EXPIRATION_DATE' | translate }}:</div>
                                         <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                            mt-[var(--mt_6)]">{{ createPrescriptionData?.expirationDate.split('T')[0] }}</div>
+                                            mt-[var(--mt_6)]">{{ createPrescriptionData?.expirationDate?.split('T')[0] }}</div>
                                     </td>
                                 </tr>
                             </tbody>
@@ -249,7 +255,7 @@
                                     <span><b>{{ 'MEDICATION_START_DATE' | translate }}:</b> {{ createPrescriptionData?.medicationStartDate }}</span>
                                     <span><b>{{ 'PERMANENT_MEDICATION' | translate }}:</b> {{ createPrescriptionData?.permanentMedication }}</span>
                                     <span><b>{{ 'ITERATION' | translate }}:</b> {{ createPrescriptionData?.iteration }}</span>
-                                    <span><b>{{ 'EXPIRATION_DATE' | translate }}:</b> {{ createPrescriptionData?.expirationDate.split('T')[0] }}</span>
+                                    <span><b>{{ 'EXPIRATION_DATE' | translate }}:</b> {{ createPrescriptionData?.expirationDate?.split('T')[0] }}</span>
                                 </div>
                             </div>
                         </div>

@@ -379,7 +379,7 @@ export class MedicalCertificateCComponent {
       burdenForMinorPermanently: this.data.greaterStrainAndDependencyFor16 == 'permanently' ? true : false,
       burdenForMinorTemporaryStartDate: this.data.greaterStrainAndDependencyFor16Desc1 ? new Date(this.data.greaterStrainAndDependencyFor16Desc1).toISOString() : null,
       burdenForMinorTemporaryEndDate: this.data.greaterStrainAndDependencyFor16Desc2 ? new Date(this.data.greaterStrainAndDependencyFor16Desc2).toISOString() : null,
-      burdenForMinorTemporaryReason: this.data.greaterStrainAndDependencyFor16Desc3,
+      burdenForMinorTemporaryReason: this.data.greaterStrainAndDependencyFor16Desc3 ||"string",
       careRehabilitationUnder16CausesAboveAverageStrain: this.data.doesTheCareAndRehabilitation == 'yes' ? true : false,
       careRehabilitationUnder16Details: this.data.doesTheCareAndRehabilitationDesc,
       strainFrequency: this.data.howOften,

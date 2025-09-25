@@ -259,7 +259,7 @@ export class CreatePrescriptionComponent implements OnInit {
       numberOfPackages: this.data.numberOfPackages,
       isPermanentMedication: this.data.permanentMedication,
       iteration: this.data.iteration,
-      expirationDate: this.data.expirationDate,
+      expirationDate: new Date(this.data.expirationDate).toISOString(),
       medicationSubstitutionProhibition: this.data.medicationSubstitutionProhibition,
       renewalProhibited: this.data.renewProhibited,
       doseDispensing: this.data.doseDispending,
