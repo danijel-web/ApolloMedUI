@@ -434,12 +434,12 @@ export class PatientCreateAppointmentComponent implements OnInit {
         if (!dateTime) return;
         const dateObj = new Date(dateTime);
         if (!isNaN(dateObj.getTime())) {
-            const yyyy = dateObj.getFullYear();
-            const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const dd = String(dateObj.getDate()).padStart(2, '0');
+            const yyyy = dateObj.getUTCFullYear();
+            const mm = String(dateObj.getUTCMonth() + 1).padStart(2, '0');
+            const dd = String(dateObj.getUTCDate()).padStart(2, '0');
             this.visitDate = `${mm}/${dd}/${yyyy}`;
-            const hh = String(dateObj.getHours()).padStart(2, '0');
-            const min = String(dateObj.getMinutes()).padStart(2, '0');
+            const hh = String(dateObj.getUTCHours()).padStart(2, '0');
+            const min = String(dateObj.getUTCMinutes()).padStart(2, '0');
             this.visitTime = `${hh}:${min}:00`;
         }
     }
@@ -450,7 +450,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
             // visitDate is MM/DD/YYYY, visitTime is HH:mm:ss
             const [mm, dd, yyyy] = this.visitDate.split('/');
             const [hh, min, ss] = this.visitTime.split(':');
-            const dateObj = new Date(`${yyyy}-${mm}-${dd}T${hh}:${min}:${ss}`);
+            const dateObj = new Date(`${yyyy}-${mm}-${dd}T${hh}:${min}:${ss}Z`);
             this.visitDateValue = dateObj.toISOString();
         }
     }

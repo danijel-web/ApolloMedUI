@@ -104,7 +104,7 @@
         </app-date-picker>
         <app-time-picker
           class="w-full"
-          [value]="visitDateValue"
+          [value]="visitTime"
           (valueChange)="onVisitDateChange($event, 'time')"
           [disabled]="isVisitDateDisabled"
           placeholder="{{ 'SELECT_TIME' | translate }}">
