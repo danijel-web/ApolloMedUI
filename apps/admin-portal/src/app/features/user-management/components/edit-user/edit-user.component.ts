@@ -46,12 +46,10 @@ export class EditUserComponent  {
     
     this.user.role=this.roleManagement.getUserRole();
     this.roles=this.roleManagement.getSystemRoles();
-   debugger
   }
 
 
   saveChanges(role: any): void {
-    debugger
     this.roleManagement.changeUserRole(this.user.id,this.user.role.id).subscribe(
       {
         next: (response) => {

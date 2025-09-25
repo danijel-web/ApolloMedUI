@@ -5,7 +5,8 @@
     <div *ngFor="let visitNoteType of visitNoteTypes" 
          class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
                 flex items-center cursor-pointer text-[var(--color-content_5)]">
-      <input type="checkbox" 
+      <input type="radio" 
+             name="visitNoteType"
              [checked]="isVisitNoteTypeSelected(visitNoteType.visitNoteTypeId)"
              (change)="onVisitNoteTypeChangeEvent($event, visitNoteType.visitNoteTypeId)"
              class="mr-[var(--mr_8)]">

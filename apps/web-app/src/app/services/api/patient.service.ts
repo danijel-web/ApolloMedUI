@@ -31,7 +31,6 @@ export class PatientService {
   }
 
    closeVisitByAppointmentId(appointmentId: string) {
-    debugger
     return this.http.post<void>(`${this.apiUrl}/Patient/close-event/${appointmentId}`, {});
   }
 

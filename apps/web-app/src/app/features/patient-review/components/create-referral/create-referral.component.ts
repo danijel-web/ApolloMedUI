@@ -183,6 +183,7 @@ export class CreateReferralComponent {
   }
 
   onSaveClick() {
+    debugger;
     this.referingInstitutionError = !this.data.referingInstitution;
 
     if (!this.data.date) {

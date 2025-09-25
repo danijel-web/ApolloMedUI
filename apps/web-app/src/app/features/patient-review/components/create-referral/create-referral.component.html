@@ -14,13 +14,13 @@
       <div class="flex flex-col gap-[var(--gap_10)] w-full">
         <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
            block text-[var(--color-content_5)]">{{ 'DATE' | translate }}</label>
-        <app-input [(value)]="data.date" (valueChange)="onFieldChange()"></app-input>
+        <app-input type="date" [(value)]="data.date" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="dateError" class="text-red-500 text-sm">{{ dateErrorMessage | translate }}</div>
       </div>
       <div class="flex flex-col gap-[var(--gap_10)] w-full">
         <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
            block text-[var(--color-content_5)]">{{ 'DATE_OF_REFERRAL_RECEIPT' | translate }}</label>
-        <app-input [(value)]="data.dateOfReferralReceipt" (valueChange)="onFieldChange()"></app-input>
+        <app-input type="date" [(value)]="data.dateOfReferralReceipt" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="dateOfReferralReceiptError" class="text-red-500 text-sm">{{ dateOfReferralReceiptErrorMessage | translate }}</div>
       </div>
     </div>
@@ -123,13 +123,13 @@
       <div class="flex flex-col gap-[var(--gap_10)] w-full">
         <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
            block text-[var(--color-content_5)]">{{ 'PHONE_NUMBER_HOME' | translate }}</label>
-        <app-input [(value)]="data.phoneNumberHome" (valueChange)="onFieldChange()"></app-input>
+        <app-input type="tel" [(value)]="data.phoneNumberHome" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="phoneNumberHomeError" class="text-red-500 text-sm">{{ phoneNumberHomeErrorMessage | translate }}</div>
       </div>
       <div class="flex flex-col gap-[var(--gap_10)] w-full">
         <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
            block text-[var(--color-content_5)]">{{ 'PHONE_NUMBER_WORK' | translate }}</label>
-        <app-input [(value)]="data.phoneNumberWork" (valueChange)="onFieldChange()"></app-input>
+        <app-input type="tel" [(value)]="data.phoneNumberWork" (valueChange)="onFieldChange()"></app-input>
         <div *ngIf="phoneNumberWorkError" class="text-red-500 text-sm">{{ phoneNumberWorkErrorMessage | translate }}</div>
       </div>
     </div>
@@ -300,7 +300,7 @@ block text-[var(--color-content_5)]">{{ 'CARE_LEVEL_GROUP' | translate }}</label
     <div class="flex flex-col border-[1px] border-[var(--color-content_72)]  gap-[var(--gap_10)] p-[var(--p_16)]">
       <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
       block text-[var(--color-content_5)]">{{ 'PHONE_NUMBER' | translate }}</label>
-      <app-input [(value)]="data.phoneNumber" (valueChange)="onFieldChange()"></app-input>
+      <app-input type="tel" [(value)]="data.phoneNumber" (valueChange)="onFieldChange()"></app-input>
       <div *ngIf="phoneNumberError" class="text-red-500 text-sm">{{ phoneNumberErrorMessage | translate }}</div>
     </div>
   </div>
