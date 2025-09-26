@@ -117,7 +117,7 @@
           <p class="3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px] text-[var(--color-content_5)]">
             {{ 'PATIENT_DISPLAY' | translate }} &gt;
             <a class="cursor-pointer hover:text-[var(--color-content_74)] hover:underline" (click)="navigateToPatient()">{{ patient.fullName }}</a>
-            <span *ngIf="eventId" class="text-[var(--color-content_5)]">&gt; {{ 'EVENT_ID' | translate }}: {{ eventId }}</span>
+            <span *ngIf="eventId" class="text-[var(--color-content_5)]">&gt; {{ 'EVENT_ID' | translate }}: {{ appointmentEventId || eventId }}</span>
           </p>
           <!-- Two-panel layout: Previous Events (left) and Department Events (right) -->
           <div [ngClass]="selectedDepartmentCode ? 'grid grid-cols-2 gap-[var(--gap_24)] mt-[var(--mt_24)]' : 'mt-[var(--mt_24)]'">

@@ -117,6 +117,7 @@ export class PatientReviewComponent implements OnInit {
   patientId: string | null = null;
   eventId: string | null = null;
   patient: PatientDto | null = null;
+  appointmentEventId: string | null = null;
   
   appointments: PatientAppointment[] = [];
   patientEvents: PatientEventViewModel[] = [];
@@ -148,6 +149,11 @@ export class PatientReviewComponent implements OnInit {
       this.loadPatientData();
     } else {
       this.error = 'Patient ID is required';
+    }
+
+    // Load appointment details if eventId is present
+    if (this.eventId) {
+      this.loadAppointmentDetails();
     }
 
     // if (this.eventId) {
@@ -238,6 +244,22 @@ export class PatientReviewComponent implements OnInit {
         console.error('Error loading patient data:', error);
         this.error = 'Failed to load patient data. Please try again later.';
         this.isLoading = false;
+      }
+    });
+  }
+
+  private loadAppointmentDetails(): void {
+    if (!this.eventId) return;
+
+    this.patientService.getAppointmentById(this.eventId).subscribe({
+      next: (response) => {
+        if (response && response.data) {
+          this.appointmentEventId = response.data.eventId;
+        }
+      },
+      error: (error) => {
+        console.error('Error loading appointment details:', error);
+        // Don't show error to user as this is not critical
       }
     });
   }

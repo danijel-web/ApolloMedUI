@@ -308,6 +308,10 @@ export class PatientService {
     });
   }
 
+  getAppointmentById(appointmentId: string): Observable<any> {
+    return this.http.get<any>(`${environment.apiBaseUrl}/Appointment/${appointmentId}`);
+  }
+
   getDraftData(eventId: string): Observable<any> {
     const draft = dummyDraftData.find(d => d.draftId === eventId);
     return new Observable(observer => {
