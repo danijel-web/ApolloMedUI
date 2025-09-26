@@ -1,15 +1,4 @@
 <div class="p-[var(--p_24)] border-r border-b border-l border-[var(--color-content_39)] rounded-b-[var(--rounded_12)]">
-  <!-- Debug info -->
-  <div class="mb-4 p-2 bg-yellow-100 border border-yellow-400 rounded text-sm">
-    <strong>Debug:</strong> isCardiologyFilter = {{ isCardiologyFilter }} | 
-    <span [ngClass]="isCardiologyFilter ? 'text-green-600' : 'text-red-600'">
-      {{ isCardiologyFilter ? 'SHOWING 2 COLUMNS' : 'SHOWING ALL COLUMNS' }}
-    </span>
-    <br>
-    <strong>Component:</strong> LaboratoryComponent | 
-    <strong>Row:</strong> {{ row?.id || 'unknown' }} |
-    <strong>Panel:</strong> {{ isCardiologyFilter ? 'RIGHT (Cardiology)' : 'LEFT (Previous Events)' }}
-  </div>
   <!-- Table for lg and up -->
   <div class="block overflow-x-auto" [ngClass]="screenWidth > 600 ? 'block' : 'hidden'">
     <table class="table-fixed w-full" >
