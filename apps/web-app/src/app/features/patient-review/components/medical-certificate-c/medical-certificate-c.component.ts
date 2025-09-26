@@ -7,6 +7,9 @@ import { PatientService } from '../../../../services/patient/patient.service';
 import { ToastrService } from 'ngx-toastr';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslationService } from '@shared/services/translation.service';
+import { AppointmentService } from '../../../../services/appointment/appointment.service';
+import { PatientService as ApiPatientService } from '../../../../services/api/patient.service';
+
 @Component({
   selector: 'app-medical-certificate-c',
   standalone: true,
@@ -18,6 +21,8 @@ export class MedicalCertificateCComponent {
   @Output() closeSidebar = new EventEmitter<void>();
   @Output() dataChange = new EventEmitter<any>();
   @Input() data: any;
+  @Input() practitionerId: string | null = null;
+  @Input() patient: any; 
 
   patientId: string | null = null;
   eventId: string | null = null;
@@ -68,11 +73,19 @@ export class MedicalCertificateCComponent {
   personalIdErrorMessage = '';
   screenWidth: number;
 
+  practitionerName: string | null = null;
+
+  patientGuid: string | null = null;
+  patientName: string | null = null;
+  loadingPatient = false;
+
   constructor(
     private route: ActivatedRoute,
     private patientService: PatientService,
     private toastr: ToastrService,
-    private translationService: TranslationService
+    private translationService: TranslationService,
+    private appointmentService: AppointmentService,
+    private apiPatientService: ApiPatientService
   ) { }
 
   @HostListener('window:resize', ['$event'])
@@ -84,6 +97,49 @@ export class MedicalCertificateCComponent {
     this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
+    this.loadAppointmentDetails();
+    this.loadPatientGuid();
+  }
+
+  private loadPatientGuid(): void {
+    if (!this.patientId) {
+      console.warn('No patientId available to load patient GUID');
+      return;
+    }
+
+    this.loadingPatient = true;
+    this.apiPatientService.getPatientByPatientId(this.patientId).subscribe({
+      next: (response) => {
+        console.log('Patient data loaded:', response);
+        this.patientGuid = response.data?.id || response.data?.Id;
+        this.patientName = response.data?.fullName || response.data?.FullName;
+        this.loadingPatient = false;
+      },
+      error: (error) => {
+        console.error('Error loading patient data:', error);
+        this.loadingPatient = false;
+        this.toastr.error('Failed to load patient data');
+      }
+    });
+  }
+
+  private loadAppointmentDetails(): void {
+    if (!this.eventId) {
+      console.warn('No appointmentId available to load appointment details');
+      return;
+    }
+
+    this.appointmentService.getAppointmentById(this.eventId).subscribe({
+      next: (response) => {
+        console.log('Appointment data loaded:', response);
+        this.practitionerId = response.data?.practitionerId || response.data?.PractitionerId;
+        this.practitionerName = response.data?.practitionerName || response.data?.PractitionerName;
+      },
+      error: (error) => {
+        console.error('Error loading appointment data:', error);
+        this.toastr.error('Failed to load appointment data');
+      }
+    });
   }
 
   onCloseSidebar() {
@@ -267,8 +323,8 @@ export class MedicalCertificateCComponent {
     var tempData = {
       certificateNumber: "string",
       certificateType: "Medical Certificate C",
-      patientId: "69d6bf03-30b1-4029-af8c-472ea7b0ddb1",
-      practitionerId: "ed09aecd-d1e1-49c3-9f6e-ec56b5c798af",
+      patientId: this.patientGuid || this.patientId || this.patient?.id || this.patient?.patientId,
+      practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
       appointmentId: this.eventId,
       patientPersonalIdentificationCode: this.data.personalId,
       patientLastAndFirstName: this.data.lastAndFirstName,
@@ -323,7 +379,7 @@ export class MedicalCertificateCComponent {
       burdenForMinorPermanently: this.data.greaterStrainAndDependencyFor16 == 'permanently' ? true : false,
       burdenForMinorTemporaryStartDate: this.data.greaterStrainAndDependencyFor16Desc1 ? new Date(this.data.greaterStrainAndDependencyFor16Desc1).toISOString() : null,
       burdenForMinorTemporaryEndDate: this.data.greaterStrainAndDependencyFor16Desc2 ? new Date(this.data.greaterStrainAndDependencyFor16Desc2).toISOString() : null,
-      burdenForMinorTemporaryReason: this.data.greaterStrainAndDependencyFor16Desc3,
+      burdenForMinorTemporaryReason: this.data.greaterStrainAndDependencyFor16Desc3 ||"string",
       careRehabilitationUnder16CausesAboveAverageStrain: this.data.doesTheCareAndRehabilitation == 'yes' ? true : false,
       careRehabilitationUnder16Details: this.data.doesTheCareAndRehabilitationDesc,
       strainFrequency: this.data.howOften,

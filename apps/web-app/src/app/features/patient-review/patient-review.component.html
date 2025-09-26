@@ -487,6 +487,8 @@
           </div>
           <div *ngSwitchCase="'way_you_go'">
             <app-create-referral 
+              [patient]="patient"
+              [practitionerId]="'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595'"
               (closeSidebar)="closeRightSidebar()" 
               [data]="createReferralData"
               (dataChange)="onCreateReferralDataChange($event)"
@@ -494,6 +496,8 @@
           </div>
           <div *ngSwitchCase="'create_prescription'">
             <app-create-prescription 
+              [patient]="patient"
+              [practitionerId]="'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595'"
               (closeSidebar)="closeRightSidebar()"
               [data]="createPrescriptionData"
               (dataChange)="onCreatePrescriptionDataChange($event)"
@@ -526,13 +530,17 @@
           </div>
           <div *ngSwitchCase="'medical_certificate_a'">
             <app-medical-certificate-a 
+              [patient]="patient"
+              [practitionerId]="'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595'"
               (closeSidebar)="closeRightSidebar()" 
               [data]="medicalAData"
               (dataChange)="onMedicalADataChange($event)"
             />
           </div>
           <div *ngSwitchCase="'medical_certificate_b'">
-            <app-medical-certificate-b  
+            <app-medical-certificate-b 
+              [patient]="patient"
+              [practitionerId]="'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595'" 
               (closeSidebar)="closeRightSidebar()"
               [data]="medicalBData"
               (dataChange)="onMedicalBDataChange($event)"
@@ -540,6 +548,8 @@
           </div>
           <div *ngSwitchCase="'medical_certificate_c'">
             <app-medical-certificate-c 
+              [patient]="patient"
+              [practitionerId]="'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595'" 
               (closeSidebar)="closeRightSidebar()"
               [data]="medicalCData"
               (dataChange)="onMedicalCDataChange($event)"
@@ -553,6 +563,8 @@
           </div>
           <div *ngSwitchCase="'examination_treatment_certificate_kela'" >
             <app-examination-treatment-kela 
+              [patient]="patient"
+              [practitionerId]="'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595'"
               (closeSidebar)="closeRightSidebar()"
               (dataChange)="onExaminationTreatmentKelaDataChange($event)"
               [data]="examinationTreatmentKelaData"
@@ -560,6 +572,8 @@
           </div>
           <div *ngSwitchCase="'statement_treatment_fees_kela'">
             <app-statement-treatment-kela 
+              [patient]="patient"
+              [practitionerId]="'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595'"
               (closeSidebar)="closeRightSidebar()"
               [data]="statementTreatmentKelaData"
               (dataChange)="onStatementTreatmentKelaDataChange($event)"
@@ -567,6 +581,8 @@
           </div>
           <div *ngSwitchCase="'medical_certificate_d'">
             <app-medical-certificate-d 
+              [patient]="patient"
+              [practitionerId]="'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595'"
               (closeSidebar)="closeRightSidebar()"
               [data]="medicalDData"
               (dataChange)="onMedicalDDataChange($event)"

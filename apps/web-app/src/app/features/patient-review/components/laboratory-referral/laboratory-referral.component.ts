@@ -162,7 +162,7 @@ export class LaboratoryReferralComponent implements OnInit {
     const message = this.translationService['translate'].instant('DATA_SAVED_AS_DRAFT!');
     const title = this.translationService['translate'].instant('WARNING');
     this.toastr.warning(message, title, {
-      timeOut: 5000,
+      timeOut: 3000,
       positionClass: 'toast-top-right',
       progressBar: true,
       closeButton: true

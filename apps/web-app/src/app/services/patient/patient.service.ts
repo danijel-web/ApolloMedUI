@@ -543,7 +543,7 @@ export class PatientService {
   }
 
   getPatientPrescription(prescriptionId: string): Observable<ApiResponse<any>> {
-    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/prescription/${prescriptionId}`);
+    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/prescription/appointment/${prescriptionId}`);
   }
 
   createMedicalCertificateA(medicalCertificateA: any): Observable<ApiResponse<any>> {
@@ -551,7 +551,7 @@ export class PatientService {
   }
 
   getMedicalCertificateA(medicalCertificateAId: string): Observable<ApiResponse<any>> {
-    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/certificate/${medicalCertificateAId}`);
+    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/certificate/appointment/${medicalCertificateAId}`);
   }
 
   createMedicalCertificateB(medicalCertificateB: any): Observable<ApiResponse<any>> {
@@ -559,7 +559,7 @@ export class PatientService {
   }
 
   getMedicalCertificateB(medicalCertificateBId: string): Observable<ApiResponse<any>> {
-    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/certificate-b/${medicalCertificateBId}`);
+    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/certificate-b/appointment/${medicalCertificateBId}`);
   }
 
   createMedicalCertificateC(medicalCertificateC: any): Observable<ApiResponse<any>> {
@@ -567,7 +567,7 @@ export class PatientService {
   }
 
   getMedicalCertificateC(medicalCertificateCId: string): Observable<ApiResponse<any>> {
-    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/certificate-c/${medicalCertificateCId}`);
+    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/certificate-c/appointment/${medicalCertificateCId}`);
   }
 
   createMedicalCertificateD(medicalCertificateD: any): Observable<ApiResponse<any>> {
@@ -575,7 +575,7 @@ export class PatientService {
   }
 
   getMedicalCertificateD(medicalCertificateDId: string): Observable<ApiResponse<any>> {
-    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/certificate-d/${medicalCertificateDId}`);
+    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/certificate-d/appointment/${medicalCertificateDId}`);
   }
 
   savePatientReferral(referral: any): Observable<ApiResponse<any>> {
@@ -583,7 +583,7 @@ export class PatientService {
   }
 
   getPatientReferral(referralId: string): Observable<ApiResponse<any>> {
-    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/${referralId}`);
+    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/referral/appointment/${referralId}`);
   }
 
 
@@ -592,7 +592,7 @@ export class PatientService {
   }
 
   getPatientExaminationTreatmentKela(examinationTreatmentKelaId: string): Observable<ApiResponse<any>> {
-    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/kela-charged-form/${examinationTreatmentKelaId}`);
+    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/kela-charged-form/appointment/${examinationTreatmentKelaId}`);
   }
 
   savePatientInvoice(invoice: any): Observable<ApiResponse<any>> {

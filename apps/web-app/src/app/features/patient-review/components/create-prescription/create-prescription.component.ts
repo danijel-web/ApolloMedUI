@@ -8,6 +8,8 @@ import { AppDatePickerComponent } from '../../../../shared/components/app-date-p
 import { AppAutocompleteSelectComponent } from '../../../../shared/components/app-autocomplete-select/app-autocomplete-select.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { PatientService } from '../../../../services/patient/patient.service';
+import { PatientService as ApiPatientService } from '../../../../services/api/patient.service';
+import { AppointmentService } from '../../../../services/appointment/appointment.service';
 import { ToastrService } from 'ngx-toastr';
 import { TranslationService } from '@shared/services/translation.service';
 @Component({
@@ -22,9 +24,19 @@ export class CreatePrescriptionComponent implements OnInit {
   @Output() saveCreatePrescription = new EventEmitter<any>();
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
+  @Input() patient: any;
+  @Input() practitionerId: string | null = null;
+
+
+  patientGuid: string | null = null;
+  patientName: string | null = null;
+  practitionerName: string | null = null;
 
   patientId: string | null = null;
   eventId: string | null = null;
+
+  loadingPatient = false;
+
 
   identificationMethodError = false;
   additionalExplanationError = false;
@@ -54,15 +66,63 @@ export class CreatePrescriptionComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private patientService: PatientService,
+    private apiPatientService: ApiPatientService,
     private toastr: ToastrService,
-    private translationService: TranslationService
+    private translationService: TranslationService,
+    private appointmentService: AppointmentService
   ) { }
 
   ngOnInit(): void {
     this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
+    this.loadPatientGuid();
+    this.loadAppointmentDetails();
+    
   }
+
+  private loadAppointmentDetails(): void {
+    if (!this.eventId) {
+      console.warn('No appointmentId available to load appointment details');
+      return;
+    }
+
+    this.appointmentService.getAppointmentById(this.eventId).subscribe({
+      next: (response) => {
+        console.log('Appointment data loaded:', response);
+        this.practitionerId = response.data?.practitionerId || response.data?.PractitionerId;
+        this.practitionerName = response.data?.practitionerName || response.data?.PractitionerName;
+      },
+      error: (error) => {
+        console.error('Error loading appointment data:', error);
+        this.toastr.error('Failed to load appointment data');
+      }
+    });
+  }
+
+  private loadPatientGuid(): void {
+    if (!this.patientId) {
+      console.warn('No patientId available to load patient GUID');
+      return;
+    }
+
+    this.loadingPatient = true;
+    this.apiPatientService.getPatientByPatientId(this.patientId).subscribe({
+      next: (response) => {
+        console.log('Patient data loaded:', response);
+        this.patientGuid = response.data?.id || response.data?.Id;
+        this.patientName = response.data?.fullName || response.data?.FullName;
+        this.loadingPatient = false;
+      },
+      error: (error) => {
+        console.error('Error loading patient data:', error);
+        this.loadingPatient = false;
+        this.toastr.error('Failed to load patient data');
+      }
+    });
+  }
+
+
 
   onCloseSidebar() {
     this.showWarningMessage();
@@ -182,11 +242,11 @@ export class CreatePrescriptionComponent implements OnInit {
     }
     var tempData = {
       prescriptionNumber: "string",
-      patientId: "69d6bf03-30b1-4029-af8c-472ea7b0ddb1",
-      practitionerId: "ed09aecd-d1e1-49c3-9f6e-ec56b5c798af",
-      appointmentId: this.eventId,
-      patientName: this.data.name,
-      patientPersonalId: this.data.personalId,
+      patientId: this.patientGuid || this.patientId || this.patient?.id || this.patient?.patientId,
+      practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
+      appointmentId: this.eventId || this.patient?.appointmentId,
+      patientName: this.patientName || this.patient?.fullName || this.patient?.FullName,
+      patientPersonalId: this.patientId,
       identificationMethod: this.data.identificationMethod,
       additionalExplanation: this.data.additionalExplanation,
       reasonForTreatment: this.data.reasonForTreatment,
@@ -199,7 +259,7 @@ export class CreatePrescriptionComponent implements OnInit {
       numberOfPackages: this.data.numberOfPackages,
       isPermanentMedication: this.data.permanentMedication,
       iteration: this.data.iteration,
-      expirationDate: this.data.expirationDate,
+      expirationDate: new Date(this.data.expirationDate).toISOString(),
       medicationSubstitutionProhibition: this.data.medicationSubstitutionProhibition,
       renewalProhibited: this.data.renewProhibited,
       doseDispensing: this.data.doseDispending,

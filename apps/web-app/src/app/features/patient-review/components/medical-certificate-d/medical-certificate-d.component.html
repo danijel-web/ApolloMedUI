@@ -91,7 +91,7 @@
         block text-[var(--color-content_5)]">{{ 'DIAGNOSES_PRIORITIZED_FOR_THE_STATEMENT' | translate }}</label>
         
         <!-- Table for xl and up -->
-        <table class="w-full !border-[1px] !border-[var(--color-content_39)] !rounded-[var(--rounded_12)]" [ngClass]="screenWidth > 1340 ? 'table' : 'hidden'">
+        <table *ngIf="data.diagnoses.length > 0" class="w-full !border-[1px] !border-[var(--color-content_39)] !rounded-[var(--rounded_12)]" [ngClass]="screenWidth > 1340 ? 'table' : 'hidden'">
           <thead>
             <tr class="bg-[var(--color-content_59)]">
               <th class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
@@ -267,7 +267,7 @@
         </div>
 
         <div class="flex flex-row gap-[var(--gap_16)] items-center">
-            <div class="flex flex-col gap-[var(--gap_10)]">
+            <div class="flex flex-col gap-[var(--gap_10)] flex-1">
               <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block text-[var(--color-content_5)]">{{ 'THE_CHILD_ILLNESS_IS_IN_A_RAPIDLY_PROGRESSING_OR_DEMANDING_TREATMENT_PHASE' | translate }}.</label>
               <app-input [(value)]="data.theChildIllnessIsRapidlyProgressing" (valueChange)="onFieldChange()"></app-input>

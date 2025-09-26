@@ -6,9 +6,11 @@ import { AppDatePickerComponent } from '../../../../shared/components/app-date-p
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { PatientService } from '../../../../services/patient/patient.service';
+import { PatientService as ApiPatientService } from '../../../../services/api/patient.service';
 import { ToastrService } from 'ngx-toastr';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslationService } from '@shared/services/translation.service';
+import { AppointmentService } from '../../../../services/appointment/appointment.service';
 @Component({
   selector: 'app-medical-certificate-a',
   standalone: true,
@@ -18,13 +20,17 @@ import { TranslationService } from '@shared/services/translation.service';
 })
 export class MedicalCertificateAComponent {
   @Input() data: any;
+  @Input() patient: any;
+  @Input() practitionerId: string | null = null;
   @Output() dataChange = new EventEmitter<any>();
   @Output() closeSidebar = new EventEmitter<void>();
 
   patientId: string | null = null;
   eventId: string | null = null;
+  practitionerName: string | null = null;
 
   @HostListener('window:resize', ['$event'])
+
   onResize(event: any) {
     this.screenWidth = event.target.innerWidth;
   }
@@ -63,13 +69,19 @@ export class MedicalCertificateAComponent {
   dateWhenTheDoctorDiagnosedErrorMessage = '';
   telephoneNumberErrorMessage = '';
 
+  patientGuid: string | null = null;
+  patientName: string | null = null;
+  loadingPatient = false;
+
   screenWidth: number;
 
   constructor(
     private route: ActivatedRoute,
     private patientService: PatientService,
     private toastr: ToastrService,
-    private translationService: TranslationService
+    private translationService: TranslationService,
+    private appointmentService: AppointmentService,
+    private apiPatientService: ApiPatientService
   ) { }
 
   onFieldChange() {
@@ -90,6 +102,49 @@ export class MedicalCertificateAComponent {
     this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
+    this.loadAppointmentDetails();
+    this.loadPatientGuid();
+  }
+
+  private loadPatientGuid(): void {
+    if (!this.patientId) {
+      console.warn('No patientId available to load patient GUID');
+      return;
+    }
+
+    this.loadingPatient = true;
+    this.apiPatientService.getPatientByPatientId(this.patientId).subscribe({
+      next: (response) => {
+        console.log('Patient data loaded:', response);
+        this.patientGuid = response.data?.id || response.data?.Id;
+        this.patientName = response.data?.fullName || response.data?.FullName;
+        this.loadingPatient = false;
+      },
+      error: (error) => {
+        console.error('Error loading patient data:', error);
+        this.loadingPatient = false;
+        this.toastr.error('Failed to load patient data');
+      }
+    });
+  }
+
+  private loadAppointmentDetails(): void {
+    if (!this.eventId) {
+      console.warn('No appointmentId available to load appointment details');
+      return;
+    }
+
+    this.appointmentService.getAppointmentById(this.eventId).subscribe({
+      next: (response) => {
+        console.log('Appointment data loaded:', response);
+        this.practitionerId = response.data?.practitionerId || response.data?.PractitionerId;
+        this.practitionerName = response.data?.practitionerName || response.data?.PractitionerName;
+      },
+      error: (error) => {
+        console.error('Error loading appointment data:', error);
+        this.toastr.error('Failed to load appointment data');
+      }
+    });
   }
 
   private showSuccessMessage() {
@@ -272,13 +327,13 @@ export class MedicalCertificateAComponent {
     var tempData = {
       certificateNumber: "string",
       certificateType: "Medical Certificate A",
-      patientId: "69d6bf03-30b1-4029-af8c-472ea7b0ddb1",
-      practitionerId: "ed09aecd-d1e1-49c3-9f6e-ec56b5c798af",
-      appointmentId: this.eventId,
+      patientId: this.patientGuid || this.patientId || this.patient?.id || this.patient?.patientId,
+      practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
+      appointmentId: this.eventId || this.patient?.appointmentId,
       workplaceId: "ece8f454-689a-05b7-8879-a05f2fff0f92",
-      workplaceName: this.data.placeOfBusiness,
-      patientPersonalIdentificationCode: this.data.personalId,
-      patientFullName: this.data.surnameAndGivenNames,
+      workplaceName: this.data.placeOfBusiness || "string",
+      patientPersonalIdentificationCode: this.patient.patientId,
+      patientFullName: this.patient.fullName || this.patient.FullName,
       delayDisplayToPatient: true,
       delayUntil: "1960-07-16T02:18:39.385Z",
       delayReason: "string",
@@ -300,15 +355,15 @@ export class MedicalCertificateAComponent {
       caseInvolvesOtherAccident: this.data.otherAccident,
       caseInvolvesSuspectedOccupationalDisease: this.data.suspectedOccupationalDisease,
       caseInvolvesOrganOrTissueDonation: this.data.organOrTissueDonation,
-      infectiousAbsenceFromWorkStart: this.data.startAbsenceFromWork,
-      infectiousAbsenceFromWorkEnd: this.data.endAbsenceFromWork,
-      infectiousQuarantineStart: this.data.startQuarantine,
-      infectiousQuarantineEnd: this.data.endQuarantine,
-      infectiousIsolationStart: this.data.startIsolation,
-      infectiousIsolationEnd: this.data.endIsolation,
-      unableToWorkStart: this.data.startUnableToWork,
-      unableToWorkEnd: this.data.endUnableToWork,
-      diagnosedIncapacityDate: this.data.dateWhenTheDoctorDiagnosed,
+      infectiousAbsenceFromWorkStart: new Date(this.data.startAbsenceFromWork).toISOString(),
+      infectiousAbsenceFromWorkEnd: new Date(this.data.endAbsenceFromWork).toISOString(),
+      infectiousQuarantineStart: new Date(this.data.startQuarantine).toISOString(),
+      infectiousQuarantineEnd: new Date(this.data.endQuarantine).toISOString(),
+      infectiousIsolationStart: new Date(this.data.startIsolation).toISOString(),
+      infectiousIsolationEnd: new Date(this.data.endIsolation).toISOString(),
+      unableToWorkStart: new Date(this.data.startUnableToWork).toISOString(),
+      unableToWorkEnd: new Date(this.data.endUnableToWork).toISOString(),
+      diagnosedIncapacityDate: new Date(this.data.dateWhenTheDoctorDiagnosed).toISOString(),
       partialSicknessAllowanceStart: null,
       partialSicknessAllowanceEnd: null,
       rehabilitationNeed: this.data.rehabilitationNeed,
@@ -318,10 +373,10 @@ export class MedicalCertificateAComponent {
       additionalInformation: this.data.additionalInformation,
       signaturePlace: this.data.place,
       signatureDate: this.data.time,
-      signerName: this.data.nameOfSinger,
-      signerIdentificationCode: this.data.identificationCode,
-      signerSpecialtyCode: this.data.specialty,
-      signerPhoneNumber: this.data.telephoneNumber,
+      signerName: this.data.nameOfSinger || "string",
+      signerIdentificationCode: this.data.identificationCode || "string",
+      signerSpecialtyCode: this.data.specialty || "string",
+      signerPhoneNumber: this.data.telephoneNumber || "string",
       status: "string",
       pdfStoragePath: "string",
       pdfReference: "string",

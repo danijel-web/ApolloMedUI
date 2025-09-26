@@ -18,13 +18,13 @@
         <div class="flex flex-col flex-1">
             <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
             block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{'NAME' | translate}}</label>
-            <app-input [disabled]="true" [(value)]="data.name" (valueChange)="onFieldChange()"></app-input>
+            <app-input [disabled]="true" [(value)]="patientName" (valueChange)="onFieldChange()"></app-input>
         </div>
         <div class="flex gap-[var(--gap_16)]" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
             <div class="flex flex-col flex-1">
                 <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
                 block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{'AGE' | translate}}</label>
-                <app-input [disabled]="true" [(value)]="data.age" (valueChange)="onFieldChange()"></app-input>
+                <app-input [disabled]="true" [(value)]="patientAge" (valueChange)="onFieldChange()"></app-input>
             </div>
             <div class="flex flex-col flex-1">
               <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
