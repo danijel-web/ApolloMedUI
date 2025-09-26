@@ -26,7 +26,7 @@ import { MedicalCertificateAComponent } from './components/medical-certificate-a
 import { MedicalCertificateBComponent } from './components/medical-certificate-b/medical-certificate-b.component';
 import { MedicalCertificateCComponent } from './components/medical-certificate-c/medical-certificate-c.component';
 import { MedicalCertificateDComponent } from './components/medical-certificate-d/medical-certificate-d.component';
-import { PatientService, PatientDto, PatientAppointment, PatientEventViewModel, PagedEventsResponse, TypedPatientEvent, VisitNoteEvent, LabReferralEvent, ImagingEvent } from '../../services/patient/patient.service';
+import { PatientService, PatientDto, PatientAppointment, PatientEventViewModel, PagedEventsResponse, TypedPatientEvent, VisitNoteEvent, LabReferralEvent, ImagingEvent, Specialty } from '../../services/patient/patient.service';
 import { CommonModule } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SharedUiModule } from '../../shared/angular-material.module';
@@ -150,6 +150,9 @@ export class PatientReviewComponent implements OnInit {
     } else {
       this.error = 'Patient ID is required';
     }
+    
+    // Load specialties for dynamic filtering
+    this.loadSpecialties();
 
     // Load appointment details if eventId is present
     if (this.eventId) {
@@ -245,6 +248,28 @@ export class PatientReviewComponent implements OnInit {
         console.error('Error loading patient data:', error);
         this.error = 'Failed to load patient data. Please try again later.';
         this.isLoading = false;
+      }
+    });
+  }
+
+  private loadSpecialties(): void {
+    this.patientService.getSpecialties().subscribe({
+      next: (specialties) => {
+        this.specialties = specialties.filter(s => s.isActive);
+        // Update filterKeys with dynamic specialty data
+        this.filterKeys = this.specialties.map(specialty => ({
+          code: specialty.specialtyCode,
+          name: specialty.specialtyName,
+          color: specialty.specialtyColor
+        }));
+        console.log('Specialties loaded:', this.specialties);
+        console.log('Filter keys updated:', this.filterKeys);
+      },
+      error: (error) => {
+        console.error('Error loading specialties:', error);
+        // Fallback to empty array if API fails
+        this.specialties = [];
+        this.filterKeys = [];
       }
     });
   }
@@ -1694,21 +1719,99 @@ export class PatientReviewComponent implements OnInit {
   departmentExpandedIndexes: number[] = [];
   private _departmentTableData: any[] = [];
   
-  // Filter keys for department panel
-  filterKeys = [
-    { code: 'YLE', name: 'GENERAL_MEDICINE', color: 'text-[var(--color-content_24)]' },
-    { code: 'TYÖ', name: 'OCCUPATIONAL_HEALTH_CARE', color: 'text-[var(--color-content_24)]'},
-    { code: 'SIS', name: 'INTERNAL_MEDICINE', color: 'text-[var(--color-content_24)]'},
-    { code: 'KAR', name: 'CARDIOLOGY', color: 'text-[var(--color-content_24)]'},
-    { code: 'KEU', name: 'PULMONARY_DISEASES', color: 'text-[var(--color-content_24)]'},
-    { code: 'NEU', name: 'NEUROLOGY', color: 'text-[var(--color-content_25)]'},
-    { code: 'RAD', name: 'RADIOLOGY', color: 'text-[var(--color-content_24)]'},
-    { code: 'KIR', name: 'SURGERY', color: 'text-[var(--color-content_24)]'},
-    { code: 'ONK', name: 'ONCOLOGY', color: 'text-[var(--color-content_24)]'},
-    { code: 'SIL', name: 'OPHTHALMOLOGY', color: 'text-[var(--color-content_24)]'},
-    { code: 'NAI', name: 'GYNECOLOGY_AND_OBSTETRICS', color: 'text-[var(--color-content_24)]'},
-    { code: 'LAS', name: 'PEDIATRICS', color: 'text-[var(--color-content_24)]'}
-  ];
+  // Dynamic specialty data from API
+  specialties: Specialty[] = [];
+  filterKeys: any[] = [];
+
+  get isCardiologyFilter(): boolean {
+    // Check if the selected department is Cardiology using dynamic specialty data
+    if (this.selectedDepartmentCode && this.specialties.length > 0) {
+      const specialty = this.specialties.find(s => s.specialtyCode === this.selectedDepartmentCode);
+      return specialty?.specialtyName?.toLowerCase().includes('cardiology') || 
+             specialty?.specialtyCode === 'KAR';
+    }
+    // Fallback to hardcoded check
+    return this.selectedDepartmentCode === 'KAR';
+  }
+
+  private isDepartmentMatch(deptCode: string | undefined, departmentName: string | undefined, selectedCode: string): boolean {
+    if (!deptCode && !departmentName) return false;
+    
+    // Direct code match
+    if (deptCode === selectedCode) {
+      return true;
+    }
+    
+    // Get the selected specialty for enhanced matching
+    const selectedSpecialty = this.specialties.find(s => s.specialtyCode === selectedCode);
+    if (!selectedSpecialty) {
+      // Fallback to simple string matching
+      return departmentName?.toLowerCase().includes(selectedCode.toLowerCase()) || false;
+    }
+    
+    const specialtyName = selectedSpecialty.specialtyName?.toLowerCase();
+    const specialtyCode = selectedSpecialty.specialtyCode?.toLowerCase();
+    const deptNameLower = departmentName?.toLowerCase() || '';
+    const deptCodeLower = deptCode?.toLowerCase() || '';
+    
+    // Check various matching patterns
+    const matches = [
+      // Direct code matches
+      deptCodeLower === specialtyCode,
+      deptCodeLower === selectedCode.toLowerCase(),
+      
+      // Name matches
+      deptNameLower.includes(specialtyName || ''),
+      specialtyName && deptNameLower.includes(specialtyName),
+      
+      // Partial name matches
+      specialtyName && deptNameLower.includes(specialtyName.split(' ')[0]), // First word
+      specialtyName && deptNameLower.includes(specialtyName.replace(/\s+/g, '')), // No spaces
+      
+      // Acronym matches
+      specialtyName && deptNameLower.includes(
+        specialtyName.split(' ').map(word => word.charAt(0)).join('')
+      ),
+      
+      // Reverse matching - department name in specialty name
+      specialtyName && specialtyName.includes(deptNameLower),
+      
+      // Common department name variations
+      this.checkDepartmentVariations(deptNameLower, specialtyName, specialtyCode)
+    ];
+    
+    return matches.some(match => match);
+  }
+
+  private checkDepartmentVariations(deptName: string, specialtyName: string | undefined, specialtyCode: string | undefined): boolean {
+    if (!specialtyName && !specialtyCode) return false;
+    
+    // Common department name mappings
+    const departmentMappings: { [key: string]: string[] } = {
+      'neurology': ['neu', 'neuro', 'neurological', 'neurologist'],
+      'cardiology': ['card', 'cardio', 'cardiovascular', 'cardiac'],
+      'radiology': ['rad', 'radio', 'imaging', 'x-ray'],
+      'surgery': ['surg', 'surgical', 'operating'],
+      'oncology': ['onco', 'cancer', 'tumor', 'malignancy'],
+      'ophthalmology': ['ophthal', 'eye', 'vision', 'retina'],
+      'pediatrics': ['ped', 'pediatric', 'child', 'infant'],
+      'gynecology': ['gyn', 'gyneco', 'obstetrics', 'ob/gyn'],
+      'dermatology': ['derm', 'skin', 'cutaneous'],
+      'psychiatry': ['psych', 'mental', 'psychiatric']
+    };
+    
+    const specialtyLower = specialtyName?.toLowerCase() || '';
+    const codeLower = specialtyCode?.toLowerCase() || '';
+    
+    // Check if department name matches any variations
+    for (const [key, variations] of Object.entries(departmentMappings)) {
+      if (specialtyLower.includes(key) || codeLower.includes(key)) {
+        return variations.some(variation => deptName.includes(variation));
+      }
+    }
+    
+    return false;
+  }
 
   onDepartmentCodeSelected(code: string) {
     this.selectedDepartmentCode = code;
@@ -1720,6 +1823,13 @@ export class PatientReviewComponent implements OnInit {
 
   // Department panel methods
   getDepartmentName(code: string): string {
+    // Use dynamic specialty data if available
+    const specialty = this.specialties.find(s => s.specialtyCode === code);
+    if (specialty) {
+      return specialty.specialtyName;
+    }
+    
+    // Fallback to hardcoded mapping if specialty data not available
     const departmentMap: { [key: string]: string } = {
       'KAR': 'Cardiology',
       'NEU': 'Neurology', 
@@ -1785,19 +1895,25 @@ export class PatientReviewComponent implements OnInit {
 
     // Get the current table data (same as left panel)
     const allData = this.tableData;
+    console.log('Filtering for department:', this.selectedDepartmentCode);
+    console.log('Available specialties:', this.specialties);
+    console.log('All data to filter:', allData);
     
     // Filter by department
     let filteredData = allData.filter(item => {
       // Handle both PatientAppointment and PatientEventViewModel types
       let deptCode: string | undefined;
+      let departmentName: string | undefined;
       
       if ('doctorDepartment' in item) {
         // PatientAppointment type - extract code from parentheses
         deptCode = item.doctorDepartment?.match(/\(([^)]+)\)/)?.[1];
+        departmentName = item.doctorDepartment;
         console.log('PatientAppointment item:', item.doctorDepartment, 'extracted code:', deptCode);
       } else if ('payload' in item && item.payload) {
         // PatientEventViewModel type - check if payload has department info
         const payloadDept = (item.payload as any)?.doctorDepartment;
+        departmentName = payloadDept;
         console.log('Full payload:', item.payload);
         console.log('Payload department:', payloadDept);
         
@@ -1805,30 +1921,36 @@ export class PatientReviewComponent implements OnInit {
           // Try to extract from parentheses first, if not found, use the whole string
           deptCode = payloadDept.match(/\(([^)]+)\)/)?.[1] || payloadDept;
           
-          // If we still don't have a code, try to map department names to codes
+          // If we still don't have a code, try to map department names to codes using dynamic specialty data
           if (!deptCode || deptCode === payloadDept) {
-            const deptMapping: { [key: string]: string } = {
-              'Cardiology': 'KAR',
-              'Neurology': 'NEU',
-              'Radiology': 'RAD',
-              'Surgery': 'KIR',
-              'Oncology': 'ONK',
-              'Ophthalmology': 'SIL',
-              'Pulmonary Diseases': 'KEU',
-              'Occupational Health Care': 'TYÖ',
-              'Internal Medicine': 'SIS',
-              'General Medicine': 'YLE',
-              'Gynecology and Obstetrics': 'NAI',
-              'Pediatrics': 'LAS'
-            };
-            deptCode = deptMapping[payloadDept] || payloadDept;
+            // Use dynamic specialty data for mapping
+            const selectedSpecialty = this.specialties.find(s => s.specialtyCode === this.selectedDepartmentCode);
+            if (selectedSpecialty) {
+              // Check if the department name matches the specialty name
+              const specialtyName = selectedSpecialty.specialtyName?.toLowerCase();
+              const payloadDeptLower = payloadDept.toLowerCase();
+              
+              if (specialtyName && payloadDeptLower.includes(specialtyName)) {
+                deptCode = selectedSpecialty.specialtyCode;
+              } else {
+                // Try to find specialty by name matching
+                const matchingSpecialty = this.specialties.find(s => 
+                  s.specialtyName?.toLowerCase().includes(payloadDeptLower) ||
+                  payloadDeptLower.includes(s.specialtyName?.toLowerCase() || '')
+                );
+                deptCode = matchingSpecialty?.specialtyCode || payloadDept;
+              }
+            } else {
+              deptCode = payloadDept;
+            }
           }
         }
         console.log('PatientEventViewModel item payload:', payloadDept, 'extracted code:', deptCode);
       }
       
-      const matches = deptCode === this.selectedDepartmentCode;
-      console.log('Item matches department filter:', matches);
+      // Enhanced matching logic for better department detection
+      const matches = this.isDepartmentMatch(deptCode, departmentName, this.selectedDepartmentCode);
+      console.log('Item matches department filter:', matches, 'for item:', item);
       return matches;
     });
 
