@@ -8,39 +8,42 @@
             text-left font-[var(--font_semi)] text-[var(--color-content_5)] w-[var(--w_24)]"></th>
           <th class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
             text-left font-[var(--font_semi)] text-[var(--color-content_5)] w-[var(--w_150)]">{{ 'TEST' | translate }}</th>
-          <th class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+          <!-- Show additional columns only when NOT Cardiology filter -->
+          <th *ngIf="!isCardiologyFilter" class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
             text-left font-[var(--font_semi)] text-[var(--color-content_5)] w-[var(--w_100)]">{{ 'DATE' | translate }}</th>
-          <th class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+          <th *ngIf="!isCardiologyFilter" class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
             text-left font-[var(--font_semi)] text-[var(--color-content_5)] w-[var(--w_60)]">{{ 'RESULT' | translate }}</th>
-          <th class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+          <th *ngIf="!isCardiologyFilter" class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
             text-left font-[var(--font_semi)] text-[var(--color-content_5)] w-[var(--w_150)]">{{ 'REFERENCE_VALUE' | translate }}</th>
-          <th class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+          <th *ngIf="!isCardiologyFilter" class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
             text-left font-[var(--font_semi)] text-[var(--color-content_5)] w-[var(--w_100)]">{{ 'UNIT' | translate }}</th>
           <th class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
-            text-left font-[var(--font_semi)] text-[var(--color-content_5)] flex flex-1"></th>
+            text-left font-[var(--font_semi)] text-[var(--color-content_5)]" [ngClass]="isCardiologyFilter ? 'w-[var(--w_200)]' : 'flex flex-1'">
+            {{ isCardiologyFilter ? ('RESULT_RANGE' | translate) : ('PROGRESS' | translate) }}
+          </th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let test of getTestResults(); let i = index" class="transition border-b border-[var(--color-content_39)]">
           <td class="text-[var(--color-content_5)] py-[var(--py_8)]">
             <div class="flex items-center justify-center">
-              <span class="inline-block w-[var(--w_16)] h-[var(--h_16)] rounded-[var(--rounded_full)] bg-[var(--color-content_56)]"></span>
+              <span class="inline-block w-4 h-4 rounded-full bg-green-500"></span>
             </div>
           </td>
           <!-- Test -->
           <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
              text-[var(--color-content_5)] py-[var(--py_8)]">{{ test.test }}</td>
-          <!-- Date -->
-          <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
+          <!-- Date (only when NOT Cardiology filter) -->
+          <td *ngIf="!isCardiologyFilter" class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
              text-[var(--color-content_5)] py-[var(--py_8)]">{{ test.date }}</td>
-          <!-- Result -->
-          <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
+          <!-- Result (only when NOT Cardiology filter) -->
+          <td *ngIf="!isCardiologyFilter" class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
              text-[var(--color-content_5)] py-[var(--py_8)]">{{ test.result }}</td>
-          <!-- Reference Value -->
-          <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
+          <!-- Reference Value (only when NOT Cardiology filter) -->
+          <td *ngIf="!isCardiologyFilter" class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
              text-[var(--color-content_5)] py-[var(--py_8)]">{{ test.referenceValue }}</td>
-          <!-- Unit -->
-          <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
+          <!-- Unit (only when NOT Cardiology filter) -->
+          <td *ngIf="!isCardiologyFilter" class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
              text-[var(--color-content_5)] py-[var(--py_8)]">{{ test.unit }}</td>
           <!-- Progress Bar -->
           <td class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px]!leading-[16.5px]
@@ -54,10 +57,11 @@
   <div class="flex flex-col gap-[var(--gap_16)]" [ngClass]="screenWidth > 600 ? 'hidden' : 'block'">
     <div *ngFor="let test of getTestResults()" class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow p-[var(--p_16)] flex flex-col gap-[var(--gap_8)] border border-[var(--color-content_39)]">
       <div class="flex items-center gap-[var(--gap_8)]">
-        <span class="inline-block w-[var(--w_16)] h-[var(--h_16)] rounded-[var(--rounded_full)] bg-[var(--color-content_77)]"></span>
+        <span class="inline-block w-4 h-4 rounded-full bg-green-500"></span>
         <span class="font-[var(--font_semi)] text-[var(--color-content_5)]">{{ test.test }}</span>
       </div>
-      <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
+      <!-- Show additional details only when NOT Cardiology filter -->
+      <div *ngIf="!isCardiologyFilter" class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
             flex flex-wrap gap-[var(--gap_8)] text-[var(--color-content_5)]">
         <div><span class="font-[var(--font_semi)]">{{ 'DATE' | translate }}:</span> {{ test.date }}</div>
         <div><span class="font-[var(--font_semi)]">{{ 'RESULT' | translate }}:</span> {{ test.result }}</div>

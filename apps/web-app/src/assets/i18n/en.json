@@ -666,6 +666,8 @@
     "RESULT": "Result",
     "REFERENCE_VALUE": "Reference value",
     "UNIT": "Unit",
+    "RESULT_RANGE": "Result Range",
+    "PROGRESS": "Progress",
     "ASSESSMENT_AND_PLAN": "Assessment and Plan",
     "ALL_TIME_RANGES": "All time ranges",
     "LAST_7_DAYS": "Last 7 days",

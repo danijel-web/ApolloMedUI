@@ -62,9 +62,9 @@ import { LaboratoryComponent } from '../accordian-table/components/laboratory/la
             <app-visit-note *ngSwitchCase="'VisitNote'" [row]="event"></app-visit-note>
             <app-image *ngSwitchCase="'2'" [row]="event"></app-image>
             <app-image *ngSwitchCase="'Imaging'" [row]="event"></app-image>
-            <app-laboratory *ngSwitchCase="'3'" [row]="event"></app-laboratory>
-            <app-laboratory *ngSwitchCase="'LabReferral'" [row]="event"></app-laboratory>
-            <app-laboratory *ngSwitchCase="'Laboratory'" [row]="event"></app-laboratory>
+            <app-laboratory *ngSwitchCase="'3'" [row]="event" [isCardiologyFilter]="isCardiologyFilter"></app-laboratory>
+            <app-laboratory *ngSwitchCase="'LabReferral'" [row]="event" [isCardiologyFilter]="isCardiologyFilter"></app-laboratory>
+            <app-laboratory *ngSwitchCase="'Laboratory'" [row]="event" [isCardiologyFilter]="isCardiologyFilter"></app-laboratory>
           </ng-container>
         </div>
       </div>
@@ -98,14 +98,15 @@ import { LaboratoryComponent } from '../accordian-table/components/laboratory/la
 export class EventCardListComponent implements OnInit, OnChanges {
   @Input() events: any[] = [];
   @Input() expandedIndexes: number[] = [];
+  @Input() isCardiologyFilter: boolean = false;
   @Output() expandedIndexesChange = new EventEmitter<number[]>();
 
   ngOnInit() {
-    // Component initialization
+    console.log('EventCardListComponent - isCardiologyFilter:', this.isCardiologyFilter);
   }
 
   ngOnChanges() {
-    // Handle input changes
+    console.log('EventCardListComponent - ngOnChanges - isCardiologyFilter:', this.isCardiologyFilter);
   }
 
   toggleEvent(index: number) {

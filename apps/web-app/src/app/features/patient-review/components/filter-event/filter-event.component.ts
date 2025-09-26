@@ -57,10 +57,15 @@ onResize(event: any) {
     this.screenWidth = window.innerWidth;
     this.loadAppointments();
     this.logAppointmentsData();
+    console.log('FilterEventComponent - selectedDepartmentCode:', this.selectedDepartmentCode);
+    console.log('FilterEventComponent - isCardiologyFilter:', this.selectedDepartmentCode === 'KAR');
   }
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['selectedDepartmentCode']) {
+      console.log('FilterEventComponent - Department changed to:', this.selectedDepartmentCode);
+      console.log('FilterEventComponent - isCardiologyFilter:', this.selectedDepartmentCode === 'KAR');
+      this.loadAppointments();
       this.logAppointmentsData();
     }
   }

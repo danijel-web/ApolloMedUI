@@ -81,9 +81,9 @@
 						<app-visit-note *ngSwitchCase="'VisitNote'" [row]="row"></app-visit-note>
 						<app-image *ngSwitchCase="'2'" [row]="row"></app-image>
 						<app-image *ngSwitchCase="'Imaging'" [row]="row"></app-image>
-						<app-laboratory *ngSwitchCase="'3'" [row]="row"></app-laboratory>
-						<app-laboratory *ngSwitchCase="'LabReferral'" [row]="row"></app-laboratory>
-						<app-laboratory *ngSwitchCase="'Laboratory'" [row]="row"></app-laboratory>
+						<app-laboratory *ngSwitchCase="'3'" [row]="row" [isCardiologyFilter]="isCardiologyFilter"></app-laboratory>
+						<app-laboratory *ngSwitchCase="'LabReferral'" [row]="row" [isCardiologyFilter]="isCardiologyFilter"></app-laboratory>
+						<app-laboratory *ngSwitchCase="'Laboratory'" [row]="row" [isCardiologyFilter]="isCardiologyFilter"></app-laboratory>
 					</ng-container>
 				</td>
 			</tr>

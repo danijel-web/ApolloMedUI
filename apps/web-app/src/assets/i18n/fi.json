@@ -666,6 +666,8 @@
     "RESULT": "Rulos",
     "REFERENCE_VALUE": "Viitearvo",
     "UNIT": "Yksikkö",
+    "RESULT_RANGE": "Tuloksen alue",
+    "PROGRESS": "Edistyminen",
     "ASSESSMENT_AND_PLAN": "Arvio ja suunnitelma",
     "ALL_TIME_RANGES": "Kaikki ajanjaksot",
     "LAST_7_DAYS": "Viimeiset 7 päivää",

@@ -117,7 +117,7 @@
           <p class="3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px] text-[var(--color-content_5)]">
             {{ 'PATIENT_DISPLAY' | translate }} &gt;
             <a class="cursor-pointer hover:text-[var(--color-content_74)] hover:underline" (click)="navigateToPatient()">{{ patient.fullName }}</a>
-            <span *ngIf="eventId" class="text-[var(--color-content_5)]">&gt; {{ 'EVENT_ID' | translate }}: {{ eventId }}</span>
+            <span *ngIf="eventId" class="text-[var(--color-content_5)]">&gt; {{ 'EVENT_ID' | translate }}: {{ appointmentEventId || eventId }}</span>
           </p>
           <!-- Two-panel layout: Previous Events (left) and Department Events (right) -->
           <div [ngClass]="selectedDepartmentCode ? 'grid grid-cols-2 gap-[var(--gap_24)] mt-[var(--mt_24)]' : 'mt-[var(--mt_24)]'">
@@ -193,11 +193,13 @@
                   <div class="mt-[var(--mt_30)]">
                     <!-- Show table format when no specialty is selected -->
                     <app-accordian-table *ngIf="!selectedDepartmentCode" [data]="tableData" [expandedIndexes]="expandedIndexes" [currentOpenSidebar]="currentOpenSidebar"
+                      [isCardiologyFilter]="false"
                       (expandedIndexesChange)="onExpandedIndexesChange($event)">
                     </app-accordian-table>
                     
                     <!-- Show card format when specialty is selected (split view) -->
                     <app-event-card-list *ngIf="selectedDepartmentCode" [events]="tableData" [expandedIndexes]="expandedIndexes"
+                      [isCardiologyFilter]="selectedDepartmentCode === 'KAR'"
                       (expandedIndexesChange)="onExpandedIndexesChange($event)">
                     </app-event-card-list>
                     
@@ -295,6 +297,7 @@
                 </div>
                 <div class="mt-[var(--mt_30)]">
                   <app-event-card-list [events]="departmentTableData" [expandedIndexes]="departmentExpandedIndexes"
+                    [isCardiologyFilter]="selectedDepartmentCode === 'KAR'"
                     (expandedIndexesChange)="onDepartmentExpandedIndexesChange($event)">
                   </app-event-card-list>
                 </div>

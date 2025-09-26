@@ -12,6 +12,7 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class LaboratoryComponent implements OnInit {
   @Input() row: any;
+  @Input() isCardiologyFilter: boolean = false;
   screenWidth: number;
 
   @HostListener('window:resize', ['$event'])
@@ -21,6 +22,7 @@ export class LaboratoryComponent implements OnInit {
 
   ngOnInit(): void {
     this.screenWidth = window.innerWidth;
+    console.log('LaboratoryComponent - isCardiologyFilter:', this.isCardiologyFilter);
   }
 
   // Helper methods to handle both legacy and unified event structures
@@ -65,5 +67,11 @@ export class LaboratoryComponent implements OnInit {
     
     // Clamp between 0 and 100
     return Math.max(0, Math.min(100, percentage));
+  }
+
+  // Debug method to check if Cardiology filter is active
+  isCardiologyFilterActive(): boolean {
+    console.log('LaboratoryComponent - Checking isCardiologyFilter:', this.isCardiologyFilter);
+    return this.isCardiologyFilter;
   }
 } 

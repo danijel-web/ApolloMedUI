@@ -18,6 +18,7 @@ export class AccordianTableComponent {
   @Input() expandedIndexes: number[] = [];
   @Output() expandedIndexesChange = new EventEmitter<number[]>();
   @Input() currentOpenSidebar: string;
+  @Input() isCardiologyFilter: boolean = false;
   
   sortDirection: 'asc' | 'desc' = 'asc';
   screenWidth: number;
@@ -28,6 +29,7 @@ export class AccordianTableComponent {
 
   ngOnInit(): void {
     this.screenWidth = window.innerWidth;
+    console.log('AccordianTableComponent - isCardiologyFilter:', this.isCardiologyFilter);
   }
 
   @HostListener('window:resize', ['$event'])
