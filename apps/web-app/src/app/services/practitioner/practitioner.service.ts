@@ -30,6 +30,12 @@ export class PractitionerService {
     );
   }
 
+  getPractitionerByUserId(userId: string): Observable<PractitionerDto> {
+    return this.http.get<ApiResponse<PractitionerDto>>(`${this.apiUrl}/by-user/${userId}`).pipe(
+      map(response => response.data)
+    );
+  }
+
   // getDoctorById(id: string): Observable<DoctorDto> {
   //   return this.http.get<ApiResponse<DoctorDto>>(`${this.apiUrl}/${id}`).pipe(
   //     map(response => response.data)

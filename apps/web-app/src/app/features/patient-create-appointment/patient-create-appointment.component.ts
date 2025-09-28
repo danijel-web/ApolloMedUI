@@ -16,6 +16,7 @@ import { AppSelectComponent } from '../patient-review/components/app-select/app-
 import { AppDatePickerComponent } from '../../shared/components/app-date-picker/app-date-picker.component';
 import { AppTimePickerComponent } from '../../shared/components/app-time-picker/app-time-picker.component';
 import { TranslationService } from '@shared/services/translation.service';
+import { HomeService } from '../../services/api/home.service';
 
 @Component({
     selector: 'app-patient-create-appointment',
@@ -115,7 +116,8 @@ export class PatientCreateAppointmentComponent implements OnInit {
         private appointmentService: AppointmentService,
         private fb: FormBuilder,
         private toastr: ToastrService,
-        private translationService: TranslationService // <-- Inject here
+        private translationService: TranslationService,
+        private homeService: HomeService
     ) {
         this.patientId = this.route.snapshot.paramMap.get('patientId') || '';
         if (this.patientId) {
@@ -180,9 +182,9 @@ export class PatientCreateAppointmentComponent implements OnInit {
     private loadDoctorData() {
         this.isLoading = true;
         this.error = '';
-        // For now, using doctor ID 1
-        const PractitionerId = "FC7D1FB4-671A-4517-B0CF-5EF15FAAE595";
-        this.practitionerService.getPractitionerById(PractitionerId).subscribe({
+        
+        // Get current user's practitioner information
+        this.homeService.getCurrentUserPractitioner().subscribe({
             next: (data) => {
                 console.log('Practitioner data:', data);
                 this.practitionerInfo = data;
