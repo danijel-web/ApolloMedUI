@@ -52,7 +52,7 @@
         </div>
         <div class="mt-[var(--mt_32)]">
           <app-accordian-table [data]="tableData" [expandedIndexes]="historyExpandedIndexes"
-            [isCardiologyFilter]="selectedDepartmentCode === 'KAR'"
+            [isCardiologyFilter]="isCardiologyFilter"
             (expandedIndexesChange)="onHistoryExpandedIndexesChange($event)">
           </app-accordian-table>
         </div>
@@ -62,14 +62,14 @@
 
   <div class="flex flex-col gap-[var(--gap_24)]" 
   [ngClass]="screenWidth > 1225 ? 'w-1/2' : 'w-full'"
-  [class.cardiology-panel]="selectedDepartmentCode === 'KAR'">
+  [class.cardiology-panel]="isCardiologyFilter">
     <div class="flex flex-row justify-between items-center">
       <p class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
                 text-[var(--color-content_22)] font-[var(--font_semi)]">
-        <span *ngIf="selectedDepartmentCode === 'KAR'" class="cardiology-title text-[var(--color-content_22)] font-[var(--font_semi)] !text-[var(--color-content_22)] !font-[var(--font_semi)]">
+        <span *ngIf="isCardiologyFilter" class="cardiology-title text-[var(--color-content_22)] font-[var(--font_semi)] !text-[var(--color-content_22)] !font-[var(--font_semi)]">
           {{ 'CARDIOLOGY' | translate }} (CARD)
         </span>
-        <span *ngIf="selectedDepartmentCode !== 'KAR'">{{ tableTitle(selectedDepartmentCode) | translate }} ({{ selectedDepartmentCode }})</span>
+        <span *ngIf="!isCardiologyFilter">{{ tableTitle(selectedDepartmentCode) | translate }} ({{ selectedDepartmentCode }})</span>
       </p>
       <button class="text-[var(--color-content_94)] hover:text-[var(--color-content_96)]" (click)="onClose()">
         <mat-icon>close</mat-icon>
@@ -129,7 +129,7 @@
         </div>
         <div class="mt-[var(--mt_32)]">
           <app-accordian-table [data]="filterTableData" [expandedIndexes]="filterExpandedIndexes"
-            [isCardiologyFilter]="selectedDepartmentCode === 'KAR'"
+            [isCardiologyFilter]="isCardiologyFilter"
             (expandedIndexesChange)="onFilterExpandedIndexesChange($event)">
           </app-accordian-table>
         </div>

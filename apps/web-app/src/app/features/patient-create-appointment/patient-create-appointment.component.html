@@ -110,6 +110,11 @@
           placeholder="{{ 'SELECT_TIME' | translate }}">
         </app-time-picker>
       </div>
+      <div class="flex items-center gap-2 mt-2">
+        <mat-spinner *ngIf="isCheckingConflict" diameter="16"></mat-spinner>
+        <span *ngIf="isCheckingConflict" class="text-sm text-gray-600">Checking appointment availability...</span>
+        <span *ngIf="hasConflict && !isCheckingConflict" class="text-sm text-red-500">⚠️ This time slot is already booked for {{ practitionerInfo?.fullName || 'the practitioner' }}</span>
+      </div>
       <span *ngIf="visitDateError" class="text-red-500 text-sm mt-[var(--mt_4)]">{{ visitDateError }}</span>
     </div>
 
@@ -133,7 +138,7 @@
     <div class="flex justify-end gap-3">
       <button mat-raised-button color="primary" type="button"
         class="!bg-[#0880EA] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#0769c5] flex items-center justify-center gap-2"
-        (click)="submitForm()" [disabled]="loading">
+        (click)="submitForm()" [disabled]="loading || hasConflict || isCheckingConflict">
         <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
         <p *ngIf="!loading" class="py-1">{{ (selectedAppointment && selectedAppointment !== 'Create new' ? 'CONTINUE' : 'CREATE_EVENT') | translate }}</p>
       </button>

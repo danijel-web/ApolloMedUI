@@ -38,4 +38,13 @@ export class AppointmentService {
     const url = `${this.apiUrl}/${appointmentId}`;
     return this.http.get<ApiResponse<any>>(url);
   }
+
+  checkAppointmentConflict(practitionerId: string, appointmentDateTime: string): Observable<{success: boolean, data: boolean, message: string}> {
+    const url = `${this.apiUrl}/check-conflict`;
+    const params = {
+      practitionerId: practitionerId,
+      appointmentDateTime: appointmentDateTime
+    };
+    return this.http.get<{success: boolean, data: boolean, message: string}>(url, { params });
+  }
 } 

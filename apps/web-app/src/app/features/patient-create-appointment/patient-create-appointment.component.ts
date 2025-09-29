@@ -8,6 +8,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormsModule } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
 // import { AppDateTimePickerComponent } from '../../shared/components/app-date-time-picker/app-date-time-picker.component';
@@ -16,6 +17,8 @@ import { AppSelectComponent } from '../patient-review/components/app-select/app-
 import { AppDatePickerComponent } from '../../shared/components/app-date-picker/app-date-picker.component';
 import { AppTimePickerComponent } from '../../shared/components/app-time-picker/app-time-picker.component';
 import { TranslationService } from '@shared/services/translation.service';
+import { HomeService } from '../../services/api/home.service';
+import { ConflictDialogComponent } from './conflict-dialog.component';
 
 @Component({
     selector: 'app-patient-create-appointment',
@@ -27,6 +30,7 @@ import { TranslationService } from '@shared/services/translation.service';
         FormsModule,
         MatRadioModule,
         MatProgressSpinnerModule,
+        MatDialogModule,
         AppInputComponent,
         // AppDateTimePickerComponent,
         TranslateModule,
@@ -83,6 +87,10 @@ export class PatientCreateAppointmentComponent implements OnInit {
     isVisitReasonValid = false;
     isVisitDateValid = true;
 
+    // Conflict checking
+    isCheckingConflict = false;
+    hasConflict = false;
+
     // Status mapping
     private readonly STATUS_MAP = {
         'Draft': 0,
@@ -115,7 +123,9 @@ export class PatientCreateAppointmentComponent implements OnInit {
         private appointmentService: AppointmentService,
         private fb: FormBuilder,
         private toastr: ToastrService,
-        private translationService: TranslationService // <-- Inject here
+        private translationService: TranslationService,
+        private homeService: HomeService,
+        private dialog: MatDialog
     ) {
         this.patientId = this.route.snapshot.paramMap.get('patientId') || '';
         if (this.patientId) {
@@ -180,14 +190,44 @@ export class PatientCreateAppointmentComponent implements OnInit {
     private loadDoctorData() {
         this.isLoading = true;
         this.error = '';
-        // For now, using doctor ID 1
-        const PractitionerId = "FC7D1FB4-671A-4517-B0CF-5EF15FAAE595";
-        this.practitionerService.getPractitionerById(PractitionerId).subscribe({
+        
+        this.homeService.getCurrentUserPractitioner().subscribe({
             next: (data) => {
                 console.log('Practitioner data:', data);
                 this.practitionerInfo = data;
                 this.practitionerValue = data.fullName;
                 this.isLoading = false;
+            },
+            error: (err) => {
+                this.error = 'Failed to load practitioner information';
+                this.isLoading = false;
+                console.error('Error loading practitioner data:', err);
+            }
+        });
+    }
+
+    private loadDoctorDataAndCheckConflict() {
+        console.log('Loading doctor data and checking conflict...');
+        this.isLoading = true;
+        this.error = '';
+        
+        this.homeService.getCurrentUserPractitioner().subscribe({
+            next: (data) => {
+                console.log('Practitioner data loaded:', data);
+                this.practitionerInfo = data;
+                this.practitionerValue = data.fullName;
+                this.isLoading = false;
+                
+                console.log('Practitioner info set, checking if visit date is valid:', this.isVisitDateValid);
+                console.log('Visit date value:', this.visitDateValue);
+                
+                // Now that practitioner info is loaded, check for conflicts
+                if (this.isVisitDateValid) {
+                    console.log('Calling conflict check after loading practitioner data');
+                    this.checkAppointmentConflict();
+                } else {
+                    console.log('Visit date not valid, skipping conflict check');
+                }
             },
             error: (err) => {
                 this.error = 'Failed to load practitioner information';
@@ -419,6 +459,8 @@ export class PatientCreateAppointmentComponent implements OnInit {
     }
 
     onVisitDateChange(value: string, type: 'date' | 'time') {
+        console.log('onVisitDateChange called with value:', value, 'type:', type);
+        
         if (type === 'date') {
             this.visitDate = value;
         } else {
@@ -428,6 +470,25 @@ export class PatientCreateAppointmentComponent implements OnInit {
         this.isVisitDateValid = this.visitDate.length > 0 && this.visitTime.length > 0;
         this.visitDateError = this.isVisitDateValid ? '' : 'VISIT_DATE_TIME_IS_REQUIRED';
         this.showError.visitDate = !this.isVisitDateValid;
+        
+        console.log('After date/time change - visitDate:', this.visitDate, 'visitTime:', this.visitTime);
+        console.log('isVisitDateValid:', this.isVisitDateValid, 'visitDateValue:', this.visitDateValue);
+        console.log('practitionerInfo available:', !!this.practitionerInfo, 'practitionerInfo.id:', this.practitionerInfo?.practitionerId);
+        
+        // Check for conflicts when both date and time are set
+        if (this.isVisitDateValid) {
+            // Ensure practitioner info is loaded before checking conflicts
+            if (this.practitionerInfo?.practitionerId) {
+                console.log('Practitioner info available, calling conflict check directly');
+                this.checkAppointmentConflict();
+            } else {
+                console.log('Practitioner info not available, loading it first');
+                // If practitioner info is not loaded yet, load it first
+                this.loadDoctorDataAndCheckConflict();
+            }
+        } else {
+            console.log('Visit date not valid, skipping conflict check');
+        }
     }
 
     private splitVisitDateTime(dateTime: string) {
@@ -445,13 +506,26 @@ export class PatientCreateAppointmentComponent implements OnInit {
     }
 
     private combineVisitDateTime() {
+        console.log('combineVisitDateTime called - visitDate:', this.visitDate, 'visitTime:', this.visitTime);
+        
         // Combine visitDate and visitTime into ISO string for visitDateValue
         if (this.visitDate && this.visitTime) {
             // visitDate is MM/DD/YYYY, visitTime is HH:mm:ss
             const [mm, dd, yyyy] = this.visitDate.split('/');
             const [hh, min, ss] = this.visitTime.split(':');
-            const dateObj = new Date(`${yyyy}-${mm}-${dd}T${hh}:${min}:${ss}Z`);
+            console.log('Parsed date parts - mm:', mm, 'dd:', dd, 'yyyy:', yyyy);
+            console.log('Parsed time parts - hh:', hh, 'min:', min, 'ss:', ss);
+            
+            const dateString = `${yyyy}-${mm}-${dd}T${hh}:${min}:${ss}Z`;
+            console.log('Constructed date string:', dateString);
+            
+            const dateObj = new Date(dateString);
+            console.log('Created date object:', dateObj);
+            
             this.visitDateValue = dateObj.toISOString();
+            console.log('Final visitDateValue:', this.visitDateValue);
+        } else {
+            console.log('Cannot combine date/time - missing values. visitDate:', this.visitDate, 'visitTime:', this.visitTime);
         }
     }
 
@@ -578,5 +652,65 @@ export class PatientCreateAppointmentComponent implements OnInit {
             date.setMinutes(0, 0, 0);
         }
         return date.toISOString();
+    }
+
+    private checkAppointmentConflict() {
+        console.log('Checking conflict - practitionerInfo:', this.practitionerInfo);
+        console.log('Checking conflict - visitDateValue:', this.visitDateValue);
+        
+        if (!this.practitionerInfo?.practitionerId || !this.visitDateValue) {
+            console.warn('Cannot check conflict: practitionerInfo.id or visitDateValue is missing');
+            console.warn('practitionerInfo:', this.practitionerInfo);
+            console.warn('visitDateValue:', this.visitDateValue);
+            return;
+        }
+
+        this.isCheckingConflict = true;
+        this.hasConflict = false;
+
+        console.log('Calling conflict check API with practitionerId:', this.practitionerInfo.practitionerId, 'and dateTime:', this.visitDateValue);
+
+        this.appointmentService.checkAppointmentConflict(
+            this.practitionerInfo.practitionerId, 
+            this.visitDateValue
+        ).subscribe({
+            next: (response) => {
+                console.log('Conflict check response:', response);
+                this.isCheckingConflict = false;
+                this.hasConflict = response.data;
+                
+                if (this.hasConflict) {
+                    console.log('Conflict detected, showing dialog');
+                    this.showConflictDialog();
+                } else {
+                    console.log('No conflict detected');
+                }
+            },
+            error: (error) => {
+                this.isCheckingConflict = false;
+                console.error('Error checking appointment conflict:', error);
+                // Show a toast message to the user
+                this.toastr.warning('Unable to check for appointment conflicts. Please try again.', 'Warning');
+            }
+        });
+    }
+
+    private showConflictDialog() {
+        const practitionerName = this.practitionerInfo?.fullName || 'the selected practitioner';
+        const dialogRef = this.dialog.open(ConflictDialogComponent, {
+            width: '400px',
+            data: {
+                message: `This time slot is already booked for ${practitionerName}. Please choose a different date or time.`,
+                title: 'Time Slot Unavailable'
+            }
+        });
+
+        dialogRef.afterClosed().subscribe(result => {
+            if (result === 'change') {
+                // User wants to change the time
+                this.visitDateValue = this.roundToNextHalfHour(new Date().toISOString());
+                this.splitVisitDateTime(this.visitDateValue);
+            }
+        });
     }
 } 

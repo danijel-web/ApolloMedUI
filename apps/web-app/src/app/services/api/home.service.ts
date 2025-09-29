@@ -1,9 +1,11 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { switchMap } from 'rxjs/operators';
 import { environment } from '@web/environments/environment'; // Use relative path
 import { ApiResponse } from '@shared/models/api-response.model';
 import { Speciality } from '@shared/models/speciality.model';
+import { PractitionerService, PractitionerDto } from '../practitioner/practitioner.service';
 // Removed IEnumerable import
 
 @Injectable({
@@ -12,6 +14,7 @@ import { Speciality } from '@shared/models/speciality.model';
 export class HomeService {
   private http = inject(HttpClient);
   private apiUrl = environment.apiBaseUrl || '';
+  private practitionerService = inject(PractitionerService);
 
   constructor() {
     if (!this.apiUrl) {
@@ -31,6 +34,12 @@ export class HomeService {
 
   getCurrentUser(): Observable<{ userId: string, userName: string }> {
     return this.http.get<{ userId: string, userName: string }>(`${this.apiUrl}/UserNotes/current-user`);
+  }
+
+  getCurrentUserPractitioner(): Observable<PractitionerDto> {
+    return this.getCurrentUser().pipe(
+      switchMap(user => this.practitionerService.getPractitionerByUserId(user.userId))
+    );
   }
 
 }
