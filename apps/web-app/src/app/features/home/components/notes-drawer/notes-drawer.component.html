@@ -3,25 +3,23 @@
 
         <!-- Header -->
         <div class="flex items-center justify-between p-[var(--p_12)] border-b border-[var(--color-content_4)]">
-            <div class="flex items-center  gap-[var(--gap_8)]">
+            <div class="flex items-center gap-[var(--gap_8)]">
                 <mat-icon (click)="close.emit()" class="cursor-pointer">chevron_left</mat-icon>
                 <span class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
                              mr-[var(--mr_16)] text-[var(--color-content_76)]">Notes</span>
-                <app-input *ngIf="assignPatient" [(value)]="assignedPatientName" placeholder="{{ 'SEARCH_BY_PATIENT_NAME_OR_ID' | translate }}..."></app-input>
-                <div class="flex flex-row items-center px-[var(--px_12)] py-[var(--py_8)] text-[var(--color-content_3)] bg-[var(--color-content_48)] rounded-[var(--rounded_8)] cursor-pointer w-fit" (click)="assignPatient = !assignPatient">
+                <div class="flex flex-row items-center px-[var(--px_12)] py-[var(--py_8)] text-[var(--color-content_3)] bg-[var(--color-content_48)] rounded-[var(--rounded_8)] cursor-pointer w-fit" 
+                     (click)="saveNote()" 
+                     [class.opacity-50]="loading || !notesText.trim()"
+                     [class.cursor-not-allowed]="loading || !notesText.trim()">
                     <mat-icon class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] !w-[var(--w_16)] !h-[var(--h_16)] text-[var(--color-content_76)]">person_edit</mat-icon>
                     <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px]
                     3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
                      font-[var(--font_semi)]  ml-[var(--ml_4)]">{{ 'ASSIGN_TO_PATIENT' | translate }}</div>
                 </div>
             </div>
-            <div class="flex gap-[var(--gap_16)] mr-[var(--mr_8)]">
-                <mat-icon class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] !w-[var(--w_20)] !h-[var(--h_20)] !text-[var(--color-content_2)]">search</mat-icon>
-                <mat-icon class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] !w-[var(--w_20)] !h-[var(--h_20)] !text-[var(--color-content_2)]">delete</mat-icon>
-            </div>
-            <ng-template #loadingTpl>
+            <div *ngIf="loading" class="mr-[var(--mr_8)]">
                 <mat-spinner diameter="20"></mat-spinner>
-            </ng-template>
+            </div>
         </div>
 
         <!-- Body -->

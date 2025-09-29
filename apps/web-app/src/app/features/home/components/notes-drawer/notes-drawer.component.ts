@@ -26,9 +26,6 @@ export class NotesDrawerComponent implements OnInit {
   notesText = '';
   rows = 8;
 
-  assignPatient = false;
-
-  assignedPatientName = '';
 
   constructor(private patientService: PatientService, private snackBar: MatSnackBar, private cdr: ChangeDetectorRef) { }
 

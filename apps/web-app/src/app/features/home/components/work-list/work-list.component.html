@@ -52,16 +52,13 @@
     [ngClass]="workList.length > 0 ? '' : 'flex justify-center items-center'"  [ngStyle]="{ height: workListItemsHeight }">
     <div *ngIf="workList.length > 0; else emptyWorkList" >
       <div *ngFor="let item of workList" class="px-[var(--px_14)]">
-        <div class="flex  worklist-row pt-[var(--pt_4)] pb-[var(--pb_3)] border-b border-[var(--color-content_46)] justify-between cursor-pointer"
+        <div class="flex  worklist-row pt-[var(--pt_4)] pb-[var(--pb_3)] border-b border-[var(--color-content_46)] justify-between"
           [ngClass]="{'border-b-0': item.showNotes}">
 
           <!-- patient info -->
           <div class="flex items-center worklist-row-main min-w-0">
-            <span  class="mt-[var(--mt_6)]" (click)="openNotes(item)" matTooltip="Add Note">
+            <span  class="mt-[var(--mt_6)] cursor-pointer" (click)="openNotes(item)" matTooltip="Add patient note">
               <mat-icon class="!w-[var(--w_22)] !h-[var(--h_22)]  3xl:!text-[22px] 2xl:!text-[19.8px] !text-[17.6px]">note_add_none</mat-icon>
-            </span>
-            <span  class="mt-[var(--mt_6)] ml-[var(--ml_12)]">
-              <mat-icon class="!w-[var(--w_22)] !h-[var(--h_22)]  3xl:!text-[22px] 2xl:!text-[19.8px] !text-[17.6px]">calendar_month</mat-icon>
             </span>
             <span class="3xl:!text-[17px] 2xl:!text-[15.5px] !text-[13.5px]  3xl:!leading-[22px] 2xl:!leading-[19.5px] !leading-[17.5px] 
             ml-[var(--ml_12)] text-[var(--color-content_76)] truncate whitespace-nowrap overflow-hidden">
@@ -85,7 +82,7 @@
                 text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] px-[var(--px_10)]  cursor-pointer px-[var(--px_10)] py-[var(--py_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)]" >
               {{ 'MESSAGES' | translate }}
             </button>
-            <div class="ml-[var(--ml_20)] icon-hover-hide" (click)="item.notes?.length > 0 && (item.showNotes = !item.showNotes)"
+            <div class="ml-[var(--ml_20)] icon-hover-hide cursor-pointer" (click)="item.notes?.length > 0 && (item.showNotes = !item.showNotes)"
               [style.visibility]="item.notes?.length > 0 ? 'visible' : 'hidden'">
               <mat-icon class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] text-[var(--color-content_95)] mt-[var(--mt_4)] !w-[var(--w_20)] !h-[var(--h_20)]">
                 {{ item.showNotes ? 'expand_less' : 'expand_more' }}
@@ -121,7 +118,7 @@
 
   <!-- Print Button -->
   <div class="ml-[var(--ml_24)] mb-[var(--mb_12)]">
-    <button class="flex flex-row items-center bg-[var(--color-content_48)] px-[var(--px_10)] py-[var(--py_8)] rounded-[var(--rounded_8)]">
+    <button class="flex flex-row items-center bg-[var(--color-content_48)] px-[var(--px_10)] py-[var(--py_8)] rounded-[var(--rounded_8)] opacity-50 cursor-not-allowed" disabled>
       <mat-icon class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] !w-[var(--w_15)] !h-[var(--h_15)] !text-[var(--color-content_3)]">print</mat-icon>
       <p class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
         font-[var(--font_semi)] text-[var(--color-content_3)]">{{ 'PRINT' | translate }}</p>
@@ -141,10 +138,10 @@
     <p class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px] text-[var(--color-content_76)]">{{ 'NOTES' | translate }}</p>
 
     <div class="flex items-center">
-      <div matTooltip="Download all" class="rounded-[var(--rounded_8)] bg-[var(--color-content_51)] w-[var(--w_27)] h-[var(--h_27)] mr-[var(--mr_6)] flex items-center justify-center">
+      <div matTooltip="Download all" class="rounded-[var(--rounded_8)] bg-[var(--color-content_51)] w-[var(--w_27)] h-[var(--h_27)] mr-[var(--mr_6)] flex items-center justify-center opacity-50 cursor-not-allowed">
         <mat-icon class="3xl:!text-[15px] !text-[13.5px] !w-[var(--w_15)] !h-[var(--h_15)]">download</mat-icon>
       </div>
-      <div matTooltip="Delete all" class="rounded-[var(--rounded_8)] bg-[var(--color-content_51)]  w-[var(--w_27)] h-[var(--h_27)] flex items-center justify-center">
+      <div matTooltip="Delete all" class="rounded-[var(--rounded_8)] bg-[var(--color-content_51)]  w-[var(--w_27)] h-[var(--h_27)] flex items-center justify-center opacity-50 cursor-not-allowed">
         <mat-icon class="3xl:!text-[15px] !text-[13.5px] !w-[var(--w_15)] !h-[var(--h_15)]">delete</mat-icon>
       </div>
     </div>
