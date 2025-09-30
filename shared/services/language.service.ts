@@ -21,7 +21,6 @@ export class LanguageService {
     const urlLang = urlParams.get('lang');
 
     if (urlLang) {
-      console.log('🔗 Language from URL parameter:', urlLang);
       // URL parameter takes highest priority
       this.translate.use(urlLang);
       this.translationService.switchLanguage(urlLang);
