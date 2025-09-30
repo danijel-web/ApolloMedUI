@@ -133,7 +133,38 @@ export class PatientOverviewComponent implements OnInit {
   onAgeSort(direction: 'asc' | 'desc') {
     this.sortKey = 'age';
     this.sortDirection = direction;
-    this.loadPatients();
+    
+    // Start with the base patient list (respecting gender filter if applied)
+    let patientsToSort = this.selectedGender 
+      ? this.patients.filter(p => p.gender === this.selectedGender)
+      : this.patients;
+    
+    // Calculate age and sort locally
+    const patientsWithAge = patientsToSort.map(p => ({
+      ...p,
+      calculatedAge: this.calculateAge(p.birthday)
+    }));
+
+    if (direction === 'asc') {
+      // Youngest to oldest (ascending age: 0 -> 100)
+      this.filteredPatients = patientsWithAge.sort((a, b) => a.calculatedAge - b.calculatedAge);
+    } else {
+      // Oldest to youngest (descending age: 100 -> 0)
+      this.filteredPatients = patientsWithAge.sort((a, b) => b.calculatedAge - a.calculatedAge);
+    }
+  }
+
+  private calculateAge(birthday: string): number {
+    const birthDate = new Date(birthday);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    
+    return age;
   }
 
   onGenderFilter(gender: string | null) {
