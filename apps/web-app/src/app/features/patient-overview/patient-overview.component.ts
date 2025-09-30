@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { Component, Inject, OnInit, OnDestroy, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { SharedUiModule } from '../../shared/angular-material.module';
 import { TranslateModule } from '@ngx-translate/core';
@@ -8,9 +8,9 @@ import { Title } from '@angular/platform-browser';
 import { LanguageService } from '@shared/services/language.service';
 import { TopMenuComponent } from '../home/components/top-menu/top-menu.component';
 import { SortButtonComponent } from './components/sort-button/sort-button.component';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { PatientService, Patient } from '../../services/patient/patient.service';
-import { debounceTime, distinctUntilChanged, Subject, catchError, of } from 'rxjs';
+import { debounceTime, distinctUntilChanged, Subject, catchError, of, filter, Subscription } from 'rxjs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatIconModule } from '@angular/material/icon';
 import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
@@ -32,7 +32,7 @@ import { AppInputComponent } from '../../shared/components/app-input/app-input.c
   templateUrl: './patient-overview.component.html',
   styleUrl: './patient-overview.component.css'
 })
-export class PatientOverviewComponent implements OnInit {
+export class PatientOverviewComponent implements OnInit, OnDestroy {
   constructor(
     private languageService: LanguageService,
     private authService: AuthService,
@@ -54,6 +54,7 @@ export class PatientOverviewComponent implements OnInit {
   error: string | null = null;
   appointmentId: string | null = null;
   private searchSubject = new Subject<string>();
+  private routerSubscription?: Subscription;
 
   async ngOnInit(): Promise<void> {
     this.titleService.setTitle('ApolloMed | Patient Overview');
@@ -78,8 +79,24 @@ export class PatientOverviewComponent implements OnInit {
       this.loadPatients();
     });
 
+    // Subscribe to router events to refresh data when navigating to this page
+    this.routerSubscription = this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd),
+      filter((event: NavigationEnd) => event.url.includes('/patient-overview'))
+    ).subscribe(() => {
+      console.log('Patient Overview: Refreshing data after navigation');
+      this.loadPatients();
+    });
+
     // Initial load
     this.loadPatients();
+  }
+
+  ngOnDestroy(): void {
+    // Clean up subscription
+    if (this.routerSubscription) {
+      this.routerSubscription.unsubscribe();
+    }
   }
 
   private loadPatients() {
@@ -127,7 +144,25 @@ export class PatientOverviewComponent implements OnInit {
   onVisitDateSort(direction: 'asc' | 'desc') {
     this.sortKey = 'visitDate';
     this.sortDirection = direction;
-    this.loadPatients();
+    
+    // Start with the base patient list (respecting gender filter if applied)
+    let patientsToSort = this.selectedGender 
+      ? this.patients.filter(p => p.gender === this.selectedGender)
+      : [...this.patients];
+
+    // Sort by lastVisitDate
+    this.filteredPatients = patientsToSort.sort((a, b) => {
+      const dateA = a.lastVisitDate ? new Date(a.lastVisitDate).getTime() : 0;
+      const dateB = b.lastVisitDate ? new Date(b.lastVisitDate).getTime() : 0;
+      
+      if (direction === 'desc') {
+        // Newest first (most recent dates first)
+        return dateB - dateA;
+      } else {
+        // Oldest first (oldest dates first)
+        return dateA - dateB;
+      }
+    });
   }
 
   onAgeSort(direction: 'asc' | 'desc') {
