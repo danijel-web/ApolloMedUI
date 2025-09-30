@@ -609,7 +609,16 @@ export class PatientCreateAppointmentComponent implements OnInit {
     }
 
     closeForm() {
-        this.router.navigate(['/patient-overview']);
+        // Check if user came from a shortcut on home page
+        const shortcutDest = localStorage.getItem('shortcut_destination');
+        if (shortcutDest) {
+            // User came from shortcut, go back to home
+            localStorage.removeItem('shortcut_destination');
+            this.router.navigate(['/home']);
+        } else {
+            // User came from elsewhere, go to patient overview
+            this.router.navigate(['/patient-overview']);
+        }
     }
 
 

@@ -168,7 +168,9 @@ export class RecentPatientsComponent implements OnInit {
   }
 
   createVisit(patientId: string) {
-			this.router.navigate(['/patient', patientId, 'create-appointment']);
+		// Set flag so closing the form returns to home screen
+		localStorage.setItem('shortcut_destination', 'recent_patients');
+		this.router.navigate(['/patient', patientId, 'create-appointment']);
 	}
 
 	viewPatient(patientId: string) {

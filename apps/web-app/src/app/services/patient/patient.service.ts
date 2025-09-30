@@ -245,7 +245,7 @@ export class PatientService {
       }
     }
 
-    return this.http.get<ApiResponse<Patient[]>>(`${this.apiUrl}/list`, { params }).pipe(
+    return this.http.get<ApiResponse<Patient[]>>(`${this.apiUrl}/list-with-visits`, { params }).pipe(
       map(response => response.data || [])
     );
   }
