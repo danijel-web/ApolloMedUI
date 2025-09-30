@@ -74,18 +74,21 @@
             class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
             !rounded-[var(--rounded_4)] !text-[var(--color-content_97)] !border-[var(--color-content_39)] !pl-[var(--pl_16)] !pr-[var(--pr_40)] !py-[var(--py_11)] !text-[var(--color-content_9)]"
             [matMenuTriggerFor]="genderMenu">
-            {{ 'GENDER' | translate }}
+            {{ selectedGender ? (selectedGender === 'Male' ? ('MALE' | translate) : ('FEMALE' | translate)) : ('GENDER' | translate) }}
           </button>
           <mat-icon class="absolute right-[var(--right_4)] !text-[var(--color-content_9)] pointer-events-none">
             {{ genderTrigger.menuOpen ? 'arrow_drop_up' : 'arrow_drop_down' }}
           </mat-icon>
           
           <mat-menu #genderMenu="matMenu" xPosition="after">
-            <button mat-menu-item (click)="onGenderSort('male')" class="!text-sm !px-4 !py-2">
-              {{ 'MEN_FIRST' | translate }}
+            <button mat-menu-item (click)="onGenderFilter(null)" class="!text-sm !px-4 !py-2">
+              {{ 'ALL' | translate }}
             </button>
-            <button mat-menu-item (click)="onGenderSort('female')" class="!text-sm !px-4 !py-2">
-              {{ 'WOMEN_FIRST' | translate }}
+            <button mat-menu-item (click)="onGenderFilter('Male')" class="!text-sm !px-4 !py-2">
+              {{ 'MALE' | translate }}
+            </button>
+            <button mat-menu-item (click)="onGenderFilter('Female')" class="!text-sm !px-4 !py-2">
+              {{ 'FEMALE' | translate }}
             </button>
           </mat-menu>
         </div>
@@ -128,13 +131,13 @@
       </div>
 
       <!-- Empty State -->
-      <div *ngIf="!isLoading && !error && patients.length === 0" class="px-[var(--px_24)] py-[var(--py_16)] text-center text-[var(--color-content_96)]">
+      <div *ngIf="!isLoading && !error && filteredPatients.length === 0" class="px-[var(--px_24)] py-[var(--py_16)] text-center text-[var(--color-content_96)]">
         {{ 'NO_PATIENTS_FOUND' | translate }}
       </div>
 
       <!-- Patient List -->
-      <div *ngIf="!isLoading && !error && patients.length > 0">
-        <div *ngFor="let patient of patients" class="group px-[var(--px_24)] text-[var(--color-content_76)] transition-all duration-150
+      <div *ngIf="!isLoading && !error && filteredPatients.length > 0">
+        <div *ngFor="let patient of filteredPatients" class="group px-[var(--px_24)] text-[var(--color-content_76)] transition-all duration-150
              bg-transparent hover:bg-[var(--color-content_73)] hover:shadow hover:z-10 relative">
 
           <div class="flex items-center justify-between w-full h-full border-b border-[var(--color-content_93)] py-[var(--py_12)]">
@@ -145,7 +148,13 @@
               <!-- Last visit (only visible on hover) -->
               <span class="mx-[var(--mx_12)] text-[var(--color-content_98)] hidden group-hover:inline-block whitespace-nowrap">
                 |
-                <span class="ml-[var(--ml_2)] 4xl:!text-[15px] !text-[13.5px]  4xl:!leading-[20px] !leading-[18px]">{{ 'LAST_VISIT_LABEL' | translate }}: {{patient.lastVisitDate}}</span>
+                <span class="ml-[var(--ml_2)] 4xl:!text-[15px] !text-[13.5px]  4xl:!leading-[20px] !leading-[18px]">
+                  {{ 'LAST_VISIT_LABEL' | translate }}: 
+                  <ng-container *ngIf="patient.lastVisitDate; else noVisit">
+                    {{patient.lastVisitDate | date:'d.M.yyyy'}}
+                  </ng-container>
+                  <ng-template #noVisit>-</ng-template>
+                </span>
               </span>
             </div>
 

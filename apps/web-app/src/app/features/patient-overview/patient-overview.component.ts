@@ -47,7 +47,9 @@ export class PatientOverviewComponent implements OnInit {
   public searchTerm: string = '';
   sortKey: string | null = null;
   sortDirection: 'asc' | 'desc' | null = null;
+  selectedGender: string | null = null;
   patients: Patient[] = [];
+  filteredPatients: Patient[] = [];
   isLoading: boolean = false;
   error: string | null = null;
   appointmentId: string | null = null;
@@ -97,6 +99,7 @@ export class PatientOverviewComponent implements OnInit {
     ).subscribe({
       next: (patients) => {
         this.patients = Array.isArray(patients) ? patients : [];
+        this.applyGenderFilter();
         this.isLoading = false;
       },
       error: (error) => {
@@ -105,6 +108,14 @@ export class PatientOverviewComponent implements OnInit {
         this.isLoading = false;
       }
     });
+  }
+
+  private applyGenderFilter() {
+    if (this.selectedGender) {
+      this.filteredPatients = this.patients.filter(p => p.gender === this.selectedGender);
+    } else {
+      this.filteredPatients = this.patients;
+    }
   }
 
   onSortChange(event: { sortKey: string, direction: 'asc' | 'desc' | null }) {
@@ -125,11 +136,9 @@ export class PatientOverviewComponent implements OnInit {
     this.loadPatients();
   }
 
-  onGenderSort(gender: 'male' | 'female') {
-    this.sortKey = 'gender';
-    // Male first = asc, Female first = desc (or however your backend expects it)
-    this.sortDirection = gender === 'male' ? 'asc' : 'desc';
-    this.loadPatients();
+  onGenderFilter(gender: string | null) {
+    this.selectedGender = gender;
+    this.applyGenderFilter();
   }
 
   onPatientIdSort(direction: 'asc' | 'desc') {
