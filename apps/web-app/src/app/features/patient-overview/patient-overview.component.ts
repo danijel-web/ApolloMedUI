@@ -113,6 +113,31 @@ export class PatientOverviewComponent implements OnInit {
     this.loadPatients();
   }
 
+  onVisitDateSort(direction: 'asc' | 'desc') {
+    this.sortKey = 'visitDate';
+    this.sortDirection = direction;
+    this.loadPatients();
+  }
+
+  onAgeSort(direction: 'asc' | 'desc') {
+    this.sortKey = 'age';
+    this.sortDirection = direction;
+    this.loadPatients();
+  }
+
+  onGenderSort(gender: 'male' | 'female') {
+    this.sortKey = 'gender';
+    // Male first = asc, Female first = desc (or however your backend expects it)
+    this.sortDirection = gender === 'male' ? 'asc' : 'desc';
+    this.loadPatients();
+  }
+
+  onPatientIdSort(direction: 'asc' | 'desc') {
+    this.sortKey = 'patientId';
+    this.sortDirection = direction;
+    this.loadPatients();
+  }
+
   onSearchTermChange(value: string) {
     this.searchTerm = value;
     this.searchSubject.next(value);

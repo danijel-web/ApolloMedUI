@@ -21,18 +21,97 @@
       <label class="block 4xl:!text-[12px] !text-[10.5px]
       4xl:!leading-[16px] 3xl:!leading-[14.5px] !leading-[12.5px]  text-[var(--color-content_96)] mb-[var(--mb_8)]">{{ 'SORT_BY' | translate }}:</label>
       <div class="flex flex-wrap gap-[var(--gap_16)]">
-        <app-sort-button [label]="'VISIT_DATE' | translate" [sortKey]="'visitDate'"
-          [direction]="sortKey === 'visitDate' ? sortDirection : null" (sortChange)="onSortChange($event)">
-        </app-sort-button>
-        <app-sort-button [label]="'AGE' | translate" [sortKey]="'age'" [direction]="sortKey === 'age' ? sortDirection : null"
-          (sortChange)="onSortChange($event)">
-        </app-sort-button>
-        <app-sort-button [label]="'GENDER' | translate" [sortKey]="'gender'" [direction]="sortKey === 'gender' ? sortDirection : null"
-          (sortChange)="onSortChange($event)">
-        </app-sort-button>
-        <app-sort-button [label]="'PATIENT_ID' | translate" [sortKey]="'patientId'"
-          [direction]="sortKey === 'patientId' ? sortDirection : null" (sortChange)="onSortChange($event)">
-        </app-sort-button>
+        <!-- Visit Date with Dropdown -->
+        <div class="flex items-center relative">
+          <button mat-stroked-button
+            #visitDateTrigger="matMenuTrigger"
+            class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
+            !rounded-[var(--rounded_4)] !text-[var(--color-content_97)] !border-[var(--color-content_39)] !pl-[var(--pl_16)] !pr-[var(--pr_40)] !py-[var(--py_11)] !text-[var(--color-content_9)]"
+            [matMenuTriggerFor]="visitDateMenu">
+            {{ 'VISIT_DATE' | translate }}
+          </button>
+          <mat-icon class="absolute right-[var(--right_4)] !text-[var(--color-content_9)] pointer-events-none">
+            {{ visitDateTrigger.menuOpen ? 'arrow_drop_up' : 'arrow_drop_down' }}
+          </mat-icon>
+          
+          <mat-menu #visitDateMenu="matMenu" xPosition="after">
+            <button mat-menu-item (click)="onVisitDateSort('desc')" class="!text-sm !px-4 !py-2">
+              {{ 'NEWEST_FIRST' | translate }}
+            </button>
+            <button mat-menu-item (click)="onVisitDateSort('asc')" class="!text-sm !px-4 !py-2">
+              {{ 'OLDEST_FIRST' | translate }}
+            </button>
+          </mat-menu>
+        </div>
+
+        <!-- Age with Dropdown -->
+        <div class="flex items-center relative">
+          <button mat-stroked-button
+            #ageTrigger="matMenuTrigger"
+            class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
+            !rounded-[var(--rounded_4)] !text-[var(--color-content_97)] !border-[var(--color-content_39)] !pl-[var(--pl_16)] !pr-[var(--pr_40)] !py-[var(--py_11)] !text-[var(--color-content_9)]"
+            [matMenuTriggerFor]="ageMenu">
+            {{ 'AGE' | translate }}
+          </button>
+          <mat-icon class="absolute right-[var(--right_4)] !text-[var(--color-content_9)] pointer-events-none">
+            {{ ageTrigger.menuOpen ? 'arrow_drop_up' : 'arrow_drop_down' }}
+          </mat-icon>
+          
+          <mat-menu #ageMenu="matMenu" xPosition="after">
+            <button mat-menu-item (click)="onAgeSort('asc')" class="!text-sm !px-4 !py-2">
+              {{ 'YOUNGEST_TO_OLDEST' | translate }}
+            </button>
+            <button mat-menu-item (click)="onAgeSort('desc')" class="!text-sm !px-4 !py-2">
+              {{ 'OLDEST_TO_YOUNGEST' | translate }}
+            </button>
+          </mat-menu>
+        </div>
+
+        <!-- Gender with Dropdown -->
+        <div class="flex items-center relative">
+          <button mat-stroked-button
+            #genderTrigger="matMenuTrigger"
+            class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
+            !rounded-[var(--rounded_4)] !text-[var(--color-content_97)] !border-[var(--color-content_39)] !pl-[var(--pl_16)] !pr-[var(--pr_40)] !py-[var(--py_11)] !text-[var(--color-content_9)]"
+            [matMenuTriggerFor]="genderMenu">
+            {{ 'GENDER' | translate }}
+          </button>
+          <mat-icon class="absolute right-[var(--right_4)] !text-[var(--color-content_9)] pointer-events-none">
+            {{ genderTrigger.menuOpen ? 'arrow_drop_up' : 'arrow_drop_down' }}
+          </mat-icon>
+          
+          <mat-menu #genderMenu="matMenu" xPosition="after">
+            <button mat-menu-item (click)="onGenderSort('male')" class="!text-sm !px-4 !py-2">
+              {{ 'MEN_FIRST' | translate }}
+            </button>
+            <button mat-menu-item (click)="onGenderSort('female')" class="!text-sm !px-4 !py-2">
+              {{ 'WOMEN_FIRST' | translate }}
+            </button>
+          </mat-menu>
+        </div>
+
+        <!-- Patient ID with Dropdown -->
+        <div class="flex items-center relative">
+          <button mat-stroked-button
+            #patientIdTrigger="matMenuTrigger"
+            class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
+            !rounded-[var(--rounded_4)] !text-[var(--color-content_97)] !border-[var(--color-content_39)] !pl-[var(--pl_16)] !pr-[var(--pr_40)] !py-[var(--py_11)] !text-[var(--color-content_9)]"
+            [matMenuTriggerFor]="patientIdMenu">
+            {{ 'PATIENT_ID' | translate }}
+          </button>
+          <mat-icon class="absolute right-[var(--right_4)] !text-[var(--color-content_9)] pointer-events-none">
+            {{ patientIdTrigger.menuOpen ? 'arrow_drop_up' : 'arrow_drop_down' }}
+          </mat-icon>
+          
+          <mat-menu #patientIdMenu="matMenu" xPosition="after">
+            <button mat-menu-item (click)="onPatientIdSort('asc')" class="!text-sm !px-4 !py-2">
+              {{ 'ASCENDING' | translate }}
+            </button>
+            <button mat-menu-item (click)="onPatientIdSort('desc')" class="!text-sm !px-4 !py-2">
+              {{ 'DESCENDING' | translate }}
+            </button>
+          </mat-menu>
+        </div>
       </div>
     </div>
 
