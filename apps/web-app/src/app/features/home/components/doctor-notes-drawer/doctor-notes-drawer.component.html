@@ -1,30 +1,50 @@
-<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/10" (click)="close.emit()">
-    <div class="bg-[var(--color-content_73)] w-full max-w-[var(--w_512)] rounded-[var(--rounded_16)] shadow-xl border border-[var(--color-content_16)] flex flex-col overflow-hidden pointer-events-auto animate-fade-in-up"
-        (click)="$event.stopPropagation()">
+<div class="h-[calc(100vh-400px)] p-[var(--p_24)] absolute top-0 w-full" (click)="close.emit()">
+    <div class="bg-[var(--color-content_73)] h-full rounded-[var(--rounded_16)] shadow-xl border border-[var(--color-content_16)] flex flex-col" (click)="$event.stopPropagation()">
 
         <!-- Header -->
-        <div class="flex items-center justify-between px-[var(--px_20)] py-[var(--py_12)] border-b">
-            <div class="flex items-center gap-[var(--gap_8)] text-sm text-[var(--color-content_97)] font-[var(--font_medium)] cursor-pointer" (click)="close.emit()">
-                <mat-icon class="cursor-pointer">arrow_back</mat-icon>
-                <span>Doctor Notes</span>
+        <div class="flex items-center justify-between p-[var(--p_12)] border-b border-[var(--color-content_4)]">
+            <div class="flex items-center gap-[var(--gap_8)]">
+                <mat-icon (click)="close.emit()" class="cursor-pointer">chevron_left</mat-icon>
+                <span class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
+                             mr-[var(--mr_16)] text-[var(--color-content_76)]">{{ 'NOTES' | translate }}</span>
+                <div class="flex flex-row items-center px-[var(--px_12)] py-[var(--py_8)] text-[var(--color-content_3)] bg-[var(--color-content_48)] rounded-[var(--rounded_8)] cursor-pointer w-fit" 
+                     (click)="saveNote()" 
+                     [class.opacity-50]="loading || !notesText.trim()"
+                     [class.cursor-not-allowed]="loading || !notesText.trim()">
+                    <mat-icon class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] !w-[var(--w_16)] !h-[var(--h_16)] text-[var(--color-content_76)]">person_edit</mat-icon>
+                    <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px]
+                    3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
+                     font-[var(--font_semi)] ml-[var(--ml_4)]">{{ isEditMode ? ('UPDATE_NOTE' | translate) : ('ASSIGN_TO_PATIENT' | translate) }}</div>
+                </div>
             </div>
-
-            <button class="text-sm text-blue-600 hover:underline hover:cursor-pointer" (click)="saveNote()"
-                [disabled]="loading">
-                <ng-container *ngIf="!loading; else loadingTpl">
-                    {{ isEditMode ? 'Update Note' : 'Add Note' }}
-                </ng-container>
-            </button>
-            <ng-template #loadingTpl>
+            <div *ngIf="loading" class="mr-[var(--mr_8)]">
                 <mat-spinner diameter="20"></mat-spinner>
-            </ng-template>
+            </div>
         </div>
 
         <!-- Body -->
-        <div class="flex-1 px-[var(--px_20)] py-[var(--py_16)] overflow-y-auto">
-            <p class="text-sm font-semibold text-[var(--color-content_96)] mb-[var(--mb_8)]">New Note</p>
-            <textarea [(ngModel)]="notesText" placeholder="Write something..." rows="8"
-                class="w-full text-sm bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] p-[var(--p_12)] resize-none placeholder-[var(--color-content_94)] focus:border-[var(--color-content_94)] focus:outline-none focus:ring focus:ring-[var(--color-content_93)]"></textarea>
+        <div class="flex-1 px-[var(--px_28)] py-[var(--py_20)] overflow-hidden">
+            <p class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
+                      font-[var(--font_semi)] text-[var(--color-content_4)] mb-[var(--mb_8)]">{{ 'NEW_NOTE' | translate }}</p>
+            <textarea 
+            [rows]="rows" 
+            class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 
+            w-full bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] p-[var(--p_12)] resize-none placeholder-[var(--color-content_94)] form-shadow focus:outline-none focus:border-[var(--color-content_94)] focus:ring-2 focus:ring-[var(--color-content_93)]"
+            [(ngModel)]="notesText" 
+            placeholder="{{ 'WRITE_SOMETHING' | translate }}..." 
+            ></textarea>
+        </div>
+
+        <!-- Footer with Formatting Toolbar -->
+        <div class="flex items-center justify-between p-[var(--p_16)] bg-[var(--color-content_35)] border-b border-[var(--color-content_16)] rounded-b-[var(--rounded_12)]">
+            <div class="flex flex-row gap-[var(--gap_16)]">
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">check_box</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">text_format</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">edit</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">fullscreen</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)] ml-[var(--ml_28)]">undo</mat-icon>
+                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_4)]">redo</mat-icon>
+            </div>
         </div>
 
     </div>

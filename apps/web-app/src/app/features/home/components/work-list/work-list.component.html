@@ -130,6 +130,12 @@
     [patientId]="selectedPatient?.identifier" [appointmentId]="selectedPatient?.appointmentId"
     (close)="closeNotesDrawer()" (noteAdded)="onNoteAdded($event)">
   </app-notes-drawer>
+
+  <!-- Doctor Notes Drawer -->
+  <app-doctor-notes-drawer *ngIf="doctorNotesDrawerVisible" [visible]="doctorNotesDrawerVisible" [userId]="selectedUserId"
+    [editingNote]="editingNote" (close)="closeDoctorNotesDrawer()" (noteAdded)="onDoctorNoteAdded($event)"
+    (noteEdited)="onDoctorNoteEdited($event)">
+  </app-doctor-notes-drawer>
 </div>
 
 <!-- USER NOTES SECTION -->
@@ -166,13 +172,3 @@
     </ng-template>
   </div>
 </div>
-
-<!-- Doctor Notes Drawer -->
-<app-doctor-notes-drawer *ngIf="doctorNotesDrawerVisible" [visible]="doctorNotesDrawerVisible" [userId]="selectedUserId"
-  [editingNote]="editingNote" (close)="closeDoctorNotesDrawer()" (noteAdded)="onDoctorNoteAdded($event)"
-  (noteEdited)="onDoctorNoteEdited($event)">
-</app-doctor-notes-drawer>
-
-
-
-

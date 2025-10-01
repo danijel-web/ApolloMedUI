@@ -75,8 +75,8 @@ export class ActionsComponent implements OnInit {
 
   openCreateDialog(): void {
     const dialogRef = this.dialog.open(ManageShortcutComponent, {
-      width: '90%',
-      maxWidth: '540px',
+      width: '480px',
+      maxWidth: '95vw',
       panelClass: ManageShortcutComponent.PANEL_CLASS,
       disableClose: true,
       data: { actions: this.actions }

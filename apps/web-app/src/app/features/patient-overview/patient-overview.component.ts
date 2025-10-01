@@ -7,7 +7,6 @@ import { AuthService } from '../../services/auth/auth.service';
 import { Title } from '@angular/platform-browser';
 import { LanguageService } from '@shared/services/language.service';
 import { TopMenuComponent } from '../home/components/top-menu/top-menu.component';
-import { SortButtonComponent } from './components/sort-button/sort-button.component';
 import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { PatientService, Patient } from '../../services/patient/patient.service';
 import { debounceTime, distinctUntilChanged, Subject, catchError, of, filter, Subscription } from 'rxjs';
@@ -26,7 +25,6 @@ import { AppInputComponent } from '../../shared/components/app-input/app-input.c
     MatIconModule,
     MatProgressSpinnerModule,
     TopMenuComponent,
-    SortButtonComponent,
     AppInputComponent
   ],
   templateUrl: './patient-overview.component.html',
