@@ -1,17 +1,18 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { UserNotesService, UserNote } from 'apps/web-app/src/app/services/api/user-notes.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-doctor-notes-drawer',
   standalone: true,
   templateUrl: './doctor-notes-drawer.component.html',
   styleUrls: ['./doctor-notes-drawer.component.css'],
-  imports: [SharedUiModule, FormsModule]
+  imports: [SharedUiModule, FormsModule, TranslateModule]
 })
-export class DoctorNotesDrawerComponent {
+export class DoctorNotesDrawerComponent implements OnInit {
 
   @Input() userId: string = '';
   @Input() visible = false;
@@ -22,11 +23,31 @@ export class DoctorNotesDrawerComponent {
 
   loading = false;
   notesText = '';
+  rows = 8;
 
-  constructor(private userNotesService: UserNotesService, private snackBar: MatSnackBar) { }
+  constructor(
+    private userNotesService: UserNotesService, 
+    private snackBar: MatSnackBar,
+    private cdr: ChangeDetectorRef
+  ) { }
+
+  ngOnInit() {
+    this.calculateRows();
+  }
 
   ngOnChanges() {
     this.notesText = this.editingNote?.note || '';
+  }
+
+  @HostListener('window:resize')
+  onResize() {
+    this.calculateRows();
+  }
+
+  private calculateRows() {
+    const availableHeight = window.innerHeight - 500; // Adjusted for modal layout
+    this.rows = Math.max(3, Math.floor(availableHeight / 21)); // minimum 3 rows for usability
+    this.cdr.detectChanges();
   }
 
   get isEditMode(): boolean {
