@@ -49,7 +49,7 @@
     "REFERRALS": "Referrals",
     "PROCEDURES": "Procedures",
     "FINAL_REPORTS": "Final Reports",
-    "EXPAND_ALL": "Expand All",
+    "EXPAND_ALL": "Open All",
     "CREATE_NEW_DIAGNOSIS": "Create a new diagnosis for this patient",
     "CREATE_NEW_VISIT": "Create a new appointment",
     "LAST_VISIT": "Last Visit",
