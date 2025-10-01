@@ -33,11 +33,11 @@
             <div class="3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px] text-[var(--color-content_76)] test-on-hover patient-count text-white bg-[var(--color-content_52)] rounded-full px-[var(--px_4)] py-[var(--py_2)]" *ngIf="p.count !== '0'">{{ p.count }}</div>
           </div>
           <div *ngIf="expandedIndex === idx" class="flex gap-2 mt-2 ml-8">
-            <button class="!bg-[var(--color-content_74)] !text-[var(--color-content_73)] !rounded-[var(--rounded_6)] !px-[var(--px_12)] !py-[var(--py_5)] 
-            3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] !!cursor-pointer"
+            <button class="!bg-[var(--color-content_74)] hover:!bg-[var(--color-content_65)] !text-[var(--color-content_73)] !rounded-[var(--rounded_6)] !px-[var(--px_12)] !py-[var(--py_5)] 
+            3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] !cursor-pointer transition-colors duration-200"
             (click)="createVisit(p.patientId)">{{ 'CREATE_NEW_APPOINTMENT' | translate }}</button>
-            <button class="!bg-[var(--color-content_12)] !text-[var(--color-content_73)] !rounded-[var(--rounded_6)] !px-[var(--px_12)] !py-[var(--py_5)] 
-            3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] cursor-pointer"
+            <button class="!bg-[var(--color-content_12)] hover:!bg-[var(--color-content_81)] !text-[var(--color-content_73)] !rounded-[var(--rounded_6)] !px-[var(--px_12)] !py-[var(--py_5)] 
+            3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] cursor-pointer transition-colors duration-200"
             (click)="viewPatient(p.patientId)">{{ 'VIEW_PATIENT_BUTTON' | translate }}</button>
           </div>  
         </li>
