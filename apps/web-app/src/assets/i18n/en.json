@@ -22,6 +22,7 @@
     "MEDICATION": "Medication",
     "RECENT_PATIENTS": "Recent Patients",
     "SEARCH_PATIENT": "Search patient by name or ID...",
+    "SEARCH_PATIENT_PREVIOUS_EVENTS": "Search by keyword, doctor, or appointment date...",
     "NOTES": "Notes",
     "ADD_NOTE": "Add Note",
     "ADD_NEW_NOTE": "Add a new note",
@@ -900,5 +901,6 @@
     "FAILED_TO_CREATE_APPOINTMENT": "Failed to create appointment. Please try again.",
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
-    "ALL_FIELDS_ARE_REQUIRED": "All fields are required"
+    "ALL_FIELDS_ARE_REQUIRED": "All fields are required",
+    "FINAL_LAB_REPORTS": "Final assessments"
 }

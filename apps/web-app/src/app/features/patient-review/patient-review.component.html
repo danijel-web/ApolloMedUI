@@ -15,14 +15,14 @@
     
     <!-- leftSidebar start -->
     <div *ngIf="currentOpenSidebar === null; else showSidebarButtons" 
-    class=" flex-col !flex-shrink-0 gap-[var(--gap_24)] w-[var(--w_350)] overflow-y-auto hide-scrollbar pb-[var(--pb_40)] left-sidebar-drag-scroll cursor-grab" 
+    class=" flex-col !flex-shrink-0 gap-[var(--gap_24)] w-[var(--w_350)] overflow-y-auto hide-scrollbar pb-[var(--pb_40)] left-sidebar-drag-scroll" 
     [ngClass]="windowWidth < 1045 ? 'hidden' : 'flex'"
     [ngStyle]="{ height: 'calc(100vh - 96px)' }"
     (mousedown)="onLeftSidebarMouseDown($event)"
     (mousemove)="onLeftSidebarMouseMove($event)"
     (mouseup)="onLeftSidebarMouseUp($event)"
     (mouseleave)="onLeftSidebarMouseUp($event)">
-      <mat-card class="!rounded-[var(--rounded_12)] !bg-[var(--color-content_40)] !border-[var(--color-content_4)] !border-[1px] !rounded-[var(--rounded_12)] !shadow-none p-[var(--p_24)]">
+      <mat-card class="!rounded-[var(--rounded_12)] !bg-[var(--color-content_40)] !border-[var(--color-content_4)] !border-[1px] !rounded-[var(--rounded_12)] !shadow-none p-[var(--p_24)] !cursor-default">
         <div class="3xl:!text-[20px] 3xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 3xl:!leading-[24.5px] leading-[21.5px]
         font-[var(--font_bold)] text-[var(--color-content_76)]">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} y {{ patient.gender }}</div>
         <div class="3xl:!text-[18px] 3xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 3xl:!leading-[21.5px] !leading-[19px]
@@ -34,23 +34,23 @@
         </div>
 
         <div *ngIf="eventId" class="flex flex-row items-center gap-[var(--gap_16)] mt-[var(--mt_21)]">
-          <div class="flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_47)] gap-[var(--gap_8)] transition py-[var(--py_12)] px-[var(--px_25)]  rounded-[var(--rounded_6)] btn-shadow ">
+          <div class="flex flex-row items-center justify-center cursor-not-allowed bg-[var(--color-content_47)] gap-[var(--gap_8)] transition py-[var(--py_12)] px-[var(--px_25)]  rounded-[var(--rounded_6)] btn-shadow opacity-50">
             <mat-icon class="3xl:!text-[16px] 3xl:!text-[14.5px] !text-[12.5px] !text-[var(--color-content_73)] !w-[var(--w_16)] !h-[var(--h_16)]">forum</mat-icon>
             <div class="3xl:!text-[16px] 3xl:!text-[14.5px] !text-[12.5px]  3xl:!leading-[21px] 3xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_73)] text-center">{{ 'MESSAGE' | translate }}</div>
           </div>
-          <div class="flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_12)] gap-[var(--gap_8)] transition py-[var(--py_12)] px-[var(--px_25)]  rounded-[var(--rounded_6)] btn-shadow ">
+          <div class="flex flex-row items-center justify-center cursor-not-allowed bg-[var(--color-content_12)] gap-[var(--gap_8)] transition py-[var(--py_12)] px-[var(--px_25)]  rounded-[var(--rounded_6)] btn-shadow opacity-50">
             <mat-icon class="3xl:!text-[16px] 3xl:!text-[14.5px] !text-[12.5px] !text-[var(--color-content_73)]  !w-[var(--w_16)] !h-[var(--h_16)]">videocam</mat-icon>
             <div class="3xl:!text-[16px] 3xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 3xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_73)] text-center">{{ 'VIDEO_CALL' | translate }}</div>
           </div>
         </div>
       </mat-card>
-      <mat-card *ngIf="eventId" class="!rounded-[var(--rounded_12)] !bg-[var(--color-content_40)] !border-[var(--color-content_4)] !border-[1px] !rounded-[var(--rounded_12)] !shadow-none px-[var(--px_24)] pt-[var(--pt_24)] pb-[var(--pb_15)] flex flex-col gap-[var(--gap_16)]">
+      <mat-card *ngIf="eventId" class="!rounded-[var(--rounded_12)] !bg-[var(--color-content_40)] !border-[var(--color-content_4)] !border-[1px] !rounded-[var(--rounded_12)] !shadow-none px-[var(--px_24)] pt-[var(--pt_24)] pb-[var(--pb_15)] flex flex-col gap-[var(--gap_16)] !cursor-default">
         <div class="3xl:!text-[16px] 3xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 3xl:!leading-[19px] !leading-[16.5px] 
         flex text-[var(--color-content_1)] font-[var(--font_bold)] ">{{ 'PRE_MESSAGE' | translate }}</div>
         <div class="3xl:!text-[18px] 3xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 3xl:!leading-[21.5px] !leading-[19px]
          text-[var(--color-content_1)]">{{ 'PRE_MESSAGE_DESCRIPTION' | translate }}</div>
       </mat-card>
-      <mat-card class="!rounded-[var(--rounded_12)] !bg-[var(--color-content_40)] !border-[var(--color-content_4)] !border-[1px] !rounded-[var(--rounded_12)] !shadow-none px-[var(--px_24)] pt-[var(--pt_25)] pb-[var(--pb_29)]">
+      <mat-card class="!rounded-[var(--rounded_12)] !bg-[var(--color-content_40)] !border-[var(--color-content_4)] !border-[1px] !rounded-[var(--rounded_12)] !shadow-none px-[var(--px_24)] pt-[var(--pt_25)] pb-[var(--pb_29)] !cursor-default">
         <div class="absolute right-[var(--right_8)] top-[var(--top_8)] cursor-pointer text-[var(--color-content_9)]" (click)="viewPatientProfile()">
           <mat-icon class="3xl:!text-[24px] 3xl:!text-[21.5px] !text-[19px]">open_in_new</mat-icon>
         </div>
@@ -101,7 +101,7 @@
       [ngClass]=" currentOpenSidebar != null ? 'pl-[50px] pr-[30px]': 'px-[24px]'"
       [ngStyle]="{ width: dontShowMedicationListWidth }">
         <app-department-h-bar
-          class="w-full relative sticky top-[var(--top_0)] z-10 bg-[var(--color-content_73)] rounded-[var(--rounded_12)] department-h-bar-drag-scroll cursor-pointer"
+          class="w-full relative sticky top-[var(--top_0)] z-10 bg-[var(--color-content_73)] rounded-[var(--rounded_12)] department-h-bar-drag-scroll"
           (mousedown)="onDepartmentHBarMouseDown($event)"
           (mousemove)="onDepartmentHBarMouseMove($event)"
           (mouseup)="onDepartmentHBarMouseUp($event)"
@@ -109,7 +109,7 @@
           (specialtyClick)="onDepartmentCodeSelected($event)"
           [selectedCode]="selectedDepartmentCode">
         </app-department-h-bar>
-        <div class="mt-[var(--mt_40)] overflow-y-auto pb-[var(--pb_40)] hide-scrollbar dontshowmedicationlist-main-drag-scroll cursor-pointer" [ngStyle]="{ height: dontShowMedicationListMainHeight }"
+        <div class="mt-[var(--mt_40)] overflow-y-auto pb-[var(--pb_40)] hide-scrollbar dontshowmedicationlist-main-drag-scroll" [ngStyle]="{ height: dontShowMedicationListMainHeight }"
           (mousedown)="onDontShowMedicationListMainMouseDown($event)"
           (mousemove)="onDontShowMedicationListMainMouseMove($event)"
           (mouseup)="onDontShowMedicationListMainMouseUp($event)"
@@ -117,7 +117,7 @@
           <p class="3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px] text-[var(--color-content_5)]">
             {{ 'PATIENT_DISPLAY' | translate }} &gt;
             <a class="cursor-pointer hover:text-[var(--color-content_74)] hover:underline" (click)="navigateToPatient()">{{ patient.fullName }}</a>
-            <span *ngIf="eventId" class="text-[var(--color-content_5)]">&gt; {{ 'EVENT_ID' | translate }}: {{ appointmentEventId || eventId }}</span>
+            <span *ngIf="eventId" class="text-[var(--color-content_5)]"> &gt; {{ 'EVENT_ID' | translate }}: {{ appointmentEventId || eventId }}</span>
           </p>
           <!-- Two-panel layout: Previous Events (left) and Department Events (right) -->
           <div [ngClass]="selectedDepartmentCode ? 'grid grid-cols-2 gap-[var(--gap_24)] mt-[var(--mt_24)]' : 'mt-[var(--mt_24)]'">
@@ -128,7 +128,7 @@
               <mat-card class="!rounded-[var(--rounded_12)] !shadow-none !border-[var(--color-content_39)] !border-[1px] !p-[var(--p_24)] !bg-[var(--color-content_58)]">
                 <div class="flex flex-row gap-[var(--gap_24)]">
                   <div class="relative w-2/3">
-                    <input type="text" [placeholder]="'SEARCH_PATIENT' | translate"
+                    <input type="text" [placeholder]="'SEARCH_PATIENT_PREVIOUS_EVENTS' | translate"
                       class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
                       w-full h-[var(--h_42)] shadow-[1px] rounded-[var(--rounded_4)] p-[var(--p_8)] outline-none border-[1px] border-[var(--color-content_39)] focus:border-[var(--color-content_94)] focus:shadow-[1px] focus:shadow-[var(--color-content_94)] px-[var(--px_16)] py-[var(--py_9)] placeholder-[var(--color-content_2)] bg-[var(--color-content_73)]"
                       [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange($event)" />
@@ -146,8 +146,7 @@
                     <app-expand-toggle-button [label]="'EXPAND_ALL' | translate" [expanded]="isExpanded"
                       (expandedChange)="onExpandToggle($event)"></app-expand-toggle-button>
                   </div>
-                  <div class="w-full flex flex-col gap-[var(--gap_8)]">
-                    <div class="flex flex-row gap-[var(--gap_8)]">
+                  <div class="w-full flex flex-row flex-wrap gap-[var(--gap_8)]">
                       <button mat-stroked-button
                         class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
                           !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] 
@@ -166,8 +165,6 @@
                           '!bg-[var(--color-content_73)] !border-[var(--color-content_43)] !text-[var(--color-content_76)]'"
                         (click)="showImagingResults()">{{
                         'IMAGING_REPORTS' | translate }}</button>
-                    </div>
-                    <div class="flex flex-row gap-[var(--gap_8)]">
                       <button mat-stroked-button (click)="openMedicationList()"
                         class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
                           !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
@@ -188,7 +185,6 @@
                           !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
                           !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]">{{
                         'FINAL_LAB_REPORTS' | translate }}</button>
-                    </div>
                   </div>
                   <div class="mt-[var(--mt_30)]">
                     <!-- Show table format when no specialty is selected -->
@@ -250,8 +246,7 @@
                     <app-expand-toggle-button [label]="'EXPAND_ALL' | translate" [expanded]="isDepartmentExpanded"
                       (expandedChange)="onDepartmentExpandToggle($event)"></app-expand-toggle-button>
                   </div>
-                  <div class="flex flex-col gap-[var(--gap_8)]">
-                    <div class="flex flex-row gap-[var(--gap_8)]">
+                  <div class="flex flex-row flex-wrap gap-[var(--gap_8)]">
                       <button mat-stroked-button
                         class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
                           !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] 
@@ -270,8 +265,6 @@
                           '!bg-[var(--color-content_73)] !border-[var(--color-content_43)] !text-[var(--color-content_76)]'"
                         (click)="showImagingResults()">{{
                         'IMAGING_REPORTS' | translate }}</button>
-                    </div>
-                    <div class="flex flex-row gap-[var(--gap_8)]">
                       <button mat-stroked-button (click)="openMedicationList()"
                         class="3xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px]
                           !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
@@ -292,7 +285,6 @@
                           !bg-[var(--color-content_73)] !cursor-pointer !rounded-[var(--rounded_19)] !border-[1px] !border-[var(--color-content_43)] 
                           !px-[var(--px_12)] !py-[var(--py_6)] !text-[var(--color-content_76)] !h-[var(--h_31)]">{{
                         'FINAL_LAB_REPORTS' | translate }}</button>
-                    </div>
                   </div>
                 </div>
                 <div class="mt-[var(--mt_30)]">
@@ -310,7 +302,7 @@
     <!-- main content end -->
     
     <!-- quick action start-->
-    <div class="overflow-y-auto w-[var(--w_280)] pb-[var(--pb_40)] hide-scrollbar flex-shrink-0 quick-actions-drag-scroll cursor-grab" 
+    <div class="overflow-y-auto w-[var(--w_280)] pb-[var(--pb_40)] hide-scrollbar flex-shrink-0 quick-actions-drag-scroll" 
     [ngStyle]="{ height: eventId ? 'calc(100vh - 96px)' : '192px' }"
     [ngClass]="windowWidth < 875 ? 'hidden' : 'block'"
       (mousedown)="onQuickActionsMouseDown($event)"
@@ -408,7 +400,7 @@
           <mat-icon class="3xl:!text-[14px] 3xl:!text-[12.5px] !text-[11px] !text-[var(--color-content_11)] !cursor-pointer !w-[var(--w_14)] !h-[var(--h_14)]">edit</mat-icon>
         </div>
       </div>
-      <div class="flex-1 overflow-y-auto pl-[var(--pl_24)] pr-[var(--pr_21)] pt-[var(--pt_32)] hide-scrollbar cursor-grab"
+      <div class="flex-1 overflow-y-auto pl-[var(--pl_24)] pr-[var(--pr_21)] pt-[var(--pt_32)] hide-scrollbar"
            (mousedown)="onSidebarContentMouseDown($event)"
            (mousemove)="onSidebarContentMouseMove($event)"
            (mouseup)="onSidebarContentMouseUp($event)"
@@ -739,12 +731,12 @@
           mt-[var(--mt_8)] text-[var(--color-content_1)]">{{ 'PRE_MESSAGE_DESCRIPTION' | translate }}</div>
         </div>
         <div class="flex flex-row items-center gap-[var(--gap_16)] mt-[var(--mt_25)]">
-          <div class="flex flex-row items-center justify-center btn-shadow gap-[var(--gap_8)] cursor-pointer bg-[var(--color-content_47)] transition rounded-[var(--rounded_6)] py-[var(--py_12)] px-[var(--px_25)]">
+          <div class="flex flex-row items-center justify-center btn-shadow gap-[var(--gap_8)] cursor-not-allowed bg-[var(--color-content_47)] transition rounded-[var(--rounded_6)] py-[var(--py_12)] px-[var(--px_25)] opacity-50">
             <mat-icon class="3xl:!text-[16px] 3xl:!text-[14.5px] !text-[12.5px] !text-[var(--color-content_73)] !w-[var(--w_16)] !h-[var(--h_16)]">forum</mat-icon>
             <div class="3xl:!text-[16px] 3xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 3xl:!leading-[19px] !leading-[16.5px]
              text-[var(--color-content_73)] text-center">{{ 'MESSAGE' | translate }}</div>
           </div>
-          <div class="flex flex-row items-center justify-center btn-shadow gap-[var(--gap_8)] cursor-pointer bg-[var(--color-content_12)] transition rounded-[var(--rounded_6)] py-[var(--py_12)] px-[var(--px_25)]">
+          <div class="flex flex-row items-center justify-center btn-shadow gap-[var(--gap_8)] cursor-not-allowed bg-[var(--color-content_12)] transition rounded-[var(--rounded_6)] py-[var(--py_12)] px-[var(--px_25)] opacity-50">
             <mat-icon class="3xl:!text-[16px] 3xl:!text-[14.5px] !text-[12.5px] !text-[var(--color-content_73)] !w-[var(--w_16)] !h-[var(--h_16)]">videocam</mat-icon>
             <div class="3xl:!text-[16px] 3xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 3xl:!leading-[19px] !leading-[16.5px]
              text-[var(--color-content_73)] text-center">{{ 'VIDEO_CALL' | translate }}</div>

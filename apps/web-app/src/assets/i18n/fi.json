@@ -22,6 +22,7 @@
   "MEDICATION": "Lääke",
   "RECENT_PATIENTS": "Viimeisimmät potilaat",
   "SEARCH_PATIENT": "Etsi potilas nimellä tai tunnuksella...",
+  "SEARCH_PATIENT_PREVIOUS_EVENTS": "Hae avainsanalla, lääkärillä tai ajanvarauspäivämäärällä...",
   "NOTES": "Muistiinpanot",
   "ADD_NOTE": "Lisää muistiinpano",
   "ADD_NEW_NOTE": "Lisää uusi muistiinpano",
@@ -899,5 +900,6 @@
 
 
     "ADD_DIAGNOSIS": "Lisää diagnosi",
-    "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia"
+    "ALL_FIELDS_ARE_REQUIRED": "Kaikki kentät ovat pakollisia",
+    "FINAL_LAB_REPORTS": "Lopulliset arvioinnit"
 }
