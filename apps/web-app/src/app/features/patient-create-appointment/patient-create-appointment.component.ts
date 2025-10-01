@@ -79,6 +79,9 @@ export class PatientCreateAppointmentComponent implements OnInit {
     selectedAppointment: string | null = null;
     appointmentData: any[] = [];
 
+    // Event type options
+    eventTypeOptions: string[] = ['Remote consultation', 'Begin appointment'];
+
     // Validation states
     isFullNameValid = false;
     isBirthDateValid = false;

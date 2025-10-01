@@ -88,6 +88,7 @@
     "DATE_OF_BIRTH": "Date of Birth",
     "EVENT_TYPE": "Event Type",
     "ENTER_EVENT_TYPE": "Enter event type",
+    "SELECT_EVENT_TYPE": "Select event type",
     "ADDITIONAL_NOTES": "Additional Notes",
     "CREATE_EVENT": "Create Event",
     "CONTINUE": "Continue",
