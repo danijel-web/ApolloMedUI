@@ -16,6 +16,7 @@ export class AppSelectComponent {
   @Input() value: string | null = null;
   @Input() suffixIcon: string = '';
   @Input() prefixIcon: string = '';
+  @Input() disabled: boolean = false;
   @Output() valueChange = new EventEmitter<string>();
 
   isOpen = false;
@@ -27,7 +28,9 @@ export class AppSelectComponent {
   }
 
   toggleDropdown() {
-    this.isOpen = !this.isOpen;
+    if (!this.disabled) {
+      this.isOpen = !this.isOpen;
+    }
   }
 
   closeDropdown() {

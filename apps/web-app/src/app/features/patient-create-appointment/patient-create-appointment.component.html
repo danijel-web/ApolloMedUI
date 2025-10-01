@@ -1,10 +1,10 @@
-<form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="md:mx-10 mx-5">
+<form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="md:mx-10 mx-5" autocomplete="off">
   <div class="max-w-2xl mx-auto px-8 py-6 bg-white rounded-xl shadow-md my-6 flex flex-col gap-y-6">
     <!-- Header -->
     <div
       class=" 3xl:!text-[14px] !text-[12.5px] 3xl:!leading-[19px] !leading-[17px]
       flex justify-between items-end font-[var(--font_semi)] text-[var(--color-content_11)] pb-[var(--pb_8)] border-b-[1px] border-[var(--color-content_39)]">
-      <div class="flex flex-row gap-[var(--gap_4)]"><span class="font-[var(--font_semi)]">{{ practitionerInfo?.fullName }}, </span>
+      <div class="flex flex-row gap-[var(--gap_4)]"><span class="font-[var(--font_semi)]">{{ practitionerInfo?.fullName }}, {{practitionerInfo?.specialization}} </span>
         <!-- <span>{{ practitionerInfo?.department }} Department</span> -->
       </div>
       <div class="flex items-center gap-[var(--gap_4)]">
@@ -55,12 +55,11 @@
     <div class="w-full flex flex-col gap-[var(--gap_10)]">
       <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
                     block text-[var(--color-content_5)]">{{ 'EVENT_TYPE' | translate }}:</label>
-      <app-input [placeholder]="'ENTER_EVENT_TYPE' | translate" type="text" name="eventType" id="eventType"
-        [value]="eventTypeValue" (valueChange)="onEventTypeChange($event)" 
-        [readonly]="isEventTypeDisabled" [disabled]="isEventTypeDisabled"
-        [errorMessage]="eventTypeError | translate"
-        [showError]="showError.eventType">
-      </app-input>
+      <app-select [options]="eventTypeOptions" [placeholder]="'SELECT_EVENT_TYPE' | translate"
+        [value]="eventTypeValue" (valueChange)="onEventTypeChange($event)"
+        [disabled]="isEventTypeDisabled">
+      </app-select>
+      <span *ngIf="showError.eventType && eventTypeError" class="text-red-500 text-sm mt-[var(--mt_4)]">{{ eventTypeError | translate }}</span>
     </div>
 
     <div class="w-full flex flex-col gap-[var(--gap_10)]">
@@ -72,6 +71,7 @@
         [errorMessage]="visitReasonError | translate"
         [showError]="showError.visitReason">
       </app-input>
+      <span *ngIf="showError.visitReason && visitReasonError" class="text-red-500 text-sm mt-[var(--mt_4)]">{{ visitReasonError | translate }}</span>
     </div>
 
     <div class="w-full flex flex-col gap-[10px]">
@@ -129,7 +129,7 @@
                  focus:ring-2 focus:ring-[var(--color-content_93)] bg-[var(--color-content_73)] text-[var(--color-content_5)] 
                  outline-none transition"
           [(ngModel)]="noteValue" [ngModelOptions]="{standalone: true}"
-          [readonly]="isNoteDisabled" [disabled]="isNoteDisabled">
+          [readonly]="isNoteDisabled" [disabled]="isNoteDisabled" autocomplete="off">
         </textarea>
         <mat-icon class="!text-[var(--color-content_94)] hover:!text-[var(--color-content_96)] cursor-pointer absolute right-[var(--right_8)] top-1/2 -translate-y-1/2">mic</mat-icon>
       </div>

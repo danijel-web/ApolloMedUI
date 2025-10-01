@@ -1,6 +1,6 @@
 <div class="relative w-full app-select-root" (clickOutside)="closeDropdown()">
     <button type="button" class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] text-left text-[var(--color-content_97)] bg-[var(--color-content_73)] focus:outline-none app-select-root"
-        (click)="toggleDropdown()">
+        (click)="toggleDropdown()" [disabled]="disabled" [class.opacity-50]="disabled" [class.cursor-not-allowed]="disabled">
         {{ value || placeholder }}
         <ng-container *ngIf="suffixIcon && suffixIcon.length > 0; else defaultSuffixIcon">
             <mat-icon class="float-right !text-[var(--color-content_11)] 3xl:!text-[20px] !text-[18px]">{{suffixIcon}}</mat-icon>
