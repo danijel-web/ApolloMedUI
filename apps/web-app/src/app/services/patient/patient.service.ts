@@ -252,7 +252,7 @@ export class PatientService {
 
 
   getPatientBrief(patientId: string): Observable<PatientBrief> {
-    return this.http.get<ApiResponse<PatientBrief>>(`${this.apiUrl}/by-patient-id/${patientId}`).pipe(
+    return this.http.get<ApiResponse<PatientBrief>>(`${this.apiUrl}/by-patient-id-with-visit/${patientId}`).pipe(
       map(response => response.data)
     );
   }

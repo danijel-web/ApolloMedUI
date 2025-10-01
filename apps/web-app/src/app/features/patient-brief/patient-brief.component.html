@@ -15,7 +15,7 @@
 		<div class="flex flex-row justify-between items-start">
 			<div>
 				<div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]  font-[var(--font_semi)] text-[var(--color-content_76)]">
-					{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} v {{ patient.gender }}
+					{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} y {{ patient.gender }}
 				</div>
 				<div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] text-[var(--color-content_96)] mt-[var(--mt_10)]">
 					{{ 'PATIENT_ID' | translate }}: {{ patient.patientId }}
@@ -23,7 +23,12 @@
 			</div>
 			<div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] leading-[16px] text-[var(--color-content_96)]">
 				{{ 'LAST_VISIT' | translate }}:<br>
-				<span class="font-[var(--font_normal)]">{{ patient.lastVisitDate || ('NO_VISITS' | translate) }}</span>
+				<span class="font-[var(--font_normal)]">
+					<ng-container *ngIf="patient.lastVisitDate; else noVisit">
+						{{ patient.lastVisitDate | date:'M/d/yyyy' }}
+					</ng-container>
+					<ng-template #noVisit>{{ 'NO_VISITS' | translate }}</ng-template>
+				</span>
 			</div>
 		</div>
 	</div>
@@ -36,13 +41,15 @@
 		<div class="flex flex-row gap-[var(--gap_16)] justify-center mt-[var(--mt_40)]">
 			<button mat-flat-button color="primary"
 				class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
-				!bg-[var(--color-content_83)] !text-[var(--color-content_73)] !rounded !px-[var(--px_18)] !py-[var(--py_12)] !font-[var(--font_semi)] !cursor-pointer"
+				!bg-[var(--color-content_83)] !text-[var(--color-content_73)] !rounded !px-[var(--px_18)] !py-[var(--py_12)] !font-[var(--font_semi)] !cursor-pointer
+				transition-all duration-200 hover:opacity-90 hover:shadow-lg hover:scale-[1.02]"
 				(click)="createVisit()">
 				{{ 'CREATE_NEW_VISIT_BUTTON' | translate }}
 			</button>
 			<button mat-flat-button color="primary"
 				class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
-				!bg-[var(--color-content_84)] !text-[var(--color-content_73)] !rounded !px-[var(--px_18)] !py-[var(--py_12)] !font-[var(--font_semi)] !cursor-pointer"
+				!bg-[var(--color-content_84)] !text-[var(--color-content_73)] !rounded !px-[var(--px_18)] !py-[var(--py_12)] !font-[var(--font_semi)] !cursor-pointer
+				transition-all duration-200 hover:opacity-90 hover:shadow-lg hover:scale-[1.02]"
 				(click)="viewPatient()">
 				{{ 'VIEW_PATIENT_BUTTON' | translate }}
 			</button>

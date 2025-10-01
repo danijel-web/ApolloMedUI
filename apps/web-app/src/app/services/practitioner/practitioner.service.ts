@@ -8,6 +8,7 @@ export interface PractitionerDto {
   id: string;
   fullName: string;
   clinicId: number;
+  specialization: string;
 }
 
 export interface ApiResponse<T> {
