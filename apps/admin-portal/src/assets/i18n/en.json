@@ -49,7 +49,7 @@
     "REFERRALS": "Referrals",
     "PROCEDURES": "Procedures",
     "FINAL_REPORTS": "Final Reports",
-    "EXPAND_ALL": "Expand All",
+    "EXPAND_ALL": "Open All",
     "CREATE_NEW_DIAGNOSIS": "Create a new diagnosis for this patient",
     "CREATE_NEW_VISIT": "Create a new appointment",
     "LAST_VISIT": "Last Visit",
@@ -90,6 +90,7 @@
     "Audit Logs": "Audit Logs",
     "Shoutcuts": "Shortcuts",
     "Appointments": "Appointments",
-    "Medications": "Medications"
+    "Medications": "Medications",
+    "FINAL_LAB_REPORTS": "Final assessments"
 }
   
