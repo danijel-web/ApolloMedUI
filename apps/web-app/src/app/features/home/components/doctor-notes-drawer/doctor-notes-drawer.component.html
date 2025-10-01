@@ -25,7 +25,7 @@
         <!-- Body -->
         <div class="flex-1 px-[var(--px_28)] py-[var(--py_20)] overflow-hidden">
             <p class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
-                      font-[var(--font_semi)] text-[var(--color-content_4)] mb-[var(--mb_8)]">{{ 'NEW_NOTE' | translate }}</p>
+                      font-[var(--font_semi)] text-[var(--color-content_4)] mb-[var(--mb_8)]">{{ isEditMode ? ('UPDATE_NOTE' | translate) : ('NEW_NOTE' | translate) }}</p>
             <textarea 
             [rows]="rows" 
             class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 

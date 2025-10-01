@@ -57,7 +57,7 @@
 
           <!-- patient info -->
           <div class="flex items-center worklist-row-main min-w-0">
-            <span  class="mt-[var(--mt_6)] cursor-pointer" (click)="openNotes(item)" matTooltip="Add patient note">
+            <span  class="mt-[var(--mt_6)] cursor-pointer" (click)="openNotes(item)" matTooltip="Add patient note" matTooltipPosition="left">
               <mat-icon class="!w-[var(--w_22)] !h-[var(--h_22)]  3xl:!text-[22px] 2xl:!text-[19.8px] !text-[17.6px]">note_add_none</mat-icon>
             </span>
             <span class="3xl:!text-[17px] 2xl:!text-[15.5px] !text-[13.5px]  3xl:!leading-[22px] 2xl:!leading-[19.5px] !leading-[17.5px] 
@@ -74,12 +74,12 @@
             </button>
             <button
               class="3xl:!text-[13px] !text-[11.5px] 3xl:!leading-[17px] !leading-[15.5px]  
-                      text-[var(--color-content_73)] bg-[var(--color-content_74)] worklist-action-btn px-[var(--px_10)]  cursor-pointer px-[var(--px_10)] py-[var(--py_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)]"
+                      text-[var(--color-content_73)] bg-[var(--color-content_74)] hover:bg-[var(--color-content_65)] worklist-action-btn px-[var(--px_10)]  cursor-pointer px-[var(--px_10)] py-[var(--py_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)] transition-colors duration-200"
               (click)="viewPatient(item)">
               {{ 'OPEN_PATIENT' | translate }}
             </button>
-            <button class="3xl:!text-[13px] !text-[11.5px]  3xl:!leading-[17px] !leading-[15.5px] 
-                text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] px-[var(--px_10)]  cursor-pointer px-[var(--px_10)] py-[var(--py_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)]" >
+            <button class="3xl:!text-[13px] !text-[11.5px]  3xl:!leading-[17px] !leading-[15.5px]
+                text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] px-[var(--px_10)] py-[var(--py_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)] opacity-50 cursor-not-allowed" disabled>
               {{ 'MESSAGES' | translate }}
             </button>
             <div class="ml-[var(--ml_20)] icon-hover-hide cursor-pointer" (click)="item.notes?.length > 0 && (item.showNotes = !item.showNotes)"
