@@ -37,8 +37,8 @@ export class NotesDrawerComponent implements OnInit {
   }
 
   private calculateRows() {
-    const availableHeight = window.innerHeight - 610; // 100vh - 536px
-    this.rows = Math.max(3, Math.floor(availableHeight / 21)); // minimum 3 rows for usability
+    const availableHeight = window.innerHeight - 400; // Adjust for full height coverage
+    this.rows = Math.max(8, Math.floor(availableHeight / 24)); // minimum 8 rows for better usability
     this.cdr.detectChanges();
   }
 

@@ -14,8 +14,6 @@ import { AppInputComponent } from '../../shared/components/app-input/app-input.c
 import { AppDateTimePickerComponent } from '../../shared/components/app-date-time-picker/app-date-time-picker.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { AppSelectComponent } from '../patient-review/components/app-select/app-select.component';
-import { AppDatePickerComponent } from '../../shared/components/app-date-picker/app-date-picker.component';
-import { AppTimePickerComponent } from '../../shared/components/app-time-picker/app-time-picker.component';
 import { TranslationService } from '@shared/services/translation.service';
 import { HomeService } from '../../services/api/home.service';
 import { ConflictDialogComponent } from './conflict-dialog.component';
@@ -34,10 +32,7 @@ import { ConflictDialogComponent } from './conflict-dialog.component';
         AppInputComponent,
         AppDateTimePickerComponent,
         TranslateModule,
-        AppSelectComponent,
-        AppDatePickerComponent,
-        AppTimePickerComponent
-
+        AppSelectComponent
     ],
     templateUrl: './patient-create-appointment.component.html',
     styleUrls: ['./patient-create-appointment.component.css']
