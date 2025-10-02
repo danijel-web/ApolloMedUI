@@ -864,6 +864,8 @@
     "EVENT_TYPE_IS_REQUIRED": "Event type is required",
     "VISIT_REASON_IS_REQUIRED": "Visit reason is required",
     "VISIT_DATE_IS_REQUIRED": "Visit date is required",
+    "VISIT_DATE_TIME_IS_REQUIRED": "Visit date and time is required",
+    "APPOINTMENT_DATE_CANNOT_BE_IN_THE_PAST": "Appointment date and time cannot be in the past",
     "PATIENT_ID_IS_REQUIRED": "Patient ID is required",
     "PATIENT_DISPLAY": "Patient Display",
     "EVENT_ID": "Event ID",

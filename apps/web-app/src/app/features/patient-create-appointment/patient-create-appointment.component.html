@@ -103,7 +103,7 @@
         <span *ngIf="isCheckingConflict" class="text-sm text-gray-600">Checking appointment availability...</span>
         <span *ngIf="hasConflict && !isCheckingConflict" class="text-sm text-red-500">⚠️ This time slot is already booked for {{ practitionerInfo?.fullName || 'the practitioner' }}</span>
       </div>
-      <span *ngIf="visitDateError" class="text-red-500 text-sm mt-[var(--mt_4)]">{{ visitDateError }}</span>
+      <span *ngIf="visitDateError" class="text-red-500 text-sm mt-[var(--mt_4)]">{{ visitDateError | translate }}</span>
     </div>
 
     <div  class="w-full flex flex-col gap-[var(--gap_10)]">

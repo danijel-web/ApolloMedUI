@@ -508,9 +508,30 @@ export class PatientCreateAppointmentComponent implements OnInit {
             this.visitTime = `${hh}:${min}:00`;
             
             this.combineVisitDateTime();
-            this.isVisitDateValid = this.visitDate.length > 0 && this.visitTime.length > 0;
-            this.visitDateError = this.isVisitDateValid ? '' : 'VISIT_DATE_TIME_IS_REQUIRED';
-            this.showError.visitDate = !this.isVisitDateValid;
+            
+            // Check if date and time are provided
+            if (this.visitDate.length > 0 && this.visitTime.length > 0) {
+                // Create a Date object for the selected date/time
+                const selectedDateTime = new Date(parseInt(yyyy), parseInt(mm) - 1, parseInt(dd), parseInt(hh), parseInt(min), 0);
+                const currentDateTime = new Date();
+                
+                // Check if selected date/time is in the past
+                if (selectedDateTime < currentDateTime) {
+                    this.isVisitDateValid = false;
+                    this.visitDateError = 'APPOINTMENT_DATE_CANNOT_BE_IN_THE_PAST';
+                    this.showError.visitDate = true;
+                    console.log('Selected date/time is in the past');
+                    return; // Exit early, don't check for conflicts
+                } else {
+                    this.isVisitDateValid = true;
+                    this.visitDateError = '';
+                    this.showError.visitDate = false;
+                }
+            } else {
+                this.isVisitDateValid = false;
+                this.visitDateError = 'VISIT_DATE_TIME_IS_REQUIRED';
+                this.showError.visitDate = true;
+            }
             
             console.log('After date/time change - visitDate:', this.visitDate, 'visitTime:', this.visitTime);
             console.log('isVisitDateValid:', this.isVisitDateValid, 'visitDateValue:', this.visitDateValue);
