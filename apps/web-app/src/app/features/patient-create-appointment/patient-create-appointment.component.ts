@@ -11,7 +11,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
-// import { AppDateTimePickerComponent } from '../../shared/components/app-date-time-picker/app-date-time-picker.component';
+import { AppDateTimePickerComponent } from '../../shared/components/app-date-time-picker/app-date-time-picker.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { AppSelectComponent } from '../patient-review/components/app-select/app-select.component';
 import { AppDatePickerComponent } from '../../shared/components/app-date-picker/app-date-picker.component';
@@ -32,7 +32,7 @@ import { ConflictDialogComponent } from './conflict-dialog.component';
         MatProgressSpinnerModule,
         MatDialogModule,
         AppInputComponent,
-        // AppDateTimePickerComponent,
+        AppDateTimePickerComponent,
         TranslateModule,
         AppSelectComponent,
         AppDatePickerComponent,
@@ -494,24 +494,66 @@ export class PatientCreateAppointmentComponent implements OnInit {
         }
     }
 
+    onVisitDateTimeChange(value: string) {
+        console.log('onVisitDateTimeChange called with value:', value);
+        
+        // Parse "MM/DD/YYYY HH:MM" format from app-date-time-picker
+        const dateTimeRegex = /^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})$/;
+        const match = value.match(dateTimeRegex);
+        
+        if (match) {
+            const [, mm, dd, yyyy, hh, min] = match;
+            // Store date in MM/DD/YYYY format for internal use
+            this.visitDate = `${mm}/${dd}/${yyyy}`;
+            this.visitTime = `${hh}:${min}:00`;
+            
+            this.combineVisitDateTime();
+            this.isVisitDateValid = this.visitDate.length > 0 && this.visitTime.length > 0;
+            this.visitDateError = this.isVisitDateValid ? '' : 'VISIT_DATE_TIME_IS_REQUIRED';
+            this.showError.visitDate = !this.isVisitDateValid;
+            
+            console.log('After date/time change - visitDate:', this.visitDate, 'visitTime:', this.visitTime);
+            console.log('isVisitDateValid:', this.isVisitDateValid, 'visitDateValue:', this.visitDateValue);
+            
+            // Check for conflicts when both date and time are set
+            if (this.isVisitDateValid) {
+                // Ensure practitioner info is loaded before checking conflicts
+                if (this.practitionerInfo?.practitionerId) {
+                    console.log('Practitioner info available, calling conflict check directly');
+                    this.checkAppointmentConflict();
+                } else {
+                    console.log('Practitioner info not available, loading it first');
+                    // If practitioner info is not loaded yet, load it first
+                    this.loadDoctorDataAndCheckConflict();
+                }
+            } else {
+                console.log('Visit date not valid, skipping conflict check');
+            }
+        } else {
+            console.log('Invalid date/time format:', value);
+        }
+    }
+
     private splitVisitDateTime(dateTime: string) {
         if (!dateTime) return;
-        const dateObj = new Date(dateTime);
-        if (!isNaN(dateObj.getTime())) {
-            const yyyy = dateObj.getUTCFullYear();
-            const mm = String(dateObj.getUTCMonth() + 1).padStart(2, '0');
-            const dd = String(dateObj.getUTCDate()).padStart(2, '0');
+        
+        // Parse datetime string manually to avoid timezone conversion issues
+        // Expected format: YYYY-MM-DDTHH:mm:ss
+        const isoRegex = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/;
+        const match = dateTime.match(isoRegex);
+        
+        if (match) {
+            // Extract components from the string directly (as local time)
+            const [, yyyy, mm, dd, hh, min, ss] = match;
             this.visitDate = `${mm}/${dd}/${yyyy}`;
-            const hh = String(dateObj.getUTCHours()).padStart(2, '0');
-            const min = String(dateObj.getUTCMinutes()).padStart(2, '0');
-            this.visitTime = `${hh}:${min}:00`;
+            this.visitTime = `${hh}:${min}:${ss}`;
         }
     }
 
     private combineVisitDateTime() {
         console.log('combineVisitDateTime called - visitDate:', this.visitDate, 'visitTime:', this.visitTime);
         
-        // Combine visitDate and visitTime into ISO string for visitDateValue
+        // Combine visitDate and visitTime into ISO-like string for visitDateValue (as local time)
         if (this.visitDate && this.visitTime) {
             // visitDate is MM/DD/YYYY, visitTime is HH:mm:ss
             const [mm, dd, yyyy] = this.visitDate.split('/');
@@ -519,13 +561,11 @@ export class PatientCreateAppointmentComponent implements OnInit {
             console.log('Parsed date parts - mm:', mm, 'dd:', dd, 'yyyy:', yyyy);
             console.log('Parsed time parts - hh:', hh, 'min:', min, 'ss:', ss);
             
-            const dateString = `${yyyy}-${mm}-${dd}T${hh}:${min}:${ss}Z`;
+            // Don't add 'Z' suffix - treat as local time, not UTC
+            const dateString = `${yyyy}-${mm}-${dd}T${hh}:${min}:${ss}`;
             console.log('Constructed date string:', dateString);
             
-            const dateObj = new Date(dateString);
-            console.log('Created date object:', dateObj);
-            
-            this.visitDateValue = dateObj.toISOString();
+            this.visitDateValue = dateString;
             console.log('Final visitDateValue:', this.visitDateValue);
         } else {
             console.log('Cannot combine date/time - missing values. visitDate:', this.visitDate, 'visitTime:', this.visitTime);
@@ -577,7 +617,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
                 clinicId: this.practitionerInfo?.clinicId || 0,
                 status: this.visitForm.get('status')?.value || 'Draft',
                 practitionerId: this.practitionerInfo?.id || 'ed09aecd-d1e1-49c3-9f6e-ec56b5c798af',
-                visitDate: this.visitDateValue ? new Date(this.visitDateValue).toISOString() : '',
+                visitDate: this.visitDateValue || '', // Send local datetime string directly without UTC conversion
                 notes: this.noteValue
             };
 
@@ -663,7 +703,14 @@ export class PatientCreateAppointmentComponent implements OnInit {
             date.setHours(date.getHours() + 1);
             date.setMinutes(0, 0, 0);
         }
-        return date.toISOString();
+        // Return local time string instead of UTC
+        const yyyy = date.getFullYear();
+        const mm = String(date.getMonth() + 1).padStart(2, '0');
+        const dd = String(date.getDate()).padStart(2, '0');
+        const hh = String(date.getHours()).padStart(2, '0');
+        const min = String(date.getMinutes()).padStart(2, '0');
+        const ss = String(date.getSeconds()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}T${hh}:${min}:${ss}`;
     }
 
     private checkAppointmentConflict() {

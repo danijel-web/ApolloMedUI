@@ -83,32 +83,20 @@
       </mat-radio-group>
     </div>
 
-    <div class="w-full flex flex-col gap-[var(--gap_10)]">
+    <div class="w-full grid grid-cols-[230px_1fr] items-center gap-[var(--gap_16)]">
       <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_5)]">{{ 'DOCTOR' | translate }}:</label>
+                    text-[var(--color-content_5)] whitespace-nowrap">{{ 'DOCTOR' | translate }}:</label>
       <app-input [placeholder]="'DOCTOR_NAME' | translate" type="text" name="practitioner" id="practitioner"
         [value]="practitionerInfo?.fullName" [readonly]="true" [disabled]="true">
       </app-input>
     </div>
 
     <div class="w-full flex flex-col gap-[var(--gap_10)]">
-      <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-                     block text-[var(--color-content_5)]">{{ 'APPOINTMENT_DATE_TIME' | translate }}:</label>
-      <div class="flex lg:flex-row flex-col gap-[var(--gap_16)]">
-        <app-date-picker
-        class="w-full"
-          [value]="visitDateValue"
-          (valueChange)="onVisitDateChange($event, 'date')"
-          [disabled]="isVisitDateDisabled"
-          placeholder="{{ 'SELECT_DATE' | translate }}">
-        </app-date-picker>
-        <app-time-picker
-          class="w-full"
-          [value]="visitTime"
-          (valueChange)="onVisitDateChange($event, 'time')"
-          [disabled]="isVisitDateDisabled"
-          placeholder="{{ 'SELECT_TIME' | translate }}">
-        </app-time-picker>
+      <div class="grid grid-cols-[230px_1fr] items-center gap-[var(--gap_16)]">
+        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+                       text-[var(--color-content_5)] whitespace-nowrap">Appointment time and date:</label>
+        <app-date-time-picker [value]="visitDateValue" (valueChange)="onVisitDateTimeChange($event)" [disabled]="isVisitDateDisabled">
+        </app-date-time-picker>
       </div>
       <div class="flex items-center gap-2 mt-2">
         <mat-spinner *ngIf="isCheckingConflict" diameter="16"></mat-spinner>
