@@ -863,6 +863,8 @@
     "EVENT_TYPE_IS_REQUIRED": "Tapahtumatyyppi on pakollinen",
     "VISIT_REASON_IS_REQUIRED": "Vierailun syy on pakollinen",
     "VISIT_DATE_IS_REQUIRED": "Vierailupäivä on pakollinen",
+    "VISIT_DATE_TIME_IS_REQUIRED": "Vierailupäivä ja -aika on pakollinen",
+    "APPOINTMENT_DATE_CANNOT_BE_IN_THE_PAST": "Tapaamisen päivämäärä ja aika eivät voi olla menneisyydessä",
     "PATIENT_ID_IS_REQUIRED": "Potilastunnus on pakollinen",
     "PATIENT_DISPLAY": "Potilasnäyttö",
     "EVENT_ID": "Tapahtumatunnus",

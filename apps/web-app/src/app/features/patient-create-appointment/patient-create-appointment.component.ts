@@ -308,10 +308,17 @@ export class PatientCreateAppointmentComponent implements OnInit {
 
     private roundToNextHalfHour(dateString: string): string {
         const date = new Date(dateString);
-        const minutes = date.getMinutes();
-        if (minutes < 5) date.setMinutes(0, 0, 0);
-        else if (minutes < 30) date.setMinutes(30, 0, 0);
-        else { date.setHours(date.getHours() + 1); date.setMinutes(0, 0, 0); }
+        let minutes = date.getMinutes();
+        if (minutes < 5) {
+            date.setMinutes(0, 0, 0);
+        } else if (minutes < 30) {
+            date.setMinutes(30, 0, 0);
+        } else if (minutes < 35) {
+            date.setMinutes(30, 0, 0);
+        } else {
+            date.setHours(date.getHours() + 1);
+            date.setMinutes(0, 0, 0);
+        }
         return date.toISOString();
     }
 
