@@ -25,6 +25,8 @@
     ],
     "paths": {
       // App-specific paths (prefixed)
+      "@web/constants/*": ["apps/web-app/src/app/core/constants/*"],
+      "@web/pattern/*": ["apps/web-app/src/app/core/pattern/*"],
       "@web/guards/*": ["apps/web-app/src/app/core/guards/*"],
       "@web/features/*": ["apps/web-app/src/app/features/*"],
       "@web/layout/*": ["apps/web-app/src/app/layout/*"],
