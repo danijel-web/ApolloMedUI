@@ -55,6 +55,10 @@ export interface PatientEventVisitNotes {
   reasonForVisit?: string;
   createdAt?: string;
   updatedAt?: string;
+  // ID arrays for persistence
+  visitNoteTypeIds?: string[];
+  icdCodeIds?: string[];
+  procedureCodeIds?: string[];
 }
 
 export interface CreateVisitNoteRequest {

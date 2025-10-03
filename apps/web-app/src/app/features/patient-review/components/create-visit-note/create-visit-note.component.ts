@@ -99,12 +99,30 @@ export class CreateVisitNoteComponent implements OnInit {
     this.loadInitialData();
     this.loadPatientGuid();
     this.loadAppointmentDetails();
+    this.restoreExistingData();
   }
 
   private loadInitialData(): void {
     this.loadVisitNoteTypes();
     this.loadICDCodes();
     this.loadProcedureCodes();
+  }
+
+  private restoreExistingData(): void {
+    // Restore visit note type from stored IDs
+    if (this.data?.visitNoteTypeIds && Array.isArray(this.data.visitNoteTypeIds)) {
+      this.selectedVisitNoteTypes = [...this.data.visitNoteTypeIds];
+    }
+    
+    // Restore ICD codes from stored IDs
+    if (this.data?.icdCodeIds && Array.isArray(this.data.icdCodeIds)) {
+      this.selectedICDCodes = [...this.data.icdCodeIds];
+    }
+    
+    // Restore procedure codes from stored IDs
+    if (this.data?.procedureCodeIds && Array.isArray(this.data.procedureCodeIds)) {
+      this.selectedProcedureCodes = [...this.data.procedureCodeIds];
+    }
   }
 
   private loadPatientGuid(): void {
@@ -149,8 +167,13 @@ export class CreateVisitNoteComponent implements OnInit {
   }
 
   private convertDiagnosis(): void {
+    // Check if data and selectedICDCodesText exist
+    if (!this.data?.selectedICDCodesText || typeof this.data.selectedICDCodesText !== 'string') {
+      return;
+    }
+    
     // selectedICDCodesText is a string, split into array
-    let selectedTexts: string[] = this.data.selectedICDCodesText.split(',').map(t => t.trim());
+    let selectedTexts: string[] = this.data.selectedICDCodesText.split(',').map(t => t.trim()).filter(t => t.length > 0);
 
     this.selectedICDCodes = selectedTexts
       .map(text => {
@@ -162,7 +185,12 @@ export class CreateVisitNoteComponent implements OnInit {
   }
 
   private convertProcedures(): void {
-    let selectedTexts: string[] = this.data.selectedProcedureCodesText.split(',').map(t => t.trim());
+    // Check if data and selectedProcedureCodesText exist
+    if (!this.data?.selectedProcedureCodesText || typeof this.data.selectedProcedureCodesText !== 'string') {
+      return;
+    }
+    
+    let selectedTexts: string[] = this.data.selectedProcedureCodesText.split(',').map(t => t.trim()).filter(t => t.length > 0);
     this.selectedProcedureCodes = selectedTexts
       .map(text => {
         const found = this.procedureCodes.find(proc => proc.description == text);
@@ -258,6 +286,11 @@ export class CreateVisitNoteComponent implements OnInit {
     if (this.data.plan && this.data.plan.trim() !== '') {
       this.planError = false;
     }
+    
+    // Store the selected IDs in the data object for persistence
+    this.data.visitNoteTypeIds = this.selectedVisitNoteTypes;
+    this.data.icdCodeIds = this.selectedICDCodes;
+    this.data.procedureCodeIds = this.selectedProcedureCodes;
     
     this.dataChange.emit({ ...this.data });
   }

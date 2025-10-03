@@ -56,6 +56,9 @@ interface PatientEventVisitNotes {
   plan?: string;
   diagnosis?: string;
   procedures?: string;
+  visitNoteTypeIds?: string[];
+  icdCodeIds?: string[];
+  procedureCodeIds?: string[];
 }
 
 @Component({
@@ -647,6 +650,12 @@ export class PatientReviewComponent implements OnInit {
           this.createVisitNoteData.plan = notes.length > 0 && notes[0].plan;
           this.createVisitNoteData.selectedICDCodesText = notes.length > 0 && notes[0].diagnosis;
           this.createVisitNoteData.selectedProcedureCodesText = notes.length > 0 && notes[0].procedures;
+          // Load ID arrays if they exist in the response
+          if (notes.length > 0) {
+            this.createVisitNoteData.visitNoteTypeIds = notes[0].visitNoteTypeIds || [];
+            this.createVisitNoteData.icdCodeIds = notes[0].icdCodeIds || [];
+            this.createVisitNoteData.procedureCodeIds = notes[0].procedureCodeIds || [];
+          }
         } else {
           this.createVisitNoteData = { ...this.createVisitNoteData };
         }
@@ -1210,7 +1219,10 @@ export class PatientReviewComponent implements OnInit {
     currentStatus: '',
     plan: '',
     selectedICDCodesText: '',
-    selectedProcedureCodesText: ''
+    selectedProcedureCodesText: '',
+    visitNoteTypeIds: [] as string[],
+    icdCodeIds: [] as string[],
+    procedureCodeIds: [] as string[]
   };
 
   createReferralData = {
