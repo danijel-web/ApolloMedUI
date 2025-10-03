@@ -45,8 +45,8 @@ export class DoctorNotesDrawerComponent implements OnInit {
   }
 
   private calculateRows() {
-    const availableHeight = window.innerHeight - 400; // Adjust for full height coverage
-    this.rows = Math.max(8, Math.floor(availableHeight / 24)); // minimum 8 rows for better usability
+    const availableHeight = window.innerHeight - 500; // Adjusted for modal layout
+    this.rows = Math.max(3, Math.floor(availableHeight / 21)); // minimum 3 rows for usability
     this.cdr.detectChanges();
   }
 

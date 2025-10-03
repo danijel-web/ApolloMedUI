@@ -1,5 +1,5 @@
-<div class="absolute inset-0 bg-[var(--color-content_73)] z-50">
-    <div class="h-full rounded-[var(--rounded_16)] shadow-xl border border-[var(--color-content_16)] flex flex-col">
+<div class="h-[calc(100vh-400px)] p-[var(--p_24)] absolute top-0 w-full" (click)="close.emit()">
+    <div class="bg-[var(--color-content_73)] h-full rounded-[var(--rounded_16)] shadow-xl border border-[var(--color-content_16)] flex flex-col" (click)="$event.stopPropagation()">
 
         <!-- Header -->
         <div class="flex items-center justify-between p-[var(--p_12)] border-b border-[var(--color-content_4)]">
