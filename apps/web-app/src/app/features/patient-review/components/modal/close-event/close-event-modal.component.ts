@@ -2,6 +2,7 @@ import { Component, EventEmitter, Output, Input, OnInit, HostListener } from '@a
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FormsModule } from '@angular/forms';
 import { dummyWorkList, dummyDraftData } from '../../../../../utils/dummy';
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
@@ -16,7 +17,7 @@ import { VisitNoteService } from '../../../../../services/api/visit-note.service
   templateUrl: './close-event-modal.component.html',
   styleUrls: ['./close-event-modal.component.css'],
   standalone: true,
-  imports: [CommonModule, TranslateModule, MatIconModule, FormsModule, MatIconModule]
+  imports: [CommonModule, TranslateModule, MatIconModule, MatProgressSpinnerModule, FormsModule]
 })
 export class CloseEventModalComponent {
   @Output() closeCloseEventModal = new EventEmitter<void>();
@@ -49,6 +50,8 @@ export class CloseEventModalComponent {
   screenWidth: number;
 
   showConfirmModal = false;
+  closingVisit = false; // Track close visit loading state
+  savingDraft = false; // Track save draft loading state
 
   data = {
     assignmentAndPlan: '123123',
@@ -68,12 +71,19 @@ export class CloseEventModalComponent {
   }
 
   confirmCloseEvent() {
-  const id = (this.eventId ?? this.eventId)!;
-  this.patientService.closeVisitByAppointmentId(id).subscribe({
-    next: () => this.confirmCloseEventModal.emit(),  // let parent continue its UX flow
-    error: (err) => console.error('Failed to close visit', err)
-  });
-}
+    this.closingVisit = true;
+    const id = (this.eventId ?? this.eventId)!;
+    this.patientService.closeVisitByAppointmentId(id).subscribe({
+      next: () => {
+        this.closingVisit = false;
+        this.confirmCloseEventModal.emit();  // let parent continue its UX flow
+      },
+      error: (err) => {
+        this.closingVisit = false;
+        console.error('Failed to close visit', err);
+      }
+    });
+  }
 
   cancelCloseEvent() {
     this.closeCloseEventModal.emit();
@@ -121,6 +131,8 @@ export class CloseEventModalComponent {
   }
 
   saveAsDraft() {
+    this.savingDraft = true;
+    
     const newWorkListEntry = {
       time: new Date().getHours() + ':' + new Date().getMinutes(),
       fullName: this.patient.fullName,
@@ -167,9 +179,12 @@ export class CloseEventModalComponent {
       dummyDraftData.push(newDraft);
     }
 
-    this.showSuccessMessage();
-    this.closeCloseEventModal.emit();
-    this.router.navigate(['/home']);
-    // Optionally, you can close the modal or show a notification here
+    // Simulate async operation with timeout
+    setTimeout(() => {
+      this.savingDraft = false;
+      this.showSuccessMessage();
+      this.closeCloseEventModal.emit();
+      this.router.navigate(['/home']);
+    }, 500);
   }
 } 

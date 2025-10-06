@@ -359,23 +359,31 @@
 
             <!-- buttons -->
             <div class="flex flex-row gap-[var(--gap_8)] items-center justify-end mt-[var(--mt_32)]">
-                <div>
-                    <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow"
-                        (click)="confirmCloseEvent()">
+                <div (click)="confirmCloseEvent()" [class.pointer-events-none]="closingVisit || savingDraft">
+                    <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow gap-[var(--gap_8)]"
+                        [class.opacity-50]="closingVisit || savingDraft">
+                        <mat-spinner *ngIf="closingVisit" diameter="16" class="!text-[var(--color-content_73)]"></mat-spinner>
                         <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px]  3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_73)] flex text-center items-center">
-                            {{ 'CLOSE_VISIT' | translate }}</div>
+                            <span *ngIf="!closingVisit">{{ 'CLOSE_VISIT' | translate }}</span>
+                            <span *ngIf="closingVisit">{{ 'CLOSING_VISIT' | translate }}...</span>
+                        </div>
                     </div>
                 </div>
-                <div>
-                    <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_12)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow"
-                        (click)="saveAsDraft()">
+                <div (click)="saveAsDraft()" [class.pointer-events-none]="closingVisit || savingDraft">
+                    <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_12)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow gap-[var(--gap_8)]"
+                        [class.opacity-50]="closingVisit || savingDraft">
+                        <mat-spinner *ngIf="savingDraft" diameter="16" class="!text-[var(--color-content_73)]"></mat-spinner>
                         <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_73)] flex text-center items-center">
-                            {{ 'SAVE_AS_DRAFT' | translate }}</div>
+                            <span *ngIf="!savingDraft">{{ 'SAVE_AS_DRAFT' | translate }}</span>
+                            <span *ngIf="savingDraft">{{ 'SAVING' | translate }}...</span>
+                        </div>
                     </div>
                 </div>
                 <div>
                     <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow"
-                        (click)="cancelCloseEvent()">
+                        (click)="cancelCloseEvent()"
+                        [class.pointer-events-none]="closingVisit || savingDraft"
+                        [class.opacity-50]="closingVisit || savingDraft">
                         <div  class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_9)] flex text-center items-center">
                             {{ 'CANCEL' | translate }}</div>
                     </div>

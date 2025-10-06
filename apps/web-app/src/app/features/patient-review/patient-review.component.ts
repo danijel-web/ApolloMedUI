@@ -327,6 +327,7 @@ export class PatientReviewComponent implements OnInit {
 
         // Prescription
         if (hasData(prescription) && prescription.data[0]) {
+          this.createPrescriptionData.id = prescription.data[0].id || null; // Track ID for updates
           this.createPrescriptionData.name = prescription.data[0]?.patientName || "";
           this.createPrescriptionData.personalId = prescription.data[0]?.patientPersonalId;
           this.createPrescriptionData.identificationMethod = prescription.data[0].identificationMethod;
@@ -343,7 +344,7 @@ export class PatientReviewComponent implements OnInit {
           this.createPrescriptionData.iteration = prescription.data[0].iteration;
           this.createPrescriptionData.expirationDate = prescription.data[0].expirationDate;
           this.createPrescriptionData.medicationSubstitutionProhibition = prescription.data[0].medicationSubstitutionProhibition;
-          this.createPrescriptionData.renewProhibited = prescription.data[0].renewProhibited;
+          this.createPrescriptionData.renewProhibited = prescription.data[0].renewalProhibited;
           this.createPrescriptionData.doseDispending = prescription.data[0].doseDispensing;
           this.createPrescriptionData.forPurchaseAbroad = prescription.data[0].forPurchaseAbroad;
           this.createPrescriptionData.medicationUnderCommunicableDiseasesLaw = prescription.data[0].medicationUnderCommunicableDiseasesLaw;
@@ -546,6 +547,10 @@ export class PatientReviewComponent implements OnInit {
         }
         // Medication
         if (hasData(medication)) {
+          // Track ID if it exists in the response (for future update functionality)
+          if (medication.data && medication.data[0]?.id) {
+            this.medicationListData.id = medication.data[0].id;
+          }
           this.medicationListData.medicineTableData = medication.data;
         } else {
           this.medicationListData = { ...this.medicationListData };
@@ -589,6 +594,7 @@ export class PatientReviewComponent implements OnInit {
         }
         // Referral
         if (hasData(referral) && referral.data[0]) {
+          this.createReferralData.id = referral.data[0].id || null; // Track ID for updates
           this.createReferralData.referingInstitution = referral.data[0].sendingUnitAndAddress;
           this.createReferralData.date = referral.data[0].referralDate?.split('T')[0];
           this.createReferralData.dateOfReferralReceipt = referral.data[0].referralArrivalDate?.split('T')[0];
@@ -1257,6 +1263,7 @@ export class PatientReviewComponent implements OnInit {
   };
 
   createReferralData = {
+    id: null as string | null, // Track referral ID for updates
     referingInstitution : '',
     date : new Date().toISOString().split('T')[0],
     dateOfReferralReceipt : new Date().toISOString().split('T')[0],
@@ -1290,6 +1297,7 @@ export class PatientReviewComponent implements OnInit {
   };
 
   medicationListData = {
+    id: null as string | null, // Track medication list ID for updates
     medicationGroup_all: false,
     medicationGroup_antibiotics: false,
     medicationGroup_heartMedicines: false,
@@ -1330,6 +1338,7 @@ export class PatientReviewComponent implements OnInit {
   };
 
   createPrescriptionData = {
+    id: null as string | null, // Track prescription ID for updates
     name : this.patient?.fullName,
     personalId : this.patient?.patientId,
     identificationMethodOptions : ['Social Security Number', 'Driver\'s License', 'Passport'],

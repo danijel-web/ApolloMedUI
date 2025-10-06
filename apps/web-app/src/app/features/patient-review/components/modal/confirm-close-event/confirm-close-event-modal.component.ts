@@ -2,6 +2,7 @@ import { Component, EventEmitter, Output, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FormsModule } from '@angular/forms';
 import { AppInputComponent } from '../../../../../shared/components/app-input/app-input.component';
 import { AppSelectComponent } from '../../app-select/app-select.component';
@@ -16,7 +17,7 @@ import { dummyWorkList, dummyDraftData } from '../../../../../utils/dummy';
   templateUrl: './confirm-close-event-modal.component.html',
   styleUrls: ['./confirm-close-event-modal.component.css'],
   standalone: true,
-  imports: [CommonModule, TranslateModule, MatIconModule, FormsModule, AppInputComponent, AppSelectComponent]
+  imports: [CommonModule, TranslateModule, MatIconModule, MatProgressSpinnerModule, FormsModule, AppInputComponent, AppSelectComponent]
 })
 export class ConfirmCloseEventModalComponent implements OnInit {
   @Output() closeConfirmModal = new EventEmitter<void>();
@@ -52,6 +53,8 @@ export class ConfirmCloseEventModalComponent implements OnInit {
   chooseServiceError = false;
   serviceDurationError = false;
   payerError = false;
+
+  sending = false; // Track sending state
 
   ngOnInit(): void {
     this.visitCode = this.eventId;
@@ -147,6 +150,8 @@ export class ConfirmCloseEventModalComponent implements OnInit {
       return;
     }
 
+    this.sending = true;
+
     var tempData = {
       patientId: "69d6bf03-30b1-4029-af8c-472ea7b0ddb1",
       appointmentId: this.eventId,
@@ -176,7 +181,7 @@ export class ConfirmCloseEventModalComponent implements OnInit {
     }
     this.patientService.savePatientInvoice(tempData).subscribe({
       next: (data) => {
-        console.log("save patient invoice data successfully", data);
+        this.sending = false;
         this.showSuccessMessage();
 
         setTimeout(() => {
@@ -184,6 +189,7 @@ export class ConfirmCloseEventModalComponent implements OnInit {
         }, 1000);
       },
       error: (error) => {
+        this.sending = false;
         console.error('Error saving patient invoice data:', error);
         this.showErrorMessage(error);
       }

@@ -608,8 +608,8 @@ export class PatientService {
     return this.http.post<ApiResponse<any>>(`${this.patientEventVisitUrl}/${id}/medications`, medication);
   }
 
-  getPatientMedication(medicationId: string): Observable<ApiResponse<any>> {
-    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/${medicationId}/medications`);
+  getPatientMedication(appointmentId: string): Observable<ApiResponse<any>> {
+    return this.http.get<ApiResponse<any>>(`${this.patientEventVisitUrl}/medications/appointment/${appointmentId}`);
   }
   
 }

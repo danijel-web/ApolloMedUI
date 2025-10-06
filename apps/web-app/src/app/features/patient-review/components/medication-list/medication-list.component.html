@@ -161,19 +161,16 @@
           <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] block font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'BY_DIAGNOSIS' | translate }}</div>
           <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] block text-[var(--color-content_7)]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</div>
           <app-input [(value)]="data.routeOfAdministration" class="w-full" (valueChange)="onFieldChange()"></app-input>
-          <div [ngClass]="routeOfAdministrationError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col items-start gap-[var(--gap_6)] flex-1 min-w-[var(--w_0)]">
           <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] block font-[var(--font_semi)] text-[var(--color-content_5)]">&nbsp;</div>
           <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] block text-[var(--color-content_7)]">{{ 'DIAGNOSIS' | translate }}</div>
           <app-input [(value)]="data.diagnosis" class="w-full" (valueChange)="onFieldChange()"></app-input>
-          <div [ngClass]="diagnosisError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col items-start gap-[var(--gap_6)] flex-1 min-w-[var(--w_0)]">
           <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] block font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'IF_NEEDED' | translate }}</div>
           <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] block text-[var(--color-content_7)]">{{ 'ADD_ADDITIONAL_INFORMATION' | translate }}</div>
           <app-input [(value)]="data.addAdditionalInformation" class="w-full" (valueChange)="onFieldChange()"></app-input>
-          <div [ngClass]="addAdditionalInformationError ? 'text-red-500 text-xs' : 'text-[var(--color-content_35)] text-xs'">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col items-start gap-[var(--gap_6)] flex-1 min-w-[var(--w_0)]">
           <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] block font-[var(--font_semi)] text-[var(--color-content_5)]">&nbsp;</div>
@@ -305,11 +302,23 @@
     </ng-template>
     <div class="flex flex-row items-center justify-start mt-[var(--mt_16)] gap-[var(--gap_12)]">
       <button class="3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] 
-                  bg-[var(--color-content_74)] text-[var(--color-content_73)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)]  font-[var(--font_semi)] cursor-pointer btn-shadow "  (click)="onSaveClick()">{{ 'SAVE' | translate }}</button>
+                  bg-[var(--color-content_74)] text-[var(--color-content_73)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)]  font-[var(--font_semi)] cursor-pointer btn-shadow flex items-center gap-[var(--gap_6)]" 
+                  [class.opacity-50]="saving"
+                  [class.pointer-events-none]="saving"
+                  (click)="onSaveClick()">
+        <mat-spinner *ngIf="saving" diameter="14" class="!text-[var(--color-content_73)]"></mat-spinner>
+        <span *ngIf="!saving">{{ 'SAVE' | translate }}</span>
+        <span *ngIf="saving">{{ 'SAVING' | translate }}...</span>
+      </button>
       <button class="3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] 
-                  bg-[var(--color-content_12)] text-[var(--color-content_73)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)]  font-[var(--font_semi)] cursor-pointer btn-shadow "  (click)="onTestInteractions()">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
+                  bg-[var(--color-content_12)] text-[var(--color-content_73)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)]  font-[var(--font_semi)] cursor-pointer btn-shadow "
+                  [class.opacity-50]="saving"
+                  [class.pointer-events-none]="saving"
+                  (click)="onTestInteractions()">{{ 'EXPORT_VISIT_NOTE' | translate }}</button>
       <button class="3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] 
-                  bg-[var(--color-content_75)] text-[var(--color-content_73)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)] font-[var(--font_semi)] flex flex-row items-center gap-[var(--gap_4)] cursor-pointer btn-shadow " >
+                  bg-[var(--color-content_75)] text-[var(--color-content_73)] px-[var(--px_12)] py-[var(--py_4)] rounded-[var(--rounded_6)] font-[var(--font_semi)] flex flex-row items-center gap-[var(--gap_4)] cursor-pointer btn-shadow "
+                  [class.opacity-50]="saving"
+                  [class.pointer-events-none]="saving">
         <mat-icon class="3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px !w-[var(--w_13)] !h-[var(--h_13)] !text-[var(--color-content_9)]">print</mat-icon>
         <p class="3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] text-[var(--color-content_9)]">{{ 'PRINT' | translate }}</p>
       </button>

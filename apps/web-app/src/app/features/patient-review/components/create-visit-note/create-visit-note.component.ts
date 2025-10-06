@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { TranslationService } from '@shared/services/translation.service';
@@ -19,7 +20,7 @@ import {
 @Component({
   selector: 'app-create-visit-note',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatIconModule, MatSelectModule, MatFormFieldModule, TranslateModule],
+  imports: [CommonModule, FormsModule, MatIconModule, MatSelectModule, MatFormFieldModule, MatProgressSpinnerModule, TranslateModule],
   templateUrl: './create-visit-note.component.html',
   styleUrls: ['./create-visit-note.component.css']
 })

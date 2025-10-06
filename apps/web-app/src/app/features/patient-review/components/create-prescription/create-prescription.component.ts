@@ -2,6 +2,7 @@ import { Component, Output, EventEmitter, SimpleChanges, OnChanges, Input, OnIni
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { AppDatePickerComponent } from '../../../../shared/components/app-date-picker/app-date-picker.component';
@@ -15,7 +16,7 @@ import { TranslationService } from '@shared/services/translation.service';
 @Component({
   selector: 'app-create-prescription',
   standalone: true,
-  imports: [CommonModule, AppInputComponent, FormsModule, AppSelectComponent, AppDatePickerComponent, AppAutocompleteSelectComponent, TranslateModule],
+  imports: [CommonModule, AppInputComponent, FormsModule, AppSelectComponent, AppDatePickerComponent, AppAutocompleteSelectComponent, MatProgressSpinnerModule, TranslateModule],
   templateUrl: './create-prescription.component.html',
   styleUrls: ['./create-prescription.component.css']
 })
@@ -56,6 +57,8 @@ export class CreatePrescriptionComponent implements OnInit {
   medicationStartDateErrorMessage = '';
   numberOfPackagesErrorMessage = '';
 
+  saving = false; // Track saving state
+
   screenWidth: number;
 
   @HostListener('window:resize', ['$event'])
@@ -83,13 +86,11 @@ export class CreatePrescriptionComponent implements OnInit {
 
   private loadAppointmentDetails(): void {
     if (!this.eventId) {
-      console.warn('No appointmentId available to load appointment details');
       return;
     }
 
     this.appointmentService.getAppointmentById(this.eventId).subscribe({
       next: (response) => {
-        console.log('Appointment data loaded:', response);
         this.practitionerId = response.data?.practitionerId || response.data?.PractitionerId;
         this.practitionerName = response.data?.practitionerName || response.data?.PractitionerName;
       },
@@ -102,16 +103,19 @@ export class CreatePrescriptionComponent implements OnInit {
 
   private loadPatientGuid(): void {
     if (!this.patientId) {
-      console.warn('No patientId available to load patient GUID');
       return;
     }
 
     this.loadingPatient = true;
     this.apiPatientService.getPatientByPatientId(this.patientId).subscribe({
       next: (response) => {
-        console.log('Patient data loaded:', response);
         this.patientGuid = response.data?.id || response.data?.Id;
         this.patientName = response.data?.fullName || response.data?.FullName;
+        
+        // Auto-fill the form fields
+        this.data.name = this.patientName;
+        this.data.personalId = this.patientId;
+        
         this.loadingPatient = false;
       },
       error: (error) => {
@@ -240,7 +244,12 @@ export class CreatePrescriptionComponent implements OnInit {
     ) {
       return;
     }
+
+    this.saving = true;
+    const isUpdate = !!this.data.id;
+    
     var tempData = {
+      id: this.data.id || '00000000-0000-0000-0000-000000000000', // Use empty GUID for create
       prescriptionNumber: "string",
       patientId: this.patientGuid || this.patientId || this.patient?.id || this.patient?.patientId,
       practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
@@ -271,11 +280,21 @@ export class CreatePrescriptionComponent implements OnInit {
 
     this.patientService.savePatientPrescription(tempData).subscribe({
       next: (data) => {
-        console.log("save prescription data successfully", data);
-        this.showSuccessMessage();
+        this.saving = false;
+        const message = isUpdate 
+          ? this.translationService['translate'].instant('PRESCRIPTION_UPDATED_SUCCESSFULLY') 
+          : this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+        const title = this.translationService['translate'].instant('SUCCESS');
+        this.toastr.success(message, title, {
+          timeOut: 3000,
+          positionClass: 'toast-top-right',
+          progressBar: true,
+          closeButton: true
+        });
         this.closeSidebar.emit();  
       },
       error: (error) => {
+        this.saving = false;
         console.error('Error saving prescription data:', error);
         this.showErrorMessage(error);
       }

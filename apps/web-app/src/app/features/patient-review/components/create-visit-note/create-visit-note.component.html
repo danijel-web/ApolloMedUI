@@ -180,8 +180,9 @@
     <div class="flex flex-row gap-[var(--gap_16)] items-center mb-[var(--mb_16)] justify-end">
       <div (click)="onSaveClick()" [class.pointer-events-none]="saving">
         <div
-          class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_5)]"
+          class="btn-shadow  p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_5)] gap-[var(--gap_8)]"
           [class.opacity-50]="saving">
+          <mat-spinner *ngIf="saving" diameter="16" class="!text-[var(--color-content_73)]"></mat-spinner>
           <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
            text-[var(--color-content_73)] flex text-center items-center">
             <span *ngIf="!saving">{{ 'SAVE' | translate }}</span>
