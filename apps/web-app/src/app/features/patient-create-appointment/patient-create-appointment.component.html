@@ -1,5 +1,11 @@
 <form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="md:mx-10 mx-5" autocomplete="off">
-  <div class="max-w-2xl mx-auto px-8 py-6 bg-white rounded-xl shadow-md my-6 flex flex-col gap-y-6">
+  <!-- Title -->
+  <h2 class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px] 
+              font-[var(--font_semi)] text-[var(--color-content_76)] max-w-2xl mx-auto mt-[var(--mt_40)] mb-[var(--mb_8)]">
+    {{ 'CREATE_A_NEW_EVENT' | translate }}
+  </h2>
+
+  <div class="max-w-2xl mx-auto px-8 py-6 bg-white rounded-xl shadow-md flex flex-col gap-y-6">
     <!-- Header -->
     <div
       class=" 3xl:!text-[14px] !text-[12.5px] 3xl:!leading-[19px] !leading-[17px]
