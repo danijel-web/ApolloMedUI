@@ -16,8 +16,8 @@ import { FORM_LIMITS } from '@shared/constants/form-limits.enum';
 import { ValidationPatterns } from '@shared/pattern/validation-patterns';
 import { TranslationService } from '@shared/services/translation.service';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
-import { APP_STORAGE, StorageLike, getIdTokenClaims } from '../../services/auth/app-storage.token';
 import { PatientPractitionerOrchestrator } from '../../services/join-services/patient-practitioner.orchestrator'
+import { AuthService } from '../../services/auth/auth.service';
 
 @Component({
     selector: 'app-patient-create-appointment',
@@ -65,7 +65,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
         private _toastr: ToastrService,
         private _translationService: TranslationService,
         private _orchestrator: PatientPractitionerOrchestrator,
-        @Inject(APP_STORAGE) private storage: StorageLike
+        private _authService: AuthService
     ) {
         this.patientId = this._route.snapshot.paramMap.get('patientId') || '';
         this.initializeForm();
@@ -164,7 +164,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
             .find(k => PatientCreateAppointmentComponent.STATUS_MAP[k] === statusValue) || 'Draft';
     }
 
-        private loadData(): void {
+    private loadData(): void {
         if (!this.patientId) {
             this.error = 'No patient ID provided';
             return;
@@ -173,8 +173,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
         this.isLoading = true;
 
         try {
-            const claims = getIdTokenClaims(this.storage);
-            const userId = claims?.sub as string | undefined;
+            const userId = this._authService.getSub();
             if (!userId) throw new Error('No token claims found');
 
             this._orchestrator.getPatientAndPractitioners(this.patientId, userId).subscribe({

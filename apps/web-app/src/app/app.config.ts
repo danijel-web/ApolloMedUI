@@ -18,7 +18,6 @@ import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideToastr } from 'ngx-toastr';
-import { APP_STORAGE, appStorageFactory } from './services/auth/app-storage.token';
 
 // 👇 Define the translate loader
 export function HttpLoaderFactory(http: HttpClient) {
@@ -53,7 +52,6 @@ export const appConfig: ApplicationConfig = {
     AuthService,
     { provide: AuthConfig, useValue: authConfig },
     { provide: OAuthModuleConfig, useValue: authModuleConfig },
-    { provide: APP_STORAGE, useFactory: appStorageFactory }, 
     { provide: OAuthStorage, useFactory: storageFactory }, 
 
     // 👇 HTTP Interceptors
