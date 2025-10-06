@@ -327,6 +327,7 @@ export class PatientReviewComponent implements OnInit {
 
         // Prescription
         if (hasData(prescription) && prescription.data[0]) {
+          this.createPrescriptionData.id = prescription.data[0].id || null; // Track ID for updates
           this.createPrescriptionData.name = prescription.data[0]?.patientName || "";
           this.createPrescriptionData.personalId = prescription.data[0]?.patientPersonalId;
           this.createPrescriptionData.identificationMethod = prescription.data[0].identificationMethod;
@@ -343,7 +344,7 @@ export class PatientReviewComponent implements OnInit {
           this.createPrescriptionData.iteration = prescription.data[0].iteration;
           this.createPrescriptionData.expirationDate = prescription.data[0].expirationDate;
           this.createPrescriptionData.medicationSubstitutionProhibition = prescription.data[0].medicationSubstitutionProhibition;
-          this.createPrescriptionData.renewProhibited = prescription.data[0].renewProhibited;
+          this.createPrescriptionData.renewProhibited = prescription.data[0].renewalProhibited;
           this.createPrescriptionData.doseDispending = prescription.data[0].doseDispensing;
           this.createPrescriptionData.forPurchaseAbroad = prescription.data[0].forPurchaseAbroad;
           this.createPrescriptionData.medicationUnderCommunicableDiseasesLaw = prescription.data[0].medicationUnderCommunicableDiseasesLaw;
@@ -1337,6 +1338,7 @@ export class PatientReviewComponent implements OnInit {
   };
 
   createPrescriptionData = {
+    id: null as string | null, // Track prescription ID for updates
     name : this.patient?.fullName,
     personalId : this.patient?.patientId,
     identificationMethodOptions : ['Social Security Number', 'Driver\'s License', 'Passport'],

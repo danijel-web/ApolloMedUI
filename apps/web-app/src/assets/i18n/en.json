@@ -899,6 +899,7 @@
     "DATA_SAVED_SUCCESSFULLY!": "Data saved successfully!",
     "VISIT_NOTE_UPDATED_SUCCESSFULLY": "Visit note updated successfully!",
     "REFERRAL_UPDATED_SUCCESSFULLY": "Referral updated successfully!",
+    "PRESCRIPTION_UPDATED_SUCCESSFULLY": "Prescription updated successfully!",
     "UPDATING_EXISTING_NOTE": "Updating existing note",
     "ERROR": "Error",
     "SUCCESS": "Success",

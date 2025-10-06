@@ -897,6 +897,7 @@
     "DATA_SAVED_SUCCESSFULLY!": "Tiedot tallennettu onnistuneesti!",
     "VISIT_NOTE_UPDATED_SUCCESSFULLY": "Käyntimerkintä päivitetty onnistuneesti!",
     "REFERRAL_UPDATED_SUCCESSFULLY": "Lähete päivitetty onnistuneesti!",
+    "PRESCRIPTION_UPDATED_SUCCESSFULLY": "Resepti päivitetty onnistuneesti!",
     "UPDATING_EXISTING_NOTE": "Päivitetään olemassa olevaa merkintää",
     "ERROR": "Virhe",
     "SUCCESS": "Onnistui",
