@@ -306,16 +306,22 @@ block text-[var(--color-content_5)]">{{ 'CARE_LEVEL_GROUP' | translate }}</label
   </div>
 
   <div class="flex flex-row gap-[var(--gap_16)] items-center justify-end mb-[var(--mb_20)]">
-    <div (click)="onSaveClick()">
-        <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow ">
+    <div (click)="onSaveClick()" [class.pointer-events-none]="saving">
+        <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow "
+             [class.opacity-50]="saving">
             <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px]
             3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
-             text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+             text-[var(--color-content_73)] flex text-center items-center">
+              <span *ngIf="!saving">{{ 'SAVE' | translate }}</span>
+              <span *ngIf="saving">{{ 'SAVING' | translate }}...</span>
+            </div>
         </div>
     </div>
     <div>
         <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow "
-            (click)="onCloseSidebar()">
+            (click)="onCloseSidebar()"
+            [class.pointer-events-none]="saving"
+            [class.opacity-50]="saving">
             <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
              text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
         </div>

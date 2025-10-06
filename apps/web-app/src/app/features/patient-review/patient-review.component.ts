@@ -589,6 +589,7 @@ export class PatientReviewComponent implements OnInit {
         }
         // Referral
         if (hasData(referral) && referral.data[0]) {
+          this.createReferralData.id = referral.data[0].id || null; // Track ID for updates
           this.createReferralData.referingInstitution = referral.data[0].sendingUnitAndAddress;
           this.createReferralData.date = referral.data[0].referralDate?.split('T')[0];
           this.createReferralData.dateOfReferralReceipt = referral.data[0].referralArrivalDate?.split('T')[0];
@@ -1257,6 +1258,7 @@ export class PatientReviewComponent implements OnInit {
   };
 
   createReferralData = {
+    id: null as string | null, // Track referral ID for updates
     referingInstitution : '',
     date : new Date().toISOString().split('T')[0],
     dateOfReferralReceipt : new Date().toISOString().split('T')[0],

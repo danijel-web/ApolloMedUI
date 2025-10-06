@@ -67,6 +67,7 @@ export class CreateReferralComponent {
   patientName: string | null = null;
 
   loadingPatient = false;
+  saving = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -92,14 +93,12 @@ export class CreateReferralComponent {
 
   private loadPatientGuid(): void {
     if (!this.patientId) {
-      console.warn('No patientId available to load patient GUID');
       return;
     }
 
     this.loadingPatient = true;
     this.apiPatientService.getPatientByPatientId(this.patientId).subscribe({
       next: (response) => {
-        console.log('Patient data loaded:', response);
         this.patientGuid = response.data?.id || response.data?.Id;
         this.patientName = response.data?.fullName || response.data?.FullName;
         this.loadingPatient = false;
@@ -114,13 +113,11 @@ export class CreateReferralComponent {
 
   private loadAppointmentDetails(): void {
     if (!this.eventId) {
-      console.warn('No appointmentId available to load appointment details');
       return;
     }
 
     this.appointmentService.getAppointmentById(this.eventId).subscribe({
       next: (response) => {
-        console.log('Appointment data loaded:', response);
         this.practitionerId = response.data?.practitionerId || response.data?.PractitionerId;
         this.practitionerName = response.data?.practitionerName || response.data?.PractitionerName;
       },
@@ -183,7 +180,6 @@ export class CreateReferralComponent {
   }
 
   onSaveClick() {
-    debugger;
     this.referingInstitutionError = !this.data.referingInstitution;
 
     if (!this.data.date) {
@@ -300,7 +296,12 @@ export class CreateReferralComponent {
     ) {
       return;
     }
+    
+    this.saving = true;
+    const isUpdate = !!this.data.id;
+    
     var tempData = {
+      id: this.data.id || '00000000-0000-0000-0000-000000000000', // Empty GUID for create, actual ID for update
       patientId: this.patientGuid || this.patientId || this.patient?.id || this.patient?.patientId,
       practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
       appointmentId: this.eventId,
@@ -344,11 +345,21 @@ export class CreateReferralComponent {
 
     this.patientService.savePatientReferral(tempData).subscribe({
       next: (data) => {
-        console.log("save referral data successfully", data);
-        this.showSuccessMessage();
+        this.saving = false;
+        const message = isUpdate 
+          ? this.translationService['translate'].instant('REFERRAL_UPDATED_SUCCESSFULLY') 
+          : this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+        const title = this.translationService['translate'].instant('SUCCESS');
+        this.toastr.success(message, title, {
+          timeOut: 3000,
+          positionClass: 'toast-top-right',
+          progressBar: true,
+          closeButton: true
+        });
         this.closeSidebar.emit();
       },
       error: (error) => {
+        this.saving = false;
         console.error('Error saving referral data:', error);
         this.showErrorMessage(error);
       }
