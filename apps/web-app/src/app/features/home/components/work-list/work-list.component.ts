@@ -1,18 +1,21 @@
-import { Component, OnInit, HostListener } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
-import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
-import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
-import { AppointmentNote, WorkListItem } from '@shared/models/WorkListItem.model';
-import { CalendarDialogComponent } from '../calendar-dialog/calendar-dialog.component';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { NotesDrawerComponent } from '../notes-drawer/notes-drawer.component';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router } from '@angular/router';
-import { DoctorNotesDrawerComponent } from '../doctor-notes-drawer/doctor-notes-drawer.component';
+
+import { TranslateModule } from '@ngx-translate/core';
+import { th } from 'date-fns/locale';
+
+import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
+import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
 import { UserNote } from 'apps/web-app/src/app/services/api/user-notes.service';
 import { UserNotesService } from 'apps/web-app/src/app/services/api/user-notes.service';
-import { MatTooltipModule } from '@angular/material/tooltip';
-import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
-import { th } from 'date-fns/locale';
+import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
+import { AppointmentNote, WorkListItem } from '@shared/models/WorkListItem.model';
+import { CalendarDialogComponent } from '../calendar-dialog/calendar-dialog.component';
+import { DoctorNotesDrawerComponent } from '../doctor-notes-drawer/doctor-notes-drawer.component';
+import { NotesDrawerComponent } from '../notes-drawer/notes-drawer.component';
 
 @Component({
   selector: 'app-work-list',
@@ -22,7 +25,8 @@ import { th } from 'date-fns/locale';
     SharedUiModule,
     NotesDrawerComponent,
     DoctorNotesDrawerComponent,
-    MatTooltipModule
+    MatTooltipModule,
+    MatProgressSpinnerModule,
   ],
   templateUrl: './work-list.component.html'
 })
@@ -31,6 +35,7 @@ export class WorkListComponent implements OnInit {
   worklistDisplayDate: Date = new Date()
 
   // Loading states for navigation
+  isLoadingList = false;
   isLoadingYesterday = false;
   isLoadingTomorrow = false;
 
@@ -50,13 +55,17 @@ export class WorkListComponent implements OnInit {
       null
     ]
   };
-  
+
   selectDay = 'today';
 
   screenWidth: number;
-  
+
   navigate(btn) {
     if (!btn) return;
+    if (btn.delta === -1) this.isLoadingYesterday = true;
+    if (btn.delta === 1) this.isLoadingTomorrow = true;
+
+    this.isLoadingList = true;
     this.loadWorkList(btn.delta);
     this.selectDay = btn.select;
   }
@@ -78,9 +87,9 @@ export class WorkListComponent implements OnInit {
   ) { }
 
   @HostListener('window:resize', ['$event'])
-onResize(event: any) {
-  this.screenWidth = event.target.innerWidth;
-}
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
 
   ngOnInit(): void {
     this.screenWidth = window.innerWidth;
@@ -114,6 +123,7 @@ onResize(event: any) {
   }
 
   loadWorkList(delta: number = 0) {
+    this.isLoadingList = true;
     // Set loading state based on navigation direction
     if (delta === -1) {
       this.isLoadingYesterday = true;
@@ -144,6 +154,7 @@ onResize(event: any) {
       },
       complete: () => {
         // Clear loading states when request completes
+        this.isLoadingList = false;
         this.isLoadingYesterday = false;
         this.isLoadingTomorrow = false;
       }
@@ -247,8 +258,8 @@ onResize(event: any) {
       return 'calc(100vh - 545px)';
     } else if (this.screenWidth > 640 && this.screenWidth < 768) {
       return 'calc(100vh - 605px)';
-    } else { 
-      return 'calc(100vh - 605px)'; 
+    } else {
+      return 'calc(100vh - 605px)';
     }
   }
 

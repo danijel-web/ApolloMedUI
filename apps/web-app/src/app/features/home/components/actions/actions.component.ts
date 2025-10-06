@@ -1,23 +1,28 @@
 import { Component, HostListener, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
-import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
-import { RouterModule } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
-import { ManageShortcutComponent } from '../manage-shortcut/manage-shortcut.component';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Router } from '@angular/router';
+import { RouterModule } from '@angular/router';
+
+import { TranslateModule } from '@ngx-translate/core';
+import { forkJoin } from 'rxjs';
+
+import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { ShortcutService } from 'apps/web-app/src/app/services/shortcut/shortcut.service';
+import { ManageShortcutComponent } from '../manage-shortcut/manage-shortcut.component';
 
 @Component({
   selector: 'app-actions',
-  imports: [TranslateModule, SharedUiModule, RouterModule],
+  imports: [TranslateModule, SharedUiModule, RouterModule, MatProgressSpinnerModule],
   templateUrl: './actions.component.html'
 })
 export class ActionsComponent implements OnInit {
 
-  actions = [];
+  actions: Array<{ icon: string; destination: string; isActive: boolean; name: string }> = [];
+  isLoading = false;
 
-  userId = "7CD4B367-3BAA-41D0-641C-08DD9DC5050B";
-  screenWidth: number;
+  userId = '7CD4B367-3BAA-41D0-641C-08DD9DC5050B';
+  screenWidth!: number;
 
   constructor(
     private router: Router,
@@ -32,44 +37,43 @@ export class ActionsComponent implements OnInit {
 
   ngOnInit() {
     this.screenWidth = window.innerWidth;
-    this.shortcutService.getShortcutList().subscribe({
-      next: (res: any) => {
-        const allShortcuts = res.data.map((item: any) => ({
+    this.isLoading = true;
+
+    forkJoin({
+      all: this.shortcutService.getShortcutList(),
+      user: this.shortcutService.getShortcutListByUser(this.userId)
+    }).subscribe({
+      next: ({ all, user }: any) => {
+        const allShortcuts = (all?.data ?? []).map((item: any) => ({
           icon: item.icon,
           destination: item.screenUrl,
           isActive: false,
           name: item.name
         }));
 
-        this.shortcutService.getShortcutListByUser(this.userId).subscribe({
-          next: (userRes: any) => {
-            const userShortcuts = userRes.data;
-            // Update isActive for shortcuts that exist in user's list
-            this.actions = allShortcuts.map(shortcut => ({
-              ...shortcut,
-              isActive: userShortcuts.some((userShortcut: any) => 
-                userShortcut.screenUrl === shortcut.destination
-              )
-            }));
-          },
-          error: (err) => {
-            console.error('Error loading user shortcuts:', err);
-            this.actions = allShortcuts;
-          }
-        });
+        const userShortcuts = user?.data ?? [];
+        this.actions = allShortcuts.map(shortcut => ({
+          ...shortcut,
+          isActive: userShortcuts.some((u: any) => u.screenUrl === shortcut.destination)
+        }));
+        debugger;
       },
       error: (err) => {
         console.error('Error loading shortcuts:', err);
+        this.actions = [];
+      },
+      complete: () => {
+        this.isLoading = false;
       }
     });
   }
 
   navigateTo(destination: string) {
-    if (destination == "shortcuts") {
+    if (destination === 'shortcuts') {
       this.openCreateDialog();
     } else {
-      localStorage.setItem("shortcut_destination", destination);
-      this.router.navigate(["/patient/create-appointment"]);
+      localStorage.setItem('shortcut_destination', destination);
+      this.router.navigate(['/patient/create-appointment']);
     }
   }
 
@@ -82,9 +86,8 @@ export class ActionsComponent implements OnInit {
       data: { actions: this.actions }
     });
 
-    dialogRef.componentInstance.actionsChange.subscribe((updatedActions) => {
+    dialogRef.componentInstance.actionsChange.subscribe((updatedActions: typeof this.actions) => {
       this.actions = updatedActions;
-      console.log(updatedActions);
     });
   }
 }

@@ -1,11 +1,13 @@
 .hide-scrollbar::-webkit-scrollbar {
-    display: none;
+  display: none;
 }
 
 /* Hide scrollbar for IE, Edge and Firefox */
 .hide-scrollbar {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;     /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
 
 /* --- FIXED: Worklist Row Main Content Truncation and Button Visibility --- */
@@ -16,6 +18,7 @@
     flex: 1 1 0%;
     overflow: hidden;
   }
+
   .worklist-row-main .truncate {
     max-width: 100%;
     overflow: hidden;
@@ -37,9 +40,10 @@
 }
 
 /* Hover effect for worklist row */
-.worklist-row { 
+.worklist-row {
   transition: background 0.18s, box-shadow 0.18s;
 }
+
 .worklist-row:hover {
   box-shadow: 0px 3px 6px #3232320F;
   z-index: 1;
@@ -53,10 +57,12 @@
     min-width: 0;
     align-items: center;
   }
+
   .worklist-row-main {
     flex: 1 1 0%;
     overflow: hidden;
   }
+
   .worklist-row-main .truncate {
     max-width: 100%;
     overflow: hidden;
@@ -68,4 +74,24 @@
 
 .worklist-action-btn {
   box-shadow: 0px 1px 2px #e606061a;
+}
+
+.worklist-container {
+  position: relative;
+}
+
+.worklist-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.6);
+  z-index: 50;
+  pointer-events: all;
+}
+
+.worklist-overlay mat-progress-spinner {
+  display: block !important;
+  margin: 0 auto !important;
 }
