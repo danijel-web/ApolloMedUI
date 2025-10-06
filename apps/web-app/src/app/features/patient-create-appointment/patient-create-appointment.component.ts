@@ -1,20 +1,23 @@
-import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, Inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatRadioModule } from '@angular/material/radio';
 import { ActivatedRoute, Router } from '@angular/router';
-import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
+
+import { TranslateModule } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+
+import { AppSelectComponent } from '../patient-review/components/app-select/app-select.component';
+import { AppointmentService, CreateAppointmentDto } from '../../services/appointment/appointment.service';
 import { PatientService, PatientDto } from '../../services/patient/patient.service';
 import { PractitionerService, PractitionerDto } from '../../services/practitioner/practitioner.service';
-import { AppointmentService, CreateAppointmentDto } from '../../services/appointment/appointment.service';
-import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormsModule, FormControl } from '@angular/forms';
-import { MatRadioModule } from '@angular/material/radio';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { ToastrService } from 'ngx-toastr';
-import { TranslateModule } from '@ngx-translate/core';
-import { AppSelectComponent } from '../patient-review/components/app-select/app-select.component';
-import { TranslationService } from '@shared/services/translation.service';
-import { FormLimits } from '@shared/constants/form-limits.enum';
+import { FORM_LIMITS } from '@shared/constants/form-limits.enum';
 import { ValidationPatterns } from '@shared/pattern/validation-patterns';
-import { forkJoin } from 'rxjs';
+import { TranslationService } from '@shared/services/translation.service';
+import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
+import { APP_STORAGE, StorageLike, getIdTokenClaims } from '../../services/auth/app-storage.token';
+import { PatientPractitionerOrchestrator } from '../../services/join-services/patient-practitioner.orchestrator'
 
 @Component({
     selector: 'app-patient-create-appointment',
@@ -46,7 +49,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     isLoading = false;
     error: string | null = null;
 
-    FormLimits = FormLimits;
+    FORM_LIMITS = FORM_LIMITS;
     visitForm!: FormGroup;
 
     previousAppointments: string[] = ['Create new'];
@@ -60,7 +63,9 @@ export class PatientCreateAppointmentComponent implements OnInit {
         private _appointmentService: AppointmentService,
         private _fb: FormBuilder,
         private _toastr: ToastrService,
-        private _translationService: TranslationService
+        private _translationService: TranslationService,
+        private _orchestrator: PatientPractitionerOrchestrator,
+        @Inject(APP_STORAGE) private storage: StorageLike
     ) {
         this.patientId = this._route.snapshot.paramMap.get('patientId') || '';
         this.initializeForm();
@@ -76,16 +81,16 @@ export class PatientCreateAppointmentComponent implements OnInit {
         const { date, time } = this.splitDateTime(defaultDateTime);
 
         this.visitForm = this._fb.group({
-            fullName: new FormControl({ value: '', disabled: true }, [Validators.required]),
-            birthDate: new FormControl({ value: '', disabled: true }, [Validators.required, Validators.pattern(ValidationPatterns.isoDate)]),
-            patientId: new FormControl({ value: '', disabled: true }, [Validators.required, Validators.pattern(ValidationPatterns.patientId)]),
-            selectedAppointment: new FormControl('Create new'),
-            eventType: new FormControl('', [Validators.required, Validators.maxLength(FormLimits.ShortText), Validators.pattern(ValidationPatterns.alphaNumSpaces)]),
-            visitReason: new FormControl('', [Validators.required, Validators.maxLength(FormLimits.ExtraLongText), Validators.pattern(ValidationPatterns.alphaNumSpacesPunct)]),
-            status: new FormControl('Draft', [Validators.required]),
-            visitDate: new FormControl(date, [Validators.required]),
-            visitTime: new FormControl(time, [Validators.required]),
-            note: new FormControl('', [Validators.maxLength(FormLimits.ExtraLongText), Validators.pattern(ValidationPatterns.alphaNumSpacesPunct)])
+            fullName: [{ value: '', disabled: true }, Validators.required],
+            birthDate: [{ value: '', disabled: true }, [Validators.required, Validators.pattern(ValidationPatterns.isoDate)]],
+            patientId: [{ value: '', disabled: true }, [Validators.required, Validators.pattern(ValidationPatterns.patientId)]],
+            selectedAppointment: ['Create new'],
+            eventType: ['', [Validators.required, Validators.maxLength(FORM_LIMITS.SHORT_TEXT), Validators.pattern(ValidationPatterns.alphaNumSpaces)]],
+            visitReason: ['', [Validators.required, Validators.maxLength(FORM_LIMITS.EXTRA_LONG_TEXT), Validators.pattern(ValidationPatterns.alphaNumSpacesPunct)]],
+            status: ['Draft', Validators.required],
+            visitDate: [date, Validators.required],
+            visitTime: [time, Validators.required],
+            note: ['', [Validators.maxLength(FORM_LIMITS.EXTRA_LONG_TEXT), Validators.pattern(ValidationPatterns.alphaNumSpacesPunct)]]
         });
     }
 
@@ -115,12 +120,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
             status: this.getStatusKey(selected.status)
         });
 
-        // Disable editing for existing appointments
-        this.visitForm.controls['eventType'].disable();
-        this.visitForm.controls['visitReason'].disable();
-        this.visitForm.controls['visitDate'].disable();
-        this.visitForm.controls['visitTime'].disable();
-        this.visitForm.controls['note'].disable();
+        this.disableEditableFieldsForExisting();
     }
 
     private resetFormToCreateNew(): void {
@@ -136,20 +136,76 @@ export class PatientCreateAppointmentComponent implements OnInit {
             status: 'Draft'
         });
 
-        this.visitForm.controls['eventType'].enable();
-        this.visitForm.controls['visitReason'].enable();
-        this.visitForm.controls['visitDate'].enable();
-        this.visitForm.controls['visitTime'].enable();
-        this.visitForm.controls['note'].enable();
+        this.visitForm.enable({ emitEvent: false });
 
-        this.visitForm.controls['eventType'].markAsPristine();
-        this.visitForm.controls['visitReason'].markAsPristine();
+        this.disableIdentityFields();
+
+        this.eventTypeControl.markAsPristine();
+        this.visitReasonControl.markAsPristine();
+    }
+
+    private disableIdentityFields(): void {
+        this.fullNameControl.disable({ emitEvent: false });
+        this.birthDateControl.disable({ emitEvent: false });
+        this.patientIdControl.disable({ emitEvent: false });
+    }
+
+    private disableEditableFieldsForExisting(): void {
+        this.eventTypeControl.disable({ emitEvent: false });
+        this.visitReasonControl.disable({ emitEvent: false });
+        this.visitDateControl.disable({ emitEvent: false });
+        this.visitTimeControl.disable({ emitEvent: false });
+        this.noteControl.disable({ emitEvent: false });
     }
 
     // Map numeric status to key name
     private getStatusKey(statusValue: number): string {
         return (Object.keys(PatientCreateAppointmentComponent.STATUS_MAP) as Array<keyof typeof PatientCreateAppointmentComponent.STATUS_MAP>)
             .find(k => PatientCreateAppointmentComponent.STATUS_MAP[k] === statusValue) || 'Draft';
+    }
+
+        private loadData(): void {
+        if (!this.patientId) {
+            this.error = 'No patient ID provided';
+            return;
+        }
+
+        this.isLoading = true;
+
+        try {
+            const claims = getIdTokenClaims(this.storage);
+            const userId = claims?.sub as string | undefined;
+            if (!userId) throw new Error('No token claims found');
+
+            this._orchestrator.getPatientAndPractitioners(this.patientId, userId).subscribe({
+                next: ({ patient, practitioner }) => {
+                    this.patientInfo = patient;
+                    this.practitionerInfo = practitioner;
+
+                    this.loadPreviousAppointments();
+
+                    this.visitForm.patchValue({
+                        fullName: patient.fullName,
+                        birthDate: this.formatDate(patient.birthday),
+                        patientId: this.patientId
+                    });
+
+                    this.disableIdentityFields();
+                },
+                error: (err) => {
+                    console.error(err);
+                    this.error = 'Failed to load data';
+                    this.isLoading = false;
+                },
+                complete: () => {
+                    this.isLoading = false;
+                }
+            });
+        } catch (e) {
+            console.error(e);
+            this.error = 'Failed to load data';
+            this.isLoading = false;
+        }
     }
 
     submitForm(): void {
@@ -170,7 +226,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
             visitReason: formValue.visitReason,
             clinicId: this.practitionerInfo?.clinicId || 0,
             status: formValue.status,
-            practitionerId: this.practitionerInfo?.id!,
+            practitionerId: this.practitionerInfo?.practitionerId,
             visitDate: visitDateTime,
             notes: formValue.note
         };
@@ -213,52 +269,6 @@ export class PatientCreateAppointmentComponent implements OnInit {
         const date = this.visitForm.controls['visitDate'].value;
         const time = this.visitForm.controls['visitTime'].value;
         return date && time ? `${date} ${time}` : '';
-    }
-
-    private loadData(): void {
-        if (!this.patientId) {
-            this.error = 'No patient ID provided';
-            return;
-        }
-
-        this.isLoading = true;
-
-        try {
-            const idTokenClaimsStr = localStorage.getItem('id_token_claims_obj');
-            if (!idTokenClaimsStr) throw new Error('No token claims found');
-            const idTokenClaims = JSON.parse(idTokenClaimsStr);
-            const userId = idTokenClaims.sub;
-
-            forkJoin({
-                patient: this._patientService.getPatientBrief(this.patientId),
-                practitioner: this._practitionerService.getPractitionerByUserId(userId)
-            }).subscribe({
-                next: result => {
-                    this.patientInfo = result.patient;
-                    this.practitionerInfo = result.practitioner;
-
-                    this.loadPreviousAppointments();
-
-                    this.visitForm.patchValue({
-                        fullName: result.patient.fullName,
-                        birthDate: this.formatDate(result.patient.birthday),
-                        patientId: this.patientId
-                    });
-
-                    this.isLoading = false;
-                },
-                error: err => {
-                    console.error(err);
-                    this.error = 'Failed to load data';
-                    this.isLoading = false;
-                }
-            });
-
-        } catch (error) {
-            console.error(error);
-            this.error = 'Failed to load data';
-            this.isLoading = false;
-        }
     }
 
     private loadPreviousAppointments(): void {
@@ -330,7 +340,7 @@ export class PatientCreateAppointmentComponent implements OnInit {
     }
 
     private showErrorMessage(error: any): void {
-        let errorMessage = error?.error?.message || this._translationService['translate'].instant('FAILED_TO_CREATE_APPOINTMENT!');
+        const errorMessage = error?.error?.message || this._translationService['translate'].instant('FAILED_TO_CREATE_APPOINTMENT!');
         const title = this._translationService['translate'].instant('Error');
         this._toastr.error(errorMessage, title, { timeOut: 5000, positionClass: 'toast-top-right', progressBar: true, closeButton: true });
     }
