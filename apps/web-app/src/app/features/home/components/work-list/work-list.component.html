@@ -1,4 +1,10 @@
-<div class="border-t border-[var(--color-content_38)] rounded-t-[var(--rounded_12)] bg-[var(--color-content_73)] relative">
+<div class="border-t border-[var(--color-content_38)] rounded-t-[var(--rounded_12)] bg-[var(--color-content_73)] relative worklist-container min-h-[220px]">
+
+  <div *ngIf="isLoadingList"
+      class="absolute inset-0 flex flex-col items-center justify-center bg-white/60 z-[60] pointer-events-none gap-2">
+    <mat-progress-spinner mode="indeterminate" diameter="48" aria-label="Loading"></mat-progress-spinner>
+    <span class="text-sm text-gray-600 font-medium">Loading</span>
+  </div>
   <!-- Header Section -->
   <div class="flex justify-between items-center px-[var(--px_16)] py-[var(--py_12)] border-b border-[var(--color-content_38)]">
     <div class="flex items-center gap-[var(--gap_4)] text-sm cursor-pointer" 

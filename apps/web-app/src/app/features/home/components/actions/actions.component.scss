@@ -1,0 +1,14 @@
+.actions-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.actions-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, .6);
+  z-index: 10;
+  pointer-events: none;
+}
