@@ -66,7 +66,7 @@
       <div class="custom-dropdown-container">
         <div class="custom-dropdown" 
              [class.disabled]="loadingICDCodes"
-             (click)="toggleICDDropdown()">
+             (click)="toggleICDDropdown($event)">
           <div class="dropdown-content">
             <div class="placeholder-section" *ngIf="selectedICDCodes.length === 0">
               <span class="placeholder-text">{{ 'SELECT_ICD_CODE' | translate }}</span>
@@ -87,7 +87,7 @@
         <div class="dropdown-options" *ngIf="showICDDropdown && !loadingICDCodes">
           <div class="option" 
                *ngFor="let icdCode of icdCodes" 
-               (click)="selectICDCode(icdCode.icdCodeId)"
+               (click)="selectICDCode(icdCode.icdCodeId, $event)"
                [class.selected]="selectedICDCodes.includes(icdCode.icdCodeId)">
             <span class="option-code">{{ icdCode.code }}</span>
             <span class="option-description">{{ icdCode.description }}</span>
@@ -107,7 +107,7 @@
       <div class="custom-dropdown-container">
         <div class="custom-dropdown" 
              [class.disabled]="loadingProcedureCodes"
-             (click)="toggleProcedureDropdown()">
+             (click)="toggleProcedureDropdown($event)">
           <div class="dropdown-content">
             <div class="placeholder-section" *ngIf="selectedProcedureCodes.length === 0">
               <span class="placeholder-text">{{ 'SELECT_PROCEDURE_CODE' | translate }}</span>
@@ -128,7 +128,7 @@
         <div class="dropdown-options" *ngIf="showProcedureDropdown && !loadingProcedureCodes">
           <div class="option" 
                *ngFor="let procedureCode of procedureCodes" 
-               (click)="selectProcedureCode(procedureCode.procedureCodeId)"
+               (click)="selectProcedureCode(procedureCode.procedureCodeId, $event)"
                [class.selected]="selectedProcedureCodes.includes(procedureCode.procedureCodeId)">
             <span class="option-code">{{ procedureCode.code }}</span>
             <span class="option-description">{{ procedureCode.description }}</span>

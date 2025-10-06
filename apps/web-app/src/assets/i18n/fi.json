@@ -893,6 +893,7 @@
     "DATA_SAVED_AS_DRAFT!": "Tiedot tallennettu luonnoksena!",
     "FAILED_TO_SAVE_DATA!": "Tiedot ei voitu tallentaa!",
     "DATA_SAVED_SUCCESSFULLY!": "Tiedot tallennettu onnistuneesti!",
+    "VISIT_NOTE_UPDATED_SUCCESSFULLY": "Käyntimerkintä päivitetty onnistuneesti!",
     "ERROR": "Virhe",
     "SUCCESS": "Onnistui",
     "WARNING": "Varoitus",

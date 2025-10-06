@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, HostListener, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -23,7 +23,7 @@ import {
   templateUrl: './create-visit-note.component.html',
   styleUrls: ['./create-visit-note.component.css']
 })
-export class CreateVisitNoteComponent implements OnInit {
+export class CreateVisitNoteComponent implements OnInit, OnChanges {
   
   @Input() patient: any;
   @Input() patientId: string | null = null;
@@ -99,7 +99,52 @@ export class CreateVisitNoteComponent implements OnInit {
     this.loadInitialData();
     this.loadPatientGuid();
     this.loadAppointmentDetails();
-    this.restoreExistingData();
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    // When data input changes, re-run conversions if codes are already loaded
+    if (changes['data'] && !changes['data'].firstChange) {
+      console.log('Data changed, re-running conversions', changes['data'].currentValue);
+      
+      const previousData = changes['data'].previousValue;
+      const currentData = changes['data'].currentValue;
+      
+      // Only re-run conversions if the text values have actually changed
+      // This prevents clearing manual selections when other fields change
+      
+      if (this.visitNoteTypes.length > 0) {
+        // Check if visit note type flags changed
+        const visitNoteTypesChanged = 
+          previousData?.visitNote !== currentData?.visitNote ||
+          previousData?.nursingCall !== currentData?.nursingCall ||
+          previousData?.interimAssessment !== currentData?.interimAssessment ||
+          previousData?.consultationRequest !== currentData?.consultationRequest ||
+          previousData?.finalStatement !== currentData?.finalStatement ||
+          previousData?.consultationResponse !== currentData?.consultationResponse ||
+          previousData?.remoteConsulation !== currentData?.remoteConsulation;
+        
+        if (visitNoteTypesChanged) {
+          console.log('Visit note type flags changed, re-converting');
+          this.convertVisitNoteType();
+        }
+      }
+      
+      if (this.icdCodes.length > 0) {
+        // Only convert if the ICD text actually changed
+        if (previousData?.selectedICDCodesText !== currentData?.selectedICDCodesText) {
+          console.log('ICD codes text changed, re-converting');
+          this.convertDiagnosis();
+        }
+      }
+      
+      if (this.procedureCodes.length > 0) {
+        // Only convert if the procedure text actually changed
+        if (previousData?.selectedProcedureCodesText !== currentData?.selectedProcedureCodesText) {
+          console.log('Procedure codes text changed, re-converting');
+          this.convertProcedures();
+        }
+      }
+    }
   }
 
   private loadInitialData(): void {
@@ -108,22 +153,6 @@ export class CreateVisitNoteComponent implements OnInit {
     this.loadProcedureCodes();
   }
 
-  private restoreExistingData(): void {
-    // Restore visit note type from stored IDs
-    if (this.data?.visitNoteTypeIds && Array.isArray(this.data.visitNoteTypeIds)) {
-      this.selectedVisitNoteTypes = [...this.data.visitNoteTypeIds];
-    }
-    
-    // Restore ICD codes from stored IDs
-    if (this.data?.icdCodeIds && Array.isArray(this.data.icdCodeIds)) {
-      this.selectedICDCodes = [...this.data.icdCodeIds];
-    }
-    
-    // Restore procedure codes from stored IDs
-    if (this.data?.procedureCodeIds && Array.isArray(this.data.procedureCodeIds)) {
-      this.selectedProcedureCodes = [...this.data.procedureCodeIds];
-    }
-  }
 
   private loadPatientGuid(): void {
     if (!this.patientId) {
@@ -166,37 +195,141 @@ export class CreateVisitNoteComponent implements OnInit {
     });
   }
 
-  private convertDiagnosis(): void {
-    // Check if data and selectedICDCodesText exist
-    if (!this.data?.selectedICDCodesText || typeof this.data.selectedICDCodesText !== 'string') {
+  private convertVisitNoteType(): void {
+    // Clear existing selections
+    this.selectedVisitNoteTypes = [];
+    
+    // Check if we have visit note type data
+    if (!this.data?.visitNote && !this.data?.nursingCall && !this.data?.interimAssessment && 
+        !this.data?.consultationRequest && !this.data?.finalStatement && 
+        !this.data?.consultationResponse && !this.data?.remoteConsulation) {
+      console.log('No visit note type flags set, skipping conversion');
       return;
     }
+
+    console.log('Converting visit note types from flags:', this.data);
+
+    // Map the boolean flags to visit note type names
+    const typeMap: { [key: string]: boolean } = {
+      'Visit note': this.data.visitNote,
+      'Nursing call': this.data.nursingCall,
+      'Interim assessment': this.data.interimAssessment,
+      'Consultation request': this.data.consultationRequest,
+      'Final statement': this.data.finalStatement,
+      'Consultation response': this.data.consultationResponse,
+      'Remote consultation': this.data.remoteConsulation
+    };
+
+    // Find which types are true and convert to IDs
+    Object.keys(typeMap).forEach(typeName => {
+      if (typeMap[typeName] && this.visitNoteTypes.length > 0) {
+        const found = this.visitNoteTypes.find(type => 
+          type.name.toLowerCase() === typeName.toLowerCase()
+        );
+        if (found) {
+          this.selectedVisitNoteTypes.push(found.visitNoteTypeId);
+          console.log(`Matched visit note type: ${typeName} -> ${found.visitNoteTypeId}`);
+        }
+      }
+    });
+
+    // Update text representation
+    this.selectedVisitNoteTypesText = this.selectedVisitNoteTypes
+      .map(id => this.visitNoteTypes.find(type => type.visitNoteTypeId === id)?.name)
+      .filter(name => name)
+      .join(', ');
     
+    console.log('Converted visit note types:', this.selectedVisitNoteTypes, 'Text:', this.selectedVisitNoteTypesText);
+  }
+
+  private convertDiagnosis(): void {
+    // Check if we have ICD code text
+    if (!this.data?.selectedICDCodesText || this.data.selectedICDCodesText.trim() === '') {
+      console.log('No ICD code text to convert');
+      // Clear selections only if there's no text
+      this.selectedICDCodes = [];
+      this.selectedICDCodesText = '';
+      return;
+    }
+
+    console.log('Converting diagnosis from text:', this.data.selectedICDCodesText);
+    
+    // Clear existing selections before converting
+    this.selectedICDCodes = [];
+    this.selectedICDCodesText = '';
+
     // selectedICDCodesText is a string, split into array
     let selectedTexts: string[] = this.data.selectedICDCodesText.split(',').map(t => t.trim()).filter(t => t.length > 0);
 
     this.selectedICDCodes = selectedTexts
       .map(text => {
-        const found = this.icdCodes.find(icd => icd.description == text);
-        console.log('Diagnosis text:', text, 'Found ICD:', found);
+        // Try to match by description or by "code - description" format
+        const found = this.icdCodes.find(icd => 
+          icd.description === text || 
+          `${icd.code} - ${icd.description}` === text ||
+          text.includes(icd.description) ||
+          icd.description.includes(text)
+        );
+        if (found) {
+          console.log(`Matched ICD code: "${text}" -> ${found.code} (${found.icdCodeId})`);
+        } else {
+          console.warn(`Could not match ICD code: "${text}"`);
+        }
         return found ? found.icdCodeId : null;
       })
-      .filter(id => id !== null && id !== undefined); // Filter out null values
+      .filter(id => id !== null && id !== undefined) as string[]; // Filter out null values
+
+    // Update text representation
+    this.selectedICDCodesText = this.selectedICDCodes
+      .map(id => this.icdCodes.find(icd => icd.icdCodeId === id)?.description)
+      .filter(desc => desc)
+      .join(', ');
+
+    console.log('Converted ICD codes:', this.selectedICDCodes, 'Text:', this.selectedICDCodesText);
   }
 
   private convertProcedures(): void {
-    // Check if data and selectedProcedureCodesText exist
-    if (!this.data?.selectedProcedureCodesText || typeof this.data.selectedProcedureCodesText !== 'string') {
+    // Check if we have procedure code text
+    if (!this.data?.selectedProcedureCodesText || this.data.selectedProcedureCodesText.trim() === '') {
+      console.log('No procedure code text to convert');
+      // Clear selections only if there's no text
+      this.selectedProcedureCodes = [];
+      this.selectedProcedureCodesText = '';
       return;
     }
+
+    console.log('Converting procedures from text:', this.data.selectedProcedureCodesText);
     
+    // Clear existing selections before converting
+    this.selectedProcedureCodes = [];
+    this.selectedProcedureCodesText = '';
+
     let selectedTexts: string[] = this.data.selectedProcedureCodesText.split(',').map(t => t.trim()).filter(t => t.length > 0);
     this.selectedProcedureCodes = selectedTexts
       .map(text => {
-        const found = this.procedureCodes.find(proc => proc.description == text);
+        // Try to match by description or by "code - description" format
+        const found = this.procedureCodes.find(proc => 
+          proc.description === text ||
+          `${proc.code} - ${proc.description}` === text ||
+          text.includes(proc.description) ||
+          proc.description.includes(text)
+        );
+        if (found) {
+          console.log(`Matched procedure code: "${text}" -> ${found.code} (${found.procedureCodeId})`);
+        } else {
+          console.warn(`Could not match procedure code: "${text}"`);
+        }
         return found ? found.procedureCodeId : null;
       })
-      .filter(id => id !== null && id !== undefined); // Filter out null values
+      .filter(id => id !== null && id !== undefined) as string[]; // Filter out null values
+
+    // Update text representation
+    this.selectedProcedureCodesText = this.selectedProcedureCodes
+      .map(id => this.procedureCodes.find(proc => proc.procedureCodeId === id)?.description)
+      .filter(desc => desc)
+      .join(', ');
+
+    console.log('Converted procedure codes:', this.selectedProcedureCodes, 'Text:', this.selectedProcedureCodesText);
   }
 
   private loadVisitNoteTypes(): void {
@@ -206,6 +339,10 @@ export class CreateVisitNoteComponent implements OnInit {
         console.log('Visit note types loaded:', types);
         this.visitNoteTypes = types;
         this.loadingVisitNoteTypes = false;
+        // Convert visit note type flags to IDs after types are loaded
+        if (this.visitNoteTypes && this.visitNoteTypes.length > 0) {
+          this.convertVisitNoteType();
+        }
       },
       error: (error) => {
         console.error('Error loading visit note types:', error);
@@ -239,9 +376,11 @@ export class CreateVisitNoteComponent implements OnInit {
     this.visitNoteService.getProcedureCodes().subscribe({
       next: (codes) => {
         console.log('Procedure codes loaded:', codes);
+        console.log('Sample procedure code structure:', codes[0]);
         this.procedureCodes = codes;
         this.loadingProcedureCodes = false;
         if (this.procedureCodes && this.procedureCodes.length > 0) {
+          console.log('Total procedure codes loaded:', this.procedureCodes.length);
           this.convertProcedures();
         }
       },
@@ -286,11 +425,6 @@ export class CreateVisitNoteComponent implements OnInit {
     if (this.data.plan && this.data.plan.trim() !== '') {
       this.planError = false;
     }
-    
-    // Store the selected IDs in the data object for persistence
-    this.data.visitNoteTypeIds = this.selectedVisitNoteTypes;
-    this.data.icdCodeIds = this.selectedICDCodes;
-    this.data.procedureCodeIds = this.selectedProcedureCodes;
     
     this.dataChange.emit({ ...this.data });
   }
@@ -346,6 +480,7 @@ export class CreateVisitNoteComponent implements OnInit {
     this.saving = true;
     
     const visitNoteRequest: CreateVisitNoteRequest = {
+      id: this.data.id || undefined, // Include ID if it exists (for updates)
       patientId: this.patientGuid || this.patientId || this.patient?.id || this.patient?.patientId,
       appointmentId: this.appointmentId || this.patient?.appointmentId,
       practitionerId: this.practitionerId || this.patient?.practitionerId || 'FC7D1FB4-671A-4517-B0CF-5EF15FAAE595', // Default practitioner ID
@@ -361,9 +496,6 @@ export class CreateVisitNoteComponent implements OnInit {
       icdCodeIds: this.selectedICDCodes,
       procedureCodeIds: this.selectedProcedureCodes
     };
-
-    // Debug: Log the request being sent
-    console.log('Visit note request being sent:', visitNoteRequest);
 
     // Validate required fields
     if (!visitNoteRequest.patientId) {
@@ -409,16 +541,34 @@ export class CreateVisitNoteComponent implements OnInit {
       return;
     }
 
-    this.visitNoteService.createVisitNote(visitNoteRequest).subscribe({
+    // Check if this is an update or create operation
+    const isUpdate = !!this.data.id;
+    const serviceCall = isUpdate 
+      ? this.visitNoteService.updateVisitNote(this.data.id, visitNoteRequest)
+      : this.visitNoteService.createVisitNote(visitNoteRequest);
+
+    console.log(`${isUpdate ? 'Updating' : 'Creating'} visit note`, visitNoteRequest);
+
+    serviceCall.subscribe({
       next: (response) => {
         this.saving = false;
-        this.showSuccessMessage();
+        const message = isUpdate 
+          ? this.translationService['translate'].instant('VISIT_NOTE_UPDATED_SUCCESSFULLY') 
+          : this.translationService['translate'].instant('DATA_SAVED_SUCCESSFULLY!');
+        const title = this.translationService['translate'].instant('SUCCESS');
+        this.toastr.success(message, title, {
+          timeOut: 3000,
+          positionClass: 'toast-top-right',
+          progressBar: true,
+          closeButton: true
+        });
         this.closeSidebar.emit();
       },
       error: (error) => {
         this.saving = false;
         console.error('Error saving visit note:', error);
-        this.toastr.error('Failed to save visit note');
+        const errorMessage = isUpdate ? 'Failed to update visit note' : 'Failed to save visit note';
+        this.toastr.error(errorMessage);
       }
     });
   }
@@ -445,6 +595,33 @@ export class CreateVisitNoteComponent implements OnInit {
       .filter(name => name)
       .join(', ');
     
+    // Update flags in data object based on selected types
+    if (this.data) {
+      // Reset all flags
+      this.data.visitNote = false;
+      this.data.nursingCall = false;
+      this.data.interimAssessment = false;
+      this.data.consultationRequest = false;
+      this.data.finalStatement = false;
+      this.data.consultationResponse = false;
+      this.data.remoteConsulation = false;
+      
+      // Set flags for selected types
+      this.selectedVisitNoteTypes.forEach(id => {
+        const type = this.visitNoteTypes.find(t => t.visitNoteTypeId === id);
+        if (type) {
+          const typeName = type.name.toLowerCase();
+          if (typeName.includes('visit note')) this.data.visitNote = true;
+          if (typeName.includes('nursing call')) this.data.nursingCall = true;
+          if (typeName.includes('interim assessment')) this.data.interimAssessment = true;
+          if (typeName.includes('consultation request')) this.data.consultationRequest = true;
+          if (typeName.includes('final statement')) this.data.finalStatement = true;
+          if (typeName.includes('consultation response')) this.data.consultationResponse = true;
+          if (typeName.includes('remote consultation')) this.data.remoteConsulation = true;
+        }
+      });
+    }
+    
     this.onFieldChange();
   }
 
@@ -462,6 +639,11 @@ export class CreateVisitNoteComponent implements OnInit {
       .filter(desc => desc)
       .join(', ');
     
+    // Update the data object so it persists through ngOnChanges
+    if (this.data) {
+      this.data.selectedICDCodesText = this.selectedICDCodesText;
+    }
+    
     // Clear error when codes are selected
     if (this.selectedICDCodes.length > 0) {
       this.diagnosisError = false;
@@ -471,13 +653,28 @@ export class CreateVisitNoteComponent implements OnInit {
 
   // Procedure Code selection methods
   onProcedureCodeChange(selectedCodes: string[]): void {
+    console.log('onProcedureCodeChange called with:', selectedCodes);
+    console.log('Available procedure codes:', this.procedureCodes);
+    
     this.selectedProcedureCodes = selectedCodes;
     
     // Update the text representation
     this.selectedProcedureCodesText = this.selectedProcedureCodes
-      .map(id => this.procedureCodes.find(proc => proc.procedureCodeId === id)?.description)
+      .map(id => {
+        const found = this.procedureCodes.find(proc => proc.procedureCodeId === id);
+        console.log(`Looking for ID: ${id}, found:`, found);
+        return found?.description;
+      })
       .filter(desc => desc)
       .join(', ');
+    
+    console.log('Updated text:', this.selectedProcedureCodesText);
+    
+    // Update the data object so it persists through ngOnChanges
+    if (this.data) {
+      this.data.selectedProcedureCodesText = this.selectedProcedureCodesText;
+      console.log('Updated data.selectedProcedureCodesText:', this.data.selectedProcedureCodesText);
+    }
     
     // Clear error when codes are selected
     if (this.selectedProcedureCodes.length > 0) {
@@ -487,14 +684,20 @@ export class CreateVisitNoteComponent implements OnInit {
   }
 
   // Custom dropdown methods for ICD codes
-  toggleICDDropdown(): void {
+  toggleICDDropdown(event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
     if (!this.loadingICDCodes) {
       this.showICDDropdown = !this.showICDDropdown;
       this.showProcedureDropdown = false; // Close other dropdown
     }
   }
 
-  selectICDCode(codeId: string): void {
+  selectICDCode(codeId: string, event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
     if (!this.selectedICDCodes.includes(codeId)) {
       this.selectedICDCodes.push(codeId);
       this.onICDCodeChange(this.selectedICDCodes);
@@ -513,17 +716,32 @@ export class CreateVisitNoteComponent implements OnInit {
   }
 
   // Custom dropdown methods for procedure codes
-  toggleProcedureDropdown(): void {
+  toggleProcedureDropdown(event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
     if (!this.loadingProcedureCodes) {
       this.showProcedureDropdown = !this.showProcedureDropdown;
       this.showICDDropdown = false; // Close other dropdown
     }
   }
 
-  selectProcedureCode(codeId: string): void {
+  selectProcedureCode(codeId: string, event?: Event): void {
+    console.log('selectProcedureCode called with codeId:', codeId);
+    console.log('Current selectedProcedureCodes:', this.selectedProcedureCodes);
+    
+    if (event) {
+      event.stopPropagation();
+      event.preventDefault();
+    }
+    
     if (!this.selectedProcedureCodes.includes(codeId)) {
+      console.log('Adding code to selection');
       this.selectedProcedureCodes.push(codeId);
       this.onProcedureCodeChange(this.selectedProcedureCodes);
+      console.log('After selection:', this.selectedProcedureCodes);
+    } else {
+      console.log('Code already selected, skipping');
     }
   }
 

@@ -895,6 +895,7 @@
     "DATA_SAVED_AS_DRAFT!": "Data saved as draft!",
     "FAILED_TO_SAVE_DATA!": "Failed to save data!",
     "DATA_SAVED_SUCCESSFULLY!": "Data saved successfully!",
+    "VISIT_NOTE_UPDATED_SUCCESSFULLY": "Visit note updated successfully!",
     "ERROR": "Error",
     "SUCCESS": "Success",
     "WARNING": "Warning",

@@ -43,6 +43,7 @@ export interface PatientEventVisitNotes {
   practitionerName?: string;
   visitNoteTypeId?: string;
   visitNoteTypeName?: string;
+  visitNoteType?: string; // Comma-separated visit note types from backend
   visitSummary?: string;
   diagnosis?: string;
   assessment_N_Plan?: string;
@@ -55,13 +56,10 @@ export interface PatientEventVisitNotes {
   reasonForVisit?: string;
   createdAt?: string;
   updatedAt?: string;
-  // ID arrays for persistence
-  visitNoteTypeIds?: string[];
-  icdCodeIds?: string[];
-  procedureCodeIds?: string[];
 }
 
 export interface CreateVisitNoteRequest {
+  id?: string; // Optional ID for updates
   patientId: string;
   appointmentId?: string;
   practitionerId: string;

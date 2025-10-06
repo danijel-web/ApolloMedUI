@@ -45,21 +45,9 @@ import { ImagingViewModel } from '@shared/models/imaging.model';
 import { VisitNoteService } from '../../services/api/visit-note.service';
 import { LaboratoryReferralService } from '../../services/api/laboratory-referral.service';
 import { ImagingService } from '../../services/api/imaging.service';
+import { PatientEventVisitNotes } from '@shared/models/visit-note.model';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-
-// Add this above the component definition
-interface PatientEventVisitNotes {
-  reasonForVisit?: string;
-  medicalHistory?: string;
-  currentStatus?: string;
-  plan?: string;
-  diagnosis?: string;
-  procedures?: string;
-  visitNoteTypeIds?: string[];
-  icdCodeIds?: string[];
-  procedureCodeIds?: string[];
-}
 
 @Component({
   selector: 'app-patient-review',
@@ -160,11 +148,8 @@ export class PatientReviewComponent implements OnInit {
     // Load appointment details if eventId is present
     if (this.eventId) {
       this.loadAppointmentDetails();
+      this.loadQuickActionsData();
     }
-
-    // if (this.eventId) {
-    //   this.loadQuickActionsData();
-    // }
     
     // Check if there's a shortcut destination in localStorage
     const stDest = localStorage.getItem('shortcut_destination');
@@ -294,9 +279,9 @@ export class PatientReviewComponent implements OnInit {
   }
 
   private loadQuickActionsData(): void {
-    this.isLoading = true;
-    this.error = null;
-
+    // Don't set global isLoading - this is for quick actions data only
+    // The global isLoading is for initial patient data load
+    console.log('Loading quick actions data for appointment:', this.eventId);
     const observables = [
       this.patientService.getPatientPrescription(this.eventId!).pipe(
         catchError(error => { console.error('Error loading patient prescription data:', error); return of(null); })
@@ -342,9 +327,9 @@ export class PatientReviewComponent implements OnInit {
         const hasData = (obj: any): obj is { data: any } => obj && typeof obj === 'object' && 'data' in obj;
 
         // Prescription
-        if (hasData(prescription)) {
+        if (hasData(prescription) && prescription.data[0]) {
           this.createPrescriptionData.name = prescription.data[0]?.patientName || "";
-          this.createPrescriptionData.personalId = prescription.data[0].patientPersonalId;
+          this.createPrescriptionData.personalId = prescription.data[0]?.patientPersonalId;
           this.createPrescriptionData.identificationMethod = prescription.data[0].identificationMethod;
           this.createPrescriptionData.additionalExplanation = prescription.data[0].additionalExplanation;
           this.createPrescriptionData.reasonForTreatment = prescription.data[0].reasonForTreatment;
@@ -368,9 +353,9 @@ export class PatientReviewComponent implements OnInit {
           this.createPrescriptionData = { ...this.createPrescriptionData };
         }
         // Medical Certificate A
-        if (hasData(certA)) {
-          this.medicalAData.placeOfBusiness = certA.data[0].workplaceName;
-          this.medicalAData.personalId = certA.data[0].patientPersonalIdentificationCode;
+        if (hasData(certA) && certA.data[0]) {
+          this.medicalAData.placeOfBusiness = certA.data[0]?.workplaceName;
+          this.medicalAData.personalId = certA.data[0]?.patientPersonalIdentificationCode;
           this.medicalAData.surnameAndGivenNames = certA.data[0].patientFullName;
           this.medicalAData.delayedDisplay = certA.data[0].delayDisplayToPatient;
           this.medicalAData.sicknessAllowance = certA.data[0].purposeSicknessAllowance;
@@ -412,10 +397,10 @@ export class PatientReviewComponent implements OnInit {
           this.medicalAData = { ...this.medicalAData };
         }
         // Medical Certificate B
-        if (hasData(certB)) {
+        if (hasData(certB) && certB.data[0]) {
           this.medicalBData.name = certB.data[0]?.patientName || "";
-          this.medicalBData.age = certB.data[0].patientAge;
-          this.medicalBData.personalId = certB.data[0].patientPersonalIdentificationCode;
+          this.medicalBData.age = certB.data[0]?.patientAge;
+          this.medicalBData.personalId = certB.data[0]?.patientPersonalIdentificationCode;
           this.medicalBData.patientNativeLanguage = certB.data[0].patientNativeLanguage;
           this.medicalBData.patientServiceLanguage = certB.data[0].patientServiceLanguage;
           this.medicalBData.delayedDisplay = certB.data[0].delayDisplayToPatient;
@@ -450,8 +435,8 @@ export class PatientReviewComponent implements OnInit {
           this.medicalBData = { ...this.medicalBData };
         }
         // Medical Certificate C
-        if (hasData(certC)) {
-          this.medicalCData.personalId = certC.data.patientPersonalIdentificationCode;
+        if (hasData(certC) && certC.data[0]) {
+          this.medicalCData.personalId = certC.data[0]?.patientPersonalIdentificationCode;
           this.medicalCData.lastAndFirstName = certC.data[0].patientLastAndFirstName || "";
           this.medicalCData.streetAddress = certC.data[0].patientStreetAddress;
           this.medicalCData.postalCode = certC.data[0].patientPostalCode;
@@ -511,7 +496,7 @@ export class PatientReviewComponent implements OnInit {
         }
         // Medical Certificate D
         const certDData = this.extractApiData(certD);
-        if (certDData) {
+        if (certDData && certDData[0]) {
           this.medicalDData.patientId = certDData[0].patientId;
           this.medicalDData.name = certDData[0].childName;
           this.medicalDData.delayedDisplayToPatient = certDData[0].delayDisplayToPatient;
@@ -568,10 +553,10 @@ export class PatientReviewComponent implements OnInit {
         }
         // Examination Treatment Kela
         const examKelaData = this.extractApiData(examKela);
-        if (examKelaData) {
+        if (examKelaData && examKelaData[0]) {
           console.log("examKelaData", examKelaData)
           this.examinationTreatmentKelaData.patientName = examKelaData[0]?.patientName || "";
-          this.examinationTreatmentKelaData.personalId = examKelaData[0].patientPersonalIdentificationCode;
+          this.examinationTreatmentKelaData.personalId = examKelaData[0]?.patientPersonalIdentificationCode;
           this.examinationTreatmentKelaData.theMatterConcerns = examKelaData[0].matterConcerns;
           this.examinationTreatmentKelaData.fiveData = examKelaData[0].examinationsProceduresJson ? JSON.parse(examKelaData[0].examinationsProceduresJson) : [];
           this.examinationTreatmentKelaData.nameOfTheExaminingUnit1 = examKelaData[0].examiningUnitName;
@@ -587,9 +572,9 @@ export class PatientReviewComponent implements OnInit {
         }
         // Statement Treatment Kela
         const stmtKelaData = this.extractApiData(stmtKela);
-        if (stmtKelaData) {
+        if (stmtKelaData && stmtKelaData[0]) {
           this.statementTreatmentKelaData.patientName = stmtKelaData[0]?.patientName || "";
-          this.statementTreatmentKelaData.personalId = stmtKelaData[0].patientPersonalIdentificationCode;
+          this.statementTreatmentKelaData.personalId = stmtKelaData[0]?.patientPersonalIdentificationCode;
           this.statementTreatmentKelaData.theMatterConcerns = stmtKelaData[0].matterConcerns;
           this.statementTreatmentKelaData.fiveData = stmtKelaData[0].examinationsProceduresJson ? JSON.parse(stmtKelaData[0].examinationsProceduresJson) : [];
           this.statementTreatmentKelaData.nameOfTheExaminingUnit1 = stmtKelaData[0].examiningUnitName;
@@ -604,7 +589,7 @@ export class PatientReviewComponent implements OnInit {
           this.statementTreatmentKelaData = { ...this.statementTreatmentKelaData };
         }
         // Referral
-        if (hasData(referral)) {
+        if (hasData(referral) && referral.data[0]) {
           this.createReferralData.referingInstitution = referral.data[0].sendingUnitAndAddress;
           this.createReferralData.date = referral.data[0].referralDate?.split('T')[0];
           this.createReferralData.dateOfReferralReceipt = referral.data[0].referralArrivalDate?.split('T')[0];
@@ -642,21 +627,95 @@ export class PatientReviewComponent implements OnInit {
           this.createReferralData = { ...this.createReferralData };
         }
         // Visit Notes
+        console.log('Visit notes raw data:', visitNotes);
         if (visitNotes && Array.isArray(visitNotes) && visitNotes.length > 0) {
           const notes = visitNotes as PatientEventVisitNotes[];
-          this.createVisitNoteData.reasonForVisit = notes.length > 0 && notes[0].reasonForVisit;
-          this.createVisitNoteData.medicalHistory = notes.length > 0 && notes[0].medicalHistory;
-          this.createVisitNoteData.currentStatus = notes.length > 0 && notes[0].currentStatus;
-          this.createVisitNoteData.plan = notes.length > 0 && notes[0].plan;
-          this.createVisitNoteData.selectedICDCodesText = notes.length > 0 && notes[0].diagnosis;
-          this.createVisitNoteData.selectedProcedureCodesText = notes.length > 0 && notes[0].procedures;
-          // Load ID arrays if they exist in the response
-          if (notes.length > 0) {
-            this.createVisitNoteData.visitNoteTypeIds = notes[0].visitNoteTypeIds || [];
-            this.createVisitNoteData.icdCodeIds = notes[0].icdCodeIds || [];
-            this.createVisitNoteData.procedureCodeIds = notes[0].procedureCodeIds || [];
+          console.log('Visit notes array:', notes);
+          
+          // Sort by date (most recent first) and take the latest one
+          const sortedNotes = notes.sort((a, b) => {
+            const dateA = new Date(a.createdAt || a.updatedAt || 0).getTime();
+            const dateB = new Date(b.createdAt || b.updatedAt || 0).getTime();
+            return dateB - dateA; // Descending order (newest first)
+          });
+          
+          const latestNote = sortedNotes[0];
+          console.log('Latest visit note:', latestNote);
+          
+          // Store the ID for updates
+          this.createVisitNoteData.id = latestNote.id || null;
+          this.createVisitNoteData.reasonForVisit = latestNote.reasonForVisit || '';
+          this.createVisitNoteData.medicalHistory = latestNote.medicalHistory || '';
+          this.createVisitNoteData.currentStatus = latestNote.currentStatus || '';
+          this.createVisitNoteData.plan = latestNote.plan || '';
+          this.createVisitNoteData.selectedICDCodesText = latestNote.diagnosis || '';
+          this.createVisitNoteData.selectedProcedureCodesText = latestNote.procedures || '';
+          
+          // Load visit note type - use visitNoteType field (actual field from backend)
+          const visitNoteType = latestNote.visitNoteType || latestNote.visitNoteTypeName || '';
+          console.log('Visit note type from backend:', visitNoteType);
+          
+          // Reset all flags first
+          this.createVisitNoteData.visitNote = false;
+          this.createVisitNoteData.nursingCall = false;
+          this.createVisitNoteData.interimAssessment = false;
+          this.createVisitNoteData.consultationRequest = false;
+          this.createVisitNoteData.finalStatement = false;
+          this.createVisitNoteData.consultationResponse = false;
+          this.createVisitNoteData.remoteConsulation = false;
+          
+          if (visitNoteType && visitNoteType.trim() !== '') {
+            // Split by comma and check each type (backend returns comma-separated values)
+            const typeNames = visitNoteType.split(',').map(t => t.trim().toLowerCase());
+            console.log('Parsed visit note types:', typeNames);
+            
+            typeNames.forEach(typeName => {
+              console.log('Checking type:', typeName);
+              if (typeName.includes('visit note') || typeName === 'visit note') {
+                this.createVisitNoteData.visitNote = true;
+                console.log('Set visitNote = true');
+              }
+              if (typeName.includes('nursing call') || typeName === 'nursing call') {
+                this.createVisitNoteData.nursingCall = true;
+                console.log('Set nursingCall = true');
+              }
+              if (typeName.includes('interim assessment') || typeName === 'interim assessment') {
+                this.createVisitNoteData.interimAssessment = true;
+                console.log('Set interimAssessment = true');
+              }
+              if (typeName.includes('consultation request') || typeName === 'consultation request') {
+                this.createVisitNoteData.consultationRequest = true;
+                console.log('Set consultationRequest = true');
+              }
+              if (typeName.includes('final statement') || typeName === 'final statement') {
+                this.createVisitNoteData.finalStatement = true;
+                console.log('Set finalStatement = true');
+              }
+              if (typeName.includes('consultation response') || typeName === 'consultation response') {
+                this.createVisitNoteData.consultationResponse = true;
+                console.log('Set consultationResponse = true');
+              }
+              if (typeName.includes('remote consultation') || typeName === 'remote consultation') {
+                this.createVisitNoteData.remoteConsulation = true;
+                console.log('Set remoteConsulation = true');
+              }
+            });
+            
+            console.log('Final visit note type flags:', {
+              visitNote: this.createVisitNoteData.visitNote,
+              nursingCall: this.createVisitNoteData.nursingCall,
+              interimAssessment: this.createVisitNoteData.interimAssessment,
+              consultationRequest: this.createVisitNoteData.consultationRequest,
+              finalStatement: this.createVisitNoteData.finalStatement,
+              consultationResponse: this.createVisitNoteData.consultationResponse,
+              remoteConsulation: this.createVisitNoteData.remoteConsulation
+            });
+          } else {
+            console.log('No visit note type string found in backend data');
           }
+          console.log('Populated createVisitNoteData:', this.createVisitNoteData);
         } else {
+          console.log('No visit notes found, using empty data');
           this.createVisitNoteData = { ...this.createVisitNoteData };
         }
         // Imaging
@@ -690,11 +749,11 @@ export class PatientReviewComponent implements OnInit {
         } else {
           this.laboratoryReferralData = { ...this.laboratoryReferralData };
         }
-        this.isLoading = false;
+        console.log('Quick actions data loaded successfully');
       },
       error: (error) => {
-        this.isLoading = false;
-        this.error = error;
+        console.error('Error loading quick actions data:', error);
+        // Don't set global error - quick actions data loading is non-critical
       }
     });
   }
@@ -827,6 +886,9 @@ export class PatientReviewComponent implements OnInit {
     this.currentOpenSidebar = content;
     this.activeSidebarContent = content;
     this.isRightSidebarOpen = true;
+
+    // Data is already loaded in ngOnInit via loadQuickActionsData()
+    // No need to reload when opening sidebar - just show the form
 
     // Set the title based on the content
     switch (content) {
@@ -1207,6 +1269,7 @@ export class PatientReviewComponent implements OnInit {
   };
   
   createVisitNoteData = {
+    id: null as string | null, // Track visit note ID for updates
     visitNote: false,
     nursingCall: false,
     interimAssessment: false,
@@ -1219,10 +1282,7 @@ export class PatientReviewComponent implements OnInit {
     currentStatus: '',
     plan: '',
     selectedICDCodesText: '',
-    selectedProcedureCodesText: '',
-    visitNoteTypeIds: [] as string[],
-    icdCodeIds: [] as string[],
-    procedureCodeIds: [] as string[]
+    selectedProcedureCodesText: ''
   };
 
   createReferralData = {
