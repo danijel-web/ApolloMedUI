@@ -546,6 +546,10 @@ export class PatientReviewComponent implements OnInit {
         }
         // Medication
         if (hasData(medication)) {
+          // Track ID if it exists in the response (for future update functionality)
+          if (medication.data && medication.data[0]?.id) {
+            this.medicationListData.id = medication.data[0].id;
+          }
           this.medicationListData.medicineTableData = medication.data;
         } else {
           this.medicationListData = { ...this.medicationListData };
@@ -1292,6 +1296,7 @@ export class PatientReviewComponent implements OnInit {
   };
 
   medicationListData = {
+    id: null as string | null, // Track medication list ID for updates
     medicationGroup_all: false,
     medicationGroup_antibiotics: false,
     medicationGroup_heartMedicines: false,

@@ -1,6 +1,7 @@
 import { Component, Output, EventEmitter, Input, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { AppInputComponent } from '../../../../shared/components/app-input/app-input.component';
 import { AppSelectComponent } from '../app-select/app-select.component';
 import { TranslateModule } from '@ngx-translate/core';
@@ -13,7 +14,7 @@ import { PatientService as ApiPatientService } from '../../../../services/api/pa
 @Component({
   selector: 'app-create-referral',
   standalone: true,
-  imports: [CommonModule, AppInputComponent, FormsModule, AppSelectComponent, TranslateModule],
+  imports: [CommonModule, AppInputComponent, FormsModule, AppSelectComponent, MatProgressSpinnerModule, TranslateModule],
   templateUrl: './create-referral.component.html',
   styleUrls: ['./create-referral.component.css']
 })
