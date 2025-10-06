@@ -1,0 +1,6 @@
+export enum FORM_LIMITS {
+  SHORT_TEXT = 50,
+  MEDIUM_TEXT = 100,
+  LONG_TEXT = 200,
+  EXTRA_LONG_TEXT = 500
+}
