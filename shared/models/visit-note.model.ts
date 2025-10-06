@@ -43,6 +43,7 @@ export interface PatientEventVisitNotes {
   practitionerName?: string;
   visitNoteTypeId?: string;
   visitNoteTypeName?: string;
+  visitNoteType?: string; // Comma-separated visit note types from backend
   visitSummary?: string;
   diagnosis?: string;
   assessment_N_Plan?: string;
@@ -58,6 +59,7 @@ export interface PatientEventVisitNotes {
 }
 
 export interface CreateVisitNoteRequest {
+  id?: string; // Optional ID for updates
   patientId: string;
   appointmentId?: string;
   practitionerId: string;
