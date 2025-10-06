@@ -1,15 +1,10 @@
 import { Injectable, inject, PLATFORM_ID } from '@angular/core';
-import { OAuthService, AuthConfig } from 'angular-oauth2-oidc';
+import { OAuthService } from 'angular-oauth2-oidc';
 import { isPlatformBrowser } from '@angular/common';
 import { filter } from 'rxjs/operators';
 import { BehaviorSubject } from 'rxjs';
 import { authConfig } from './auth-config';
 import { TenantService } from '@shared/services/tenant.service';
-
-interface IdTokenClaims {
-  sub: string;
-  [key: string]: unknown;
-}
 
 @Injectable({
   providedIn: 'root'
@@ -26,7 +21,6 @@ export class AuthService {
   private platformId = inject(PLATFORM_ID);
   private tenantService: TenantService = inject(TenantService);
 
-  private readonly STORAGE_KEY = 'id_token_claims_obj';
   private readonly isBrowser = isPlatformBrowser(this.platformId);
 
   constructor() {
@@ -37,45 +31,8 @@ export class AuthService {
     }
   }
 
-  // AuthStorage-like helper methods
-  private getIdTokenClaims(): IdTokenClaims | null {
-    if (!this.isBrowser) return null;
-
-    try {
-      const raw = localStorage.getItem(this.STORAGE_KEY);
-      if (!raw) return null;
-
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed.sub === 'string') {
-        return parsed as IdTokenClaims;
-      }
-
-      return null;
-    } catch {
-      return null;
-    }
-  }
-
-  private setIdTokenClaims(claims: IdTokenClaims): void {
-    if (this.isBrowser) {
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(claims));
-    }
-  }
-
-  private clearIdTokenClaims(): void {
-    if (this.isBrowser) {
-      localStorage.removeItem(this.STORAGE_KEY);
-    }
-  }
-
-  getSub(): string | null {
-    const claims = this.getIdTokenClaims();
-    return claims?.sub ?? null;
-  }
-
   login() {
-    if (isPlatformBrowser(this.platformId)) {
-      // Pass tenant context as additional parameter
+    if (this.isBrowser) {
       const tenantId = this.tenantService.getTenantId();
       const additionalParams: any = {};
 
@@ -139,10 +96,6 @@ export class AuthService {
       this._userProfile = profile;
       this.isAuthenticatedSubject$.next(true);
 
-      const claims = this.identityClaims;
-      if (claims && claims.sub) {
-        this.setIdTokenClaims(claims);
-      }
     }).catch(err => {
       console.error('Error loading user profile:', err); // Keep error logs
       this.isAuthenticatedSubject$.next(false);
@@ -180,7 +133,6 @@ export class AuthService {
           console.warn('[AuthService - Event] Session terminated or error:', e); // Keep warning
           this.isAuthenticatedSubject$.next(false);
           this._userProfile = null;
-          this.clearIdTokenClaims();
         });
 
       this.oauthService.events
@@ -253,7 +205,7 @@ export class AuthService {
       return 'Server User';
     }
     try {
-      const claims = this.identityClaims || this.getIdTokenClaims();
+      const claims = this.identityClaims;
       if (!claims) {
         return null;
       }
@@ -264,4 +216,13 @@ export class AuthService {
     }
   }
 
+  getSub(): string | null {
+    if (!this.isBrowser) return null;
+    try {
+      const claims = this.oauthService.getIdentityClaims();
+      return (claims && typeof claims['sub'] === 'string') ? claims['sub'] : null;
+    } catch {
+      return null;
+    }
+  }
 }
