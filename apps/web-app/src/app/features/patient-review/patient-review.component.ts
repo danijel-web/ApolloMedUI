@@ -281,7 +281,6 @@ export class PatientReviewComponent implements OnInit {
   private loadQuickActionsData(): void {
     // Don't set global isLoading - this is for quick actions data only
     // The global isLoading is for initial patient data load
-    console.log('Loading quick actions data for appointment:', this.eventId);
     const observables = [
       this.patientService.getPatientPrescription(this.eventId!).pipe(
         catchError(error => { console.error('Error loading patient prescription data:', error); return of(null); })
@@ -627,10 +626,8 @@ export class PatientReviewComponent implements OnInit {
           this.createReferralData = { ...this.createReferralData };
         }
         // Visit Notes
-        console.log('Visit notes raw data:', visitNotes);
         if (visitNotes && Array.isArray(visitNotes) && visitNotes.length > 0) {
           const notes = visitNotes as PatientEventVisitNotes[];
-          console.log('Visit notes array:', notes);
           
           // Sort by date (most recent first) and take the latest one
           const sortedNotes = notes.sort((a, b) => {
@@ -640,7 +637,6 @@ export class PatientReviewComponent implements OnInit {
           });
           
           const latestNote = sortedNotes[0];
-          console.log('Latest visit note:', latestNote);
           
           // Store the ID for updates
           this.createVisitNoteData.id = latestNote.id || null;
@@ -653,7 +649,6 @@ export class PatientReviewComponent implements OnInit {
           
           // Load visit note type - use visitNoteType field (actual field from backend)
           const visitNoteType = latestNote.visitNoteType || latestNote.visitNoteTypeName || '';
-          console.log('Visit note type from backend:', visitNoteType);
           
           // Reset all flags first
           this.createVisitNoteData.visitNote = false;
@@ -667,55 +662,32 @@ export class PatientReviewComponent implements OnInit {
           if (visitNoteType && visitNoteType.trim() !== '') {
             // Split by comma and check each type (backend returns comma-separated values)
             const typeNames = visitNoteType.split(',').map(t => t.trim().toLowerCase());
-            console.log('Parsed visit note types:', typeNames);
             
             typeNames.forEach(typeName => {
-              console.log('Checking type:', typeName);
               if (typeName.includes('visit note') || typeName === 'visit note') {
                 this.createVisitNoteData.visitNote = true;
-                console.log('Set visitNote = true');
               }
               if (typeName.includes('nursing call') || typeName === 'nursing call') {
                 this.createVisitNoteData.nursingCall = true;
-                console.log('Set nursingCall = true');
               }
               if (typeName.includes('interim assessment') || typeName === 'interim assessment') {
                 this.createVisitNoteData.interimAssessment = true;
-                console.log('Set interimAssessment = true');
               }
               if (typeName.includes('consultation request') || typeName === 'consultation request') {
                 this.createVisitNoteData.consultationRequest = true;
-                console.log('Set consultationRequest = true');
               }
               if (typeName.includes('final statement') || typeName === 'final statement') {
                 this.createVisitNoteData.finalStatement = true;
-                console.log('Set finalStatement = true');
               }
               if (typeName.includes('consultation response') || typeName === 'consultation response') {
                 this.createVisitNoteData.consultationResponse = true;
-                console.log('Set consultationResponse = true');
               }
               if (typeName.includes('remote consultation') || typeName === 'remote consultation') {
                 this.createVisitNoteData.remoteConsulation = true;
-                console.log('Set remoteConsulation = true');
               }
             });
-            
-            console.log('Final visit note type flags:', {
-              visitNote: this.createVisitNoteData.visitNote,
-              nursingCall: this.createVisitNoteData.nursingCall,
-              interimAssessment: this.createVisitNoteData.interimAssessment,
-              consultationRequest: this.createVisitNoteData.consultationRequest,
-              finalStatement: this.createVisitNoteData.finalStatement,
-              consultationResponse: this.createVisitNoteData.consultationResponse,
-              remoteConsulation: this.createVisitNoteData.remoteConsulation
-            });
-          } else {
-            console.log('No visit note type string found in backend data');
           }
-          console.log('Populated createVisitNoteData:', this.createVisitNoteData);
         } else {
-          console.log('No visit notes found, using empty data');
           this.createVisitNoteData = { ...this.createVisitNoteData };
         }
         // Imaging
@@ -749,7 +721,6 @@ export class PatientReviewComponent implements OnInit {
         } else {
           this.laboratoryReferralData = { ...this.laboratoryReferralData };
         }
-        console.log('Quick actions data loaded successfully');
       },
       error: (error) => {
         console.error('Error loading quick actions data:', error);
