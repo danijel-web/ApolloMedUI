@@ -56,7 +56,6 @@ export class ActionsComponent implements OnInit {
           ...shortcut,
           isActive: userShortcuts.some((u: any) => u.screenUrl === shortcut.destination)
         }));
-        debugger;
       },
       error: (err) => {
         console.error('Error loading shortcuts:', err);
