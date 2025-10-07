@@ -30,6 +30,7 @@ export class AppInputComponent {
   @Output() prefixClick = new EventEmitter<void>();
   @Output() suffixClick = new EventEmitter<void>();
   @Output() validationChange = new EventEmitter<boolean>();
+  @Output() inputClick = new EventEmitter<void>();
 
   isInvalid: boolean = false;
 
@@ -56,5 +57,9 @@ export class AppInputComponent {
         this.isInvalid = !(this.value && this.value.length > 0);
       }
     }
+  }
+
+  onInputClick() {
+    this.inputClick.emit();
   }
 }

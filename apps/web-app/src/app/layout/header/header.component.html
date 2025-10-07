@@ -15,7 +15,16 @@
         <mat-icon class="text-gray-500 w-[var(--w_24)] h-6 !m-0">search</mat-icon>
       </button>
     </div> -->
-    <app-input class="w-full" suffixIcon="search" placeholder="{{ 'SEARCH_KEYWORDS' | translate }}..."></app-input>
+    <app-input 
+      class="w-full" 
+      suffixIcon="search" 
+      placeholder="{{ 'SEARCH_KEYWORDS' | translate }}..."
+      [hasSuffixClick]="true"
+      [value]="currentSearchTerm"
+      (suffixClick)="onSearchInputClick()"
+      (inputClick)="onSearchInputClick()"
+      (valueChange)="onSearchInputChange($event)">
+    </app-input>
   </div>
 
   <div class="flex flex-row items-center gap-[12px] ">
@@ -70,3 +79,11 @@
   </div>
 
 </mat-toolbar>
+
+<!-- Search Modal -->
+<app-search-modal 
+  [isOpen]="isSearchModalOpen"
+  [initialSearchTerm]="currentSearchTerm"
+  (closeModal)="onCloseSearchModal()"
+  (searchResultClick)="onSearchResultClick($event)">
+</app-search-modal>

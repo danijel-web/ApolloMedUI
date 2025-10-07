@@ -5,8 +5,10 @@ import { SharedUiModule } from '../../shared/angular-material.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslationService } from '@shared/services/translation.service';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
+import { SearchModalComponent } from '../../shared/components/search-modal/search-modal.component';
+import { SearchResult } from '../../services/search/search.service';
 
 @Component({
   selector: 'app-header',
@@ -17,14 +19,22 @@ import { AppInputComponent } from '../../shared/components/app-input/app-input.c
     TranslateModule,
     MatMenuModule,
     RouterLink,
-    AppInputComponent
+    AppInputComponent,
+    SearchModalComponent
   ],
   templateUrl: './header.component.html'
 })
 export class HeaderComponent {
 
   private authService: AuthService = inject(AuthService);
-  constructor(private translationService: TranslationService ){}
+  constructor(
+    private translationService: TranslationService,
+    private router: Router
+  ){}
+
+  // Search modal properties
+  isSearchModalOpen: boolean = false;
+  currentSearchTerm: string = '';
 
   get languages() {
     return this.translationService.getLanguages();
@@ -66,5 +76,24 @@ export class HeaderComponent {
     localStorage.setItem('lastMenuValue', '');
     localStorage.setItem('menuShow', 'true');
     localStorage.setItem('iconShow', 'false');
+  }
+
+  // Search functionality methods
+  onSearchInputClick() {
+    this.isSearchModalOpen = true;
+  }
+
+  onSearchInputChange(value: string) {
+    this.currentSearchTerm = value;
+  }
+
+  onCloseSearchModal() {
+    this.isSearchModalOpen = false;
+  }
+
+  onSearchResultClick(result: SearchResult) {
+    // Navigate to patient review component
+    // The search modal component will handle the navigation
+    console.log('Search result clicked:', result);
   }
 }
