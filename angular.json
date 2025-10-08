@@ -22,33 +22,35 @@
             "tsConfig": "apps/web-app/tsconfig.app.json",
             "assets": [
               "apps/web-app/src/assets",
-              {
-                "glob": "**/*",
-                "input": "apps/web-app/public"
+              { 
+                "glob": "**/*", 
+                "input": "apps/web-app/public" 
               }
             ],
             "styles": [
-              "apps/web-app/src/tokens.css",
               "node_modules/angular-calendar/css/angular-calendar.css",
-              "apps/web-app/src/custom-theme.scss",
-              "apps/web-app/src/styles.css",
+              "apps/web-app/src/styles.scss",
+              "apps/web-app/src/material-theme.scss",
               "node_modules/ngx-toastr/toastr.css"
             ],
-            "scripts": []
+            "scripts": [],
+            "stylePreprocessorOptions": {
+              "includePaths": ["shared/styles"]
+            }
           },
           "configurations": {
             "production": {
               "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                { 
+                  "type": "initial", 
+                  "maximumWarning": "500kB", 
+                  "maximumError": "1MB" 
                 },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
+                { 
+                  "type": "anyComponentStyle", 
+                  "maximumWarning": "4kB", 
                   "maximumError": "8kB"
-                }
+                 }
               ],
               "outputHashing": "all",
               "fileReplacements": [
@@ -95,37 +97,40 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
-            "production": {
-              "buildTarget": "web-app:build:production"
+            "production": { 
+              "buildTarget": "web-app:build:production" 
             },
             "development": {
-              "buildTarget": "web-app:build:development"
-            }
+               "buildTarget": "web-app:build:development" 
+              }
           },
           "defaultConfiguration": "development"
         },
-        "extract-i18n": {
-          "builder": "@angular-devkit/build-angular:extract-i18n"
+        "extract-i18n": { 
+          "builder": "@angular-devkit/build-angular:extract-i18n" 
         },
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
             "polyfills": [
-              "zone.js",
+              "zone.js", 
               "zone.js/testing"
             ],
             "tsConfig": "apps/web-app/tsconfig.spec.json",
             "assets": [
               "apps/web-app/src/assets",
-              {
-                "glob": "**/*",
+              { 
+                "glob": "**/*", 
                 "input": "apps/web-app/public"
-              }
+               }
             ],
             "styles": [
-              "apps/web-app/src/styles.css"
+              "apps/web-app/src/styles.scss"
             ],
-            "scripts": []
+            "scripts": [],
+            "stylePreprocessorOptions": {
+              "includePaths": ["shared/styles"]
+            }
           }
         }
       }
@@ -149,29 +154,32 @@
             "tsConfig": "apps/admin-portal/tsconfig.app.json",
             "assets": [
               "apps/admin-portal/src/assets",
-              {
-                "glob": "**/*",
+              { 
+                "glob": "**/*", 
                 "input": "apps/admin-portal/public"
-              }
+               }
             ],
             "styles": [
-              "apps/admin-portal/src/custom-theme.scss",
-              "apps/admin-portal/src/styles.css"
+              "apps/admin-portal/src/styles.tailwind.scss",
+              "apps/admin-portal/src/custom-theme.scss"
             ],
-            "scripts": []
+            "scripts": [],
+            "stylePreprocessorOptions": {
+              "includePaths": ["shared/styles"]
+            }
           },
           "configurations": {
             "production": {
               "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                { 
+                  "type": "initial", 
+                  "maximumWarning": "500kB", 
+                  "maximumError": "1MB" 
                 },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                { 
+                  "type": "anyComponentStyle", 
+                  "maximumWarning": "4kB", 
+                  "maximumError": "8kB" 
                 }
               ],
               "outputHashing": "all",
@@ -218,22 +226,22 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
-          "options": {
-            "port": 2200
+          "options": { 
+            "port": 2200 
           },
           "configurations": {
-            "production": {
-              "buildTarget": "admin-portal:build:production"
+            "production": { 
+              "buildTarget": "admin-portal:build:production" 
             },
-            "development": {
+            "development": { 
               "buildTarget": "admin-portal:build:development"
-            }
+             }
           },
           "defaultConfiguration": "development"
         },
         "extract-i18n": {
-          "builder": "@angular-devkit/build-angular:extract-i18n"
-        },
+           "builder": "@angular-devkit/build-angular:extract-i18n"
+           },
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {

@@ -1,0 +1,6 @@
+/* apps/web-app/src/styles.scss */
+@import "tailwindcss";
+@import "tailwind-base.scss";  /* resolves to shared/styles/tailwind-base.scss via includePaths */
+
+/* web-app only overrides (optional) */
+/* e.g. .ds-card { max-width: 48rem; } */

@@ -1,0 +1,394 @@
+@use '@angular/material' as mat;
+
+$ds-font-size: 15px;
+$ds-radius: 8px;
+$ds-input-h: 40px;
+
+$ds-muted: #6b7280;         /* gray-500 */
+$ds-text: #374151;          /* gray-700 */
+$ds-border: #d1d5db;        /* gray-300 */
+$ds-border-hover: #9ca3af;  /* gray-400 */
+$ds-bg: #ffffff;
+$ds-bg-muted: #f3f4f6;
+
+$ds-brand: #2563eb;
+$ds-brand-hover: #1d4ed8;
+$ds-danger: #ef4444;
+$ds-success: #10b981;
+$ds-muted-2: #9ca3af;
+
+$ds-secondary-bg: #e5e7eb;          /* gray-200 */
+$ds-secondary-bg-hover: #d1d5db;    /* gray-300 */
+$ds-secondary-text: #1f2937;        /* gray-800 */
+$ds-secondary-border: #e5e7eb;
+
+html {
+    @include mat.theme((color: (primary: mat.$blue-palette,
+                tertiary: mat.$cyan-palette,
+                theme-type: light),
+            typography: Roboto,
+            density: 0));
+}
+
+:root {
+    --mat-outline-fallback: #e5e7eb;
+    --color-primary: rgb(var(--mat-primary-rgb, 37 99 235));
+    --color-accent: rgb(var(--mat-tertiary-rgb, 34 211 238));
+    --color-outline: var(--mat-outline, var(--mat-outline-fallback));
+}
+
+/* Buttons — global baseline */
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-stroked-button,
+.mat-mdc-outlined-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-flat-button {
+    border-radius: $ds-radius;
+    font-weight: 500;
+    transition: transform .2s ease, box-shadow .2s ease;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+    }
+}
+
+.mat-mdc-card {
+    border-radius: $ds-radius;
+}
+
+.ds-field.mat-mdc-form-field {
+    --mat-form-field-container-height: #{$ds-input-h};
+    --mat-form-field-container-vertical-padding: 0;
+    --mat-form-field-filled-with-label-container-padding-top: 8px;
+    --mat-form-field-filled-with-label-container-padding-bottom: 8px;
+
+    width: 100%;
+    max-width: 100%;
+
+    .mat-mdc-text-field-wrapper {
+        width: 100%;
+        padding-bottom: 0;
+    }
+
+    .mat-mdc-form-field-infix {
+        padding-top: 0;
+        padding-bottom: 0;
+        min-height: $ds-input-h;
+        display: flex;
+        align-items: center;
+    }
+
+    .mdc-text-field {
+        height: $ds-input-h;
+        border-radius: $ds-radius;
+        background-color: $ds-bg;
+        transition: background-color .15s ease;
+
+        &.mdc-text-field--disabled {
+            background-color: $ds-bg-muted;
+        }
+    }
+
+    &.mat-mdc-form-field-disabled .mdc-text-field {
+        background-color: $ds-bg-muted;
+    }
+
+    .mdc-text-field--outlined {
+
+        .mdc-notched-outline__leading,
+        .mdc-notched-outline__notch,
+        .mdc-notched-outline__trailing {
+            border-color: $ds-border;
+        }
+
+        &:hover:not(.mdc-text-field--disabled) .mdc-notched-outline__leading,
+        &:hover:not(.mdc-text-field--disabled) .mdc-notched-outline__notch,
+        &:hover:not(.mdc-text-field--disabled) .mdc-notched-outline__trailing {
+            border-color: $ds-border-hover;
+        }
+
+        &.mdc-text-field--focused .mdc-notched-outline__leading,
+        &.mdc-text-field--focused .mdc-notched-outline__notch,
+        &.mdc-text-field--focused .mdc-notched-outline__trailing {
+            border-color: $ds-brand;
+            border-width: 1px;
+        }
+    }
+
+    .mat-mdc-input-element {
+        color: $ds-text;
+        font-size: $ds-font-size;
+        padding: 0;
+        height: $ds-input-h;
+        line-height: $ds-input-h;
+
+        &::placeholder {
+            color: $ds-muted-2;
+            font-size: $ds-font-size;
+        }
+
+        &:disabled {
+            color: $ds-muted-2;
+            -webkit-text-fill-color: $ds-muted-2;
+        }
+    }
+
+    .mat-mdc-form-field-icon-suffix,
+    .mat-mdc-form-field-icon-prefix {
+        align-self: center;
+
+        .mat-icon {
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+            color: $ds-muted-2;
+        }
+    }
+
+    &.mat-mdc-form-field-invalid {
+
+        .mdc-notched-outline__leading,
+        .mdc-notched-outline__notch,
+        .mdc-notched-outline__trailing {
+            border-color: $ds-danger;
+        }
+
+        .mat-mdc-form-field-icon-prefix .mat-icon,
+        .mat-mdc-form-field-icon-suffix .mat-icon {
+            color: $ds-danger;
+        }
+
+        .mat-mdc-input-element {
+            caret-color: $ds-danger;
+        }
+    }
+}
+
+/* Make DS labels react when the nested field is invalid */
+.ds-field-group:has(.mat-mdc-form-field-invalid) .ds-label,
+.ds-field-group:has(.mat-mdc-form-field-invalid) .ds-label--required::after {
+    color: $ds-danger;
+}
+
+/* Textarea variant */
+.ds-field--textarea {
+    .mat-mdc-form-field-infix {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        min-height: 100px;
+        align-items: flex-start;
+    }
+
+    .mdc-text-field {
+        height: auto;
+        min-height: 100px;
+    }
+
+    textarea.mat-mdc-input-element {
+        min-height: 76px;
+        height: auto;
+        resize: none;
+        padding: 10px 40px 10px 10px;
+        line-height: 1.5;
+    }
+}
+
+.ds-icon--textarea-suffix {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+}
+
+/* Date inputs (Material input element) */
+input[type="date"].mat-mdc-input-element {
+    display: flex;
+    align-items: center;
+    height: $ds-input-h;
+    line-height: $ds-input-h;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: $ds-font-size;
+    vertical-align: middle;
+}
+
+input[type="date"].mat-mdc-input-element::-webkit-datetime-edit {
+    padding: 0;
+    line-height: $ds-input-h;
+}
+
+input[type="date"].mat-mdc-input-element::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+}
+
+input[type="date"].mat-mdc-input-element::-webkit-datetime-edit-month-field,
+input[type="date"].mat-mdc-input-element::-webkit-datetime-edit-day-field,
+input[type="date"].mat-mdc-input-element::-webkit-datetime-edit-year-field {
+    padding: 0;
+    line-height: $ds-input-h;
+}
+
+input[type="date"].mat-mdc-input-element::-webkit-calendar-picker-indicator {
+    margin: 0;
+}
+
+@-moz-document url-prefix() {
+    input[type="date"].mat-mdc-input-element {
+        padding-block: 0;
+        line-height: $ds-input-h;
+    }
+}
+
+/* Radios */
+.ds-radio-group {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.ds-radio {
+    .mdc-radio {
+        padding: 6px;
+    }
+
+    .mdc-label {
+        color: $ds-muted;
+        font-size: $ds-font-size;
+        line-height: 20px;
+    }
+
+    &.mat-mdc-radio-disabled .mdc-label {
+        color: #d1d5db;
+    }
+
+    &.mat-mdc-radio-checked .mdc-label {
+        color: $ds-text;
+        font-weight: 500;
+    }
+}
+
+/* Snackbars colored like DS alerts (optional) */
+.ds-alert--error {
+    background: $ds-danger;
+    color: #fff;
+    white-space: pre-line;
+}
+
+.ds-alert--success {
+    background: $ds-success;
+    color: #fff;
+}
+
+.ds-alert--error .mat-simple-snackbar-action,
+.ds-alert--success .mat-simple-snackbar-action {
+    color: #fff;
+}
+
+/* a) Squared button variant (smaller, sharp edges) */
+.custom-squared-button {
+
+    &.mat-mdc-button,
+    &.mat-mdc-raised-button,
+    &.mat-mdc-stroked-button,
+    &.mat-mdc-flat-button,
+    &.mat-mdc-outlined-button,
+    &.mat-mdc-unelevated-button {
+        border-radius: 0;
+        min-height: 32px;
+        padding: 0 16px;
+        font-size: 0.875rem;
+        /* 14px */
+    }
+
+    &.mat-mdc-stroked-button {
+        border-width: 2px;
+        border-color: currentColor;
+    }
+}
+
+/* b) Size variants */
+.mat-button-small {
+
+    &.mat-mdc-button,
+    &.mat-mdc-raised-button,
+    &.mat-mdc-stroked-button,
+    &.mat-mdc-outlined-button,
+    &.mat-mdc-unelevated-button,
+    &.mat-mdc-flat-button {
+        min-height: 32px;
+        padding: 0 16px;
+        font-size: 0.875rem;    /* 14px */
+    }
+}
+
+.mat-button-large {
+
+    &.mat-mdc-button,
+    &.mat-mdc-raised-button,
+    &.mat-mdc-stroked-button,
+    &.mat-mdc-outlined-button,
+    &.mat-mdc-unelevated-button,
+    &.mat-mdc-flat-button {
+        min-height: 48px;
+        padding: 0 32px;
+        font-size: 1.125rem;    /* 18px */
+    }
+}
+
+/* c) Shape variant: pill */
+.mat-button-pill {
+
+    &.mat-mdc-button,
+    &.mat-mdc-raised-button,
+    &.mat-mdc-stroked-button,
+    &.mat-mdc-outlined-button,
+    &.mat-mdc-unelevated-button,
+    &.mat-mdc-flat-button {
+        border-radius: 24px;
+    }
+}
+
+/* d) Card variant: flat outline */
+.mat-card-flat {
+    &.mat-mdc-card {
+        box-shadow: none;
+        border: 1px solid var(--mat-outline, #e5e7eb);
+        border-radius: $ds-radius;
+    }
+}
+
+/* e) Map DS button variants to Material raised buttons (optional) */
+.ds-btn--secondary.mat-mdc-raised-button {
+    --mdc-protected-button-container-color: #{$ds-secondary-bg};
+    --mdc-protected-button-label-text-color: #{$ds-secondary-text};
+    --mdc-protected-button-container-shape: 10px;
+    --mdc-protected-button-container-elevation-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+
+    border: 1px solid $ds-secondary-border;
+    border-radius: 10px;
+
+    &:hover:not(.mdc-button--disabled) {
+        --mdc-protected-button-container-color: #{$ds-secondary-bg-hover};
+        border-color: $ds-secondary-bg-hover;
+    }
+
+    &:active:not(.mdc-button--disabled) {
+        --mdc-protected-button-container-color: #{$ds-secondary-bg-hover};
+        box-shadow: none;
+    }
+
+    &.mdc-button--disabled {
+        --mdc-protected-button-disabled-container-color: #{$ds-secondary-bg};
+        --mdc-protected-button-disabled-label-text-color: #{$ds-secondary-text};
+        opacity: .7;
+    }
+}
+
+.ds-btn--primary.mat-mdc-raised-button {
+    --mdc-protected-button-container-color: #{$ds-brand};
+    --mdc-protected-button-label-text-color: #ffffff;
+
+    &:hover:not(.mdc-button--disabled) {
+        --mdc-protected-button-container-color: #{$ds-brand-hover};
+    }
+}
