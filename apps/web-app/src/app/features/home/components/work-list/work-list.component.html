@@ -1,102 +1,102 @@
-<div class="border-t border-[var(--color-content_38)] rounded-t-[var(--rounded_12)] bg-[var(--color-content_73)] relative">
+<div class="border-t border-[var(--ds-border)] rounded-t-xl bg-white relative">
   <!-- Header Section -->
-  <div class="flex justify-between items-center px-[var(--px_16)] py-[var(--py_12)] border-b border-[var(--color-content_38)]">
-    <div class="flex items-center gap-[var(--gap_4)] text-sm cursor-pointer" 
-         (click)="loadWorkList(-1)" 
-         role="button" 
+  <div class="flex justify-between items-center px-4 py-3 border-b border-[var(--ds-border)]">
+    <div class="flex items-center gap-1 text-sm cursor-pointer"
+         (click)="loadWorkList(-1)"
+         role="button"
          aria-label="Load yesterday"
          [class.opacity-50]="isLoadingYesterday"
          [class.cursor-not-allowed]="isLoadingYesterday">
-      <mat-spinner *ngIf="isLoadingYesterday" diameter="16" class="text-[var(--color-content_94)]"></mat-spinner>
-      <mat-icon *ngIf="!isLoadingYesterday" class="text-base !text-[var(--color-content_76)]">chevron_left</mat-icon>
-      <div class="flex text-[var(--color-content_76)] items-center" [ngClass]="(screenWidth < 1400 && screenWidth > 1000) || screenWidth < 840 ? 'flex-col' : 'flex-row'">
+      <mat-spinner *ngIf="isLoadingYesterday" diameter="16" class="text-[var(--ds-muted-2)]"></mat-spinner>
+      <mat-icon *ngIf="!isLoadingYesterday" class="text-base !text-gray-900 flex">chevron_left</mat-icon>
+      <div class="flex text-gray-900 items-center" [ngClass]="(screenWidth < 1400 && screenWidth > 1000) || screenWidth < 840 ? 'flex-col' : 'flex-row'">
         {{ 'YESTERDAYS_LIST' | translate }}
-        <span class="ml-[var(--ml_4)] text-[var(--color-content_95)]">({{ getLabelDate(-1) | date:'EEE, MMM d' }})</span>
+        <span class="ml-1 text-gray-600">({{ getLabelDate(-1) | date:'EEE, MMM d' }})</span>
       </div>
-      
+
     </div>
 
-    <div *ngIf="screenWidth > 470" class="flex items-center gap-[var(--gap_8)]" [ngClass]="(screenWidth < 1400 && screenWidth > 1000) || screenWidth < 840 ? 'flex-col' : 'flex-row'">
-      <div class="flex flex-row items-center gap-[var(--gap_4)]">
-        <span class="font-[var(--font_semi)] text-sm text-[var(--color-content_76)]">{{ 'WORK_LIST' | translate }}</span>
-        <div class="flex items-center text-xs bg-blue-50 text-blue-600 px-[var(--px_8)] py-[var(--py_4)] rounded-[var(--rounded_8)] gap-[var(--gap_4)] note-button"
+    <div *ngIf="screenWidth > 470" class="flex items-center gap-2" [ngClass]="(screenWidth < 1400 && screenWidth > 1000) || screenWidth < 840 ? 'flex-col' : 'flex-row'">
+      <div class="flex flex-row items-center gap-1">
+        <span class="font-semibold text-sm text-gray-900">{{ 'WORK_LIST' | translate }}</span>
+        <div class="flex items-center text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-lg gap-1 note-button"
             (click)="openCalendar()" role="button" aria-label="Open calendar">
           <mat-icon class="text-sm">calendar_today</mat-icon>
           {{ 'CALENDAR' | translate }}
         </div>
       </div>
-      <span class="text-xs text-[var(--color-content_95)]">
+      <span class="text-xs text-gray-600">
         {{ worklistDisplayDate | date:'EEEE, MMM d, y' }}
       </span>
     </div>
 
-    <div class="flex items-center gap-[var(--gap_4)] text-sm cursor-pointer" 
-         (click)="loadWorkList(1)" 
-         role="button" 
+    <div class="flex items-center gap-1 text-sm cursor-pointer"
+         (click)="loadWorkList(1)"
+         role="button"
          aria-label="Load tomorrow"
          [class.opacity-50]="isLoadingTomorrow"
          [class.cursor-not-allowed]="isLoadingTomorrow">
-      <div class="flex text-[var(--color-content_76)] items-center" [ngClass]="(screenWidth < 1400 && screenWidth > 1000) || screenWidth < 840 ? 'flex-col' : 'flex-row'">
+      <div class="flex text-gray-900 items-center" [ngClass]="(screenWidth < 1400 && screenWidth > 1000) || screenWidth < 840 ? 'flex-col' : 'flex-row'">
         {{ 'TOMORROWS_LIST' | translate }}
-        <span class="ml-[var(--ml_4)] text-[var(--color-content_95)]">({{ getLabelDate(1) | date:'EEE, MMM d' }})</span>
+        <span class="ml-1 text-gray-600">({{ getLabelDate(1) | date:'EEE, MMM d' }})</span>
       </div>
-      <mat-spinner *ngIf="isLoadingTomorrow" diameter="16" class="text-[var(--color-content_94)]"></mat-spinner>
-      <mat-icon *ngIf="!isLoadingTomorrow" class="text-base !text-[var(--color-content_76)]">chevron_right</mat-icon>
+      <mat-spinner *ngIf="isLoadingTomorrow" diameter="16" class="text-[var(--ds-muted-2)]"></mat-spinner>
+      <mat-icon *ngIf="!isLoadingTomorrow" class="text-base !text-gray-900">chevron_right</mat-icon>
     </div>
   </div>
 
-  
+
 
   <!-- Work List Items -->
-  <div class="divide-y divide-[var(--color-content_80)] overflow-y-auto hide-scrollbar flex-1 flex flex-col" 
+  <div class="divide-y divide-gray-200 overflow-y-auto hide-scrollbar flex-1 flex flex-col"
     [ngClass]="workList.length > 0 ? '' : 'flex justify-center items-center'"  [ngStyle]="{ height: workListItemsHeight }">
     <div *ngIf="workList.length > 0; else emptyWorkList" >
-      <div *ngFor="let item of workList" class="px-[var(--px_14)]">
-        <div class="flex  worklist-row pt-[var(--pt_4)] pb-[var(--pb_3)] border-b border-[var(--color-content_46)] justify-between"
+      <div *ngFor="let item of workList" class="px-3.5">
+        <div class="flex worklist-row pt-1 pb-0.5 border-b border-gray-100 justify-between"
           [ngClass]="{'border-b-0': item.showNotes}">
 
           <!-- patient info -->
           <div class="flex items-center worklist-row-main min-w-0">
-            <span  class="mt-[var(--mt_6)] cursor-pointer" (click)="openNotes(item)" matTooltip="Add patient note" matTooltipPosition="left">
-              <mat-icon class="!w-[var(--w_22)] !h-[var(--h_22)]  3xl:!text-[22px] 2xl:!text-[19.8px] !text-[17.6px]">note_add_none</mat-icon>
+            <span class="mt-1.5 cursor-pointer" (click)="openNotes(item)" matTooltip="Add patient note" matTooltipPosition="left">
+              <mat-icon class="!w-5 !h-5 3xl:!text-[22px] 2xl:!text-[19.8px] !text-[17.6px]">note_add_none</mat-icon>
             </span>
-            <span class="3xl:!text-[17px] 2xl:!text-[15.5px] !text-[13.5px]  3xl:!leading-[22px] 2xl:!leading-[19.5px] !leading-[17.5px] 
-            ml-[var(--ml_12)] text-[var(--color-content_76)] truncate whitespace-nowrap overflow-hidden">
-              {{ item.time }} - {{ item.fullName }} - {{ item.identifier }} <span class="mx-[var(--mx_8)]">|</span> {{ item.type }}
+            <span class="3xl:!text-[17px] 2xl:!text-[15.5px] !text-[13.5px] 3xl:!leading-[22px] 2xl:!leading-[19.5px] !leading-[17.5px]
+            ml-3 text-gray-900 truncate whitespace-nowrap overflow-hidden">
+              {{ item.time }} - {{ item.fullName }} - {{ item.identifier }} <span class="mx-2">|</span> {{ item.type }}
             </span>
           </div>
-          
+
           <!-- Button group -->
-          <div class="flex items-center gap-[var(--gap_10)] flex-shrink-0 ml-[var(--ml_2)] worklist-action-group">
-            <button class=" 3xl:!text-[13px] !text-[11.5px] 3xl:!leading-[17px] !leading-[15.5px] 
-              text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_12)] hover:bg-[var(--color-content_81)] px-[var(--px_10)] py-[var(--py_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)] cursor-pointer" >
+          <div class="flex items-center gap-2.5 flex-shrink-0 ml-0.5 worklist-action-group">
+            <button class="3xl:!text-[13px] !text-[11.5px] 3xl:!leading-[17px] !leading-[15.5px]
+              text-white worklist-action-btn bg-[var(--ds-primary-navy)] hover:bg-[var(--ds-primary-blue-hover)] px-2.5 py-1.5 rounded-md font-semibold cursor-pointer">
               {{ item.type === 'Remote Appointment' ? ('START_REMOTE' | translate) : ('START_VISIT' | translate) }}
             </button>
             <button
-              class="3xl:!text-[13px] !text-[11.5px] 3xl:!leading-[17px] !leading-[15.5px]  
-                      text-[var(--color-content_73)] bg-[var(--color-content_74)] hover:bg-[var(--color-content_65)] worklist-action-btn px-[var(--px_10)]  cursor-pointer px-[var(--px_10)] py-[var(--py_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)] transition-colors duration-200"
+              class="3xl:!text-[13px] !text-[11.5px] 3xl:!leading-[17px] !leading-[15.5px]
+                      text-white bg-blue-500 hover:bg-blue-600 worklist-action-btn px-2.5 cursor-pointer py-1.5 rounded-md font-semibold transition-colors duration-200"
               (click)="viewPatient(item)">
               {{ 'OPEN_PATIENT' | translate }}
             </button>
-            <button class="3xl:!text-[13px] !text-[11.5px]  3xl:!leading-[17px] !leading-[15.5px]
-                text-[var(--color-content_73)] worklist-action-btn bg-[var(--color-content_47)] px-[var(--px_10)] py-[var(--py_5)] rounded-[var(--rounded_6)] font-[var(--font_semi)] opacity-50 cursor-not-allowed" disabled>
+            <button class="3xl:!text-[13px] !text-[11.5px] 3xl:!leading-[17px] !leading-[15.5px]
+                text-white worklist-action-btn bg-blue-400 px-2.5 py-1.5 rounded-md font-semibold opacity-50 cursor-not-allowed" disabled>
               {{ 'MESSAGES' | translate }}
             </button>
-            <div class="ml-[var(--ml_20)] icon-hover-hide cursor-pointer" (click)="item.notes?.length > 0 && (item.showNotes = !item.showNotes)"
+            <div class="ml-5 icon-hover-hide cursor-pointer" (click)="item.notes?.length > 0 && (item.showNotes = !item.showNotes)"
               [style.visibility]="item.notes?.length > 0 ? 'visible' : 'hidden'">
-              <mat-icon class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] text-[var(--color-content_95)] mt-[var(--mt_4)] !w-[var(--w_20)] !h-[var(--h_20)]">
+              <mat-icon class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] text-gray-600 mt-1 !w-5 !h-5">
                 {{ item.showNotes ? 'expand_less' : 'expand_more' }}
               </mat-icon>
             </div>
           </div>
         </div>
-  
+
         <!-- Notes Section -->
-        <div *ngIf="item.showNotes && item.notes?.length" class="mx-[var(--mx_32)]">
+        <div *ngIf="item.showNotes && item.notes?.length" class="mx-8">
           <div *ngFor="let note of item.notes" class="relative">
             <div class="flex flex-col items-start">
-              <div class="w-[var(--w_8)] h-[var(--h_0)] border-l-8 border-l-transparent border-r-8 border-r-transparent border-b-8 border-b-[var(--color-content_35)] ml-[var(--ml_16)] mb-[var(--mb_-2)]"></div>
-              <div class="3xl:!text-[17px] 2xl:!text-[15.5px] !text-[13.5px]  3xl:!leading-[22px] 2xl:!leading-[19.5px] !leading-[17.5px] bg-[var(--color-content_35)] rounded-[var(--rounded_12)] p-[var(--p_12)] text-[var(--color-content_7)] w-full">
+              <div class="w-2 h-0 border-l-8 border-l-transparent border-r-8 border-r-transparent border-b-8 border-b-gray-50 ml-4 -mb-0.5"></div>
+              <div class="3xl:!text-[17px] 2xl:!text-[15.5px] !text-[13.5px] 3xl:!leading-[22px] 2xl:!leading-[19.5px] !leading-[17.5px] bg-gray-50 rounded-xl p-3 text-gray-800 w-full">
                 {{ note.comment }}
               </div>
             </div>
@@ -104,24 +104,24 @@
         </div>
       </div>
     </div>
-  
+
     <ng-template #emptyWorkList>
       <div>
         <div class="flex justify-center">
-          <mat-icon class="!text-[var(--color-content_4)] 3xl:!text-[86px] 2xl:!text-[77.4px] !text-[68.8px] !w-[var(--w_86)] !h-[var(--h_86)]">content_paste_off</mat-icon>
+          <mat-icon class="!text-gray-300 3xl:!text-[86px] 2xl:!text-[77.4px] !text-[68.8px] !w-20 !h-20">content_paste_off</mat-icon>
         </div>
         <p class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-                  text-[var(--color-content_4)] font-[var(--font_semi)] text-center">No tasks at the moment</p> 
+                  text-gray-300 font-semibold text-center">No tasks at the moment</p>
       </div>
     </ng-template>
   </div>
 
   <!-- Print Button -->
-  <div class="ml-[var(--ml_24)] mb-[var(--mb_12)]">
-    <button class="flex flex-row items-center bg-[var(--color-content_48)] px-[var(--px_10)] py-[var(--py_8)] rounded-[var(--rounded_8)] opacity-50 cursor-not-allowed" disabled>
-      <mat-icon class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] !w-[var(--w_15)] !h-[var(--h_15)] !text-[var(--color-content_3)]">print</mat-icon>
-      <p class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
-        font-[var(--font_semi)] text-[var(--color-content_3)]">{{ 'PRINT' | translate }}</p>
+  <div class="ml-6 mb-3">
+    <button class="flex flex-row items-center bg-blue-50 px-2.5 py-2 rounded-lg opacity-50 cursor-not-allowed" disabled>
+      <mat-icon class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] !w-4 !h-4 !text-[var(--ds-primary-navy)]">print</mat-icon>
+      <p class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
+        font-semibold text-[var(--ds-primary-navy)]">{{ 'PRINT' | translate }}</p>
     </button>
   </div>
 
@@ -139,36 +139,36 @@
 </div>
 
 <!-- USER NOTES SECTION -->
-<div class="border-t border-[var(--color-content_38)] bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)] p-[var(--p_24)] flex flex-col gap-[var(--gap_24)]">
+<div class="border-t border-[var(--ds-border)] bg-white rounded-b-xl p-6 flex flex-col gap-6">
   <div class="flex justify-between items-center">
-    <p class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px] text-[var(--color-content_76)]">{{ 'NOTES' | translate }}</p>
+    <p class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px] text-gray-900">{{ 'NOTES' | translate }}</p>
 
     <div class="flex items-center">
-      <div matTooltip="Download all" class="rounded-[var(--rounded_8)] bg-[var(--color-content_51)] w-[var(--w_27)] h-[var(--h_27)] mr-[var(--mr_6)] flex items-center justify-center opacity-50 cursor-not-allowed">
-        <mat-icon class="3xl:!text-[15px] !text-[13.5px] !w-[var(--w_15)] !h-[var(--h_15)]">download</mat-icon>
+      <div matTooltip="Download all" class="rounded-lg bg-gray-200 w-7 h-7 mr-1.5 flex items-center justify-center opacity-50 cursor-not-allowed">
+        <mat-icon class="3xl:!text-[15px] !text-[13.5px] !w-4 !h-4">download</mat-icon>
       </div>
-      <div matTooltip="Delete all" class="rounded-[var(--rounded_8)] bg-[var(--color-content_51)]  w-[var(--w_27)] h-[var(--h_27)] flex items-center justify-center opacity-50 cursor-not-allowed">
-        <mat-icon class="3xl:!text-[15px] !text-[13.5px] !w-[var(--w_15)] !h-[var(--h_15)]">delete</mat-icon>
+      <div matTooltip="Delete all" class="rounded-lg bg-gray-200 w-7 h-7 flex items-center justify-center opacity-50 cursor-not-allowed">
+        <mat-icon class="3xl:!text-[15px] !text-[13.5px] !w-4 !h-4">delete</mat-icon>
       </div>
     </div>
   </div>
 
-  <div class="flex items-center gap-[var(--gap_12)] flex-wrap">
-    <button class="flex justify-center items-center w-[var(--w_64)] h-[var(--h_64)] rounded-[var(--rounded_12)] bg-[var(--color-content_51)] hover:bg-[var(--color-content_82)] cursor-pointer"
+  <div class="flex items-center gap-3 flex-wrap">
+    <button class="flex justify-center items-center w-16 h-16 rounded-xl bg-gray-200 hover:bg-gray-300 cursor-pointer"
       (click)="openDoctorNotesDrawer()">
-      <mat-icon class="text-[var(--color-content_1)] !mr-[var(--mr_0)]">add</mat-icon>
+      <mat-icon class="text-gray-700 !mr-0">add</mat-icon>
     </button>
 
     <ng-container *ngIf="userNotes.length > 0; else noNotes">
-      <div *ngFor="let item of userNotes" class="flex items-center gap-[var(--gap_12)]">
-        <div class="flex justify-center items-center w-[var(--w_64)] h-[var(--h_64)] rounded-[var(--rounded_12)] border border-[var(--color-content_82)] bg-[var(--color-content_73)]">
-          <span class="text-xs text-[var(--color-content_97)] truncate cursor-pointer" [matTooltip]="item.note" (click)="editDoctorNote(item)">{{ item.note }}</span>
+      <div *ngFor="let item of userNotes" class="flex items-center gap-3">
+        <div class="flex justify-center items-center w-16 h-16 rounded-xl border border-[var(--ds-border)] bg-white">
+          <span class="text-xs text-[var(--ds-secondary-text)] truncate cursor-pointer" [matTooltip]="item.note" (click)="editDoctorNote(item)">{{ item.note }}</span>
         </div>
       </div>
     </ng-container>
 
     <ng-template #noNotes>
-      <div class="text-[var(--color-content_94)] 3xl:!text-[14px] 2xl:!text-[12.5px] text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] ">{{ 'EMPTY_NOTES' | translate }}</div>
+      <div class="text-[var(--ds-muted-2)] 3xl:!text-[14px] 2xl:!text-[12.5px] text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]">{{ 'EMPTY_NOTES' | translate }}</div>
     </ng-template>
   </div>
 </div>
