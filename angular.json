@@ -160,7 +160,6 @@
                }
             ],
             "styles": [
-              "apps/admin-portal/src/styles.tailwind.scss",
               "apps/admin-portal/src/custom-theme.scss"
             ],
             "scripts": [],
