@@ -30,6 +30,28 @@
   --ds-secondary-bg-hover: #d1d5db;
   --ds-secondary-text: #1f2937;
   --ds-secondary-border: #e5e7eb;
+  
+  /* Brand-specific colors */
+  --ds-primary-navy: #003C6F;        /* Primary brand color - Start Visit buttons */
+  --ds-primary-blue: #0880EA;        /* Primary action blue */
+  --ds-primary-blue-hover: #0769C5;  /* Primary action hover state */
+  --ds-text-dark: #464646;           /* Dark text color */
+  --ds-gray-blue: #C6CED9;           /* Secondary button background */
+  --ds-gray-blue-hover: #b5bec9;     /* Secondary button hover */
+  
+  /* Extended palette - High usage colors*/
+  --ds-border-light: #DFDFDF;        /* Light borders, dividers*/
+  --ds-heading: #111320;             /* Heading text, emphasis*/
+  --ds-text-secondary: #465261;      /* Secondary text*/
+  --ds-gray-light: #d5d7da;          /* Light backgrounds, disabled states*/
+  --ds-text-muted-dark: #414651;     /* Muted dark text*/
+  --ds-bg-surface: #E2E5E9;          /* Cards, panels, elevated surfaces*/
+  --ds-navy-dark: #00447F;           /* Dark brand blue, alternate primary*/
+  --ds-bg-subtle: #f2f4f7;           /* Subtle backgrounds, hover states*/
+  
+  /* Additional neutrals*/
+  --ds-border-muted: #E1E1E1;        /* Muted borders, soft dividers*/
+  --ds-text-dark-secondary: #343434; /* Dark secondary text*/
 }
 
 /* Responsive nudges for base font size */
