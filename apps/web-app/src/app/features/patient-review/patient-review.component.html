@@ -186,7 +186,7 @@
                     <app-expand-toggle-button [label]="(showLabResult || showImagingResult || selectedDepartmentCode) ? '' : ('EXPAND_ALL' | translate)" [expanded]="isExpanded"
                       (expandedChange)="onExpandToggle($event)"></app-expand-toggle-button>
                   </div>
-                  <div class="mt-8">
+                  <div class="mt-7">
                     <!-- Show table format when no specialty is selected -->
                     <app-accordian-table *ngIf="!selectedDepartmentCode" [data]="tableData" [expandedIndexes]="expandedIndexes" [currentOpenSidebar]="currentOpenSidebar"
                       [isCardiologyFilter]="false"
