@@ -19,12 +19,12 @@
 /* Override any red styling for Cardiology panel */
 .cardiology-panel {
   border-left: none !important;
-  color: var(--color-content_22) !important;
+  color: var(--ds-text-dark-secondary) !important;
 }
 
 .cardiology-panel .cardiology-title {
-  color: var(--color-content_22) !important;
-  font-weight: var(--font_semi) !important;
+  color: var(--ds-text-dark-secondary) !important;
+  font-weight: 600 !important;
 }
 
 .cardiology-panel .cardiology-title mat-icon {
@@ -33,13 +33,13 @@
 
 /* Force override any red styling */
 .cardiology-panel * {
-  color: var(--color-content_22) !important;
+  color: var(--ds-text-dark-secondary) !important;
 }
 
 .cardiology-panel .text-red-600,
 .cardiology-panel .text-red-500,
 .cardiology-panel .text-red-400 {
-  color: var(--color-content_22) !important;
+  color: var(--ds-text-dark-secondary) !important;
 }
 
 .cardiology-panel .border-red-500,
