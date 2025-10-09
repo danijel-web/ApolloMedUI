@@ -1,13 +1,13 @@
 <button type="button" (click)="toggle()"
-    class="flex items-center rounded-[var(--rounded_19)] bg-[var(--color-content_73)] border border-[var(--color-content_44)] btn-shadow hover:bg-[var(--color-content_58)] transition"
+    class="flex items-center rounded-2xl bg-white border border-[#C6C6C6] btn-shadow hover:bg-gray-50 transition"
     [ngClass]="{
-      'gap-[var(--gap_4)] px-[var(--px_8)] py-[var(--py_4)]': label && label.length > 0, 
-      'justify-center !w-[32px] !h-[32px] !p-[6px]': !label || label.length === 0
+      'gap-1 px-2 py-1': label && label.length > 0, 
+      'justify-center !w-8 !h-8 !p-[6px]': !label || label.length === 0
     }">
-    <mat-icon class="transform rotate-45 3xl:!text-[17px] 2xl:!text-[15.5px] !text-[13.5px] !text-[var(--color-content_9)]"
-      [ngClass]="{'!w-[var(--w_17)] !h-[var(--h_17)]': label && label.length > 0, '!w-[20px] !h-[20px]': !label || label.length === 0}">
+    <mat-icon class="transform rotate-45 3xl:!text-[17px] 2xl:!text-[15.5px] !text-[13.5px] !text-[var(--ds-text-secondary)]"
+      [ngClass]="{'!w-4 !h-4': label && label.length > 0, '!w-5 !h-5': !label || label.length === 0}">
       {{ expanded ? 'unfold_less' : 'unfold_more' }}
     </mat-icon>
     <span *ngIf="label && label.length > 0" class="3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] 
-    font-[var(--font_semi)] !text-[var(--color-content_9)] whitespace-nowrap">{{ label }}</span>
+    font-semibold !text-[var(--ds-text-secondary)] whitespace-nowrap">{{ label }}</span>
 </button>
