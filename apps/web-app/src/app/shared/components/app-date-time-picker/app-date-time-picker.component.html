@@ -3,7 +3,7 @@
         <mat-form-field appearance="outline" class="w-full !h-9.5">
             <input matInput [matDatepicker]="datePicker" [(ngModel)]="dateTime" (ngModelChange)="onValueChange($event)"
                 class="!hidden w-full h-9 rounded-xl border border-[var(--ds-bg-surface)] px-4 bg-white text-[var(--ds-text-dark)] 
-                2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] shadow-sm focus:border-blue-400 focus:ring-2 focus:ring-[var(--ds-bg-muted)] transition"
+                2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] shadow-sm focus:border-blue-400 focus:ring-2 focus:ring-[var(--ds-bg-muted)] transition"
                 placeholder="Valitse päivä..." autocomplete="off">
             <mat-datepicker-toggle matSuffix [for]="datePicker">
                 <mat-icon class="!z-100">calendar_today</mat-icon>
@@ -22,7 +22,7 @@
             <input matInput [matTimepicker]="timePicker" placeholder="HH:MM" [(ngModel)]="dateTime"
                 (ngModelChange)="onValueChange($event)"
                 class="!hidden w-full h-9 rounded-xl border border-[var(--ds-bg-surface)] px-4 bg-white text-[var(--ds-text-dark)] 
-                2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] shadow-sm focus:border-[var(--ds-muted-2)] focus:ring-2 focus:ring-[var(--ds-bg-muted)] transition">
+                2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] shadow-sm focus:border-[var(--ds-muted-2)] focus:ring-2 focus:ring-[var(--ds-bg-muted)] transition">
             <mat-timepicker-toggle matSuffix [for]="timePicker">
                 <mat-icon matTimepickerToggleIcon>access_time</mat-icon>
             </mat-timepicker-toggle>
