@@ -1,9 +1,9 @@
 <div>
-  <p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+  <p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
    text-[var(--ds-text-dark)] mb-4">{{ 'SELECT_TYPE_OF_VISIT_NOTE' | translate }}:</p>
   <div class="grid gap-4" [ngClass]="screenWidth > 1340 ? 'grid-cols-2' : 'grid-cols-1'">
     <div *ngFor="let visitNoteType of visitNoteTypes" 
-         class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+         class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                 flex items-center cursor-pointer text-[var(--ds-text-dark)]">
       <input type="radio" 
              name="visitNoteType"
@@ -17,7 +17,7 @@
   <!-- New 4 input components in one column -->
   <div class="flex flex-col gap-5 mt-[26px]">
     <div class="relative">
-      <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+      <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
              block mb-2.5 text-[var(--ds-text-dark)]">{{ 'REASON_FOR_VISIT' | translate }}:</div>
       <span class="absolute right-1 top-10 text-gray-400 cursor-pointer">
         <mat-icon>mic_none</mat-icon>
@@ -27,7 +27,7 @@
       <div *ngIf="reasonForVisitError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     <div class="relative">
-      <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+      <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
              block mb-2.5 text-[var(--ds-text-dark)]">{{ 'MEDICAL_HISTORY' | translate }}:</div>
       <span class="absolute right-1 top-10 text-gray-400 cursor-pointer">
         <mat-icon>mic_none</mat-icon>
@@ -38,7 +38,7 @@
     </div>
 
     <div class="relative">
-      <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+      <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
              block mb-2.5 text-[var(--ds-text-dark)]">{{ 'CURRENT_STATUS' | translate }}:</div>
       <span class="absolute right-1 top-10 text-gray-400 cursor-pointer">
         <mat-icon>mic_none</mat-icon>
@@ -49,7 +49,7 @@
     </div>
 
     <div class="relative">
-      <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+      <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
              block mb-2.5 text-[var(--ds-text-dark)]">{{ 'PLAN' | translate }}:</div>
       <span class="absolute right-1 top-10 text-gray-400 cursor-pointer">
         <mat-icon>mic_none</mat-icon>
@@ -60,7 +60,7 @@
     </div>
 
     <div class="relative">
-      <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+      <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
              block mb-2.5 text-[var(--ds-text-dark)]">{{ 'DIAGNOSIS' | translate }} ({{ 'ICD_CODE' | translate }})</div>
       
       <div class="custom-dropdown-container">
@@ -101,7 +101,7 @@
     </div>
 
     <div class="relative">
-      <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+      <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
           block text-[var(--ds-text-dark)] mb-2">{{ 'PROCEDURES' | translate }} ({{ 'PROCEDURE_CODE' | translate }})</div>
       
       <div class="custom-dropdown-container">
@@ -144,34 +144,34 @@
     <div class="flex flex-row">
       <div class="w-fit btn-shadow flex flex-row items-center cursor-pointer gap-1 pt-[4.5px] pr-5 pb-1.5 pl-2.5 rounded-md bg-[var(--ds-navy-dark)] transition border border-gray-100"
         (click)="onAddMedicineClick()">
-        <mat-icon class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] !text-white !w-3 !h-3">add</mat-icon>
-        <div class="3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] text-white">{{ 'ADD_MEDICATION_LIST' | translate }}
+        <mat-icon class="2xl:!text-[10.5px] !text-[9.5px] !text-white !w-3 !h-3">add</mat-icon>
+        <div class="2xl:!text-[11.5px] !text-[10.5px] 2xl:!leading-[15.5px] !leading-[13.5px] text-white">{{ 'ADD_MEDICATION_LIST' | translate }}
         </div>
       </div>
     </div>
 
     <div
       class="flex flex-row gap-5 items-center border-t border-b border-gray-100 py-5">
-      <div class=" 3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)]">{{ 'EXPORT' | translate }}: </div>
+      <div class=" 2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)]">{{ 'EXPORT' | translate }}: </div>
       <div class="flex gap-3" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
         <div
           class="btn-shadow flex flex-row items-center cursor-pointer gap-1 pt-[4.5px] pr-5 pb-1.5 pl-2.5 rounded-md bg-[var(--ds-navy-dark)] transition  border border-gray-100"
           (click)="toggleTakeSource()">
-          <mat-icon class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] !text-white !w-3 !h-3"
+          <mat-icon class="2xl:!text-[10.5px] !text-[9.5px] !text-white !w-3 !h-3"
             *ngIf="!takeSourceChecked">upgrade</mat-icon>
-          <mat-icon class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px]!text-white !w-3 !h-3"
+          <mat-icon class="2xl:!text-[10.5px] !text-[9.5px]!text-white !w-3 !h-3"
             *ngIf="takeSourceChecked">check</mat-icon>
-          <div class="3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] text-white">{{ 'EXPORT_REFERRAL' | translate }}
+          <div class="2xl:!text-[11.5px] !text-[10.5px] 2xl:!leading-[15.5px] !leading-[13.5px] text-white">{{ 'EXPORT_REFERRAL' | translate }}
           </div>
         </div>
         <div
           class="btn-shadow flex flex-row items-center cursor-pointer gap-1 pt-[4.5px] pr-5 pb-1.5 pl-2.5 rounded-md bg-[var(--ds-navy-dark)] transition  border border-gray-100"
           (click)="toggleTakeCertificate()">
-          <mat-icon class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] !text-white !w-3 !h-3"
+          <mat-icon class="2xl:!text-[10.5px] !text-[9.5px] !text-white !w-3 !h-3"
             *ngIf="!takeCertificateChecked">upgrade</mat-icon>
-          <mat-icon class="3xl:!text-[12px] 2xl:!text-[10.5px] !text-[9.5px] !text-white !w-3 !h-3"
+          <mat-icon class="2xl:!text-[10.5px] !text-[9.5px] !text-white !w-3 !h-3"
             *ngIf="takeCertificateChecked">check</mat-icon>
-          <div class="3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] text-white">{{ 'EXPORT_CERTIFICATE' | translate }}
+          <div class="2xl:!text-[11.5px] !text-[10.5px] 2xl:!leading-[15.5px] !leading-[13.5px] text-white">{{ 'EXPORT_CERTIFICATE' | translate }}
           </div>
         </div>
       </div>
@@ -182,7 +182,7 @@
         <div
           class="btn-shadow p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-primary-blue)] transition py-3 rounded"
           [class.opacity-50]="saving">
-          <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+          <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]
            text-white flex text-center items-center">
             <span *ngIf="!saving">{{ 'SAVE' | translate }}</span>
             <span *ngIf="saving">{{ 'SAVING' | translate }}...</span>
@@ -193,7 +193,7 @@
         <div
           class="btn-shadow p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-gray-blue)] transition py-3 rounded"
           (click)="onCloseSidebar()">
-          <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
+          <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]
            text-[var(--ds-text-secondary)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
         </div>
       </div>

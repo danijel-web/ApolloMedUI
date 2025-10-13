@@ -3,17 +3,17 @@
 		<ng-container *ngFor="let row of data; let i = index">
 			<tr *ngIf="i != 0" class="h-[var(--h_12)]"></tr>
 			<tr class="hover:bg-[var(--color-content_58)] cursor-pointer" (click)="toggleRow(i)">
-				<td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+				<td class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
 				       py-[var(--py_16)] pl-[var(--pl_16)] text-[var(--color-content_5)] align-top border-t border-l border-b border-[var(--color-content_39)]" [ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'bg-[var(--color-content_73)]'">
-					<div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+					<div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
 					       pr-[var(--pr_16)] flex flex-col gap-[var(--gap_8)] text-[var(--color-content_5)] border-r-[1px] border-[var(--color-content_39)]">
 						<p class="leading-6">{{ row.doctorName }}</p>
 						<p class="leading-6">{{ (row.eventType === '1' ? 'VISIT_NOTE' : row.eventType === '2' ? 'IMAGING' : 'LABORATORY_REFERRAL') | translate }}</p>
 					</div>
 				</td>
-				<td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+				<td class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
 				p-[var(--p_16)] text-[var(--color-content_5)] align-top border-t border-b border-[var(--color-content_39)]" [ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'bg-[var(--color-content_73)]'">
-					<div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+					<div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
 					       flex flex-col gap-[var(--gap_8)] text-[var(--color-content_5)]">
 						<p class="leading-6">{{ row.appointmentDateTime.split('T')[0] }}</p>
 						<p class="leading-6">{{ row.doctorDepartment.split(' ')[0] | translate }} {{ row.doctorDepartment.split(' ')[1] }}</p>

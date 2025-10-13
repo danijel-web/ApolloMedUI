@@ -4,7 +4,7 @@
   <div class="flex flex-col gap-6" 
   [ngClass]="screenWidth > 1225 ? 'w-1/2' :  'w-full'">
     <div class="flex flex-row justify-between items-center">
-      <p class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
+      <p class="2xl:!text-[21.5px] !text-[19px] 2xl:!leading-[28.5px] !leading-[25.5px]
                 text-[var(--ds-text-dark-secondary)] font-semibold">{{ 'PREVIOUS_EVENTS' | translate }}</p>
       <button class="text-gray-400 hover:text-gray-600" (click)="onClose()">
         <mat-icon>close</mat-icon>
@@ -21,7 +21,7 @@
       </div>
       <div class="w-full mt-4 flex flex-col">
         <div class="flex items-center justify-between leading-5">
-          <p class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] text-[var(--ds-heading)] font-semibold">{{ 'FILTER' | translate }}:</p>
+          <p class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] text-[var(--ds-heading)] font-semibold">{{ 'FILTER' | translate }}:</p>
           <app-expand-toggle-button [expanded]="isHistoryExpanded"
               (expandedChange)="onHistoryExpandToggle($event)"></app-expand-toggle-button>
         </div>
@@ -29,23 +29,23 @@
           <div class="flex flex-col gap-4">
             <div class="flex flex-wrap gap-2">
               <button mat-stroked-button
-                class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] !cursor-pointer !rounded-2xl !border !px-3 !py-1 !h-7"
+                class="responsive-btn 2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] !cursor-pointer !rounded-2xl !border !px-3 !py-1 !h-7"
                 [ngClass]="showLabResultsInPreviousEvents ? '!bg-blue-100 !border-blue-500 !text-blue-700' : '!bg-white !border-gray-400 !text-[var(--ds-heading)]'"
                 (click)="showLabResultsInPreviousEventsClick()">{{ 'LAB_RESULTS' | translate }}</button>
               <button mat-stroked-button
-                class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] !cursor-pointer !rounded-2xl !border !px-3 !py-1.5 !h-7"
+                class="responsive-btn 2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] !cursor-pointer !rounded-2xl !border !px-3 !py-1.5 !h-7"
                 [ngClass]="showImagingInPreviousEvents ? '!bg-blue-100 !border-blue-500 !text-blue-700' : '!bg-white !border-gray-400 !text-[var(--ds-heading)]'"
                 (click)="showImagingInPreviousEventsClick()">{{ 'IMAGING_REPORTS' | translate }}</button>
               <button mat-stroked-button
-                class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] !bg-white !cursor-pointer !rounded-2xl !border !border-gray-400 !px-3 !py-1.5 !text-[var(--ds-text-dark)]"
+                class="responsive-btn 2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] !bg-white !cursor-pointer !rounded-2xl !border !border-gray-400 !px-3 !py-1.5 !text-[var(--ds-text-dark)]"
                 (click)="openMedicationListClick()">{{ 'MEDICATION_LIST' | translate }}</button>
               <button mat-stroked-button
-                class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] !bg-white !cursor-pointer !rounded-2xl !border !border-gray-400 !px-3 !py-1.5 !text-[var(--ds-text-dark)]">{{ 'REFERRALS' | translate }}</button>
+                class="responsive-btn 2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] !bg-white !cursor-pointer !rounded-2xl !border !border-gray-400 !px-3 !py-1.5 !text-[var(--ds-text-dark)]">{{ 'REFERRALS' | translate }}</button>
               <button mat-stroked-button
-                class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] !bg-white !cursor-pointer !rounded-2xl !border !border-gray-400 !px-3 !py-1.5 !text-[var(--ds-text-dark)]">{{ 'PROCEDURES' | translate }}</button>
+                class="responsive-btn 2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] !bg-white !cursor-pointer !rounded-2xl !border !border-gray-400 !px-3 !py-1.5 !text-[var(--ds-text-dark)]">{{ 'PROCEDURES' | translate }}</button>
             </div>
             <button mat-stroked-button
-              class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
+              class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] 
                  !bg-white !cursor-pointer !rounded-2xl !border !border-gray-400 !px-3 !py-1.5 !text-[var(--ds-text-dark)]">{{
               'FINAL_REPORTS' | translate }}</button>
           </div>
@@ -64,7 +64,7 @@
   [ngClass]="screenWidth > 1225 ? 'w-1/2' : 'w-full'"
   [class.cardiology-panel]="isCardiologyFilter">
     <div class="flex flex-row justify-between items-center">
-      <p class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
+      <p class="2xl:!text-[21.5px] !text-[19px] 2xl:!leading-[28.5px] !leading-[25.5px]
                 text-[var(--ds-text-dark-secondary)] font-semibold">
         <span *ngIf="isCardiologyFilter" class="cardiology-title !text-[var(--ds-text-dark-secondary)] !font-semibold">
           {{ 'CARDIOLOGY' | translate }} (CARD)
@@ -86,7 +86,7 @@
       </div>
       <div class="w-full mt-4 flex flex-col">
         <div class="flex items-center justify-between leading-5">
-          <p class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
+          <p class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]
            text-[var(--ds-heading)] font-semibold">{{ 'FILTER' | translate }}:</p>
           <app-expand-toggle-button [expanded]="isFilterExpanded"
               (expandedChange)="onFilterExpandToggle($event)"></app-expand-toggle-button>
@@ -95,34 +95,34 @@
           <div class="flex flex-col gap-4">
             <div class="flex flex-wrap gap-2">
               <button mat-stroked-button
-                class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
+                class="responsive-btn 2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] 
                !cursor-pointer !rounded-2xl !border !px-3 !py-1 !h-7"
                [ngClass]="showLabResultsInFilterEvents ? '!bg-blue-100 !border-blue-500 !text-blue-700' : '!bg-white !border-gray-400 !text-[var(--ds-heading)]'"
                (click)="showLabResultsInFilterEventsClick()">{{
                 'LAB_RESULTS' | translate }}</button>
               <button mat-stroked-button
-                class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
+                class="responsive-btn 2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] 
                !cursor-pointer !rounded-2xl !border !px-3 !py-1.5 !h-7"
                [ngClass]="showImagingInFilterEvents ? '!bg-blue-100 !border-blue-500 !text-blue-700' : '!bg-white !border-gray-400 !text-[var(--ds-heading)]'"
                (click)="showImagingInFilterEventsClick()">{{
                 'IMAGING_REPORTS' | translate }}</button>
             
               <button mat-stroked-button
-                class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
+                class="responsive-btn 2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] 
                !bg-white !cursor-pointer !rounded-2xl !border !border-gray-400 !px-3 !py-1.5 !text-[var(--ds-text-dark)]"
                 (click)="openMedicationListClick()">{{
                 'MEDICATION_LIST' | translate }}</button>
               <button mat-stroked-button
-                class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
+                class="responsive-btn 2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] 
                !bg-white !cursor-pointer !rounded-2xl !border !border-gray-400 !px-3 !py-1.5 !text-[var(--ds-text-dark)]">{{
                 'REFERRALS' | translate }}</button>
               <button mat-stroked-button
-                class="responsive-btn 3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
+                class="responsive-btn 2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] 
                !bg-white !cursor-pointer !rounded-2xl !border !border-gray-400 !px-3 !py-1.5 !text-[var(--ds-text-dark)]">{{
                 'PROCEDURES' | translate }}</button>
             </div>
             <button mat-stroked-button
-              class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] 
+              class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] 
                !bg-white !cursor-pointer !rounded-2xl !border !border-gray-400 !px-3 !py-1.5 !text-[var(--ds-text-dark)]">{{
               'FINAL_REPORTS' | translate }}</button>
           </div>

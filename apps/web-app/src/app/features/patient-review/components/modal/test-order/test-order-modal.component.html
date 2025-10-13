@@ -5,9 +5,9 @@
     <button (click)="onClose()" class="absolute top-0 -right-9 bg-white rounded-full p-1 hover:bg-[var(--ds-bg-muted)] flex items-center justify-center cursor-pointer z-160" aria-label="Close modal">
       <mat-icon class="2xl:!text-[18px] !text-[16px] !text-[var(--ds-text-secondary)] !w-[18px] !h-[18px] !mr-0.5 !mb-0.5">close</mat-icon>
     </button>
-    <label class="2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
+    <label class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
     block font-semibold text-[var(--ds-text-dark)] mb-2">{{ 'TEST_ORDER' | translate }}</label>
-    <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+    <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
     block font-semibold text-[var(--ds-text-dark)] mb-5">{{ 'SELECT_TESTS_FROM_A_LIST' | translate }}</label>
     <app-multi-select placeholder="" [options]="testOrderOptions" [selected]="selectedTestOrder" (selectedChange)="onSelectedChange($event)" prefixIcon="search" suffixIcon="mic_none"></app-multi-select>
   </div>

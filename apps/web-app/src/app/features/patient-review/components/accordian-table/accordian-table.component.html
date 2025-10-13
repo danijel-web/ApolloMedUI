@@ -1,6 +1,6 @@
 <table class="w-full bg-gray-50 border-none rounded-xl">
 	<thead class="">
-		<tr class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
+		<tr class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]
 		bg-gray-50 text-left text-[var(--ds-heading)] h-[18px]">
 			<th class="">
 				<p class="leading-5">{{ 'REFERRING_DOCTOR' | translate }}</p>
@@ -16,7 +16,7 @@
 					<span class="flex items-center gap-1 leading-5">
 						{{ 'LAST_VISIT' | translate }}
 					</span>
-					<mat-icon class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
+					<mat-icon class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]
 					transition-transform duration-200 align-middle !mt-2 !text-[#b7b7b7]"
 					>{{ sortDirection === 'asc' ? 'arrow_downward' : 'arrow_upward' }}</mat-icon>
 				</div>
@@ -31,7 +31,7 @@
 				<td>
 					<div class="px-3 py-3.5 border-l border-b border-t border-[var(--ds-border-light)] rounded-tl-xl"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--ds-bg-subtle)]' : 'rounded-bl-xl'">
-						<p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 	3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+						<p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
 						w-full pr-1 pl-3 truncate border-r border-[var(--ds-border-light)] min-h-[22px] text-[var(--ds-text-dark)]">
 							{{ getDoctorName(row) }}
 						</p>
@@ -40,7 +40,7 @@
 				<td class="table-cell">
 					<div class="px-3 py-3.5 border-b border-t border-[var(--ds-border-light)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--ds-bg-subtle)]' : ''">
-						<p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]	3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+						<p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
 						w-full pr-1 truncate border-r border-[var(--ds-border-light)] min-h-[22px] text-[var(--ds-text-dark)]">
 							{{ getEventType(row) | translate }}
 						</p>
@@ -49,7 +49,7 @@
 				<td class="table-cell" *ngIf="(currentOpenSidebar == null && screenWidth > 550) || (currentOpenSidebar != null && screenWidth >= 880)">
 					<div class="px-3 py-3.5 h-full border-b border-t border-[var(--ds-border-light)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--ds-bg-subtle)]' : ''">
-						<p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+						<p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
 						w-full h-full pr-1 truncate border-r border-[var(--ds-border-light)] min-h-[22px] text-[var(--ds-text-dark)] ">
 							{{ getDepartment(row) }}
 						</p>
@@ -58,7 +58,7 @@
 				<td *ngIf="(currentOpenSidebar == null && (screenWidth > 1165 || (screenWidth < 1045 && screenWidth > 682))) || (currentOpenSidebar != null && screenWidth >= 970)">
 					<div class="px-3 py-3.5 border-b border-t border-[var(--ds-border-light)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--ds-bg-subtle)]' : ''">
-						<p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+						<p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
 						w-full pr-1 truncate min-h-[22px] text-[var(--ds-text-dark)]">{{ getEventDate(row) }}</p>
 					</div>
 				</td>

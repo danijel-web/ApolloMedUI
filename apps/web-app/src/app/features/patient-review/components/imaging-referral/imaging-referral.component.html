@@ -1,7 +1,7 @@
 <div class="flex flex-col gap-5.5">
   <!-- 1. Name input -->
   <div class="flex flex-col gap-3">
-    <label class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
+    <label class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
     block font-semibold text-[var(--ds-text-dark)]">{{ 'IMAGING_REFERRAL' | translate }}</label>
     <div>
       <app-select 
@@ -16,14 +16,14 @@
 
   <!-- 2. Gender radio group -->
   <div class="flex flex-col gap-4 mt-2.5">
-    <p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)]">{{ 'URGENCY_OF_EXAMINATION' | translate }}:</p>
+    <p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)]">{{ 'URGENCY_OF_EXAMINATION' | translate }}:</p>
     <div class="flex flex-row gap-4">
-      <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+      <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
       flex items-center cursor-pointer text-[var(--ds-text-dark)]">
         <input type="radio" [(ngModel)]="data.urgencyExamination" (ngModelChange)="onFieldChange()" name="urgencyExamination" value="urgent" class="mr-2">
         {{ 'URGENT' | translate }}
       </label>
-      <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
+      <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
       flex items-center cursor-pointer text-[var(--ds-text-dark)]">
         <input type="radio" [(ngModel)]="data.urgencyExamination" (ngModelChange)="onFieldChange()" name="urgencyExamination" value="normal" class="mr-2">
         {{ 'NORMAL_URGENCY' | translate }}
@@ -33,7 +33,7 @@
 
   <!-- 3. Diagnosis input -->
   <div class="flex flex-col gap-2.5">
-    <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] block text-[var(--ds-text-dark)]">{{ 'SELECT_RADIOLOGICAL_EXAMINATION' | translate }}:</label>
+    <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] block text-[var(--ds-text-dark)]">{{ 'SELECT_RADIOLOGICAL_EXAMINATION' | translate }}:</label>
     <div>
       <app-multi-select 
         placeholder="{{ 'SEARCH_EXAMINATON' | translate }}" 
@@ -49,22 +49,22 @@
 
   <!-- 4. Visit type radio group -->
   <div class="flex flex-col gap-4">
-    <p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)]">{{ 'IS_THE_PATIENT_PREGNANT' | translate }}?</p>
+    <p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)]">{{ 'IS_THE_PATIENT_PREGNANT' | translate }}?</p>
     <div class="flex flex-row gap-4">
       <div class="flex items-center cursor-pointer gap-2">
         <input type="radio" [(ngModel)]="data.isThePatientPregnant" (ngModelChange)="onFieldChange()" name="isThePatientPregnant" value="yes">
-        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)]">{{ 'YES' | translate }}</label>
+        <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)]">{{ 'YES' | translate }}</label>
       </div>
       <div class="flex items-center cursor-pointer gap-2">
         <input type="radio" [(ngModel)]="data.isThePatientPregnant" (ngModelChange)="onFieldChange()" name="isThePatientPregnant" value="no">
-        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)]">{{ 'NO' | translate }}</label>
+        <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)]">{{ 'NO' | translate }}</label>
       </div>
     </div>
   </div>
 
   <!-- 5. Notes textarea -->
   <div class="flex flex-col gap-2.5 pb-6 border-b border-[var(--ds-border-muted)]">
-    <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+    <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
     block text-[var(--ds-text-dark)]">{{ 'TEXT' | translate }}</label>
     <textarea 
     [(ngModel)]="data.text" 
@@ -78,13 +78,13 @@
   <div class="flex flex-row gap-4 items-center justify-end">
     <div (click)="onSaveClick()">
         <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-primary-blue)] transition py-3 rounded-md btn-shadow ">
-            <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] text-white flex text-center items-center">{{ 'SAVE' | translate }}</div>
+            <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-white flex text-center items-center">{{ 'SAVE' | translate }}</div>
         </div>
     </div>
     <div>
         <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-gray-blue)] transition py-3 rounded-md btn-shadow "
             (click)="onCloseSidebar()">
-            <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-text-secondary)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
+            <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-text-secondary)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
         </div>
     </div>
   </div> 

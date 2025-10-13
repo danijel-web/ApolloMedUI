@@ -2,32 +2,32 @@
   <div class="flex flex-col gap-5">
     <!-- Visit Summary -->
     <div class="flex flex-col gap-3 border-b border-[#d7d7d7]">
-      <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
+      <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
                   font-semibold text-[var(--ds-heading)]">{{ 'VISIT_SUMMARY' | translate }}</div>
-      <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+      <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
        text-[var(--ds-text-dark)]">{{ getVisitSummary() }}</div>
     </div>
     <!-- Diagnosis -->
     <div class="flex flex-col gap-3 border-b border-[#d7d7d7] pb-5">
-      <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
+      <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
                   font-semibold text-[var(--ds-heading)]">{{ 'DIAGNOSIS' | translate }}</div>
-      <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+      <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
        text-[var(--ds-text-dark)]">{{ getDiagnosis() }}</div>
     </div>
     <!-- Assessment and Plan (full width) -->
     <div class="flex flex-col gap-3 border-b border-[#d7d7d7] pb-5 col-span-2">
-      <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
+      <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
                   font-semibold text-[var(--ds-heading)]">{{ 'ASSESSMENT_AND_PLAN' | translate }}</div>
       <ul class="list-disc ml-[18px]">
         <li *ngFor="let plan of getAssessmentPlan()" 
-        class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)]">{{ plan }}</li>
+        class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)]">{{ plan }}</li>
       </ul>
     </div>
     <!-- Additional Notes (full width) -->
     <div class="flex flex-col gap-3 col-span-2">
-      <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
+      <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
                   font-semibold text-[var(--ds-heading)]">{{ 'ADDITIONAL_NOTES' | translate }}</div>
-      <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+      <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
        text-[var(--ds-text-dark)]">{{ getAdditionalNotes() }}</div>
     </div>
   </div>

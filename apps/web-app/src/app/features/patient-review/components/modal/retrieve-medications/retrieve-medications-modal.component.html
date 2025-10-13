@@ -4,35 +4,35 @@
   [ngStyle]="screenWidth < 640 ? {'width': 'calc(100vw - 32px)'} : {'width': '1051.2px'}">
     <!-- Close button with adjusted styling -->
     <button (click)="onClose()" class="absolute top-0 right-0 text-gray-800 rounded-full w-9 p-2 hover:bg-[var(--ds-bg-muted)] flex flex-row items-center gap-1 cursor-pointer z-160" aria-label="Close modal">
-      <mat-icon class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] !text-[var(--ds-text-dark-secondary)] !w-[18px] !h-[18px]">close</mat-icon>
+      <mat-icon class="2xl:!text-[18px] !text-[16px] !text-[var(--ds-text-dark-secondary)] !w-[18px] !h-[18px]">close</mat-icon>
     </button>
     <div *ngIf="!isCompare" class="px-7 py-4 bg-[var(--ds-bg-subtle)] rounded-t-xl border border-[var(--ds-border-light)]">
-      <div class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px] 
+      <div class="2xl:!text-[21.5px] !text-[19px] 2xl:!leading-[28.5px] !leading-[25.5px] 
                   text-[var(--ds-text-dark-secondary)] font-semibold">{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</div>
-      <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] text-[var(--ds-text-dark-secondary)] mt-1"
+      <div class="2xl:!text-[18px] !text-[16px] text-[var(--ds-text-dark-secondary)] mt-1"
       >{{ 'RETRIEVE_MEDICATIONS_ENTERED_BY_THE_PATIENT_AND_ADD_THEM_TO_THE_MEDICAION_LIST' | translate }}.</div>
     </div>
     <div *ngIf="isCompare" class="px-7 py-4 bg-[var(--ds-bg-subtle)] rounded-t-xl border border-[var(--ds-border-light)]">
       <div class="flex flex-row items-center gap-2">
-        <mat-icon class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] text-[var(--ds-text-dark-secondary)] font-semibold cursor-pointer" (click)="isCompare = false">arrow_back</mat-icon>
-        <div class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
+        <mat-icon class="2xl:!text-[21.5px] !text-[19px] text-[var(--ds-text-dark-secondary)] font-semibold cursor-pointer" (click)="isCompare = false">arrow_back</mat-icon>
+        <div class="2xl:!text-[21.5px] !text-[19px] 2xl:!leading-[28.5px] !leading-[25.5px]
                     text-[var(--ds-text-dark-secondary)] font-semibold">{{ 'COMPARE_PRESCRIPTIONS_WITH_THE_PRESCRIPTION_CENTER' | translate }}</div>
       </div>
-      <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
+      <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
       text-[var(--ds-text-dark-secondary)] mt-1 ml-7">{{ 'IN_THE_LIST_BELOW' | translate }}.</div>
     </div>
     <div class="px-7 py-4 bg-[#cdcecf] rounded-b-xl max-h-[calc(90vh-140px)] overflow-y-auto hide-scrollbar">
       <div class="flex">
         <div *ngIf="!isCompare" class="flex flex-row items-center gap-2.5 bg-[var(--ds-gray-blue)] btn-shadow py-3 px-4 rounded-md mb-9 cursor-pointer" (click)="isCompare = !isCompare">
-          <mat-icon class="!text-[var(--ds-heading)] !w-4 !h-4 3xl:!text-[17px] 2xl:!text-[15.5px] !text-[13.5px]">compare_arrows</mat-icon>
-          <p class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 
-          3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-heading)] font-semibold">{{ 'COMPARE_PRESCRIPTIONS' | translate }}</p>
+          <mat-icon class="!text-[var(--ds-heading)] !w-4 !h-4 2xl:!text-[15.5px] !text-[13.5px]">compare_arrows</mat-icon>
+          <p class="2xl:!text-[14.5px] !text-[12.5px] 
+          2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-heading)] font-semibold">{{ 'COMPARE_PRESCRIPTIONS' | translate }}</p>
         </div>
       </div>
 
       <div class="flex flex-row items-start justify-between gap-3.5">
         <div class="flex flex-1 flex-col w-full">
-          <div *ngIf="isCompare" class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
+          <div *ngIf="isCompare" class="2xl:!text-[21.5px] !text-[19px] 2xl:!leading-[28.5px] !leading-[25.5px]
                                         text-[var(--ds-heading)] font-semibold mb-2">{{ 'MEDICATIONS_ENTERED_BY_THE_PATIENT' | translate }}</div>
           <div *ngFor="let prescription of data.prescriptions" class="mb-4 w-full">
             <app-collapsible-panel [data]="prescription" class="w-full"></app-collapsible-panel>
@@ -40,7 +40,7 @@
         </div>
         
         <div *ngIf="isCompare && screenWidth > 768" class="flex flex-1 flex-col w-full">
-          <div class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
+          <div class="2xl:!text-[21.5px] !text-[19px] 2xl:!leading-[28.5px] !leading-[25.5px]
                       text-[var(--ds-heading)] font-semibold mb-2">{{ 'FROM_THE_PRESCRIPTION_CENTER' | translate }}</div>
           <div *ngFor="let prescription of data.prescriptions" class="mb-4 w-full">
             <app-collapsible-panel [data]="prescription" class="w-full"></app-collapsible-panel>
