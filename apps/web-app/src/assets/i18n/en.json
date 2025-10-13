@@ -902,5 +902,6 @@
 
     "ADD_DIAGNOSIS": "Add Diagnosis",
     "ALL_FIELDS_ARE_REQUIRED": "All fields are required",
-    "FINAL_LAB_REPORTS": "Final assessments"
+    "FINAL_LAB_REPORTS": "Final assessments",
+    "THE_PATIENT_DOES_NOT_ALLOW_THE_SHARING_OF_INFORMATION_WITH_OTHER_HEALTHCARE_UNITS": "The patient does not allow the sharing of information with other healthcare units"
 }
