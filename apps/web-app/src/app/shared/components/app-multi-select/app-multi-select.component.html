@@ -1,38 +1,38 @@
 <div class="app-multi-select-dropdown relative w-full">
-  <button type="button" class="w-full border border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] text-left text-[var(--color-content_97)] bg-[var(--color-content_73)] focus:outline-none flex items-center" (click)="toggleDropdown()">
+  <button type="button" class="w-full border border-[var(--ds-border-light)] rounded px-4 py-2 text-left text-[var(--ds-text)] bg-white focus:outline-none flex items-center" (click)="toggleDropdown()">
     <ng-container *ngIf="prefixIcon && prefixIcon.length > 0">
-      <mat-icon class="mr-[var(--mr_8)]">{{prefixIcon}}</mat-icon>
+      <mat-icon class="mr-2">{{prefixIcon}}</mat-icon>
     </ng-container>
     <ng-container *ngIf="isOpen">
       <input type="text" [(ngModel)]="filterText" (focus)="onInputFocus()" 
-      class="3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px] 
-      flex-grow border-none outline-none bg-transparent text-left  text-[var(--color-content_97)]" (click)="$event.stopPropagation()" />
+      class="!text-[13.5px] !leading-[18px] flex-grow border-none outline-none bg-transparent text-left text-[var(--ds-text)]"
+      (click)="$event.stopPropagation()" />
     </ng-container>
     <ng-container *ngIf="!isOpen">
       <span class="flex-grow text-left" *ngIf="selected.length; else placeholderBlock">
         {{ selectedLabels }}
       </span>
       <ng-template #placeholderBlock>
-        <span class="flex-grow text-left text-[var(--color-content_94)]">{{ placeholder }}</span>
+        <span class="flex-grow text-left text-[var(--ds-muted-2)]">{{ placeholder }}</span>
       </ng-template>
     </ng-container>
     <ng-container *ngIf="suffixIcon && suffixIcon.length > 0; else defaultSuffixIcon">
-      <mat-icon class="ml-[var(--ml_2)]">{{suffixIcon}}</mat-icon>
+      <mat-icon class="ml-0.5">{{suffixIcon}}</mat-icon>
     </ng-container>
     <ng-template #defaultSuffixIcon>
-      <mat-icon class="ml-[var(--ml_2)]">arrow_drop_down</mat-icon>
+      <mat-icon class="ml-0.5">arrow_drop_down</mat-icon>
     </ng-template>
   </button>
-  <ul *ngIf="isOpen" class="absolute z-10 w-full bg-[var(--color-content_73)] border border-[var(--color-content_39)] text-[var(--color-content_96)] rounded mt-[var(--mt_4)] shadow-lg max-h-[var(--h_240)] overflow-auto">
+  <ul *ngIf="isOpen" class="absolute z-10 w-full bg-white border border-[var(--ds-border-light)] text-gray-600 rounded mt-1 shadow-lg max-h-[216px] overflow-auto">
     <li *ngFor="let option of filteredOptions; let i = index"
         (click)="selectOption(option.value)"
         class="hover:bg-blue-100 cursor-pointer"
-        [ngClass]="{'border-b border-[var(--color-content_39)]': i < filteredOptions.length - 1}">
+        [ngClass]="{'border-b border-[var(--ds-border-light)]': i < filteredOptions.length - 1}">
       <div class="flex items-center">
-        <input type="checkbox" [checked]="isChecked(option.value)" class="mr-[var(--mr_8)]" />
+        <input type="checkbox" [checked]="isChecked(option.value)" class="mr-2" />
         <span>{{ option.title }}</span>
       </div>
-      <div class="ml-[var(--ml_24)]" *ngIf="option.desc">{{ option.desc }}</div>
+      <div class="ml-5.5" *ngIf="option.desc">{{ option.desc }}</div>
     </li>
   </ul>
 </div> 
