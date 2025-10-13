@@ -24,7 +24,8 @@ import { th } from 'date-fns/locale';
     DoctorNotesDrawerComponent,
     MatTooltipModule
   ],
-  templateUrl: './work-list.component.html'
+  templateUrl: './work-list.component.html',
+  styleUrl: './work-list.component.scss'
 })
 export class WorkListComponent implements OnInit {
   workList: WorkListItem[] = [];
@@ -33,7 +34,7 @@ export class WorkListComponent implements OnInit {
   // Loading states for navigation
   isLoadingYesterday = false;
   isLoadingTomorrow = false;
-
+  isLoadingList = false;
   userNotes: UserNote[] = [];
   selectedUserId: string = '';
   navConfig = {
@@ -50,7 +51,7 @@ export class WorkListComponent implements OnInit {
       null
     ]
   };
-  
+
   selectDay = 'today';
 
   screenWidth: number;

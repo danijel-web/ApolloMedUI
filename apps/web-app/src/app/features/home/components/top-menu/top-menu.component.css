@@ -1,7 +1,0 @@
-.disabled-menu-item {
-  color: #b0b0b0 !important;
-  pointer-events: none;
-  cursor: default !important;
-  opacity: 0.6;
-  text-decoration: none;
-} 

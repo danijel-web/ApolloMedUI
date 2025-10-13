@@ -1,21 +1,26 @@
-<!-- Top Menu Component -->
-
-<div class="w-full h-full">
-
+<div class="w-full app-page">
   <app-top-menu></app-top-menu>
-  <div class="gap-[var(--gap_32)] pt-[var(--pt_32)] px-[var(--px_180)]" 
-  [ngClass]="screenWidth < 1000 ? 'flex flex-col' : 'grid [grid-template-columns:2fr_1fr]'">
-    <!-- Left Content: Work List -->
-    <div class="work-list-section !rounded-[var(--rounded_12)] " [ngClass]="screenWidth < 1000 ? 'mb-[var(--mb_0)]' : 'mb-[var(--mb_32)]'">
-      <app-work-list></app-work-list>
-    </div>
-    <!-- Right Content: Actions and Recent Patients -->
-    <div class="flex flex-col gap-[var(--gap_32)] mb-[var(--mb_32)]">
-      <!-- Actions Section -->
-      <app-actions></app-actions>
-      <!-- Recent Patients Section (Placed below Actions) -->
-      <app-recent-patients></app-recent-patients>
-    </div>
-    <!-- <app-notes></app-notes> -->
+
+  <div class="page-gutter">
+    <section class="bg-transparent rounded-[12px] mt-5 mb-5">
+      <div class="grid grid-cols-1 gap-8 lg:[grid-template-columns:2fr_1fr]">
+        <!-- Work list -->
+        <section class="bg-[var(--bg)] border border-panel rounded-[12px] shadow-sm h-[560px] lg:h-[490px] max-sm:p-4">
+          <app-work-list></app-work-list>
+        </section>
+
+        <!-- Right rail -->
+        <aside class="grid auto-rows-auto gap-8">
+          <section class="bg-[var(--bg)] border border-panel rounded-[12px] shadow-sm max-sm:p-4">
+            <app-actions></app-actions>
+          </section>
+
+          <section
+            class="bg-[var(--bg)] border border-panel rounded-[12px] shadow-sm h-[200px] lg:h-[200px] max-sm:p-4">
+            <app-recent-patients></app-recent-patients>
+          </section>
+        </aside>
+      </div>
+    </section>
   </div>
 </div>

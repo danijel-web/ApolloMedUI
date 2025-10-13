@@ -9,7 +9,7 @@ import { TranslateModule } from '@ngx-translate/core';
   selector: 'app-doctor-notes-drawer',
   standalone: true,
   templateUrl: './doctor-notes-drawer.component.html',
-  styleUrls: ['./doctor-notes-drawer.component.css'],
+  styleUrls: ['./doctor-notes-drawer.component.scss'],
   imports: [SharedUiModule, FormsModule, TranslateModule]
 })
 export class DoctorNotesDrawerComponent implements OnInit {
@@ -32,7 +32,7 @@ export class DoctorNotesDrawerComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.calculateRows();
+    // this.calculateRows();
   }
 
   ngOnChanges() {
@@ -46,8 +46,7 @@ export class DoctorNotesDrawerComponent implements OnInit {
 
   private calculateRows() {
     const availableHeight = window.innerHeight - 500; // Adjusted for modal layout
-    this.rows = Math.max(3, Math.floor(availableHeight / 21)); // minimum 3 rows for usability
-    this.cdr.detectChanges();
+    this.rows = Math.max(3, Math.floor(availableHeight / 21)); // minimum 3 rows for usability3
   }
 
   get isEditMode(): boolean {

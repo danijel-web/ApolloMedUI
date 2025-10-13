@@ -1,50 +1,56 @@
+<section class="rp-card h-[var(--rp-card-height)] overflow-hidden">
+  <h3 class="rp-title">{{ 'RECENT_PATIENTS' | translate }}</h3>
 
-
-<div  class="border border-[var(--color-content_38)] rounded-[var(--rounded_16)] px-[var(--px_24)] pt-[var(--pt_24)] bg-[var(--color-content_73)] flex flex-col"
-     [ngStyle]="{ height: recentPatientsHeight }">
-  <p class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px] 
-           font-[var(--font_semi)] mb-[var(--mb_24)] text-[var(--color-content_76)]">{{ 'RECENT_PATIENTS' | translate }}</p>
-  <div class="relative mb-[var(--mb_24)]">
-    <app-input placeholder="{{ 'SEARCH_PATIENT' | translate }}" [(value)]="searchPatient" suffixIcon="search"></app-input>
+  <!-- Search -->
+  <div class="rp-search">
+    <mat-form-field appearance="outline" class="rp-search__field w-full">
+      <input matInput type="text" placeholder="{{ 'SEARCH_PATIENT' | translate }}" autocomplete="off" />
+      <mat-icon matPrefix class="rp-search__icon">search</mat-icon>
+    </mat-form-field>
   </div>
 
-  <!-- Loading State -->
-  <div *ngIf="isLoading" class="w-full text-center">
-    <mat-spinner diameter="30" class="mx-[var(--mx_auto)]"></mat-spinner>
-    <p class="mt-[var(--mt_8)] text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+  <div *ngIf="isLoading" class="rp-state rp-state--loading">
+    <mat-spinner diameter="30"></mat-spinner>
+    <p class="rp-state__label">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
   </div>
 
-  <!-- Error State -->
-  <div *ngIf="error" class="w-full text-center text-red-600">
+  <div *ngIf="error" class="rp-state rp-state--error">
     {{ error }}
   </div>
 
-  <div *ngIf="!isLoading && !error" class="overflow-y-auto hide-scrollbar flex-1 min-h-0">
-    <ul class="divide-y divide-[var(--color-content_46)]">
+  <!-- Fills remaining height of the card; scrolls when content expands -->
+  <div *ngIf="!isLoading && !error" class="rp-list-wrap">
+    <ul class="rp-list">
       <ng-container *ngIf="patientData.length > 0; else noPatient">
-        <li *ngFor="let p of patientData; let idx = index" 
-            class="py-[var(--py_12)] flex flex-col gap-[var(--gap_6)]"
-            [class.hoverable]="p.count !== '0'">
-          <div class="flex items-center gap-[var(--gap_6)]">
-            <mat-icon class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] !w-[var(--w_20)] !h-[var(--h_20)] cursor-pointer" (click)="onToggleExpand(idx)">
+        <li *ngFor="let p of patientData; let idx = index" class="rp-item" [class.is-hoverable]="true">
+          <div class="rp-item__row">
+            <mat-icon class="rp-toggle" (click)="onToggleExpand(idx)">
               {{ expandedIndex === idx ? 'keyboard_arrow_down' : 'chevron_right' }}
             </mat-icon>
-            <div class="3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px] text-[var(--color-content_76)] patient-name" [class.hide-on-hover]="p.count !== '0'">{{ p.name }} - {{ p.patientId }}</div>
-            <div class="3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px] text-[var(--color-content_76)] test-on-hover patient-count text-white bg-[var(--color-content_52)] rounded-full px-[var(--px_4)] py-[var(--py_2)]" *ngIf="p.count !== '0'">{{ p.count }}</div>
+
+            <div class="rp-name">
+              <span class="rp-primary">{{ p.name }} – {{ p.patientId }}</span>
+              <span class="rp-divider" *ngIf="p.diagnosis">|</span>
+              <span class="rp-dx" *ngIf="p.diagnosis">{{ p.diagnosis }}</span>
+            </div>
+
+            <div class="rp-badge" *ngIf="p.count && p.count !== '0'">{{ p.count }}</div>
           </div>
-          <div *ngIf="expandedIndex === idx" class="flex gap-2 mt-2 ml-8">
-            <button class="!bg-[var(--color-content_74)] hover:!bg-[var(--color-content_65)] !text-[var(--color-content_73)] !rounded-[var(--rounded_6)] !px-[var(--px_12)] !py-[var(--py_5)] 
-            3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] !cursor-pointer transition-colors duration-200"
-            (click)="createVisit(p.patientId)">{{ 'CREATE_NEW_APPOINTMENT' | translate }}</button>
-            <button class="!bg-[var(--color-content_12)] hover:!bg-[var(--color-content_81)] !text-[var(--color-content_73)] !rounded-[var(--rounded_6)] !px-[var(--px_12)] !py-[var(--py_5)] 
-            3xl:!text-[13px] 2xl:!text-[11.5px] !text-[10.5px] 3xl:!leading-[17px] 2xl:!leading-[15.5px] !leading-[13.5px] cursor-pointer transition-colors duration-200"
-            (click)="viewPatient(p.patientId)">{{ 'VIEW_PATIENT_BUTTON' | translate }}</button>
-          </div>  
+
+          <div *ngIf="expandedIndex === idx" class="rp-actions">
+            <button class="rp-btn rp-btn--primary" (click)="createVisit(p.patientId)">
+              {{ 'CREATE_NEW_APPOINTMENT' | translate }}
+            </button>
+            <button class="rp-btn rp-btn--secondary" (click)="viewPatient(p.patientId)">
+              {{ 'VIEW_PATIENT_BUTTON' | translate }}
+            </button>
+          </div>
         </li>
       </ng-container>
+
       <ng-template #noPatient>
-        <li class="[var(--py_12)] text-center text-[var(--color-content_79)]">{{ 'NO_PATIENT' | translate }}</li>
+        <li class="rp-empty">{{ 'NO_PATIENT' | translate }}</li>
       </ng-template>
     </ul>
   </div>
-</div>
+</section>
