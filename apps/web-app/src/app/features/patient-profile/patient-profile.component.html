@@ -1,8 +1,8 @@
-<div class="px-[var(--px_140)] py-[var(--py_32)]">
+<div class="px-32 py-7">
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
-    <mat-spinner diameter="30" class="mx-[var(--mx_auto)]"></mat-spinner>
-    <p class="mt-[var(--mt_8)] text-[var(--color-content_96)]">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
+    <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
+    <p class="mt-2 text-gray-600">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
@@ -12,76 +12,65 @@
 
   <!-- Patient Data -->
   <div *ngIf="!isLoading && !error && patient" class="w-full">
-    <div class="rounded-[var(--rounded_12)] border-[1px] border-[var(--color-content_39)] bg-[var(--color-content_73)] max-w-[var(--w_1280)] mx-[var(--mx_auto)]">
-      <div class="px-[var(--px_24)] py-[var(--py_20)] flex flex-row justify-between items-center bg-[var(--color-content_40)] rounded-t-[var(--rounded_12)] gap-[var(--gap_16)]">
-        <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px] "
-        >{{ 'PATIENT_BASIC_INFORMATION' | translate }}</div>
+    <div class="rounded-xl border border-[var(--ds-border-light)] bg-white max-w-[1152px] mx-auto">
+      <div class="px-5.5 py-4.5 flex flex-row justify-between items-center bg-[var(--ds-bg-surface)] rounded-t-xl gap-3.5">
+        <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]">{{ 'PATIENT_BASIC_INFORMATION' | translate }}</div>
         <div class="flex items-center cursor-pointer self-auto leading-[21px]" (click)="viewPatientReview()">
-          <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] mr-[var(--mr_6)]">{{ 'CLOSE' | translate }}</div>
+          <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] mr-1.5">{{ 'CLOSE' | translate }}</div>
           <mat-icon>close</mat-icon>
         </div>
       </div>
       <!-- Patient info title -->
-      <div class="p-[var(--p_24)] flex flex-row items-center justify-between gap-[var(--gap_32)] border-b-[var(--color-content_4)] border-b-[1px] bg-[var(--color-content_73)] patient-info-title">
-        <div class="flex flex-row items-center w-auto gap-[10px]">
-          <div class="bg-[var(--color-content_55)] rounded-[var(--rounded_6)] patient-info-icon">
-            <mat-icon class="!text-[var(--color-content_13)] 3xl:!text-[88px] 2xl:!text-[72px] !text-[64px]" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
+      <div class="p-5.5 flex flex-row items-center justify-between gap-7 border-b-[var(--ds-gray-light)] border-b bg-white patient-info-title">
+        <div class="flex flex-row items-center w-auto gap-2.5">
+          <div class="bg-[#d9dde2] rounded-md patient-info-icon">
+            <mat-icon class="!text-[#6f777e] 2xl:!text-[72px] !text-[64px]" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
           </div>
-          <div class="mt-[var(--mt_12)] ml-[var(--ml_24)] patient-info-text">
-            <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-                        text-[var(--color-content_76)] font-[var(--font_semi)]">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} v, {{ patient.gender }}</div>
-            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                        mt-[var(--mt_6)] text-[var(--color-content_1)] flex justify-start">{{ patient.fullName }}</div>
-            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                        mt-[var(--mt_6)] text-[var(--color-content_1)] flex justify-start">{{ patient.patientId }}</div>
+          <div class="mt-2.5 ml-5.5 patient-info-text">
+            <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] text-[var(--ds-heading)] font-medium">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} v, {{ patient.gender }}</div>
+            <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] mt-1.5 text-[var(--ds-text-muted-dark)] flex justify-start">{{ patient.fullName }}</div>
+            <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] mt-1.5 text-[var(--ds-text-muted-dark)] flex justify-start">{{ patient.patientId }}</div>
           </div>
         </div>
-        <div class="flex md:flex-row flex-col justify-between items-start gap-[var(--gap_8)] w-auto">
-          <div class="flex flex-col gap-[var(--gap_8)]">
-            <div class="flex flex-row items-center gap-[var(--gap_8)] leading-[21px]">
-              <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] leading-[16.5px] 
-                     text-[var(--color-content_76)] w-[var(--w_96)]">{{ 'EDITED' | translate }}</div>
-              <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] leading-[16.5px] 
-                     text-[var(--color-content_2)]">11.03.2022 09:34</div>
+        <div class="flex md:flex-row flex-col justify-between items-start gap-2 w-auto">
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-row items-center gap-2 leading-[21px]">
+              <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] leading-[16.5px] text-[var(--ds-heading)] w-22">{{ 'EDITED' | translate }}</div>
+              <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] leading-[16.5px] text-[#717680]">11.03.2022 09:34</div>
             </div>
-            <div class="flex flex-row items-center gap-[var(--gap_8)] leading-[21px]">
-              <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] leading-[16.5px] 
-                     text-[var(--color-content_76)] w-[var(--w_96)]">{{ 'VRK_UPDATE' | translate }}</div>
-              <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] leading-[16.5px] 
-                     text-[var(--color-content_2)] ">03.17.2020 14:42</div>
+            <div class="flex flex-row items-center gap-2 leading-[21px]">
+              <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] leading-[16.5px] text-[var(--ds-heading)] w-22">{{ 'VRK_UPDATE' | translate }}</div>
+              <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] leading-[16.5px] text-[#717680]">03.17.2020 14:42</div>
             </div>
-            <div class="flex flex-row items-center gap-[var(--gap_8)] leading-[21px]">
-              <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] leading-[16.5px]  
-                     text-[var(--color-content_76)] w-[var(--w_96)]">{{ 'CHECKED' | translate }}</div>
-              <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] leading-[16.5px] 
-                     text-[var(--color-content_2)]">09.15.2018 17:04</div>
+            <div class="flex flex-row items-center gap-2 leading-[21px]">
+              <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] leading-[16.5px] text-[var(--ds-heading)] w-22">{{ 'CHECKED' | translate }}</div>
+              <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] leading-[16.5px] text-[#717680]">09.15.2018 17:04</div>
             </div>
           </div>
-          <div class="flex ml-[var(--ml_24)]">
-            <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px
-            !bg-[var(--color-content_50)] !rounded-[var(--rounded_8)] px-[var(--px_20)] py-[var(--py_4)] text-[var(--color-content_6)] font-[var(--font_semi)]">{{ 'CHECKED' | translate }}</div>
+          <div class="flex ml-5.5">
+            <div class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] !bg-[#CEE7FE] !rounded-md px-4.5 py-1 text-[#1E3E6E] font-medium">{{ 'CHECKED' | translate }}</div>
           </div>
         </div>
       </div>
-      <div class="flex md:flex-row flex-col !rounded-b-[var(--rounded_12)]">
+      <div class="flex md:flex-row flex-col !rounded-b-xl">
         <!-- Left vertical menu / Horizontal menu for responsive -->
-        <div class="w-full md:w-[var(--w_288)] bg-[var(--color-content_58)] py-[var(--py_16)] sm:py-[var(--py_24)] flex flex-row md:flex-col rounded-b-[var(--rounded_12)] overflow-x-auto flex-nowrap gap-[var(--gap_8)] md:gap-[var(--gap_0)] patient-profile-horizontal-menu ">
+        <div class="w-full md:w-[259.2px] bg-[#f9fafb] py-3.5 sm:py-5.5 flex flex-row md:flex-col rounded-b-xl overflow-x-auto flex-nowrap gap-2 md:gap-0 patient-profile-horizontal-menu">
           <ng-container *ngFor="let item of menuItems; let i = index">
             <div
-              class="flex flex-row items-center gap-[var(--gap_15)] mx-[var(--mx_4)] md:mx-[var(--mx_0)] md:py-[var(--py_8)] h-[var(--h_37)] rounded-[var(--rounded_12)] shadow-sm bg-[var(--color-content_73)] text-[16px] font-[var(--font_medium)] transition-colors focus:outline-none cursor-pointer select-none border border-[var(--color-content_16)] md:border-0 md:bg-transparent md:shadow-none md:rounded-l-[var(--rounded_12)] patient-profile-horizontal-menu-item"
+              class="flex flex-row items-center gap-3.5 mx-1 md:mx-0 md:py-2 h-[33.3px] rounded-xl shadow-sm bg-white text-[16px] font-normal transition-colors focus:outline-none cursor-pointer select-none border border-[var(--ds-gray-light)] md:border-0 md:bg-transparent md:shadow-none md:rounded-l-xl patient-profile-horizontal-menu-item"
               [ngClass]="{
-                'text-[var(--color-content_76)] active': selectedMenuIndex === i,
-                'text-[var(--color-content_96)] hover:bg-[var(--color-content_93)]': selectedMenuIndex !== i
+                'text-[var(--ds-heading)] active': selectedMenuIndex === i,
+                'text-gray-600 hover:bg-[var(--ds-bg-muted)]': selectedMenuIndex !== i
               }"
               (click)="selectMenu(i)">
-              <div *ngIf="selectedMenuIndex == i" class="w-[var(--w_8)] h-[var(--h_37)] bg-[var(--color-content_47)] rounded-r-[var(--rounded_6)] md:block hidden"></div>
-              <div *ngIf="selectedMenuIndex != i" class="w-[var(--w_8)] md:block hidden"></div>
-              <p class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]">{{ item | translate }}</p>
+              <div *ngIf="selectedMenuIndex == i" class="w-2 h-[33.3px] bg-[#66B5FF] rounded-r-md md:block hidden"></div>
+              <div *ngIf="selectedMenuIndex != i" class="w-2 md:block hidden"></div>
+              <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">{{ item | translate }}</p>
             </div>
           </ng-container>
         </div>
         <!-- Right content area -->
-        <div class="flex-1 p-[var(--p_24)] overflow-y-auto bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)]" [ngStyle]="{ height: patientProfileHeight }">
+        <div class="flex-1 p-5.5 overflow-y-auto bg-white rounded-b-xl" [ngStyle]="{ height: patientProfileHeight }">
           <ng-container [ngSwitch]="selectedMenuIndex">
             <div *ngSwitchCase="0">
               <app-patient-basic-info [patient]="patient"></app-patient-basic-info>
