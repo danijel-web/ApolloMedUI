@@ -1,19 +1,20 @@
 <div class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">
   <!-- Modal content -->
-  <div class="relative min-h-[var(--h_200)] rounded-[var(--rounded_12)] bg-[var(--color-content_73)]" 
-  [ngStyle]="screenWidth < 640 ? {'width': 'calc(100vw - 32px)'} : {'width': 'var(--w_1168)'}">
+  <div class="relative min-h-[180px] rounded-xl bg-white" 
+  [ngStyle]="screenWidth < 640 ? {'width': 'calc(100vw - 32px)'} : {'width': '1051.2px'}">
     <!-- Close button at top-right corner of modal content -->
-    <button (click)="onClose()" class="absolute top-[var(--top_0)] right-[var(--right_0)] text-[var(--color-content_98)] rounded-[var(--rounded_full)] p-[var(--p_8)] hover:bg-[var(--color-content_93)] flex flex-row items-center gap-[var(--gap_8)] cursor-pointer z-160" aria-label="Close modal">
-      <p class="text-[var(--color-content_22)]"></p><mat-icon class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] !text-[var(--color-content_22)] !w-[var(--w_20)] !h-[var(--h_20)]">close</mat-icon>
+    <button (click)="onClose()" class="absolute top-0 right-0 text-gray-700 rounded-full p-2 hover:bg-[var(--ds-bg-muted)] flex flex-row items-center gap-2 cursor-pointer z-160" aria-label="Close modal">
+      <mat-icon class="2xl:!text-[18px] !text-[16px] !text-[var(--ds-text-dark-secondary)] !w-[18px] !h-[18px]">close</mat-icon>
     </button>
-    <div class="px-[var(--px_32)] py-[var(--py_24)] bg-[var(--color-content_35)] rounded-t-[var(--rounded_12)] border border-[var(--color-content_39)]">
+    <div class="px-7 py-5.5 bg-[var(--ds-bg-subtle)] rounded-t-xl border border-[var(--ds-border-light)]">
       <div class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
-                  text-[var(--color-content_22)] font-[var(--font_semi)]">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</div>
-      <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-      text-[var(--color-content_22)]  mt-[var(--mt_5)]">{{ 'FIND_AND_ACTIVATE_VALID_PRESCRIPTIONS_TO_THE_MEDICATION_LIST' | translate }}.</div>
+                  text-[var(--ds-text-dark-secondary)] font-semibold">{{ 'SEARCH_IN_PRESCRIPTION_CENTER' | translate }}</div>
+      <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] text-[var(--ds-text-dark-secondary)] mt-[4.5px]">
+        {{ 'FIND_AND_ACTIVATE_VALID_PRESCRIPTIONS_TO_THE_MEDICATION_LIST' | translate }}.
+      </div>
     </div>
-    <div class="p-[var(--p_32)] bg-[var(--color-content_61)] rounded-b-[var(--rounded_12)] max-h-[calc(90vh-120px)] overflow-y-auto hide-scrollbar">
-      <div *ngFor="let prescription of prescriptions" class="mb-[var(--mb_16)]">
+    <div class="p-7 bg-[#cdcecf] rounded-b-xl max-h-[calc(90vh-120px)] overflow-y-auto hide-scrollbar">
+      <div *ngFor="let prescription of prescriptions" class="mb-4">
         <app-collapsible-panel [data]="prescription"></app-collapsible-panel>
       </div>
     </div>
