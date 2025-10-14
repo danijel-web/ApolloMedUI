@@ -175,13 +175,13 @@ export class CalendarComponent implements OnInit {
 
   get responsiveClasses(): string {
     if (this.screenWidth < 550) {
-      return 'flex-col gap-[var(--gap_8)] items-center';
+      return 'flex-col gap-2 items-center';
     } else if (this.screenWidth < 870 && this.screenWidth >= 550) {
-      return 'absolute right-[var(--right_40)] rop-[var(--top_40)] flex-col gap-[var(--gap_8)]';
+      return 'absolute right-10 top-10 flex-col gap-2';
     } else if (this.screenWidth < 1170 && this.screenWidth >= 870) {
-      return 'gap-[var(--gap_20)] flex-row items-center absolute right-[var(--right_40)] rop-[var(--top_40)]';
+      return 'gap-5 flex-row items-center absolute right-10 top-10';
     } else {
-      return 'gap-[var(--gap_52)] flex-row items-center absolute right-[var(--right_40)] rop-[var(--top_40)]';
+      return 'gap-[46.8px] flex-row items-center absolute right-10 top-10';
     }
   }
 
