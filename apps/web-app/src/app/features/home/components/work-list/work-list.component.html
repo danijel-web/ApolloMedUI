@@ -2,8 +2,9 @@
 
   <div class="wl-card relative min-h-[220px] bg-[var(--bg)] rounded-t-[12px] overflow-hidden">
 
-    <!-- Loading -->
-    <div *ngIf="isLoadingList" class="wl-loading absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/60 z-[60] pointer-events-none">
+    <!-- Loading overlay -->
+    <div *ngIf="isLoadingList"
+         class="wl-loading absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/60 z-[60] pointer-events-none">
       <mat-progress-spinner mode="indeterminate" diameter="48" aria-label="Loading"></mat-progress-spinner>
       <span class="wl-loading__label text-sm text-[#4b5563] font-medium">Loading</span>
     </div>
@@ -14,10 +15,10 @@
       <!-- Yesterday -->
       <div
         class="wl-nav inline-flex items-center gap-1 text-sm text-[var(--text-dark)] cursor-pointer"
-        (click)="loadWorkList(-1)" role="button" aria-label="Load yesterday"
-        [class.is-busy]="isLoadingYesterday">
-        <mat-spinner *ngIf="isLoadingYesterday" diameter="16" class="wl-nav__spinner text-[var(--muted-2)]"></mat-spinner>
-        <mat-icon *ngIf="!isLoadingYesterday" class="wl-nav__chev text-[var(--text-dark)] text-base flex">chevron_left</mat-icon>
+        (click)="!isLoadingList && loadWorkList(-1)" role="button" aria-label="Load yesterday"
+        [class.is-busy]="isLoadingYesterday || isLoadingList">
+        <mat-spinner *ngIf="isLoadingYesterday || isLoadingList" diameter="16" class="wl-nav__spinner text-[var(--muted-2)]"></mat-spinner>
+        <mat-icon *ngIf="!(isLoadingYesterday || isLoadingList)" class="wl-nav__chev text-[var(--text-dark)] text-base flex">chevron_left</mat-icon>
 
         <!-- Stacks on small & md, row on xl+ -->
         <div class="wl-nav__label inline-flex items-center gap-1 md:flex-col md:items-start xl:flex-row">
@@ -33,10 +34,19 @@
         <div class="wl-center__title inline-flex items-center gap-2">
           <span class="wl-title font-semibold text-sm text-[var(--text-dark)]">{{ 'WORK_LIST' | translate }}</span>
 
+          <!-- Calendar: disabled + spinner when busy -->
           <div class="wl-calendar inline-flex items-center gap-1 text-xs text-[var(--primary-blue)] bg-[#eff6ff] px-2 py-1 rounded-md cursor-pointer"
+               [class.is-busy]="isCalendarBusy || isLoadingList"
+               [attr.aria-disabled]="(isCalendarBusy || isLoadingList) ? 'true' : null"
                (click)="openCalendar()" role="button" aria-label="Open calendar">
-            <mat-icon class="wl-calendar__icon text-sm">calendar_today</mat-icon>
-            {{ 'CALENDAR' | translate }}
+            <ng-container *ngIf="!(isCalendarBusy || isLoadingList); else calBusy">
+              <mat-icon class="wl-calendar__icon text-sm">calendar_today</mat-icon>
+              {{ 'CALENDAR' | translate }}
+            </ng-container>
+            <ng-template #calBusy>
+              <mat-progress-spinner mode="indeterminate" diameter="14"></mat-progress-spinner>
+              <span class="ml-1">{{ 'LOADING' | translate }}</span>
+            </ng-template>
           </div>
         </div>
 
@@ -48,8 +58,8 @@
       <!-- Tomorrow -->
       <div
         class="wl-nav wl-nav--right inline-flex items-center gap-1 text-sm text-[var(--text-dark)] cursor-pointer"
-        (click)="loadWorkList(1)" role="button" aria-label="Load tomorrow"
-        [class.is-busy]="isLoadingTomorrow">
+        (click)="!isLoadingList && loadWorkList(1)" role="button" aria-label="Load tomorrow"
+        [class.is-busy]="isLoadingTomorrow || isLoadingList">
 
         <!-- Stacks on small & md, row on xl+ -->
         <div class="wl-nav__label inline-flex items-center gap-1 md:flex-col md:items-start xl:flex-row">
@@ -57,8 +67,8 @@
           <span class="wl-nav__sub ml-1 text-[#64748b] text-[0.875em]">({{ getLabelDate(1) | date:'EEE, MMM d' }})</span>
         </div>
 
-        <mat-spinner *ngIf="isLoadingTomorrow" diameter="16" class="wl-nav__spinner text-[var(--muted-2)]"></mat-spinner>
-        <mat-icon *ngIf="!isLoadingTomorrow" class="wl-nav__chev text-[var(--text-dark)] text-base flex">chevron_right</mat-icon>
+        <mat-spinner *ngIf="isLoadingTomorrow || isLoadingList" diameter="16" class="wl-nav__spinner text-[var(--muted-2)]"></mat-spinner>
+        <mat-icon *ngIf="!(isLoadingTomorrow || isLoadingList)" class="wl-nav__chev text-[var(--text-dark)] text-base flex">chevron_right</mat-icon>
       </div>
     </div>
 
@@ -68,7 +78,7 @@
          [ngStyle]="{ height: workListItemsHeight }">
 
       <div *ngIf="workList.length; else emptyWorkList">
-        <div *ngFor="let item of workList" class="wl-row-wrap px-[0.875rem]">
+        <div *ngFor="let item of workList; trackBy: trackByAppointment" class="wl-row-wrap px-[0.875rem]">
           <div class="wl-row group flex items-center justify-between py-1.5 border-b border-[#f1f5f9] rounded-md transition-colors hover:bg-[#f8fafc]"
                [ngClass]="{'no-border border-b-0': item.showNotes}">
 

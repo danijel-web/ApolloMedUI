@@ -1,10 +1,11 @@
+/* header.component.scss — full with search updates */
 :host ::ng-deep .mat-toolbar {
   background-color: var(--bg) !important;
   color: var(--text);
   transition: background-color 0.2s ease-in-out;
 }
 
-
+/* Logo */
 .logo-desktop {
   display: none;
   height: 40px;
@@ -28,6 +29,7 @@
   }
 }
 
+/* Menus */
 .language-menu,
 .user-menu {
   background-color: var(--bg);
@@ -77,6 +79,61 @@
   font-size: 14px;
 }
 
+/* Search box */
+.searchbox {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+.searchbox:hover {
+  background: var(--secondary-bg);
+  border-color: var(--secondary-bg);
+}
+
+.searchbox:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 30%, transparent);
+  background: var(--bg);
+  border-color: var(--brand);
+}
+
+.search-input {
+  background: transparent !important;
+  border: 0 !important;
+  height: 40px;
+  line-height: 40px;
+}
+
+.search-sep {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: 44px;
+  /* 32px icon area + ~12px gap */
+  width: 1px;
+  background: var(--panel-border);
+  transition: background-color .15s ease;
+}
+
+.searchbox:hover .search-sep {
+  background: var(--secondary-border);
+}
+
+.search-icon-btn {
+  transition: background-color .15s ease, color .15s ease;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 0;
+}
+
+.search-icon-btn:hover {
+  background: var(--secondary-bg-hover);
+  color: var(--text);
+}
+
 .search-icon {
   width: 24px;
   height: 24px;
@@ -85,6 +142,7 @@
   margin: 0;
 }
 
+/* Focus styles */
 button[mat-icon-button]:focus-visible,
 button[mat-menu-item]:focus-visible {
   outline: none;
@@ -92,6 +150,7 @@ button[mat-menu-item]:focus-visible {
   border-radius: 10px;
 }
 
+/* User greeting */
 .user-greeting {
   padding: 8px 16px;
   font-size: 14px;
@@ -99,6 +158,7 @@ button[mat-menu-item]:focus-visible {
   color: rgba(0, 0, 0, 0.6);
 }
 
+/* Image rendering */
 .logo-desktop,
 .logo-mobile {
   image-rendering: -webkit-optimize-contrast;

@@ -1,5 +1,4 @@
-<mat-toolbar
-  class="flex items-center justify-between min-h-16 px-6 md:px-10 lg:px-24 xl:px-28 shadow-sm">
+<mat-toolbar class="flex items-center justify-between min-h-16 px-6 md:px-10 lg:px-24 xl:px-28 shadow-sm">
 
   <!-- Logo -->
   <div class="flex items-center gap-2">
@@ -10,18 +9,31 @@
     </a>
   </div>
 
-  <!-- Search (desktop / tablet) -->
-  <div class="hidden md:flex justify-center w-[40%] max-w-xl">
-    <div class="relative w-full">
-      <input type="text" [placeholder]="('SEARCH_KEYWORDS' | translate) + '...'" [(ngModel)]="currentSearchTerm"
-        (click)="onSearchInputClick()" (input)="onSearchInputChange(currentSearchTerm)" class="w-full h-10 rounded-md border bg-[var(--bg)] px-3 pr-10 text-[14px] shadow-sm outline-none
-              border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)]" />
-      <mat-icon (click)="onSearchInputClick()"
-        class="absolute right-2 top-1/2 -translate-y-1/2 m-0 w-6 h-6 cursor-pointer text-[var(--muted)]">
-        search
-      </mat-icon>
-    </div>
+<!-- Search (desktop / tablet) -->
+<div class="hidden md:flex justify-center w-[40%]">
+  <div class="searchbox relative w-full">
+    <input
+      type="text"
+      [placeholder]="('SEARCH_KEYWORDS' | translate) + '...'"
+      [(ngModel)]="currentSearchTerm"
+      (click)="onSearchInputClick()"
+      (input)="onSearchInputChange(currentSearchTerm)"
+      class="search-input w-full h-10 rounded-md px-3 pr-12 text-[14px] outline-none
+             text-[var(--text)] placeholder:text-[var(--muted)]" />
+
+    <!-- Vertical separator before the icon -->
+    <span class="search-sep"></span>
+
+    <!-- Icon button -->
+    <button type="button"
+            (click)="onSearchInputClick()"
+            class="search-icon-btn absolute right-1 top-1/2 -translate-y-1/2
+                   grid place-items-center w-8 h-8 rounded-md text-[var(--muted)] focus:outline-none">
+      <mat-icon>search</mat-icon>
+    </button>
   </div>
+</div>
+
 
   <!-- Actions -->
   <div class="flex items-center gap-3">

@@ -1,34 +1,24 @@
-<div class="top-menu page-gutter mt-8">
-  <div class="top-menu__container flex flex-col items-center justify-center rounded-[12px] bg-panel pt-7 pb-5"
-    [ngClass]="iconShow ? 'py-3' : ''">
-    <div class="top-menu__grid flex flex-wrap justify-center
-             gap-x-[var(--menu-gap)] gap-y-[var(--menu-gap)]
-             sm:gap-x-0 sm:gap-y-8
-             max-w-[1560px] mx-auto" *ngIf="menuShow">
+<div class="top-menu">
+  <div class="tm-container" [class.expanded]="menuShow" [class.compact]="iconShow">
+
+    <div class="tm-grid" *ngIf="menuShow">
       <ng-container *ngFor="let item of filteredTopMenu()">
-        <a class="top-menu__link" [class.is-disabled]="currentPage === item.value"
+        <a class="tm-link" [class.is-disabled]="currentPage === item.value"
           [tabindex]="currentPage === item.value ? -1 : 0"
           [attr.aria-disabled]="currentPage === item.value ? 'true' : null" (click)="topMenuClick(item)">
-          <div
-            class="top-menu__item w-32 min-h-[124px] flex flex-col items-center justify-center text-center cursor-pointer"
-            [class.is-active]="activeMenuValue === item.value">
-            <div class="ds-menu-tile">
-              <mat-icon class="ds-menu-icon">{{ item.icon }}</mat-icon>
-              <span *ngIf="item.badge" class="ds-menu-badge">{{ item.badge }}</span>
+          <div class="tm-item" [class.is-active]="activeMenuValue === item.value">
+            <div class="tm-tile">
+              <mat-icon class="tm-icon">{{ item.icon }}</mat-icon>
+              <span *ngIf="item.badge" class="tm-badge">{{ item.badge }}</span>
             </div>
-            <span class="ds-menu-label">{{ item.label | translate }}</span>
+            <span class="tm-label">{{ item.label | translate }}</span>
           </div>
         </a>
       </ng-container>
     </div>
 
-    <div class="top-menu__toggle flex justify-center" *ngIf="iconShow">
-      <mat-icon class="top-menu__chevron" (click)="onArrowClick()" *ngIf="menuShow">
-        keyboard_double_arrow_up
-      </mat-icon>
-      <mat-icon class="top-menu__chevron" (click)="onArrowClick()" *ngIf="!menuShow">
-        keyboard_double_arrow_down
-      </mat-icon>
-    </div>
+    <button class="tm-toggle" *ngIf="iconShow" type="button" (click)="onArrowClick()" aria-label="Toggle top menu">
+      <mat-icon>{{ menuShow ? 'keyboard_double_arrow_up' : 'keyboard_double_arrow_down' }}</mat-icon>
+    </button>
   </div>
 </div>

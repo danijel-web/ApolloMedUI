@@ -32,72 +32,60 @@
 }
 
 /* ---------- Search (smaller compact version) ---------- */
+/* ---------- Search (header-like) ---------- */
 .rp-search {
   position: relative;
   flex-shrink: 0;
 }
 
-/* Search field: 32px height with exact spec */
-.rp-search__field {
-  width: 100%;
-
-  .mat-mdc-text-field-wrapper {
-    background: #FFFFFF 0% 0% no-repeat padding-box;
-    border: 1px solid #D5D7DA;
-    border-radius: 6px;
-    box-shadow: 0px 3px 6px #32323214;
-    opacity: 1;
-    height: 32px;
-    align-items: center;
-  }
-
-  /* hide default outline so our custom border shows */
-  .mat-mdc-form-field-outline,
-  .mat-mdc-form-field-outline-start,
-  .mat-mdc-form-field-outline-end {
-    display: none !important;
-  }
-
-  .mat-mdc-form-field-flex {
-    height: 100%;
-    align-items: center;
-  }
-
-  .mat-mdc-form-field-subscript-wrapper {
-    display: none;
-  }
-
-  .mat-mdc-form-field-infix {
-    padding-top: 0;
-    padding-bottom: 0;
-    border-top: none;
-  }
-
-  input.mat-mdc-input-element {
-    font-size: .75rem;
-    color: var(--text-dark);
-    padding-left: .5rem;
-    padding-right: .5rem;
-  }
-
-  /* focus ring */
-  &:focus-within .mat-mdc-text-field-wrapper {
-    border-color: var(--primary-blue);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
-  }
+.rp-searchbox {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
 }
 
-.rp-search__icon {
-  color: #9CA3AF;
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
-  margin-right: .5rem;
+.rp-searchbox:hover {
+  background: var(--secondary-bg);
+  border-color: var(--secondary-bg);
 }
 
-/* Hover tweak for consistency */
-.rp-card:hover .rp-search__field .mat-mdc-text-field-wrapper {
-  border-color: #cbd5e1;
+.rp-searchbox:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 30%, transparent);
+  background: var(--bg);
+  border-color: var(--brand);
+}
+
+.rp-search-input {
+  background: transparent !important;
+  border: 0 !important;
+  height: 40px;            /* same as header h-10 */
+  line-height: 40px;
+}
+
+.rp-search-sep {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: 44px;              /* 32px icon area + ~12px gap */
+  width: 1px;
+  background: var(--panel-border);
+  transition: background-color .15s ease;
+}
+.rp-searchbox:hover .rp-search-sep {
+  background: var(--secondary-border);
+}
+
+.rp-search-icon-btn {
+  transition: background-color .15s ease, color .15s ease;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 0;
+}
+.rp-search-icon-btn:hover {
+  background: var(--secondary-bg-hover);
+  color: var(--text);
 }
 
 /* ---------- States ---------- */
