@@ -1,26 +1,27 @@
 @use '@angular/material' as mat;
 
-$ds-font-size: 15px;
+$ds-font-size: var(--font-size-base);
 $ds-radius: 8px;
-$ds-input-h: 40px;
+$ds-input-h: 32px;
 
-$ds-muted: #6b7280;         /* gray-500 */
-$ds-text: #374151;          /* gray-700 */
-$ds-border: #d1d5db;        /* gray-300 */
-$ds-border-hover: #9ca3af;  /* gray-400 */
-$ds-bg: #ffffff;
-$ds-bg-muted: #f3f4f6;
+/* color tokens */
+$ds-muted: var(--muted);
+$ds-text: var(--text);
+$ds-border: var(--border);
+$ds-border-hover: var(--border-hover);
+$ds-bg: var(--bg);
+$ds-bg-muted: var(--bg-muted);
 
-$ds-brand: #2563eb;
-$ds-brand-hover: #1d4ed8;
-$ds-danger: #ef4444;
-$ds-success: #10b981;
-$ds-muted-2: #9ca3af;
+$ds-brand: var(--brand);
+$ds-brand-hover: var(--brand-hover);
+$ds-danger: var(--danger);
+$ds-success: var(--success);
+$ds-muted-2: var(--muted-2);
 
-$ds-secondary-bg: #e5e7eb;          /* gray-200 */
-$ds-secondary-bg-hover: #d1d5db;    /* gray-300 */
-$ds-secondary-text: #1f2937;        /* gray-800 */
-$ds-secondary-border: #e5e7eb;
+$ds-secondary-bg: var(--secondary-bg);
+$ds-secondary-bg-hover: var(--secondary-bg-hover);
+$ds-secondary-text: var(--secondary-text);
+$ds-secondary-border: var(--secondary-border);
 
 html {
     @include mat.theme((color: (primary: mat.$blue-palette,
@@ -31,13 +32,61 @@ html {
 }
 
 :root {
-    --mat-outline-fallback: #e5e7eb;
+    --mat-outline-fallback: #{var(--secondary-border)};
     --color-primary: rgb(var(--mat-primary-rgb, 37 99 235));
     --color-accent: rgb(var(--mat-tertiary-rgb, 34 211 238));
     --color-outline: var(--mat-outline, var(--mat-outline-fallback));
 }
 
-/* Buttons — global baseline */
+mat-icon,
+.mat-icon,
+.material-icons,
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+i.icon,
+[class$="__icon"],
+[class*="-icon"] {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    line-height: 1;
+    width: 24px;
+    font-size: 24px;
+    color: var(--mat-icon-color, currentColor);
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.mat-icon--sm,
+.icon-sm {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+}
+
+.mat-icon--lg,
+.icon-lg {
+    width: 28px;
+    height: 28px;
+    font-size: 28px;
+}
+
+.mat-icon--xl,
+.icon-xl {
+    width: 32px;
+    height: 32px;
+    font-size: 32px;
+}
+
+.mat-mdc-form-field-icon-prefix .mat-icon,
+.mat-mdc-form-field-icon-suffix .mat-icon {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
 .mat-mdc-button,
 .mat-mdc-raised-button,
 .mat-mdc-stroked-button,
@@ -144,6 +193,9 @@ html {
             width: 18px;
             height: 18px;
             color: $ds-muted-2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
     }
 
@@ -166,13 +218,11 @@ html {
     }
 }
 
-/* Make DS labels react when the nested field is invalid */
 .ds-field-group:has(.mat-mdc-form-field-invalid) .ds-label,
 .ds-field-group:has(.mat-mdc-form-field-invalid) .ds-label--required::after {
     color: $ds-danger;
 }
 
-/* Textarea variant */
 .ds-field--textarea {
     .mat-mdc-form-field-infix {
         padding-top: 12px;
@@ -201,7 +251,6 @@ html {
     right: 12px;
 }
 
-/* Date inputs (Material input element) */
 input[type="date"].mat-mdc-input-element {
     display: flex;
     align-items: center;
@@ -240,7 +289,6 @@ input[type="date"].mat-mdc-input-element::-webkit-calendar-picker-indicator {
     }
 }
 
-/* Radios */
 .ds-radio-group {
     display: flex;
     gap: 1.5rem;
@@ -267,7 +315,6 @@ input[type="date"].mat-mdc-input-element::-webkit-calendar-picker-indicator {
     }
 }
 
-/* Snackbars colored like DS alerts (optional) */
 .ds-alert--error {
     background: $ds-danger;
     color: #fff;
@@ -284,7 +331,6 @@ input[type="date"].mat-mdc-input-element::-webkit-calendar-picker-indicator {
     color: #fff;
 }
 
-/* a) Squared button variant (smaller, sharp edges) */
 .custom-squared-button {
 
     &.mat-mdc-button,
@@ -297,7 +343,6 @@ input[type="date"].mat-mdc-input-element::-webkit-calendar-picker-indicator {
         min-height: 32px;
         padding: 0 16px;
         font-size: 0.875rem;
-        /* 14px */
     }
 
     &.mat-mdc-stroked-button {
@@ -306,7 +351,6 @@ input[type="date"].mat-mdc-input-element::-webkit-calendar-picker-indicator {
     }
 }
 
-/* b) Size variants */
 .mat-button-small {
 
     &.mat-mdc-button,
@@ -317,7 +361,7 @@ input[type="date"].mat-mdc-input-element::-webkit-calendar-picker-indicator {
     &.mat-mdc-flat-button {
         min-height: 32px;
         padding: 0 16px;
-        font-size: 0.875rem;    /* 14px */
+        font-size: 0.875rem;
     }
 }
 
@@ -331,11 +375,10 @@ input[type="date"].mat-mdc-input-element::-webkit-calendar-picker-indicator {
     &.mat-mdc-flat-button {
         min-height: 48px;
         padding: 0 32px;
-        font-size: 1.125rem;    /* 18px */
+        font-size: 1.125rem;
     }
 }
 
-/* c) Shape variant: pill */
 .mat-button-pill {
 
     &.mat-mdc-button,
@@ -348,7 +391,6 @@ input[type="date"].mat-mdc-input-element::-webkit-calendar-picker-indicator {
     }
 }
 
-/* d) Card variant: flat outline */
 .mat-card-flat {
     &.mat-mdc-card {
         box-shadow: none;
@@ -357,19 +399,18 @@ input[type="date"].mat-mdc-input-element::-webkit-calendar-picker-indicator {
     }
 }
 
-/* e) Map DS button variants to Material raised buttons (optional) */
 .ds-btn--secondary.mat-mdc-raised-button {
     --mdc-protected-button-container-color: #{$ds-secondary-bg};
     --mdc-protected-button-label-text-color: #{$ds-secondary-text};
     --mdc-protected-button-container-shape: 10px;
     --mdc-protected-button-container-elevation-shadow: 0 1px 2px rgba(0, 0, 0, .06);
 
-    border: 1px solid $ds-secondary-border;
+    border: 1px solid #{$ds-secondary-border};
     border-radius: 10px;
 
     &:hover:not(.mdc-button--disabled) {
         --mdc-protected-button-container-color: #{$ds-secondary-bg-hover};
-        border-color: $ds-secondary-bg-hover;
+        border-color: #{$ds-secondary-bg-hover};
     }
 
     &:active:not(.mdc-button--disabled) {
@@ -391,4 +432,25 @@ input[type="date"].mat-mdc-input-element::-webkit-calendar-picker-indicator {
     &:hover:not(.mdc-button--disabled) {
         --mdc-protected-button-container-color: #{$ds-brand-hover};
     }
+}
+/* Remove all extra spacing below mat form fields */
+.mat-mdc-form-field-subscript-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Prevent the pseudo-element from creating space */
+.mat-mdc-form-field-bottom-align::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Optional — remove transition delays or reserved space under fields */
+.mat-mdc-form-field {
+  --mat-form-field-subscript-gap: 0px !important;
+  --mat-form-field-subscript-margin: 0px !important;
 }

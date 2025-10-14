@@ -1,19 +1,29 @@
-<div class="justify-between gap-[var(--gap_16)] border border-[var(--color-content_38)] rounded-[var(--rounded_12)] p-[var(--p_16)] bg-[var(--color-content_73)]"
-  [ngClass]="(screenWidth > 500 && screenWidth < 900) ? 'flex flex-row' : 'grid grid-cols-4'">
-  <ng-container *ngFor="let action of actions">
-    <div *ngIf="action.isActive" class="flex flex-col items-center gap-[var(--gap_10)]">
-      <div class="bg-[var(--color-content_40)] hover:bg-[#E8E8E8] p-[var(--p_16)] rounded-[var(--rounded_12)] w-[var(--w_64)] h-[var(--h_64)] cursor-pointer transition-all duration-200 hover:shadow-md"
-        (click)="navigateTo(action.destination)">
-        <mat-icon class="3xl:!text-[32px] 2xl:!text-[28.5px] text-[25.5px]  !text-[var(--color-content_98)] text-[var(--color-content_68)] !w-[var(--h_32)] !h-[var(--h_32)]">{{ action.icon }}</mat-icon>
+<div class="actions-wrapper">
+  <div
+    class="actions-card actions-card--fixed relative grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 rounded-[12px] p-5 bg-[var(--bg)] border border-[var(--panel-border)] shadow-sm">
+
+    <div *ngIf="isLoading" class="absolute inset-0 grid place-items-center bg-white/60 rounded-[12px] z-10">
+      <div class="inline-flex items-center gap-3">
+        <mat-progress-spinner mode="indeterminate" diameter="40" aria-label="Loading shortcuts"></mat-progress-spinner>
+        <span class="actions-overlay__label">Loading</span>
       </div>
-      <span class="3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px] ">{{ action.name | translate }}</span>
     </div>
-  </ng-container>
-  <!-- <div *ngIf="actions.length > 0" >Add shortcuts</div> -->
-  <div class="flex flex-col items-center gap-[var(--gap_10)]">
-    <div class="bg-[var(--color-content_40)] hover:bg-[#E8E8E8] p-[var(--p_16)] rounded-[var(--rounded_12)] w-[var(--w_64)] h-[var(--h_64)] cursor-pointer transition-all duration-200 hover:shadow-md" (click)="navigateTo('shortcuts')">
-      <mat-icon class="3xl:!text-[32px] 2xl:!text-[28.5px] !text-[25.5px]  !text-[var(--color-content_98)] text-[var(--color-content_68)] !w-[var(--h_32)] !h-[var(--h_32)]">add</mat-icon>
+
+    <ng-container *ngFor="let action of actions">
+      <div *ngIf="action.isActive" class="flex flex-col items-center gap-2.5">
+        <div class="action__tile hover:shadow-md transition-shadow" (click)="navigateTo(action.destination)">
+          <mat-icon class="action__icon">{{ action.icon }}</mat-icon>
+        </div>
+        <span class="action__label">{{ action.name | translate }}</span>
+      </div>
+    </ng-container>
+
+    <div class="flex flex-col items-center gap-2.5" *ngIf="!isLoading">
+      <div class="action__tile action__tile--add hover:shadow-md transition-shadow" (click)="navigateTo('shortcuts')">
+        <mat-icon class="action__icon">add</mat-icon>
+      </div>
+      <span class="action__label"></span>
     </div>
-    <span class="3xl:!text-[15px] !text-[13.5px] 3xl:!leading-[20px] !leading-[18px] "></span>
+
   </div>
 </div>

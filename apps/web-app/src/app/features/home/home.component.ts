@@ -29,7 +29,7 @@ import { RecentPatientsComponent } from './components/recent-patients/recent-pat
     RecentPatientsComponent
   ],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit {
 

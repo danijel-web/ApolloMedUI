@@ -6,16 +6,18 @@ import { RouterModule } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { ManageShortcutComponent } from '../manage-shortcut/manage-shortcut.component';
 import { ShortcutService } from 'apps/web-app/src/app/services/shortcut/shortcut.service';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-actions',
-  imports: [TranslateModule, SharedUiModule, RouterModule],
-  templateUrl: './actions.component.html'
+  imports: [TranslateModule, SharedUiModule, RouterModule, MatProgressSpinnerModule],
+  templateUrl: './actions.component.html', 
+  styleUrls: ['./actions.component.scss'],
 })
 export class ActionsComponent implements OnInit {
 
   actions = [];
-
+  isLoading: boolean = false;
   userId = "7CD4B367-3BAA-41D0-641C-08DD9DC5050B";
   screenWidth: number;
 

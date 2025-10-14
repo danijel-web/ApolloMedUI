@@ -1,7 +1,6 @@
-import { Component, Input, OnInit, HostListener } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { AppInputComponent } from 'apps/web-app/src/app/shared/components/app-input/app-input.component';
 import { RouterModule } from '@angular/router';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PatientService } from '../../../../services/patient/patient.service';
@@ -11,9 +10,9 @@ import { HomeService } from '../../../../services/api/home.service';
 
 @Component({
   selector: 'app-recent-patients',
-  imports: [SharedUiModule, TranslateModule, AppInputComponent, RouterModule],
+  imports: [SharedUiModule, TranslateModule, RouterModule],
   templateUrl: './recent-patients.component.html',
-  styleUrl: './recent-patients.component.css'
+  styleUrl: './recent-patients.component.scss'
 
 })
 export class RecentPatientsComponent implements OnInit {

@@ -12,7 +12,7 @@ import { UserNote } from 'apps/web-app/src/app/services/api/user-notes.service';
 import { UserNotesService } from 'apps/web-app/src/app/services/api/user-notes.service';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
-import { th } from 'date-fns/locale';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-work-list',
@@ -24,42 +24,31 @@ import { th } from 'date-fns/locale';
     DoctorNotesDrawerComponent,
     MatTooltipModule
   ],
-  templateUrl: './work-list.component.html'
+  templateUrl: './work-list.component.html',
+  styleUrl: './work-list.component.scss'
 })
 export class WorkListComponent implements OnInit {
   workList: WorkListItem[] = [];
-  worklistDisplayDate: Date = new Date()
+  worklistDisplayDate: Date = new Date();
 
-  // Loading states for navigation
+  // Loading states
   isLoadingYesterday = false;
   isLoadingTomorrow = false;
+  isLoadingList = false;       // full-card overlay
+  isCalendarBusy = false;      // calendar chip spinner + guard
 
   userNotes: UserNote[] = [];
   selectedUserId: string = '';
-  navConfig = {
-    yesterday: [
-      null,
-      { label: 'TODAYS_LIST', icon: 'chevron_right', select: 'today', delta: 1 }
-    ],
-    today: [
-      { label: 'YESTERDAYS_LIST', icon: 'chevron_left', select: 'yesterday', delta: -1 },
-      { label: 'TOMORROWS_LIST', icon: 'chevron_right', select: 'tomorrow', delta: 1 }
-    ],
-    tomorrow: [
-      { label: 'TODAYS_LIST', icon: 'chevron_left', select: 'today', delta: -1 },
-      null
-    ]
-  };
-  
-  selectDay = 'today';
 
-  screenWidth: number;
-  
-  navigate(btn) {
-    if (!btn) return;
-    this.loadWorkList(btn.delta);
-    this.selectDay = btn.select;
-  }
+  navConfig = {
+    yesterday: [null, { label: 'TODAYS_LIST', icon: 'chevron_right', select: 'today', delta: 1 }],
+    today: [{ label: 'YESTERDAYS_LIST', icon: 'chevron_left', select: 'yesterday', delta: -1 },
+    { label: 'TOMORROWS_LIST', icon: 'chevron_right', select: 'tomorrow', delta: 1 }],
+    tomorrow: [{ label: 'TODAYS_LIST', icon: 'chevron_left', select: 'today', delta: -1 }, null]
+  };
+
+  selectDay = 'today';
+  screenWidth: number = 0;
 
   // Patient notes drawer state
   selectedPatient: WorkListItem | null = null;
@@ -78,13 +67,13 @@ export class WorkListComponent implements OnInit {
   ) { }
 
   @HostListener('window:resize', ['$event'])
-onResize(event: any) {
-  this.screenWidth = event.target.innerWidth;
-}
+  onResize(event: any) {
+    this.screenWidth = event.target.innerWidth;
+  }
 
   ngOnInit(): void {
     this.screenWidth = window.innerWidth;
-    this.loadWorkList();
+    this.loadWorkList(); // initial load shows overlay
     this.homeService.getCurrentUser().subscribe(user => {
       this.selectedUserId = user.userId;
       this.loadDoctorNotes(user.userId);
@@ -114,64 +103,65 @@ onResize(event: any) {
   }
 
   loadWorkList(delta: number = 0) {
-    // Set loading state based on navigation direction
-    if (delta === -1) {
-      this.isLoadingYesterday = true;
-    } else if (delta === 1) {
-      this.isLoadingTomorrow = true;
-    }
+    // nav spinners
+    if (delta === -1) this.isLoadingYesterday = true;
+    else if (delta === 1) this.isLoadingTomorrow = true;
 
+    // always show overlay while fetching
+    this.isLoadingList = true;
+
+    // update date if navigating
     if (delta !== 0) {
       const d = new Date(this.worklistDisplayDate);
       d.setDate(d.getDate() + delta);
       this.worklistDisplayDate = d;
     }
 
-    console.log("worklistDisplayDate", this.worklistDisplayDate)
+    const iso = this.startOfDay(this.worklistDisplayDate)
+      .toLocaleString('sv-SE')
+      .replace(' ', 'T') + '.000Z';
 
-    const iso = this.startOfDay(this.worklistDisplayDate).toLocaleString('sv-SE').replace(' ', 'T') + '.000Z';
-
-    this.patientService.getWorkList(iso).subscribe({
-      next: (res) => {
-        this.workList = (res?.data ?? []).map(item => ({
-          ...item,
-          currentNoteIndex: 0,
-          showNotes: false
-        }));
-      },
-      error: (err) => {
-        console.error('Failed to load work list', err);
-      },
-      complete: () => {
-        // Clear loading states when request completes
+    this.patientService.getWorkList(iso)
+      .pipe(finalize(() => {
+        // clear all loaders in one place
         this.isLoadingYesterday = false;
         this.isLoadingTomorrow = false;
-      }
-    });
+        this.isLoadingList = false;
+        // if this fetch was triggered from calendar, clear its busy too
+        this.isCalendarBusy = false;
+      }))
+      .subscribe({
+        next: (res) => {
+          this.workList = (res?.data ?? []).map(item => ({
+            ...item,
+            currentNoteIndex: 0,
+            showNotes: false
+          }));
+        },
+        error: (err) => {
+          console.error('Failed to load work list', err);
+        }
+      });
   }
 
-  /** Returns a date relative to the currently displayed day for header labels (yesterday/tomorrow) */
+  /** Header labels (yesterday/tomorrow) */
   getLabelDate(offset: number): Date {
     const d = new Date(this.worklistDisplayDate);
     d.setDate(d.getDate() + offset);
     return d;
   }
 
-  // Patient Notes Drawer Section
+  // Patient Notes Drawer
   openNotes(item: WorkListItem) {
     this.selectedPatient = item;
     this.notesDrawerVisible = true;
   }
-
   closeNotesDrawer() {
     this.notesDrawerVisible = false;
   }
-
   onNoteAdded(comment: string) {
     if (this.selectedPatient) {
-      if (!this.selectedPatient.notes) {
-        this.selectedPatient.notes = [];
-      }
+      if (!this.selectedPatient.notes) this.selectedPatient.notes = [];
       const newNote: AppointmentNote = {
         comment,
         createdDate: new Date().toISOString()
@@ -181,53 +171,61 @@ onResize(event: any) {
     }
   }
 
-  // Calendar Section
+  // Calendar
   openCalendar() {
-    const todayIso = new Date().toISOString();
-    this.patientService.getMonthlyVisitEvents(todayIso).subscribe(res => {
-      const ref = this.dialog.open(CalendarDialogComponent, {
-        data: { appointments: res.data },
-        width: '950px'
-      });
+    if (this.isCalendarBusy || this.isLoadingList) return; // guard double-open
+    this.isCalendarBusy = true;
 
-      ref.afterClosed().subscribe(result => {
-        if (result?.date) {
-          this.worklistDisplayDate = this.startOfDay(new Date(result.date));
-          this.loadWorkList(0);
+    const todayIso = new Date().toISOString();
+    this.patientService.getMonthlyVisitEvents(todayIso)
+      .subscribe({
+        next: (res) => {
+          const ref = this.dialog.open(CalendarDialogComponent, {
+            data: { appointments: res.data },
+            width: '950px'
+          });
+
+          ref.afterClosed().subscribe(result => {
+            if (result?.date) {
+              this.worklistDisplayDate = this.startOfDay(new Date(result.date));
+              // triggers overlay; finalize() will clear isCalendarBusy
+              this.loadWorkList(0);
+            } else {
+              // user closed without selection
+              this.isCalendarBusy = false;
+            }
+          });
+        },
+        error: (err) => {
+          console.error('Failed to load monthly visit events', err);
+          this.isCalendarBusy = false;
         }
       });
-    });
   }
 
   viewPatient(item: WorkListItem) {
     this.router.navigate(['/patient-review', item.identifier, item.appointmentId]);
   }
 
-  // Doctor Notes Drawer Section
+  // Doctor Notes Drawer
   openDoctorNotesDrawer() {
     this.editingNote = null;
     this.doctorNotesDrawerVisible = true;
   }
-
   editDoctorNote(note: UserNote) {
     this.editingNote = note;
     this.doctorNotesDrawerVisible = true;
   }
-
   closeDoctorNotesDrawer() {
     this.doctorNotesDrawerVisible = false;
   }
-
   onDoctorNoteAdded(note: UserNote) {
     this.userNotes.unshift(note);
     this.doctorNotesDrawerVisible = false;
   }
-
   onDoctorNoteEdited(updatedNote: UserNote) {
     const index = this.userNotes.findIndex(n => n.id === updatedNote.id);
-    if (index !== -1) {
-      this.userNotes[index] = updatedNote;
-    }
+    if (index !== -1) this.userNotes[index] = updatedNote;
     this.doctorNotesDrawerVisible = false;
   }
 
@@ -247,9 +245,8 @@ onResize(event: any) {
       return 'calc(100vh - 545px)';
     } else if (this.screenWidth > 640 && this.screenWidth < 768) {
       return 'calc(100vh - 605px)';
-    } else { 
-      return 'calc(100vh - 605px)'; 
+    } else {
+      return 'calc(100vh - 605px)';
     }
   }
-
 }

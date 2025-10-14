@@ -61,7 +61,7 @@
   /* Additional neutrals*/
   --ds-border-muted: #E1E1E1;        /* Muted borders, soft dividers*/
   --ds-text-dark-secondary: #343434; /* Dark secondary text*/
-  
+
   /* Specialty colors for department badges */
   --color-content_24: #FFA500;
   --color-content_25: #4CAF50;
@@ -73,6 +73,66 @@
   --color-content_31: #E74C3C;
   --color-content_32: #2ECC71;
   --color-content_33: #a2a2a2;
+
+  /* New (from second block) - panel tokens */
+  --panel: #E6EAF0;
+  --panel-border: #DBDEE2;
+
+  /* Soft brand + helpers */
+  --brand-soft: #eff6ff;         /* light brand bg (was #eff6ff) */
+  --brand-soft-hover: #e0ecff;   /* hover bg (was #e0ecff) */
+  --brand-soft-border: #bfdbfe;  /* soft border (was #bfdbfe) */
+  --note-bubble: #eef2f7;        /* note bubble bg (was #eef2f7) */
+
+
+  /* Aliases (un-prefixed) mapped to existing ds-* tokens */
+  --brand: var(--ds-brand);
+  --brand-hover: var(--ds-brand-hover);
+  --danger: var(--ds-danger);
+  --success: var(--ds-success);
+
+  --text: var(--ds-text);
+  --text-dark: var(--ds-text-dark);
+  --text-secondary: var(--ds-text-secondary);
+  --text-dark-secondary: var(--ds-text-dark-secondary);
+  --muted: var(--ds-muted);
+  --muted-2: var(--ds-muted-2);
+  --heading: var(--ds-heading);
+
+  --bg: var(--ds-bg);
+  --bg-muted: var(--ds-bg-muted);
+  --bg-surface: var(--ds-bg-surface);
+  --bg-subtle: var(--ds-bg-subtle);
+
+  --border: var(--ds-border);
+  --border-hover: var(--ds-border-hover);
+  --border-light: var(--ds-border-light);
+  --border-muted: var(--ds-border-muted);
+  --secondary-border: var(--ds-secondary-border);
+
+  --secondary-bg: var(--ds-secondary-bg);
+  --secondary-bg-hover: var(--ds-secondary-bg-hover);
+  --secondary-text: var(--ds-secondary-text);
+
+  --primary-navy: var(--ds-primary-navy);
+  --primary-blue: var(--ds-primary-blue);
+  --primary-blue-hover: var(--ds-primary-blue-hover);
+  --gray-blue: var(--ds-gray-blue);
+  --gray-blue-hover: var(--ds-gray-blue-hover);
+
+  /* Keep these utility sizes here so your later classes can read them */
+  --container-px: 2rem;
+  --container-py: 1.25rem;
+  --container-py-lg: 1.75rem;
+  --menu-gap: 51px;
+  --tile-size: 64px;
+  
+  /* Responsive spacing tokens */
+  --page-gutter-mobile: 1.5rem;      /* 24px */
+  --page-gutter-tablet: 2rem;        /* 32px */
+  --page-gutter-desktop: 3rem;       /* 48px */
+  --page-gutter-large: 4rem;         /* 64px */
+  --page-gutter-xlarge: 6rem;        /* 96px */
 }
 
 /* Responsive nudges for base font size */
@@ -98,6 +158,15 @@
   padding-right: 1rem;
   @media (min-width: 768px)  { padding-left: 1.25rem; padding-right: 1.25rem; }
   @media (min-width: 1024px) { padding-left: 1.5rem;  padding-right: 1.5rem; }
+}
+
+@utility page-gutter {
+  padding-left: var(--page-gutter-mobile);
+  padding-right: var(--page-gutter-mobile);
+  @media (min-width: 768px)  { padding-left: var(--page-gutter-tablet); padding-right: var(--page-gutter-tablet); }
+  @media (min-width: 1024px) { padding-left: var(--page-gutter-desktop); padding-right: var(--page-gutter-desktop); }
+  @media (min-width: 1280px) { padding-left: var(--page-gutter-large); padding-right: var(--page-gutter-large); }
+  @media (min-width: 1536px) { padding-left: var(--page-gutter-xlarge); padding-right: var(--page-gutter-xlarge); }
 }
 
 @utility card {
