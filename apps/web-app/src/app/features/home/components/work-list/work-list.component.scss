@@ -12,7 +12,6 @@
     --wl-footer-h: 72px;
 }
 
-/* Keep your existing look & feel */
 .wl-loading {
     position: absolute;
     inset: 0;
@@ -28,7 +27,7 @@
 
 .wl-loading__label {
     font-size: .875rem;
-    color: #4b5563;
+    color: var(--muted);
     font-weight: 500;
 }
 
@@ -44,7 +43,7 @@
     gap: .25rem;
     font-size: .75rem;
     color: var(--primary-blue);
-    background: #eff6ff;
+    background: var(--bg-muted);
     padding: .25rem .5rem;
     border-radius: .5rem;
     cursor: pointer;
@@ -56,7 +55,7 @@
 
 .wl-date {
     font-size: .75rem;
-    color: #64748b;
+    color: var(--muted-2);
 }
 
 .wl-nav {
@@ -91,7 +90,7 @@
 
 .wl-nav__sub {
     margin-left: .25rem;
-    color: #64748b;
+    color: var(--muted-2);
     font-size: .875em;
 }
 
@@ -117,13 +116,13 @@
     justify-content: space-between;
     align-items: center;
     padding: .375rem 0;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid var(--secondary-border);
     border-radius: .375rem;
     transition: background-color .15s ease;
 }
 
 .wl-row:hover {
-    background: #f8fafc;
+    background: var(--bg-subtle);
 }
 
 .wl-row.no-border {
@@ -148,7 +147,7 @@
 
 .wl-row__sep {
     margin: 0 .5rem;
-    color: #94a3b8;
+    color: var(--muted-2);
 }
 
 .wl-note-btn {
@@ -206,7 +205,7 @@
 
 .btn-disabled {
     color: #fff;
-    background: #60a5fa;
+    background: var(--primary-blue);
     opacity: .5;
     cursor: not-allowed;
 }
@@ -216,8 +215,8 @@
     align-items: center;
     gap: .375rem;
     padding: .5rem .625rem;
-    background: #eff6ff;
-    border: 1px solid #dbeafe;
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
     border-radius: .5rem;
     cursor: pointer;
     opacity: 1;
@@ -225,13 +224,14 @@
 }
 
 .wl-print__btn:hover {
-    background: #e0ecff;
-    border-color: #bfdbfe;
+    background: var(--bg-surface);
+    border-color: var(--border-hover);
 }
 
+/* derive ring from primary-blue without hardcoding rgba */
 .wl-print__btn:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, .25);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-blue) 25%, transparent);
 }
 
 .wl-print__icon {
@@ -261,7 +261,7 @@
 }
 
 .wl-chevron__icon {
-    color: #64748b;
+    color: var(--muted-2);
     font-size: 1rem;
     width: 20px;
     height: 20px;
@@ -279,7 +279,7 @@
     margin-bottom: .5rem;
 }
 
-/* caret triangle (needs CSS) */
+/* caret triangle */
 .wl-note__caret {
     width: 0;
     height: 0;
@@ -287,18 +287,18 @@
     margin-bottom: -.125rem;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
-    border-bottom: 8px solid #eef2f7;
+    border-bottom: 8px solid var(--secondary-bg);
 }
 
 .wl-note__bubble {
     width: 100%;
-    background: #eef2f7;
-    color: #1f2937;
+    background: var(--secondary-bg);
+    color: var(--secondary-text);
     border-radius: .75rem;
     padding: .75rem .875rem;
     font-size: .875rem;
     line-height: 1.35rem;
-    box-shadow: inset 0 0 0 1px #e5e7eb;
+    box-shadow: inset 0 0 0 1px var(--secondary-border);
 }
 
 /* Notes card bottom (kept) */
@@ -336,7 +336,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #e5e7eb;
+    background: var(--secondary-bg);
     border-radius: .5rem;
 }
 
@@ -369,13 +369,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #e5e7eb;
+    background: var(--secondary-bg);
     cursor: pointer;
     transition: background-color .2s;
 }
 
 .notes-card__add:hover {
-    background: #d1d5db;
+    background: var(--secondary-bg-hover);
 }
 
 .notes-card__add-icon {
@@ -414,4 +414,16 @@
 .notes-card__empty {
     color: var(--muted-2);
     font-size: .8125rem;
+}
+
+.wl-abs-panel {
+    position: absolute;
+    top: 302px;
+    left: 180px;
+    width: 968px;
+    height: 725px;
+    background: var(--bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    opacity: 1;
 }

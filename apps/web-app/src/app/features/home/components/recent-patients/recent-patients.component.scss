@@ -2,11 +2,7 @@
   --tm-height: 110px;
   --shell-gap: 20px;
   --page-vpad: 0px;
-
-  /* Card total height (outer container is fixed) */
-  --rp-card-height: 420px;
-
-  /* Reserve vertical space for title + search + spacing, used to cap list height */
+  --rp-card-height: 400px;
   --rp-chrome-height: 110px;
 }
 
@@ -15,45 +11,43 @@
   background: var(--bg);
   border: 1px solid var(--panel-border);
   border-radius: 12px;
-  padding: 1.25rem 1.5rem;
+  padding: 1rem 1.25rem;
   box-shadow: 0 1px 2px rgba(16, 24, 40, .05);
 
   display: flex;
   flex-direction: column;
   min-height: 0;
-  /* required for flex-scrolling children */
-  height: var(--rp-card-height);
-  /* fixed card height */
+  height: 100%;
+  max-height: 100%;
   overflow: hidden;
-  /* inner area scrolls */
 }
 
 .rp-title {
   color: var(--text-dark);
   font-weight: 600;
-  font-size: 1rem;
-  line-height: 1.35rem;
-  margin: 0 0 2rem 0;
+  font-size: .9375rem;
+  line-height: 1.25rem;
+  margin: 0 0 .75rem 0;
+  flex-shrink: 0;
 }
 
-/* ---------- Search (per provided spec) ---------- */
+/* ---------- Search (smaller compact version) ---------- */
 .rp-search {
   position: relative;
-  margin-bottom: 1rem;
+  flex-shrink: 0;
 }
 
-/* We use Angular Material field but skin it to match:
-   42px height, 6px radius, subtle shadow, 1px border */
+/* Search field: 32px height with exact spec */
 .rp-search__field {
   width: 100%;
 
   .mat-mdc-text-field-wrapper {
-    background: #FFFFFF;
+    background: #FFFFFF 0% 0% no-repeat padding-box;
     border: 1px solid #D5D7DA;
-    /* uses spec color; can be var(--panel-border) if desired */
     border-radius: 6px;
     box-shadow: 0px 3px 6px #32323214;
-    height: 42px;
+    opacity: 1;
+    height: 32px;
     align-items: center;
   }
 
@@ -73,10 +67,17 @@
     display: none;
   }
 
+  .mat-mdc-form-field-infix {
+    padding-top: 0;
+    padding-bottom: 0;
+    border-top: none;
+  }
+
   input.mat-mdc-input-element {
-    font-size: .875rem;
+    font-size: .75rem;
     color: var(--text-dark);
-    padding-left: .25rem;
+    padding-left: .5rem;
+    padding-right: .5rem;
   }
 
   /* focus ring */
@@ -87,8 +88,11 @@
 }
 
 .rp-search__icon {
-  color: var(--muted-2);
-  font-size: 20px;
+  color: #9CA3AF;
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  margin-right: .5rem;
 }
 
 /* Hover tweak for consistency */
@@ -99,6 +103,8 @@
 /* ---------- States ---------- */
 .rp-state {
   text-align: center;
+  flex-shrink: 0;
+  padding: 1rem 0;
 }
 
 .rp-state--loading .rp-state__label {
@@ -112,17 +118,17 @@
 
 /* ---------- Scrollable list area ---------- */
 /* The list fills remaining height and scrolls.
-   max-height keeps it inside the card even when rows expand. */
+   This prevents the card from growing when items expand. */
 .rp-list-wrap {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 0;
   overflow-y: auto;
-  max-height: calc(var(--rp-card-height) - var(--rp-chrome-height));
+  overflow-x: hidden;
 }
 
 /* optional: nicer scrollbar (webkit) */
 .rp-list-wrap::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 .rp-list-wrap::-webkit-scrollbar-thumb {
@@ -142,7 +148,6 @@
 }
 
 .rp-item {
-  padding: .75rem 0;
   border-bottom: 1px solid var(--border-muted);
   transition: background-color .15s ease, box-shadow .15s ease;
 
@@ -158,7 +163,7 @@
 .rp-item__row {
   display: flex;
   align-items: center;
-  gap: .5rem;
+  gap: .25rem;
 }
 
 .rp-toggle {
@@ -167,46 +172,39 @@
   font-size: 20px;
   cursor: pointer;
   color: var(--text-dark);
+  flex-shrink: 0;
 }
 
 .rp-name {
   color: var(--text-dark);
-  font-size: .9375rem;
+  font-size: .875rem;
   line-height: 1.25rem;
   display: flex;
   align-items: center;
   gap: .5rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   flex: 1 1 auto;
-
-  &.is-faded {
-    opacity: .95;
-  }
+  min-width: 0;
 }
 
 .rp-primary {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
 
-/* Optional hover-reveal kept */
-.rp-item[data-dx] .rp-name::after {
-  content: "  |  " attr(data-dx);
-  display: inline-block;
-  white-space: nowrap;
+.rp-divider {
   color: #9aa5b1;
-  opacity: 0;
-  max-width: 0;
-  overflow: hidden;
-  transition: opacity .15s ease, max-width .2s ease;
+  flex-shrink: 0;
 }
 
-.rp-item[data-dx]:hover .rp-name::after {
-  opacity: .95;
-  max-width: 320px;
+.rp-dx {
+  color: #9aa5b1;
+  font-size: .8125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .rp-badge {
@@ -217,6 +215,7 @@
   height: 1.25rem;
   border-radius: 9999px;
   font-size: .75rem;
+  flex-shrink: 0;
 }
 
 /* ---------- Expanded row actions ---------- */
@@ -225,6 +224,7 @@
   gap: .5rem;
   margin-left: 2rem;
   margin-top: .5rem;
+  flex-wrap: wrap;
 }
 
 .rp-btn {
@@ -235,6 +235,7 @@
   cursor: pointer;
   transition: background-color .2s;
   border: 1px solid transparent;
+  white-space: nowrap;
 }
 
 /* BLUE primary button (as requested) */
@@ -266,5 +267,9 @@
 @media (max-width: 480px) {
   .rp-actions {
     margin-left: 1.75rem;
+  }
+
+  .rp-search__field input.mat-mdc-input-element {
+    font-size: .6875rem;
   }
 }

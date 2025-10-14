@@ -57,6 +57,13 @@
   --panel: #E6EAF0;
   --panel-border: #DBDEE2;
 
+  /* Soft brand + helpers */
+  --brand-soft: #eff6ff;         /* light brand bg (was #eff6ff) */
+  --brand-soft-hover: #e0ecff;   /* hover bg (was #e0ecff) */
+  --brand-soft-border: #bfdbfe;  /* soft border (was #bfdbfe) */
+  --note-bubble: #eef2f7;        /* note bubble bg (was #eef2f7) */
+
+
   /* Aliases (un-prefixed) mapped to existing ds-* tokens */
   --brand: var(--ds-brand);
   --brand-hover: var(--ds-brand-hover);
@@ -98,6 +105,13 @@
   --container-py-lg: 1.75rem;
   --menu-gap: 51px;
   --tile-size: 64px;
+  
+  /* Responsive spacing tokens */
+  --page-gutter-mobile: 1.5rem;      /* 24px */
+  --page-gutter-tablet: 2rem;        /* 32px */
+  --page-gutter-desktop: 3rem;       /* 48px */
+  --page-gutter-large: 4rem;         /* 64px */
+  --page-gutter-xlarge: 6rem;        /* 96px */
 }
 
 /* Responsive nudges for base font size */
@@ -123,6 +137,15 @@
   padding-right: 1rem;
   @media (min-width: 768px)  { padding-left: 1.25rem; padding-right: 1.25rem; }
   @media (min-width: 1024px) { padding-left: 1.5rem;  padding-right: 1.5rem; }
+}
+
+@utility page-gutter {
+  padding-left: var(--page-gutter-mobile);
+  padding-right: var(--page-gutter-mobile);
+  @media (min-width: 768px)  { padding-left: var(--page-gutter-tablet); padding-right: var(--page-gutter-tablet); }
+  @media (min-width: 1024px) { padding-left: var(--page-gutter-desktop); padding-right: var(--page-gutter-desktop); }
+  @media (min-width: 1280px) { padding-left: var(--page-gutter-large); padding-right: var(--page-gutter-large); }
+  @media (min-width: 1536px) { padding-left: var(--page-gutter-xlarge); padding-right: var(--page-gutter-xlarge); }
 }
 
 @utility card {

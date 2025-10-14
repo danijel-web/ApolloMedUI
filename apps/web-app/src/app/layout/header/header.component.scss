@@ -1,3 +1,10 @@
+:host ::ng-deep .mat-toolbar {
+  background-color: var(--bg) !important;
+  color: var(--text);
+  transition: background-color 0.2s ease-in-out;
+}
+
+
 .logo-desktop {
   display: none;
   height: 40px;
@@ -21,8 +28,6 @@
   }
 }
 
-/* ------------------ Menus (panel content) ------------------ */
-/* These classes are applied directly on <mat-menu> via [class] in your template */
 .language-menu,
 .user-menu {
   background-color: var(--bg);
@@ -35,7 +40,6 @@
   min-width: 180px;
 }
 
-/* Menu item layout (extra polish beyond Tailwind utilities if needed) */
 .language-menu-item {
   display: flex;
   align-items: center;
