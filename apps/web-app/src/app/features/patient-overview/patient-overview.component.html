@@ -1,13 +1,13 @@
 <app-top-menu [currentPage]="'patient-overview'" class="w-full"></app-top-menu>
 
-<div class="patient-overview-container 3xl:!w-[50%] 2xl:!w-[60%] lg:!w-[65%] md:!w-[70%] sm:!w-[75%] w-[85%] mx-[var(--mx_auto)]">
-  <p class="4xl:!text-[24px] 3xl:!text-[21.5px] !text-[19px] 4xl:!leading-[32px] 3xl:!leading-[28.5px] !leading-[25.5px] 
-            font-[var(--font_semi)] text-[var(--color-content_76)] mt-[var(--mt_40)]">{{ 'PATIENT_VIEW' | translate }}</p>
-  <p class="4xl:!text-[15px] !text-[13.5px]  4xl:!leading-[20px] !leading-[18px] text-[var(--color-content_76)] mt-[var(--mt_6)]">{{ 'COMPLETE_PATIENT_LIST' | translate }}</p>
+<div class="patient-overview-container 2xl:w-[60%] lg:w-[65%] md:w-[70%] sm:w-[75%] w-[85%] mx-auto">
+  <p class="2xl:text-[21.5px] text-[19px] 2xl:leading-[28.5px] leading-[25.5px] 
+            font-semibold text-[var(--ds-heading)] mt-9">{{ 'PATIENT_VIEW' | translate }}</p>
+  <p class="2xl:text-[15px] text-[13.5px] 2xl:leading-[20px] leading-[18px] text-[var(--ds-heading)] mt-1.5">{{ 'COMPLETE_PATIENT_LIST' | translate }}</p>
 
-  <div class="mt-[var(--mt_22)] bg-[var(--color-content_73)] h-full border-[1px] border-[var(--color-content_16)] rounded-[var(--rounded_12)] py-[var(--py_24)]">
+  <div class="mt-5 bg-white h-full border border-[var(--ds-gray-light)] rounded-xl py-5.5">
     <!-- Search Bar -->
-    <div class="relative px-[var(--px_24)]">
+    <div class="relative px-6">
       <app-input
         [placeholder]="'SEARCH_PATIENT' | translate"
         [value]="searchTerm"
@@ -17,20 +17,20 @@
     </div>
 
     <!-- Sort By -->
-    <div class="mb-[var(--mb_16)] mt-[var(--mt_24)] px-[var(--px_24)]">
-      <label class="block 4xl:!text-[12px] !text-[10.5px]
-      4xl:!leading-[16px] 3xl:!leading-[14.5px] !leading-[12.5px]  text-[var(--color-content_96)] mb-[var(--mb_8)]">{{ 'SORT_BY' | translate }}:</label>
-      <div class="flex flex-wrap gap-[var(--gap_16)]">
+    <div class="mb-4 mt-6 px-6">
+      <label class="block 2xl:text-[12px] text-[10.5px]
+      2xl:leading-[16px] leading-[12.5px] text-[#4b5563] mb-2">{{ 'SORT_BY' | translate }}:</label>
+      <div class="flex flex-wrap gap-4">
         <!-- Visit Date with Dropdown -->
         <div class="flex items-center relative">
           <button mat-stroked-button
             #visitDateTrigger="matMenuTrigger"
-            class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-            !rounded-[var(--rounded_4)] !text-[var(--color-content_97)] !border-[var(--color-content_39)] !pl-[var(--pl_16)] !pr-[var(--pr_40)] !py-[var(--py_11)] !text-[var(--color-content_9)]"
+            class="2xl:!text-[13.5px] !text-xs 2xl:!leading-[18px] !leading-4
+            !rounded !text-[var(--ds-text-secondary)] !border-[var(--ds-border-light)] !pl-4 !pr-10 !py-2.5"
             [matMenuTriggerFor]="visitDateMenu">
             {{ 'VISIT_DATE' | translate }}
           </button>
-          <mat-icon class="absolute right-[var(--right_4)] !text-[var(--color-content_9)] pointer-events-none">
+          <mat-icon class="absolute right-1 !text-[var(--ds-text-secondary)] pointer-events-none">
             {{ visitDateTrigger.menuOpen ? 'arrow_drop_up' : 'arrow_drop_down' }}
           </mat-icon>
           
@@ -48,12 +48,12 @@
         <div class="flex items-center relative">
           <button mat-stroked-button
             #ageTrigger="matMenuTrigger"
-            class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-            !rounded-[var(--rounded_4)] !text-[var(--color-content_97)] !border-[var(--color-content_39)] !pl-[var(--pl_16)] !pr-[var(--pr_40)] !py-[var(--py_11)] !text-[var(--color-content_9)]"
+            class="2xl:!text-[13.5px] !text-xs 2xl:!leading-[18px] !leading-4
+            !rounded !text-[var(--ds-text-secondary)] !border-[var(--ds-border-light)] !pl-3.5 !pr-9 !py-2.5"
             [matMenuTriggerFor]="ageMenu">
             {{ 'AGE' | translate }}
           </button>
-          <mat-icon class="absolute right-[var(--right_4)] !text-[var(--color-content_9)] pointer-events-none">
+          <mat-icon class="absolute right-1 !text-[var(--ds-text-secondary)] pointer-events-none">
             {{ ageTrigger.menuOpen ? 'arrow_drop_up' : 'arrow_drop_down' }}
           </mat-icon>
           
@@ -71,12 +71,12 @@
         <div class="flex items-center relative">
           <button mat-stroked-button
             #genderTrigger="matMenuTrigger"
-            class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-            !rounded-[var(--rounded_4)] !text-[var(--color-content_97)] !border-[var(--color-content_39)] !pl-[var(--pl_16)] !pr-[var(--pr_40)] !py-[var(--py_11)] !text-[var(--color-content_9)]"
+            class="2xl:!text-[13.5px] !text-xs 2xl:!leading-[18px] !leading-4
+            !rounded !text-[var(--ds-text-secondary)] !border-[var(--ds-border-light)] !pl-3.5 !pr-9 !py-2.5"
             [matMenuTriggerFor]="genderMenu">
             {{ selectedGender ? (selectedGender === 'Male' ? ('MALE' | translate) : ('FEMALE' | translate)) : ('GENDER' | translate) }}
           </button>
-          <mat-icon class="absolute right-[var(--right_4)] !text-[var(--color-content_9)] pointer-events-none">
+          <mat-icon class="absolute right-1 !text-[var(--ds-text-secondary)] pointer-events-none">
             {{ genderTrigger.menuOpen ? 'arrow_drop_up' : 'arrow_drop_down' }}
           </mat-icon>
           
@@ -97,12 +97,12 @@
         <div class="flex items-center relative">
           <button mat-stroked-button
             #patientIdTrigger="matMenuTrigger"
-            class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-            !rounded-[var(--rounded_4)] !text-[var(--color-content_97)] !border-[var(--color-content_39)] !pl-[var(--pl_16)] !pr-[var(--pr_40)] !py-[var(--py_11)] !text-[var(--color-content_9)]"
+            class="2xl:!text-[13.5px] !text-xs 2xl:!leading-[18px] !leading-4
+            !rounded !text-[var(--ds-text-secondary)] !border-[var(--ds-border-light)] !pl-3.5 !pr-9 !py-2.5"
             [matMenuTriggerFor]="patientIdMenu">
             {{ 'PATIENT_ID' | translate }}
           </button>
-          <mat-icon class="absolute right-[var(--right_4)] !text-[var(--color-content_9)] pointer-events-none">
+          <mat-icon class="absolute right-1 !text-[var(--ds-text-secondary)] pointer-events-none">
             {{ patientIdTrigger.menuOpen ? 'arrow_drop_up' : 'arrow_drop_down' }}
           </mat-icon>
           
@@ -119,36 +119,37 @@
     </div>
 
     <!-- Patient List -->
-    <div class="mt-[var(--mt_24)] text-[var(--color-content_7)] 4xl:!text-[15px] 3xl:!text-[13.5px] !text-[12px] 4xl:!leading-[20px] 3xl:!leading-[18px] !leading-[16px]">      <!-- Loading State -->
-      <div *ngIf="isLoading" class="px-[var(--px_24)] py-[var(--py_16)] text-center">
-        <mat-spinner diameter="30" class="mx-[var(--mx_auto)]"></mat-spinner>
-        <p class="mt-[var(--mt_8)] text-[var(--color-content_96)]">{{ 'LOADING_PATIENTS' | translate }}</p>
+    <div class="mt-6 text-[#323232] 2xl:text-[13.5px] text-xs 2xl:leading-[18px] leading-4">
+      <!-- Loading State -->
+      <div *ngIf="isLoading" class="px-5.5 py-3.5 text-center">
+        <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
+        <p class="mt-2 text-[#4b5563]">{{ 'LOADING_PATIENTS' | translate }}</p>
       </div>
 
       <!-- Error State -->
-      <div *ngIf="error" class="px-[var(--px_24)] py-[var(--py_16)] text-center text-red-600">
+      <div *ngIf="error" class="px-5.5 py-3.5 text-center text-red-600">
         {{ error }}
       </div>
 
       <!-- Empty State -->
-      <div *ngIf="!isLoading && !error && filteredPatients.length === 0" class="px-[var(--px_24)] py-[var(--py_16)] text-center text-[var(--color-content_96)]">
+      <div *ngIf="!isLoading && !error && filteredPatients.length === 0" class="px-5.5 py-3.5 text-center text-[#4b5563]">
         {{ 'NO_PATIENTS_FOUND' | translate }}
       </div>
 
       <!-- Patient List -->
       <div *ngIf="!isLoading && !error && filteredPatients.length > 0">
-        <div *ngFor="let patient of filteredPatients" class="group px-[var(--px_24)] text-[var(--color-content_76)] transition-all duration-150
-             bg-transparent hover:bg-[var(--color-content_73)] hover:shadow hover:z-10 relative">
+        <div *ngFor="let patient of filteredPatients" class="group px-5.5 text-[var(--ds-heading)] transition-all duration-150
+             bg-transparent hover:bg-white hover:shadow hover:z-10 relative">
 
-          <div class="flex items-center justify-between w-full h-full border-b border-[var(--color-content_93)] py-[var(--py_12)]">
+          <div class="flex items-center justify-between w-full h-full border-b border-[var(--ds-bg-muted)] py-3">
             <!-- Patient name (always visible) -->
-            <div class="flex-1 flex items-center min-w-[var(--w_0)]">
-              <span class="truncate 4xl:!text-[15px] !text-[13.5px]  4xl:!leading-[20px] !leading-[18px]">{{patient.fullName}} - {{patient.patientId}}</span>
+            <div class="flex-1 flex items-center min-w-0">
+              <span class="truncate 2xl:text-[13.5px] text-xs 2xl:leading-[18px] leading-4">{{patient.fullName}} - {{patient.patientId}}</span>
 
               <!-- Last visit (only visible on hover) -->
-              <span class="mx-[var(--mx_12)] text-[var(--color-content_98)] hidden group-hover:inline-block whitespace-nowrap">
+              <span class="mx-3 text-[#1f2937] hidden group-hover:inline-block whitespace-nowrap">
                 |
-                <span class="ml-[var(--ml_2)] 4xl:!text-[15px] !text-[13.5px]  4xl:!leading-[20px] !leading-[18px]">
+                <span class="ml-0.5 2xl:text-[13.5px] text-xs 2xl:leading-[18px] leading-4">
                   {{ 'LAST_VISIT_LABEL' | translate }}: 
                   <ng-container *ngIf="patient.lastVisitDate; else noVisit">
                     {{patient.lastVisitDate | date:'d.M.yyyy'}}
@@ -160,8 +161,8 @@
 
             <!-- Button (only visible on hover) -->
             <button
-              class="4xl:!text-[13px] 3xl:!text-[11.5px] !text-[10.5px] 4xl:!leading-[17px] 3xl:!leading-[15.5px] !leading-[13.5px]
-              hidden group-hover:inline-block cursor-pointer ml-[var(--ml_2)] !normal-case !rounded-[var(--rounded_6)] !text-[var(--color-content_73)] !bg-[var(--color-content_52)]  !font-[var(--font_semi)] !shadow-none !px-[var(--px_10)] py-[var(--py_5)]"
+              class="2xl:!text-[11.5px] !text-[10.5px] 2xl:!leading-[15.5px] !leading-[13.5px]
+              hidden group-hover:inline-block cursor-pointer ml-0.5 !normal-case !rounded-md !text-white !bg-[#2599ff] !font-semibold !shadow-none !px-2.5 py-1"
               (click)="viewPatient(patient)"> {{ 'OPEN_PATIENT' | translate }}
             </button>
           </div>
