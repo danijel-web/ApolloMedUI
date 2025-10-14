@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, HostListener } from '@angular/core';
+import { Component, Input, OnDestroy, ElementRef, AfterViewInit, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
@@ -10,18 +10,40 @@ import { TranslateModule } from '@ngx-translate/core';
   templateUrl: './image.component.html',
   styleUrls: ['./image.component.css']
 })
-export class ImageComponent implements OnInit {
+export class ImageComponent implements AfterViewInit, OnDestroy {
   @Input() row: any;
 
-  screenWidth: number;
+  screenWidth: number = window ? window.innerWidth : 1024;
+  private resizeObserver: ResizeObserver | null = null;
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
+  constructor(private elementRef: ElementRef, private ngZone: NgZone) {}
+
+  ngAfterViewInit(): void {
+    this.ngZone.runOutsideAngular(() => {
+      this.resizeObserver = new ResizeObserver(entries => {
+        for (const entry of entries) {
+          const width = entry.contentRect.width;
+          const newWidth = width > 0 ? width : window.innerWidth;
+
+          // throttle/update only if changed significantly
+          this.ngZone.run(() => {
+            if (this.screenWidth !== newWidth) {
+              this.screenWidth = newWidth;
+            }
+          });
+        }
+      });
+
+      const toObserve = this.elementRef.nativeElement.parentElement || this.elementRef.nativeElement;
+      this.resizeObserver.observe(toObserve);
+    });
   }
 
-  ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
+  ngOnDestroy(): void {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
   }
 
   // Helper methods to handle both legacy and unified event structures
