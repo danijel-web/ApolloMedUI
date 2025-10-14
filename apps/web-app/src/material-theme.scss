@@ -2,7 +2,7 @@
 
 $ds-font-size: var(--font-size-base);
 $ds-radius: 8px;
-$ds-input-h: 38px;
+$ds-input-h: 32px;
 
 /* color tokens */
 $ds-muted: var(--muted);
@@ -432,4 +432,25 @@ input[type="date"].mat-mdc-input-element::-webkit-calendar-picker-indicator {
     &:hover:not(.mdc-button--disabled) {
         --mdc-protected-button-container-color: #{$ds-brand-hover};
     }
+}
+/* Remove all extra spacing below mat form fields */
+.mat-mdc-form-field-subscript-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Prevent the pseudo-element from creating space */
+.mat-mdc-form-field-bottom-align::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Optional — remove transition delays or reserved space under fields */
+.mat-mdc-form-field {
+  --mat-form-field-subscript-gap: 0px !important;
+  --mat-form-field-subscript-margin: 0px !important;
 }

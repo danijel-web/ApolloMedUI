@@ -116,12 +116,9 @@
   color: #dc2626;
 }
 
-/* ---------- Scrollable list area ---------- */
-/* The list fills remaining height and scrolls.
-   This prevents the card from growing when items expand. */
 .rp-list-wrap {
   flex: 1 1 0;
-  min-height: 0;
+  margin-top: 10px;
   overflow-y: auto;
   overflow-x: hidden;
 }
