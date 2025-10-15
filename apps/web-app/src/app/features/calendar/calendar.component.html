@@ -18,7 +18,12 @@
     <div class="2xl:text-[21.5px] text-[19px] 2xl:leading-[28.5px] leading-[25.5px]
      font-semibold text-[var(--ds-heading)]">{{ 'CALENDAR' | translate }}</div>
 
-    <div class="flex" [ngClass]="responsiveClasses">
+    <div class="flex" [ngClass]="{
+        'flex-col gap-2 items-center': screenWidth < 550,
+        'absolute right-10 top-10 flex-col gap-2': screenWidth >= 550 && screenWidth < 870,
+        'gap-5 flex-row items-center absolute right-10 top-10': screenWidth >= 870 && screenWidth < 1170,
+        'gap-[46.8px] flex-row items-center absolute right-10 top-10': screenWidth >= 1170
+      }">
       <div class="flex flex-row items-center gap-4">
             <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
             text-[var(--ds-heading)]">{{ 'SELECT_USER' | translate }}</div>
