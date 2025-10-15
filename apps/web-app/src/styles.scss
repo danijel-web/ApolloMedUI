@@ -93,17 +93,10 @@
   line-height: 43px;
 }
 
-/* Responsive text and leading classes for 2xl breakpoint */
+/* Responsive text and leading classes */
 .text_resp_lg {
   font-size: 16px;
   line-height: 21.5px;
-}
-
-@media (min-width: 1536px) {
-  .text_resp_lg {
-    font-size: 18px;
-    line-height: 24.5px;
-  }
 }
 
 .text_resp_md {
@@ -111,23 +104,9 @@
   line-height: 19px;
 }
 
-@media (min-width: 1536px) {
-  .text_resp_md {
-    font-size: 16px;
-    line-height: 21.5px;
-  }
-}
-
 .text_resp_sm {
   font-size: 12.5px;
   line-height: 16.5px;
-}
-
-@media (min-width: 1536px) {
-  .text_resp_sm {
-    font-size: 14.5px;
-    line-height: 19px;
-  }
 }
 
 .text_resp_xs {
@@ -135,7 +114,23 @@
   line-height: 16px;
 }
 
+/* Consolidated media query for 2xl breakpoint (1536px+) */
 @media (min-width: 1536px) {
+  .text_resp_lg {
+    font-size: 18px;
+    line-height: 24.5px;
+  }
+  
+  .text_resp_md {
+    font-size: 16px;
+    line-height: 21.5px;
+  }
+  
+  .text_resp_sm {
+    font-size: 14.5px;
+    line-height: 19px;
+  }
+  
   .text_resp_xs {
     font-size: 13.5px;
     line-height: 18px;
@@ -147,6 +142,17 @@
   line-height: 16.5px;
 }
 
+.text_resp_2xs {
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.text_resp_tiny {
+  font-size: 9.5px;
+  line-height: 12.5px;
+}
+
+/* Consolidated media queries for xl and 2xl breakpoints */
 @media (min-width: 1280px) {
   .text_resp_label {
     font-size: 14.5px;
@@ -159,46 +165,45 @@
     font-size: 16px;
     line-height: 21.5px;
   }
-}
-
-.text_resp_2xs {
-  font-size: 11px;
-  line-height: 15px;
-}
-
-@media (min-width: 1536px) {
+  
   .text_resp_2xs {
     font-size: 12.5px;
     line-height: 17px;
   }
-}
-
-.text_resp_tiny {
-  font-size: 9.5px;
-  line-height: 12.5px;
-}
-
-@media (min-width: 1536px) {
+  
   .text_resp_tiny {
     font-size: 10.5px;
     line-height: 14.5px;
   }
 }
 
-/* Responsive height classes for content areas */
+/* Responsive height classes */
 .height_resp_content {
   height: calc(100vh - 280px - 98px);
 }
 
+.height_resp_patient_profile {
+  height: calc(100vh - 280px);
+}
+
+/* Consolidated media queries for responsive heights */
 @media (min-width: 768px) {
   .height_resp_content {
     height: calc(100vh - 270px - 98px);
+  }
+  
+  .height_resp_patient_profile {
+    height: calc(100vh - 270px);
   }
 }
 
 @media (min-width: 785px) {
   .height_resp_content {
     height: calc(100vh - 270px - 98px);
+  }
+  
+  .height_resp_patient_profile {
+    height: calc(100vh - 270px);
   }
 }
 
@@ -206,11 +211,19 @@
   .height_resp_content {
     height: calc(100vh - 280px - 98px);
   }
+  
+  .height_resp_patient_profile {
+    height: calc(100vh - 280px);
+  }
 }
 
 @media (min-width: 1280px) {
   .height_resp_content {
     height: calc(100vh - 295px - 98px);
+  }
+  
+  .height_resp_patient_profile {
+    height: calc(100vh - 295px);
   }
 }
 
@@ -218,38 +231,7 @@
   .height_resp_content {
     height: calc(100vh - 320px - 98px);
   }
-}
-
-/* Responsive height classes for patient profile container */
-.height_resp_patient_profile {
-  height: calc(100vh - 280px);
-}
-
-@media (min-width: 768px) {
-  .height_resp_patient_profile {
-    height: calc(100vh - 270px);
-  }
-}
-
-@media (min-width: 785px) {
-  .height_resp_patient_profile {
-    height: calc(100vh - 270px);
-  }
-}
-
-@media (min-width: 1024px) {
-  .height_resp_patient_profile {
-    height: calc(100vh - 280px);
-  }
-}
-
-@media (min-width: 1280px) {
-  .height_resp_patient_profile {
-    height: calc(100vh - 295px);
-  }
-}
-
-@media (min-width: 1536px) {
+  
   .height_resp_patient_profile {
     height: calc(100vh - 320px);
   }
