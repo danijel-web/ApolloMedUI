@@ -11,23 +11,23 @@
 
 <div *ngIf="!isLoading && !error" class="w-full h-full">
   <div>
-    <p class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] font-semibold text-[var(--ds-heading)]">{{ 'PROHIBITIONS' | translate }}</p>
-    <p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-muted-dark)] font-semibold mt-2.5">
+    <p class="text_resp_lg font-semibold text-[var(--ds-heading)]">{{ 'PROHIBITIONS' | translate }}</p>
+    <p class="text_resp_md text-[var(--ds-text-muted-dark)] font-semibold mt-2.5">
       {{ 'RESTRICTIONS_ON_THE_USE_AND_SHARING_OF_THE_PATIENT_INFORMATION' | translate }}.
     </p>
   </div>
 
   <div class="mt-9">
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-heading)] font-semibold mb-3.5">{{ 'PROHIBITION_ON_DISCLOSURE_OF_INFORMATION' | translate }}</p>
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
+    <p class="text_resp_sm text-[var(--ds-heading)] font-semibold mb-3.5">{{ 'PROHIBITION_ON_DISCLOSURE_OF_INFORMATION' | translate }}</p>
+    <p class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
       <input type="checkbox" [(ngModel)]="prohibitDisclosureToOtherUnits" class="mr-2">
       {{ 'THE_PATIENT_DOES_NOT_ALLOW_THE_SHARING_OF_INFORMATION_WITH_OTHER_HEALTHCARE_UNITS' | translate }}.
     </p>
   </div>
 
   <div class="mt-7">
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-heading)] font-semibold mb-3.5">{{ 'TREATMENT_REFUSAL' | translate }}</p>
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] flex items-center cursor-pointer text-[var(--ds-text-muted-dark)] mb-3.5">
+    <p class="text_resp_sm text-[var(--ds-heading)] font-semibold mb-3.5">{{ 'TREATMENT_REFUSAL' | translate }}</p>
+    <p class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)] mb-3.5">
       <input type="checkbox" [(ngModel)]="refusesCertainTreatments" class="mr-2">
       {{ 'THE_PATIENT_REFUSES_CERTAIN_TREATMENT_METHODS' | translate }}.
     </p>
@@ -37,22 +37,11 @@
   </div>
 
   <div class="mt-7">
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-heading)] font-semibold mb-3.5">{{ 'PROHIBITION_ON_DISCLOSURE_OF_ADDRESS_INFORMATION' | translate }}</p>
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
+    <p class="text_resp_sm text-[var(--ds-heading)] font-semibold mb-3.5">{{ 'PROHIBITION_ON_DISCLOSURE_OF_ADDRESS_INFORMATION' | translate }}</p>
+    <p class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
       <input type="checkbox" [(ngModel)]="prohibitAddressSharing" class="mr-2">
       {{ 'THE_PATIENT_DOES_NOT_ALLOW_THE_SHARING_OF_ADDRESS_INFORMATION' | translate }}.
     </p>
   </div>
 
-  <div class="mt-10.5">
-    <div class="w-full h-[0.9px] bg-[var(--ds-gray-light)] my-3.5"></div>
-    <div class="flex justify-start gap-3.5">
-      <button class="btn-shadow px-5.5 py-2 bg-[var(--ds-primary-blue)] font-semibold text-white rounded-md hover:bg-blue-700 transition" type="button" (click)="save()">
-        <p class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]">{{ 'SAVE' | translate }}</p>
-      </button>
-      <button class="btn-shadow px-5.5 py-2 bg-[var(--ds-gray-blue)] font-semibold text-[#1f2937] rounded-md hover:bg-[var(--ds-muted-2)] transition" type="button">
-        <p class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]">{{ 'CLOSE' | translate }}</p>
-      </button>
-    </div>
-  </div>
 </div>

@@ -11,29 +11,29 @@
 
 <div  *ngIf="!isLoading && !error" class="w-full h-full">
   <div>
-    <p class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] font-semibold text-[var(--ds-heading)]">{{ 'DISCLOSURES' | translate }}</p>
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-heading)] font-semibold mt-2.5">{{ 'THE_PATIENT_HAS_BEEB_INFORMED' | translate }}</p>
+    <p class="text_resp_lg font-semibold text-[var(--ds-heading)]">{{ 'DISCLOSURES' | translate }}</p>
+    <p class="text_resp_sm text-[var(--ds-heading)] font-semibold mt-2.5">{{ 'THE_PATIENT_HAS_BEEB_INFORMED' | translate }}</p>
     <div class="mt-3.5 flex flex-col gap-3.5">
-      <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
+      <div class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
         <input type="checkbox" [(ngModel)]="informedAboutNPDR" class="mr-2.5">
         {{ 'ABOUT_THE_NATIONAL_PATIENT_DATA_REPOSITORY' | translate }}
       </div>
-      <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
+      <div class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
         <input type="checkbox" [(ngModel)]="informedToGuardian" class="mr-2.5">
         {{ 'THE_INFORMATION_HAS_BEEN_PROVIDED_TO_THE_MINOR_PATIENTS_GUARDIAN_OR_LEGAL_REPRESENTATIVE' | translate }}
       </div>
     </div>
   </div>
   <div class="mt-10.5 mb-3.5">
-    <p class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] font-semibold text-[var(--ds-heading)]">{{ 'CONSENTS' | translate }}</p>
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-heading)] font-semibold mt-2.5">{{ 'THE_PATIENT_CONSENTS_TO_THE_DISCLOSURE_OF_INFORMATION' | translate }}</p>
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-text-muted-dark)] mt-5.5">{{ 'DISCLOSURE_OF_INFORMATION' | translate }}:</p>
+    <p class="text_resp_lg font-semibold text-[var(--ds-heading)]">{{ 'CONSENTS' | translate }}</p>
+    <p class="text_resp_sm text-[var(--ds-heading)] font-semibold mt-2.5">{{ 'THE_PATIENT_CONSENTS_TO_THE_DISCLOSURE_OF_INFORMATION' | translate }}</p>
+    <p class="text_resp_sm text-[var(--ds-text-muted-dark)] mt-5.5">{{ 'DISCLOSURE_OF_INFORMATION' | translate }}:</p>
     <div class="mt-3 flex flex-col gap-3.5">
       <div class="flex items-center cursor-pointer">
         <input type="checkbox" [(ngModel)]="betweenProviders" class="mr-2.5">
         <div class="flex lg:gap-12.5 gap-3.5" [ngClass]="screenWidth < 900 ? 'flex-col' : 'flex-row'">
-          <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-text-muted-dark)]">{{ 'BETWEEN_HEALTHCARE_SERVICE_PROVIDERS' | translate }}</div>
-          <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-text-muted-dark)]">{{ 'DATE' | translate }}: {{ formattedApprovalDate }}, {{ 'APPROVER' | translate }}: {{ approvedBy }}</div>
+          <div class="text_resp_sm text-[var(--ds-text-muted-dark)]">{{ 'BETWEEN_HEALTHCARE_SERVICE_PROVIDERS' | translate }}</div>
+          <div class="text_resp_sm text-[var(--ds-text-muted-dark)]">{{ 'DATE' | translate }}: {{ formattedApprovalDate }}, {{ 'APPROVER' | translate }}: {{ approvedBy }}</div>
         </div>
       </div>
 
@@ -41,9 +41,9 @@
         {{ 'WITHDRAW_CONSENT' | translate }}
       </div>
     </div>
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-text-muted-dark)] mt-5.5">{{ 'VISIBILITY_OF_SOCIAL_AND_HEALTHCARE_DATA' | translate }}:</p>
+    <p class="text_resp_sm text-[var(--ds-text-muted-dark)] mt-5.5">{{ 'VISIBILITY_OF_SOCIAL_AND_HEALTHCARE_DATA' | translate }}:</p>
     <div class="mt-4">
-      <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] cursor-pointer text-[var(--ds-text-muted-dark)]">
+      <div class="text_resp_sm cursor-pointer text-[var(--ds-text-muted-dark)]">
         <input type="checkbox" [(ngModel)]="visibilityOfData" class="mr-2">
       </div>
     </div>
@@ -51,39 +51,27 @@
   <div class="w-full h-[0.9px] bg-[var(--ds-gray-light)] mt-5.5 mb-3"></div>
   <div class="w-full flex flex-row items-center justify-start rounded-3xl bg-slate-200 h-12.5 px-0.5 gap-2">
     <img class="w-11 h-11 rounded-full" src="../../../../../assets/icons/info_icon.png" alt="">
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[#00265E]">
+    <p class="text_resp_sm text-[#00265E]">
       {{ 'THE_PATIENTS_EMAIL_ADDRESS_IS_MISSING._OPEN_THE_PATIENTS_BASIC_INFORMATION' | translate }}.
     </p>
   </div>
   <div class="mt-7">
-    <p class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] font-semibold text-[var(--ds-heading)]">{{ 'SMS_AND_EMAIL_CONSENTS' | translate }}</p>
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] font-semibold text-[var(--ds-heading)] mt-3.5">{{ 'THE_PATIENT_ALLOWS' | translate }}:</p>
+    <p class="text_resp_lg font-semibold text-[var(--ds-heading)]">{{ 'SMS_AND_EMAIL_CONSENTS' | translate }}</p>
+    <p class="text_resp_sm font-semibold text-[var(--ds-heading)] mt-3.5">{{ 'THE_PATIENT_ALLOWS' | translate }}:</p>
     <div class="mt-3.5 flex flex-col gap-3.5">
-      <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
+      <div class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
         <input type="checkbox" [(ngModel)]="remindersBySms" class="mr-2">
         {{ 'SENDING_REMINDERS_VIA_TEXT_MESSAGE' | translate }} ({{formattedReminderConsentDate}}, {{ 'SYSTEM' | translate }})
       </div>
-      <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
+      <div class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
         <input type="checkbox" [(ngModel)]="healthInfoBySms" class="mr-2">
         {{ 'SENDING_HEALTH_INFORMATION_VIA_TEXT_MESSAGE' | translate }} 
       </div>
-      <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
+      <div class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
         <input type="checkbox" [(ngModel)]="sendingEmails" class="mr-2">
         {{ 'SENDING_EMAILS' | translate }}
       </div>
     </div>
   </div>
 
-  <div>
-		<!-- Divider and buttons at the bottom -->
-		<div class="w-full h-[0.9px] bg-[var(--ds-gray-light)] mt-9 mb-5.5"></div>
-		<div class="flex justify-start gap-3.5">
-			<button class="px-5.5 py-2 bg-[var(--ds-primary-blue)] text-white font-semibold rounded-md hover:bg-blue-700 transition btn-shadow" type="button" (click)="save()">
-				<p class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]">{{ 'SAVE' | translate }}</p>
-			</button>
-			<button class="px-5.5 py-2 bg-[var(--ds-gray-blue)] text-[#1f2937] font-semibold rounded-md hover:bg-[var(--ds-muted-2)] transition btn-shadow" type="button">
-				<p class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]">{{ 'CLOSE' | translate }}</p>
-			</button>
-		</div>
-	</div>
 </div>

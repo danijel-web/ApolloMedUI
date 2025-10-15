@@ -14,41 +14,41 @@
   <div *ngIf="!isLoading && !error && patient" class="w-full">
     <div class="rounded-xl border border-[var(--ds-border-light)] bg-white max-w-[1152px] mx-auto">
       <div class="px-5.5 py-4.5 flex flex-row justify-between items-center bg-[var(--ds-bg-surface)] rounded-t-xl gap-3.5">
-        <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]">{{ 'PATIENT_BASIC_INFORMATION' | translate }}</div>
+        <div class="text_resp_lg">{{ 'PATIENT_BASIC_INFORMATION' | translate }}</div>
         <div class="flex items-center cursor-pointer self-auto leading-[21px]" (click)="viewPatientReview()">
-          <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] mr-1.5">{{ 'CLOSE' | translate }}</div>
+          <div class="text_resp_sm mr-1.5">{{ 'CLOSE' | translate }}</div>
           <mat-icon>close</mat-icon>
         </div>
       </div>
       <!-- Patient info title -->
       <div class="p-5.5 flex flex-row items-center justify-between gap-7 border-b-[var(--ds-gray-light)] border-b bg-white patient-info-title">
         <div class="flex flex-row items-center w-auto gap-2.5">
-          <div class="bg-[#d9dde2] rounded-md patient-info-icon">
-            <mat-icon class="!text-[#6f777e] 2xl:!text-[72px] !text-[64px]" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
+          <div class="patient-profile-icon">
+            <mat-icon>person</mat-icon>
           </div>
           <div class="mt-2.5 ml-5.5 patient-info-text">
-            <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] text-[var(--ds-heading)] font-medium">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} v, {{ patient.gender }}</div>
-            <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] mt-1.5 text-[var(--ds-text-muted-dark)] flex justify-start">{{ patient.fullName }}</div>
-            <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] mt-1.5 text-[var(--ds-text-muted-dark)] flex justify-start">{{ patient.patientId }}</div>
+            <div class="text_resp_lg text-[var(--ds-heading)] font-medium">{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} v, {{ patient.gender }}</div>
+            <div class="text_resp_md mt-1.5 text-[var(--ds-text-muted-dark)] flex justify-start">{{ patient.fullName }}</div>
+            <div class="text_resp_md mt-1.5 text-[var(--ds-text-muted-dark)] flex justify-start">{{ patient.patientId }}</div>
           </div>
         </div>
         <div class="flex md:flex-row flex-col justify-between items-start gap-2 w-auto">
           <div class="flex flex-col gap-2">
             <div class="flex flex-row items-center gap-2 leading-[21px]">
-              <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] leading-[16.5px] text-[var(--ds-heading)] w-22">{{ 'EDITED' | translate }}</div>
-              <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] leading-[16.5px] text-[#717680]">11.03.2022 09:34</div>
+              <div class="text_resp_sm text-[var(--ds-heading)] w-22">{{ 'EDITED' | translate }}</div>
+              <div class="text_resp_sm text-[#717680]">11.03.2022 09:34</div>
             </div>
             <div class="flex flex-row items-center gap-2 leading-[21px]">
-              <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] leading-[16.5px] text-[var(--ds-heading)] w-22">{{ 'VRK_UPDATE' | translate }}</div>
-              <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] leading-[16.5px] text-[#717680]">03.17.2020 14:42</div>
+              <div class="text_resp_sm text-[var(--ds-heading)] w-22">{{ 'VRK_UPDATE' | translate }}</div>
+              <div class="text_resp_sm text-[#717680]">03.17.2020 14:42</div>
             </div>
             <div class="flex flex-row items-center gap-2 leading-[21px]">
-              <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] leading-[16.5px] text-[var(--ds-heading)] w-22">{{ 'CHECKED' | translate }}</div>
-              <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] leading-[16.5px] text-[#717680]">09.15.2018 17:04</div>
+              <div class="text_resp_sm text-[var(--ds-heading)] w-22">{{ 'CHECKED' | translate }}</div>
+              <div class="text_resp_sm text-[#717680]">09.15.2018 17:04</div>
             </div>
           </div>
           <div class="flex ml-5.5">
-            <div class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] !bg-[#CEE7FE] !rounded-md px-4.5 py-1 text-[#1E3E6E] font-medium">{{ 'CHECKED' | translate }}</div>
+            <div class="text_resp_xs !bg-[#CEE7FE] !rounded-md px-4.5 py-1 text-[#1E3E6E] font-medium">{{ 'CHECKED' | translate }}</div>
           </div>
         </div>
       </div>
@@ -65,41 +65,58 @@
               (click)="selectMenu(i)">
               <div *ngIf="selectedMenuIndex == i" class="w-2 h-[33.3px] bg-[#66B5FF] rounded-r-md md:block hidden"></div>
               <div *ngIf="selectedMenuIndex != i" class="w-2 md:block hidden"></div>
-              <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">{{ item | translate }}</p>
+              <p class="text_resp_sm">{{ item | translate }}</p>
             </div>
           </ng-container>
         </div>
         <!-- Right content area -->
-        <div class="flex-1 p-5.5 overflow-y-auto bg-white rounded-b-xl" [ngStyle]="{ height: patientProfileHeight }">
-          <ng-container [ngSwitch]="selectedMenuIndex">
-            <div *ngSwitchCase="0">
-              <app-patient-basic-info [patient]="patient"></app-patient-basic-info>
+        <div class="flex-1 bg-white rounded-b-xl height_resp_patient_profile">
+          <div class="h-full flex flex-col">
+            <!-- Content area that takes up available space -->
+            <div class="p-5.5 overflow-y-auto height_resp_content">
+              <ng-container [ngSwitch]="selectedMenuIndex">
+                <div *ngSwitchCase="0">
+                  <app-patient-basic-info [patient]="patient"></app-patient-basic-info>
+                </div>
+                <div *ngSwitchCase="1">
+                    <app-contacts-organizations [patient]="patient" />
+                </div>
+                <div *ngSwitchCase="2">
+                    <app-disclusures-consents [patient]="patient" />
+                </div>
+                <div *ngSwitchCase="3">
+                  <app-expressions-of-will [patient]="patient" />
+                </div>
+                <div *ngSwitchCase="4">
+                  <app-responsible-nurses-doctors [patient]="patient" />
+                </div>
+                <div *ngSwitchCase="5">
+                  <app-client-groups [patient]="patient" />
+                </div>
+                <div *ngSwitchCase="6">
+                  <app-prohibitions [patient]="patient" />
+                </div>
+                <div *ngSwitchCase="7">
+                  <app-prescription-related-restrictions [patient]="patient" />
+                </div>
+                <div *ngSwitchCase="8">
+                  <app-other-info [patient]="patient" />
+                </div>
+              </ng-container>
             </div>
-            <div *ngSwitchCase="1">
-                <app-contacts-organizations [patient]="patient" />
+            <!-- Fixed Save and Close buttons at the bottom -->
+            <div class="px-5.5 pb-5.5 flex-shrink-0">
+              <div class="w-full h-[0.9px] bg-[#f0f0f0] mb-5.5"></div>
+              <div class="flex justify-start gap-3.5">
+                <button class="px-5.5 py-2 bg-[var(--ds-primary-blue)] text-white font-medium rounded-md hover:bg-blue-700 transition btn-shadow" type="button" (click)="saveCurrentTab()">
+                  <p class="text_resp_xs">{{ 'SAVE' | translate }}</p>
+                </button>
+                <button class="px-5.5 py-2 bg-[var(--ds-gray-blue)] text-[#1f2937] font-medium rounded-md hover:bg-[var(--ds-muted-2)] transition btn-shadow" type="button" (click)="viewPatientReview()">
+                  <p class="text_resp_xs">{{ 'CLOSE' | translate }}</p>
+                </button>
+              </div>
             </div>
-            <div *ngSwitchCase="2">
-                <app-disclusures-consents [patient]="patient" />
-            </div>
-            <div *ngSwitchCase="3">
-              <app-expressions-of-will [patient]="patient" />
-            </div>
-            <div *ngSwitchCase="4">
-              <app-responsible-nurses-doctors [patient]="patient" />
-            </div>
-            <div *ngSwitchCase="5">
-              <app-client-groups [patient]="patient" />
-            </div>
-            <div *ngSwitchCase="6">
-              <app-prohibitions [patient]="patient" />
-            </div>
-            <div *ngSwitchCase="7">
-              <app-prescription-related-restrictions [patient]="patient" />
-            </div>
-            <div *ngSwitchCase="8">
-              <app-other-info [patient]="patient" />
-            </div>
-          </ng-container>
+          </div>
         </div>
       </div>
     </div>
