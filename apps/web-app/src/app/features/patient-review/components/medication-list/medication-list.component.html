@@ -1,4 +1,5 @@
-<div class="px-5 pb-9 h-[calc(100vh-100px)] overflow-auto hide-scrollbar" [ngStyle]="{ width: medicationListWidth }">
+<div class="px-5 pb-9 h-[calc(100vh-100px)] overflow-auto hide-scrollbar
+  w-full lg:w-[calc(100vw-240px)] xl:w-[calc(100vw-490px)] 2xl:w-full">
   <div class="flex flex-row">
     <div class="flex flex-row items-center cursor-pointer p-2 gap-2.5 transition bg-white rounded-md border border-[#F6F6F6] btn-shadow"
       (click)="closeMedicationList()">
@@ -16,7 +17,7 @@
   <p class="2xl:!text-[21.5px] !text-[19px] 2xl:!leading-[28.5px] !leading-[25.5px]
             text-[var(--ds-text-dark-secondary)] font-semibold mt-5">{{ 'MEDICATION_LIST' | translate }}</p>
   <div class="mt-5 bg-white border border-[var(--ds-border-light)] rounded-xl p-5">
-    <div class="justify-start gap-3 mb-5 flex" [ngClass]="(screenWidth > 1045 && screenWidth < 1123) || screenWidth < 600 ? 'grid grid-cols-2' : 'flex'">
+    <div class="justify-start gap-3 mb-5 flex sm:flex md:grid md:grid-cols-2 lg:flex xl:grid xl:grid-cols-2 2xl:flex">
       <button class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] 
                 btn-shadow bg-[var(--ds-gray-blue)] text-[var(--ds-text-secondary)] px-4 py-2.5 rounded-md font-semibold cursor-pointer" (click)="showAddDrugModal = true">{{ 'NEW_MEDICINE' | translate }}</button>
       <button class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] 
@@ -33,7 +34,7 @@
         !text-[#707070]">present_to_all</mat-icon>
         <div class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] text-[#707070]">{{ 'SORT' | translate }}</div>
       </div>
-      <div class="grid items-start justify-between gap-5" [ngClass]="gridColsClass">
+      <div class="grid items-start justify-between gap-5 grid-cols-2 sm:grid-cols-3 xl:grid-cols-5">
         <div class="flex flex-col gap-1">
           <div class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] block text-[var(--ds-text-dark)] font-semibold">{{ 'MEDICATION_GROUP' | translate }}</div>
           <div class="flex flex-row items-start gap-2.5 mt-0.5">
@@ -156,7 +157,7 @@
           <div *ngIf="lastModifiedDateError" class="text-red-500 text-xs">{{ lastModifiedDateErrorMessage | translate }}</div>
         </div>
       </div>
-      <div class="grid items-end justify-between gap-5" [ngClass]="gridColsClass">
+      <div class="grid items-end justify-between gap-5 grid-cols-2 sm:grid-cols-3 xl:grid-cols-5">
         <div class="flex flex-col items-start gap-2.5 flex-1 min-w-0">
           <div class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] block font-semibold text-[var(--ds-text-dark)]">{{ 'BY_DIAGNOSIS' | translate }}</div>
           <div class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] block text-[#323232]">{{ 'ROUTE_OF_ADMINISTRATION' | translate }}</div>

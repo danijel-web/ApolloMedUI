@@ -1,11 +1,11 @@
 <app-top-menu></app-top-menu>
 
-<div class="flex flex-col gap-[var(--gap_29)] px-[var(--px_180)] py-[var(--py_32)]">
+<div class="flex flex-col gap-7 px-[150px] py-8">
 
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
-    <mat-spinner diameter="30" class="mx-[var(--mx_auto)]"></mat-spinner>
-    <p class="mt-[var(--mt_8)] text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+    <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
+    <p class="mt-2 text-[#4b5563]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
@@ -15,35 +15,29 @@
 
   <div 
   *ngIf="!isLoading && !error" 
-  class="flex w-full gap-[var(--gap_40)] flex-row">
-    <div class="flex flex-col gap-[var(--gap_24)] px-[var(--px_32)] py-[var(--py_24)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_4)] w-full">
-      <div class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
-                  font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'WORKING_HOURS' | translate }}</div>
-      <div class="flex  items-center flex-row gap-[var(--gap_24)]">
-        <div class="flex flex-col gap-[var(--gap_10)] cursor-pointer flex-1">
-          <div class="3xl:!text-[18px] 2xl:!text-[16px !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-                      text-[var(--color-content_1)]">{{ 'SELECT_USER' | translate }}</div>
+  class="flex w-full gap-9 flex-row">
+    <div class="flex flex-col gap-6 px-7 py-5.5 bg-white rounded-xl border border-[var(--ds-gray-light)] w-full">
+      <div class="text-lg 2xl:text-xl font-semibold text-[var(--ds-heading)]">{{ 'WORKING_HOURS' | translate }}</div>
+      <div class="flex items-center flex-row gap-6">
+        <div class="flex flex-col gap-2.5 cursor-pointer flex-1">
+          <div class="text-sm 2xl:text-base text-[var(--ds-text-muted-dark)]">{{ 'SELECT_USER' | translate }}</div>
           <app-select [options]="userOptions" [(value)]="user" [placeholder]="'SELECT_USER' | translate" (valueChange)="setMonthDays()"></app-select>
         </div>
-        <div class="flex flex-col gap-[var(--gap_10)] cursor-pointer flex-1">
-          <div class="3xl:!text-[18px] 2xl:!text-[16px !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-                      text-[var(--color-content_1)]">{{ 'SELECT_YEAR' | translate }}</div>
+        <div class="flex flex-col gap-2.5 cursor-pointer flex-1">
+          <div class="text-sm 2xl:text-base text-[var(--ds-text-muted-dark)]">{{ 'SELECT_YEAR' | translate }}</div>
           <app-select [options]="yearOptions" [(value)]="year" [placeholder]="'Select year'" (valueChange)="setMonthDays()"></app-select>
         </div>
-        <div class="flex flex-col gap-[var(--gap_10)] cursor-pointer flex-1">
-          <div class="3xl:!text-[18px] 2xl:!text-[16px !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-                      text-[var(--color-content_1)]">{{ 'SELECT_MONTH' | translate }}</div>
+        <div class="flex flex-col gap-2.5 cursor-pointer flex-1">
+          <div class="text-sm 2xl:text-base text-[var(--ds-text-muted-dark)]">{{ 'SELECT_MONTH' | translate }}</div>
           <app-select [options]="monthOptions" [(value)]="month" [placeholder]="'Select month'" (valueChange)="setMonthDays()"></app-select>
         </div>
       </div>
     </div>
-    <div class="flex flex-col gap-[var(--gap_21)] py-[var(--py_32)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] border border-[var(--color-content_4)] px-[var(--px_60)]">
-      <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-       font-[var(--font_semi)] text-[var(--color-content_76)] text-center">{{ 'ADD_AVAILABLE_HOURS_TO_CALENDAR' | translate }}</div>
-      <div class="py-[var(--py_12)] px-[var(--px_16)] bg-[var(--color-content_74)] rounded-[var(--rounded_6)] cursor-pointer flex flex-row items-center justify-center">
-        <mat-icon class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] !w-[var(--w_16)] !h-[var(--h_16)] !text-[var(--color-content_73)]">add</mat-icon>
-        <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
-         font-[var(--font_semi)] !text-[var(--color-content_73)]">{{ 'ADD_NEW_AVAILABILITY' | translate }}</div>
+    <div class="flex flex-col gap-5 py-8 bg-white rounded-xl border border-[var(--ds-gray-light)] px-[54px]">
+      <div class="text-base 2xl:text-lg font-semibold text-[var(--ds-heading)] text-center">{{ 'ADD_AVAILABLE_HOURS_TO_CALENDAR' | translate }}</div>
+      <div class="py-3 px-4 bg-[var(--ds-primary-blue)] rounded-md cursor-pointer flex flex-row items-center justify-center">
+        <mat-icon class="text-xs 2xl:text-sm !w-4 !h-4 !text-white">add</mat-icon>
+        <div class="text-xs 2xl:text-sm font-semibold !text-white">{{ 'ADD_NEW_AVAILABILITY' | translate }}</div>
       </div>
     </div>
   </div>
@@ -53,25 +47,22 @@
         <thead>
           <tr>
             <th>
-              <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] 
-              w-[var(--w_80)] font-[var(--font_semi)] text-[var(--color-content_76)] py-[var(--py_6)] text-center bg-[var(--color-content_73)] border border-[var(--color-content_4)] rounded-tl-[var(--rounded_8)]">{{ 'DAY' | translate }}</div>
+              <div class="text-xs 2xl:text-sm w-20 font-semibold text-[var(--ds-heading)] py-1.5 text-center bg-white border border-[var(--ds-gray-light)] rounded-tl-lg">{{ 'DAY' | translate }}</div>
             </th>
             <th *ngFor="let index of monthDays; let last = last">
-              <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] 
-              w-[var(--w_100)] py-[var(--py_6)] text-[var(--color-content_76)] text-center bg-[var(--color-content_73)] border-t border-b border-r border-[var(--color-content_4)]" [ngClass]="{ 'rounded-tr-[var(--rounded_8)]': last }">{{ index }}</div>
+              <div class="text-xs 2xl:text-sm w-[90px] py-1.5 text-[var(--ds-heading)] text-center bg-white border-t border-b border-r border-[var(--ds-gray-light)]" [ngClass]="{ 'rounded-tr-lg': last }">{{ index }}</div>
             </th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let time of times; let lastTime = last; let i = index" [ngStyle]="{ 'background': (i % 2 === 1) ? 'white' : 'var(--color-content_10)'}">
+          <tr *ngFor="let time of times; let lastTime = last; let i = index" [ngStyle]="{ 'background': (i % 2 === 1) ? 'white' : '#F6F6F6'}">
             <td>
-              <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] 
-              font-[var(--font_semi)] text-[var(--color-content_76)] h-[var(--h_35)] text-center border-l border-r border-b border-[var(--color-content_4)] flex items-center justify-center bg-[var(--color-content_73)]" [ngClass]="{ 'rounded-bl-[var(--rounded_8)]': lastTime }">{{ time }}</div>
+              <div class="text-xs 2xl:text-sm font-semibold text-[var(--ds-heading)] h-[31.5px] text-center border-l border-r border-b border-[var(--ds-gray-light)] flex items-center justify-center bg-white" [ngClass]="{ 'rounded-bl-lg': lastTime }">{{ time }}</div>
             </td>
             <td *ngFor="let index of monthDays; let lastMonthDay = last">
-              <div class="border-b border-r border-[var(--color-content_4)] h-[var(--h_35)]"
-                   [ngClass]="{ 'rounded-br-[var(--rounded_8)]': lastTime && lastMonthDay }"
-                   [ngStyle]="{ 'background': isWorkHourActive(index, time) ? 'var(--color-content_47)' : '' }">
+              <div class="border-b border-r border-[var(--ds-gray-light)] h-[31.5px]"
+                   [ngClass]="{ 'rounded-br-lg': lastTime && lastMonthDay }"
+                   [ngStyle]="{ 'background': isWorkHourActive(index, time) ? '#66B5FF' : '' }">
               </div>
             </td>
           </tr>

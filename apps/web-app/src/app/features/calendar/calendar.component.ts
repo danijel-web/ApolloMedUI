@@ -173,18 +173,6 @@ export class CalendarComponent implements OnInit {
 
   
 
-  get responsiveClasses(): string {
-    if (this.screenWidth < 550) {
-      return 'flex-col gap-[var(--gap_8)] items-center';
-    } else if (this.screenWidth < 870 && this.screenWidth >= 550) {
-      return 'absolute right-[var(--right_40)] rop-[var(--top_40)] flex-col gap-[var(--gap_8)]';
-    } else if (this.screenWidth < 1170 && this.screenWidth >= 870) {
-      return 'gap-[var(--gap_20)] flex-row items-center absolute right-[var(--right_40)] rop-[var(--top_40)]';
-    } else {
-      return 'gap-[var(--gap_52)] flex-row items-center absolute right-[var(--right_40)] rop-[var(--top_40)]';
-    }
-  }
-
   // Get the Date object from the string
   get selectedDateObj(): Date | null {
     if (!this.selectedDate) return null;

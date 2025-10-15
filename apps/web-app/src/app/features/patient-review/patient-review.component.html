@@ -15,8 +15,7 @@
 
     <!-- leftSidebar start -->
     <div *ngIf="currentOpenSidebar === null; else showSidebarButtons"
-    class="flex-col !flex-shrink-0 gap-6 w-[315px] overflow-y-auto hide-scrollbar pb-10 left-sidebar-drag-scroll"
-    [ngClass]="windowWidth < 1045 ? 'hidden' : 'flex'"
+    class="hidden lg:flex flex-col !flex-shrink-0 gap-6 w-[315px] overflow-y-auto hide-scrollbar pb-10 left-sidebar-drag-scroll"
     [ngStyle]="{ height: 'calc(100vh - 96px)' }"
     (mousedown)="onLeftSidebarMouseDown($event)"
     (mousemove)="onLeftSidebarMouseMove($event)"
@@ -73,13 +72,11 @@
     </div>
 
     <ng-template #showSidebarButtons>
-      <button *ngIf="!openPatientInfo && windowWidth > 768" (click)="openPatientInfoSidebar()"
-        class="!z-120 !absolute top-0 show-left-sidebar-btn bg-white border border-[var(--ds-border-light)] rounded shadow hover:bg-[var(--ds-bg-muted)] flex items-center h-[250px] left-[-22px]">
+      <button *ngIf="!openPatientInfo" class="hidden md:flex !z-120 !absolute top-0 show-left-sidebar-btn bg-white border border-[var(--ds-border-light)] rounded shadow hover:bg-[var(--ds-bg-muted)] items-center h-[250px] left-[-22px]" (click)="openPatientInfoSidebar()">
         <mat-icon class="!mr-0 !text-[var(--ds-text-secondary)]">keyboard_double_arrow_right</mat-icon>
       </button>
 
-      <button *ngIf="!openPatientDiag && windowWidth > 768" (click)="openPatientDiagSidebar()"
-        class="!z-120 !absolute top-[315px] show-left-sidebar-btn bg-white border border-[var(--ds-border-light)] rounded shadow hover:bg-[var(--ds-bg-muted)] flex items-center h-[425px] left-[-22px]">
+      <button *ngIf="!openPatientDiag" class="hidden md:flex !z-120 !absolute top-[315px] show-left-sidebar-btn bg-white border border-[var(--ds-border-light)] rounded shadow hover:bg-[var(--ds-bg-muted)] items-center h-[425px] left-[-22px]" (click)="openPatientDiagSidebar()">
         <mat-icon class="!mr-0 !text-[var(--ds-text-secondary)]">keyboard_double_arrow_right</mat-icon>
       </button>
     </ng-template>
@@ -98,8 +95,12 @@
 
     <ng-template #dontShowMedicationList>
       <div class="flex flex-col overflow-hidden min-w-0"
-      [ngClass]=" currentOpenSidebar != null ? 'pl-[50px] pr-[30px]': 'px-6'"
-      [ngStyle]="{ width: dontShowMedicationListWidth }">
+      [ngClass]="{
+        'pl-[50px] pr-[30px]': currentOpenSidebar != null,
+        'px-6': currentOpenSidebar == null,
+        'w-full md:w-[calc(100vw-310px)] xl:w-[calc(100vw-630px)]': currentOpenSidebar !== null,
+        'w-full xl:w-[calc(100vw-560px)] 2xl:w-[calc(100vw-625px)]': currentOpenSidebar === null
+      }">
         <app-department-h-bar
           class="w-full relative sticky top-0 z-10 bg-white rounded-xl department-h-bar-drag-scroll"
           (mousedown)="onDepartmentHBarMouseDown($event)"
@@ -109,7 +110,7 @@
           (specialtyClick)="onDepartmentCodeSelected($event)"
           [selectedCode]="selectedDepartmentCode">
         </app-department-h-bar>
-        <div class="mt-10 overflow-y-auto pb-10 hide-scrollbar dontshowmedicationlist-main-drag-scroll" [ngStyle]="{ height: dontShowMedicationListMainHeight }"
+        <div class="mt-10 overflow-y-auto pb-10 hide-scrollbar dontshowmedicationlist-main-drag-scroll h-[calc(100vh-225px)] sm:h-[calc(100vh-235px)] md:h-[calc(100vh-245px)] lg:h-[calc(100vh-260px)] xl:h-[calc(100vh-280px)] 2xl:h-[calc(100vh-305px)]"
           (mousedown)="onDontShowMedicationListMainMouseDown($event)"
           (mousemove)="onDontShowMedicationListMainMouseMove($event)"
           (mouseup)="onDontShowMedicationListMainMouseUp($event)"
@@ -302,9 +303,8 @@
     <!-- main content end -->
 
     <!-- quick action start-->
-    <div class="overflow-y-auto w-[252px] pb-10 hide-scrollbar flex-shrink-0 quick-actions-drag-scroll"
+    <div class="overflow-y-auto w-[252px] pb-10 hide-scrollbar flex-shrink-0 quick-actions-drag-scroll hidden md:block"
     [ngStyle]="{ height: eventId ? 'calc(100vh - 96px)' : '192px' }"
-    [ngClass]="windowWidth < 875 ? 'hidden' : 'block'"
       (mousedown)="onQuickActionsMouseDown($event)"
       (mousemove)="onQuickActionsMouseMove($event)"
       (mouseup)="onQuickActionsMouseUp($event)"
@@ -379,7 +379,12 @@
   <div class="fixed top-[65px] right-0 bg-white shadow-lg border-l border-[var(--ds-border-light)] z-100 transform transition-transform duration-300 ease-in-out"
     [class.translate-x-0]="currentOpenSidebar !== null"
     [class.translate-x-full]="currentOpenSidebar === null"
-    [ngStyle]="{ width: rightSidebarWidth, height: rightSidebarHeight }">
+    [ngClass]="{
+      'w-0': currentOpenSidebar === null,
+      'w-[300px] xl:w-[612px]': currentOpenSidebar !== null && currentOpenSidebar !== 'examination_treatment_certificate_kela' && currentOpenSidebar !== 'statement_treatment_fees_kela',
+      'w-[calc(100vw-100px)]': currentOpenSidebar === 'examination_treatment_certificate_kela' || currentOpenSidebar === 'statement_treatment_fees_kela'
+    }"
+    [ngStyle]="{ height: rightSidebarHeight }">
     <div class="h-full flex flex-col">
       <div class="pl-6 pt-2.5 pb-2 pr-5 flex items-center bg-[var(--ds-bg-subtle)]">
         <mat-icon (click)="closeRightSidebar()" class="!rotate-180 !cursor-pointer">arrow_forward</mat-icon>
@@ -710,7 +715,7 @@
   </div>
 
   <!-- Overlay and leftSidebar for First Card  -->
-  <div *ngIf="openPatientInfo && windowWidth > 768" class="fixed inset-0 z-40">
+  <div *ngIf="openPatientInfo" class="hidden md:block fixed inset-0 z-40">
     <div class="fixed top-[95px] left-0 z-50 flex flex-row">
       <div class="!rounded-none !bg-white p-6 !w-[315px]">
         <div class="!text-[16px] !leading-[21.5px]
@@ -748,7 +753,7 @@
     </div>
   </div>
   <!-- Overlay and leftSidebar for Second Card -->
-  <div *ngIf="openPatientDiag && windowWidth > 768" class="fixed inset-0 z-40">
+  <div *ngIf="openPatientDiag" class="hidden md:block fixed inset-0 z-40">
     <div class="fixed top-[410px] left-0 z-50 flex flex-row">
       <mat-card class="!rounded-none !bg-white p-6 !w-[315px]">
         <div class="flex flex-col gap-2">
@@ -822,17 +827,15 @@
     </div>
   </div>
 
-  <!-- Floating Button for Patient Info (show <1280px) -->
-  <div class="bottom-6 right-6 z-50 flex flex-col gap-4"
-  [ngClass]="windowWidth < 1045 ? 'fixed' : 'hidden'">
+  <!-- Floating Button for Patient Info (show <1024px) -->
+  <div class="fixed lg:hidden bottom-6 right-6 z-50 flex flex-col gap-4">
     <button (click)="toggleSidebar()"
       class="lg:w-[56px] lg:h-[56px] w-[42px] h-[42px] z-50 bg-[var(--ds-primary-blue)] cursor-pointer text-white rounded-full lg:p-4 pt-2.5 shadow-lg hover:bg-[var(--ds-primary-blue-hover)] transition-colors duration-200">
       <mat-icon class="lg:!text-[24px] !text-[20px] !mr-0">account_circle</mat-icon>
     </button>
   </div>
-  <!-- Floating Button for Quick Actions (show <1024px) -->
-  <div class="bottom-[96px] right-6 z-50 flex flex-col gap-4"
-  [ngClass]="windowWidth < 875 ? 'fixed' : 'hidden'">
+  <!-- Floating Button for Quick Actions (show <768px) -->
+  <div class="fixed md:hidden bottom-[96px] right-6 z-50 flex flex-col gap-4">
     <button
       class="lg:w-[56px] lg:h-[56px] w-[42px] h-[42px] z-50 bg-[var(--ds-primary-blue)] cursor-pointer text-white rounded-full lg:p-4 pt-2.5 shadow-lg hover:bg-[var(--ds-primary-blue-hover)] transition-colors duration-200"
       (click)="showMobileMedicalSidebar = true">
