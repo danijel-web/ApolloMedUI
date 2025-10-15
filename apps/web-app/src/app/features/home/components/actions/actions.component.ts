@@ -11,7 +11,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 @Component({
   selector: 'app-actions',
   imports: [TranslateModule, SharedUiModule, RouterModule, MatProgressSpinnerModule],
-  templateUrl: './actions.component.html', 
+  templateUrl: './actions.component.html',
   styleUrls: ['./actions.component.scss'],
 })
 export class ActionsComponent implements OnInit {
@@ -34,6 +34,7 @@ export class ActionsComponent implements OnInit {
 
   ngOnInit() {
     this.screenWidth = window.innerWidth;
+    this.isLoading = true;
     this.shortcutService.getShortcutList().subscribe({
       next: (res: any) => {
         const allShortcuts = res.data.map((item: any) => ({
@@ -49,19 +50,22 @@ export class ActionsComponent implements OnInit {
             // Update isActive for shortcuts that exist in user's list
             this.actions = allShortcuts.map(shortcut => ({
               ...shortcut,
-              isActive: userShortcuts.some((userShortcut: any) => 
+              isActive: userShortcuts.some((userShortcut: any) =>
                 userShortcut.screenUrl === shortcut.destination
               )
             }));
+            this.isLoading = false;
           },
           error: (err) => {
             console.error('Error loading user shortcuts:', err);
             this.actions = allShortcuts;
+            this.isLoading = false;
           }
         });
       },
       error: (err) => {
         console.error('Error loading shortcuts:', err);
+        this.isLoading = false;
       }
     });
   }

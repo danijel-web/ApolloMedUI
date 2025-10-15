@@ -6,11 +6,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { PatientService } from '../../../../services/patient/patient.service';
 import { ShortcutService } from 'apps/web-app/src/app/services/shortcut/shortcut.service';
 import { HomeService } from '../../../../services/api/home.service';
+import { FormsModule } from '@angular/forms';
 
 
 @Component({
   selector: 'app-recent-patients',
-  imports: [SharedUiModule, TranslateModule, RouterModule],
+  imports: [SharedUiModule, TranslateModule, RouterModule, FormsModule],
   templateUrl: './recent-patients.component.html',
   styleUrl: './recent-patients.component.scss'
 

@@ -92,5 +92,9 @@
 </mat-toolbar>
 
 <!-- Search Modal -->
-<!-- <app-search-modal [isOpen]="isSearchModalOpen"  (closeModal)="onCloseSearchModal()">
-</app-search-modal> -->
+<app-search-modal 
+  [isOpen]="isSearchModalOpen"
+  [initialSearchTerm]="currentSearchTerm"
+  (closeModal)="onCloseSearchModal()"
+  (searchResultClick)="onSearchResultClick($event)">
+</app-search-modal>
