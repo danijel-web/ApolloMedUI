@@ -108,7 +108,6 @@ interface PatientEventVisitNotes {
 })
 export class PatientReviewComponent implements OnInit {
   @Output() selectedChange = new EventEmitter<string[]>();
-  windowWidth: number = window.innerWidth;
 
   isLoading: boolean = false;
   error: string | null = null;
@@ -219,16 +218,6 @@ export class PatientReviewComponent implements OnInit {
         localStorage.removeItem('shortcut_destination');
       }, 100); // Small delay to ensure animation works
     }
-
-    window.addEventListener('resize', this.onResize.bind(this));
-  }
-
-  ngOnDestroy(): void {
-    window.removeEventListener('resize', this.onResize.bind(this));
-  }
-
-  onResize() {
-    this.windowWidth = window.innerWidth;
   }
 
   private loadPatientData(): void {
@@ -876,40 +865,6 @@ export class PatientReviewComponent implements OnInit {
       this.closeRightSidebar();
     }
   }
-
-  get rightSidebarWidth(): string {
-
-    if(this.currentOpenSidebar === 'examination_treatment_certificate_kela' || this.currentOpenSidebar === 'statement_treatment_fees_kela') {
-      return 'calc(100vw - 100px)';
-    } else if(this.currentOpenSidebar === null){
-      return '0';
-    } else if(this.windowWidth < 1340) {
-      return '300px';
-    } else {
-      return '612px';
-    }
-  }
-
-  get dontShowMedicationListWidth(): string {
-    if (this.currentOpenSidebar !== null) {
-      if (this.windowWidth > 1340) {
-        return `calc(100vw - 630px)`;
-      } else if (this.windowWidth < 750) {
-        return '100%'
-     } else {
-        return `calc(100vw - 310px)`;
-      }
-    } else {
-      if(this.windowWidth > 1536) {
-        return `calc(100vw - 625px)`
-      } else if(this.windowWidth > 1280) {
-        return `calc(100vw - 560px)`
-      } else {
-        return '100%'
-      }
-    }
-  }
-
 
   get rightSidebarHeight(): string {
     return 'calc(100vh - 65px)';
@@ -2287,52 +2242,6 @@ export class PatientReviewComponent implements OnInit {
     return document.querySelector('.department-h-bar-drag-scroll') as HTMLElement;
   }
 
-  get dontShowMedicationListMainHeight(): string {
-    if (this.windowWidth > 1536) {
-      return 'calc(100vh - 305px)';
-    } else if (this.windowWidth > 1280) {
-      return 'calc(100vh - 280px)';
-    } else if (this.windowWidth > 1024) {
-      return 'calc(100vh - 260px)';
-    } else if (this.windowWidth > 768) {
-      return 'calc(100vh - 245px)';
-    } else if (this.windowWidth > 640) {
-      return 'calc(100vh - 235px)';
-    } else {
-      return 'calc(100vh - 225px)';
-    }
-  }
-
-  /**
-   * Returns the flex direction for the filter buttons based on sidebar and window width rules.
-   */
-  get filterButtonFlexDirection(): 'row' | 'col' {
-    if (this.currentOpenSidebar == null) {
-      if (this.windowWidth > 1175) {
-        return 'row';
-      } else if (this.windowWidth <= 1175 && this.windowWidth > 1045) {
-        return 'col';
-      } else if (this.windowWidth <= 1045 && this.windowWidth > 1000) {
-        return 'row';
-      } else if (this.windowWidth <= 1000 && this.windowWidth > 875) {
-        return 'col';
-      } else if (this.windowWidth <= 875 && this.windowWidth > 660) {
-        return 'row';
-      } else {
-        return 'col';
-      }
-    } else {
-      if (this.windowWidth > 1370) {
-        return 'row';
-      } else if (this.windowWidth <= 1370 && this.windowWidth > 1340) {
-        return 'col';
-      } else if ( this.windowWidth <= 1000 ) {
-        return 'col';
-      } else {
-        return 'row';
-      }
-    }
-  }
 
   /**
    * Helper to extract data from API response, handling both { data: ... } and direct object responses

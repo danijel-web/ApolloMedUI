@@ -18,12 +18,7 @@
     <div class="2xl:text-[21.5px] text-[19px] 2xl:leading-[28.5px] leading-[25.5px]
      font-semibold text-[var(--ds-heading)]">{{ 'CALENDAR' | translate }}</div>
 
-    <div class="flex" [ngClass]="{
-        'flex-col gap-2 items-center': screenWidth < 550,
-        'absolute right-10 top-10 flex-col gap-2': screenWidth >= 550 && screenWidth < 870,
-        'gap-5 flex-row items-center absolute right-10 top-10': screenWidth >= 870 && screenWidth < 1170,
-        'gap-[46.8px] flex-row items-center absolute right-10 top-10': screenWidth >= 1170
-      }">
+    <div class="flex flex-col gap-2 items-center sm:absolute sm:right-10 sm:top-10 sm:flex-col sm:gap-2 md:gap-5 md:flex-row md:items-center lg:gap-12">
       <div class="flex flex-row items-center gap-4">
             <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
             text-[var(--ds-heading)]">{{ 'SELECT_USER' | translate }}</div>
@@ -77,16 +72,10 @@
               <div class="absolute top-[14px] right-0 w-2.5 h-50 bg-[var(--ds-gray-light)]"></div>
             </div>
           </div>
-          <div *ngIf="timeLineShow" class="absolute z-100 flex items-center" [ngClass]="screenWidth < 640 ? 'left-[65px]' : screenWidth < 768 ? 'left-[64px]' : screenWidth < 1024 ? 'left-[75px]' : screenWidth < 1280 ? 'left-[90px]' : screenWidth < 1536 ? 'left-[105px]' : 'left-[118px]'"
+          <div *ngIf="timeLineShow" class="absolute z-100 flex items-center left-[65px] sm:left-[64px] md:left-[75px] lg:left-[90px] xl:left-[105px] 2xl:left-[118px]"
             [style.top]="clickHistory + 'px'">
             <div class="w-7.5 h-7.5 rounded-full bg-[var(--ds-text-secondary)]"></div>
-            <div class="h-[2px] bg-[#66B5FF] z-100" 
-            [ngClass]="screenWidth < 640 ? 'w-[calc(100vw-155px)]' : 
-            screenWidth < 768 ? 'w-[calc(100vw-153px)]' : 
-            screenWidth < 1024 ? 'w-[calc(100vw-227px)]' : 
-            screenWidth < 1280 ? 'w-[calc(100vw-307px)]' : 
-            screenWidth < 1536 ? 'w-[calc(100vw-405px)]' : 
-            'w-[calc(100vw-485px)]'" ></div>
+            <div class="h-[2px] bg-[#66B5FF] z-100 w-[calc(100vw-155px)] sm:w-[calc(100vw-153px)] md:w-[calc(100vw-227px)] lg:w-[calc(100vw-307px)] xl:w-[calc(100vw-405px)] 2xl:w-[calc(100vw-485px)]"></div>
           </div>
           <!-- Calendar grid --> 
           <div class="ml-[57.6px] overflow-x-auto">
