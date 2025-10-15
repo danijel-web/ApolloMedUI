@@ -17,33 +17,27 @@
   *ngIf="!isLoading && !error" 
   class="flex w-full gap-9 flex-row">
     <div class="flex flex-col gap-6 px-7 py-5.5 bg-white rounded-xl border border-[var(--ds-gray-light)] w-full">
-      <div class="2xl:text-[21.5px] text-[19px] 2xl:leading-[28.5px] leading-[25.5px]
-                  font-semibold text-[var(--ds-heading)]">{{ 'WORKING_HOURS' | translate }}</div>
+      <div class="text-lg 2xl:text-xl font-semibold text-[var(--ds-heading)]">{{ 'WORKING_HOURS' | translate }}</div>
       <div class="flex items-center flex-row gap-6">
         <div class="flex flex-col gap-2.5 cursor-pointer flex-1">
-          <div class="2xl:text-base text-[14.5px] 2xl:leading-[21.5px] leading-[19px] 
-                      text-[var(--ds-text-muted-dark)]">{{ 'SELECT_USER' | translate }}</div>
+          <div class="text-sm 2xl:text-base text-[var(--ds-text-muted-dark)]">{{ 'SELECT_USER' | translate }}</div>
           <app-select [options]="userOptions" [(value)]="user" [placeholder]="'SELECT_USER' | translate" (valueChange)="setMonthDays()"></app-select>
         </div>
         <div class="flex flex-col gap-2.5 cursor-pointer flex-1">
-          <div class="2xl:text-base text-[14.5px] 2xl:leading-[21.5px] leading-[19px] 
-                      text-[var(--ds-text-muted-dark)]">{{ 'SELECT_YEAR' | translate }}</div>
+          <div class="text-sm 2xl:text-base text-[var(--ds-text-muted-dark)]">{{ 'SELECT_YEAR' | translate }}</div>
           <app-select [options]="yearOptions" [(value)]="year" [placeholder]="'Select year'" (valueChange)="setMonthDays()"></app-select>
         </div>
         <div class="flex flex-col gap-2.5 cursor-pointer flex-1">
-          <div class="2xl:text-base text-[14.5px] 2xl:leading-[21.5px] leading-[19px] 
-                      text-[var(--ds-text-muted-dark)]">{{ 'SELECT_MONTH' | translate }}</div>
+          <div class="text-sm 2xl:text-base text-[var(--ds-text-muted-dark)]">{{ 'SELECT_MONTH' | translate }}</div>
           <app-select [options]="monthOptions" [(value)]="month" [placeholder]="'Select month'" (valueChange)="setMonthDays()"></app-select>
         </div>
       </div>
     </div>
     <div class="flex flex-col gap-5 py-8 bg-white rounded-xl border border-[var(--ds-gray-light)] px-[54px]">
-      <div class="2xl:text-lg text-base 2xl:leading-[24.5px] leading-[21.5px]
-       font-semibold text-[var(--ds-heading)] text-center">{{ 'ADD_AVAILABLE_HOURS_TO_CALENDAR' | translate }}</div>
+      <div class="text-base 2xl:text-lg font-semibold text-[var(--ds-heading)] text-center">{{ 'ADD_AVAILABLE_HOURS_TO_CALENDAR' | translate }}</div>
       <div class="py-3 px-4 bg-[var(--ds-primary-blue)] rounded-md cursor-pointer flex flex-row items-center justify-center">
-        <mat-icon class="2xl:text-[14.5px] text-[12.5px] !w-4 !h-4 !text-white">add</mat-icon>
-        <div class="2xl:text-[14.5px] text-[12.5px] 2xl:leading-[19px] leading-[16.5px]
-         font-semibold !text-white">{{ 'ADD_NEW_AVAILABILITY' | translate }}</div>
+        <mat-icon class="text-xs 2xl:text-sm !w-4 !h-4 !text-white">add</mat-icon>
+        <div class="text-xs 2xl:text-sm font-semibold !text-white">{{ 'ADD_NEW_AVAILABILITY' | translate }}</div>
       </div>
     </div>
   </div>
@@ -53,20 +47,17 @@
         <thead>
           <tr>
             <th>
-              <div class="2xl:text-[14.5px] text-[12.5px] 2xl:leading-[19px] leading-[16.5px] 
-              w-20 font-semibold text-[var(--ds-heading)] py-1.5 text-center bg-white border border-[var(--ds-gray-light)] rounded-tl-lg">{{ 'DAY' | translate }}</div>
+              <div class="text-xs 2xl:text-sm w-20 font-semibold text-[var(--ds-heading)] py-1.5 text-center bg-white border border-[var(--ds-gray-light)] rounded-tl-lg">{{ 'DAY' | translate }}</div>
             </th>
             <th *ngFor="let index of monthDays; let last = last">
-              <div class="2xl:text-[14.5px] text-[12.5px] 2xl:leading-[19px] leading-[16.5px] 
-              w-[90px] py-1.5 text-[var(--ds-heading)] text-center bg-white border-t border-b border-r border-[var(--ds-gray-light)]" [ngClass]="{ 'rounded-tr-lg': last }">{{ index }}</div>
+              <div class="text-xs 2xl:text-sm w-[90px] py-1.5 text-[var(--ds-heading)] text-center bg-white border-t border-b border-r border-[var(--ds-gray-light)]" [ngClass]="{ 'rounded-tr-lg': last }">{{ index }}</div>
             </th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let time of times; let lastTime = last; let i = index" [ngStyle]="{ 'background': (i % 2 === 1) ? 'white' : '#F6F6F6'}">
             <td>
-              <div class="2xl:text-[14.5px] text-[12.5px] 2xl:leading-[19px] leading-[16.5px] 
-              font-semibold text-[var(--ds-heading)] h-[31.5px] text-center border-l border-r border-b border-[var(--ds-gray-light)] flex items-center justify-center bg-white" [ngClass]="{ 'rounded-bl-lg': lastTime }">{{ time }}</div>
+              <div class="text-xs 2xl:text-sm font-semibold text-[var(--ds-heading)] h-[31.5px] text-center border-l border-r border-b border-[var(--ds-gray-light)] flex items-center justify-center bg-white" [ngClass]="{ 'rounded-bl-lg': lastTime }">{{ time }}</div>
             </td>
             <td *ngFor="let index of monthDays; let lastMonthDay = last">
               <div class="border-b border-r border-[var(--ds-gray-light)] h-[31.5px]"

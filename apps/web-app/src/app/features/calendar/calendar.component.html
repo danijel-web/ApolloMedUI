@@ -15,13 +15,11 @@
 
   <div *ngIf="!isLoading && !error" 
   class="flex flex-col py-6 px-10 bg-white rounded-xl border border-[var(--ds-gray-light)] relative gap-4">
-    <div class="2xl:text-[21.5px] text-[19px] 2xl:leading-[28.5px] leading-[25.5px]
-     font-semibold text-[var(--ds-heading)]">{{ 'CALENDAR' | translate }}</div>
+    <div class="text-lg 2xl:text-xl font-semibold text-[var(--ds-heading)]">{{ 'CALENDAR' | translate }}</div>
 
     <div class="flex flex-col gap-2 items-center sm:absolute sm:right-10 sm:top-10 sm:flex-col sm:gap-2 md:gap-5 md:flex-row md:items-center lg:gap-12">
       <div class="flex flex-row items-center gap-4">
-            <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
-            text-[var(--ds-heading)]">{{ 'SELECT_USER' | translate }}</div>
+            <div class="text-sm 2xl:text-base text-[var(--ds-heading)]">{{ 'SELECT_USER' | translate }}</div>
         <app-select 
           class="w-100"
           [options]="userOptions" 
@@ -33,8 +31,7 @@
       <div class="flex flex-row gap-6 items-center h-[22.5px]">
         <mat-icon class="!text-[var(--ds-text-muted-dark)]" (click)="goPreviousWeek()">chevron_left</mat-icon>
         <div class="flex flex-row items-center">
-          <div class="flex flex-row text-[var(--ds-text-muted-dark)]  
-          2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]">{{ selectedMonth | translate }} {{ weekStartDay }}-{{ weekEndDay }}</div>
+          <div class="flex flex-row text-[var(--ds-text-muted-dark)] text-sm 2xl:text-base">{{ selectedMonth | translate }} {{ weekStartDay }}-{{ weekEndDay }}</div>
           <app-date-picker-icon [(value)] = "selectedDate"  (valueChange)="onDateChange($event)"></app-date-picker-icon>
         </div>
         <mat-icon class="!text-[var(--ds-text-muted-dark)]" (click)="goNextWeek()">chevron_right</mat-icon>
@@ -67,8 +64,7 @@
               <div class="absolute top-[14px] right-0 w-2.5 h-2.5 bg-[var(--ds-gray-light)]"></div>
             </div>
             <div *ngFor="let time of times" class="h-50 flex w-full relative">
-              <div class="text-[var(--ds-text-muted-dark)] 
-              2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]">{{ time }}</div>
+              <div class="text-[var(--ds-text-muted-dark)] text-sm 2xl:text-base">{{ time }}</div>
               <div class="absolute top-[14px] right-0 w-2.5 h-50 bg-[var(--ds-gray-light)]"></div>
             </div>
           </div>
@@ -82,13 +78,12 @@
             <div class="w-[1152px]">
               <div class="grid grid-cols-6 gap-10">
                 <div *ngFor="let day of weekDays"
-                     class="text-center text-[var(--ds-heading)] font-semibold  
-                     2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
+                     class="text-center text-[var(--ds-heading)] font-semibold text-sm 2xl:text-base
                      flex items-center justify-center bg-white w-[162px]">
                   {{ day | translate }}
                 </div>
               </div>
-              <div class="relative grid grid-cols-6 gap-10 min-h-[2700px]">
+              <div class="relative grid grid-cols-6 gap-10 min-h-570">
                 <ng-container *ngFor="let event of workHistoryByWeek">
                   <ng-container *ngFor="let data of event.workData">
                     <div class="absolute"
@@ -99,15 +94,9 @@
                         (click)="selectedEvent = data; timeLineShow = true"
                         [style.height]="getTopFromEndTime(event.year, event.month, event.day, data.startTime, data.endTime) + 'px'"
                       >
-                        <div class="font-semibold text-[var(--ds-heading)]
-                        2xl:text-[13.5px] lg:!text-[12px] text-[10px]
-                        2xl:leading-[18px] xl:!leading-[16px] lg:leading-[14px] !leading-[12px]">{{ data.title }}</div>
-                        <div class="text-[var(--ds-heading)] mt-1.5
-                        2xl:text-[10.5px] xl:text-[9.5px] lg:text-[8.5px] text-[7px]
-                        2xl:leading-[14.5px] xl:leading-[12.5px] lg:leading-[11px] leading-[9.5px]">{{ data.desc }}</div>
-                        <div class="text-[var(--ds-text-muted-dark)] absolute bottom-2 left-2.5
-                        2xl:text-[10.5px] xl:text-[9.5px] lg:text-[8.5px] text-[7px]
-                        2xl:leading-[14.5px] xl:leading-[12.5px] lg:leading-[11px] leading-[9.5px]">{{ data.startTime }} - {{ data.endTime }}</div>
+                        <div class="font-semibold text-[var(--ds-heading)] text-xs lg:text-xs 2xl:text-sm">{{ data.title }}</div>
+                        <div class="text-[var(--ds-heading)] mt-1.5 text-xs">{{ data.desc }}</div>
+                        <div class="text-[var(--ds-text-muted-dark)] absolute bottom-2 left-2.5 text-xs">{{ data.startTime }} - {{ data.endTime }}</div>
                       </div>
                     </div>
                   </ng-container>
