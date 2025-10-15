@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener, AfterViewInit, OnDestroy, ElementRef, ViewChild, Renderer2 } from '@angular/core';
+import { Component, OnInit, HostListener, AfterViewInit, OnDestroy, ElementRef, ViewChild, Renderer2, ViewChildren, QueryList } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -147,6 +147,62 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
 		}
 	}
 
+  saveCurrentTab(): void {
+    try {
+      switch (this.selectedMenuIndex) {
+        case 0: // Patient Basic Info
+          if (this.patientBasicInfoComponent && this.patientBasicInfoComponent.savePatientInfo) {
+            this.patientBasicInfoComponent.savePatientInfo();
+          }
+          break;
+        case 1: // Contacts and Organizations
+          if (this.contactsOrganizationsComponent && this.contactsOrganizationsComponent.saveContactsOrganizations) {
+            this.contactsOrganizationsComponent.saveContactsOrganizations();
+          }
+          break;
+        case 2: // Disclosures and Consents
+          if (this.disclusuresConsentsComponent && this.disclusuresConsentsComponent.save) {
+            this.disclusuresConsentsComponent.save();
+          }
+          break;
+        case 3: // Expressions of Will
+          if (this.expressionsOfWillComponent && this.expressionsOfWillComponent.save) {
+            this.expressionsOfWillComponent.save();
+          }
+          break;
+        case 4: // Responsible Nurses and Doctors
+          if (this.responsibleNursesDoctorsComponent && this.responsibleNursesDoctorsComponent.save) {
+            this.responsibleNursesDoctorsComponent.save();
+          }
+          break;
+        case 5: // Client Groups
+          if (this.clientGroupsComponent && this.clientGroupsComponent.save) {
+            this.clientGroupsComponent.save();
+          }
+          break;
+        case 6: // Prohibitions
+          if (this.prohibitionsComponent && this.prohibitionsComponent.save) {
+            this.prohibitionsComponent.save();
+          }
+          break;
+        case 7: // Prescription Related Restrictions
+          if (this.prescriptionRelatedRestrictionsComponent && this.prescriptionRelatedRestrictionsComponent.save) {
+            this.prescriptionRelatedRestrictionsComponent.save();
+          }
+          break;
+        case 8: // Other Info
+          if (this.otherInfoComponent && this.otherInfoComponent.save) {
+            this.otherInfoComponent.save();
+          }
+          break;
+        default:
+          console.warn('Unknown tab index:', this.selectedMenuIndex);
+      }
+    } catch (error) {
+      console.error('Error saving current tab:', error);
+    }
+  }
+
   calculateAge(birthday: string): number {
     const birthDate = new Date(birthday);
     const today = new Date();
@@ -174,6 +230,7 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
   }
 
   get patientProfileHeight(): string {
+    // Keep original height calculation to maintain proper sizing
     if (this.screenWidth > 1536) {
       return 'calc(100vh - 320px)';
     } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
@@ -189,7 +246,38 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
     }
   }
 
+  get contentAreaHeight(): string {
+    // Button area height: padding (22px * 2) + divider (0.9px) + margin (22px) + button height (32px) = ~98px
+    const buttonAreaHeight = 98;
+    
+    if (this.screenWidth > 1536) {
+      return `calc(100vh - 320px - ${buttonAreaHeight}px)`;
+    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
+      return `calc(100vh - 295px - ${buttonAreaHeight}px)`;
+    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
+      return `calc(100vh - 280px - ${buttonAreaHeight}px)`;
+    } else if (this.screenWidth > 785 && this.screenWidth < 1024) {
+      return `calc(100vh - 270px - ${buttonAreaHeight}px)`;
+    } else if (this.screenWidth > 768 && this.screenWidth < 785) {
+      return `calc(100vh - 270px - ${buttonAreaHeight}px)`;
+    } else {
+      return `calc(100vh - 280px - ${buttonAreaHeight}px)`;
+    }
+  }
+
   @ViewChild('draggableContent', { static: false }) draggableContentRef!: ElementRef;
+  
+  // ViewChild references for tab components to access their save methods
+  @ViewChild(PatientBasicInfoComponent, { static: false }) patientBasicInfoComponent!: PatientBasicInfoComponent;
+  @ViewChild(ContactsOrganizationsComponent, { static: false }) contactsOrganizationsComponent!: ContactsOrganizationsComponent;
+  @ViewChild(DisclusuresConsentsComponent, { static: false }) disclusuresConsentsComponent!: DisclusuresConsentsComponent;
+  @ViewChild(ExpressionsOfWillComponent, { static: false }) expressionsOfWillComponent!: ExpressionsOfWillComponent;
+  @ViewChild(ResponsibleNursesDoctorsComponent, { static: false }) responsibleNursesDoctorsComponent!: ResponsibleNursesDoctorsComponent;
+  @ViewChild(ClientGroupsComponent, { static: false }) clientGroupsComponent!: ClientGroupsComponent;
+  @ViewChild(ProhibitionsComponent, { static: false }) prohibitionsComponent!: ProhibitionsComponent;
+  @ViewChild(PrescriptionRelatedRestrictionsComponent, { static: false }) prescriptionRelatedRestrictionsComponent!: PrescriptionRelatedRestrictionsComponent;
+  @ViewChild(OtherInfoComponent, { static: false }) otherInfoComponent!: OtherInfoComponent;
+
   private _dragHandler: any;
   private _menuDragHandler: any;
   private _menuMouseMoveHandler: any;

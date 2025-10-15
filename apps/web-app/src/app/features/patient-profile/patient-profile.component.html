@@ -70,36 +70,53 @@
           </ng-container>
         </div>
         <!-- Right content area -->
-        <div class="flex-1 p-5.5 overflow-y-auto bg-white rounded-b-xl" [ngStyle]="{ height: patientProfileHeight }">
-          <ng-container [ngSwitch]="selectedMenuIndex">
-            <div *ngSwitchCase="0">
-              <app-patient-basic-info [patient]="patient"></app-patient-basic-info>
+        <div class="flex-1 bg-white rounded-b-xl" [ngStyle]="{ height: patientProfileHeight }">
+          <div class="h-full flex flex-col">
+            <!-- Content area that takes up available space -->
+            <div class="p-5.5 overflow-y-auto" [ngStyle]="{ height: contentAreaHeight }">
+              <ng-container [ngSwitch]="selectedMenuIndex">
+                <div *ngSwitchCase="0">
+                  <app-patient-basic-info [patient]="patient"></app-patient-basic-info>
+                </div>
+                <div *ngSwitchCase="1">
+                    <app-contacts-organizations [patient]="patient" />
+                </div>
+                <div *ngSwitchCase="2">
+                    <app-disclusures-consents [patient]="patient" />
+                </div>
+                <div *ngSwitchCase="3">
+                  <app-expressions-of-will [patient]="patient" />
+                </div>
+                <div *ngSwitchCase="4">
+                  <app-responsible-nurses-doctors [patient]="patient" />
+                </div>
+                <div *ngSwitchCase="5">
+                  <app-client-groups [patient]="patient" />
+                </div>
+                <div *ngSwitchCase="6">
+                  <app-prohibitions [patient]="patient" />
+                </div>
+                <div *ngSwitchCase="7">
+                  <app-prescription-related-restrictions [patient]="patient" />
+                </div>
+                <div *ngSwitchCase="8">
+                  <app-other-info [patient]="patient" />
+                </div>
+              </ng-container>
             </div>
-            <div *ngSwitchCase="1">
-                <app-contacts-organizations [patient]="patient" />
+            <!-- Fixed Save and Close buttons at the bottom -->
+            <div class="px-5.5 pb-5.5 flex-shrink-0">
+              <div class="w-full h-[0.9px] bg-[#f0f0f0] mb-5.5"></div>
+              <div class="flex justify-start gap-3.5">
+                <button class="px-5.5 py-2 bg-[var(--ds-primary-blue)] text-white font-medium rounded-md hover:bg-blue-700 transition btn-shadow" type="button" (click)="saveCurrentTab()">
+                  <p class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]">{{ 'SAVE' | translate }}</p>
+                </button>
+                <button class="px-5.5 py-2 bg-[var(--ds-gray-blue)] text-[#1f2937] font-medium rounded-md hover:bg-[var(--ds-muted-2)] transition btn-shadow" type="button" (click)="viewPatientReview()">
+                  <p class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]">{{ 'CLOSE' | translate }}</p>
+                </button>
+              </div>
             </div>
-            <div *ngSwitchCase="2">
-                <app-disclusures-consents [patient]="patient" />
-            </div>
-            <div *ngSwitchCase="3">
-              <app-expressions-of-will [patient]="patient" />
-            </div>
-            <div *ngSwitchCase="4">
-              <app-responsible-nurses-doctors [patient]="patient" />
-            </div>
-            <div *ngSwitchCase="5">
-              <app-client-groups [patient]="patient" />
-            </div>
-            <div *ngSwitchCase="6">
-              <app-prohibitions [patient]="patient" />
-            </div>
-            <div *ngSwitchCase="7">
-              <app-prescription-related-restrictions [patient]="patient" />
-            </div>
-            <div *ngSwitchCase="8">
-              <app-other-info [patient]="patient" />
-            </div>
-          </ng-container>
+          </div>
         </div>
       </div>
     </div>
