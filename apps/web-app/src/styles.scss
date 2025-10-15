@@ -114,29 +114,6 @@
   line-height: 16px;
 }
 
-/* Consolidated media query for 2xl breakpoint (1536px+) */
-@media (min-width: 1536px) {
-  .text_resp_lg {
-    font-size: 18px;
-    line-height: 24.5px;
-  }
-  
-  .text_resp_md {
-    font-size: 16px;
-    line-height: 21.5px;
-  }
-  
-  .text_resp_sm {
-    font-size: 14.5px;
-    line-height: 19px;
-  }
-  
-  .text_resp_xs {
-    font-size: 13.5px;
-    line-height: 18px;
-  }
-}
-
 .text_resp_label {
   font-size: 12.5px;
   line-height: 16.5px;
@@ -152,31 +129,6 @@
   line-height: 12.5px;
 }
 
-/* Consolidated media queries for xl and 2xl breakpoints */
-@media (min-width: 1280px) {
-  .text_resp_label {
-    font-size: 14.5px;
-    line-height: 19px;
-  }
-}
-
-@media (min-width: 1536px) {
-  .text_resp_label {
-    font-size: 16px;
-    line-height: 21.5px;
-  }
-  
-  .text_resp_2xs {
-    font-size: 12.5px;
-    line-height: 17px;
-  }
-  
-  .text_resp_tiny {
-    font-size: 10.5px;
-    line-height: 14.5px;
-  }
-}
-
 /* Responsive height classes */
 .height_resp_content {
   height: calc(100vh - 280px - 98px);
@@ -186,7 +138,7 @@
   height: calc(100vh - 280px);
 }
 
-/* Consolidated media queries for responsive heights */
+/* Consolidated media queries for all responsive styles */
 @media (min-width: 768px) {
   .height_resp_content {
     height: calc(100vh - 270px - 98px);
@@ -218,6 +170,11 @@
 }
 
 @media (min-width: 1280px) {
+  .text_resp_label {
+    font-size: 14.5px;
+    line-height: 19px;
+  }
+  
   .height_resp_content {
     height: calc(100vh - 295px - 98px);
   }
@@ -228,6 +185,41 @@
 }
 
 @media (min-width: 1536px) {
+  .text_resp_lg {
+    font-size: 18px;
+    line-height: 24.5px;
+  }
+  
+  .text_resp_md {
+    font-size: 16px;
+    line-height: 21.5px;
+  }
+  
+  .text_resp_sm {
+    font-size: 14.5px;
+    line-height: 19px;
+  }
+  
+  .text_resp_xs {
+    font-size: 13.5px;
+    line-height: 18px;
+  }
+  
+  .text_resp_label {
+    font-size: 16px;
+    line-height: 21.5px;
+  }
+  
+  .text_resp_2xs {
+    font-size: 12.5px;
+    line-height: 17px;
+  }
+  
+  .text_resp_tiny {
+    font-size: 10.5px;
+    line-height: 14.5px;
+  }
+  
   .height_resp_content {
     height: calc(100vh - 320px - 98px);
   }
