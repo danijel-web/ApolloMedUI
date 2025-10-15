@@ -1,27 +1,28 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth/auth.service';
 import { SharedUiModule } from '../../shared/angular-material.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatMenuModule } from '@angular/material/menu';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { TranslationService } from '@shared/services/translation.service';
 import { RouterLink, Router } from '@angular/router';
+import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
+import { SearchModalComponent } from '../../shared/components/search-modal/search-modal.component';
+import { SearchResult } from '../../services/search/search.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-header',
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule,
     SharedUiModule,
     TranslateModule,
     MatMenuModule,
-    MatInputModule,
-    MatFormFieldModule,
     RouterLink,
+    AppInputComponent,
+    SearchModalComponent,
+    FormsModule
   ],
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss']
@@ -93,4 +94,7 @@ export class HeaderComponent {
     this.isSearchModalOpen = false;
   }
 
+  onSearchResultClick(result: SearchResult) {
+    console.log('Search result clicked:', result);
+  }
 }

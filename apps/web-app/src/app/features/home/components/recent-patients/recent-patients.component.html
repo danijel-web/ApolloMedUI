@@ -4,11 +4,17 @@
   <!-- Search -->
   <div class="rp-search">
     <div class="rp-searchbox relative w-full">
-      <input type="text" [placeholder]="'SEARCH_PATIENT' | translate" class="rp-search-input w-full h-10 rounded-md px-3 pr-12 text-[14px] outline-none
-             text-[var(--text)] placeholder:text-[var(--muted)]" />
+      <input 
+        type="text" 
+        [placeholder]="'SEARCH_PATIENT' | translate" 
+        [(ngModel)]="searchPatient"
+        class="rp-search-input w-full h-10 rounded-md px-3 pr-12 text-[14px] outline-none
+               text-[var(--text)] placeholder:text-[var(--muted)]" />
       <span class="rp-search-sep"></span>
-      <button type="button" class="rp-search-icon-btn absolute right-1 top-1/2 -translate-y-1/2
-             grid place-items-center w-8 h-8 rounded-md text-[var(--muted)] focus:outline-none">
+      <button 
+        type="button" 
+        class="rp-search-icon-btn absolute right-1 top-1/2 -translate-y-1/2
+               grid place-items-center w-8 h-8 rounded-md text-[var(--muted)] focus:outline-none">
         <mat-icon>search</mat-icon>
       </button>
     </div>
