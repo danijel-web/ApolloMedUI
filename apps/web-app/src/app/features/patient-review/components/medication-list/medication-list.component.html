@@ -153,7 +153,7 @@
             <input type="checkbox" class="mt-1.5" [(ngModel)]="data.lastModified_customInterval" (ngModelChange)="onFieldChange()" />
             <div class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] block text-[var(--ds-text-dark)]">{{ 'LAST_YEAR' | translate }}</div>
           </div>
-          <app-date-picker [(value)]="data.lastModifiedDate" placeholder="{{ 'CUSTOM_TIME_RANGE' | translate }}" (valueChange)="onFieldChange()" class="mt-1"></app-date-picker>
+          <app-date-picker [(value)]="data.lastModifiedDate" placeholder="{{ 'CUSTOM_TIME_RANGE' | translate }}" (valueChange)="onFieldChange()" class="mt-1 mb-2"></app-date-picker>
           <div *ngIf="lastModifiedDateError" class="text-red-500 text-xs">{{ lastModifiedDateErrorMessage | translate }}</div>
         </div>
       </div>
