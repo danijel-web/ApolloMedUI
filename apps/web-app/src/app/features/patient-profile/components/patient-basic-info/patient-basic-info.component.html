@@ -69,10 +69,8 @@
 						(mouseenter)="isAddHovered = true" (mouseleave)="isAddHovered = false"
 						*ngIf="!showAdditionalAddress"
 						(click)="showAdditionalAddress = true">
-						<div class="mt-1">
-							<mat-icon class="2xl:!text-[10.5px] !text-[9.5px] !w-3 !h-3" *ngIf="!isAddHovered">add</mat-icon>
-							<mat-icon class="2xl:!text-[10.5px] !text-[9.5px] !w-3 !h-3" *ngIf="isAddHovered">add_circle</mat-icon>
-						</div>
+						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="!isAddHovered">add</mat-icon>
+						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="isAddHovered">add_circle</mat-icon>
 						<p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[#8c8c8c]">{{ 'ADD_ADDRESS' | translate }}</p>
 					</div>
 					<button type="button"
@@ -121,10 +119,8 @@
 						(mouseenter)="isAddContactHovered = true" (mouseleave)="isAddContactHovered = false"
 						(click)="showAdditionalContact = true"
 						*ngIf="!showAdditionalContact">
-						<div class="mt-1">
-							<mat-icon class="2xl:!text-[10.5px] !text-[9.5px] !w-3 !h-3" *ngIf="!isAddContactHovered">add</mat-icon>
-							<mat-icon class="2xl:!text-[10.5px] !text-[9.5px] !w-3 !h-3" *ngIf="isAddContactHovered">add_circle</mat-icon>
-						</div>
+						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="!isAddContactHovered">add</mat-icon>
+						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="isAddContactHovered">add_circle</mat-icon>
 						<p class="2xl:!text-[14.5px] text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[#8c8c8c]">{{ 'ADD_CONTACT_INFORMATION' | translate }}</p>
 					</div>
 					<button type="button"
@@ -218,10 +214,8 @@
 						(click)="showAdditionalContactPerson = true"
 						*ngIf="!showAdditionalContactPerson"
 					>
-						<div class="mt-1">
-							<mat-icon class="2xl:!text-[10.5px] !text-[9.5px] !w-3 !h-3" *ngIf="!isAddContactPersonHovered">add</mat-icon>
-							<mat-icon class="2xl:!text-[10.5px] !text-[9.5px] !w-3 !h-3" *ngIf="isAddContactPersonHovered">add_circle</mat-icon>
-						</div>
+						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="!isAddContactPersonHovered">add</mat-icon>
+						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="isAddContactPersonHovered">add_circle</mat-icon>
 						<p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[#8c8c8c]">{{ 'ADD_CONTACT_PERSON' | translate }}</p>
 					</div>
 					<button type="button"
