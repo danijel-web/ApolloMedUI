@@ -185,6 +185,76 @@
   }
 }
 
+/* Responsive height classes for content areas */
+.height_resp_content {
+  height: calc(100vh - 280px - 98px);
+}
+
+@media (min-width: 768px) {
+  .height_resp_content {
+    height: calc(100vh - 270px - 98px);
+  }
+}
+
+@media (min-width: 785px) {
+  .height_resp_content {
+    height: calc(100vh - 270px - 98px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .height_resp_content {
+    height: calc(100vh - 280px - 98px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .height_resp_content {
+    height: calc(100vh - 295px - 98px);
+  }
+}
+
+@media (min-width: 1536px) {
+  .height_resp_content {
+    height: calc(100vh - 320px - 98px);
+  }
+}
+
+/* Responsive height classes for patient profile container */
+.height_resp_patient_profile {
+  height: calc(100vh - 280px);
+}
+
+@media (min-width: 768px) {
+  .height_resp_patient_profile {
+    height: calc(100vh - 270px);
+  }
+}
+
+@media (min-width: 785px) {
+  .height_resp_patient_profile {
+    height: calc(100vh - 270px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .height_resp_patient_profile {
+    height: calc(100vh - 280px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .height_resp_patient_profile {
+    height: calc(100vh - 295px);
+  }
+}
+
+@media (min-width: 1536px) {
+  .height_resp_patient_profile {
+    height: calc(100vh - 320px);
+  }
+}
+
 
 /* styles.css or login.css */
 

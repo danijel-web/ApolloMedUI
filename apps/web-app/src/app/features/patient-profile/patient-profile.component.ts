@@ -229,41 +229,7 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
     // Here you would typically remove the image from your server
   }
 
-  get patientProfileHeight(): string {
-    // Keep original height calculation to maintain proper sizing
-    if (this.screenWidth > 1536) {
-      return 'calc(100vh - 320px)';
-    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
-      return 'calc(100vh - 295px)';
-    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
-      return 'calc(100vh - 280px)';
-    } else if (this.screenWidth > 785 && this.screenWidth < 1024) {
-      return 'calc(100vh - 270px)';
-    } else if (this.screenWidth > 768 && this.screenWidth < 785) {
-      return 'calc(100vh - 270px)';
-    } else {
-      return 'calc(100vh - 280px)';
-    }
-  }
 
-  get contentAreaHeight(): string {
-    // Button area height: padding (22px * 2) + divider (0.9px) + margin (22px) + button height (32px) = ~98px
-    const buttonAreaHeight = 98;
-    
-    if (this.screenWidth > 1536) {
-      return `calc(100vh - 320px - ${buttonAreaHeight}px)`;
-    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
-      return `calc(100vh - 295px - ${buttonAreaHeight}px)`;
-    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
-      return `calc(100vh - 280px - ${buttonAreaHeight}px)`;
-    } else if (this.screenWidth > 785 && this.screenWidth < 1024) {
-      return `calc(100vh - 270px - ${buttonAreaHeight}px)`;
-    } else if (this.screenWidth > 768 && this.screenWidth < 785) {
-      return `calc(100vh - 270px - ${buttonAreaHeight}px)`;
-    } else {
-      return `calc(100vh - 280px - ${buttonAreaHeight}px)`;
-    }
-  }
 
   @ViewChild('draggableContent', { static: false }) draggableContentRef!: ElementRef;
   
