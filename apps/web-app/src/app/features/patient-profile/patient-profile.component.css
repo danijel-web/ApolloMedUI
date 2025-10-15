@@ -1,4 +1,20 @@
 /* Custom styles for patient review page can be added here if needed */
+
+/* Patient profile icon styling */
+.patient-profile-icon {
+  background-color: #e5e7eb;
+  border-radius: 0.5rem;
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.patient-profile-icon mat-icon {
+  color: #6b7280;
+  font-size: 2.25rem;
+}
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
