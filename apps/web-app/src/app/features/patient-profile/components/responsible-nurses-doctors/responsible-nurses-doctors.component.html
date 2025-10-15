@@ -11,10 +11,10 @@
 
 <div *ngIf="!isLoading && !error" class="w-full h-full">
   <div class="flex flex-col gap-2">
-    <p class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] font-semibold text-[var(--ds-heading)]">{{ 'RESPONSIBLE_DOCTOR_AND_NURSES' | translate }}</p>
+    <p class="text_resp_lg font-semibold text-[var(--ds-heading)]">{{ 'RESPONSIBLE_DOCTOR_AND_NURSES' | translate }}</p>
 
     <ng-container *ngIf="responsibleList.length === 0; else responsibleListTable">
-      <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-text-muted-dark)] mt-2.5">{{ 'NO_RESPONSIBLE_DOCTOR_OR_NURSE_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS' | translate }}</p>
+      <p class="text_resp_sm text-[var(--ds-text-muted-dark)] mt-2.5">{{ 'NO_RESPONSIBLE_DOCTOR_OR_NURSE_HAS_BEEN_ASSIGNED_TO_THE_PATIENTS' | translate }}</p>
     </ng-container>
     <ng-template #responsibleListTable>
       <!-- Table of responsible nurses and doctors -->
@@ -23,7 +23,7 @@
         <ng-container *ngIf="responsibleList.length > 0;">
           <table class="table-shadow min-w-full bg-white border border-[var(--ds-gray-light)] mt-3.5 hidden sm:table">
             <thead>
-              <tr class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] bg-[var(--ds-bg-surface)] text-[var(--ds-heading)] font-semibold">
+              <tr class="text_resp_sm bg-[var(--ds-bg-surface)] text-[var(--ds-heading)] font-semibold">
                 <th class="px-3.5 py-2 text-left w-[45px]"></th>
                 <th class="px-3.5 py-2 text-left">{{ 'NAME' | translate }}</th>
                 <th class="px-3.5 py-2 text-left">{{ 'ROLE' | translate }}</th>
@@ -37,8 +37,8 @@
                     <mat-icon class="!text-[#6f777e] !w-full !h-full flex !items-center !justify-center" style="font-size: 2.5rem;">person</mat-icon>
                   </div>
                 </td>
-                <td class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] px-3.5 py-2 text-[var(--ds-text-muted-dark)]">{{ person.practitionerName }}</td>
-                <td class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] px-3.5 py-2 text-[var(--ds-text-muted-dark)]">{{ person.role }}</td>
+                <td class="text_resp_sm px-3.5 py-2 text-[var(--ds-text-muted-dark)]">{{ person.practitionerName }}</td>
+                <td class="text_resp_sm px-3.5 py-2 text-[var(--ds-text-muted-dark)]">{{ person.role }}</td>
                 <td class="px-2 py-2 pt-1">
                   <button class="text-gray-500 hover:text-gray-800 cursor-pointer">
                     <mat-icon class="2xl:!text-[14.5px] !text-[12.5px] !w-[14.5px] !h-[14.5px]">edit</mat-icon>
@@ -58,8 +58,8 @@
                   <mat-icon class="!text-[#6f777e] w-full h-full flex items-center justify-center" style="font-size: 2.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
                 </div>
                 <div>
-                  <div class="font-medium 2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]">{{ person.practitionerName }}</div>
-                  <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px] text-gray-500">{{ person.role }}</div>
+                  <div class="font-medium text_resp_md">{{ person.practitionerName }}</div>
+                  <div class="text_resp_2xs text-gray-500">{{ person.role }}</div>
                 </div>
                 <div class="ml-auto flex flex-row gap-2 items-center">
                   <button class="text-gray-500 hover:text-gray-800 cursor-pointer">
@@ -77,7 +77,7 @@
     </ng-template>
 
     <div
-      class="2xl:!text-[13px] !text-[11.5px] 2xl:!leading-[17px] !leading-[15.5px] flex w-fit btn-shadow flex-row items-center cursor-pointer gap-1 font-semibold text-white bg-[var(--ds-navy-dark)] transition px-3 py-1.5 rounded-md mt-3.5"  
+      class="text_resp_xs flex w-fit btn-shadow flex-row items-center cursor-pointer gap-1 font-semibold text-white bg-[var(--ds-navy-dark)] transition px-3 py-1.5 rounded-md mt-3.5"  
       (click)="openAddModal()">
       <mat-icon class="2xl:!text-[12px] !text-[10.5px] !w-[10.8px] !h-[10.8px]">add</mat-icon>
       {{ 'ADD' | translate }}
@@ -92,10 +92,10 @@
       <button class="absolute top-2 right-2 text-[var(--ds-muted-2)] hover:text-gray-700" (click)="closeAddModal()">
         <mat-icon>close</mat-icon>
       </button>
-      <h2 class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] font-semibold mb-3.5">{{ 'ADD_RESPONSIBLE_DOCTOR/NURSES' | translate }}</h2>
+      <h2 class="text_resp_md font-semibold mb-3.5">{{ 'ADD_RESPONSIBLE_DOCTOR/NURSES' | translate }}</h2>
       <form (ngSubmit)="saveNewResponsible()" autocomplete="off">
         <div class="mb-3">
-          <label class="block text-sm mb-1 2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]">{{ 'NAME' | translate }}</label>
+          <label class="block text-sm mb-1 text_resp_xs">{{ 'NAME' | translate }}</label>
           <app-select
             [options]="practitionerNames"
             [placeholder]=" 'ENTER_FULL_NAME' | translate"
@@ -107,7 +107,7 @@
 
         </div>
         <div class="mb-3">
-          <label class="block text-sm mb-1 2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]">{{ 'ROLE' | translate }}</label>
+          <label class="block text-sm mb-1 text_resp_xs">{{ 'ROLE' | translate }}</label>
           <app-input
             [(value)]="newResponsible.role"
             (valueChange)="newResponsible.role = $event"
@@ -118,9 +118,9 @@
         </div>
         <div class="flex justify-end gap-2 mt-3.5">
           <button type="button" class="px-3.5 py-2 bg-[var(--ds-gray-blue)] text-[var(--ds-text-secondary)] rounded-md" (click)="closeAddModal()">
-            <p class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]">{{ 'CANCEL' | translate }}</p></button>
+            <p class="text_resp_xs">{{ 'CANCEL' | translate }}</p></button>
           <button type="submit" class="px-3.5 py-2 bg-[var(--ds-primary-blue)] text-white rounded-md">
-            <p class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]">{{ 'SAVE' | translate }}</p></button>
+            <p class="text_resp_xs">{{ 'SAVE' | translate }}</p></button>
         </div>
       </form>
     </div>

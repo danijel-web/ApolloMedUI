@@ -10,7 +10,7 @@
   </div>
 
 <div *ngIf="!isLoading && !error" class="w-full h-full">
-  <p class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] font-medium text-[var(--ds-heading)]">{{ 'CONTACT_PERSONS' | translate }}</p>
+  <p class="text_resp_lg font-medium text-[var(--ds-heading)]">{{ 'CONTACT_PERSONS' | translate }}</p>
   <div class="flex items-center gap-3.5 mt-3.5 mb-3.5">
     <div
       class="!text-[11.5px] !leading-[15.5px] btn-shadow flex flex-row items-center cursor-pointer gap-1 font-medium text-white bg-[var(--ds-navy-dark)] transition px-3 py-1 rounded-md"  
@@ -22,14 +22,14 @@
   </div>
   <!-- Contact persons table -->
   <ng-container *ngIf="contactPersons.length === 0; else contactPersonsTable">
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-text-muted-dark)] mt-2.5">{{ 'NO_CONTACT_PERSONS_FOUND' | translate }}</p>
+    <p class="text_resp_sm text-[var(--ds-text-muted-dark)] mt-2.5">{{ 'NO_CONTACT_PERSONS_FOUND' | translate }}</p>
   </ng-container>
   <ng-template #contactPersonsTable>
     <!-- Table for ≥ 900px -->
     <div class="overflow-x-auto contact-table-900-up">
       <table class="table-shadow min-w-full bg-white border border-[var(--ds-gray-blue)] table">
         <thead>
-          <tr class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] bg-[var(--ds-bg-surface)] text-[var(--ds-heading)] font-medium">
+          <tr class="text_resp_sm bg-[var(--ds-bg-surface)] text-[var(--ds-heading)] font-medium">
             <th class="px-5.5 py-3 text-left"><div class="rounded-xl">{{ 'CONTACT_PERSON' | translate }}</div></th>
             <th class="px-5.5 py-3 text-left contact-person-address-col">{{ 'ADDRESS' | translate }}</th>
             <th class="px-5.5 py-3 text-left">{{ 'CONTACT_INFORMATION' | translate }}</th>
@@ -46,19 +46,19 @@
                   <mat-icon class="!text-[#6f777e] flex items-center justify-center !w-full !h-full 2xl:!text-[36px] lg:!text-[32px] !text-[28px]">person</mat-icon>
                 </div>
                 <div>
-                  <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-heading)]">{{ person.fullName }}</div>
-                  <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-heading)]">{{ person.relationship }}</div>
+                  <div class="text_resp_sm text-[var(--ds-heading)]">{{ person.fullName }}</div>
+                  <div class="text_resp_sm text-[var(--ds-heading)]">{{ person.relationship }}</div>
                   <div *ngIf="person.isPrimaryContact" class="inline-block bg-blue-100 text-blue-700 text-xs font-medium px-2 py-0.5 rounded mt-1">{{ 'PRIMARY' | translate }}</div>
                 </div>
               </div>
             </td>
-            <td class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] px-5.5 py-4 text-[var(--ds-text-muted-dark)] contact-person-address-col">{{ person.streetAddress }}</td>
+            <td class="text_resp_sm px-5.5 py-4 text-[var(--ds-text-muted-dark)] contact-person-address-col">{{ person.streetAddress }}</td>
             <td class="px-5.5 py-4">
-              <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-text-muted-dark)]">{{ 'EMAIL' | translate }}: {{ person.email }}</div>
-              <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-text-muted-dark)]">{{ 'PHONE' | translate }}: {{ person.phoneNumber }}</div>
+              <div class="text_resp_sm text-[var(--ds-text-muted-dark)]">{{ 'EMAIL' | translate }}: {{ person.email }}</div>
+              <div class="text_resp_sm text-[var(--ds-text-muted-dark)]">{{ 'PHONE' | translate }}: {{ person.phoneNumber }}</div>
             </td>
-            <td class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] px-5.5 py-4 text-[var(--ds-text-muted-dark)]">{{ person.disclosureOfInformation ? ('ALLOWED' | translate) : ('NOT_ALLOWED' | translate) }}</td>
-            <td class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] px-5.5 py-4 text-[var(--ds-text-muted-dark)]">{{ person.isPayer ? ('YES' | translate) : ('NO' | translate) }}</td>
+            <td class="text_resp_sm px-5.5 py-4 text-[var(--ds-text-muted-dark)]">{{ person.disclosureOfInformation ? ('ALLOWED' | translate) : ('NOT_ALLOWED' | translate) }}</td>
+            <td class="text_resp_sm px-5.5 py-4 text-[var(--ds-text-muted-dark)]">{{ person.isPayer ? ('YES' | translate) : ('NO' | translate) }}</td>
             <td class="px-5.5 py-4 pt-1">
               <div class="flex flex-row gap-1">
                 <button class="text-[var(--ds-muted)] hover:text-[var(--ds-text)] cursor-pointer" (click)="editContactPerson(person)">
@@ -95,17 +95,17 @@
             </button>
           </div>
         </div>
-        <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]"><span class="font-medium">{{ 'ADDRESS' | translate }}:</span> {{ person.streetAddress }}</div>
-        <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]"><span class="font-medium">{{ 'EMAIL' | translate }}:</span> {{ person.email }}</div>
-        <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]"><span class="font-medium">{{ 'PHONE' | translate }}:</span> {{ person.phoneNumber }}</div>
-        <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]"><span class="font-medium">{{ 'DISCLOSURE_OF_INFORMATION' | translate }}:</span> {{ person.disclosureOfInformation ? ('ALLOWED' | translate) : ('NOT_ALLOWED' | translate) }}</div>
-        <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]"><span class="font-medium">{{ 'PAYER' | translate }}:</span> {{ person.isPayer ? ('YES' | translate) : ('NO' | translate) }}</div>
+        <div class="text_resp_sm"><span class="font-medium">{{ 'ADDRESS' | translate }}:</span> {{ person.streetAddress }}</div>
+        <div class="text_resp_sm"><span class="font-medium">{{ 'EMAIL' | translate }}:</span> {{ person.email }}</div>
+        <div class="text_resp_sm"><span class="font-medium">{{ 'PHONE' | translate }}:</span> {{ person.phoneNumber }}</div>
+        <div class="text_resp_sm"><span class="font-medium">{{ 'DISCLOSURE_OF_INFORMATION' | translate }}:</span> {{ person.disclosureOfInformation ? ('ALLOWED' | translate) : ('NOT_ALLOWED' | translate) }}</div>
+        <div class="text_resp_sm"><span class="font-medium">{{ 'PAYER' | translate }}:</span> {{ person.isPayer ? ('YES' | translate) : ('NO' | translate) }}</div>
       </div>
     </div>
   </ng-template>
 
   <div class="mt-9">
-    <p class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] font-medium text-[var(--ds-heading)]">{{ 'ORGANIZATIONS' | translate }}</p>
+    <p class="text_resp_lg font-medium text-[var(--ds-heading)]">{{ 'ORGANIZATIONS' | translate }}</p>
     <div class="flex items-center gap-3.5 mt-3.5 mb-3.5">
       <div
         class="!text-[11.5px] !leading-[15.5px] btn-shadow flex flex-row items-center cursor-pointer gap-1 font-medium text-white bg-[var(--ds-navy-dark)] transition px-3 py-1 rounded-md" 
@@ -116,14 +116,14 @@
       
     </div>
     <ng-container *ngIf="organizations.length === 0; else orgTable">
-      <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-text-muted-dark)] mt-2.5">{{ 'NO_CONTACT_ORGANIZATIONS_FOUND' | translate }}</p>
+      <p class="text_resp_sm text-[var(--ds-text-muted-dark)] mt-2.5">{{ 'NO_CONTACT_ORGANIZATIONS_FOUND' | translate }}</p>
     </ng-container>
     <ng-template #orgTable>
       <!-- Table for xl and up -->
       <div class="overflow-x-auto org-table-640-up">
         <table class="table-shadow min-w-full bg-white border border-[var(--ds-gray-blue)] table">
           <thead>
-            <tr class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] bg-[var(--ds-bg-surface)] text-[var(--ds-heading)] font-medium">
+            <tr class="text_resp_sm bg-[var(--ds-bg-surface)] text-[var(--ds-heading)] font-medium">
               <th class="px-5.5 py-3 text-left">{{ 'NAME' | translate }}</th>
               <th class="px-5.5 py-3 text-left org-address-col">{{ 'ADDRESS' | translate }}</th>
               <th class="px-5.5 py-3 text-left">{{ 'PHONE' | translate }}</th>
@@ -133,10 +133,10 @@
           </thead>
           <tbody>
             <tr *ngFor="let org of organizations; let i = index" class="border-t border-[var(--ds-gray-light)] text-sm h-16">
-              <td class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] px-5.5 py-3 text-[var(--ds-text-muted-dark)]">{{ org.organizationName }}</td>
-              <td class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] px-5.5 py-3 text-[var(--ds-text-muted-dark)] org-address-col">{{ org.address }}</td>
-              <td class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] px-5.5 py-3 text-[var(--ds-text-muted-dark)]">{{ org.phoneNumber }}</td>
-              <td class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] px-5.5 py-3 text-[var(--ds-text-muted-dark)]">{{ org.email }}</td>
+              <td class="text_resp_sm px-5.5 py-3 text-[var(--ds-text-muted-dark)]">{{ org.organizationName }}</td>
+              <td class="text_resp_sm px-5.5 py-3 text-[var(--ds-text-muted-dark)] org-address-col">{{ org.address }}</td>
+              <td class="text_resp_sm px-5.5 py-3 text-[var(--ds-text-muted-dark)]">{{ org.phoneNumber }}</td>
+              <td class="text_resp_sm px-5.5 py-3 text-[var(--ds-text-muted-dark)]">{{ org.email }}</td>
               <td class="px-5.5 py-3 pt-1">
                 <button class="text-[var(--ds-muted)] hover:text-[var(--ds-text)] cursor-pointer" (click)="editContactOrganization(org)">
                   <mat-icon class="2xl:!text-[14.5px] !text-[12.5px] !w-4 !h-4">edit</mat-icon>
@@ -163,9 +163,9 @@
               </button>
             </div>
           </div>
-          <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]"><span class="font-medium">{{ 'ADDRESS' | translate }}:</span> {{ org.address }}</div>
-          <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]"><span class="font-medium">{{ 'PHONE' | translate }}:</span> {{ org.phoneNumber }}</div>
-          <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]"><span class="font-medium">{{ 'EMAIL' | translate }}:</span> {{ org.email }}</div>
+          <div class="text_resp_sm"><span class="font-medium">{{ 'ADDRESS' | translate }}:</span> {{ org.address }}</div>
+          <div class="text_resp_sm"><span class="font-medium">{{ 'PHONE' | translate }}:</span> {{ org.phoneNumber }}</div>
+          <div class="text_resp_sm"><span class="font-medium">{{ 'EMAIL' | translate }}:</span> {{ org.email }}</div>
         </div>
       </div>
     </ng-template>
@@ -178,10 +178,10 @@
       <button class="absolute top-2 right-2 text-[var(--ds-muted-2)] hover:text-gray-600" (click)="closeAddModal()">
         <mat-icon>close</mat-icon>
       </button>
-      <h2 class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] font-medium mb-3.5">{{ 'ADD_CONTACT_PERSON' | translate }}</h2>
+      <h2 class="text_resp_md font-medium mb-3.5">{{ 'ADD_CONTACT_PERSON' | translate }}</h2>
       <form (ngSubmit)="saveNewContact()" autocomplete="off" class="flex-1 flex flex-col pr-4 overflow-y-auto hide-scrollbar">
         <div class="mb-3">
-          <label class="block 2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] mb-1">{{ 'FULL_NAME' | translate }}</label>
+          <label class="block text_resp_sm mb-1">{{ 'FULL_NAME' | translate }}</label>
           <app-input
             [(value)]="newContact['fullName']"
             (valueChange)="newContact['fullName'] = $event"
@@ -193,7 +193,7 @@
           ></app-input>
         </div>
         <div class="mb-3">
-          <label class="block 2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] mb-1">{{ 'EMAIL' | translate }}</label>
+          <label class="block text_resp_sm mb-1">{{ 'EMAIL' | translate }}</label>
           <app-input
             [(value)]="newContact['email']"
             (valueChange)="newContact['email'] = $event"
@@ -205,7 +205,7 @@
           ></app-input>
         </div>
         <div class="mb-3">
-          <label class="block 2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] mb-1">{{ 'PERSONAL_ID_NUMBER' | translate }}</label>
+          <label class="block text_resp_sm mb-1">{{ 'PERSONAL_ID_NUMBER' | translate }}</label>
           <app-input
             [(value)]="newContact['personalIdNumber']"
             (valueChange)="newContact['personalIdNumber'] = $event"
@@ -217,7 +217,7 @@
           ></app-input>
         </div>
         <div class="mb-3">
-          <label class="block 2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] mb-1">{{ 'RELATIONSHIP' | translate }}</label>
+          <label class="block text_resp_sm mb-1">{{ 'RELATIONSHIP' | translate }}</label>
           <app-input
             [(value)]="newContact['relationship']"
             (valueChange)="newContact['relationship'] = $event"
@@ -229,7 +229,7 @@
           ></app-input>
         </div>
         <div class="mb-3">
-          <label class="block mb-1 2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">{{ 'STREET_ADDRESS' | translate }}</label>
+          <label class="block mb-1 text_resp_sm">{{ 'STREET_ADDRESS' | translate }}</label>
           <app-input
             [(value)]="newContact['streetAddress']"
             (valueChange)="newContact['streetAddress'] = $event"
@@ -241,7 +241,7 @@
           ></app-input>
         </div>
         <div class="mb-3">
-          <label class="block mb-1 2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">{{ 'ZIPCODE' | translate }}</label>
+          <label class="block mb-1 text_resp_sm">{{ 'ZIPCODE' | translate }}</label>
           <app-input
             [(value)]="newContact['zipCode']"
             (valueChange)="newContact['zipCode'] = $event"
@@ -253,7 +253,7 @@
           ></app-input>
         </div>
         <div class="mb-3">
-          <label class="block mb-1 2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">{{ 'CITY' | translate }}</label>
+          <label class="block mb-1 text_resp_sm">{{ 'CITY' | translate }}</label>
           <app-input
             [(value)]="newContact['city']"
             (valueChange)="newContact['city'] = $event"
@@ -265,7 +265,7 @@
           ></app-input>
         </div>
         <div class="mb-3">
-          <label class="block mb-1 2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">{{ 'PHONE_NUMBER' | translate }}</label>
+          <label class="block mb-1 text_resp_sm">{{ 'PHONE_NUMBER' | translate }}</label>
           <app-input
             [(value)]="newContact['phoneNumber']"
             (valueChange)="newContact['phoneNumber'] = $event"
@@ -278,21 +278,21 @@
         </div>
         <div class="mb-2.5 flex items-center">
           <input type="checkbox" [(ngModel)]="newContact['disclosureOfInformation']" name="disclosure" class="mr-2" />
-          <label class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">{{ 'DISCLOSURE_OF_INFORMATION' | translate }}</label>
+          <label class="text_resp_sm">{{ 'DISCLOSURE_OF_INFORMATION' | translate }}</label>
         </div>
         <div class="mb-2.5 flex items-center">
           <input type="checkbox" [(ngModel)]="newContact['payer']" name="payer" class="mr-2" />
-          <label class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">{{ 'PAYER' | translate }}</label>
+          <label class="text_resp_sm">{{ 'PAYER' | translate }}</label>
         </div>
         <div class="mb-2.5 flex items-center">
           <input type="checkbox" [(ngModel)]="newContact['isPrimary']" name="isPrimary" class="mr-2" />
-          <label class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">{{ 'PRIMARY_CONTACT' | translate }}</label>
+          <label class="text_resp_sm">{{ 'PRIMARY_CONTACT' | translate }}</label>
         </div>
         <div class="flex justify-end gap-2 mt-3.5">
           <button type="button" class="px-4 py-2 bg-[var(--ds-gray-blue)] text-[var(--ds-text-secondary)] rounded-md" (click)="closeAddModal()">
-            <p class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]">{{ 'CANCEL' | translate }}</p></button>
+            <p class="text_resp_xs">{{ 'CANCEL' | translate }}</p></button>
           <button type="submit" class="px-4 py-2 bg-[var(--ds-primary-blue)] text-white rounded-md">
-            <p class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]">{{ 'SAVE' | translate }}</p></button>
+            <p class="text_resp_xs">{{ 'SAVE' | translate }}</p></button>
         </div>
       </form>
     </div>
@@ -304,10 +304,10 @@
       <button class="absolute top-2 right-2 text-[var(--ds-muted-2)] hover:text-gray-600" (click)="closeAddOrganizationModal()">
         <mat-icon>close</mat-icon>
       </button>
-      <h2 class="2xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16.5px] font-medium mb-3.5">{{ 'ADD_ORGANIZATION' | translate }}</h2>
+      <h2 class="text_resp_md font-medium mb-3.5">{{ 'ADD_ORGANIZATION' | translate }}</h2>
       <form (ngSubmit)="saveNewOrganization()" autocomplete="off">
         <div class="mb-3">
-          <label class="block mb-1 2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">{{ 'ORGANIZATION_NAME' | translate }}</label>
+          <label class="block mb-1 text_resp_sm">{{ 'ORGANIZATION_NAME' | translate }}</label>
           <app-input
             [(value)]="newOrganization.organizationName"
             (valueChange)="newOrganization.organizationName = $event"
@@ -319,7 +319,7 @@
           ></app-input>
         </div>
         <div class="mb-3">
-          <label class="block mb-1 2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">{{ 'ADDRESS' | translate }}</label>
+          <label class="block mb-1 text_resp_sm">{{ 'ADDRESS' | translate }}</label>
           <app-input
             [(value)]="newOrganization.address"
             (valueChange)="newOrganization.address = $event"
@@ -331,7 +331,7 @@
           ></app-input>
         </div>
         <div class="mb-3">
-          <label class="block mb-1 2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">{{ 'PHONE_NUMBER' | translate }}</label>
+          <label class="block mb-1 text_resp_sm">{{ 'PHONE_NUMBER' | translate }}</label>
           <app-input
             [(value)]="newOrganization.phoneNumber"
             (valueChange)="newOrganization.phoneNumber = $event"
@@ -343,7 +343,7 @@
           ></app-input>
         </div>
         <div class="mb-3">
-          <label class="block mb-1 2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">{{ 'EMAIL' | translate }}</label>
+          <label class="block mb-1 text_resp_sm">{{ 'EMAIL' | translate }}</label>
           <app-input
             [(value)]="newOrganization.email"
             (valueChange)="newOrganization.email = $event"
@@ -356,9 +356,9 @@
         </div>
         <div class="flex justify-end gap-2 mt-3.5">
           <button type="button" class="px-4 py-2 bg-[var(--ds-gray-blue)] text-[var(--ds-text-secondary)] rounded-md" (click)="closeAddOrganizationModal()">
-            <p class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]">{{ 'CANCEL' | translate }}</p></button>
+            <p class="text_resp_xs">{{ 'CANCEL' | translate }}</p></button>
           <button type="submit" class="px-4 py-2 bg-[var(--ds-primary-blue)] text-white rounded-md">
-            <p class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]">{{ 'SAVE' | translate }}</p></button>
+            <p class="text_resp_xs">{{ 'SAVE' | translate }}</p></button>
         </div>
       </form>
     </div>

@@ -12,7 +12,7 @@
 <div *ngIf="!isLoading && !error" class="flex flex-col gap-11">
 	<div class="flex flex-row gap-0 w-full">
 		<div class="flex flex-1 flex-col">
-			<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'HOME_MUNICIPALITY' | translate }}:</label>
+			<label class="text_resp_label mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'HOME_MUNICIPALITY' | translate }}:</label>
 			<app-select
                 [options]="homeOptions"
                 [placeholder]="'SELECT_HOME_MUNICIPALITY' | translate "
@@ -28,9 +28,9 @@
 	<div class="flex sm:flex-row flex-col gap-7 w-full">
 		<!-- Permanent address part -->
 		<div class="flex-1 flex flex-col gap-3.5">
-			<div class="2xl:!text-[18px] xl:!text-[16px] !text-[14px] 2xl:!leading-[24.5px] xl:!leading-[21.5px] !leading-[19px] font-medium text-[var(--ds-heading)]">{{ 'PERMANENT_ADDRESS' | translate }}</div>
+			<div class="text_resp_lg font-medium text-[var(--ds-heading)]">{{ 'PERMANENT_ADDRESS' | translate }}</div>
 			<div>
-				<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'STREET_ADDRESS' | translate }}:</label>
+				<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'STREET_ADDRESS' | translate }}:</label>
 				<app-input
 					[(value)]="streetAddress"
 					(valueChange)="streetAddress = $event"
@@ -42,7 +42,7 @@
 				></app-input>
 			</div>
 			<div class="mt-1">
-				<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'ZIP_CODE' | translate }}:</label>
+				<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'ZIP_CODE' | translate }}:</label>
 				<app-input
 					[(value)]="zipCode"
 					(valueChange)="zipCode = $event"
@@ -54,7 +54,7 @@
 				></app-input>
 			</div>
 			<div class="mt-1">
-				<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'COUNTRY' | translate }}:</label>
+				<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'COUNTRY' | translate }}:</label>
 				<app-select
 					[options]="countryOptions"
 					[placeholder]="'SELECT_COUNTRY' | translate "
@@ -71,7 +71,7 @@
 						(click)="showAdditionalAddress = true">
 						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="!isAddHovered">add</mat-icon>
 						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="isAddHovered">add_circle</mat-icon>
-						<p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[#8c8c8c]">{{ 'ADD_ADDRESS' | translate }}</p>
+						<p class="text_resp_sm text-[#8c8c8c]">{{ 'ADD_ADDRESS' | translate }}</p>
 					</div>
 					<button type="button"
 						class="flex items-center text-xs text-red-500 hover:text-red-700 transition"
@@ -89,9 +89,9 @@
 		</div>
 		<!-- Contact part -->
 		<div class="flex-1 flex flex-col gap-3.5 mt-0">
-			<div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14px] !text-[12px] 2xl:!leading-[24.5px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16px] font-medium text-[var(--ds-heading)]">{{ 'CONTACT_INFORMATION' | translate }}</div>
+			<div class="text_resp_lg font-medium text-[var(--ds-heading)]">{{ 'CONTACT_INFORMATION' | translate }}</div>
 			<div>
-				<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'PHONE' | translate }}:</label>
+				<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'PHONE' | translate }}:</label>
 				<app-input
 					[(value)]="phone"
 					(valueChange)="phone = $event"
@@ -103,7 +103,7 @@
 				></app-input>
 			</div>
 			<div class="mt-1">
-				<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'E_MAIL' | translate }}:</label>
+				<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'E_MAIL' | translate }}:</label>
 				<app-input
 					[(value)]="email"
 					(valueChange)="email = $event"
@@ -121,7 +121,7 @@
 						*ngIf="!showAdditionalContact">
 						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="!isAddContactHovered">add</mat-icon>
 						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="isAddContactHovered">add_circle</mat-icon>
-						<p class="2xl:!text-[14.5px] text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[#8c8c8c]">{{ 'ADD_CONTACT_INFORMATION' | translate }}</p>
+						<p class="text_resp_sm text-[#8c8c8c]">{{ 'ADD_CONTACT_INFORMATION' | translate }}</p>
 					</div>
 					<button type="button"
 						class="flex items-center text-xs text-red-500 hover:text-red-700 transition"
@@ -144,9 +144,9 @@
 		<!-- Language and Citizenship part -->
 		<div class="flex-1 flex flex-col">
 			<div class="flex flex-col gap-3.5">
-				<div class="2xl:!text-[18px] xl:!text-[16px] !text-[14px] 2xl:!leading-[24.5px] xl:!leading-[21.5px] !leading-[19px] font-medium text-[var(--ds-heading)]">{{ 'LANGUAGE_AND_CITIZENSHIP' | translate }}</div>
+				<div class="text_resp_lg font-medium text-[var(--ds-heading)]">{{ 'LANGUAGE_AND_CITIZENSHIP' | translate }}</div>
 				<div>
-					<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'LANGUAGE' | translate }}:</label>
+					<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'LANGUAGE' | translate }}:</label>
 					<app-select
 						[options]="languageOptions"
 						[placeholder]="'SELECT_LANGUAGE' | translate "
@@ -157,7 +157,7 @@
 					<span *ngIf="homeShowError.language" class="text-red-500 text-xs mt-1">{{ 'LANGUAGE_IS_REQUIRED' | translate }}</span>
 				</div>
 				<div class="mt-1">
-					<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'SERVICE_LANGUAGE' | translate }}:</label>
+					<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'SERVICE_LANGUAGE' | translate }}:</label>
 					<app-select
 						[options]="serviceLanguageOptions"
 						[placeholder]="'SELECT_SERVICE_LANGUAGE' | translate "
@@ -168,7 +168,7 @@
 					<span *ngIf="homeShowError.serviceLanguage" class="text-red-500 text-xs mt-1">{{ 'SERVICE_LANGUAGE_IS_REQUIRED' | translate }}</span>
 				</div>
 				<div class="mt-1">
-					<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'CITIZENSHIP' | translate }}:</label>
+					<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'CITIZENSHIP' | translate }}:</label>
 					<app-select
 						[options]="citizenshipOptions"
 						[placeholder]="'SELECT_CITIZENSHIP' | translate "
@@ -179,31 +179,31 @@
 					<span *ngIf="homeShowError.citizenship" class="text-red-500 text-xs mt-1">{{ 'CITIZENSHIP_IS_REQUIRED' | translate }}</span>
 				</div>
 				<div class="mt-1">
-					<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'INQUIRIES_ABOUT_THE_RIGHT_TO_TREATMENT' | translate }}:</label>
+					<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'INQUIRIES_ABOUT_THE_RIGHT_TO_TREATMENT' | translate }}:</label>
 					<app-select [options]="rightToTreatmentOptions" [placeholder]="'SELECT_OPTION' | translate " [(value)]="rightToTreatment"></app-select>
 				</div>
 				<div class="mt-1">
-					<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'INTERPRETING_LANGUAGE' | translate }}:</label>
+					<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'INTERPRETING_LANGUAGE' | translate }}:</label>
 					<app-select [options]="interpretingLanguageOptions" [placeholder]="'SELECT_INTERPRETING_LANGUAGE' | translate " [(value)]="interpretingLanguage"></app-select>
 				</div>
 			</div>
 			<div class="flex-1 flex flex-col gap-3.5 mt-9">
-				<div class="2xl:!text-[18px] xl:!text-[16px] !text-[14px] 2xl:!leading-[24.5px] xl:!leading-[21.5px] !leading-[19px] font-medium text-[var(--ds-heading)]">{{ 'OCCUPATIONAL_INFORMATION' | translate }}</div>
+				<div class="text_resp_lg font-medium text-[var(--ds-heading)]">{{ 'OCCUPATIONAL_INFORMATION' | translate }}</div>
 				<div>
-					<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'OCCUPATION' | translate }}:</label>
+					<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'OCCUPATION' | translate }}:</label>
 					<app-select [options]="occupationOptions" [placeholder]="'SELECT_OCCUPATION' | translate "
 						[(value)]="occupation"></app-select>
 				</div>
 				<div class="mt-1">
-					<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'EMPLOYED' | translate }}:</label>
+					<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'EMPLOYED' | translate }}:</label>
 					<app-select [options]="employedOptions" [placeholder]="'SELECT_OPTION' | translate " [(value)]="employed"></app-select>
 				</div>
 			</div>
 		</div>
 		<div class="flex flex-1 flex-col justify-start">
 			<div class="flex flex-col gap-3.5">
-				<div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14px] !text-[12px] 2xl:!leading-[24.5px] xl:!leading-[21.5px] lg:!leading-[19px] !leading-[16px] font-medium text-[var(--ds-heading)]">{{ 'PRIMARY_CONTACT_PERSON' | translate }}</div>
-				<div class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] mt-8 text-[var(--ds-text-muted-dark)]">
+				<div class="text_resp_lg font-medium text-[var(--ds-heading)]">{{ 'PRIMARY_CONTACT_PERSON' | translate }}</div>
+				<div class="text_resp_label mt-8 text-[var(--ds-text-muted-dark)]">
 					{{ 'NO_CONTACT_PERSON_HAS_BEEN_ADDED_FOR_THE_PATIENT' | translate }}
 				</div>
 				<!-- Add contact person button and additional contact person input -->
@@ -216,7 +216,7 @@
 					>
 						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="!isAddContactPersonHovered">add</mat-icon>
 						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="isAddContactPersonHovered">add_circle</mat-icon>
-						<p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[#8c8c8c]">{{ 'ADD_CONTACT_PERSON' | translate }}</p>
+						<p class="text_resp_sm text-[#8c8c8c]">{{ 'ADD_CONTACT_PERSON' | translate }}</p>
 					</div>
 					<button type="button"
 						class="flex items-center text-xs text-red-500 hover:text-red-700 transition"
@@ -232,14 +232,14 @@
 				</div>
 			</div>
 			<div class="flex flex-col gap-3.5 mt-9.5">
-				<div class="2xl:!text-[18px] xl:!text-[16px] lg:!text-[14.5px] !text-[12.5px] 2xl:!leading-[24.5px] xl:!leading-[21.5px] !leading-[19px] font-medium text-[var(--ds-heading)]">{{ 'MORE_INFORMATION' | translate }}</div>
+				<div class="text_resp_lg font-medium text-[var(--ds-heading)]">{{ 'MORE_INFORMATION' | translate }}</div>
 				<div>
-					<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'RESIDENT_OF_A_CARE_HOME' | translate }}:</label>
+					<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'RESIDENT_OF_A_CARE_HOME' | translate }}:</label>
 					<app-select [options]="residentOfCareHomeOptions" [placeholder]="'SELECT_OPTION' | translate "
 						[(value)]="residentOfCareHome"></app-select>
 				</div>
 				<div class="mt-1">
-					<label class="2xl:!text-[16px] xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[21.5px] xl:!leading-[19px] !leading-[16.5px] block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'RESEARCH_PATIENT' | translate }}:</label>
+					<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'RESEARCH_PATIENT' | translate }}:</label>
 					<app-select [options]="researchPatientOptions" [placeholder]="'SELECT_OPTION' | translate "
 						[(value)]="researchPatient"></app-select>
 				</div>

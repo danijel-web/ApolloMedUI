@@ -17,10 +17,6 @@
   font-size: 14px;
 }
 
-.text_14_5 {
-  font-size: 14.5px;
-}
-
 .text_15 {
   font-size: 15px;
 }
@@ -77,10 +73,6 @@
   line-height: 21px;
 }
 
-.leading_21_5 {
-  line-height: 21.5px;
-}
-
 .leading_22 {
   line-height: 22px;
 }
@@ -101,16 +93,95 @@
   line-height: 43px;
 }
 
-/* Responsive text and leading classes */
-.text_responsive_header {
+/* Responsive text and leading classes for 2xl breakpoint */
+.text_resp_lg {
+  font-size: 16px;
+  line-height: 21.5px;
+}
+
+@media (min-width: 1536px) {
+  .text_resp_lg {
+    font-size: 18px;
+    line-height: 24.5px;
+  }
+}
+
+.text_resp_md {
   font-size: 14.5px;
   line-height: 19px;
 }
 
 @media (min-width: 1536px) {
-  .text_responsive_header {
+  .text_resp_md {
     font-size: 16px;
     line-height: 21.5px;
+  }
+}
+
+.text_resp_sm {
+  font-size: 12.5px;
+  line-height: 16.5px;
+}
+
+@media (min-width: 1536px) {
+  .text_resp_sm {
+    font-size: 14.5px;
+    line-height: 19px;
+  }
+}
+
+.text_resp_xs {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+@media (min-width: 1536px) {
+  .text_resp_xs {
+    font-size: 13.5px;
+    line-height: 18px;
+  }
+}
+
+.text_resp_label {
+  font-size: 12.5px;
+  line-height: 16.5px;
+}
+
+@media (min-width: 1280px) {
+  .text_resp_label {
+    font-size: 14.5px;
+    line-height: 19px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .text_resp_label {
+    font-size: 16px;
+    line-height: 21.5px;
+  }
+}
+
+.text_resp_2xs {
+  font-size: 11px;
+  line-height: 15px;
+}
+
+@media (min-width: 1536px) {
+  .text_resp_2xs {
+    font-size: 12.5px;
+    line-height: 17px;
+  }
+}
+
+.text_resp_tiny {
+  font-size: 9.5px;
+  line-height: 12.5px;
+}
+
+@media (min-width: 1536px) {
+  .text_resp_tiny {
+    font-size: 10.5px;
+    line-height: 14.5px;
   }
 }
 

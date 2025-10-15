@@ -11,22 +11,22 @@
 
 <div *ngIf="!isLoading && !error" class="w-full h-full">
   <div>
-    <p class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] font-semibold text-[var(--ds-heading)]">{{ 'OTHER_INFORMATION' | translate }}</p>
-    <p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-muted-dark)] mt-2.5">
+    <p class="text_resp_lg font-semibold text-[var(--ds-heading)]">{{ 'OTHER_INFORMATION' | translate }}</p>
+    <p class="text_resp_md text-[var(--ds-text-muted-dark)] mt-2.5">
       {{ 'ADDITIONAL_INFORMATION_RELATED_TO_THE_PATIENT_THAT_DOES_NOT_BELONG_TO_OTHER_CATEGORIES' | translate }}.
     </p>
   </div>
 
   <div class="mt-9">
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-heading)] font-semibold mb-3">{{ 'NOTES' | translate }}</p>
+    <p class="text_resp_sm text-[var(--ds-heading)] font-semibold mb-3">{{ 'NOTES' | translate }}</p>
     <div class="max-w-[540px]">
       <app-input [(value)]="additionalNotes" placeholder="{{ 'ENTER_ANY_ADDITIONAL_INFORMATION' | translate }}..."></app-input>
     </div>
   </div>
 
   <div class="mt-7">
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-heading)] font-semibold mb-3.5">{{ 'SPECIAL_ARRANGEMENTS' | translate }}</p>
-    <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] flex items-center cursor-pointer text-[var(--ds-text-muted-dark)] mb-3.5">
+    <p class="text_resp_sm text-[var(--ds-heading)] font-semibold mb-3.5">{{ 'SPECIAL_ARRANGEMENTS' | translate }}</p>
+    <div class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)] mb-3.5">
       <input type="checkbox" [(ngModel)]="needsSpecialArrangements" class="mr-2">
       {{ 'THE_PATIENT_REQUIRES_SPECIAL_ARRANGEMENTS_AT_THE_APPOINTMENT' | translate }}.
     </div>
@@ -36,12 +36,12 @@
   </div>
 
   <div class="mt-7">
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-heading)] font-semibold mb-3.5">{{ 'ACCESS_INFORMATION' | translate }}</p>
-    <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] flex items-center cursor-pointer text-[var(--ds-text-muted-dark)] mb-2.5">
+    <p class="text_resp_sm text-[var(--ds-heading)] font-semibold mb-3.5">{{ 'ACCESS_INFORMATION' | translate }}</p>
+    <div class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)] mb-2.5">
       <input type="checkbox" [(ngModel)]="needsCompanion" class="mr-2">
       {{ 'THE_PATIENT_NEEDS_A_COMPANION_FOR_THE_APPOINTMENT' | translate }}.
     </div>
-    <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
+    <div class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
       <input type="checkbox" [(ngModel)]="needsWheelchairOrAccessAid" class="mr-2">
       {{ 'THE_PATIENT_USES_A_WHEELCHAIR_OR_REQUIRES_ACCESSIBLE_ACCESS' | translate }}.
     </div>

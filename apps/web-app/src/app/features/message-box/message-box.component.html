@@ -16,17 +16,17 @@
   <div *ngIf="!isLoading && !error" class="flex w-full gap-9 flex-row">
     <!-- Desktop user List Sidebar (screen >= 560px) -->
     <div *ngIf="messages.length > 0 && screenWidth >= 560" class="flex flex-col px-6 py-4 bg-white rounded-xl border border-[var(--ds-gray-light)] w-1/4 min-w-[300px]">
-      <div class="2xl:text-[21.5px] text-[19px] 2xl:leading-[28.5px] leading-[25.5px] font-semibold text-[var(--ds-heading)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
+      <div class="text_resp_lg font-semibold text-[var(--ds-heading)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
       <app-input class="mt-4" [(value)]="searchTerm" placeholder="{{ 'SEARCH_FOR_A_PATIENT_OR_DOCTOR_CONVERSATION' | translate }}" suffixIcon="search"></app-input>
       <div *ngFor="let user of userList">
         <div class="flex flex-col border-b border-[var(--ds-gray-light)] py-4 gap-2 mt-2 cursor-pointer" (click)="selectUser(user.name)">
           <div class="flex flex-row justify-between items-center">
-            <span class="2xl:text-[14.5px] text-[12.5px] 2xl:leading-[19px] leading-[16.5px] font-semibold text-[var(--ds-heading)]">{{ user.name }} - {{ user.age }} y</span>
-            <span class="2xl:text-[12.5px] text-[11px] 2xl:leading-[17px] leading-[15px] text-[var(--ds-text-muted-dark)]">{{ user.date | date:'shortTime' }}</span>
+            <span class="text_resp_sm font-semibold text-[var(--ds-heading)]">{{ user.name }} - {{ user.age }} y</span>
+            <span class="text_resp_2xs text-[var(--ds-text-muted-dark)]">{{ user.date | date:'shortTime' }}</span>
           </div>
           <div class="relative">
-            <div class="2xl:text-[12.5px] text-[11px] 2xl:leading-[17px] leading-[15px] text-[var(--ds-text-primary)]" [ngClass]="{ 'blur-[3px]': selectedSender !== user.name }">{{ user.message }}</div>
-            <div class="2xl:text-[11.5px] text-[10.5px] 2xl:leading-[15.5px] leading-[13.5px] absolute right-0 top-0 bg-[var(--ds-primary-blue)] text-white px-1.5 rounded-full">2</div>
+            <div class="text_resp_2xs text-[var(--ds-text-primary)]" [ngClass]="{ 'blur-[3px]': selectedSender !== user.name }">{{ user.message }}</div>
+            <div class="text_resp_tiny absolute right-0 top-0 bg-[var(--ds-primary-blue)] text-white px-1.5 rounded-full">2</div>
           </div>
         </div>
       </div>
@@ -48,7 +48,7 @@
     <div class="flex flex-row items-center justify-between border-b border-[var(--ds-gray-light)] pb-4">
       <div class="flex flex-col gap-0.5">
         <div class="text_responsive_header font-semibold text-[var(--ds-heading)] cursor-pointer">{{ selectedSender }} - 25 - {{ 'YEAR_OLD' | translate }}</div>
-        <div *ngIf="currentUrl === 'patient'" class="2xl:text-[9.5px] text-[8.5px] 2xl:leading-[13.5px] leading-[12px] font-semibold text-[var(--ds-text-muted-dark)] py-0.5 px-1.5 bg-[var(--ds-bg-muted)] rounded-[10px] w-fit">{{ 'PATIENT_BIG' | translate }}</div>
+        <div *ngIf="currentUrl === 'patient'" class="text_resp_tiny font-semibold text-[var(--ds-text-muted-dark)] py-0.5 px-1.5 bg-[var(--ds-bg-muted)] rounded-[10px] w-fit">{{ 'PATIENT_BIG' | translate }}</div>
       </div>
       <div class="relative flex flex-row items-center gap-4 w-1/3">
         <app-input class="w-full" [(value)]="searchMessage" placeholder="{{ 'SEARCH' | translate }}..." suffixIcon="search"></app-input>
@@ -56,15 +56,15 @@
         <div *ngIf="showOptionsMenu" class="absolute right-6 top-0 bg-white border border-[var(--ds-gray-light)] rounded-[10px] z-10 flex flex-col gap-4 p-4">
           <div class="flex flex-row items-center gap-2">
             <input type="checkbox" [(ngModel)]="isDumbfound">
-            <div class="2xl:text-[14.5px] text-[12.5px] 2xl:leading-[19px] leading-[16.5px] text-[var(--ds-text-primary)]">{{ 'DUMBFOUND' | translate }}</div>
+            <div class="text_resp_sm text-[var(--ds-text-primary)]">{{ 'DUMBFOUND' | translate }}</div>
           </div>
           <div class="flex flex-row items-center gap-2">
             <input type="checkbox" [(ngModel)]="isExport">
-            <div class="2xl:text-[14.5px] text-[12.5px] 2xl:leading-[19px] leading-[16.5px] text-[var(--ds-text-primary)]">{{ 'EXPORT_1' | translate }}</div>
+            <div class="text_resp_sm text-[var(--ds-text-primary)]">{{ 'EXPORT_1' | translate }}</div>
           </div>
           <div class="flex flex-row items-center gap-2">
             <input type="checkbox" [(ngModel)]="isFile">
-            <div class="2xl:text-[14.5px] text-[12.5px] 2xl:leading-[19px] leading-[16.5px] text-[var(--ds-text-primary)]">{{ 'FILE' | translate }}</div>
+            <div class="text_resp_sm text-[var(--ds-text-primary)]">{{ 'FILE' | translate }}</div>
           </div>
         </div>
       </div>
@@ -72,21 +72,21 @@
     <div class="flex-1 py-6 flex flex-col gap-2 overflow-y-auto">
       <div class="flex flex-row items-center justify-between my-4">
         <div class="h-px w-[40%] bg-[var(--ds-gray-light)]"></div>
-        <div class="2xl:text-[14.5px] text-[12.5px] 2xl:leading-[19px] leading-[16.5px] text-[var(--ds-text-muted-dark)]">{{ 'TODAY' | translate }}</div>
+        <div class="text_resp_sm text-[var(--ds-text-muted-dark)]">{{ 'TODAY' | translate }}</div>
         <div class="h-px w-[40%] bg-[var(--ds-gray-light)]"></div>
       </div>
       <ng-container *ngFor="let msg of filteredMessageList">
         <div class="flex flex-row items-center justify-between" *ngIf="msg.sender === selectedSender">
           <div class="flex flex-col gap-1.5 w-2/3">
-            <div class="2xl:text-[11.5px] text-[10.5px] 2xl:leading-[15.5px] leading-[13.5px] text-[var(--ds-text-muted-dark)]">{{ msg.sender }} &#8226; {{ msg.createdAt | date:'shortTime' }} &#8226; {{ 'SENT_VIA' | translate }} {{ msg.equipment }}</div>
-            <div class="2xl:text-[14.5px] text-[12.5px] 2xl:leading-[19px] leading-[16.5px] p-4 text-[var(--ds-text-primary)] rounded-tl-none rounded-tr-xl rounded-bl-xl rounded-br-xl bg-[var(--ds-bg-muted)]">{{ msg.content }}</div>
+            <div class="text_resp_tiny text-[var(--ds-text-muted-dark)]">{{ msg.sender }} &#8226; {{ msg.createdAt | date:'shortTime' }} &#8226; {{ 'SENT_VIA' | translate }} {{ msg.equipment }}</div>
+            <div class="text_resp_sm p-4 text-[var(--ds-text-primary)] rounded-tl-none rounded-tr-xl rounded-bl-xl rounded-br-xl bg-[var(--ds-bg-muted)]">{{ msg.content }}</div>
           </div>
           <div class="w-1/3"></div>
         </div>
         <div class="flex flex-row items-center justify-between" *ngIf="msg.sender !== selectedSender">
           <div class="w-1/3"></div>
           <div class="flex flex-col gap-1.5 w-2/3">
-            <div class="2xl:text-[14.5px] text-[12.5px] 2xl:leading-[19px] leading-[16.5px] p-4 text-white rounded-tl-xl rounded-tr-none rounded-bl-xl rounded-br-xl bg-[var(--ds-primary-blue)] text-end">{{ msg.content }}</div>
+            <div class="text_resp_sm p-4 text-white rounded-tl-xl rounded-tr-none rounded-bl-xl rounded-br-xl bg-[var(--ds-primary-blue)] text-end">{{ msg.content }}</div>
             <div class="text-[13px] text-[var(--ds-text-muted-dark)]">{{ 'YOU' | translate }} &#8226; {{ msg.createdAt | date:'shortTime' }}</div>
           </div>
         </div>

@@ -11,35 +11,35 @@
 
 <div *ngIf="!isLoading && !error" class="w-full h-full">
   <div>
-    <p class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] font-semibold text-[var(--ds-heading)]">{{ 'PRESCRIPTION_RELATED_RESTRICTIONS' | translate }}</p>
-    <p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-muted-dark)] font-semibold mt-2.5">
+    <p class="text_resp_lg font-semibold text-[var(--ds-heading)]">{{ 'PRESCRIPTION_RELATED_RESTRICTIONS' | translate }}</p>
+    <p class="text_resp_md text-[var(--ds-text-muted-dark)] font-semibold mt-2.5">
       {{ 'RESTRICTIONS_CONCERNING_THE_PATIENT_MEDICATION_AND_PRESCRIPTIONS' | translate }}.
     </p>
   </div>
 
   <div class="mt-9">
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-heading)] font-semibold mb-3.5">{{ 'MEDICATION_SUBSTITUTION_PROHIBITION' | translate }}</p>
-    <label class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
+    <p class="text_resp_sm text-[var(--ds-heading)] font-semibold mb-3.5">{{ 'MEDICATION_SUBSTITUTION_PROHIBITION' | translate }}</p>
+    <label class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
       <input type="checkbox" [(ngModel)]="medicationSubstitutionProhibited" class="mr-2">
-      <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">
+      <p class="text_resp_sm">
       {{ 'THE_PATIENT_DOES_NOT_ALLOW_THE_PRESCRIBED_MEDICATION_TO_BE_SUBSTITUTED_AT_THE_PHARMACY' | translate }}.</p>
     </label>
   </div>
 
   <div class="mt-7">
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] font-semibold text-[var(--ds-heading)] mb-3.5">{{ 'PRESCRIPTION_RENEWAL_PROHIBITION' | translate }}</p>
-    <label class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] flex items-center cursor-pointer text-[var(--ds-text-muted-dark)] mb-3.5">
+    <p class="text_resp_sm font-semibold text-[var(--ds-heading)] mb-3.5">{{ 'PRESCRIPTION_RENEWAL_PROHIBITION' | translate }}</p>
+    <label class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)] mb-3.5">
       <input type="checkbox" [(ngModel)]="prescriptionRenewalProhibited" class="mr-2">
-      <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">
+      <p class="text_resp_sm">
       {{ 'THE_PATIENT_DOES_NOT_ALLOW_PRESCRIPTION_RENEWAL_WITHOUT_A_NEW_DOCTOR_VISIT' | translate }}.</p>
     </label>
   </div>
 
   <div class="mt-7">
-    <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] font-semibold text-[var(--ds-heading)] mb-3.5">{{ 'DOSE_DISPENSING_PROHIBITION' | translate }}</p>
-    <label class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
+    <p class="text_resp_sm font-semibold text-[var(--ds-heading)] mb-3.5">{{ 'DOSE_DISPENSING_PROHIBITION' | translate }}</p>
+    <label class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
       <input type="checkbox" [(ngModel)]="doseDispensingProhibited" class="mr-2">
-      <p class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]">
+      <p class="text_resp_sm">
       {{ 'THE_PATIENT_DOES_NOT_ALLOW_DOSE_DISPENSING_OF_THEIR_MEDICATIONS_AT_THE_PHARMACY' | translate }}.</p>
     </label>
   </div>
