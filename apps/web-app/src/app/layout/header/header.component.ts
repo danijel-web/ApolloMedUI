@@ -6,7 +6,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslationService } from '@shared/services/translation.service';
 import { RouterLink, Router } from '@angular/router';
-import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
 import { SearchModalComponent } from '../../shared/components/search-modal/search-modal.component';
 import { SearchResult } from '../../services/search/search.service';
 import { FormsModule } from '@angular/forms';
@@ -20,7 +19,6 @@ import { FormsModule } from '@angular/forms';
     TranslateModule,
     MatMenuModule,
     RouterLink,
-    AppInputComponent,
     SearchModalComponent,
     FormsModule
   ],
