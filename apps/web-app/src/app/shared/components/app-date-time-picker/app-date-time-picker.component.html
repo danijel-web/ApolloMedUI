@@ -1,37 +1,28 @@
-<div class="flex flex-row gap-2">
-    <div class="relative w-full">
-        <mat-form-field appearance="outline" class="w-full !h-9.5">
-            <input matInput [matDatepicker]="datePicker" [(ngModel)]="dateTime" (ngModelChange)="onValueChange($event)"
-                class="!hidden w-full h-9 rounded-xl border border-[var(--ds-bg-surface)] px-4 bg-white text-[var(--ds-text-dark)] 
-                2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] shadow-sm focus:border-blue-400 focus:ring-2 focus:ring-[var(--ds-bg-muted)] transition"
-                placeholder="Valitse päivä..." autocomplete="off">
-            <mat-datepicker-toggle matSuffix [for]="datePicker">
-                <mat-icon class="!z-100">calendar_today</mat-icon>
-            </mat-datepicker-toggle>
-            <mat-datepicker #datePicker></mat-datepicker>
-        </mat-form-field>
-        <app-input class="!absolute left-0 top-0 w-full" placeholder="MM/DD/YYYY" type="text" name="visitDate"
-            id="visitDate" [value]="stringDateValue" (valueChange)="onDateChange($event)" [readonly]="disabled"
-            [disabled]="disabled" suffixIcon="calendar_today" [hasSuffixClick]="true" (suffixClick)="onDateSuffixClick()">
-        </app-input>
-    </div>
-
-    <div class="relative w-full">
-        <mat-form-field appearance="outline" class="w-full !h-9.5">
-            <mat-label>Select a time</mat-label>
-            <input matInput [matTimepicker]="timePicker" placeholder="HH:MM" [(ngModel)]="dateTime"
-                (ngModelChange)="onValueChange($event)"
-                class="!hidden w-full h-9 rounded-xl border border-[var(--ds-bg-surface)] px-4 bg-white text-[var(--ds-text-dark)] 
-                2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] shadow-sm focus:border-[var(--ds-muted-2)] focus:ring-2 focus:ring-[var(--ds-bg-muted)] transition">
-            <mat-timepicker-toggle matSuffix [for]="timePicker">
-                <mat-icon matTimepickerToggleIcon>access_time</mat-icon>
-            </mat-timepicker-toggle>
-            <mat-timepicker #timePicker></mat-timepicker>
-        </mat-form-field>
-
-        <app-input class="!absolute left-0 top-0 w-full" placeholder="HH:SS" type="text" name="visitTime"
-            id="visitTime" [value]="stringTimeValue" (valueChange)="onTimeChange($event)" [readonly]="disabled"
-            [disabled]="disabled" suffixIcon="access_time" [hasSuffixClick]="true" (suffixClick)="onTimeSuffixClick()">
-        </app-input>
-    </div>
+<div class="w-full h-10">
+    <mat-form-field appearance="outline" class="w-full !h-9.5 !hidden">
+        <input matInput [matDatepicker]="datePicker" [(ngModel)]="dateTime" (ngModelChange)="onValueChange($event)"
+            class="w-full h-9 rounded-xl border border-[var(--ds-bg-surface)] px-4 bg-white text-[var(--ds-text-dark)] 
+            2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] shadow-sm focus:border-blue-400 focus:ring-2 focus:ring-[var(--ds-bg-muted)] transition"
+            placeholder="Valitse päivä..." autocomplete="off">
+        <mat-datepicker-toggle matSuffix [for]="datePicker">
+            <mat-icon class="!z-100">calendar_today</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-datepicker #datePicker></mat-datepicker>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="w-full !h-9.5 !hidden">
+        <mat-label>Select a time</mat-label>
+        <input matInput [matTimepicker]="timePicker" placeholder="HH:MM" [(ngModel)]="dateTime"
+            (ngModelChange)="onValueChange($event)"
+            class="w-full h-9 rounded-xl border border-[var(--ds-bg-surface)] px-4 bg-white text-[var(--ds-text-dark)] 
+            2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] shadow-sm focus:border-[var(--ds-muted-2)] focus:ring-2 focus:ring-[var(--ds-bg-muted)] transition">
+        <mat-timepicker-toggle matSuffix [for]="timePicker">
+            <mat-icon matTimepickerToggleIcon>access_time</mat-icon>
+        </mat-timepicker-toggle>
+        <mat-timepicker #timePicker></mat-timepicker>
+    </mat-form-field>
+    
+    <app-input class="w-full" placeholder="DD/MM/YYYY HH:MM" type="text" name="visitDateTime"
+        id="visitDateTime" [value]="combinedDateTimeString" (valueChange)="onCombinedDateTimeChange($event)" [readonly]="true"
+        [disabled]="disabled" suffixIcon="edit" [hasSuffixClick]="true" (suffixClick)="onEditClick()">
+    </app-input>
 </div>

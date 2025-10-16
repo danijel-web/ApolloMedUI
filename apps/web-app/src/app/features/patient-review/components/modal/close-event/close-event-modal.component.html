@@ -359,23 +359,31 @@
 
             <!-- buttons -->
             <div class="flex flex-row gap-2 items-center justify-end mt-7">
-                <div>
-                    <div class=" p-3.5 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-primary-blue)] transition py-2.5 rounded-md btn-shadow"
-                        (click)="confirmCloseEvent()">
+                <div (click)="confirmCloseEvent()" [class.pointer-events-none]="closingVisit || savingDraft">
+                    <div class=" p-3.5 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-primary-blue)] transition py-2.5 rounded-md btn-shadow gap-2]"
+                        [class.opacity-50]="closingVisit || savingDraft">
+                        <mat-spinner *ngIf="closingVisit" diameter="16" class="!text-white"></mat-spinner>
                         <div class="2xl:!text-[14.5px] !text-[12.5px]  2xl:!leading-[19px] !leading-[16.5px] text-white flex text-center items-center">
-                            {{ 'CLOSE_VISIT' | translate }}</div>
+                            <span *ngIf="!closingVisit">{{ 'CLOSE_VISIT' | translate }}</span>
+                            <span *ngIf="closingVisit">{{ 'CLOSING_VISIT' | translate }}...</span>
+                        </div>
                     </div>
                 </div>
-                <div>
-                    <div class=" p-3.5 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-navy-dark)] transition py-2.5 rounded-md btn-shadow"
-                        (click)="saveAsDraft()">
+                <div (click)="saveAsDraft()" [class.pointer-events-none]="closingVisit || savingDraft">
+                    <div class=" p-3.5 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-navy-dark)] transition py-2.5 rounded-md btn-shadow gap-2"
+                        [class.opacity-50]="closingVisit || savingDraft">
+                        <mat-spinner *ngIf="savingDraft" diameter="16" class="!text-white"></mat-spinner>
                         <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-white flex text-center items-center">
-                            {{ 'SAVE_AS_DRAFT' | translate }}</div>
+                            <span *ngIf="!savingDraft">{{ 'SAVE_AS_DRAFT' | translate }}</span>
+                            <span *ngIf="savingDraft">{{ 'SAVING' | translate }}...</span>
+                        </div>
                     </div>
                 </div>
                 <div>
                     <div class=" p-3.5 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-gray-blue)] transition py-2.5 rounded-md btn-shadow"
-                        (click)="cancelCloseEvent()">
+                        (click)="cancelCloseEvent()"
+                        [class.pointer-events-none]="closingVisit || savingDraft"
+                        [class.opacity-50]="closingVisit || savingDraft">
                         <div  class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-text-secondary)] flex text-center items-center">
                             {{ 'CANCEL' | translate }}</div>
                     </div>

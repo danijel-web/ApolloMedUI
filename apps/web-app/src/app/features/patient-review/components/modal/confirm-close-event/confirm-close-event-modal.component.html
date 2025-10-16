@@ -69,11 +69,15 @@
       </div>
 
       <div class="flex flex-row gap-2 items-center justify-end">
-        <div>
-          <div class="px-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-primary-blue)] transition py-2.5 rounded-md btn-shadow" 
-            (click)="onConfirm()">
+        <div (click)="onConfirm()" [class.pointer-events-none]="sending">
+          <div class="px-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-primary-blue)] transition py-2.5 rounded-md btn-shadow gap-2" 
+            [class.opacity-50]="sending">
+              <mat-spinner *ngIf="sending" diameter="16" class="!text-white"></mat-spinner>
               <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]
-             text-white flex text-center items-center">{{ 'SEND' | translate }}</div>
+             text-white flex text-center items-center">
+                <span *ngIf="!sending">{{ 'SEND' | translate }}</span>
+                <span *ngIf="sending">{{ 'SENDING' | translate }}...</span>
+              </div>
           </div>
         </div>
       </div>

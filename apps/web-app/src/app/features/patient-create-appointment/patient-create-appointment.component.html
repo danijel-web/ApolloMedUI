@@ -1,151 +1,150 @@
-<form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="md:mx-10 mx-5" autocomplete="off">
-  <div class="max-w-2xl mx-auto px-8 py-6 bg-white rounded-xl shadow-md my-6 flex flex-col gap-y-6">
-    <!-- Header -->
-    <div
-      class=" 3xl:!text-[14px] !text-[12.5px] 3xl:!leading-[19px] !leading-[17px]
-      flex justify-between items-end font-[var(--font_semi)] text-[var(--color-content_11)] pb-[var(--pb_8)] border-b-[1px] border-[var(--color-content_39)]">
-      <div class="flex flex-row gap-[var(--gap_4)]"><span class="font-[var(--font_semi)]">{{ practitionerInfo?.fullName }}, {{practitionerInfo?.specialization}} </span>
-        <!-- <span>{{ practitionerInfo?.department }} Department</span> -->
+<form [formGroup]="visitForm" (ngSubmit)="submitForm()" class="ds-form ds-density-40">
+  <div class="ds-card">
+
+    <div class="ds-card__header">
+      <div class="ds-meta">
+        <span class="ds-meta__name">{{ practitionerInfo?.fullName }}</span>
       </div>
-      <div class="flex items-center gap-[var(--gap_4)]">
-        <span class=" 3xl:!text-[14px] !text-[12.5px] 3xl:!leading-[19px] !leading-[17px]
-                      font-[var(--font_semi)] text-[var(--color-content_11)]">29/10/2024 14:49</span>
-        <mat-icon class="3xl:!text-[16px] !text-[14.5px]  !w-[var(--w_16)] !h-[var(--h_16)] cursor-pointer">edit</mat-icon>
+      <div class="ds-meta ds-meta--right">
+        <span class="ds-meta__timestamp">29/10/2024 14:49</span>
+        <mat-icon class="ds-icon ds-icon--clickable ds-icon--md">edit</mat-icon>
       </div>
     </div>
 
-    <div class="w-full flex flex-col gap-[var(--gap_10)]">
-      <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]  3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)]">{{ 'PATIENT_FULL_NAME' | translate }}:</label>
-      <app-input [placeholder]="'ENTER_FULL_NAME' | translate" type="text" name="fullName" id="fullName"
-        [validationPattern]="namePattern" errorMessage="Please enter a valid name (2-50 characters, letters only)"
-        [value]="fullNameValue" (valueChange)="onFullNameChange($event)" [readonly]="true" [disabled]="true"
-        [errorMessage]="fullNameError | translate"
-        [showError]="showError.fullName">
-      </app-input>
-    </div>
-
-    <div class="grid grid-cols-2 gap-[var(--gap_16)]">
-      <div class="w-full flex flex-col gap-[var(--gap_10)]">
-        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] block text-[var(--color-content_5)]">{{ 'DATE_OF_BIRTH' | translate }}:</label>
-        <app-input placeholder="DD/MM/YYYY" type="text" name="birthDate" id="birthDate" [value]="birthDateValue"
-          (valueChange)="onBirthDateChange($event)" [readonly]="true" [disabled]="true"
-          [errorMessage]="birthDateError | translate"
-            [showError]="showError.birthDate">
-        </app-input>
+    <div class="ds-card__body">
+      <div class="ds-field-group"
+        [class.ds-error]="fullNameControl.invalid && (fullNameControl.touched || fullNameControl.dirty)">
+        <label class="ds-label ds-label--required">Patient's full name:</label>
+        <mat-form-field class="ds-field" appearance="outline">
+          <input matInput type="text" placeholder="Enter full name" formControlName="fullName" />
+          <mat-error *ngIf="fullNameControl.hasError('required')">Full name is required</mat-error>
+        </mat-form-field>
       </div>
-      <div class="w-full flex flex-col gap-[var(--gap_10)]">
-        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]  3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]  block text-[var(--color-content_5)]">{{ 'PATIENT_ID' | translate }}:</label>
-        <app-input placeholder="123456-789A" type="text" name="patientId" id="patientId"
-          [validationPattern]="patientIdPattern" errorMessage="Please enter a valid patient ID (format: 123456-789A)"
-          [value]="patientIdValue" (valueChange)="onPatientIdChange($event)"
-          [readonly]="isPatientIdSet" [disabled]="isPatientIdSet"
-          [errorMessage]="patientIdError | translate"
-          [showError]="showError.patientId">
-        </app-input>
+
+      <div class="ds-grid-2">
+        <div class="ds-field-group"
+          [class.ds-error]="birthDateControl.invalid && (birthDateControl.touched || birthDateControl.dirty)">
+          <label class="ds-label ds-label--required">Date of birth:</label>
+          <mat-form-field class="ds-field" appearance="outline">
+            <input matInput type="date" placeholder="YYYY-MM-DD" formControlName="birthDate" />
+            <mat-error *ngIf="birthDateControl.hasError('required')">Birth date is required</mat-error>
+            <mat-error *ngIf="birthDateControl.hasError('pattern')">Invalid date format</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="ds-field-group"
+          [class.ds-error]="patientIdControl.invalid && (patientIdControl.touched || patientIdControl.dirty)">
+          <label class="ds-label ds-label--required">Patient ID:</label>
+          <mat-form-field class="ds-field" appearance="outline">
+            <input matInput type="text" placeholder="123456-789A" formControlName="patientId" />
+            <mat-error *ngIf="patientIdControl.hasError('required')">Patient ID is required</mat-error>
+            <mat-error *ngIf="patientIdControl.hasError('pattern')">Invalid patient ID format</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="ds-field-group" *ngIf="!patientId">
+        <label class="ds-label">Select appointment</label>
+        <app-select [options]="previousAppointments" [placeholder]="'Select appointment'"
+          [value]="selectedAppointmentControl.value" (valueChange)="selectedAppointmentControl.setValue($event)">
+        </app-select>
+      </div>
+
+      <div class="ds-divider"></div>
+
+      <div class="ds-field-group"
+        [class.ds-error]="eventTypeControl.invalid && (eventTypeControl.touched || eventTypeControl.dirty)">
+        <label class="ds-label ds-label--required">Event type:</label>
+        <mat-form-field class="ds-field" appearance="outline">
+          <mat-icon matPrefix class="ds-icon ds-icon--md">search</mat-icon>
+          <input matInput type="text" placeholder="Event type..." formControlName="eventType"
+            [attr.maxlength]="FORM_LIMITS.SHORT_TEXT" />
+          <mat-icon matSuffix class="ds-icon ds-icon--clickable ds-icon--md">mic_none</mat-icon>
+          <mat-hint align="end">{{ eventTypeControl.value?.length || 0 }} / {{ FORM_LIMITS.SHORT_TEXT }}</mat-hint>
+          <mat-error *ngIf="eventTypeControl.hasError('required')">Event type is required</mat-error>
+          <mat-error *ngIf="eventTypeControl.hasError('pattern')">Only letters, numbers, and spaces are
+            allowed</mat-error>
+          <mat-error *ngIf="eventTypeControl.hasError('maxlength')">Max {{ FORM_LIMITS.SHORT_TEXT }}
+            characters</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="ds-field-group"
+        [class.ds-error]="visitReasonControl.invalid && (visitReasonControl.touched || visitReasonControl.dirty)">
+        <label class="ds-label ds-label--required">Reasons for the visit:</label>
+        <mat-form-field class="ds-field ds-field--textarea" appearance="outline">
+          <input matInput type="text" placeholder="Reasons for the visit..." formControlName="visitReason"
+            [attr.maxlength]="FORM_LIMITS.EXTRA_LONG_TEXT" />
+          <mat-icon matSuffix class="ds-icon ds-icon--clickable ds-icon--md">mic_none</mat-icon>
+          <mat-hint align="end">{{ visitReasonControl.value?.length || 0 }} / {{ FORM_LIMITS.EXTRA_LONG_TEXT
+            }}</mat-hint>
+          <mat-error *ngIf="visitReasonControl.hasError('required')">Visit reason is required</mat-error>
+          <mat-error *ngIf="visitReasonControl.hasError('pattern')">Only letters, numbers, spaces, or . , ! ? - are
+            allowed</mat-error>
+          <mat-error *ngIf="visitReasonControl.hasError('maxlength')">Max {{ FORM_LIMITS.EXTRA_LONG_TEXT }}
+            characters</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="ds-field-group">
+        <label class="ds-label">Status:</label>
+        <mat-radio-group formControlName="status" class="ds-radio-group">
+          <mat-radio-button value="Draft" class="ds-radio">Draft</mat-radio-button>
+          <mat-radio-button value="Completed" [disabled]="true" class="ds-radio">Ready</mat-radio-button>
+          <mat-radio-button value="Approved" [disabled]="true" class="ds-radio">Accepted</mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <div class="ds-divider"></div>
+
+      <div class="ds-row">
+        <label class="ds-label ds-label--fixed">Doctor:</label>
+        <mat-form-field class="ds-field ds-field--flex" appearance="outline">
+          <input matInput type="text" [value]="practitionerInfo?.fullName" readonly disabled />
+        </mat-form-field>
+      </div>
+
+      <div class="ds-row">
+        <label class="ds-label ds-label--fixed">Appointment time and date:</label>
+        <div class="ds-row__content">
+          <mat-form-field class="ds-field ds-field--flex" appearance="outline">
+            <input matInput type="text" [value]="combinedDateTime" placeholder="Select date and time" readonly
+              disabled />
+            <mat-icon matSuffix class="ds-icon ds-icon--md ds-icon--clickable">edit</mat-icon>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="ds-hidden">
+        <input type="text" formControlName="visitDate" />
+        <input type="text" formControlName="visitTime" />
+      </div>
+
+      <div class="ds-field-group" [class.ds-error]="noteControl.invalid && (noteControl.touched || noteControl.dirty)">
+        <label class="ds-label">Additional notes:</label>
+        <mat-form-field class="ds-field ds-field--textarea" appearance="outline">
+          <textarea matInput rows="3" formControlName="note" [attr.maxlength]="FORM_LIMITS.EXTRA_LONG_TEXT"></textarea>
+          <mat-icon class="ds-icon ds-icon--clickable ds-icon--textarea-suffix">mic_none</mat-icon>
+          <mat-hint align="end">{{ noteControl.value?.length || 0 }} / {{ FORM_LIMITS.EXTRA_LONG_TEXT }}</mat-hint>
+          <mat-error *ngIf="noteControl.hasError('pattern')">
+            Only letters, numbers, spaces, or . , ! ? - are allowed
+          </mat-error>
+          <mat-error *ngIf="noteControl.hasError('maxlength')">
+            Max {{ FORM_LIMITS.EXTRA_LONG_TEXT }} characters
+          </mat-error>
+        </mat-form-field>
       </div>
     </div>
 
-    <div class="w-full flex flex-col gap-[10px]" *ngIf="!patientId">
-      <label class="block text-[18px] text-[#464646] leading-[24px]">Select appointment</label>
-      <app-select [options]="previousAppointments" [placeholder]="'Select appointment'"
-        [value]="selectedAppointment" (valueChange)="onAppointmentSelect($event)">
-      </app-select>
-    </div>
-
-    <div class="w-full flex flex-col gap-[var(--gap_10)]">
-      <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_5)]">{{ 'EVENT_TYPE' | translate }}:</label>
-      <app-select [options]="eventTypeOptions" [placeholder]="'SELECT_EVENT_TYPE' | translate"
-        [value]="eventTypeValue" (valueChange)="onEventTypeChange($event)"
-        [disabled]="isEventTypeDisabled">
-      </app-select>
-      <span *ngIf="showError.eventType && eventTypeError" class="text-red-500 text-sm mt-[var(--mt_4)]">{{ eventTypeError | translate }}</span>
-    </div>
-
-    <div class="w-full flex flex-col gap-[var(--gap_10)]">
-      <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-                    block text-[var(--color-content_5)]">{{ 'VISIT_REASON' | translate }}:</label>
-      <app-input [placeholder]="'ENTER_VISIT_REASON' | translate" type="text" name="visitReason" id="visitReason"
-        [value]="visitReasonValue" (valueChange)="onVisitReasonChange($event)" 
-        [readonly]="isVisitReasonDisabled" [disabled]="isVisitReasonDisabled"
-        [errorMessage]="visitReasonError | translate"
-        [showError]="showError.visitReason">
-      </app-input>
-      <span *ngIf="showError.visitReason && visitReasonError" class="text-red-500 text-sm mt-[var(--mt_4)]">{{ visitReasonError | translate }}</span>
-    </div>
-
-    <div class="w-full flex flex-col gap-[10px]">
-      <label class="block text-[#464646] 3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]">{{ 'STATUS' | translate }}:</label>
-      <mat-radio-group formControlName="status" class="flex sm:gap-4 gap-x-1" [disabled]="isEventTypeDisabled">
-        <mat-radio-button value="Draft">{{ 'DRAFT' | translate }}</mat-radio-button>
-        <mat-radio-button value="Completed" [disabled]="true">{{ 'COMPLETED' | translate }}</mat-radio-button>
-        <mat-radio-button value="Approved" [disabled]="true">{{ 'APPROVED' | translate }}</mat-radio-button>
-      </mat-radio-group>
-    </div>
-
-    <div class="w-full flex flex-col gap-[var(--gap_10)]">
-      <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_5)]">{{ 'DOCTOR' | translate }}:</label>
-      <app-input [placeholder]="'DOCTOR_NAME' | translate" type="text" name="practitioner" id="practitioner"
-        [value]="practitionerInfo?.fullName" [readonly]="true" [disabled]="true">
-      </app-input>
-    </div>
-
-    <div class="w-full flex flex-col gap-[var(--gap_10)]">
-      <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-                     block text-[var(--color-content_5)]">{{ 'APPOINTMENT_DATE_TIME' | translate }}:</label>
-      <div class="flex lg:flex-row flex-col gap-[var(--gap_16)]">
-        <app-date-picker
-        class="w-full"
-          [value]="visitDateValue"
-          (valueChange)="onVisitDateChange($event, 'date')"
-          [disabled]="isVisitDateDisabled"
-          placeholder="{{ 'SELECT_DATE' | translate }}">
-        </app-date-picker>
-        <app-time-picker
-          class="w-full"
-          [value]="visitTime"
-          (valueChange)="onVisitDateChange($event, 'time')"
-          [disabled]="isVisitDateDisabled"
-          placeholder="{{ 'SELECT_TIME' | translate }}">
-        </app-time-picker>
-      </div>
-      <div class="flex items-center gap-2 mt-2">
-        <mat-spinner *ngIf="isCheckingConflict" diameter="16"></mat-spinner>
-        <span *ngIf="isCheckingConflict" class="text-sm text-gray-600">Checking appointment availability...</span>
-        <span *ngIf="hasConflict && !isCheckingConflict" class="text-sm text-red-500">⚠️ This time slot is already booked for {{ practitionerInfo?.fullName || 'the practitioner' }}</span>
-      </div>
-      <span *ngIf="visitDateError" class="text-red-500 text-sm mt-[var(--mt_4)]">{{ visitDateError }}</span>
-    </div>
-
-    <div  class="w-full flex flex-col gap-[var(--gap_10)]">
-      <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_5)]">{{ 'ADDITIONAL_NOTES' | translate }}:</label>
-      <div class="relative">
-        <textarea matInput rows="3"
-          class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-                 form-shadow w-full pl-[var(--pl_8)] py-[var(--py_8)] pr-[var(--pr_24)] rounded-[var(--rounded_4)]  
-                 placeholder-[var(--color-content_2)] border border-[var(--color-content_39)]  focus:border-[var(--color-content_94)]
-                 focus:ring-2 focus:ring-[var(--color-content_93)] bg-[var(--color-content_73)] text-[var(--color-content_5)] 
-                 outline-none transition"
-          [(ngModel)]="noteValue" [ngModelOptions]="{standalone: true}"
-          [readonly]="isNoteDisabled" [disabled]="isNoteDisabled" autocomplete="off">
-        </textarea>
-        <mat-icon class="!text-[var(--color-content_94)] hover:!text-[var(--color-content_96)] cursor-pointer absolute right-[var(--right_8)] top-1/2 -translate-y-1/2">mic</mat-icon>
-      </div>
-    </div>
-
-    <div class="flex justify-end gap-3">
-      <button mat-raised-button color="primary" type="button"
-        class="!bg-[#0880EA] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#0769c5] flex items-center justify-center gap-2"
-        (click)="submitForm()" [disabled]="loading || hasConflict || isCheckingConflict">
-        <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
-        <p *ngIf="!loading" class="py-1">{{ (selectedAppointment && selectedAppointment !== 'Create new' ? 'CONTINUE' : 'CREATE_EVENT') | translate }}</p>
+    <div class="ds-card__footer">
+      <button mat-raised-button color="primary" type="submit" [disabled]="isLoading" class="ds-btn ds-btn--primary">
+        <mat-spinner *ngIf="isLoading" diameter="16" class="ds-spinner--inline"></mat-spinner>
+        <span>{{ selectedAppointmentControl.value && selectedAppointmentControl.value !== 'Create new' ? 'Continue' :
+          'Create event' }}</span>
       </button>
-      <button mat-raised-button type="button" (click)="closeForm()"
-        class="!bg-[#C6CED9] !rounded-md !px-4 !py-2 !text-white cursor-pointer hover:!bg-[#b5bec9]"
-        [disabled]="loading">
-        <p class="py-1">{{ 'CLOSE' | translate }}</p>
+      <button mat-raised-button type="button" (click)="closeForm()" [disabled]="isLoading"
+        class="ds-btn ds-btn--secondary">
+        Close
       </button>
     </div>
   </div>

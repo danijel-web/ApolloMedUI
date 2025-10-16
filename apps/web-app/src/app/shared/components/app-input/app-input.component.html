@@ -11,7 +11,7 @@
         class="w-full h-11 rounded-[3.6px] input-shadow placeholder-[#717680] border border-[var(--ds-bg-surface)] focus:border-[var(--ds-muted-2)] focus:ring-2 focus:ring-[var(--ds-bg-muted)] bg-white text-[#8c8c8c] outline-none transition 
         !text-[13.5px] !leading-[18px]" 
         [ngClass]="[(readonly || disabled) ? '' : 'input-shadow', prefixIcon && suffixIcon ? 'pl-9 pr-9' : prefixIcon ? 'pl-9 pr-4' : suffixIcon ? 'pr-9 pl-4' : 'px-4']"
-        [readonly]="readonly" [disabled]="disabled" [value]="value || ''" (input)="onInput($event)" autocomplete="off" />
+        [readonly]="readonly" [disabled]="disabled" [value]="value || ''" (input)="onInput($event)" (click)="onInputClick()" autocomplete="off" />
 
         <!-- Suffix Icon -->
         <button *ngIf="suffixIcon" type="button"

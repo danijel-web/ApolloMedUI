@@ -79,6 +79,10 @@ export class VisitNoteService {
     return this.http.post<ApiResponse<any>>(`${this.apiUrl}/notes`, visitNote);
   }
 
+  updateVisitNote(id: string, visitNote: CreateVisitNoteRequest): Observable<ApiResponse<any>> {
+    return this.http.put<ApiResponse<any>>(`${this.apiUrl}/notes/${id}`, visitNote);
+  }
+
   getVisitNotesByAppointment(appointmentId: string): Observable<PatientEventVisitNotes[]> {
     return this.http.get<ApiResponse<PatientEventVisitNotes[]>>(`${this.apiUrl}/notes/appointment/${appointmentId}`).pipe(
       map(response => response.data || [])

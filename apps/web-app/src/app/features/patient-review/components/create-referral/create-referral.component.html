@@ -303,15 +303,22 @@ block text-[var(--ds-text-dark)]">{{ 'CARE_LEVEL_GROUP' | translate }}</label>
   </div>
 
   <div class="flex flex-row gap-4 items-center justify-end mb-[18px]">
-    <div (click)="onSaveClick()">
-        <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-primary-blue)] transition py-3 rounded-md btn-shadow ">
+    <div (click)="onSaveClick()" [class.pointer-events-none]="saving">
+        <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-primary-blue)] transition py-3 rounded-md btn-shadow gap-2"
+             [class.opacity-50]="saving">
+            <mat-spinner *ngIf="saving" diameter="16" class="!text-white"></mat-spinner>
             <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]
-             text-white flex text-center items-center">{{ 'SAVE' | translate }}</div>
+             text-white flex text-center items-center">
+              <span *ngIf="!saving">{{ 'SAVE' | translate }}</span>
+              <span *ngIf="saving">{{ 'SAVING' | translate }}...</span>
+            </div>
         </div>
     </div>
     <div>
         <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-gray-blue)] transition py-3 rounded-md btn-shadow "
-            (click)="onCloseSidebar()">
+            (click)="onCloseSidebar()"
+            [class.pointer-events-none]="saving"
+            [class.opacity-50]="saving">
             <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]
              text-[var(--ds-text-secondary)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
         </div>

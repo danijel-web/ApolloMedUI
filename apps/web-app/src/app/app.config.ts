@@ -52,7 +52,7 @@ export const appConfig: ApplicationConfig = {
     AuthService,
     { provide: AuthConfig, useValue: authConfig },
     { provide: OAuthModuleConfig, useValue: authModuleConfig },
-    { provide: OAuthStorage, useFactory: storageFactory },
+    { provide: OAuthStorage, useFactory: storageFactory }, 
 
     // 👇 HTTP Interceptors
     { provide: AUTH_CONFIG, useValue: { issuer: environment.auth.issuer } },

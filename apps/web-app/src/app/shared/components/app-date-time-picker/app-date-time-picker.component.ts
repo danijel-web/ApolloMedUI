@@ -6,11 +6,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppInputComponent } from '../app-input/app-input.component';
 import { MatTimepickerModule, MatTimepicker } from '@angular/material/timepicker';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { DateTimeEditDialogComponent } from './date-time-edit-dialog.component';
 
 @Component({
     selector: 'app-date-time-picker',
     standalone: true,
-    imports: [MatDatepickerModule, MatFormFieldModule, MatInputModule, MatIconModule, FormsModule, AppInputComponent, MatTimepickerModule, ReactiveFormsModule],
+    imports: [MatDatepickerModule, MatFormFieldModule, MatInputModule, MatIconModule, FormsModule, AppInputComponent, MatTimepickerModule, ReactiveFormsModule, MatDialogModule],
     templateUrl: './app-date-time-picker.component.html',
     styleUrls: ['./app-date-time-picker.component.css']
 })
@@ -26,6 +28,8 @@ export class AppDateTimePickerComponent implements OnChanges {
     timeString: string = '';
     dateTime: Date = new Date();
 
+    constructor(private dialog: MatDialog) {}
+
     ngOnChanges(changes: SimpleChanges) {
         if (changes['value'] && changes['value'].currentValue) {
             console.log('Value changed in date-time picker:', changes['value'].currentValue);
@@ -35,17 +39,21 @@ export class AppDateTimePickerComponent implements OnChanges {
 
     private initializeDateTime(value: string) {
         try {
-            const date = new Date(value);
-            if (!isNaN(date.getTime())) {
-                this.dateTime = date;
-                const mm = String(date.getMonth() + 1).padStart(2, '0');
-                const dd = String(date.getDate()).padStart(2, '0');
-                const yyyy = date.getFullYear();
-                const hh = String(date.getHours()).padStart(2, '0');
-                const min = String(date.getMinutes()).padStart(2, '0');
+            // Parse datetime string manually to avoid timezone conversion issues
+            // Expected format: YYYY-MM-DDTHH:mm:ss or ISO string
+            const isoRegex = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/;
+            const match = value.match(isoRegex);
+            
+            if (match) {
+                // Extract components from the string directly (as local time)
+                const [, yyyy, mm, dd, hh, min] = match;
                 
                 this.dateString = `${mm}/${dd}/${yyyy}`;
                 this.timeString = `${hh}:${min}`;
+                
+                // Create Date object using local time constructor (year, month, day, hour, minute, second)
+                this.dateTime = new Date(parseInt(yyyy), parseInt(mm) - 1, parseInt(dd), parseInt(hh), parseInt(min), 0);
+                
                 console.log('Initialized date:', this.dateString, 'time:', this.timeString);
             }
         } catch (error) {
@@ -60,6 +68,16 @@ export class AppDateTimePickerComponent implements OnChanges {
 
     get stringTimeValue(): string {
         return this.timeString;
+    }
+
+    get combinedDateTimeString(): string {
+        if (this.dateString && this.timeString) {
+            // Convert MM/DD/YYYY to DD/MM/YYYY format
+            const [mm, dd, yyyy] = this.dateString.split('/');
+            const [hh, min] = this.timeString.split(':');
+            return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
+        }
+        return '';
     }
 
     onValueChange(val: any) {
@@ -136,5 +154,58 @@ export class AppDateTimePickerComponent implements OnChanges {
 
     onTimeSuffixClick() {
         this.timePicker.open();
+    }
+
+    onCombinedDateTimeChange(event: any) {
+        console.log('Combined date time change:', event);
+        let formatted = '';
+        if (event && event.target) {
+            formatted = event.target.value;
+        } else if (typeof event === 'string') {
+            formatted = event;
+        }
+
+        // Parse DD/MM/YYYY HH:MM format
+        const dateTimeRegex = /^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})$/;
+        const match = formatted.match(dateTimeRegex);
+        
+        if (match) {
+            const [, dd, mm, yyyy, hh, min] = match;
+            // Update internal state with MM/DD/YYYY format
+            this.dateString = `${mm}/${dd}/${yyyy}`;
+            this.timeString = `${hh}:${min}:00`;
+            
+            // Emit in the expected format
+            const newString = `${this.dateString} ${hh}:${min}`;
+            this.valueChange.emit(newString);
+            console.log('Combined picker emits:', newString);
+        }
+    }
+
+    onEditClick() {
+        console.log('Edit icon clicked, opening dialog');
+        
+        // Convert current value to ISO string for the dialog
+        let isoValue = this.value;
+        if (this.dateString && this.timeString) {
+            const [mm, dd, yyyy] = this.dateString.split('/');
+            const [hh, min] = this.timeString.split(':');
+            // Don't add 'Z' suffix to treat as local time, not UTC
+            const dateString = `${yyyy}-${mm}-${dd}T${hh}:${min}:00`;
+            isoValue = dateString;
+        }
+        
+        const dialogRef = this.dialog.open(DateTimeEditDialogComponent, {
+            width: '500px',
+            data: { dateTime: isoValue }
+        });
+
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                console.log('Dialog result:', result);
+                // Result is in "DD/MM/YYYY HH:MM" format
+                this.onCombinedDateTimeChange(result);
+            }
+        });
     }
 } 

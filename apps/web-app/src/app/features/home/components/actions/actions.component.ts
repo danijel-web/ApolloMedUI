@@ -1,12 +1,15 @@
 import { Component, HostListener, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
-import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
-import { RouterModule } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
-import { ManageShortcutComponent } from '../manage-shortcut/manage-shortcut.component';
-import { ShortcutService } from 'apps/web-app/src/app/services/shortcut/shortcut.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Router } from '@angular/router';
+import { RouterModule } from '@angular/router';
+
+import { TranslateModule } from '@ngx-translate/core';
+import { forkJoin } from 'rxjs';
+
+import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
+import { ShortcutService } from 'apps/web-app/src/app/services/shortcut/shortcut.service';
+import { ManageShortcutComponent } from '../manage-shortcut/manage-shortcut.component';
 
 @Component({
   selector: 'app-actions',
@@ -71,11 +74,11 @@ export class ActionsComponent implements OnInit {
   }
 
   navigateTo(destination: string) {
-    if (destination == "shortcuts") {
+    if (destination === 'shortcuts') {
       this.openCreateDialog();
     } else {
-      localStorage.setItem("shortcut_destination", destination);
-      this.router.navigate(["/patient/create-appointment"]);
+      localStorage.setItem('shortcut_destination', destination);
+      this.router.navigate(['/patient/create-appointment']);
     }
   }
 
@@ -88,9 +91,8 @@ export class ActionsComponent implements OnInit {
       data: { actions: this.actions }
     });
 
-    dialogRef.componentInstance.actionsChange.subscribe((updatedActions) => {
+    dialogRef.componentInstance.actionsChange.subscribe((updatedActions: typeof this.actions) => {
       this.actions = updatedActions;
-      console.log(updatedActions);
     });
   }
 }

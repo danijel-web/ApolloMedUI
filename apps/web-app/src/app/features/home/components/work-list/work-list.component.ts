@@ -1,12 +1,19 @@
-import { Component, OnInit, HostListener } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { Router } from '@angular/router';
+
 import { TranslateModule } from '@ngx-translate/core';
-import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
+import { th } from 'date-fns/locale';
+
 import { PatientService } from 'apps/web-app/src/app/services/api/patient.service';
+import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
+import { UserNote } from 'apps/web-app/src/app/services/api/user-notes.service';
+import { UserNotesService } from 'apps/web-app/src/app/services/api/user-notes.service';
+import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { AppointmentNote, WorkListItem } from '@shared/models/WorkListItem.model';
 import { CalendarDialogComponent } from '../calendar-dialog/calendar-dialog.component';
-import { MatDialog } from '@angular/material/dialog';
-import { NotesDrawerComponent } from '../notes-drawer/notes-drawer.component';
-import { Router } from '@angular/router';
 import { DoctorNotesDrawerComponent } from '../doctor-notes-drawer/doctor-notes-drawer.component';
 import { UserNote } from 'apps/web-app/src/app/services/api/user-notes.service';
 import { UserNotesService } from 'apps/web-app/src/app/services/api/user-notes.service';
@@ -22,7 +29,8 @@ import { finalize } from 'rxjs/operators';
     SharedUiModule,
     NotesDrawerComponent,
     DoctorNotesDrawerComponent,
-    MatTooltipModule
+    MatTooltipModule,
+    MatProgressSpinnerModule,
   ],
   templateUrl: './work-list.component.html',
   styleUrl: './work-list.component.scss'
@@ -46,6 +54,7 @@ export class WorkListComponent implements OnInit {
     { label: 'TOMORROWS_LIST', icon: 'chevron_right', select: 'tomorrow', delta: 1 }],
     tomorrow: [{ label: 'TODAYS_LIST', icon: 'chevron_left', select: 'today', delta: -1 }, null]
   };
+
 
   selectDay = 'today';
   screenWidth: number = 0;

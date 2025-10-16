@@ -1,6 +1,7 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AppDatePickerComponent } from '../../../../shared/components/app-date-picker/app-date-picker.component';
@@ -20,7 +21,7 @@ import { TranslationService } from '@shared/services/translation.service';
     MatIconModule, 
     CommonModule, 
     FormsModule, 
-    MatIconModule,
+    MatProgressSpinnerModule,
     AppDatePickerComponent,
     AppInputComponent,
     ProgressBarComponent,
@@ -56,6 +57,7 @@ export class MedicationListComponent implements OnInit {
   hoveredRowIndex: number | null = null;
   editingMedicineIndex: number | null = null;
   editingMedicine: any = null;
+  saving = false;
 
   // Error state for required fields
   routeOfAdministrationError = false;
@@ -76,7 +78,6 @@ export class MedicationListComponent implements OnInit {
 
   navigateToPatient() {
     if (this.patientId) {
-      console.log('Navigating to patient:', this.patientId);
       this.router.navigate(['/patient-review', this.patientId]);
     }
   }
@@ -133,9 +134,10 @@ export class MedicationListComponent implements OnInit {
   }
 
   onSaveClick() {
-    this.routeOfAdministrationError = !this.data.routeOfAdministration || this.data.routeOfAdministration.trim() === '';
-    this.diagnosisError = !this.data.diagnosis || this.data.diagnosis.trim() === '';
-    this.addAdditionalInformationError = !this.data.addAdditionalInformation || this.data.addAdditionalInformation.trim() === '';
+    // Removed mandatory validation for routeOfAdministration, diagnosis, and addAdditionalInformation
+    this.routeOfAdministrationError = false;
+    this.diagnosisError = false;
+    this.addAdditionalInformationError = false;
 
     if (!this.data.lastModifiedDate) {
       this.lastModifiedDateError = true;
@@ -171,16 +173,19 @@ export class MedicationListComponent implements OnInit {
     }
 
     if (
-      this.routeOfAdministrationError ||
-      this.diagnosisError ||
-      this.addAdditionalInformationError ||
       this.selectTimeRangeError ||
       this.startDateError ||
       this.lastModifiedDateError
     ) {
       return;
     }
-    console.log("save action go")
-    this.showSuccessMessage();
+    
+    this.saving = true;
+    // TODO: When API is ready, call save service here
+    // For now, just show success after a delay to simulate API call
+    setTimeout(() => {
+      this.saving = false;
+      this.showSuccessMessage();
+    }, 500);
   }
 } 
