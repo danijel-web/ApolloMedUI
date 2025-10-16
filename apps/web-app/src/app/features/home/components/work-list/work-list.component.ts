@@ -15,10 +15,7 @@ import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.mod
 import { AppointmentNote, WorkListItem } from '@shared/models/WorkListItem.model';
 import { CalendarDialogComponent } from '../calendar-dialog/calendar-dialog.component';
 import { DoctorNotesDrawerComponent } from '../doctor-notes-drawer/doctor-notes-drawer.component';
-import { UserNote } from 'apps/web-app/src/app/services/api/user-notes.service';
-import { UserNotesService } from 'apps/web-app/src/app/services/api/user-notes.service';
-import { MatTooltipModule } from '@angular/material/tooltip';
-import { HomeService } from 'apps/web-app/src/app/services/api/home.service';
+import { NotesDrawerComponent } from '../notes-drawer/notes-drawer.component';
 import { finalize } from 'rxjs/operators';
 
 @Component({
