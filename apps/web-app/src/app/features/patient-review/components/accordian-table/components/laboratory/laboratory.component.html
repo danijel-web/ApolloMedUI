@@ -1,6 +1,6 @@
 <div class="p-6 border-r border-b border-l border-[var(--ds-border-light)] rounded-b-xl">
   <!-- Table for lg and up -->
-  <div class="block overflow-x-auto" [ngClass]="screenWidth > 600 ? 'block' : 'hidden'">
+  <div class="overflow-x-auto hidden sm:block">
     <table class="table-fixed w-full" >
       <thead>
         <tr>
@@ -54,7 +54,7 @@
   </div>
 
   <!-- Card layout for small screens -->
-  <div class="flex flex-col gap-4" [ngClass]="screenWidth > 600 ? 'hidden' : 'block'">
+  <div class="flex flex-col gap-4 sm:hidden">
     <div *ngFor="let test of getTestResults()" class="bg-white rounded-xl shadow p-4 flex flex-col gap-2 border border-[var(--ds-border-light)]">
       <div class="flex items-center gap-2">
         <span class="inline-block w-4 h-4 rounded-full bg-green-500"></span>

@@ -71,7 +71,7 @@ export class MedicalCertificateCComponent {
   dayNurseErrorMessage = '';
   dateErrorMessage = '';
   personalIdErrorMessage = '';
-  screenWidth: number;
+
 
   practitionerName: string | null = null;
 
@@ -88,13 +88,8 @@ export class MedicalCertificateCComponent {
     private apiPatientService: ApiPatientService
   ) { }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
 
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     this.loadAppointmentDetails();

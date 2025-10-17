@@ -10,7 +10,7 @@
       </div>
     </div>
 
-    <div class="flex gap-4 mt-2" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+    <div class="flex gap-4 mt-2 flex-col xl:flex-row">
       <!-- Select component -->
       <div class="flex flex-col gap-2.5 w-full">
         <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
@@ -122,7 +122,7 @@
     </div>
   </div>
 
-  <div class="flex gap-2 justify-between mb-5" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+  <div class="flex gap-2 justify-between mb-5 flex-col xl:flex-row">
     <div class="flex flex-row gap-2 items-center">
       <mat-icon class="2xl:!text-[14.5px] !text-[12.5px] 
       !text-gray-500 !w-4 !h-4">edit</mat-icon>
@@ -130,7 +130,7 @@
       text-gray-500">{{ 'SAVE_DRAFT' | translate }}</div>
     </div>
 
-    <div class="flex gap-2 justify-end" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+    <div class="flex gap-2 justify-end flex-col xl:flex-row">
       <div (click)="onSaveClick()">
         <div class="btn-shadow p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-primary-blue)] transition py-3 rounded-md">
           <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]

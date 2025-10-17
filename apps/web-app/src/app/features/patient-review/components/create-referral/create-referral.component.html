@@ -9,7 +9,7 @@
                 class="w-full bg-white form-shadow border-[var(--ds-border-light)] border rounded-md p-2 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
       <div *ngIf="referingInstitutionError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
-    <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+    <div class="flex gap-4 flex-col xl:flex-row">
       <div class="flex flex-col gap-2.5 w-full">
         <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
            block text-[var(--ds-text-dark)]">{{ 'DATE' | translate }}</label>
@@ -42,7 +42,7 @@
     <div class="flex flex-col gap-2">
       <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
          block text-[var(--ds-text-dark)]">{{ 'URGENCY_CLASSIFICATION_BY_REFERRING_PHYSICIAN' | translate }}</label>
-      <div class="flex gap-4 justify-start" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+      <div class="flex gap-4 justify-start flex-col xl:flex-row">
         <div class="flex items-center gap-2">
           <input type="radio" [(ngModel)]="data.urgencyClassification" name="urgencyClassification" value="onCall" (ngModelChange)="onFieldChange()" />
           <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
@@ -96,7 +96,7 @@
       <div *ngIf="patientStreetAddressError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
     
-    <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+    <div class="flex gap-4 flex-col xl:flex-row">
       <div class="flex flex-col gap-2.5 w-full">
         <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
         block text-[var(--ds-text-dark)]">{{ 'POSTAL_CODE' | translate }}</label>
@@ -118,7 +118,7 @@
       <div *ngIf="homeMunicipalityError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
     </div>
 
-    <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+    <div class="flex gap-4 flex-col xl:flex-row">
       <div class="flex flex-col gap-2.5 w-full">
         <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
            block text-[var(--ds-text-dark)]">{{ 'PHONE_NUMBER_HOME' | translate }}</label>
@@ -136,7 +136,7 @@
     <div class="flex gap-2.5 flex-col">
       <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
            block text-[var(--ds-text-dark)]">{{ 'EMPLOYMENT_STATUS' | translate }}</label>
-      <div class="flex gap-4 justify-start" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+      <div class="flex gap-4 justify-start flex-col xl:flex-row">
         <div class="flex items-center gap-2">
           <input type="radio" [(ngModel)]="data.employmentStatus" name="employed" value="yesAtWork" (ngModelChange)="onFieldChange()" />
           <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
@@ -204,7 +204,7 @@
   <div class="flex flex-col gap-5 border-b border-[var(--ds-border-muted)] pb-5">
     <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
     block text-[var(--ds-text-dark)]">{{ 'PATIENT_BRINGS_ATTACHES' | translate }}</label>
-    <div class="flex gap-2 justify-between" [ngClass]="screenWidth > 1340 ? 'flex-row items-center' : 'flex-col'">
+    <div class="flex gap-2 justify-between flex-col xl:flex-row xl:items-center">
       <div class="flex items-start gap-2">
         <input type="radio" class="mt-1.5" [(ngModel)]="data.patientBringsAttaches" name="patientBringsAttaches" value="x-rays/reports" (ngModelChange)="onFieldChange()" />
         <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]

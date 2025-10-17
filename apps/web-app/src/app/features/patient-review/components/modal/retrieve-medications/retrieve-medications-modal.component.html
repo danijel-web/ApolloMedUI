@@ -1,7 +1,6 @@
 <div class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">
   <!-- Modal content -->
-  <div class="relative min-h-[180px] rounded-xl bg-white"
-  [ngStyle]="screenWidth < 640 ? {'width': 'calc(100vw - 32px)'} : {'width': '1051.2px'}">
+  <div class="relative min-h-[180px] rounded-xl bg-white w-[calc(100vw-32px)] sm:w-272">
     <!-- Close button with adjusted styling -->
     <button (click)="onClose()" class="absolute top-0 right-0 text-gray-800 rounded-full w-9 p-2 hover:bg-[var(--ds-bg-muted)] flex flex-row items-center gap-1 cursor-pointer z-160" aria-label="Close modal">
       <mat-icon class="2xl:!text-[18px] !text-[16px] !text-[var(--ds-text-dark-secondary)] !w-[18px] !h-[18px]">close</mat-icon>
@@ -39,7 +38,7 @@
           </div>
         </div>
         
-        <div *ngIf="isCompare && screenWidth > 768" class="flex flex-1 flex-col w-full">
+        <div *ngIf="isCompare" class="hidden md:flex flex-1 flex-col w-full">
           <div class="2xl:!text-[21.5px] !text-[19px] 2xl:!leading-[28.5px] !leading-[25.5px]
                       text-[var(--ds-heading)] font-semibold mb-2">{{ 'FROM_THE_PRESCRIPTION_CENTER' | translate }}</div>
           <div *ngFor="let prescription of data.prescriptions" class="mb-4 w-full">

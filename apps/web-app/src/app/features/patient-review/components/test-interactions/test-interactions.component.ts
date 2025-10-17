@@ -28,7 +28,6 @@ export class TestInteractionsComponent {
 
 
   
-  screenWidth: number;
   // For check icon toggling on action buttons
   takeSourceChecked = false;
   takeCertificateChecked = false;
@@ -57,14 +56,7 @@ export class TestInteractionsComponent {
     action: 'Troponin-T'
   };
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
-
-  ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
-  }
+  ngOnInit(): void {}
 
   onCloseSidebar() {
     this.showWarningMessage();

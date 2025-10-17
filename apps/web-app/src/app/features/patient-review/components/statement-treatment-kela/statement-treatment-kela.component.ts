@@ -27,7 +27,6 @@ export class StatementTreatmentKelaComponent {
   patientId: string | null = null;
   eventId: string | null = null;
   practitionerName: string | null = null;
-  screenWidth: number;
 
   patientNameError = false;
   personalIdError = false;
@@ -53,10 +52,6 @@ export class StatementTreatmentKelaComponent {
 
   loadingPatient = false;
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
 
   constructor(
     private route: ActivatedRoute,
@@ -68,7 +63,6 @@ export class StatementTreatmentKelaComponent {
   ) { }
 
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     this.loadAppointmentDetails();

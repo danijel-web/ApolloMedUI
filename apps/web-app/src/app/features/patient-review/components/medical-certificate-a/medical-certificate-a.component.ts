@@ -29,11 +29,6 @@ export class MedicalCertificateAComponent {
   eventId: string | null = null;
   practitionerName: string | null = null;
 
-  @HostListener('window:resize', ['$event'])
-
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
 
   phoneNumberPattern = /^\+?[0-9]{7,15}$/;
 
@@ -73,7 +68,6 @@ export class MedicalCertificateAComponent {
   patientName: string | null = null;
   loadingPatient = false;
 
-  screenWidth: number;
 
   constructor(
     private route: ActivatedRoute,
@@ -99,7 +93,6 @@ export class MedicalCertificateAComponent {
   }
 
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     this.loadAppointmentDetails();
