@@ -1,7 +1,7 @@
-<table class="w-full bg-gray-50 border-none rounded-xl">
+<table class="w-full bg-[var(--ui-bg-table)] border-none rounded-xl">
 	<thead class="">
 		<tr class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]
-		bg-gray-50 text-left text-[var(--ds-heading)] h-[18px]">
+		bg-[var(--ui-bg-table)] text-left text-[var(--ds-heading)] h-[18px]">
 			<th class="">
 				<p class="leading-5">{{ 'REFERRING_DOCTOR' | translate }}</p>
 			</th>
@@ -27,7 +27,7 @@
 	<tbody>
 		<ng-container *ngFor="let row of data; let i = index">
 			<tr *ngIf="i != 0" class="h-[11px]"></tr>
-			<tr class="hover:bg-gray-50 cursor-pointer bg-white" (click)="toggleRow(i)">
+			<tr class="hover:bg-[var(--ui-bg-table)] cursor-pointer bg-white" (click)="toggleRow(i)">
 				<td>
 					<div class="px-3 py-3.5 border-l border-b border-t border-[var(--ds-border-light)] rounded-tl-xl"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--ds-bg-subtle)]' : 'rounded-bl-xl'">
