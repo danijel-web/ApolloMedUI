@@ -1,11 +1,11 @@
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
     <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-    <p class="mt-2 text-gray-600">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+    <p class="mt-2 text-[var(--ds-muted)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
-  <div *ngIf="error" class="w-full text-center text-red-600">
+  <div *ngIf="error" class="w-full text-center text-[var(--ds-danger)]">
     {{ error }}
   </div>
 
@@ -20,7 +20,7 @@
                 (valueChange)="onHomeTypeChange($event)"
                 name="homeType"
               ></app-select>
-              <span *ngIf="homeShowError.homeType" class="text-red-500 text-xs mt-1">{{ 'HOME_MUNICIPALITY_IS_REQUIRED' | translate }}</span>
+              <span *ngIf="homeShowError.homeType" class="text-[var(--ds-danger)] text-xs mt-1">{{ 'HOME_MUNICIPALITY_IS_REQUIRED' | translate }}</span>
 		</div>
 		<div class="flex-1"></div>
 	</div>
@@ -62,19 +62,19 @@
 					(valueChange)="onCountryChange($event)"
 					name="country"
 				></app-select>
-				<span *ngIf="homeShowError.country" class="text-red-500 text-xs mt-1">{{ 'COUNTRY_IS_REQUIRED' | translate }}</span>
+				<span *ngIf="homeShowError.country" class="text-[var(--ds-danger)] text-xs mt-1">{{ 'COUNTRY_IS_REQUIRED' | translate }}</span>
 				<!-- Add address button and additional address input -->
 				<div class="flex items-center gap-2 mt-5">
-					<div class="flex flex-row items-center cursor-pointer text-xs text-gray-600 hover:text-[#1f2937] transition"
+					<div class="flex flex-row items-center cursor-pointer text-xs text-[var(--ds-muted)] hover:text-[var(--ds-text)] transition"
 						(mouseenter)="isAddHovered = true" (mouseleave)="isAddHovered = false"
 						*ngIf="!showAdditionalAddress"
 						(click)="showAdditionalAddress = true">
 						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="!isAddHovered">add</mat-icon>
 						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="isAddHovered">add_circle</mat-icon>
-						<p class="text_resp_sm text-[#8c8c8c]">{{ 'ADD_ADDRESS' | translate }}</p>
+						<p class="text_resp_sm text-[var(--ds-muted)]">{{ 'ADD_ADDRESS' | translate }}</p>
 					</div>
 					<button type="button"
-						class="flex items-center text-xs text-red-500 hover:text-red-700 transition"
+						class="flex items-center text-xs text-[var(--ds-danger)] hover:text-red-700 transition"
 						(click)="showAdditionalAddress = false; additionalAddress = ''"
 						*ngIf="showAdditionalAddress"
 					>
@@ -115,16 +115,16 @@
 				></app-input>
 				<!-- Add contact information button and additional contact input -->
 				<div class="flex items-center gap-2 mt-5">
-					<div class="flex flex-row items-center cursor-pointer text-xs text-gray-600 hover:text-[#1f2937] transition"
+					<div class="flex flex-row items-center cursor-pointer text-xs text-[var(--ds-muted)] hover:text-[var(--ds-text)] transition"
 						(mouseenter)="isAddContactHovered = true" (mouseleave)="isAddContactHovered = false"
 						(click)="showAdditionalContact = true"
 						*ngIf="!showAdditionalContact">
 						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="!isAddContactHovered">add</mat-icon>
 						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="isAddContactHovered">add_circle</mat-icon>
-						<p class="text_resp_sm text-[#8c8c8c]">{{ 'ADD_CONTACT_INFORMATION' | translate }}</p>
+						<p class="text_resp_sm text-[var(--ds-muted)]">{{ 'ADD_CONTACT_INFORMATION' | translate }}</p>
 					</div>
 					<button type="button"
-						class="flex items-center text-xs text-red-500 hover:text-red-700 transition"
+						class="flex items-center text-xs text-[var(--ds-danger)] hover:text-red-700 transition"
 						(click)="showAdditionalContact = false; additionalContact = ''"
 						*ngIf="showAdditionalContact"
 					>
@@ -154,7 +154,7 @@
 						(valueChange)="onLanguageChange($event)"
 						name="language"
 					></app-select>
-					<span *ngIf="homeShowError.language" class="text-red-500 text-xs mt-1">{{ 'LANGUAGE_IS_REQUIRED' | translate }}</span>
+					<span *ngIf="homeShowError.language" class="text-[var(--ds-danger)] text-xs mt-1">{{ 'LANGUAGE_IS_REQUIRED' | translate }}</span>
 				</div>
 				<div class="mt-1">
 					<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'SERVICE_LANGUAGE' | translate }}:</label>
@@ -165,7 +165,7 @@
 						(valueChange)="onServiceLanguageChange($event)"
 						name="serviceLanguage"
 					></app-select>
-					<span *ngIf="homeShowError.serviceLanguage" class="text-red-500 text-xs mt-1">{{ 'SERVICE_LANGUAGE_IS_REQUIRED' | translate }}</span>
+					<span *ngIf="homeShowError.serviceLanguage" class="text-[var(--ds-danger)] text-xs mt-1">{{ 'SERVICE_LANGUAGE_IS_REQUIRED' | translate }}</span>
 				</div>
 				<div class="mt-1">
 					<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'CITIZENSHIP' | translate }}:</label>
@@ -176,7 +176,7 @@
 						(valueChange)="onCitizenshipChange($event)"
 						name="citizenship"
 					></app-select>
-					<span *ngIf="homeShowError.citizenship" class="text-red-500 text-xs mt-1">{{ 'CITIZENSHIP_IS_REQUIRED' | translate }}</span>
+					<span *ngIf="homeShowError.citizenship" class="text-[var(--ds-danger)] text-xs mt-1">{{ 'CITIZENSHIP_IS_REQUIRED' | translate }}</span>
 				</div>
 				<div class="mt-1">
 					<label class="text_resp_label block mb-2.5 text-[var(--ds-text-muted-dark)]">{{ 'INQUIRIES_ABOUT_THE_RIGHT_TO_TREATMENT' | translate }}:</label>
@@ -209,17 +209,17 @@
 				<!-- Add contact person button and additional contact person input -->
 				<div class="flex items-center gap-2 mt-2">
 					<div
-						class="flex flex-row items-center cursor-pointer text-xs text-gray-600 hover:text-[#1f2937] transition"
+						class="flex flex-row items-center cursor-pointer text-xs text-[var(--ds-muted)] hover:text-[var(--ds-text)] transition"
 						(mouseenter)="isAddContactPersonHovered = true" (mouseleave)="isAddContactPersonHovered = false"
 						(click)="showAdditionalContactPerson = true"
 						*ngIf="!showAdditionalContactPerson"
 					>
 						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="!isAddContactPersonHovered">add</mat-icon>
 						<mat-icon class="!text-[12px] !w-[12px] !h-[12px] mr-1" *ngIf="isAddContactPersonHovered">add_circle</mat-icon>
-						<p class="text_resp_sm text-[#8c8c8c]">{{ 'ADD_CONTACT_PERSON' | translate }}</p>
+						<p class="text_resp_sm text-[var(--ds-muted)]">{{ 'ADD_CONTACT_PERSON' | translate }}</p>
 					</div>
 					<button type="button"
-						class="flex items-center text-xs text-red-500 hover:text-red-700 transition"
+						class="flex items-center text-xs text-[var(--ds-danger)] hover:text-red-700 transition"
 						(click)="showAdditionalContactPerson = false; additionalContactPerson = ''"
 						*ngIf="showAdditionalContactPerson"
 					>

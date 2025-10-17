@@ -1,11 +1,11 @@
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
     <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-    <p class="mt-2 text-gray-600">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+    <p class="mt-2 text-[var(--ds-muted)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
-  <div *ngIf="error" class="w-full text-center text-red-600">
+  <div *ngIf="error" class="w-full text-center text-[var(--ds-danger)]">
     {{ error }}
   </div>
 
@@ -42,8 +42,8 @@
           <tr *ngFor="let person of contactPersons; let i = index" class="border-t border-[var(--ds-gray-light)] text-sm h-16">
             <td class="px-5.5 py-4 h-full gap-2">
               <div class="flex items-center gap-2">
-                <div class="bg-[#d9dde2] rounded-md">
-                  <mat-icon class="!text-[#6f777e] flex items-center justify-center !w-full !h-full 2xl:!text-[36px] lg:!text-[32px] !text-[28px]">person</mat-icon>
+                <div class="bg-[var(--ds-bg-surface)] rounded-md">
+                  <mat-icon class="text-[var(--ds-muted)] flex items-center justify-center !w-full !h-full 2xl:!text-[36px] lg:!text-[32px] !text-[28px]">person</mat-icon>
                 </div>
                 <div>
                   <div class="text_resp_sm text-[var(--ds-heading)]">{{ person.fullName }}</div>
@@ -78,8 +78,8 @@
     <div class="flex flex-col gap-3.5 contact-table-900-down">
       <div *ngFor="let person of contactPersons; let i = index" class="bg-white border border-[var(--ds-border-light)] rounded-xl shadow-sm p-4 flex flex-col mb-2">
         <div class="flex items-center gap-2.5 mb-2">
-          <div class="bg-[#d9dde2] rounded-md">
-            <mat-icon class="!text-[#6f777e]" style="font-size: 2.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">person</mat-icon>
+          <div class="bg-[var(--ds-bg-surface)] rounded-md w-16 h-16 flex items-center justify-center">
+            <mat-icon class="text-[var(--ds-muted)] text-[2.5rem]">person</mat-icon>
           </div>
           <div>
             <div class="font-medium text-base">{{ person.fullName }}</div>
@@ -175,7 +175,7 @@
   <!-- Add Contact Person Modal -->
   <div *ngIf="showAddModal" class="fixed inset-0 z-50 flex items-center justify-center bg-white/30 backdrop-blur-sm">
     <div class="bg-white rounded-xl shadow-lg p-5.5 w-full max-w-[403.2px] relative max-h-[90vh] flex flex-col">
-      <button class="absolute top-2 right-2 text-[var(--ds-muted-2)] hover:text-gray-600" (click)="closeAddModal()">
+          <button class="absolute top-2 right-2 text-[var(--ds-muted-2)] hover:text-[var(--ds-muted)]" (click)="closeAddModal()">
         <mat-icon>close</mat-icon>
       </button>
       <h2 class="text_resp_md font-medium mb-3.5">{{ 'ADD_CONTACT_PERSON' | translate }}</h2>
@@ -301,7 +301,7 @@
   <!-- Add Organization Modal -->
   <div *ngIf="showAddOrganizationModal" class="fixed inset-0 z-50 flex items-center justify-center bg-white/30 backdrop-blur-sm">
     <div class="bg-white rounded-xl shadow-lg p-5.5 w-full max-w-[403.2px] relative">
-      <button class="absolute top-2 right-2 text-[var(--ds-muted-2)] hover:text-gray-600" (click)="closeAddOrganizationModal()">
+          <button class="absolute top-2 right-2 text-[var(--ds-muted-2)] hover:text-[var(--ds-muted)]" (click)="closeAddOrganizationModal()">
         <mat-icon>close</mat-icon>
       </button>
       <h2 class="text_resp_md font-medium mb-3.5">{{ 'ADD_ORGANIZATION' | translate }}</h2>
