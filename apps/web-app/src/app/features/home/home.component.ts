@@ -44,11 +44,8 @@ export class HomeComponent implements OnInit {
   apiMessage: string | null = null;
   apiError: string | null = null;
   isLoading: boolean = false;
-  screenWidth: number;
 
   async ngOnInit(): Promise<void> {
-    this.screenWidth = window.innerWidth;
-
     this.titleService.setTitle('ApolloMed | Client');
 
     if (isPlatformBrowser(this.platformId)) {
@@ -57,11 +54,6 @@ export class HomeComponent implements OnInit {
       this.languageService.initLanguageFromCookie();
     }
   }
-
-  @HostListener('window:resize', ['$event'])
- onResize(event: any) {
-  this.screenWidth = event.target.innerWidth;
- }
 
   logout() {
     console.log('Logout clicked');

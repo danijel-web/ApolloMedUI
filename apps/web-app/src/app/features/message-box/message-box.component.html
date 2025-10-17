@@ -14,8 +14,8 @@
   </div>
 
   <div *ngIf="!isLoading && !error" class="flex w-full gap-9 flex-row">
-    <!-- Desktop user List Sidebar (screen >= 560px) -->
-    <div *ngIf="messages.length > 0 && screenWidth >= 560" class="flex flex-col px-6 py-4 bg-white rounded-xl border border-[var(--ds-gray-light)] w-1/4 min-w-[300px]">
+    <!-- Desktop user List Sidebar (hidden on mobile, visible sm and up) -->
+    <div *ngIf="messages.length > 0" class="hidden sm:flex flex-col px-6 py-4 bg-white rounded-xl border border-[var(--ds-gray-light)] sm:w-1/4 sm:min-w-[300px]">
       <div class="text_resp_lg font-semibold text-[var(--ds-heading)] cursor-pointer">{{ 'CONVERSATION' | translate }}</div>
       <app-input class="mt-4" [(value)]="searchTerm" placeholder="{{ 'SEARCH_FOR_A_PATIENT_OR_DOCTOR_CONVERSATION' | translate }}" suffixIcon="search"></app-input>
       <div *ngFor="let user of userList">
@@ -33,7 +33,7 @@
     </div>
 
     <!-- Chat Component -->
-    <div class="bg-white rounded-xl border border-[var(--ds-gray-light)] w-3/4 flex flex-col justify-between px-6 py-4 h-[80vh] min-h-0 relative" [ngClass]="{'w-full': screenWidth < 560}">
+    <div class="bg-white rounded-xl border border-[var(--ds-gray-light)] w-full sm:w-3/4 flex flex-col justify-between px-6 py-4 h-[80vh] min-h-0 relative">
       <ng-container *ngIf="selectedSender; else noSelection">
         <ng-container *ngTemplateOutlet="chatContent"></ng-container>
       </ng-container>
@@ -94,8 +94,8 @@
     </div>
     <div class="flex flex-col gap-2 p-4 border border-[var(--ds-gray-light)] rounded-[10px] bg-[var(--ds-bg-subtle)]">
       <app-input [(value)]="enteredMessage" placeholder="{{ 'WRITE_MESSAGE' | translate }}..."></app-input>
-      <div class="flex gap-0 justify-between" [ngClass]="{'flex-col': screenWidth < 1024, 'flex-row': screenWidth >= 1024}">
-        <div class="flex flex-row items-center gap-2.5" [ngClass]="{'justify-between': screenWidth < 1024, 'justify-start': screenWidth >= 1024}">
+      <div class="flex gap-0 justify-between flex-col lg:flex-row">
+        <div class="flex flex-row items-center gap-2.5 justify-between lg:justify-start">
           <span class="text_responsive_header text-[var(--ds-text-muted-dark)] cursor-pointer">Aa</span>
           <div class="w-px h-[18px] bg-[var(--ds-gray-light)] mx-1"></div>
           <mat-icon class="rotate-45 text-[var(--ds-text-muted-dark)] cursor-pointer">attach_file</mat-icon>
@@ -104,7 +104,7 @@
           <mat-icon class="text-[var(--ds-text-muted-dark)] cursor-pointer">mic_none</mat-icon>
           <mat-icon class="text-[var(--ds-text-muted-dark)] cursor-pointer">videocam_none</mat-icon>
         </div>
-        <div class="flex items-center flex-row gap-2.5" [ngClass]="screenWidth < 1024 ? 'justify-between' : ''">
+        <div class="flex items-center flex-row gap-2.5 justify-between lg:justify-start">
           <div class="bg-[var(--ds-bg-muted)] text-[var(--ds-text-muted-dark)] px-3 py-1 rounded-md 2xl:text-[12.5px] text-[11px] 2xl:leading-[17px] leading-[15px] cursor-pointer">{{ 'SEND_EMAIL' | translate }}</div>
           <div class="bg-[var(--ds-primary-blue)] text-white px-3 py-1 rounded-md 2xl:text-[12.5px] text-[11px] 2xl:leading-[17px] leading-[15px] cursor-pointer" (click)="sendTextMessage()">{{ 'SEND_TEXT_MESSAGE' | translate }}</div>
           <div class="bg-[var(--ds-primary-blue)] text-white px-4 py-1 rounded-md 2xl:text-[12.5px] text-[11px] 2xl:leading-[17px] leading-[15px] cursor-pointer">{{ 'SEND' | translate }}</div>
