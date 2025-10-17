@@ -8,10 +8,10 @@
 			<th class="table-cell" >
 				<p class="leading-5">{{ 'EVENT_TYPE' | translate }}</p>
 			</th>
-			<th class="table-cell"  *ngIf="(currentOpenSidebar == null && screenWidth > 550) || (currentOpenSidebar != null && screenWidth >= 880)">
+			<th class="table-cell" *ngIf="showDepartmentColumn">
 				<p class="leading-5">{{ 'DEPARTMENT' | translate }}</p>
 			</th>
-			<th *ngIf="(currentOpenSidebar == null && (screenWidth > 1165 || (screenWidth < 1045 && screenWidth > 682))) || (currentOpenSidebar != null && screenWidth >= 970)" class="cursor-pointer select-none" (click)="toggleSort()">
+			<th *ngIf="showLastVisitColumn" class="cursor-pointer select-none" (click)="toggleSort()">
 				<div class="flex items-center gap-1">
 					<span class="flex items-center gap-1 leading-5">
 						{{ 'LAST_VISIT' | translate }}
@@ -46,7 +46,7 @@
 						</p>
 					</div>
 				</td>
-				<td class="table-cell" *ngIf="(currentOpenSidebar == null && screenWidth > 550) || (currentOpenSidebar != null && screenWidth >= 880)">
+				<td class="table-cell" *ngIf="showDepartmentColumn">
 					<div class="px-3 py-3.5 h-full border-b border-t border-[var(--ds-border-light)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--ds-bg-subtle)]' : ''">
 						<p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
@@ -55,7 +55,7 @@
 						</p>
 					</div>
 				</td>
-				<td *ngIf="(currentOpenSidebar == null && (screenWidth > 1165 || (screenWidth < 1045 && screenWidth > 682))) || (currentOpenSidebar != null && screenWidth >= 970)">
+				<td *ngIf="showLastVisitColumn">
 					<div class="px-3 py-3.5 border-b border-t border-[var(--ds-border-light)]"
 						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--ds-bg-subtle)]' : ''">
 						<p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
