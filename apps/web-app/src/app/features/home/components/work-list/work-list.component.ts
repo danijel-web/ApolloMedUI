@@ -54,7 +54,6 @@ export class WorkListComponent implements OnInit {
 
 
   selectDay = 'today';
-  screenWidth: number = 0;
 
   // Patient notes drawer state
   selectedPatient: WorkListItem | null = null;
@@ -72,13 +71,7 @@ export class WorkListComponent implements OnInit {
     private homeService: HomeService
   ) { }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
-
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     this.loadWorkList(); // initial load shows overlay
     this.homeService.getCurrentUser().subscribe(user => {
       this.selectedUserId = user.userId;
@@ -238,21 +231,4 @@ export class WorkListComponent implements OnInit {
   // ngFor trackBy
   trackByAppointment = (_: number, item: WorkListItem) => item.appointmentId;
 
-  get workListItemsHeight(): string {
-    if (this.screenWidth > 1536) {
-      return 'calc(100vh - 546px)';
-    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
-      return 'calc(100vh - 540px)';
-    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
-      return 'calc(100vh - 499px)';
-    } else if (this.screenWidth > 1000 && this.screenWidth < 1024) {
-      return 'calc(100vh - 470px)';
-    } else if (this.screenWidth > 768 && this.screenWidth < 1000) {
-      return 'calc(100vh - 545px)';
-    } else if (this.screenWidth > 640 && this.screenWidth < 768) {
-      return 'calc(100vh - 605px)';
-    } else {
-      return 'calc(100vh - 605px)';
-    }
-  }
 }
