@@ -1,6 +1,6 @@
 /* header.component.scss — full with search updates */
 :host ::ng-deep .mat-toolbar {
-  background-color: var(--bg) !important;
+  background-color: var(--bg);
   color: var(--text);
   transition: background-color 0.2s ease-in-out;
 }
@@ -100,8 +100,8 @@
 }
 
 .search-input {
-  background: transparent !important;
-  border: 0 !important;
+  background: transparent;
+  border: 0;
   height: 40px;
   line-height: 40px;
 }

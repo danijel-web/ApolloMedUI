@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener, AfterViewInit, OnDestroy, ElementRef, ViewChild, Renderer2, ViewChildren, QueryList } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy, ElementRef, ViewChild, Renderer2, ViewChildren, QueryList } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -62,7 +62,6 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
   error: string | null = null;
   appointments: PatientAppointment[] = [];
   patientImageUrl: string | null = null;
-  screenWidth: number;
 
   // Tab menu state
   menuItems = [
@@ -89,13 +88,7 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
     private renderer: Renderer2
   ) { }
 
-  @HostListener('window:resize', ['$event'])
- onResize(event: any) {
-  this.screenWidth = event.target.innerWidth;
- }
-
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     if (this.patientId) {
@@ -253,42 +246,40 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
   private _contentMouseLeaveHandler: any;
 
   ngAfterViewInit(): void {
-    // Horizontal menu drag-to-scroll for < 770px
-    if (window.innerWidth < 770) {
-      const menu = document.querySelector('.draggable-horizontal-menu') as HTMLElement;
-      if (menu) {
-        let isDown = false;
-        let startX: number, scrollLeft: number;
-        const mouseDownHandler = (e: MouseEvent) => {
-          isDown = true;
-          menu.classList.add('active-drag');
-          startX = e.pageX - menu.offsetLeft;
-          scrollLeft = menu.scrollLeft;
-        };
-        const mouseLeaveHandler = () => {
-          isDown = false;
-          menu.classList.remove('active-drag');
-        };
-        const mouseUpHandler = () => {
-          isDown = false;
-          menu.classList.remove('active-drag');
-        };
-        const mouseMoveHandler = (e: MouseEvent) => {
-          if (!isDown) return;
-          e.preventDefault();
-          const x = e.pageX - menu.offsetLeft;
-          const walk = (x - startX);
-          menu.scrollLeft = scrollLeft - walk;
-        };
-        menu.addEventListener('mousedown', mouseDownHandler);
-        menu.addEventListener('mouseleave', mouseLeaveHandler);
-        menu.addEventListener('mouseup', mouseUpHandler);
-        menu.addEventListener('mousemove', mouseMoveHandler);
-        this._menuDragHandler = mouseUpHandler;
-        this._menuMouseMoveHandler = mouseMoveHandler;
-        this._menuMouseLeaveHandler = mouseLeaveHandler;
-        window.addEventListener('mouseup', mouseUpHandler);
-      }
+    // Horizontal menu drag-to-scroll for mobile
+    const menu = document.querySelector('.draggable-horizontal-menu') as HTMLElement;
+    if (menu && window.matchMedia('(max-width: 769px)').matches) {
+      let isDown = false;
+      let startX: number, scrollLeft: number;
+      const mouseDownHandler = (e: MouseEvent) => {
+        isDown = true;
+        menu.classList.add('active-drag');
+        startX = e.pageX - menu.offsetLeft;
+        scrollLeft = menu.scrollLeft;
+      };
+      const mouseLeaveHandler = () => {
+        isDown = false;
+        menu.classList.remove('active-drag');
+      };
+      const mouseUpHandler = () => {
+        isDown = false;
+        menu.classList.remove('active-drag');
+      };
+      const mouseMoveHandler = (e: MouseEvent) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - menu.offsetLeft;
+        const walk = (x - startX);
+        menu.scrollLeft = scrollLeft - walk;
+      };
+      menu.addEventListener('mousedown', mouseDownHandler);
+      menu.addEventListener('mouseleave', mouseLeaveHandler);
+      menu.addEventListener('mouseup', mouseUpHandler);
+      menu.addEventListener('mousemove', mouseMoveHandler);
+      this._menuDragHandler = mouseUpHandler;
+      this._menuMouseMoveHandler = mouseMoveHandler;
+      this._menuMouseLeaveHandler = mouseLeaveHandler;
+      window.addEventListener('mouseup', mouseUpHandler);
     }
 
     // Right content area drag-to-scroll (horizontal)
@@ -331,15 +322,13 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
   }
 
   ngOnDestroy(): void {
-    if (window.innerWidth < 770) {
-      const menu = document.querySelector('.draggable-horizontal-menu') as HTMLElement;
-      if (menu) {
-        menu.removeEventListener('mousedown', this._menuDragHandler);
-        menu.removeEventListener('mouseleave', this._menuMouseLeaveHandler);
-        menu.removeEventListener('mouseup', this._menuDragHandler);
-        menu.removeEventListener('mousemove', this._menuMouseMoveHandler);
-        window.removeEventListener('mouseup', this._menuDragHandler);
-      }
+    const menu = document.querySelector('.draggable-horizontal-menu') as HTMLElement;
+    if (menu && window.matchMedia('(max-width: 769px)').matches) {
+      menu.removeEventListener('mousedown', this._menuDragHandler);
+      menu.removeEventListener('mouseleave', this._menuMouseLeaveHandler);
+      menu.removeEventListener('mouseup', this._menuDragHandler);
+      menu.removeEventListener('mousemove', this._menuMouseMoveHandler);
+      window.removeEventListener('mouseup', this._menuDragHandler);
     }
     // Remove right content area drag listeners
     if (this.draggableContentRef && this.draggableContentRef.nativeElement) {

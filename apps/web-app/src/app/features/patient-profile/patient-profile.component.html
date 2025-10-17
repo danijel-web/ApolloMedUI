@@ -1,12 +1,12 @@
-<div class="px-32 py-7">
+<div class="page-gutter py-7">
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
     <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-    <p class="mt-2 text-gray-600">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
+    <p class="mt-2 text-[var(--ds-muted)]">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
-  <div *ngIf="error" class="w-full text-center text-red-600">
+  <div *ngIf="error" class="w-full text-center text-[var(--ds-danger)]">
     {{ error }}
   </div>
 
@@ -21,7 +21,7 @@
         </div>
       </div>
       <!-- Patient info title -->
-      <div class="p-5.5 flex flex-row items-center justify-between gap-7 border-b-[var(--ds-gray-light)] border-b bg-white patient-info-title">
+      <div class="p-5.5 flex flex-row items-center justify-between gap-7 border-b border-[var(--ds-gray-light)] bg-white patient-info-title">
         <div class="flex flex-row items-center w-auto gap-2.5">
           <div class="patient-profile-icon">
             <mat-icon>person</mat-icon>
@@ -36,34 +36,34 @@
           <div class="flex flex-col gap-2">
             <div class="flex flex-row items-center gap-2 leading-[21px]">
               <div class="text_resp_sm text-[var(--ds-heading)] w-22">{{ 'EDITED' | translate }}</div>
-              <div class="text_resp_sm text-[#717680]">11.03.2022 09:34</div>
+              <div class="text_resp_sm text-[var(--ds-muted)]">11.03.2022 09:34</div>
             </div>
             <div class="flex flex-row items-center gap-2 leading-[21px]">
               <div class="text_resp_sm text-[var(--ds-heading)] w-22">{{ 'VRK_UPDATE' | translate }}</div>
-              <div class="text_resp_sm text-[#717680]">03.17.2020 14:42</div>
+              <div class="text_resp_sm text-[var(--ds-muted)]">03.17.2020 14:42</div>
             </div>
             <div class="flex flex-row items-center gap-2 leading-[21px]">
               <div class="text_resp_sm text-[var(--ds-heading)] w-22">{{ 'CHECKED' | translate }}</div>
-              <div class="text_resp_sm text-[#717680]">09.15.2018 17:04</div>
+              <div class="text_resp_sm text-[var(--ds-muted)]">09.15.2018 17:04</div>
             </div>
           </div>
           <div class="flex ml-5.5">
-            <div class="text_resp_xs !bg-[#CEE7FE] !rounded-md px-4.5 py-1 text-[#1E3E6E] font-medium">{{ 'CHECKED' | translate }}</div>
+            <div class="text_resp_xs bg-[var(--brand-soft)] rounded-md px-4.5 py-1 text-[var(--ds-primary-navy)] font-medium">{{ 'CHECKED' | translate }}</div>
           </div>
         </div>
       </div>
-      <div class="flex md:flex-row flex-col !rounded-b-xl">
+      <div class="flex md:flex-row flex-col rounded-b-xl">
         <!-- Left vertical menu / Horizontal menu for responsive -->
-        <div class="w-full md:w-[259.2px] bg-[#f9fafb] py-3.5 sm:py-5.5 flex flex-row md:flex-col rounded-b-xl overflow-x-auto flex-nowrap gap-2 md:gap-0 patient-profile-horizontal-menu">
+        <div class="w-full md:w-[259.2px] bg-[var(--ds-bg-muted)] py-3.5 sm:py-5.5 flex flex-row md:flex-col rounded-b-xl overflow-x-auto flex-nowrap gap-2 md:gap-0 patient-profile-horizontal-menu">
           <ng-container *ngFor="let item of menuItems; let i = index">
             <div
               class="flex flex-row items-center gap-3.5 mx-1 md:mx-0 md:py-2 h-[33.3px] rounded-xl shadow-sm bg-white text-[16px] font-normal transition-colors focus:outline-none cursor-pointer select-none border border-[var(--ds-gray-light)] md:border-0 md:bg-transparent md:shadow-none md:rounded-l-xl patient-profile-horizontal-menu-item"
               [ngClass]="{
                 'text-[var(--ds-heading)] active': selectedMenuIndex === i,
-                'text-gray-600 hover:bg-[var(--ds-bg-muted)]': selectedMenuIndex !== i
+                'text-[var(--ds-muted)] hover:bg-[var(--ds-bg-muted)]': selectedMenuIndex !== i
               }"
               (click)="selectMenu(i)">
-              <div *ngIf="selectedMenuIndex == i" class="w-2 h-[33.3px] bg-[#66B5FF] rounded-r-md md:block hidden"></div>
+              <div *ngIf="selectedMenuIndex == i" class="w-2 h-[33.3px] bg-[var(--ds-primary-blue)] rounded-r-md md:block hidden"></div>
               <div *ngIf="selectedMenuIndex != i" class="w-2 md:block hidden"></div>
               <p class="text_resp_sm">{{ item | translate }}</p>
             </div>
@@ -106,12 +106,12 @@
             </div>
             <!-- Fixed Save and Close buttons at the bottom -->
             <div class="px-5.5 pb-5.5 flex-shrink-0">
-              <div class="w-full h-[0.9px] bg-[#f0f0f0] mb-5.5"></div>
+              <div class="w-full h-[0.9px] bg-[var(--ds-border-light)] mb-5.5"></div>
               <div class="flex justify-start gap-3.5">
-                <button class="px-5.5 py-2 bg-[var(--ds-primary-blue)] text-white font-medium rounded-md hover:bg-blue-700 transition btn-shadow" type="button" (click)="saveCurrentTab()">
+                <button class="px-5.5 py-2 bg-[var(--ds-primary-blue)] text-white font-medium rounded-md hover:bg-[var(--ds-primary-blue-hover)] transition btn-shadow" type="button" (click)="saveCurrentTab()">
                   <p class="text_resp_xs">{{ 'SAVE' | translate }}</p>
                 </button>
-                <button class="px-5.5 py-2 bg-[var(--ds-gray-blue)] text-[#1f2937] font-medium rounded-md hover:bg-[var(--ds-muted-2)] transition btn-shadow" type="button" (click)="viewPatientReview()">
+                <button class="px-5.5 py-2 bg-[var(--ds-gray-blue)] text-[var(--ds-secondary-text)] font-medium rounded-md hover:bg-[var(--ds-gray-blue-hover)] transition btn-shadow" type="button" (click)="viewPatientReview()">
                   <p class="text_resp_xs">{{ 'CLOSE' | translate }}</p>
                 </button>
               </div>

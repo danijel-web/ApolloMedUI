@@ -1,50 +1,48 @@
-<div class="h-[calc(100vh-400px)] p-[var(--p_24)] absolute top-0 w-full" (click)="close.emit()">
-    <div class="bg-[var(--color-content_73)] h-full rounded-[var(--rounded_16)] shadow-xl border border-[var(--color-content_16)] flex flex-col" (click)="$event.stopPropagation()">
+<div class="absolute top-0 w-full h-[calc(100vh-400px)] p-6" (click)="close.emit()">
+    <div class="bg-gray-100 h-full rounded-xl shadow-xl border border-gray-200 flex flex-col"
+        (click)="$event.stopPropagation()">
 
         <!-- Header -->
-        <div class="flex items-center justify-between p-[var(--p_12)] border-b border-[var(--color-content_4)]">
-            <div class="flex items-center gap-[var(--gap_8)]">
+        <div class="flex items-center justify-between p-3 border-b border-gray-300">
+            <div class="flex items-center gap-2">
                 <mat-icon (click)="close.emit()" class="cursor-pointer">chevron_left</mat-icon>
-                <span class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-                             mr-[var(--mr_16)] text-[var(--color-content_76)]">Notes</span>
-                <div class="flex flex-row items-center px-[var(--px_12)] py-[var(--py_8)] text-[var(--color-content_3)] bg-[var(--color-content_48)] rounded-[var(--rounded_8)] cursor-pointer w-fit" 
-                     (click)="saveNote()" 
-                     [class.opacity-50]="loading || !notesText.trim()"
-                     [class.cursor-not-allowed]="loading || !notesText.trim()">
-                    <mat-icon class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] !w-[var(--w_16)] !h-[var(--h_16)] text-[var(--color-content_76)]">person_edit</mat-icon>
-                    <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px]
-                    3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-                     font-[var(--font_semi)]  ml-[var(--ml_4)]">{{ 'ASSIGN_TO_PATIENT' | translate }}</div>
+                <span class="text-base md:text-lg lg:text-xl font-semibold text-gray-700 mr-4">
+                    Notes
+                </span>
+                <div class="flex items-center px-3 py-2 text-gray-600 bg-gray-300 rounded-md cursor-pointer hover:bg-gray-400 transition w-fit"
+                    (click)="saveNote()" [class.opacity-50]="loading || !notesText.trim()"
+                    [class.cursor-not-allowed]="loading || !notesText.trim()">
+                    <mat-icon class="text-sm text-gray-700">person_edit</mat-icon>
+                    <div class="text-sm font-semibold ml-1">
+                        {{ 'ASSIGN_TO_PATIENT' | translate }}
+                    </div>
                 </div>
             </div>
-            <div *ngIf="loading" class="mr-[var(--mr_8)]">
+            <div *ngIf="loading" class="mr-2">
                 <mat-spinner diameter="20"></mat-spinner>
             </div>
         </div>
 
         <!-- Body -->
-        <div class="flex-1 px-[var(--px_28)] py-[var(--py_20)]">
-            <p class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
-                      font-[var(--font_semi)] text-[var(--color-content_4)] mb-[var(--mb_8)]">{{ 'NEW_NOTE' | translate }}</p>
-            <textarea 
-            [rows]="rows" 
-            class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 
-            w-full bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] p-[var(--p_12)] resize-none placeholder-[var(--color-content_94)] form-shadow focus:outline-none  focus:border-[var(--color-content_94)] focus:ring-2 focus:ring-[var(--color-content_93)]"
-            [(ngModel)]="notesText" 
-            placeholder="{{ 'WRITE_SOMETHING' | translate }}..." 
-            ></textarea>
+        <div class="flex-1 px-6 py-5">
+            <p class="text-lg md:text-xl font-semibold text-gray-700 mb-2">
+                {{ 'NEW_NOTE' | translate }}
+            </p>
+            <textarea [rows]="rows"
+                class="w-full bg-gray-100 border border-gray-300 rounded-lg p-3 resize-none placeholder-gray-400 focus:outline-none focus:border-gray-400 focus:ring-2 focus:ring-gray-300"
+                [(ngModel)]="notesText" placeholder="{{ 'WRITE_SOMETHING' | translate }}..."></textarea>
         </div>
 
-        <div class="flex items-center justify-between p-[var(--p_16)] bg-[var(--color-content_35)] border-b border-[var(--color-content_16)] rounded-b-[var(--rounded_12)]">
-            <div class="flex flex-row gap-[var(--gap_16)]">
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">check_box</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">text_format</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">edit</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">fullscreen</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)] ml-[var(--ml_28)]">undo</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_4)]">redo</mat-icon>
+        <!-- Footer -->
+        <div class="flex items-center justify-between p-4 bg-gray-200 border-t border-gray-300 rounded-b-lg">
+            <div class="flex flex-row gap-4 text-gray-700">
+                <mat-icon class="text-lg">check_box</mat-icon>
+                <mat-icon class="text-lg">text_format</mat-icon>
+                <mat-icon class="text-lg">edit</mat-icon>
+                <mat-icon class="text-lg">fullscreen</mat-icon>
+                <mat-icon class="text-lg ml-6">undo</mat-icon>
+                <mat-icon class="text-lg text-gray-600">redo</mat-icon>
             </div>
-            
         </div>
     </div>
 </div>
