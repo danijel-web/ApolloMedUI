@@ -22,7 +22,6 @@ export class ActionsComponent implements OnInit {
   actions = [];
   isLoading: boolean = false;
   userId = "7CD4B367-3BAA-41D0-641C-08DD9DC5050B";
-  screenWidth: number;
 
   constructor(
     private router: Router,
@@ -30,13 +29,9 @@ export class ActionsComponent implements OnInit {
     private shortcutService: ShortcutService
   ) { }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
+
 
   ngOnInit() {
-    this.screenWidth = window.innerWidth;
     this.isLoading = true;
     this.shortcutService.getShortcutList().subscribe({
       next: (res: any) => {

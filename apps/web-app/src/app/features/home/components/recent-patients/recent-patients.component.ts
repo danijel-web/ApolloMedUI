@@ -29,7 +29,6 @@ export class RecentPatientsComponent implements OnInit {
   isLoading: boolean = false;
   error: string | null = null;
 
-  screenWidth: number;
   expandedIndex: number | null = null;
 
   actions = [];
@@ -53,14 +52,9 @@ export class RecentPatientsComponent implements OnInit {
     this.expandedIndex = this.expandedIndex === idx ? null : idx;
   }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
+
 
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
-    
     // Get current user first, then load recent patients and shortcuts
     this.homeService.getCurrentUser().subscribe({
       next: (user) => {
@@ -137,35 +131,6 @@ export class RecentPatientsComponent implements OnInit {
     })
   }
 
-
-  get recentPatientsHeight(): string {
-    var actionHeight = 0;
-    if(this.actions.length > 4) {
-      actionHeight = 0;
-    } else if (this.actions.length > 0 && this.actions.length < 4) {
-      actionHeight = this.screenWidth > 1536 ? 100.78 : 
-      this.screenWidth > 1280 && this.screenWidth < 1536 ? 92.78 : 
-      this.screenWidth > 1024 && this.screenWidth < 1280 ? 80.78 : 
-      this.screenWidth > 1000 && this.screenWidth < 1024 ? 89.78 : 0;
-    } else {
-      actionHeight = this.screenWidth > 1536 ? 118.78 : 
-      this.screenWidth > 1280 && this.screenWidth < 1536 ? 110.78 : 
-      this.screenWidth > 1024 && this.screenWidth < 1280 ? 98.78 : 
-      this.screenWidth > 1000 && this.screenWidth < 1024 ? 107.78 : 0;
-    }
-
-    if( this.screenWidth > 1536) {
-      return 'calc(100vh - 545px + ' + actionHeight + 'px)';
-    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
-      return 'calc(100vh - 520px + ' + actionHeight + 'px)';
-    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
-      return 'calc(100vh - 473px + ' + actionHeight + 'px)';
-    } else if (this.screenWidth > 1000 && this.screenWidth < 1024) {
-      return 'calc(100vh - 460px + ' + actionHeight + 'px)';
-    } else {
-      return 'calc(100vh - 495px + ' + actionHeight + 'px)';
-    }
-  }
 
   createVisit(patientId: string) {
 		// Set flag so closing the form returns to home screen
