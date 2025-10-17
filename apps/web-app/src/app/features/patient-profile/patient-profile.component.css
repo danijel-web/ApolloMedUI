@@ -2,7 +2,7 @@
 
 /* Patient profile icon styling */
 .patient-profile-icon {
-  background-color: #d9dde2;
+  background-color: var(--ds-bg-surface);
   border-radius: 0.375rem;
   width: 4rem;
   height: 4.2rem;
@@ -13,7 +13,7 @@
 }
 
 .patient-profile-icon mat-icon {
-  color: #6f777e;
+  color: var(--ds-muted);
   font-size: 2rem;
 }
 .hide-scrollbar::-webkit-scrollbar {
@@ -27,7 +27,7 @@
 }
 
 .patient-review-info-label {
-    color: #717680;
+    color: var(--ds-muted);
     font-size: 14px;
     font-weight: 600;
 }
@@ -35,7 +35,7 @@
 .patient-review-info-value {
     font-weight: 400;
     font-size: 18px;
-    color: #414651;
+    color: var(--ds-text-muted-dark);
 }
 
 .active-drag {
@@ -171,13 +171,13 @@
     display: flex;
     flex-direction: row;
     overflow-x: auto;
-    gap: var(--gap_8);
-    background: var(--color-content_58);
-    border-radius: var(--rounded_12);
-    padding: var(--py_8) var(--px_8);
-    margin-bottom: var(--mb_16);
-    box-shadow: 0 2px 8px 0 rgba(0,0,0,0.03);
-    border-bottom: 1px solid var(--color-content_39);
+    gap: 0.5rem;
+    background: var(--ds-bg-surface);
+    border-radius: var(--radius-lg);
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--elev-1);
+    border-bottom: 1px solid var(--ds-border-light);
   }
   .patient-profile-horizontal-menu::-webkit-scrollbar {
     display: none;
@@ -185,16 +185,16 @@
   .patient-profile-horizontal-menu-item {
     display: flex;
     align-items: center;
-    padding: var(--py_8) var(--px_16);
-    border-radius: var(--rounded_8);
-    background: var(--color-content_73);
-    color: var(--color-content_96);
-    font-weight: var(--font_medium);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    background: var(--ds-bg);
+    color: var(--ds-text);
+    font-weight: 500;
     font-size: 15px;
     cursor: pointer;
     transition: background 0.2s, color 0.2s;
-    border: 1px solid var(--color-content_16);
-    margin-right: var(--mr_8);
+    border: 1px solid var(--ds-border);
+    margin-right: 0.5rem;
     white-space: nowrap;
   }
   .patient-profile-horizontal-menu-item:last-child {
@@ -202,9 +202,9 @@
   }
   .patient-profile-horizontal-menu-item.active,
   .patient-profile-horizontal-menu-item:hover {
-    background: var(--color-content_47);
-    color: var(--color-content_76);
-    border-color: var(--color-content_47);
+    background: var(--brand-soft);
+    color: var(--ds-primary-blue);
+    border-color: var(--brand-soft-border);
   }
 }
 
@@ -213,9 +213,9 @@
   .patient-profile-horizontal-menu {
     margin-left: -8px;
     margin-right: -8px;
-    border-radius: 0 0 var(--rounded_12) var(--rounded_12);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
     border-top: none;
-    border-bottom: 1px solid var(--color-content_39);
+    border-bottom: 1px solid var(--ds-border-light);
   }
 }
 
@@ -223,12 +223,12 @@
   .patient-info-title {
     flex-direction: column !important;
     align-items: center !important;
-    gap: var(--gap_12) !important;
+    gap: 0.75rem !important;
     text-align: center;
   }
   .patient-info-title .patient-info-icon {
     margin-left: 0 !important;
-    margin-bottom: var(--mb_8) !important;
+    margin-bottom: 0.5rem !important;
     font-size: 3.5rem !important;
   }
   .patient-info-title .patient-info-text {
