@@ -6,6 +6,10 @@
   --font-size-base: 0.9375rem; /* 15px */
   --leading-tight: 1.25;
   --leading-normal: 1.5;
+  
+  /* Custom icon sizes (for Material Design icons) */
+  --text-icon-md: 28px;
+  --text-icon-lg: 32px;
 
 
   /* Spacing */
@@ -73,6 +77,27 @@
   --color-content_31: #E74C3C;
   --color-content_32: #2ECC71;
   --color-content_33: #a2a2a2;
+
+  /* Icon and action colors */
+  --icon-blue-primary: #66afef;      /*  Primary blue icon */
+  --icon-blue-secondary: #618aaf;    /*  Secondary blue icon */
+  --icon-blue-light: #9ecefc;        /*  Light blue icon */
+  --icon-blue-muted: #a9bed2;        /*  Muted blue icon */
+  --icon-pink: #f6b1c0;              /*  Pink icon */
+  --action-blue: #66B5FF;            /*  Primary action blue */
+
+  /* Additional UI colors */
+  --ui-gray-light: #c9c9c9;          /*  Light gray */
+  --ui-gray-border: #C6C6C6;         /*  Border gray */
+  --ui-gray-icon: #b6b6b6;           /*  Icon gray */
+  --ui-gray-border-light: #EBEBEB;   /*  Very light border */
+  --ui-blue-gray: #A5B2C5;           /* Button Borders, inactive state */
+  --ui-gray-subtle-bg: #F6F6F6;      /*  Subtle background, light borders */
+  --ui-gray-placeholder: #c2c2c2;    /*  Placeholder text, disabled states */
+  --ui-blue-chip-bg: #f0f7fd;        /*  Chip background, light blue accent */
+  --text-muted: #757575;             /*  Muted text */
+  --text-dark-alt: #323232;          /*  Alternative dark text */
+  --text-secondary-alt: #717680;     /*  Alternative secondary text */
 
   /* New (from second block) - panel tokens */
   --panel: #E6EAF0;
@@ -177,6 +202,9 @@
   border-radius: var(--radius);
   box-shadow: var(--elev-1);
 }
+
+@utility text-icon-md { font-size: var(--text-icon-md); }
+@utility text-icon-lg { font-size: var(--text-icon-lg); }
 
 /* ── COMPONENTS (framework-agnostic) ───────────────────────────── */
 @layer components {
