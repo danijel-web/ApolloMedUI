@@ -1,7 +1,7 @@
 <!-- Left Arrow -->
 <button (click)="scrollBy(-200, 100)" *ngIf="!isLoading && !error && specialties.length > 0"
-  class="absolute -left-5 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md rounded-full border-[#F6F6F6] border w-[43px] h-[43px] cursor-pointer flex items-center justify-center hover:bg-[var(--ds-bg-muted)] transition">
-  <mat-icon class="2xl:!text-[21.5px] !text-[19px] !p-0 !m-0">chevron_left</mat-icon>
+  class="absolute -left-5 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md rounded-full border-[var(--ui-gray-subtle-bg)] border w-11 h-11 cursor-pointer flex items-center justify-center hover:bg-[var(--ds-bg-muted)] transition">
+  <mat-icon class="2xl:!text-xl !text-lg !p-0 !m-0">chevron_left</mat-icon>
 </button>
 
 <div class="relative bg-white rounded-xl border-[var(--ds-border-light)] border items-center">
@@ -35,11 +35,9 @@
             'ring-2 ring-blue-500 bg-blue-50 shadow-lg scale-105': s.specialtyCode === selectedCode,
             'hover:shadow-md hover:scale-102': s.specialtyCode !== selectedCode
           }">
-          <span class="2xl:!text-[21.5px] !text-[19px] 2xl:!leading-[28.5px] !leading-[25.5px] 
-                       font-semibold" [ngClass]="s.specialtyColor">{{ s.specialtyCode }}</span>
+          <span class="2xl:text-xl text-lg font-semibold" [ngClass]="s.specialtyColor">{{ s.specialtyCode }}</span>
         </div>
-        <span class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]
-         mt-2.5 text-[var(--ds-heading)] text-center">{{ s.specialtyName | translate }}</span>
+        <span class="2xl:text-sm text-xs mt-2.5 text-[var(--ds-heading)] text-center">{{ s.specialtyName | translate }}</span>
       </div>
     </ng-container>
   </div>
@@ -47,6 +45,6 @@
 </div>
 <!-- Right Arrow -->
 <button (click)="scrollBy(200, 100)" *ngIf="!isLoading && !error && specialties.length > 0"
-  class="absolute -right-5 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md rounded-full border-[#F6F6F6] border w-[43px] h-[43px] cursor-pointer flex items-center justify-center hover:bg-[var(--ds-bg-muted)] transition">
-  <mat-icon class="2xl:!text-[21.5px] !text-[19px] !p-0 !m-0">chevron_right</mat-icon>
+  class="absolute -right-5 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md rounded-full border-[var(--ui-gray-subtle-bg)] border w-11 h-11 cursor-pointer flex items-center justify-center hover:bg-[var(--ds-bg-muted)] transition">
+  <mat-icon class="2xl:!text-xl !text-lg !p-0 !m-0">chevron_right</mat-icon>
 </button>
