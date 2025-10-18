@@ -5,7 +5,6 @@ import { RoleGuard } from './guards/role.guard'; // Import role guard
 import { HomeComponent } from './features/home/home.component'; // Use relative path
 import { DashboardComponent } from './features/dashboard/dashboard.component'; // Use relative path
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component'; // Use relative path
-import { PatientFormComponent } from './features/home/components/patient-form/patient-form.component';
 import { PatientOverviewComponent } from './features/patient-overview/patient-overview.component';
 import { PatientBriefComponent } from './features/patient-brief/patient-brief.component';
 import { PatientReviewComponent } from './features/patient-review/patient-review.component';
@@ -50,12 +49,6 @@ export const routes: Routes = [
             {
                 path: 'dashboard',
                 component: DashboardComponent,
-            },
-            {
-                path: 'patient-form',
-                component: PatientFormComponent,
-                canActivate: [permissionGuard],
-                data: { permissions: ['PatientRecord.Create'] }
             },
             {
                 path: 'patient-overview',
