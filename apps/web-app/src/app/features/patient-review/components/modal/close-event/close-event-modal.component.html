@@ -1,7 +1,6 @@
 <div class="fixed inset-0 z-100 flex items-center justify-center bg-black/30 backdrop-blur-sm">
     <div
-        class="bg-white rounded-xl relative flex flex-col h-201 p-0"
-        [ngStyle]="screenWidth < 640 ? {'width': 'calc(100vw - 32px)'} : {'width': '1089px'}">
+        class="bg-white rounded-xl relative flex flex-col h-201 p-0 w-[1089px] max-w-[95vw] sm:w-[1089px]">
         <div
             class="flex-shrink-0 px-5.5 pt-5.5 pb-4 rounded-t-xl bg-white z-10 sticky top-0 cursor-pointer">
             <button (click)="cancelCloseEvent()"

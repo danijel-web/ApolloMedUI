@@ -25,7 +25,7 @@
   background: #22c55e;
   position: absolute;
   top: 50%;
-  left: calc(var(--progress, 0) * 1%);
+  left: var(--progress, 0%);
   transform: translate(-50%, -50%);
   width: 12px;
   height: 12px;

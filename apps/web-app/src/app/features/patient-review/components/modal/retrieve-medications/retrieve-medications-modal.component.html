@@ -1,7 +1,6 @@
 <div class="fixed inset-0 z-150 flex items-center justify-center bg-black/30 backdrop-blur-sm">
   <!-- Modal content -->
-  <div class="relative min-h-[180px] rounded-xl bg-white"
-  [ngStyle]="screenWidth < 640 ? {'width': 'calc(100vw - 32px)'} : {'width': '1051.2px'}">
+  <div class="relative min-h-[180px] rounded-xl bg-white w-[1051.2px] max-w-[95vw] sm:w-[1051.2px]">
     <!-- Close button with adjusted styling -->
     <button (click)="onClose()" class="absolute top-0 right-0 text-gray-800 rounded-full w-9 p-2 hover:bg-[var(--ds-bg-muted)] flex flex-row items-center gap-1 cursor-pointer z-160" aria-label="Close modal">
       <mat-icon class="2xl:!text-[18px] !text-[16px] !text-[var(--ds-text-dark-secondary)] !w-[18px] !h-[18px]">close</mat-icon>
@@ -21,7 +20,7 @@
       <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
       text-[var(--ds-text-dark-secondary)] mt-1 ml-7">{{ 'IN_THE_LIST_BELOW' | translate }}.</div>
     </div>
-    <div class="px-7 py-4 bg-[#cdcecf] rounded-b-xl max-h-[calc(90vh-140px)] overflow-y-auto hide-scrollbar">
+    <div class="px-7 py-4 bg-[#cdcecf] rounded-b-xl max-h-[90vh] overflow-y-auto hide-scrollbar">
       <div class="flex">
         <div *ngIf="!isCompare" class="flex flex-row items-center gap-2.5 bg-[var(--ds-gray-blue)] btn-shadow py-3 px-4 rounded-md mb-9 cursor-pointer" (click)="isCompare = !isCompare">
           <mat-icon class="!text-[var(--ds-heading)] !w-4 !h-4 2xl:!text-[15.5px] !text-[13.5px]">compare_arrows</mat-icon>

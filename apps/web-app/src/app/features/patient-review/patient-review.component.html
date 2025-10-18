@@ -15,7 +15,7 @@
 
     <!-- leftSidebar start -->
     <div *ngIf="currentOpenSidebar === null; else showSidebarButtons"
-    class="hidden lg:flex flex-col flex-shrink-0 gap-6 w-[315px] overflow-y-auto hide-scrollbar pb-10 left-sidebar-drag-scroll h-[calc(100vh-96px)]"
+     class="hidden lg:flex flex-col flex-shrink-0 gap-6 w-[315px] overflow-y-auto hide-scrollbar pb-10 left-sidebar-drag-scroll h-[78vh] sm:h-[80vh] md:h-[82vh] lg:h-[84vh] xl:h-[86vh]"
     (mousedown)="onLeftSidebarMouseDown($event)"
     (mousemove)="onLeftSidebarMouseMove($event)"
     (mouseup)="onLeftSidebarMouseUp($event)"
@@ -93,15 +93,13 @@
     </div>
 
     <ng-template #dontShowMedicationList>
-      <div class="flex flex-col overflow-hidden min-w-0"
+      <div class="flex flex-col overflow-hidden min-w-0 flex-1"
       [ngClass]="{
         'pl-[50px] pr-[30px]': currentOpenSidebar != null,
-        'px-6': currentOpenSidebar == null,
-        'w-full md:w-[calc(100vw-310px)] xl:w-[calc(100vw-630px)]': currentOpenSidebar !== null,
-        'w-full xl:w-[calc(100vw-560px)] 2xl:w-[calc(100vw-625px)]': currentOpenSidebar === null
+        'px-6': currentOpenSidebar == null
       }">
         <app-department-h-bar
-          class="w-full relative sticky top-0 z-10 bg-white rounded-xl department-h-bar-drag-scroll"
+          class="w-full relative top-0 z-10 bg-white rounded-xl department-h-bar-drag-scroll"
           (mousedown)="onDepartmentHBarMouseDown($event)"
           (mousemove)="onDepartmentHBarMouseMove($event)"
           (mouseup)="onDepartmentHBarMouseUp($event)"
@@ -109,7 +107,7 @@
           (specialtyClick)="onDepartmentCodeSelected($event)"
           [selectedCode]="selectedDepartmentCode">
         </app-department-h-bar>
-        <div class="mt-10 overflow-y-auto pb-10 hide-scrollbar dontshowmedicationlist-main-drag-scroll h-[calc(100vh-225px)] sm:h-[calc(100vh-235px)] md:h-[calc(100vh-245px)] lg:h-[calc(100vh-260px)] xl:h-[calc(100vh-280px)] 2xl:h-[calc(100vh-305px)]"
+        <div class="mt-10 overflow-y-auto pb-10 hide-scrollbar dontshowmedicationlist-main-drag-scroll h-[75vh] sm:h-[74vh] md:h-[73vh] lg:h-[72vh] xl:h-[70vh] 2xl:h-[68vh]"
           (mousedown)="onDontShowMedicationListMainMouseDown($event)"
           (mousemove)="onDontShowMedicationListMainMouseMove($event)"
           (mouseup)="onDontShowMedicationListMainMouseUp($event)"
@@ -296,7 +294,7 @@
 
     <!-- quick action start-->
     <div class="overflow-y-auto w-[252px] pb-10 hide-scrollbar flex-shrink-0 quick-actions-drag-scroll hidden md:block"
-    [ngClass]="eventId ? 'h-[calc(100vh-96px)]' : 'h-48'"
+    [ngClass]="eventId ? 'h-[80vh] sm:h-[82vh] md:h-[84vh]' : 'h-48'"
       (mousedown)="onQuickActionsMouseDown($event)"
       (mousemove)="onQuickActionsMouseMove($event)"
       (mouseup)="onQuickActionsMouseUp($event)"
@@ -368,15 +366,14 @@
   </div>
 
   <!-- Right Sidebar -->
-  <div class="fixed top-[65px] right-0 bg-white shadow-lg border-l border-[var(--ds-border-light)] z-100 transform transition-transform duration-300 ease-in-out"
+  <div class="fixed top-[65px] right-0 bg-white shadow-lg border-l border-[var(--ds-border-light)] z-[100] transform transition-transform duration-300 ease-in-out h-[90vh] sm:h-[90vh]"
     [class.translate-x-0]="currentOpenSidebar !== null"
     [class.translate-x-full]="currentOpenSidebar === null"
     [ngClass]="{
       'w-0': currentOpenSidebar === null,
       'w-[300px] xl:w-[612px]': currentOpenSidebar !== null && currentOpenSidebar !== 'examination_treatment_certificate_kela' && currentOpenSidebar !== 'statement_treatment_fees_kela',
-      'w-[calc(100vw-100px)]': currentOpenSidebar === 'examination_treatment_certificate_kela' || currentOpenSidebar === 'statement_treatment_fees_kela'
-    }"
-    [ngStyle]="{ height: rightSidebarHeight }">
+      'w-[95vw] sm:w-[90vw]': currentOpenSidebar === 'examination_treatment_certificate_kela' || currentOpenSidebar === 'statement_treatment_fees_kela'
+    }">
     <div class="h-full flex flex-col">
       <div class="pl-6 pt-2.5 pb-2 pr-5 flex items-center bg-[var(--ds-bg-subtle)]">
         <mat-icon (click)="closeRightSidebar()" class="!rotate-180 !cursor-pointer">arrow_forward</mat-icon>

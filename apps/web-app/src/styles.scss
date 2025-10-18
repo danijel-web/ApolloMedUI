@@ -131,31 +131,29 @@
 
 /* Responsive height classes */
 .height_resp_content {
-  height: calc(100vh - 280px - 98px);
+  height: 65vh;
 }
 
 .height_resp_patient_profile {
-  height: calc(100vh - 280px);
+  height: 75vh;
 }
 
 /* Consolidated media queries for all responsive styles */
 @media (min-width: 768px) {
   .height_resp_content {
-    height: calc(100vh - 270px - 98px);
+    height: 66vh;
   }
-  
   .height_resp_patient_profile {
-    height: calc(100vh - 270px);
+    height: 78vh;
   }
 }
 
 @media (min-width: 1024px) {
   .height_resp_content {
-    height: calc(100vh - 280px - 98px);
+    height: 68vh;
   }
-  
   .height_resp_patient_profile {
-    height: calc(100vh - 280px);
+    height: 80vh;
   }
 }
 
@@ -166,11 +164,11 @@
   }
   
   .height_resp_content {
-    height: calc(100vh - 295px - 98px);
+    height: 70vh;
   }
-  
+
   .height_resp_patient_profile {
-    height: calc(100vh - 295px);
+    height: 82vh;
   }
 }
 
@@ -211,11 +209,11 @@
   }
   
   .height_resp_content {
-    height: calc(100vh - 320px - 98px);
+    height: 72vh;
   }
   
   .height_resp_patient_profile {
-    height: calc(100vh - 320px);
+    height: 84vh;
   }
 }
 

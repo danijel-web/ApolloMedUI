@@ -914,10 +914,6 @@ export class PatientReviewComponent implements OnInit {
     }
   }
 
-  get rightSidebarHeight(): string {
-    return 'calc(100vh - 65px)';
-  }
-
   closeRightSidebar() {
     if(this.currentOpenSidebar === 'create_visit_text' || 
       this.currentOpenSidebar === 'create_certificate' || 
