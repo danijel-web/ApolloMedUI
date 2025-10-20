@@ -1,5 +1,10 @@
 /* Custom styles for the image picker component */
 
+/* Large placeholder icon */
+.placeholder-icon-large {
+  font-size: 7rem;
+}
+
 /* Ensure proper sizing for different shapes */
 .rounded-full {
     border-radius: 50%;

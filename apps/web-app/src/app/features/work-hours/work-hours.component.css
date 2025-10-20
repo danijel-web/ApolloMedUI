@@ -1,3 +1,19 @@
 .work-hours {
   padding: 16px;
-} 
+}
+
+.table-overflow-container {
+  overflow-x: auto;
+}
+
+.table-row-odd {
+  background: white;
+}
+
+.table-row-even {
+  background: #F6F6F6;
+}
+
+.work-hour-active {
+  background: #66B5FF !important;
+}
