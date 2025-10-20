@@ -38,7 +38,7 @@
           </div>
         </div>
         
-        <div *ngIf="isCompare && screenWidth > 768" class="flex flex-1 flex-col w-full">
+        <div *ngIf="isCompare" class="hidden md:flex flex-1 flex-col w-full">
           <div class="2xl:!text-[21.5px] !text-[19px] 2xl:!leading-[28.5px] !leading-[25.5px]
                       text-[var(--ds-heading)] font-semibold mb-2">{{ 'FROM_THE_PRESCRIPTION_CENTER' | translate }}</div>
           <div *ngFor="let prescription of data.prescriptions" class="mb-4 w-full">

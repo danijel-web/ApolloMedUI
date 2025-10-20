@@ -55,7 +55,6 @@ export class LaboratoryReferralComponent implements OnInit {
   sampleCollectionError = false;
   selectedTestOrderError = false;
   sampleCollectionTimeError = false;
-  screenWidth: number;
 
   // Getter/setter for sampleCollectionTime to handle Date/string conversion
   get sampleCollectionTimeString(): string {
@@ -69,13 +68,8 @@ export class LaboratoryReferralComponent implements OnInit {
     this.data.sampleCollectionTime = value;
   }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
 
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     
     // Initialize data with patient ID if available
     if (this.patient?.id) {

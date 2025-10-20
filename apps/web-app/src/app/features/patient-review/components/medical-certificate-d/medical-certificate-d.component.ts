@@ -57,7 +57,6 @@ export class MedicalCertificateDComponent {
   emailPattern = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
   phoneNumberPattern = /^\+?[0-9]{7,15}$/;
 
-  screenWidth: number;
 
   patientGuid: string | null = null;
   patientName: string | null = null;
@@ -75,13 +74,8 @@ export class MedicalCertificateDComponent {
     private apiPatientService: ApiPatientService
   ) { }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
 
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     this.loadAppointmentDetails();

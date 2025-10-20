@@ -41,8 +41,6 @@ export class MessageBoxComponent implements OnInit {
 
   public showUserList: boolean = false;
 
-  public screenWidth: number;
-
   toggleOptionsMenu() {
     this.showOptionsMenu = !this.showOptionsMenu;
   }
@@ -99,12 +97,6 @@ export class MessageBoxComponent implements OnInit {
     // Initialization logic here
     this.currentUrl = this.router.url.includes('patient') ? 'patient' : 'doctor';
     this.loadMessages();
-    this.screenWidth = window.innerWidth;
-  }
-
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
   }
 
   loadMessages() {

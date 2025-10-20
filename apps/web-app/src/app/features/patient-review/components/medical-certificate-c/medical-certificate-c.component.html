@@ -3,7 +3,7 @@
         <label class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] 
         block font-semibold text-[var(--ds-text-dark)]">1 {{ 'PERSONAL_INFORMATION' | translate }}</label>
         <div class="flex flex-col gap-5">
-            <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+            <div class="flex gap-4 flex-col xl:flex-row">
                 <div class="flex-1">
                   <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
                     block mb-2.5 text-[var(--ds-text-dark)]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
@@ -25,7 +25,7 @@
                   <div *ngIf="streetAddressError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
             </div>
-            <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+            <div class="flex gap-4 flex-col xl:flex-row">
                 <div class="flex-1">
                   <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block mb-2.5 text-[var(--ds-text-dark)]">{{ 'POSTAL_CODE' | translate }}</label>
@@ -153,10 +153,10 @@
         <label class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
         block font-semibold text-[var(--ds-text-dark)]">5 {{ 'EXAMINATION' | translate }} - {{ 'OBSERVATIONS' | translate }}</label>
         <div class="flex flex-col gap-4">
-            <div class="flex flex-row gap-4 items-center gap-2">
-                <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]  
+            <div class="flex flex-row items-center gap-2">
+                <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]  
                 flex-1 text-[var(--ds-text-dark)]">{{ 'CLINICAL' | translate }} {{ 'EXAMINATION' | translate }}; {{ 'DATE' | translate }}</div>
-                <div class="flex gap-2" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+                <div class="flex gap-2 flex-col xl:flex-row">
                     <div class="flex-1">
                         <app-input [(value)]="data.clinical" (valueChange)="onFieldChange()"></app-input>
                         <div *ngIf="clinicalError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
@@ -171,7 +171,7 @@
                     </div>
                 </div>
             </div>
-            <div class="flex gap-2" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+            <div class="flex gap-2 flex-col xl:flex-row">
                 <div class="flex-1 flex flex-row gap-2">
                   <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]  
                         block text-[var(--ds-text-dark)] mt-2">{{ 'WEIGHT' | translate }}</label>
@@ -218,7 +218,7 @@
     </div>
 
     <div class="flex flex-col border-b border-[var(--ds-border-muted)] gap-5 pb-5">
-        <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]  
+        <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]  
                 block text-[var(--ds-text-dark)]">{{ 'DESCRIBE_THE_ABILITY_TO_MANAGE_THE_FOLLOWING_ACTIVITIES' | translate }}:</label>
         <div class="flex flex-col gap-2.5">
             <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]  
@@ -263,7 +263,7 @@
             <div *ngIf="managingPersonalAffairsMemoryVisionHearingError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
         <div class="flex flex-col gap-2.5">
-            <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]  
+            <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]  
                 block text-[var(--ds-text-dark)]">{{ 'TAKING_MEDICATIONS_NURSING_CARE_OXYGEN' | translate }}</label>
             <textarea [(ngModel)]="data.takingMedications" rows="5" (ngModalChange)="onFieldChange()"
             class="box-shadow w-full text-sm bg-white border border-[var(--ds-border-light)] rounded-xl p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"></textarea>
@@ -325,7 +325,7 @@
         <div class="flex flex-col gap-4">
             <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]  
                 block text-[var(--ds-text-dark)]">{{ 'SEPARATE_ATTACHMENT' | translate }}</label>
-            <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+            <div class="flex gap-4 flex-col xl:flex-row">
                 <div class="flex flex-row items-center gap-2">
                     <input type="radio" [(ngModel)]="data.separateAttachment" (ngModalChange)="onFieldChange()" name="separateAttachment" value="yes" />
                     <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
@@ -384,7 +384,7 @@
                     <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]  text-[var(--ds-text-dark)]">{{ 'TEMPORARILY' | translate }}</label>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+                    <div class="flex items-center gap-2 flex-col xl:flex-row">
                         <div class="flex-1">
                             <app-input [(value)]="data.hasFunctionalCapacityDeclinedDesc1" [disabled]="data.hasFunctionalCapacityDeclined !== 'temporarily'" />
                         </div>
@@ -401,7 +401,7 @@
             </div>
             <div class="flex flex-row items-center gap-2 border-b border-[#f9f9f9] pb-4">
                 <input type="radio" [(ngModel)]="data.hasFunctionalCapacityDeclined" (ngModalChange)="onFieldChange()" name="hasFunctionalCapacityDeclined" value="permanently" />
-                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]  text-[var(--ds-text-dark)]">{{ 'PERMANENTLY' | translate }}</label>
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]  text-[var(--ds-text-dark)]">{{ 'PERMANENTLY' | translate }}</label>
             </div>
         </div>
         <div class="flex flex-col gap-4">
@@ -423,7 +423,7 @@
                     <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]  text-[var(--ds-text-dark)]">{{ 'TEMPORARILY' | translate }}</label>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+                    <div class="flex items-center gap-2 flex-col xl:flex-row">
                         <div class="flex-1">
                             <app-input [(value)]="data.greaterStrainAndDependencyFor16Desc1" [disabled]="data.greaterStrainAndDependencyFor16 !== 'temporarily'" />
                         </div>
@@ -482,7 +482,7 @@
             </div>
             <div class="flex items-center gap-2">
                 <input type="radio" [(ngModel)]="data.howOften" (ngModalChange)="onFieldChange()" name="howOften" value="constantly" />
-                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                     text-[var(--ds-text-dark)]">{{ 'CONTINUOUSLY' | translate}}</label>
             </div>
         </div>
@@ -523,7 +523,7 @@
         <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block font-semibold text-[var(--ds-text-dark)]">{{ 'I_HEREBY_CERTIFY_THE_ABOVE_TRUTHFULLY_AND_CONSCIENTIOUSLY' | translate }}</label>
         <div class="flex flex-col gap-4" >
-            <div  class="flex gap-2" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+            <div  class="flex gap-2 flex-col xl:flex-row">
                 <div class="flex flex-col gap-2.5 flex-1">
                     <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                        block text-[var(--ds-text-dark)]">{{ 'DATE' | translate }}</label>
@@ -537,7 +537,7 @@
                     <div *ngIf="doctorError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
             </div>
-            <div  class="flex gap-2" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+            <div  class="flex gap-2 flex-col xl:flex-row">
                 <div class="flex flex-col gap-2.5 flex-1">
                     <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                        block text-[var(--ds-text-dark)]">{{ 'DATE' | translate }}</label>

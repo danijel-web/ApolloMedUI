@@ -59,13 +59,6 @@ export class CreatePrescriptionComponent implements OnInit {
 
   saving = false; // Track saving state
 
-  screenWidth: number;
-
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
-
   constructor(
     private route: ActivatedRoute,
     private patientService: PatientService,
@@ -76,7 +69,6 @@ export class CreatePrescriptionComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     this.loadPatientGuid();

@@ -1,10 +1,11 @@
-import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { VisitNoteComponent } from './components/visit-note/visit-note.component';
 import { ImageComponent } from './components/image/image.component';
 import { LaboratoryComponent } from './components/laboratory/laboratory.component';
+import { BreakpointObserver } from '@angular/cdk/layout';
 
 @Component({
   selector: 'app-accordian-table',
@@ -21,20 +22,71 @@ export class AccordianTableComponent {
   @Input() isCardiologyFilter: boolean = false;
   
   sortDirection: 'asc' | 'desc' = 'asc';
-  screenWidth: number;
+  private breakpointObserver = inject(BreakpointObserver);
+  
+  // Track viewport state using Angular CDK instead of manual screenWidth
+  isSmallViewport = false;
+  isMediumViewport = false;
+  isLargeViewport = false;
+  isMidRangeViewport = false; // For Last Visit column special case (683-1044px)
 
   constructor() {
     // console.log("tableData", this.data);
   }
 
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     console.log('AccordianTableComponent - isCardiologyFilter:', this.isCardiologyFilter);
+    
+    // Use Angular CDK BreakpointObserver instead of manual window.innerWidth tracking
+    this.breakpointObserver.observe([
+      '(max-width: 550px)',
+      '(min-width: 551px) and (max-width: 682px)',
+      '(min-width: 683px) and (max-width: 879px)',
+      '(min-width: 880px) and (max-width: 969px)',
+      '(min-width: 970px) and (max-width: 1044px)',
+      '(min-width: 1045px) and (max-width: 1164px)',
+      '(min-width: 1165px)'
+    ]).subscribe(result => {
+      // Update viewport flags for different responsive scenarios
+      this.isSmallViewport = result.breakpoints['(max-width: 550px)'];
+      
+      // For department column: >= 880px when sidebar open
+      this.isMediumViewport = result.breakpoints['(min-width: 551px) and (max-width: 682px)'] ||
+                               result.breakpoints['(min-width: 683px) and (max-width: 879px)'] ||
+                               result.breakpoints['(min-width: 880px) and (max-width: 969px)'];
+      
+      // For last visit column: > 1165px OR (683px - 1044px range)
+      this.isLargeViewport = result.breakpoints['(min-width: 970px) and (max-width: 1044px)'] ||
+                              result.breakpoints['(min-width: 1045px) and (max-width: 1164px)'] ||
+                              result.breakpoints['(min-width: 1165px)'];
+      
+      // Store mid-range flag for last visit column special case
+      this.isMidRangeViewport = result.breakpoints['(min-width: 683px) and (max-width: 1044px)'];
+    });
   }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
+  // Computed properties for column visibility based on sidebar state + viewport
+  // RETAINED: This logic depends on currentOpenSidebar (user interaction state) combined with viewport breakpoints
+  // Cannot be purely replaced with Tailwind responsive classes since it's conditional on sidebar state
+  get showDepartmentColumn(): boolean {
+    if (this.currentOpenSidebar == null) {
+      // Sidebar closed: show on viewports > 550px
+      return !this.isSmallViewport;
+    } else {
+      // Sidebar open: show on viewports >= 880px
+      return this.isMediumViewport || this.isLargeViewport;
+    }
+  }
+
+  get showLastVisitColumn(): boolean {
+    if (this.currentOpenSidebar == null) {
+      // Sidebar closed: show on large screens (>1165px) OR mid-range (683-1044px)
+      // Original: (screenWidth > 1165 || (screenWidth < 1045 && screenWidth > 682))
+      return this.isLargeViewport || this.isMidRangeViewport;
+    } else {
+      // Sidebar open: show on viewports >= 970px
+      return this.isLargeViewport;
+    }
   }
 
 

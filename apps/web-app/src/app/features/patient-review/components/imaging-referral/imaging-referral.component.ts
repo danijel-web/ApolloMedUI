@@ -42,7 +42,6 @@ export class ImagingReferralComponent implements OnInit {
   imagingReferralError = false;
   radiologicalExaminationError = false;
   textError = false;
-  screenWidth: number;
 
   onFieldChange() {
     this.dataChange.emit({ ...this.data });
@@ -126,13 +125,8 @@ export class ImagingReferralComponent implements OnInit {
     });
   }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
 
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     
     // Initialize data with patient ID if available
     if (this.patient?.id) {

@@ -20,7 +20,7 @@
             block mb-2.5 text-[var(--ds-text-dark)]">{{'NAME' | translate}}</label>
             <app-input [disabled]="true" [(value)]="patientName" (valueChange)="onFieldChange()"></app-input>
         </div>
-        <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
             <div class="flex flex-col flex-1">
                 <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
                 block mb-2.5 text-[var(--ds-text-dark)]">{{'AGE' | translate}}</label>
@@ -33,7 +33,7 @@
             </div>
         </div>
 
-        <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
             <div class="flex flex-col flex-1">
                 <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
                     block mb-2.5 text-[var(--ds-text-dark)]">{{ 'PATIENT_NATIVE_LANGUAGE' | translate }}</label>
@@ -199,7 +199,7 @@
                     block mb-2.5 text-[var(--ds-text-dark)]">{{ 'DOCTOR_NAME' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.doctorName" (valueChange)="onFieldChange()"></app-input>
             </div>
-            <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
                 <div class="flex flex-col flex-1">
                     <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
                         block mb-2.5 text-[var(--ds-text-dark)]">{{ 'DATE' | translate }}</label>
@@ -212,7 +212,7 @@
                   <div *ngIf="placeError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
             </div>
-            <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+            <div class="flex gap-4 flex-col xl:flex-row">
                 <div class="flex flex-col flex-1">
                     <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
                         block mb-2.5 text-[var(--ds-text-dark)]">{{ 'IDENTIFICATION_CODE' | translate }}</label>
@@ -224,7 +224,7 @@
                 <app-input [disabled]="true" [(value)]="data.doctorOfficePhone" (valueChange)="onFieldChange()"></app-input>
                 </div>
             </div>
-            <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+            <div class="flex gap-4 flex-col xl:flex-row">
                 <div class="flex flex-col flex-1">
                     <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
                         block mb-2.5 text-[var(--ds-text-dark)]">{{ 'SPECIALTY' | translate }}</label>

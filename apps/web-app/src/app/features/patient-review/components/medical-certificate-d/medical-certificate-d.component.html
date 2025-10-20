@@ -24,7 +24,7 @@
             </div>
         </div>
         
-        <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
             <div class="flex flex-col gap-2.5 flex-1">
                 <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block text-[var(--ds-text-dark)]">{{ 'AGE' | translate }}</label>
@@ -41,7 +41,7 @@
     <div class="flex flex-col gap-5 border-b border-[var(--ds-border-muted)] pb-5">
         <label class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
         block font-semibold text-[var(--ds-text-dark)]">2 {{ 'INFORMATION_ABOUT_THE_PARENT' | translate }}</label>
-        <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
             <div class="flex flex-col gap-2.5 flex-1">
               <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block text-[var(--ds-text-dark)]">{{ 'ID' | translate }}</label>
@@ -62,7 +62,7 @@
             </div>
         </div>
         
-        <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
             <div class="flex flex-col gap-2.5 flex-1">
                 <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block text-[var(--ds-text-dark)]">{{ 'ID' | translate }}</label>
@@ -91,7 +91,7 @@
         block text-[var(--ds-text-dark)]">{{ 'DIAGNOSES_PRIORITIZED_FOR_THE_STATEMENT' | translate }}</label>
         
         <!-- Table for xl and up -->
-        <table *ngIf="data.diagnoses.length > 0" class="w-full !border !border-[var(--ds-border-light)] !rounded-xl" [ngClass]="screenWidth > 1340 ? 'table' : 'hidden'">
+        <table *ngIf="data.diagnoses.length > 0" class="w-full !border !border-[var(--ds-border-light)] !rounded-xl hidden xl:table">
           <thead>
             <tr class="bg-[#F8F8F8]">
               <th class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
@@ -119,7 +119,7 @@
           </tbody>
         </table>
         <!-- Card layout for smaller screens -->
-        <div class="flex flex-col gap-4 2xl:hidden" [ngClass]="screenWidth > 1340 ? 'hidden' : 'block'">
+        <div class="flex flex-col gap-4 xl:hidden">
           <div *ngFor="let diagnosis of data.diagnoses" class="bg-white rounded-xl gap-2 shadow-sm border border-[var(--ds-border-light)] p-4">
             <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]"><span class="text-[var(--ds-heading)] font-semibold">{{ 'ICD_TEXT' | translate }}:</span> <span class="text-[var(--ds-text-dark)]">{{ diagnosis.icdText }}</span></div>
             <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]"><span class="text-[var(--ds-heading)] font-semibold">{{ 'ICD_CODE' | translate }}:</span> <span class="text-[var(--ds-text-dark)]">{{ diagnosis.icdCode }}</span></div>
@@ -314,8 +314,7 @@
             <div class="flex flex-row">
                 <div>
                     <textarea [(ngModel)]="data.anyOtherRelevantRemarks" (ngModelChange)="onFieldChange()" rows="5"
-                        class="form-shadow text-sm bg-white border border-[var(--ds-border-light)] rounded-l-xl p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100"
-                        [ngClass]="screenWidth > 1340 ? 'w-[470px]' : 'w-[200px]'"></textarea>
+                        class="form-shadow text-sm bg-white border border-[var(--ds-border-light)] rounded-l-xl p-3 resize-none placeholder-gray-400 focus:border-gray-400 focus:outline-none focus:ring focus:ring-gray-100 w-[200px] xl:w-[470px]"></textarea>
                     <div *ngIf="anyOtherRelevantRemarksError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
                 
@@ -331,7 +330,7 @@
         block font-semibold text-[var(--ds-text-dark)]">7 {{ 'CONTACT_PERSON' | translate }}</label>
         <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block text-[var(--ds-text-dark)]">{{ 'PERSON_TO_CONTACT_FOR_FURTHER_INFORMATION' | translate }}:</label>
-        <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
             <div class="flex flex-col flex-1 gap-2.5">
                 <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block text-[var(--ds-text-dark)]">{{ 'CONTACT_PERSON_FIRST_NAME' | translate }}</label>
@@ -345,7 +344,7 @@
               <div *ngIf="contactPersonLastNameError" class="text-red-500 text-sm">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
         </div>
-        <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
             <div class="flex flex-col flex-1 gap-2.5">
                 <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block text-[var(--ds-text-dark)]">{{ 'CONTACT_PERSON_EMAIL_ADDRESS' | translate }}</label>
@@ -366,7 +365,7 @@
         block font-semibold text-[var(--ds-text-dark)]">8 {{ 'SIGNATURE' | translate }}</label>
         <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block text-[var(--ds-text-dark)]">{{ 'I_HEREBY_CERTIFY_THE_ABOVE_TRUTHFULLY_AND_CONSCIENTIOUSLY' | translate }}</label>
-        <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
             <div class="flex flex-col flex-1 gap-2.5">
                 <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block text-[var(--ds-text-dark)]">{{ 'PLACE_OF_SIGNATURE' | translate }}</label>
@@ -386,7 +385,7 @@
                 <app-input [disabled]="true" [(value)]="data.nameOfSigner" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
-        <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
             <div class="flex flex-col flex-1 gap-2.5">
                 <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block text-[var(--ds-text-dark)]">{{ 'SIGNER_IDENTIFICATION_CODE' | translate }}</label>
@@ -398,7 +397,7 @@
               <app-input [disabled]="true" [(value)]="data.workplace" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
-        <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
             <div class="flex flex-col flex-1 gap-2.5">
                 <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block text-[var(--ds-text-dark)]">{{ 'TREATING_UNIT' | translate }}</label>
@@ -410,7 +409,7 @@
               <app-input [disabled]="true" [(value)]="data.workplacePhoneNumber" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
-        <div class="flex gap-4" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
             <div class="flex flex-col flex-1 gap-2.5">
                 <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
                     block text-[var(--ds-text-dark)]">{{ 'PHYSICIAN_SPECIALTY' | translate }}</label>

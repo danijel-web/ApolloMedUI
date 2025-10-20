@@ -34,7 +34,6 @@ export class CreateVisitNoteComponent implements OnInit, OnChanges {
   @Output() openAddMedicineModal = new EventEmitter<void>();
   @Input() data: any;
   @Output() dataChange = new EventEmitter<any>();
-  screenWidth: number;
 
   // API data
   visitNoteTypes: VisitNoteType[] = [];
@@ -90,13 +89,7 @@ export class CreateVisitNoteComponent implements OnInit, OnChanges {
   diagnosisError: boolean = false;
 
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
-
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     this.loadInitialData();
     this.loadPatientGuid();
     this.loadAppointmentDetails();

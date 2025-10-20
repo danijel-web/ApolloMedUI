@@ -47,8 +47,6 @@ export class CloseEventModalComponent {
 
   ) { }
 
-  screenWidth: number;
-
   showConfirmModal = false;
   closingVisit = false; // Track close visit loading state
   savingDraft = false; // Track save draft loading state
@@ -59,13 +57,7 @@ export class CloseEventModalComponent {
 
   icdCodes: any[] = [];
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
-
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     console.log('createVisitNoteData', this.createVisitNoteData)
     this.loadICDCodes();
   }

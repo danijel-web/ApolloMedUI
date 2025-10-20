@@ -2,7 +2,7 @@
     class="flex items-center rounded-2xl bg-white border border-[var(--ui-gray-border)] btn-shadow hover:bg-gray-50 transition"
     [ngClass]="{
       'gap-1 px-2 py-1': label && label.length > 0, 
-      'justify-center !w-9 !h-9 !p-[6px]': !label || label.length === 0
+      'justify-center !w-9 !h-9 !pl-1.5': !label || label.length === 0
     }">
     <mat-icon class="transform rotate-45 2xl:!text-sm !text-xs !text-[var(--ds-text-secondary)]"
       [ngClass]="{'!w-4 !h-4': label && label.length > 0, '!w-5 !h-5': !label || label.length === 0}">
