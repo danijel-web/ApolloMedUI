@@ -42,7 +42,7 @@
     </div>
   </div>
   <div *ngIf="!isLoading && !error">
-    <div style="overflow-x: auto;">
+    <div class="table-overflow-container">
       <table>
         <thead>
           <tr>
@@ -55,14 +55,16 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let time of times; let lastTime = last; let i = index" [ngStyle]="{ 'background': (i % 2 === 1) ? 'white' : '#F6F6F6'}">
+          <tr *ngFor="let time of times; let lastTime = last; let i = index" [ngClass]="i % 2 === 1 ? 'table-row-odd' : 'table-row-even'">
             <td>
               <div class="text-xs 2xl:text-sm font-semibold text-[var(--ds-heading)] h-[31.5px] text-center border-l border-r border-b border-[var(--ds-gray-light)] flex items-center justify-center bg-white" [ngClass]="{ 'rounded-bl-lg': lastTime }">{{ time }}</div>
             </td>
             <td *ngFor="let index of monthDays; let lastMonthDay = last">
               <div class="border-b border-r border-[var(--ds-gray-light)] h-[31.5px]"
-                   [ngClass]="{ 'rounded-br-lg': lastTime && lastMonthDay }"
-                   [ngStyle]="{ 'background': isWorkHourActive(index, time) ? '#66B5FF' : '' }">
+                   [ngClass]="{ 
+                     'rounded-br-lg': lastTime && lastMonthDay,
+                     'work-hour-active': isWorkHourActive(index, time)
+                   }">
               </div>
             </td>
           </tr>
