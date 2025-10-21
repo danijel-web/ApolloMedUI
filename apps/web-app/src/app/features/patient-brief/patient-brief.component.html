@@ -1,27 +1,27 @@
-<div class="patient-brief-container mt-32">
+<div class="patient-brief-container mt-28">
 	<!-- Loading State -->
-	<div *ngIf="isLoading" class="w-full max-w-xl text-center mx-auto">
+	<div *ngIf="isLoading" class="w-125 text-center">
 		<mat-spinner diameter="30" class="mx-auto"></mat-spinner>
-		<p class="mt-2 text-[var(--ds-muted)]">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
+		<p class="mt-2 text-[#4b5563]">{{ 'LOADING_PATIENT_DATA' | translate }}</p>
 	</div>
 
 	<!-- Error State -->
-	<div *ngIf="error" class="w-full max-w-xl mx-auto text-center text-[var(--ds-danger)]">
+	<div *ngIf="error" class="w-125 text-center text-red-600">
 		{{ error }}
 	</div>
 
 	<!-- Patient Info Card -->
-	<div *ngIf="!isLoading && !error && patient" class="w-full max-w-xl mx-auto bg-[var(--ds-bg)] border border-[var(--ds-border-light)] rounded-xl shadow-sm mb-4 p-6 flex flex-col">
+	<div *ngIf="!isLoading && !error && patient" class="w-125 bg-[var(--ds-bg-surface)] border border-[var(--ds-gray-light)] rounded-lg shadow-sm mb-4 p-6 flex flex-col">
 		<div class="flex flex-row justify-between items-start">
 			<div>
-				<div class="text-base md:text-lg xl:text-xl 2xl:text-xl 3xl:text-xl leading-snug font-semibold text-[var(--ds-heading)]">
+				<div class="2xl:text-lg text-base font-semibold text-[var(--ds-heading)]">
 					{{ patient.fullName }} - {{ calculateAge(patient.birthday) }} y {{ patient.gender }}
 				</div>
-				<div class="text-xs md:text-sm xl:text-base 2xl:text-base 3xl:text-base leading-snug text-[var(--ds-muted)] mt-2">
+				<div class="2xl:text-sm text-xs text-[#4b5563] mt-2.5">
 					{{ 'PATIENT_ID' | translate }}: {{ patient.patientId }}
 				</div>
 			</div>
-			<div class="text-xs md:text-sm xl:text-base 2xl:text-base 3xl:text-base leading-snug text-[var(--ds-muted)]">
+			<div class="2xl:text-sm text-xs text-[#4b5563]">
 				{{ 'LAST_VISIT' | translate }}:<br>
 				<span class="font-normal">
 					<ng-container *ngIf="patient.lastVisitDate; else noVisit">
@@ -34,21 +34,21 @@
 	</div>
 
 	<!-- Action Card -->
-	<div *ngIf="!isLoading && !error && patient" class="w-full max-w-xl mx-auto bg-[var(--ds-bg)] rounded-xl border border-[var(--ds-border-light)] shadow-sm px-8 md:px-12 lg:px-16 pt-12 md:pt-16 pb-8 md:pb-12 text-center">
-		<div class="text-base md:text-lg xl:text-xl 2xl:text-xl 3xl:text-xl leading-snug 
-		            font-medium text-[var(--ds-heading)] mb-8">{{ 'CREATE_NEW_EVENT' | translate }}
+	<div *ngIf="!isLoading && !error && patient" class="w-125 bg-white rounded-lg border border-[var(--ds-gray-light)] shadow-sm px-16 pt-14 pb-12 text-center">
+		<div class="2xl:text-lg text-base font-normal text-[var(--ds-heading)] mb-7">
+			{{ 'CREATE_NEW_EVENT' | translate }}
 		</div>
-		<div class="flex flex-col sm:flex-row gap-4 justify-center mt-6 md:mt-8">
+		<div class="flex flex-row gap-4 justify-center mt-9">
 			<button mat-flat-button color="primary"
-				class="text-xs md:text-sm xl:text-base 2xl:text-base 3xl:text-base leading-snug 
-				!bg-[var(--ds-primary-blue)] !text-white !rounded !px-4 !py-3 !font-semibold !cursor-pointer
-				transition-all duration-200 hover:!bg-[var(--ds-primary-blue-hover)] hover:shadow-lg hover:scale-[1.02]"
+				class="2xl:!text-sm !text-xs
+				!bg-[#0A89ff] !text-white !rounded !px-[18px] !py-3 !font-semibold !cursor-pointer
+				transition-all duration-200 hover:opacity-90 hover:shadow-lg hover:scale-[1.02]"
 				(click)="createVisit()">
 				{{ 'CREATE_NEW_VISIT_BUTTON' | translate }}
 			</button>
 			<button mat-flat-button color="primary"
-				class="text-xs md:text-sm xl:text-base 2xl:text-base 3xl:text-base leading-snug 
-				!bg-[var(--ds-success)] !text-white !rounded !px-4 !py-3 !font-semibold !cursor-pointer
+				class="2xl:!text-sm !text-xs
+				!bg-[#103A5C] !text-white !rounded !px-[18px] !py-3 !font-semibold !cursor-pointer
 				transition-all duration-200 hover:opacity-90 hover:shadow-lg hover:scale-[1.02]"
 				(click)="viewPatient()">
 				{{ 'VIEW_PATIENT_BUTTON' | translate }}
