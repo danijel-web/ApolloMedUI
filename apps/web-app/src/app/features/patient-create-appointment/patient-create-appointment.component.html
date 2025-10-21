@@ -98,10 +98,13 @@
       <div class="ds-divider"></div>
 
       <div class="ds-row">
-        <label class="ds-label ds-label--fixed">Doctor:</label>
+        <label class="ds-label ds-label--fixed mr-[45px]">Doctor:</label>
+        <div class="ds-row__content">
         <mat-form-field class="ds-field ds-field--flex" appearance="outline">
           <input matInput type="text" [value]="practitionerInfo?.fullName" readonly disabled />
+            <mat-icon matSuffix class="ds-icon ds-icon--md ds-icon--clickable">edit</mat-icon>
         </mat-form-field>
+        </div>
       </div>
 
       <div class="ds-row">
