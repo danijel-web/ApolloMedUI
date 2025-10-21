@@ -1,20 +1,20 @@
-<div class="w-full h-[var(--h_42)]">
-    <mat-form-field appearance="outline" class="w-full !h-[var(--h_42)] !hidden">
+<div class="w-full h-10">
+    <mat-form-field appearance="outline" class="w-full !h-9.5 !hidden">
         <input matInput [matDatepicker]="datePicker" [(ngModel)]="dateTime" (ngModelChange)="onValueChange($event)"
-            class="w-full h-[var(--h_40)] rounded-[var(--rounded_12)] border bordervar(--color-content_40)] px-[var(--px_16)] bg-[var(--color-content_73)] text-[var(--color-content_5)] 
-            3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] shadow-sm focus:border-blue-400 focus:ring-2 focus:ring-[var(--color-content_93)] transition"
+            class="w-full h-9 rounded-xl border border-[var(--ds-bg-surface)] px-4 bg-white text-[var(--ds-text-dark)] 
+            2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] shadow-sm focus:border-blue-400 focus:ring-2 focus:ring-[var(--ds-bg-muted)] transition"
             placeholder="Valitse päivä..." autocomplete="off">
         <mat-datepicker-toggle matSuffix [for]="datePicker">
             <mat-icon class="!z-100">calendar_today</mat-icon>
         </mat-datepicker-toggle>
         <mat-datepicker #datePicker></mat-datepicker>
     </mat-form-field>
-    <mat-form-field appearance="outline" class="w-full !h-[var(--h_42)] !hidden">
+    <mat-form-field appearance="outline" class="w-full !h-9.5 !hidden">
         <mat-label>Select a time</mat-label>
         <input matInput [matTimepicker]="timePicker" placeholder="HH:MM" [(ngModel)]="dateTime"
             (ngModelChange)="onValueChange($event)"
-            class="w-full h-[var(--h_40)] rounded-[var(--rounded_12)] border bordervar(--color-content_40)] px-[var(--px_16)] bg-[var(--color-content_73)] text-[var(--color-content_5)] 
-            3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px] shadow-sm focus:border-[var(--color-content_94)] focus:ring-2 focus:ring-[var(--color-content_93)] transition">
+            class="w-full h-9 rounded-xl border border-[var(--ds-bg-surface)] px-4 bg-white text-[var(--ds-text-dark)] 
+            2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px] shadow-sm focus:border-[var(--ds-muted-2)] focus:ring-2 focus:ring-[var(--ds-bg-muted)] transition">
         <mat-timepicker-toggle matSuffix [for]="timePicker">
             <mat-icon matTimepickerToggleIcon>access_time</mat-icon>
         </mat-timepicker-toggle>

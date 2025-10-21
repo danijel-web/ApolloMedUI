@@ -13,15 +13,8 @@ import { TranslateModule } from '@ngx-translate/core';
 export class LaboratoryComponent implements OnInit {
   @Input() row: any;
   @Input() isCardiologyFilter: boolean = false;
-  screenWidth: number;
-
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
 
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     console.log('LaboratoryComponent - isCardiologyFilter:', this.isCardiologyFilter);
   }
 

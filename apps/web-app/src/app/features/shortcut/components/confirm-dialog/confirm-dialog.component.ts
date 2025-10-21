@@ -8,20 +8,20 @@ import { MatButtonModule } from '@angular/material/button';
   standalone: true,
   imports: [CommonModule, MatDialogModule, MatButtonModule],
   template: `
-    <div class="p-[var(--p_24)] w-full">
-      <h2 class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px]
-3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-font-[var(--font_medium)] text-[var(--color-content_98)] mb-[var(--mb_16)]">Delete Shortcut</h2>
-      <p class="text-[var(--color-content_96)] mb-[var(--mb_24)]">Are you sure you want to delete this shortcut?</p>
-      <div class="flex justify-end gap-[var(--gap_8)]">
+    <div class="p-6 w-full">
+      <h2 class="text-base md:text-lg xl:text-xl 2xl:text-xl 3xl:text-xl
+leading-snug
+font-medium text-[var(--ds-heading)] mb-4">Delete Shortcut</h2>
+      <p class="text-[var(--ds-muted)] mb-6">Are you sure you want to delete this shortcut?</p>
+      <div class="flex justify-end gap-2">
         <button mat-raised-button type="button" (click)="onCancel()"
-          class="!bg-[var(--color-content_75)] !rounded-rounded-[var(--rounded_10)] !px-[var(--px_16)] !py-[var(--py_8)] !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_62)]">
-          <p class="py-[var(--py_4)]">Cancel</p>
+          class="!bg-[var(--ds-gray-blue)] !rounded-lg !px-4 !py-2 !text-white cursor-pointer hover:!bg-[var(--ds-gray-blue-hover)]">
+          <p class="py-1">Cancel</p>
         </button>
         <button mat-raised-button color="warn" type="button"
-          class="!bg-[var(--color-content_63)] !rounded-rounded-[var(--rounded_10)] !px-[var(--px_16)] !py-[var(--py_8)] !text-[var(--color-content_73)] cursor-pointer hover:!bg-[var(--color-content_64)]"
+          class="!bg-[var(--ds-danger)] !rounded-lg !px-4 !py-2 !text-white cursor-pointer hover:opacity-90"
           (click)="onConfirm()">
-          <p class="py-[var(--py_4)]">Delete</p>
+          <p class="py-1">Delete</p>
         </button>
       </div>
     </div>

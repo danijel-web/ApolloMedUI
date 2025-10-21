@@ -16,7 +16,7 @@
         [class.ds-error]="fullNameControl.invalid && (fullNameControl.touched || fullNameControl.dirty)">
         <label class="ds-label ds-label--required">Patient's full name:</label>
         <mat-form-field class="ds-field" appearance="outline">
-          <input matInput type="text" placeholder="Enter full name" formControlName="fullName" />
+          <input matInput type="text" placeholder="Enter full name" formControlName="fullName" class="ds-placeholder" />
           <mat-error *ngIf="fullNameControl.hasError('required')">Full name is required</mat-error>
         </mat-form-field>
       </div>
@@ -26,7 +26,7 @@
           [class.ds-error]="birthDateControl.invalid && (birthDateControl.touched || birthDateControl.dirty)">
           <label class="ds-label ds-label--required">Date of birth:</label>
           <mat-form-field class="ds-field" appearance="outline">
-            <input matInput type="date" placeholder="YYYY-MM-DD" formControlName="birthDate" />
+            <input matInput type="date" placeholder="YYYY-MM-DD" formControlName="birthDate" class="ds-placeholder" />
             <mat-error *ngIf="birthDateControl.hasError('required')">Birth date is required</mat-error>
             <mat-error *ngIf="birthDateControl.hasError('pattern')">Invalid date format</mat-error>
           </mat-form-field>
@@ -36,7 +36,7 @@
           [class.ds-error]="patientIdControl.invalid && (patientIdControl.touched || patientIdControl.dirty)">
           <label class="ds-label ds-label--required">Patient ID:</label>
           <mat-form-field class="ds-field" appearance="outline">
-            <input matInput type="text" placeholder="123456-789A" formControlName="patientId" />
+            <input matInput type="text" placeholder="123456-789A" formControlName="patientId" class="ds-placeholder" />
             <mat-error *ngIf="patientIdControl.hasError('required')">Patient ID is required</mat-error>
             <mat-error *ngIf="patientIdControl.hasError('pattern')">Invalid patient ID format</mat-error>
           </mat-form-field>
@@ -57,7 +57,7 @@
         <label class="ds-label ds-label--required">Event type:</label>
         <mat-form-field class="ds-field" appearance="outline">
           <mat-icon matPrefix class="ds-icon ds-icon--md">search</mat-icon>
-          <input matInput type="text" placeholder="Event type..." formControlName="eventType"
+          <input matInput type="text" placeholder="Event type..." formControlName="eventType" class="ds-placeholder"
             [attr.maxlength]="FORM_LIMITS.SHORT_TEXT" />
           <mat-icon matSuffix class="ds-icon ds-icon--clickable ds-icon--md">mic_none</mat-icon>
           <mat-hint align="end">{{ eventTypeControl.value?.length || 0 }} / {{ FORM_LIMITS.SHORT_TEXT }}</mat-hint>
@@ -73,7 +73,7 @@
         [class.ds-error]="visitReasonControl.invalid && (visitReasonControl.touched || visitReasonControl.dirty)">
         <label class="ds-label ds-label--required">Reasons for the visit:</label>
         <mat-form-field class="ds-field ds-field--textarea" appearance="outline">
-          <input matInput type="text" placeholder="Reasons for the visit..." formControlName="visitReason"
+          <input matInput type="text" placeholder="Reasons for the visit..." formControlName="visitReason" class="ds-placeholder"
             [attr.maxlength]="FORM_LIMITS.EXTRA_LONG_TEXT" />
           <mat-icon matSuffix class="ds-icon ds-icon--clickable ds-icon--md">mic_none</mat-icon>
           <mat-hint align="end">{{ visitReasonControl.value?.length || 0 }} / {{ FORM_LIMITS.EXTRA_LONG_TEXT
@@ -98,10 +98,13 @@
       <div class="ds-divider"></div>
 
       <div class="ds-row">
-        <label class="ds-label ds-label--fixed">Doctor:</label>
+        <label class="ds-label ds-label--fixed mr-[45px]">Doctor:</label>
+        <div class="ds-row__content">
         <mat-form-field class="ds-field ds-field--flex" appearance="outline">
           <input matInput type="text" [value]="practitionerInfo?.fullName" readonly disabled />
+            <mat-icon matSuffix class="ds-icon ds-icon--md ds-icon--clickable">edit</mat-icon>
         </mat-form-field>
+        </div>
       </div>
 
       <div class="ds-row">
@@ -137,13 +140,13 @@
     </div>
 
     <div class="ds-card__footer">
-      <button mat-raised-button color="primary" type="submit" [disabled]="isLoading" class="ds-btn ds-btn--primary">
+      <button mat-raised-button color="primary" type="submit" [disabled]="isLoading" class="ds-btn ds-btn--primary !rounded ">
         <mat-spinner *ngIf="isLoading" diameter="16" class="ds-spinner--inline"></mat-spinner>
         <span>{{ selectedAppointmentControl.value && selectedAppointmentControl.value !== 'Create new' ? 'Continue' :
           'Create event' }}</span>
       </button>
       <button mat-raised-button type="button" (click)="closeForm()" [disabled]="isLoading"
-        class="ds-btn ds-btn--secondary">
+        class="ds-btn ds-btn--secondary !rounded">
         Close
       </button>
     </div>

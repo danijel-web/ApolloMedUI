@@ -1,39 +1,224 @@
-
 @import "tailwindcss";
-/* You can add global styles to this file, and also import other style files */
+@import "tailwind-base";
 
-  .text_10 { font-size: 10px; }
-  .text_12 { font-size: 12px; }
-  .text_13 { font-size: 13px; }
-  .text_14 { font-size: 14px; }
-  .text_15 { font-size: 15px; }
-  .text_16 { font-size: 16px; }
-  .text_17 { font-size: 17px; }
-  .text_18 { font-size: 18px; }
-  .text_20 { font-size: 20px; }
-  .text_24 { font-size: 24px; }
-  .text_32 { font-size: 32px; }
-  .text_40 { font-size: 40px; }
-  .text_112 { font-size: 112px; }
+.text_10 {
+  font-size: 10px;
+}
 
-  .leading_16 { line-height: 16px; }
-  .leading_17 { line-height: 17px; }
-  .leading_19 { line-height: 19px; }
-  .leading_20 { line-height: 20px; }
-  .leading_21 { line-height: 21px; }
-  .leading_22 { line-height: 22px; }
-  .leading_24 { line-height: 24px; }
-  .leading_27 { line-height: 27px; }
-  .leading_32 { line-height: 32px; }
-  .leading_43 { line-height: 43px; }
+.text_12 {
+  font-size: 12px;
+}
+
+.text_13 {
+  font-size: 13px;
+}
+
+.text_14 {
+  font-size: 14px;
+}
+
+.text_15 {
+  font-size: 15px;
+}
+
+.text_16 {
+  font-size: 16px;
+}
+
+.text_17 {
+  font-size: 17px;
+}
+
+.text_18 {
+  font-size: 18px;
+}
+
+.text_20 {
+  font-size: 20px;
+}
+
+.text_24 {
+  font-size: 24px;
+}
+
+.text_32 {
+  font-size: 32px;
+}
+
+.text_40 {
+  font-size: 40px;
+}
+
+.text_112 {
+  font-size: 112px;
+}
+
+.leading_16 {
+  line-height: 16px;
+}
+
+.leading_17 {
+  line-height: 17px;
+}
+
+.leading_19 {
+  line-height: 19px;
+}
+
+.leading_20 {
+  line-height: 20px;
+}
+
+.leading_21 {
+  line-height: 21px;
+}
+
+.leading_22 {
+  line-height: 22px;
+}
+
+.leading_24 {
+  line-height: 24px;
+}
+
+.leading_27 {
+  line-height: 27px;
+}
+
+.leading_32 {
+  line-height: 32px;
+}
+
+.leading_43 {
+  line-height: 43px;
+}
+
+/* Responsive text and leading classes */
+.text_resp_lg {
+  font-size: 16px;
+  line-height: 21.5px;
+}
+
+.text_resp_md {
+  font-size: 14.5px;
+  line-height: 19px;
+}
+
+.text_resp_sm {
+  font-size: 12.5px;
+  line-height: 16.5px;
+}
+
+.text_resp_xs {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.text_resp_label {
+  font-size: 12.5px;
+  line-height: 16.5px;
+}
+
+.text_resp_2xs {
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.text_resp_tiny {
+  font-size: 9.5px;
+  line-height: 12.5px;
+}
+
+/* Responsive height classes */
+.height_resp_content {
+  height: 65vh;
+}
+
+.height_resp_patient_profile {
+  height: 75vh;
+}
+
+/* Consolidated media queries for all responsive styles */
+@media (min-width: 768px) {
+  .height_resp_content {
+    height: 66vh;
+  }
+  .height_resp_patient_profile {
+    height: 78vh;
+  }
+}
+
+@media (min-width: 1024px) {
+  .height_resp_content {
+    height: 68vh;
+  }
+  .height_resp_patient_profile {
+    height: 80vh;
+  }
+}
+
+@media (min-width: 1280px) {
+  .text_resp_label {
+    font-size: 14.5px;
+    line-height: 19px;
+  }
+  
+  .height_resp_content {
+    height: 70vh;
+  }
+
+  .height_resp_patient_profile {
+    height: 82vh;
+  }
+}
+
+@media (min-width: 1536px) {
+  .text_resp_lg {
+    font-size: 18px;
+    line-height: 24.5px;
+  }
+  
+  .text_resp_md {
+    font-size: 16px;
+    line-height: 21.5px;
+  }
+  
+  .text_resp_sm {
+    font-size: 14.5px;
+    line-height: 19px;
+  }
+  
+  .text_resp_xs {
+    font-size: 13.5px;
+    line-height: 18px;
+  }
+  
+  .text_resp_label {
+    font-size: 16px;
+    line-height: 21.5px;
+  }
+  
+  .text_resp_2xs {
+    font-size: 12.5px;
+    line-height: 17px;
+  }
+  
+  .text_resp_tiny {
+    font-size: 10.5px;
+    line-height: 14.5px;
+  }
+  
+  .height_resp_content {
+    height: 72vh;
+  }
+  
+  .height_resp_patient_profile {
+    height: 84vh;
+  }
+}
 
 
 /* styles.css or login.css */
-
-body {
-  font-family: 'Segoe UI', 'Arial', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif;
-  background-color: #F2F4F7;
-}
 
 .login-container {
   max-width: 400px;
@@ -147,7 +332,7 @@ body {
 }
 
 ::ng-deep mat-card {
-  background-color: #ffffff;
+  background-color: var(--ds-bg);
 }
 
 .mat-stroked-button {
@@ -174,15 +359,6 @@ button mat-icon {
   display: flex;
   justify-content: center;
   align-items: center;
-}
-
-
-/* General Layout */
-html,
-body {
-  height: 100%;
-  margin: 0;
-  font-family: 'Roboto', "Helvetica Neue", sans-serif;
 }
 
 /* Main Layout Container */
@@ -232,7 +408,7 @@ body {
 
 /* Work List Section */
 .work-list-section {
-  background-color: #ffffff;
+  background-color: var(--ds-bg);
   border-radius: 8px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
@@ -280,7 +456,7 @@ body {
 /* Recent Patients Section */
 .recent-patients-section {
   margin-top: 1rem;
-  background-color: #ffffff;
+  background-color: var(--ds-bg);
   border-radius: 8px;
   padding: 1rem;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -326,19 +502,15 @@ body {
   width: 5px;
   background: transparent;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #d4dde6;
   opacity: 0.5;
   border-radius: 9999px;
-}
-
-/* For Firefox */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #d4dde6 transparent;
 }
 
 .note-button {
@@ -374,8 +546,11 @@ body {
   background-color: #dc2626 !important;
   color: white !important;
 }
+
 ::ng-deep .cal-month-view .cal-header .cal-cell {
   min-width: 130px;
   white-space: nowrap;
   text-align: center;
 }
+
+

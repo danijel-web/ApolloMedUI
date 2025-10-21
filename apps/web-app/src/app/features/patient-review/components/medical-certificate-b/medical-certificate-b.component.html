@@ -1,270 +1,270 @@
-<div class="flex flex-col gap-[var(--gap_24)]">
-    <div class="flex flex-col border-b-[1px] border-[var(--color-content_72)] gap-[var(--gap_24)] pb-[var(--pb_24)]">
-        <label class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-        block font-[var(--font_semi)] text-[var(--color-content_5)]">{{'FORM_ADDITIONAL_SETTINGS' | translate}}</label>
+<div class="flex flex-col gap-5">
+    <div class="flex flex-col border-b border-[var(--ds-border-muted)] gap-5 pb-5">
+        <label class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
+        block font-semibold text-[var(--ds-text-dark)]">{{'FORM_ADDITIONAL_SETTINGS' | translate}}</label>
         <div class="flex-1">
-            <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-        block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{'DELAYED_DISPLAY_TO_PATIENT' | translate}}</label>
+            <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+        block mb-2.5 text-[var(--ds-text-dark)]">{{'DELAYED_DISPLAY_TO_PATIENT' | translate}}</label>
             <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.delayedDisplayOptions" [(value)]="data.delayedDisplay" (valueChange)="onFieldChange()"></app-select>
-            <div *ngIf="delayedDisplayError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+            <div *ngIf="delayedDisplayError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
         </div>
-        <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px]  3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
-         italic text-[var(--color-content_5)]">{{ 'MORE_DETAILED_INFORMATION_ABOUT_BENEFITS' | translate }}</div>
+        <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]
+         italic text-[var(--ds-text-dark)]">{{ 'MORE_DETAILED_INFORMATION_ABOUT_BENEFITS' | translate }}</div>
     </div>
 
-    <div class="flex flex-col border-b-[1px] border-[var(--color-content_72)] gap-[var(--gap_24)] pb-[var(--pb_24)]">
-        <label class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px] 
-         block font-[var(--font_semi)] text-[var(--color-content_5)]">{{'PERSONAL_INFORMATION' | translate}}</label>
+    <div class="flex flex-col border-b border-[var(--ds-border-muted)] gap-5 pb-5">
+        <label class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] 
+         block font-semibold text-[var(--ds-text-dark)]">{{'PERSONAL_INFORMATION' | translate}}</label>
         <div class="flex flex-col flex-1">
-            <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-            block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{'NAME' | translate}}</label>
+            <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+            block mb-2.5 text-[var(--ds-text-dark)]">{{'NAME' | translate}}</label>
             <app-input [disabled]="true" [(value)]="patientName" (valueChange)="onFieldChange()"></app-input>
         </div>
-        <div class="flex gap-[var(--gap_16)]" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
             <div class="flex flex-col flex-1">
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{'AGE' | translate}}</label>
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                block mb-2.5 text-[var(--ds-text-dark)]">{{'AGE' | translate}}</label>
                 <app-input [disabled]="true" [(value)]="patientAge" (valueChange)="onFieldChange()"></app-input>
             </div>
             <div class="flex flex-col flex-1">
-              <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
+              <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                block mb-2.5 text-[var(--ds-text-dark)]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}</label>
               <app-input [disabled]="true" [(value)]="data.personalId" (valueChange)="onFieldChange()"></app-input>
             </div>
         </div>
 
-        <div class="flex gap-[var(--gap_16)]" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
             <div class="flex flex-col flex-1">
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'PATIENT_NATIVE_LANGUAGE' | translate }}</label>
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block mb-2.5 text-[var(--ds-text-dark)]">{{ 'PATIENT_NATIVE_LANGUAGE' | translate }}</label>
                 <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.patientNativeLanguageOptions" [(value)]="data.patientNativeLanguage" (valueChange)="onFieldChange()"></app-select>
-                <div *ngIf="patientNativeLanguageError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                <div *ngIf="patientNativeLanguageError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
             <div class="flex flex-col flex-1">
-              <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-              block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'PATIENT_SERVICE_LANGUAGE' | translate }}</label>
+              <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+              block mb-2.5 text-[var(--ds-text-dark)]">{{ 'PATIENT_SERVICE_LANGUAGE' | translate }}</label>
               <app-select placeholder="{{ 'SELECT' | translate }}" [options]="data.patientServiceLanguageOptions" [(value)]="data.patientServiceLanguage" (valueChange)="onFieldChange()"></app-select>
-              <div *ngIf="patientServiceLanguageError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+              <div *ngIf="patientServiceLanguageError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
             </div>
         </div>
     </div>
 
-    <div class="flex flex-col border-b-[1px] border-[var(--color-content_72)] gap-[var(--gap_24)] pb-[var(--pb_24)]">
-        <label class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px] 
-        block font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'KNOWLEDGE_OF_THE_PATIENT_HEALTH_CONDITION' | translate }}</label>
-        <div class="flex flex-col gap-[var(--gap_16)] ">
-            <div class="flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.knowThePatientHealth" (change)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_5)]">{{ 'I_KNOW_THE_PATIENT_HEALTH' | translate }}</label>
+    <div class="flex flex-col border-b border-[var(--ds-border-muted)] gap-5 pb-5">
+        <label class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] 
+        block font-semibold text-[var(--ds-text-dark)]">{{ 'KNOWLEDGE_OF_THE_PATIENT_HEALTH_CONDITION' | translate }}</label>
+        <div class="flex flex-col gap-4 ">
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.knowThePatientHealth" (change)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[var(--ds-text-dark)]">{{ 'I_KNOW_THE_PATIENT_HEALTH' | translate }}</label>
             </div>
-            <div class="flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.reviewedPatientRecords" (change)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_5)]">{{ 'I_HAVE_REVIEWED_THE_PATIENT_RECORDS' | translate }}</label>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.reviewedPatientRecords" (change)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[var(--ds-text-dark)]">{{ 'I_HAVE_REVIEWED_THE_PATIENT_RECORDS' | translate }}</label>
             </div>
-            <div class="flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.dontKnowPatientPreviousHealth" (change)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_5)]">{{ 'I_DO_NOT_KNOW_THE_PATIENT_PREVIOUS_HEALTH_CONDITION' | translate }}</label>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.dontKnowPatientPreviousHealth" (change)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[var(--ds-text-dark)]">{{ 'I_DO_NOT_KNOW_THE_PATIENT_PREVIOUS_HEALTH_CONDITION' | translate }}</label>
             </div>
-            <div class="flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.basedOnRemoteConsultation" (change)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_5)]">{{ 'THE_STATEMENT_IS_BASED_ON_REMOTE_CONSULTATION' | translate }}</label>
-            </div>
-        </div>
-    </div>
-
-    <div class="flex flex-col border-b-[1px] border-[var(--color-content_72)] gap-[var(--gap_24)] pb-[var(--pb_24)]">
-        <label class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px] 
-        block font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'PURPOSE_OF_THE_STATMENT' | translate }}</label>
-        <label class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] 
-        block italic text-[var(--color-content_5)]">{{ 'SELECT_ONE_OR_MORE_OPTIONS' | translate }}</label>
-        <div class="flex flex-col gap-[var(--gap_16)] ">
-            <div class="flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.workAbility" (change)="onWorkAbilityChange($event)" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                block font-[var(--font_semi)] text-[var(--color-content_89)]">{{ 'WORK_ABILITY' | translate }}</label>
-            </div>
-            <div class="ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.partialSicknessAllowance" (change)="updateWorkAbility()" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_88)]">{{ 'PARTIAL_SICKNESS_ALLOWANCE' | translate }}</label>
-            </div>
-            <div class="ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.sicknessAllowance" (change)="updateWorkAbility()" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_88)]">{{ 'SICKNESS_ALLOWANCE' | translate }}</label>
-            </div>
-            <div class="ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.rehabilitationAllowance" (change)="updateWorkAbility()" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_88)]">{{ 'REHABILITATION_ALLOWANCE/DISABILITY_PENSION' | translate }}</label>
-            </div>
-            <div class="ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.partialRehabilitationAllowance" (change)="updateWorkAbility()" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_88)]">{{ 'PARTIAL_REHABILITATION_ALLOWANCE/PARTIAL_DISABILITY_PENSION' | translate }}</label>
-            </div>
-            <div class="ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.careerPension" (change)="updateWorkAbility()" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_88)]">{{ 'CAREER_PENSION' | translate }}</label>
-            </div>
-            <div class="ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.statutoryOccupationalHealthStatement" (change)="updateWorkAbility()" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_88)]">{{ 'STATUTORY_OCCUPATIONAL_HEALTH_STATEMENT_ON_THE_POSSIBILITY_OF_CONTINUING_WORK' | translate }}</label>
-            </div>
-            <div class="ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.otherBoardStatement" (change)="updateWorkAbility()" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_88)]">{{ 'OTHER_BROAD_STATEMENT_REGARDING_WORK_ABILITY' | translate }}</label>
-            </div>
-        </div>
-        <div class="flex flex-col gap-[var(--gap_16)] ">
-            <div class="flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.rehabilitation" (change)="onRehabilitationChange($event)" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block font-[var(--font_semi)] text-[var(--color-content_89)]">{{ 'REHABILITATION' | translate }}</label>
-            </div>
-            <div class="ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.medicalRehabilitation" (change)="updateRehabilitation()" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_88)]">{{ 'MEDICAL_REHABILITATION' | translate }}</label>
-            </div>
-            <div class="ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.rehabilitationPsychotherapy" (change)="updateRehabilitation()" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_88)]">{{ 'REHABILITATION_PSYCHOTHERAPY' | translate }}</label>
-            </div>
-            <div class="ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.vocationalRehabilitation" (change)="updateRehabilitation()" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_88)]">{{ 'VOCATIONAL_REHABILITATION' | translate }}</label>
-            </div>
-            <div class="ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.youngPersonRehabilitation" (change)="updateRehabilitation()" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_88)]">{{ 'YOUNG_PERSONS_REHABILITATION_ALLOWANCE' | translate }}</label>
-            </div>
-        </div>
-        <div class="flex flex-col gap-[var(--gap_16)] ">
-            <div class="flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.medications" (change)="onMedicationsChange($event)" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block font-[var(--font_semi)] text-[var(--color-content_89)]">{{ 'Medications' | translate }}</label>
-            </div>
-            <div class="ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.reimbursementRightsForMedications" (change)="updateMedicines()" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_88)]">{{ 'REIMBURSEMENT_RIGHTS_FOR_MEDICATIONS_OR_CLINICAL_NUTRITION_PRODUCTS' | translate }}</label>
-            </div>
-        </div>
-        <div class="flex flex-col gap-[var(--gap_16)] ">
-            <div class="flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.otherPurpose" (change)="onOtherPurposeChange($event)" (ngModelChange)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block font-[var(--font_semi)] text-[var(--color-content_89)]">{{ 'OTHER_PURPOSE' | translate }}</label>
-            </div>
-            <div class="ml-[var(--ml_24)] flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.statementForAnotherPurposes" (change)="updateOtherPurpose()" (ngModelChange)="onFieldChange()"/>
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block text-[var(--color-content_88)]">{{ 'STATEMENT_FOR_ANOTHER_PURPOSE' | translate }}</label>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.basedOnRemoteConsultation" (change)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[var(--ds-text-dark)]">{{ 'THE_STATEMENT_IS_BASED_ON_REMOTE_CONSULTATION' | translate }}</label>
             </div>
         </div>
     </div>
 
-    <div class="flex flex-col border-b-[1px] border-[var(--color-content_72)] gap-[var(--gap_24)] pb-[var(--pb_24)]">
-        <label class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-            block font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'ATTACHMENTS' | translate }}</label>
+    <div class="flex flex-col border-b border-[var(--ds-border-muted)] gap-5 pb-5">
+        <label class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] 
+        block font-semibold text-[var(--ds-text-dark)]">{{ 'PURPOSE_OF_THE_STATMENT' | translate }}</label>
+        <label class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] 
+        block italic text-[var(--ds-text-dark)]">{{ 'SELECT_ONE_OR_MORE_OPTIONS' | translate }}</label>
+        <div class="flex flex-col gap-4 ">
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.workAbility" (change)="onWorkAbilityChange($event)" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                block font-semibold text-[#8d8d8d]">{{ 'WORK_ABILITY' | translate }}</label>
+            </div>
+            <div class="ml-5 flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.partialSicknessAllowance" (change)="updateWorkAbility()" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[#c3c3c3]">{{ 'PARTIAL_SICKNESS_ALLOWANCE' | translate }}</label>
+            </div>
+            <div class="ml-5 flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.sicknessAllowance" (change)="updateWorkAbility()" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[#c3c3c3]">{{ 'SICKNESS_ALLOWANCE' | translate }}</label>
+            </div>
+            <div class="ml-5 flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.rehabilitationAllowance" (change)="updateWorkAbility()" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[#c3c3c3]">{{ 'REHABILITATION_ALLOWANCE/DISABILITY_PENSION' | translate }}</label>
+            </div>
+            <div class="ml-5 flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.partialRehabilitationAllowance" (change)="updateWorkAbility()" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[#c3c3c3]">{{ 'PARTIAL_REHABILITATION_ALLOWANCE/PARTIAL_DISABILITY_PENSION' | translate }}</label>
+            </div>
+            <div class="ml-5 flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.careerPension" (change)="updateWorkAbility()" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[#c3c3c3]">{{ 'CAREER_PENSION' | translate }}</label>
+            </div>
+            <div class="ml-5 flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.statutoryOccupationalHealthStatement" (change)="updateWorkAbility()" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[#c3c3c3]">{{ 'STATUTORY_OCCUPATIONAL_HEALTH_STATEMENT_ON_THE_POSSIBILITY_OF_CONTINUING_WORK' | translate }}</label>
+            </div>
+            <div class="ml-5 flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.otherBoardStatement" (change)="updateWorkAbility()" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[#c3c3c3]">{{ 'OTHER_BROAD_STATEMENT_REGARDING_WORK_ABILITY' | translate }}</label>
+            </div>
+        </div>
+        <div class="flex flex-col gap-4 ">
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.rehabilitation" (change)="onRehabilitationChange($event)" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block font-semibold text-[#8d8d8d]">{{ 'REHABILITATION' | translate }}</label>
+            </div>
+            <div class="ml-5 flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.medicalRehabilitation" (change)="updateRehabilitation()" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[#c3c3c3]">{{ 'MEDICAL_REHABILITATION' | translate }}</label>
+            </div>
+            <div class="ml-5 flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.rehabilitationPsychotherapy" (change)="updateRehabilitation()" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[#c3c3c3]">{{ 'REHABILITATION_PSYCHOTHERAPY' | translate }}</label>
+            </div>
+            <div class="ml-5 flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.vocationalRehabilitation" (change)="updateRehabilitation()" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[#c3c3c3]">{{ 'VOCATIONAL_REHABILITATION' | translate }}</label>
+            </div>
+            <div class="ml-5 flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.youngPersonRehabilitation" (change)="updateRehabilitation()" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[#c3c3c3]">{{ 'YOUNG_PERSONS_REHABILITATION_ALLOWANCE' | translate }}</label>
+            </div>
+        </div>
+        <div class="flex flex-col gap-4 ">
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.medications" (change)="onMedicationsChange($event)" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block font-semibold text-[#8d8d8d]">{{ 'Medications' | translate }}</label>
+            </div>
+            <div class="ml-5 flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.reimbursementRightsForMedications" (change)="updateMedicines()" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[#c3c3c3]">{{ 'REIMBURSEMENT_RIGHTS_FOR_MEDICATIONS_OR_CLINICAL_NUTRITION_PRODUCTS' | translate }}</label>
+            </div>
+        </div>
+        <div class="flex flex-col gap-4 ">
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.otherPurpose" (change)="onOtherPurposeChange($event)" (ngModelChange)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block font-semibold text-[#8d8d8d]">{{ 'OTHER_PURPOSE' | translate }}</label>
+            </div>
+            <div class="ml-5 flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.statementForAnotherPurposes" (change)="updateOtherPurpose()" (ngModelChange)="onFieldChange()"/>
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block text-[#c3c3c3]">{{ 'STATEMENT_FOR_ANOTHER_PURPOSE' | translate }}</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col border-b border-[var(--ds-border-muted)] gap-5 pb-5">
+        <label class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
+            block font-semibold text-[var(--ds-text-dark)]">{{ 'ATTACHMENTS' | translate }}</label>
         <div class="flex flex-col">
-            <div class="flex flex-row gap-[var(--gap_8)] items-start">
-                <input type="checkbox" class="mt-[var(--mt_6)]" [(ngModel)]="data.attachmentsToTheStatement" (change)="onFieldChange()" />
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                block text-[var(--color-content_5)]">{{ 'THERE_ARE_ATTACHMENTS_TO_THE_STATEMENT_TO_BE_SENT_BY_MAIL' | translate }}</label>
+            <div class="flex flex-row gap-2 items-start">
+                <input type="checkbox" class="mt-1.5" [(ngModel)]="data.attachmentsToTheStatement" (change)="onFieldChange()" />
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                block text-[var(--ds-text-dark)]">{{ 'THERE_ARE_ATTACHMENTS_TO_THE_STATEMENT_TO_BE_SENT_BY_MAIL' | translate }}</label>
             </div>
         </div>
     </div>
 
-    <div class="flex flex-col border-b-[1px] border-[var(--color-content_72)] gap-[var(--gap_24)] pb-[var(--pb_24)]">
-        <label class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px] 
-        block font-[var(--font_semi)] text-[var(--color-content_5)]">{{ 'SIGNATURE' | translate }}</label>
-        <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-        block text-[var(--color-content_5)]">{{ 'I_HEREBY_CERTIFY_THE_ABOVE_TRUTHFULLY_AND_CONSCIENTIOUSLY' | translate }}</label>
-        <div class="flex flex-col gap-[var(--gap_16)] ">
+    <div class="flex flex-col border-b border-[var(--ds-border-muted)] gap-5 pb-5">
+        <label class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px] 
+        block font-semibold text-[var(--ds-text-dark)]">{{ 'SIGNATURE' | translate }}</label>
+        <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+        block text-[var(--ds-text-dark)]">{{ 'I_HEREBY_CERTIFY_THE_ABOVE_TRUTHFULLY_AND_CONSCIENTIOUSLY' | translate }}</label>
+        <div class="flex flex-col gap-4 ">
             <div class="flex flex-col flex-1">
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'DOCTOR_NAME' | translate }}</label>
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block mb-2.5 text-[var(--ds-text-dark)]">{{ 'DOCTOR_NAME' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.doctorName" (valueChange)="onFieldChange()"></app-input>
             </div>
-            <div class="flex gap-[var(--gap_16)]" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+        <div class="flex gap-4 flex-col xl:flex-row">
                 <div class="flex flex-col flex-1">
-                    <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                        block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'DATE' | translate }}</label>                    
+                    <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                        block mb-2.5 text-[var(--ds-text-dark)]">{{ 'DATE' | translate }}</label>
                     <app-input [disabled]="true" [(value)]="data.date" (valueChange)="onFieldChange()"></app-input>
                 </div>
                 <div class="flex flex-col flex-1">
-                  <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'PLACE' | translate }}</label>
+                  <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block mb-2.5 text-[var(--ds-text-dark)]">{{ 'PLACE' | translate }}</label>
                   <app-input  [(value)]="data.place" (valueChange)="onFieldChange()"></app-input>
-                  <div *ngIf="placeError" class="text-red-500 text-sm mt-[var(--mt_8)]">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
+                  <div *ngIf="placeError" class="text-red-500 text-sm mt-2">{{ 'VALUE_IS_REQUIRED' | translate }}</div>
                 </div>
             </div>
-            <div class="flex  gap-[var(--gap_16)]" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+            <div class="flex gap-4 flex-col xl:flex-row">
                 <div class="flex flex-col flex-1">
-                    <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                        block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'IDENTIFICATION_CODE' | translate }}</label>
+                    <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                        block mb-2.5 text-[var(--ds-text-dark)]">{{ 'IDENTIFICATION_CODE' | translate }}</label>
                     <app-input [disabled]="true" [(value)]="data.identificationCode" (valueChange)="onFieldChange()"></app-input>
                 </div>
                 <div class="flex flex-col flex-1">
-                <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                    block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'PHONE_OF_THE_DOCTOR_OFFICE' | translate }}</label>
+                <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                    block mb-2.5 text-[var(--ds-text-dark)]">{{ 'PHONE_OF_THE_DOCTOR_OFFICE' | translate }}</label>
                 <app-input [disabled]="true" [(value)]="data.doctorOfficePhone" (valueChange)="onFieldChange()"></app-input>
                 </div>
             </div>
-            <div class="flex gap-[var(--gap_16)]" [ngClass]="screenWidth > 1340 ? 'flex-row' : 'flex-col'">
+            <div class="flex gap-4 flex-col xl:flex-row">
                 <div class="flex flex-col flex-1">
-                    <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                        block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'SPECIALTY' | translate }}</label>
+                    <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                        block mb-2.5 text-[var(--ds-text-dark)]">{{ 'SPECIALTY' | translate }}</label>
                     <app-input [disabled]="true" [(value)]="data.specialty" (valueChange)="onFieldChange()"></app-input>
                 </div>
                 <div class="flex flex-col flex-1">
-                  <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                        block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'SPECIALTY_OF_THE_PHYSICIAN_IN_TRAINING' | translate }}</label>
+                  <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                        block mb-2.5 text-[var(--ds-text-dark)]">{{ 'SPECIALTY_OF_THE_PHYSICIAN_IN_TRAINING' | translate }}</label>
                   <app-input [disabled]="true" [(value)]="data.specialtyOfThePhysician" (valueChange)="onFieldChange()"></app-input>
                 </div>
             </div>
-            <div class="flex flex-row gap-[var(--gap_16)]">
+            <div class="flex flex-row gap-4">
                 <div class="flex flex-col flex-1">
-                    <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                        block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'PHYSICIAN_WORKPLACE' | translate }}</label>
+                    <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                        block mb-2.5 text-[var(--ds-text-dark)]">{{ 'PHYSICIAN_WORKPLACE' | translate }}</label>
                     <app-input [disabled]="true" [(value)]="data.physicianWorkPlace" (valueChange)="onFieldChange()"></app-input>
                 </div>
             </div>
-            <div class="flex flex-row gap-[var(--gap_16)]">
+            <div class="flex flex-row gap-4">
                 <div class="flex flex-col flex-1">
-                    <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                        block mb-[var(--mb_10)] text-[var(--color-content_5)]">{{ 'TREATING_UNIT' | translate }}</label>
+                    <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                        block mb-2.5 text-[var(--ds-text-dark)]">{{ 'TREATING_UNIT' | translate }}</label>
                     <app-input [disabled]="true" [(value)]="data.treatingUnit" (valueChange)="onFieldChange()"></app-input>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="flex flex-row gap-[var(--gap_16)] items-center justify-end mb-[var(--mb_20)]">
+    <div class="flex flex-row gap-4 items-center justify-end mb-5">
         <div (click)="onSaveClick()">
-            <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow  " >
-                <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
-                 text-[var(--color-content_73)] flex text-center items-center">{{ 'SAVE' | translate }}</div>
+            <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-primary-blue)] transition py-3 rounded-md btn-shadow  " >
+                <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]
+                 text-white flex text-center items-center">{{ 'SAVE' | translate }}</div>
             </div>
         </div>
         <div>
-            <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow  " 
+            <div class=" p-4 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-gray-blue)] transition py-3 rounded-md btn-shadow  " 
                 (click)="onCloseSidebar()">
-                <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px]
-                 text-[var(--color-content_9)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
+                <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px]
+                 text-[var(--ds-text-secondary)] flex text-center items-center">{{ 'CLOSE' | translate }}</div>
             </div>
         </div>
     </div>

@@ -1,56 +1,39 @@
   <!-- Loading State -->
   <div *ngIf="isLoading" class="w-full text-center">
-    <mat-spinner diameter="30" class="mx-[var(--mx_auto)]"></mat-spinner>
-    <p class="mt-[var(--mt_8)] text-[var(--color-content_96)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
+    <mat-spinner diameter="30" class="mx-auto"></mat-spinner>
+    <p class="mt-2 text-[var(--ds-muted)]">{{ 'LOADING_MESSAGE_DATA' | translate }}</p>
   </div>
 
   <!-- Error State -->
-  <div *ngIf="error" class="w-full text-center text-red-600">
+  <div *ngIf="error" class="w-full text-center text-[var(--ds-danger)]">
     {{ error }}
   </div>
 
 <div *ngIf="!isLoading && !error" class="w-full h-full">
   <div>
-    <p class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-              font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'LIVING_WILL' | translate }}</p>
-    <div class="mt-[var(--mt_16)] max-w-[var(--w_600)]">
+    <p class="text_resp_lg font-semibold text-[var(--ds-heading)]">{{ 'LIVING_WILL' | translate }}</p>
+    <div class="mt-3.5 max-w-[540px]">
       <app-input [(value)]="livingWillText" placeholder="{{ 'THE_PATIENT_DOES_NOT_HAVE_A_LIVING_WILL' | translate }}"></app-input>
     </div>
   </div>
-  <div class="mt-[var(--mt_48)]">
-    <p class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-              font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'ORGAN_DONATION_WILL' | translate }}</p>
-    <div class="mt-[var(--mt_16)] max-w-[var(--w_600)]">
-      <div class="flex flex-col gap-[var(--gap_15)]">
-        <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] 
-              flex items-center cursor-pointer text-[var(--color-content_1)]">
-          <input type="radio" [(ngModel)]="organDonationPreference" value="not-expressed" class="mr-[var(--mr_11)]">
+  <div class="mt-10.5">
+    <p class="text_resp_lg font-semibold text-[var(--ds-heading)]">{{ 'ORGAN_DONATION_WILL' | translate }}</p>
+    <div class="mt-3.5 max-w-[540px]">
+      <div class="flex flex-col gap-3.5">
+        <div class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
+          <input type="radio" [(ngModel)]="organDonationPreference" value="not-expressed" class="mr-2.5">
           {{ 'THE_PATIENT_HAS_NOT_EXPRESSED_THEIR_ORGAN_DONATION_PREFERENCE' | translate }}
         </div>
-        <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] 
-              flex items-center cursor-pointer text-[var(--color-content_1)]">
-          <input type="radio" [(ngModel)]="organDonationPreference" value="not-donate" class="mr-[var(--mr_11)]">
+        <div class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
+          <input type="radio" [(ngModel)]="organDonationPreference" value="not-donate" class="mr-2.5">
           {{ 'THE_PATIENT_DOES_NOT_WISH_TO_DONATE_THEIR_ORGANS' | translate }}
         </div>
-        <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] 
-              flex items-center cursor-pointer text-[var(--color-content_1)]">
-          <input type="radio" [(ngModel)]="organDonationPreference" value="donate" class="mr-[var(--mr_11)]">
+        <div class="text_resp_sm flex items-center cursor-pointer text-[var(--ds-text-muted-dark)]">
+          <input type="radio" [(ngModel)]="organDonationPreference" value="donate" class="mr-2.5">
           {{ 'THE_PATIENT_WISHES_TO_DONATE_THEIR_ORGANS' | translate }}
         </div>
       </div>
     </div>
   </div>
 
-  <div>
-		<!-- Divider and buttons at the bottom -->
-		<div class="w-full h-[var(--h_1)] bg-[var(--color-content_16)] mt-[var(--mt_40)] mb-[var(--mb_24)]"></div>
-		<div class="flex justify-start gap-[var(--gap_16)]">
-			<button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_74)] text-[var(--color-content_73)] font-[var(--font_semi)] rounded-[var(--rounded_6)] hover:bg-blue-700 transition btn-shadow " type="button" (click)="save()">
-				<p class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]">{{ 'SAVE' | translate }}</p>
-			</button>
-			<button class="px-[var(--px_24)] py-[var(--py_8)] bg-[var(--color-content_75)] text-[var(--color-content_98)] font-[var(--font_semi)] rounded-[var(--rounded_6)] hover:bg-[var(--color-content_94)] transition btn-shadow " type="button" >
-				<p class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]">{{ 'CLOSE' | translate }}</p>
-			</button>
-		</div>
-	</div>
 </div>

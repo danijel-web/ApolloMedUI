@@ -1,72 +1,72 @@
-<table class="w-full bg-[var(--color-content_58)] border-none rounded-[var(--rounded_12)]">
+<table class="w-full bg-[var(--ui-bg-table)] border-none rounded-xl">
 	<thead class="">
-		<tr class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-		bg-[var(--color-content_58)] text-left text-[var(--color-content_76)] h-[var(--h_20)]">
+		<tr class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]
+		bg-[var(--ui-bg-table)] text-left text-[var(--ds-heading)] h-[18px]">
 			<th class="">
 				<p class="leading-5">{{ 'REFERRING_DOCTOR' | translate }}</p>
 			</th>
 			<th class="table-cell" >
 				<p class="leading-5">{{ 'EVENT_TYPE' | translate }}</p>
 			</th>
-			<th class="table-cell"  *ngIf="(currentOpenSidebar == null && screenWidth > 550) || (currentOpenSidebar != null && screenWidth >= 880)">
+			<th class="table-cell" *ngIf="showDepartmentColumn">
 				<p class="leading-5">{{ 'DEPARTMENT' | translate }}</p>
 			</th>
-			<th *ngIf="(currentOpenSidebar == null && (screenWidth > 1165 || (screenWidth < 1045 && screenWidth > 682))) || (currentOpenSidebar != null && screenWidth >= 970)" class="cursor-pointer select-none" (click)="toggleSort()">
-				<div class="flex items-center gap-[var(--gap_4)]">
-					<span class="flex items-center gap-[var(--gap_4)] leading-5">
+			<th *ngIf="showLastVisitColumn" class="cursor-pointer select-none" (click)="toggleSort()">
+				<div class="flex items-center gap-1">
+					<span class="flex items-center gap-1 leading-5">
 						{{ 'LAST_VISIT' | translate }}
 					</span>
-					<mat-icon class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-					transition-transform duration-200 align-middle !mt-[var(--mt_8)] !text-[var(--color-content_87)]"
+					<mat-icon class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]
+					transition-transform duration-200 align-middle !mt-2 !text-[#b7b7b7]"
 					>{{ sortDirection === 'asc' ? 'arrow_downward' : 'arrow_upward' }}</mat-icon>
 				</div>
 			</th>
-			<th class="[var(--px_16)] py-[var(--py_12)] w-[var(--w_40)]"></th>
+			<th class="px-4 py-3 w-9"></th>
 		</tr>
 	</thead>
 	<tbody>
 		<ng-container *ngFor="let row of data; let i = index">
-			<tr *ngIf="i != 0" class="h-[var(--h_12)]"></tr>
-			<tr class="hover:bg-[var(--color-content_58)] cursor-pointer bg-[var(--color-content_73)]" (click)="toggleRow(i)">
+			<tr *ngIf="i != 0" class="h-[11px]"></tr>
+			<tr class="hover:bg-[var(--ui-bg-table)] cursor-pointer bg-white" (click)="toggleRow(i)">
 				<td>
-					<div class="px-[var(--px_12)] py-[var(--py_16)] border-l-[1px] border-b-[1px] border-t-[1px] border-[var(--color-content_39)] rounded-tl-[var(--rounded_12)]"
-						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'rounded-bl-[var(--rounded_12)]'">
-						<p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 	3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-						w-full pr-[var(--pr_4)] pl-[var(--pl_12)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-[var(--h_24)] text-[var(--color-content_5)]">
+					<div class="px-3 py-3.5 border-l border-b border-t border-[var(--ds-border-light)] rounded-tl-xl"
+						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--ds-bg-subtle)]' : 'rounded-bl-xl'">
+						<p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
+						w-full pr-1 pl-3 truncate border-r border-[var(--ds-border-light)] min-h-[22px] text-[var(--ds-text-dark)]">
 							{{ getDoctorName(row) }}
 						</p>
 					</div>
 				</td>
 				<td class="table-cell">
-					<div class="px-[var(--px_12)] py-[var(--py_16)] border-b-[1px] border-t-[1px] border-[var(--color-content_39)]"
-						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : ''">
-						<p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]	3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-						w-full pr-[var(--pr_4)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-[var(--h_24)] text-[var(--color-content_5)]">
+					<div class="px-3 py-3.5 border-b border-t border-[var(--ds-border-light)]"
+						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--ds-bg-subtle)]' : ''">
+						<p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
+						w-full pr-1 truncate border-r border-[var(--ds-border-light)] min-h-[22px] text-[var(--ds-text-dark)]">
 							{{ getEventType(row) | translate }}
 						</p>
 					</div>
 				</td>
-				<td class="table-cell" *ngIf="(currentOpenSidebar == null && screenWidth > 550) || (currentOpenSidebar != null && screenWidth >= 880)">
-					<div class="px-[var(--px_12)] py-[var(--py_16)] h-full border-b-[1px] border-t-[1px] border-[var(--color-content_39)]"
-						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : ''">
-						<p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-						w-full h-full pr-[var(--pr_4)] truncate border-r-[1px] border-[var(--color-content_39)] min-h-[var(--h_24)] text-[var(--color-content_5)] ">
+				<td class="table-cell" *ngIf="showDepartmentColumn">
+					<div class="px-3 py-3.5 h-full border-b border-t border-[var(--ds-border-light)]"
+						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--ds-bg-subtle)]' : ''">
+						<p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+						w-full h-full pr-1 truncate border-r border-[var(--ds-border-light)] min-h-[22px] text-[var(--ds-text-dark)] ">
 							{{ getDepartment(row) }}
 						</p>
 					</div>
 				</td>
-				<td *ngIf="(currentOpenSidebar == null && (screenWidth > 1165 || (screenWidth < 1045 && screenWidth > 682))) || (currentOpenSidebar != null && screenWidth >= 970)">
-					<div class="px-[var(--px_12)] py-[var(--py_16)] border-b-[1px] border-t-[1px] border-[var(--color-content_39)]"
-						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : ''">
-						<p class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-						w-full pr-[var(--pr_4)] truncate min-h-[var(--h_24)] text-[var(--color-content_5)]">{{ getEventDate(row) }}</p>
+				<td *ngIf="showLastVisitColumn">
+					<div class="px-3 py-3.5 border-b border-t border-[var(--ds-border-light)]"
+						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--ds-bg-subtle)]' : ''">
+						<p class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
+						w-full pr-1 truncate min-h-[22px] text-[var(--ds-text-dark)]">{{ getEventDate(row) }}</p>
 					</div>
 				</td>
 				<td>
-					<div class="px-[var(--px_24)] pb-[var(--pb_15)] pt-[var(--pt_17)] border-b-[1px] border-t-[1px] border-r-[1px] border-[var(--color-content_39)] rounded-tr-[var(--rounded_12)]"
-						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--color-content_35)]' : 'rounded-br-[var(--rounded_12)]'">
-						<div class="h-[var(--h_24)]">
-							<mat-icon class="transition-transform duration-200  !text-[var(--color-content_5)] " 
+					<div class="px-5 pb-3.5 pt-4 border-b border-t border-r border-[var(--ds-border-light)] rounded-tr-xl"
+						[ngClass]="expandedIndexes.includes(i) ? 'bg-[var(--ds-bg-subtle)]' : 'rounded-br-xl'">
+						<div class="h-[22px]">
+							<mat-icon class="transition-transform duration-200  !text-[var(--ds-text-dark)] " 
 								[ngClass]="expandedIndexes.includes(i) ? 'rotate-180' : ''">
 								expand_more
 							</mat-icon>
@@ -74,7 +74,7 @@
 					</div>
 				</td>
 			</tr>
-			<tr *ngIf="expandedIndexes.includes(i)" class="bg-[var(--color-content_73)]">
+			<tr *ngIf="expandedIndexes.includes(i)" class="bg-white">
 				<td colspan="5">
 					<ng-container [ngSwitch]="getEventTypeCode(row)">
 						<app-visit-note *ngSwitchCase="'1'" [row]="row"></app-visit-note>

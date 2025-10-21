@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener, AfterViewInit, OnDestroy, ElementRef, ViewChild, Renderer2 } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy, ElementRef, ViewChild, Renderer2, ViewChildren, QueryList } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -62,7 +62,6 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
   error: string | null = null;
   appointments: PatientAppointment[] = [];
   patientImageUrl: string | null = null;
-  screenWidth: number;
 
   // Tab menu state
   menuItems = [
@@ -89,13 +88,7 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
     private renderer: Renderer2
   ) { }
 
-  @HostListener('window:resize', ['$event'])
- onResize(event: any) {
-  this.screenWidth = event.target.innerWidth;
- }
-
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     if (this.patientId) {
@@ -147,6 +140,62 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
 		}
 	}
 
+  saveCurrentTab(): void {
+    try {
+      switch (this.selectedMenuIndex) {
+        case 0: // Patient Basic Info
+          if (this.patientBasicInfoComponent && this.patientBasicInfoComponent.savePatientInfo) {
+            this.patientBasicInfoComponent.savePatientInfo();
+          }
+          break;
+        case 1: // Contacts and Organizations
+          if (this.contactsOrganizationsComponent && this.contactsOrganizationsComponent.saveContactsOrganizations) {
+            this.contactsOrganizationsComponent.saveContactsOrganizations();
+          }
+          break;
+        case 2: // Disclosures and Consents
+          if (this.disclusuresConsentsComponent && this.disclusuresConsentsComponent.save) {
+            this.disclusuresConsentsComponent.save();
+          }
+          break;
+        case 3: // Expressions of Will
+          if (this.expressionsOfWillComponent && this.expressionsOfWillComponent.save) {
+            this.expressionsOfWillComponent.save();
+          }
+          break;
+        case 4: // Responsible Nurses and Doctors
+          if (this.responsibleNursesDoctorsComponent && this.responsibleNursesDoctorsComponent.save) {
+            this.responsibleNursesDoctorsComponent.save();
+          }
+          break;
+        case 5: // Client Groups
+          if (this.clientGroupsComponent && this.clientGroupsComponent.save) {
+            this.clientGroupsComponent.save();
+          }
+          break;
+        case 6: // Prohibitions
+          if (this.prohibitionsComponent && this.prohibitionsComponent.save) {
+            this.prohibitionsComponent.save();
+          }
+          break;
+        case 7: // Prescription Related Restrictions
+          if (this.prescriptionRelatedRestrictionsComponent && this.prescriptionRelatedRestrictionsComponent.save) {
+            this.prescriptionRelatedRestrictionsComponent.save();
+          }
+          break;
+        case 8: // Other Info
+          if (this.otherInfoComponent && this.otherInfoComponent.save) {
+            this.otherInfoComponent.save();
+          }
+          break;
+        default:
+          console.warn('Unknown tab index:', this.selectedMenuIndex);
+      }
+    } catch (error) {
+      console.error('Error saving current tab:', error);
+    }
+  }
+
   calculateAge(birthday: string): number {
     const birthDate = new Date(birthday);
     const today = new Date();
@@ -173,23 +222,21 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
     // Here you would typically remove the image from your server
   }
 
-  get patientProfileHeight(): string {
-    if (this.screenWidth > 1536) {
-      return 'calc(100vh - 320px)';
-    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
-      return 'calc(100vh - 295px)';
-    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
-      return 'calc(100vh - 280px)';
-    } else if (this.screenWidth > 785 && this.screenWidth < 1024) {
-      return 'calc(100vh - 270px)';
-    } else if (this.screenWidth > 768 && this.screenWidth < 785) {
-      return 'calc(100vh - 270px)';
-    } else {
-      return 'calc(100vh - 280px)';
-    }
-  }
+
 
   @ViewChild('draggableContent', { static: false }) draggableContentRef!: ElementRef;
+  
+  // ViewChild references for tab components to access their save methods
+  @ViewChild(PatientBasicInfoComponent, { static: false }) patientBasicInfoComponent!: PatientBasicInfoComponent;
+  @ViewChild(ContactsOrganizationsComponent, { static: false }) contactsOrganizationsComponent!: ContactsOrganizationsComponent;
+  @ViewChild(DisclusuresConsentsComponent, { static: false }) disclusuresConsentsComponent!: DisclusuresConsentsComponent;
+  @ViewChild(ExpressionsOfWillComponent, { static: false }) expressionsOfWillComponent!: ExpressionsOfWillComponent;
+  @ViewChild(ResponsibleNursesDoctorsComponent, { static: false }) responsibleNursesDoctorsComponent!: ResponsibleNursesDoctorsComponent;
+  @ViewChild(ClientGroupsComponent, { static: false }) clientGroupsComponent!: ClientGroupsComponent;
+  @ViewChild(ProhibitionsComponent, { static: false }) prohibitionsComponent!: ProhibitionsComponent;
+  @ViewChild(PrescriptionRelatedRestrictionsComponent, { static: false }) prescriptionRelatedRestrictionsComponent!: PrescriptionRelatedRestrictionsComponent;
+  @ViewChild(OtherInfoComponent, { static: false }) otherInfoComponent!: OtherInfoComponent;
+
   private _dragHandler: any;
   private _menuDragHandler: any;
   private _menuMouseMoveHandler: any;
@@ -199,42 +246,40 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
   private _contentMouseLeaveHandler: any;
 
   ngAfterViewInit(): void {
-    // Horizontal menu drag-to-scroll for < 770px
-    if (window.innerWidth < 770) {
-      const menu = document.querySelector('.draggable-horizontal-menu') as HTMLElement;
-      if (menu) {
-        let isDown = false;
-        let startX: number, scrollLeft: number;
-        const mouseDownHandler = (e: MouseEvent) => {
-          isDown = true;
-          menu.classList.add('active-drag');
-          startX = e.pageX - menu.offsetLeft;
-          scrollLeft = menu.scrollLeft;
-        };
-        const mouseLeaveHandler = () => {
-          isDown = false;
-          menu.classList.remove('active-drag');
-        };
-        const mouseUpHandler = () => {
-          isDown = false;
-          menu.classList.remove('active-drag');
-        };
-        const mouseMoveHandler = (e: MouseEvent) => {
-          if (!isDown) return;
-          e.preventDefault();
-          const x = e.pageX - menu.offsetLeft;
-          const walk = (x - startX);
-          menu.scrollLeft = scrollLeft - walk;
-        };
-        menu.addEventListener('mousedown', mouseDownHandler);
-        menu.addEventListener('mouseleave', mouseLeaveHandler);
-        menu.addEventListener('mouseup', mouseUpHandler);
-        menu.addEventListener('mousemove', mouseMoveHandler);
-        this._menuDragHandler = mouseUpHandler;
-        this._menuMouseMoveHandler = mouseMoveHandler;
-        this._menuMouseLeaveHandler = mouseLeaveHandler;
-        window.addEventListener('mouseup', mouseUpHandler);
-      }
+    // Horizontal menu drag-to-scroll for mobile
+    const menu = document.querySelector('.draggable-horizontal-menu') as HTMLElement;
+    if (menu && window.matchMedia('(max-width: 769px)').matches) {
+      let isDown = false;
+      let startX: number, scrollLeft: number;
+      const mouseDownHandler = (e: MouseEvent) => {
+        isDown = true;
+        menu.classList.add('active-drag');
+        startX = e.pageX - menu.offsetLeft;
+        scrollLeft = menu.scrollLeft;
+      };
+      const mouseLeaveHandler = () => {
+        isDown = false;
+        menu.classList.remove('active-drag');
+      };
+      const mouseUpHandler = () => {
+        isDown = false;
+        menu.classList.remove('active-drag');
+      };
+      const mouseMoveHandler = (e: MouseEvent) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - menu.offsetLeft;
+        const walk = (x - startX);
+        menu.scrollLeft = scrollLeft - walk;
+      };
+      menu.addEventListener('mousedown', mouseDownHandler);
+      menu.addEventListener('mouseleave', mouseLeaveHandler);
+      menu.addEventListener('mouseup', mouseUpHandler);
+      menu.addEventListener('mousemove', mouseMoveHandler);
+      this._menuDragHandler = mouseUpHandler;
+      this._menuMouseMoveHandler = mouseMoveHandler;
+      this._menuMouseLeaveHandler = mouseLeaveHandler;
+      window.addEventListener('mouseup', mouseUpHandler);
     }
 
     // Right content area drag-to-scroll (horizontal)
@@ -277,15 +322,13 @@ export class PatientProfileComponent implements OnInit, AfterViewInit, OnDestroy
   }
 
   ngOnDestroy(): void {
-    if (window.innerWidth < 770) {
-      const menu = document.querySelector('.draggable-horizontal-menu') as HTMLElement;
-      if (menu) {
-        menu.removeEventListener('mousedown', this._menuDragHandler);
-        menu.removeEventListener('mouseleave', this._menuMouseLeaveHandler);
-        menu.removeEventListener('mouseup', this._menuDragHandler);
-        menu.removeEventListener('mousemove', this._menuMouseMoveHandler);
-        window.removeEventListener('mouseup', this._menuDragHandler);
-      }
+    const menu = document.querySelector('.draggable-horizontal-menu') as HTMLElement;
+    if (menu && window.matchMedia('(max-width: 769px)').matches) {
+      menu.removeEventListener('mousedown', this._menuDragHandler);
+      menu.removeEventListener('mouseleave', this._menuMouseLeaveHandler);
+      menu.removeEventListener('mouseup', this._menuDragHandler);
+      menu.removeEventListener('mousemove', this._menuMouseMoveHandler);
+      window.removeEventListener('mouseup', this._menuDragHandler);
     }
     // Remove right content area drag listeners
     if (this.draggableContentRef && this.draggableContentRef.nativeElement) {

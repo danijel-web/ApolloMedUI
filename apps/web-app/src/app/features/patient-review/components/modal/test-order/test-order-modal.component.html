@@ -1,14 +1,14 @@
-<div class="fixed inset-0 z-150 flex items-center justify-center bg-[var(--color-content_95)]/30 backdrop-blur-sm">
+<div class="fixed inset-0 z-150 flex items-center justify-center bg-gray-500/30 backdrop-blur-sm">
   <!-- Modal content -->
-  <div class="relative w-[var(--w_672)] h-[var(--h_894)] bg-[var(--color-content_73)] rounded-[var(--rounded_12)] shadow-lg p-[var(--p_48)]">
+  <div class="relative w-[604.8px] h-[804.6px] bg-white rounded-xl shadow-lg p-11">
     <!-- Close button at top-right corner of modal content -->
-    <button (click)="onClose()" class="absolute top-[var(--top_0)] -right-[var(--right_40)] bg-[var(--color-content_73)] rounded-[var(--rounded_full)] p-[var(--p_4)] hover:bg-[var(--color-content_93)] flex items-center justify-center cursor-pointer z-160" aria-label="Close modal">
-      <mat-icon class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] !text-[var(--color-content_9)] !w-[var(--w_20)] !h-[var(--h_20)] !mr-[var(--mr_2)] !mb-[var(--mb_2)]">close</mat-icon>
+    <button (click)="onClose()" class="absolute top-0 -right-9 bg-white rounded-full p-1 hover:bg-[var(--ds-bg-muted)] flex items-center justify-center cursor-pointer z-160" aria-label="Close modal">
+      <mat-icon class="2xl:!text-[18px] !text-[16px] !text-[var(--ds-text-secondary)] !w-[18px] !h-[18px] !mr-0.5 !mb-0.5">close</mat-icon>
     </button>
-    <label class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-    block font-[var(--font_semi)] text-[var(--color-content_5)] mb-[var(--mb_8)]">{{ 'TEST_ORDER' | translate }}</label>
-    <label class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-    block font-[var(--font_semi)] text-[var(--color-content_5)] mb-[var(--mb_24)]">{{ 'SELECT_TESTS_FROM_A_LIST' | translate }}</label>
+    <label class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
+    block font-semibold text-[var(--ds-text-dark)] mb-2">{{ 'TEST_ORDER' | translate }}</label>
+    <label class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+    block font-semibold text-[var(--ds-text-dark)] mb-5">{{ 'SELECT_TESTS_FROM_A_LIST' | translate }}</label>
     <app-multi-select placeholder="" [options]="testOrderOptions" [selected]="selectedTestOrder" (selectedChange)="onSelectedChange($event)" prefixIcon="search" suffixIcon="mic_none"></app-multi-select>
   </div>
 </div>

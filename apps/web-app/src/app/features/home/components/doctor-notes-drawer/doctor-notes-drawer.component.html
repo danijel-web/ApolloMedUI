@@ -1,51 +1,45 @@
-<div class="h-[calc(100vh-400px)] p-[var(--p_24)] absolute top-0 w-full" (click)="close.emit()">
-    <div class="bg-[var(--color-content_73)] h-full rounded-[var(--rounded_16)] shadow-xl border border-[var(--color-content_16)] flex flex-col" (click)="$event.stopPropagation()">
+<div class="dn-overlay" (click)="close.emit()">
+  <div class="dn-panel" (click)="$event.stopPropagation()">
 
-        <!-- Header -->
-        <div class="flex items-center justify-between p-[var(--p_12)] border-b border-[var(--color-content_4)]">
-            <div class="flex items-center gap-[var(--gap_8)]">
-                <mat-icon (click)="close.emit()" class="cursor-pointer">chevron_left</mat-icon>
-                <span class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-                             mr-[var(--mr_16)] text-[var(--color-content_76)]">{{ 'NOTES' | translate }}</span>
-                <div class="flex flex-row items-center px-[var(--px_12)] py-[var(--py_8)] text-[var(--color-content_3)] bg-[var(--color-content_48)] rounded-[var(--rounded_8)] cursor-pointer w-fit" 
-                     (click)="saveNote()" 
-                     [class.opacity-50]="loading || !notesText.trim()"
-                     [class.cursor-not-allowed]="loading || !notesText.trim()">
-                    <mat-icon class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] !w-[var(--w_16)] !h-[var(--h_16)] text-[var(--color-content_76)]">person_edit</mat-icon>
-                    <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px]
-                    3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-                     font-[var(--font_semi)] ml-[var(--ml_4)]">{{ isEditMode ? ('UPDATE_NOTE' | translate) : ('ASSIGN_TO_PATIENT' | translate) }}</div>
-                </div>
-            </div>
-            <div *ngIf="loading" class="mr-[var(--mr_8)]">
-                <mat-spinner diameter="20"></mat-spinner>
-            </div>
-        </div>
+    <!-- Header -->
+    <div class="dn-header">
+      <div class="dn-header__left">
+        <mat-icon class="dn-back" (click)="close.emit()">chevron_left</mat-icon>
+        <span class="dn-head">Notes</span>
 
-        <!-- Body -->
-        <div class="flex-1 px-[var(--px_28)] py-[var(--py_20)] overflow-hidden">
-            <p class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
-                      font-[var(--font_semi)] text-[var(--color-content_4)] mb-[var(--mb_8)]">{{ isEditMode ? ('UPDATE_NOTE' | translate) : ('NEW_NOTE' | translate) }}</p>
-            <textarea 
-            [rows]="rows" 
-            class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 
-            w-full bg-[var(--color-content_73)] border border-[var(--color-content_39)] rounded-[var(--rounded_12)] p-[var(--p_12)] resize-none placeholder-[var(--color-content_94)] form-shadow focus:outline-none focus:border-[var(--color-content_94)] focus:ring-2 focus:ring-[var(--color-content_93)]"
-            [(ngModel)]="notesText" 
-            placeholder="{{ 'WRITE_SOMETHING' | translate }}..." 
-            ></textarea>
-        </div>
+        <button class="dn-pill" (click)="saveNote()" [disabled]="loading || !notesText.trim()">
+          <mat-icon class="dn-pill__icon">person_add</mat-icon>
+          <span class="dn-pill__label">{{ isEditMode ? ('UPDATE_NOTE' | translate) : ('ASSIGN_TO_PATIENT' | translate)
+            }}</span>
+        </button>
+      </div>
 
-        <!-- Footer with Formatting Toolbar -->
-        <div class="flex items-center justify-between p-[var(--p_16)] bg-[var(--color-content_35)] border-b border-[var(--color-content_16)] rounded-b-[var(--rounded_12)]">
-            <div class="flex flex-row gap-[var(--gap_16)]">
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">check_box</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">text_format</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">edit</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)]">fullscreen</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_76)] ml-[var(--ml_28)]">undo</mat-icon>
-                <mat-icon class="!w-[var(--w_24)] !h-[var(--h_24)] 3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] !text-[var(--color-content_4)]">redo</mat-icon>
-            </div>
-        </div>
-
+      <div class="dn-header__right">
+        <button class="dn-iconbtn" type="button" aria-label="Search"><mat-icon>search</mat-icon></button>
+        <button class="dn-iconbtn" type="button" aria-label="Delete"
+          [disabled]="loading"><mat-icon>delete</mat-icon></button>
+      </div>
     </div>
+
+    <!-- Body -->
+    <div class="dn-body">
+      <input class="dn-title-input" type="text" [value]="''" placeholder="{{ 'NEW_NOTE' | translate }}" readonly />
+
+      <textarea name="notes" class="dn-textarea" [rows]="rows" [(ngModel)]="notesText"
+        [placeholder]="('WRITE_SOMETHING' | translate) + '...'">
+      </textarea>
+    </div>
+
+    <div class="dn-footer">
+      <div class="dn-tools">
+        <mat-icon>check_box</mat-icon>
+        <mat-icon>text_format</mat-icon>
+        <mat-icon>edit</mat-icon>
+        <mat-icon>fullscreen</mat-icon>
+        <mat-icon class="dn-tools__spacer">undo</mat-icon>
+        <mat-icon class="is-muted">redo</mat-icon>
+      </div>
+    </div>
+
+  </div>
 </div>

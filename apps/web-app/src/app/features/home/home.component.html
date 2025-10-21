@@ -1,21 +1,25 @@
-<!-- Top Menu Component -->
+<div class="w-full app-page">
+  <div class="px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24">
+    <app-top-menu></app-top-menu>
+  </div>
 
-<div class="w-full h-full">
+  <div class="px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24">
+    <section class="bg-transparent rounded-[12px] mt-5 mb-5">
+      <div class="grid grid-cols-1 items-stretch gap-8 lg:[grid-template-columns:2fr_1fr]">
 
-  <app-top-menu></app-top-menu>
-  <div class="gap-[var(--gap_32)] pt-[var(--pt_32)] px-[var(--px_180)]" 
-  [ngClass]="screenWidth < 1000 ? 'flex flex-col' : 'grid [grid-template-columns:2fr_1fr]'">
-    <!-- Left Content: Work List -->
-    <div class="work-list-section !rounded-[var(--rounded_12)] " [ngClass]="screenWidth < 1000 ? 'mb-[var(--mb_0)]' : 'mb-[var(--mb_32)]'">
-      <app-work-list></app-work-list>
-    </div>
-    <!-- Right Content: Actions and Recent Patients -->
-    <div class="flex flex-col gap-[var(--gap_32)] mb-[var(--mb_32)]">
-      <!-- Actions Section -->
-      <app-actions></app-actions>
-      <!-- Recent Patients Section (Placed below Actions) -->
-      <app-recent-patients></app-recent-patients>
-    </div>
-    <!-- <app-notes></app-notes> -->
+        <section class="bg-[var(--bg)] rounded-[12px] shadow-sm max-sm:p-4 max-sm:h-auto">
+          <app-work-list></app-work-list>
+        </section>
+
+        <aside class="grid gap-8 max-sm:h-auto sm:[grid-template-rows:auto_1fr]">
+          <section class="bg-[var(--bg)] rounded-[12px] shadow-sm max-sm:p-4 max-sm:h-auto">
+            <app-actions></app-actions>
+          </section>
+          <section class="bg-[var(--bg)] rounded-[12px] shadow-sm h-full max-sm:p-4 max-sm:h-auto">
+            <app-recent-patients></app-recent-patients>
+          </section>
+        </aside>
+      </div>
+    </section>
   </div>
 </div>

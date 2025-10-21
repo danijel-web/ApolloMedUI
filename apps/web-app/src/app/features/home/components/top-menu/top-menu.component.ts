@@ -8,7 +8,7 @@ import { PermissionService } from '@shared/services/permission.service';
   selector: 'app-top-menu',
   imports: [SharedUiModule, TranslateModule],
   templateUrl: './top-menu.component.html',
-  styleUrls: ['./top-menu.component.css']
+  styleUrls: ['./top-menu.component.scss']
 })
 export class TopMenuComponent implements OnInit {
   @Input() currentPage: string = "";

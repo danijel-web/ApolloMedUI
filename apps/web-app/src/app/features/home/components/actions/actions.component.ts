@@ -14,15 +14,14 @@ import { ManageShortcutComponent } from '../manage-shortcut/manage-shortcut.comp
 @Component({
   selector: 'app-actions',
   imports: [TranslateModule, SharedUiModule, RouterModule, MatProgressSpinnerModule],
-  templateUrl: './actions.component.html'
+  templateUrl: './actions.component.html',
+  styleUrls: ['./actions.component.scss'],
 })
 export class ActionsComponent implements OnInit {
 
-  actions: Array<{ icon: string; destination: string; isActive: boolean; name: string }> = [];
-  isLoading = false;
-
-  userId = '7CD4B367-3BAA-41D0-641C-08DD9DC5050B';
-  screenWidth!: number;
+  actions = [];
+  isLoading: boolean = false;
+  userId = "7CD4B367-3BAA-41D0-641C-08DD9DC5050B";
 
   constructor(
     private router: Router,
@@ -30,38 +29,40 @@ export class ActionsComponent implements OnInit {
     private shortcutService: ShortcutService
   ) { }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
+
 
   ngOnInit() {
-    this.screenWidth = window.innerWidth;
     this.isLoading = true;
-
-    forkJoin({
-      all: this.shortcutService.getShortcutList(),
-      user: this.shortcutService.getShortcutListByUser(this.userId)
-    }).subscribe({
-      next: ({ all, user }: any) => {
-        const allShortcuts = (all?.data ?? []).map((item: any) => ({
+    this.shortcutService.getShortcutList().subscribe({
+      next: (res: any) => {
+        const allShortcuts = res.data.map((item: any) => ({
           icon: item.icon,
           destination: item.screenUrl,
           isActive: false,
           name: item.name
         }));
 
-        const userShortcuts = user?.data ?? [];
-        this.actions = allShortcuts.map(shortcut => ({
-          ...shortcut,
-          isActive: userShortcuts.some((u: any) => u.screenUrl === shortcut.destination)
-        }));
+        this.shortcutService.getShortcutListByUser(this.userId).subscribe({
+          next: (userRes: any) => {
+            const userShortcuts = userRes.data;
+            // Update isActive for shortcuts that exist in user's list
+            this.actions = allShortcuts.map(shortcut => ({
+              ...shortcut,
+              isActive: userShortcuts.some((userShortcut: any) =>
+                userShortcut.screenUrl === shortcut.destination
+              )
+            }));
+            this.isLoading = false;
+          },
+          error: (err) => {
+            console.error('Error loading user shortcuts:', err);
+            this.actions = allShortcuts;
+            this.isLoading = false;
+          }
+        });
       },
       error: (err) => {
         console.error('Error loading shortcuts:', err);
-        this.actions = [];
-      },
-      complete: () => {
         this.isLoading = false;
       }
     });

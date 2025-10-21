@@ -1,20 +1,20 @@
 <div class="flex items-center relative">
 	<button mat-stroked-button
-		class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px]  !leading-[16px]
-		!rounded-[var(--rounded_4)] !text-[var(--color-content_97)] !border-[var(--color-content_39)] !pl-[var(--pl_16)] !pr-[var(--pr_40)] !py-[var(--py_11)] !text-[var(--color-content_9)]"
+		class="2xl:!text-[13.5px] !text-xs 2xl:!leading-[18px] !leading-4
+		!rounded !text-[var(--ds-text-secondary)] !border-[var(--ds-border-light)] !pl-3.5 !pr-9 !py-2.5"
 		(click)="toggleDirection()">
 		{{ label }}
 	</button>
 
 	<!-- Up Arrow Icon -->
-	<mat-icon class="absolute right-[var(--right_4)] top-1 !text-[var(--color-content_9)]" fontIcon="arrow_drop_up" [ngClass]="{
-        '!text-[var(--color-content_39)]': direction !== 'asc',
-        '!text-[var(--color-content_95)]': direction === 'asc'
+	<mat-icon class="absolute right-1 top-1 !text-[var(--ds-text-secondary)]" fontIcon="arrow_drop_up" [ngClass]="{
+        '!text-[var(--ds-border-light)]': direction !== 'asc',
+        '!text-[#6b7280]': direction === 'asc'
       }">arrow_drop_up</mat-icon>
 
 	<!-- Down Arrow Icon -->
-	<mat-icon class="absolute right-[var(--right_4)] bottom-[var(--bottom_4)] !text-[var(--color-content_9)]" fontIcon="arrow_drop_down" [ngClass]="{
-        '!text-[var(--color-content_39)]': direction !== 'desc',
-        '!text-[var(--color-content_95)]': direction === 'desc'
+	<mat-icon class="absolute right-1 bottom-1 !text-[var(--ds-text-secondary)]" fontIcon="arrow_drop_down" [ngClass]="{
+        '!text-[var(--ds-border-light)]': direction !== 'desc',
+        '!text-[#6b7280]': direction === 'desc'
       }">arrow_drop_down</mat-icon>
 </div>

@@ -2,7 +2,7 @@
   <mat-toolbar color="primary" class="flex justify-between shadow-md">
     <span class="text-lg font-semibold">ApolloMed App</span>
     <div *ngIf="isLoggedIn">
-      <span class="mr-[var(--mr_16)]">Welcome, {{ userName }}!</span>
+      <span class="mr-4">Welcome, {{ userName }}!</span>
       <button mat-stroked-button (click)="logout()">
         <mat-icon>logout</mat-icon>
         Logout
@@ -10,13 +10,13 @@
     </div>
   </mat-toolbar>
 
-  <main class="flex-grow p-[var(--p_32)]">
+  <main class="flex-grow">
     <!-- Router outlet for main content -->
     <router-outlet></router-outlet>
   </main>
 
-  <footer class="bg-[var(--color-content_93)] p-[var(--p_16)] text-center 
-  3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] text-[var(--color-content_96)]">
+  <footer
+    class="text-center">
     &copy; {{ currentYear }} ApolloMed
   </footer>
 

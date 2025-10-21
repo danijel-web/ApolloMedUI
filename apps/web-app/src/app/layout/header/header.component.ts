@@ -6,9 +6,9 @@ import { TranslateModule } from '@ngx-translate/core';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslationService } from '@shared/services/translation.service';
 import { RouterLink, Router } from '@angular/router';
-import { AppInputComponent } from '../../shared/components/app-input/app-input.component';
 import { SearchModalComponent } from '../../shared/components/search-modal/search-modal.component';
 import { SearchResult } from '../../services/search/search.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-header',
@@ -19,18 +19,19 @@ import { SearchResult } from '../../services/search/search.service';
     TranslateModule,
     MatMenuModule,
     RouterLink,
-    AppInputComponent,
-    SearchModalComponent
+    SearchModalComponent,
+    FormsModule
   ],
-  templateUrl: './header.component.html'
+  templateUrl: './header.component.html',
+  styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent {
-
   private authService: AuthService = inject(AuthService);
+  
   constructor(
     private translationService: TranslationService,
     private router: Router
-  ){}
+  ) {}
 
   // Search modal properties
   isSearchModalOpen: boolean = false;
@@ -92,8 +93,6 @@ export class HeaderComponent {
   }
 
   onSearchResultClick(result: SearchResult) {
-    // Navigate to patient review component
-    // The search modal component will handle the navigation
     console.log('Search result clicked:', result);
   }
 }

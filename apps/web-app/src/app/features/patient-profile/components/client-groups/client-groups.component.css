@@ -141,12 +141,6 @@
   }
 }
 
-@media (max-width: 639px) {
-  .max-w-\[400px\] {
-    max-width: calc(100vw - 32px) !important;
-  }
-}
-
 @media (max-width: 1280px) {
   .hidden-starting-col {
     display: none !important;

@@ -205,9 +205,9 @@ Tailwind
 
 Angular Material
 - Theming per app:
-  - Web: `apps/web-app/src/custom-theme.scss`
+  - Web: `apps/web-app/src/styles.scss`
   - Admin: `apps/admin-portal/src/custom-theme.scss`
-- Global styles per app: `apps/<app>/src/styles.css`
+- Global styles per app: `apps/<app>/src/styles.scss`
 
 Toastr
 - Provided via `provideToastr()`.

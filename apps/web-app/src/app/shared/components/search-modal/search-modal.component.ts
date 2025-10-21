@@ -91,7 +91,7 @@ export class SearchModalComponent implements OnInit, OnDestroy, OnChanges {
         this.performSearch(searchTerm);
       });
 
-    const userId = this.authService.getSub();
+    const userId = 0;//this.authService.getSub();
     if (userId) {
       this.searchService.initializePreviousSearches(userId);
     }
@@ -149,7 +149,7 @@ export class SearchModalComponent implements OnInit, OnDestroy, OnChanges {
           this.isLoading = false;
           
           if (searchTerm.trim().length >= 2) {
-            const userId = this.authService.getSub();
+                const userId = 0;//this.authService.getSub();
             if (userId) {
               this.searchService.saveSearchToHistory(
                 userId, 
@@ -200,7 +200,7 @@ export class SearchModalComponent implements OnInit, OnDestroy, OnChanges {
   onDeleteSearchHistory(previousSearch: PreviousSearch, event: Event) {
     event.stopPropagation();
     
-    const userId = this.authService.getSub();
+    const userId = 0;//this.authService.getSub();
     if (userId) {
       this.searchService.deleteSearchHistoryEntry(userId, previousSearch.id).subscribe({
         next: () => {
@@ -216,7 +216,7 @@ export class SearchModalComponent implements OnInit, OnDestroy, OnChanges {
   onViewDetailsClick(result: SearchResult) {
     this.searchResultClick.emit(result);
     
-    const userId = this.authService.getSub();
+    const userId = 0;//this.authService.getSub();
     if (userId) {
       this.searchService.saveSearchToHistory(
         userId,

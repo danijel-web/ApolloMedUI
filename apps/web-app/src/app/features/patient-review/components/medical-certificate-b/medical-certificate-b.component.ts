@@ -38,7 +38,6 @@ export class MedicalCertificateBComponent {
   patientNativeLanguageError = false;
   patientServiceLanguageError = false;
   placeError = false;
-  screenWidth: number;
 
 
   constructor(
@@ -50,13 +49,8 @@ export class MedicalCertificateBComponent {
     private apiPatientService: ApiPatientService
   ) { }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
 
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId') ? this.route.snapshot.paramMap.get('eventId') : '';
     this.updateWorkAbility();

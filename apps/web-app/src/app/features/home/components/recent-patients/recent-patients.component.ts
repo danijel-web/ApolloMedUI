@@ -1,19 +1,19 @@
-import { Component, Input, OnInit, HostListener } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { SharedUiModule } from 'apps/web-app/src/app/shared/angular-material.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { AppInputComponent } from 'apps/web-app/src/app/shared/components/app-input/app-input.component';
 import { RouterModule } from '@angular/router';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PatientService } from '../../../../services/patient/patient.service';
 import { ShortcutService } from 'apps/web-app/src/app/services/shortcut/shortcut.service';
 import { HomeService } from '../../../../services/api/home.service';
+import { FormsModule } from '@angular/forms';
 
 
 @Component({
   selector: 'app-recent-patients',
-  imports: [SharedUiModule, TranslateModule, AppInputComponent, RouterModule],
+  imports: [SharedUiModule, TranslateModule, RouterModule, FormsModule],
   templateUrl: './recent-patients.component.html',
-  styleUrl: './recent-patients.component.css'
+  styleUrl: './recent-patients.component.scss'
 
 })
 export class RecentPatientsComponent implements OnInit {
@@ -29,7 +29,6 @@ export class RecentPatientsComponent implements OnInit {
   isLoading: boolean = false;
   error: string | null = null;
 
-  screenWidth: number;
   expandedIndex: number | null = null;
 
   actions = [];
@@ -53,14 +52,7 @@ export class RecentPatientsComponent implements OnInit {
     this.expandedIndex = this.expandedIndex === idx ? null : idx;
   }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
-
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
-    
     // Get current user first, then load recent patients and shortcuts
     this.homeService.getCurrentUser().subscribe({
       next: (user) => {
@@ -135,36 +127,6 @@ export class RecentPatientsComponent implements OnInit {
         this.isLoading = false;
       }
     })
-  }
-
-
-  get recentPatientsHeight(): string {
-    var actionHeight = 0;
-    if(this.actions.length > 4) {
-      actionHeight = 0;
-    } else if (this.actions.length > 0 && this.actions.length < 4) {
-      actionHeight = this.screenWidth > 1536 ? 100.78 : 
-      this.screenWidth > 1280 && this.screenWidth < 1536 ? 92.78 : 
-      this.screenWidth > 1024 && this.screenWidth < 1280 ? 80.78 : 
-      this.screenWidth > 1000 && this.screenWidth < 1024 ? 89.78 : 0;
-    } else {
-      actionHeight = this.screenWidth > 1536 ? 118.78 : 
-      this.screenWidth > 1280 && this.screenWidth < 1536 ? 110.78 : 
-      this.screenWidth > 1024 && this.screenWidth < 1280 ? 98.78 : 
-      this.screenWidth > 1000 && this.screenWidth < 1024 ? 107.78 : 0;
-    }
-
-    if( this.screenWidth > 1536) {
-      return 'calc(100vh - 545px + ' + actionHeight + 'px)';
-    } else if (this.screenWidth > 1280 && this.screenWidth < 1536) {
-      return 'calc(100vh - 520px + ' + actionHeight + 'px)';
-    } else if (this.screenWidth > 1024 && this.screenWidth < 1280) {
-      return 'calc(100vh - 473px + ' + actionHeight + 'px)';
-    } else if (this.screenWidth > 1000 && this.screenWidth < 1024) {
-      return 'calc(100vh - 460px + ' + actionHeight + 'px)';
-    } else {
-      return 'calc(100vh - 495px + ' + actionHeight + 'px)';
-    }
   }
 
   createVisit(patientId: string) {

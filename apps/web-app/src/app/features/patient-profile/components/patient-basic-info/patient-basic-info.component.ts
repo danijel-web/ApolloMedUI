@@ -92,12 +92,19 @@ export class PatientBasicInfoComponent {
   ngOnInit(): void {
     this.isLoading = true;
     this.error = null;
+    
+    // Ensure all additional fields start in the correct state
+    this.showAdditionalAddress = false;
+    this.showAdditionalContact = false;
+    this.showAdditionalContactPerson = false;
+    this.additionalAddress = '';
+    this.additionalContact = '';
+    this.additionalContactPerson = '';
 
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.patientService.getPatientInfo(this.patient.id).subscribe({
       next: (data) => {
         this.patientInfo = data;
-        console.log("patient-info", this.patientInfo);
         
         this.streetAddress = this.patientInfo.addressViewModel?.streetAddress;
         this.zipCode = this.patientInfo.addressViewModel?.zipCode;
@@ -108,12 +115,36 @@ export class PatientBasicInfoComponent {
         this.language = this.patientInfo.language ? this.patientInfo.language : '';
         this.serviceLanguage = this.patientInfo.serviceLanguage ? this.patientInfo.serviceLanguage : '';
         this.citizenship = this.patientInfo.city ? this.patientInfo.city : '';
-        this.additionalAddress = this.patientInfo.addressViewModel?.addressType;
-        this.showAdditionalAddress = this.patientInfo.addressViewModel?.addressType ? true : false;
-        this.additionalContact = this.patientInfo.primaryContactViewModel?.relation;
-        this.showAdditionalContact = this.patientInfo.primaryContactViewModel?.relation ? true : false;
-        this.additionalContactPerson = this.patientInfo.primaryContactViewModel?.contactName;
-        this.showAdditionalContactPerson = this.patientInfo.primaryContactViewModel?.contactName ? true : false;
+        
+        // Reset additional fields first
+        this.additionalAddress = '';
+        this.additionalContact = '';
+        this.additionalContactPerson = '';
+        this.showAdditionalAddress = false;
+        this.showAdditionalContact = false;
+        this.showAdditionalContactPerson = false;
+        
+        // Only set values if there's actual meaningful data (not placeholder/test data)
+        if (this.patientInfo.addressViewModel?.addressType && 
+            this.patientInfo.addressViewModel.addressType.trim() &&
+            !this.isPlaceholderData(this.patientInfo.addressViewModel.addressType)) {
+          this.additionalAddress = this.patientInfo.addressViewModel.addressType;
+          this.showAdditionalAddress = true;
+        }
+        
+        if (this.patientInfo.primaryContactViewModel?.relation && 
+            this.patientInfo.primaryContactViewModel.relation.trim() &&
+            !this.isPlaceholderData(this.patientInfo.primaryContactViewModel.relation)) {
+          this.additionalContact = this.patientInfo.primaryContactViewModel.relation;
+          this.showAdditionalContact = true;
+        }
+        
+        if (this.patientInfo.primaryContactViewModel?.contactName && 
+            this.patientInfo.primaryContactViewModel.contactName.trim() &&
+            !this.isPlaceholderData(this.patientInfo.primaryContactViewModel.contactName)) {
+          this.additionalContactPerson = this.patientInfo.primaryContactViewModel.contactName;
+          this.showAdditionalContactPerson = true;
+        }
         
         this.isLoading = false;
       },
@@ -271,5 +302,26 @@ export class PatientBasicInfoComponent {
     if (value) {
       this.homeShowError.citizenship = false;
     }
+  }
+
+  private isPlaceholderData(value: string): boolean {
+    if (!value) return false;
+    
+    const lowerValue = value.toLowerCase().trim();
+    
+    // Check for common placeholder patterns
+    const placeholderPatterns = [
+      'additional address',
+      'additional contact information',
+      'contact person information',
+      'test',
+      'sample',
+      'placeholder',
+      'example',
+      'demo'
+    ];
+    
+    // Check if the value matches any placeholder pattern
+    return placeholderPatterns.some(pattern => lowerValue.includes(pattern));
   }
 } 

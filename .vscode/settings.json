@@ -1,0 +1,26 @@
+{
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "css.customData": [
+    ".vscode/css-custom-data.json"
+  ],
+
+  "tailwindCSS.experimental.configFile": "apps/web-app/src/styles.scss",
+  "tailwindCSS.includeLanguages": {
+    "scss": "css",
+    "html": "html",
+    "typescript": "typescript"
+  },
+  "tailwindCSS.emmetCompletions": true,
+  "tailwindCSS.classAttributes": [
+    "class",
+    "className",
+    "ngClass"
+  ],
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+  "files.associations": {
+    "*.css": "tailwindcss"
+  }
+}

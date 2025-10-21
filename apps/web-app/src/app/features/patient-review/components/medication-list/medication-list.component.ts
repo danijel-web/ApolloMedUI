@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit, HostListener } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -41,8 +41,6 @@ export class MedicationListComponent implements OnInit {
   @Input() data: any;
   @Input() dontShowMedicationListWidth: string;
 
-  screenWidth: number;
-
   constructor(
     private router: Router, 
     private route: ActivatedRoute,
@@ -73,14 +71,7 @@ export class MedicationListComponent implements OnInit {
   selectTimeRangeErrorMessage = 'VALUE_IS_REQUIRED';
   startDateErrorMessage = 'VALUE_IS_REQUIRED';
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.screenWidth = event.target.innerWidth;
-  }
-
   ngOnInit(): void {
-    this.screenWidth = window.innerWidth;
-
     this.patientId = this.route.snapshot.paramMap.get('patientId');
     this.eventId = this.route.snapshot.paramMap.get('eventId');
   }
@@ -196,29 +187,5 @@ export class MedicationListComponent implements OnInit {
       this.saving = false;
       this.showSuccessMessage();
     }, 500);
-  }
-
-  get gridColsClass(): string {
-    if (this.screenWidth < 1200 && this.screenWidth > 550) {
-      return 'grid-cols-3';
-    } else if (this.screenWidth < 550) {
-      return 'grid-cols-2'
-    } else {
-      return 'grid-cols-5';
-    }
-  }
-
-  get medicationListWidth(): string {
-    if(this.screenWidth < 1180 && this.screenWidth > 1045) {
-      return 'calc(100vw - 490px)'
-    } else if (this.screenWidth < 1045 && this.screenWidth > 1024) {
-      return 'calc(100vw - 240px)'
-    } else if (this.screenWidth < 1024 && this.screenWidth > 875) {
-      return 'calc(100vw - 210px)'
-    } else if (this.screenWidth < 875) {
-      return '100%'
-    } else {
-      return '100%'
-    }
   }
 } 

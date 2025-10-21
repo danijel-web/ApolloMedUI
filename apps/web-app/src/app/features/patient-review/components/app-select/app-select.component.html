@@ -1,12 +1,12 @@
 <div class="relative w-full app-select-root" (clickOutside)="closeDropdown()">
-    <button type="button" class="form-shadow w-full border border-[var(--color-content_39)] rounded px-[var(--px_16)] py-[var(--py_8)] text-left text-[var(--color-content_97)] bg-[var(--color-content_73)] focus:outline-none app-select-root"
+    <button type="button" class="form-shadow w-full border border-[var(--ds-border-light)] rounded px-4 py-2 text-left text-[var(--ds-text)] bg-white focus:outline-none app-select-root"
         (click)="toggleDropdown()" [disabled]="disabled" [class.opacity-50]="disabled" [class.cursor-not-allowed]="disabled">
-        {{ value || placeholder }}
+        {{ (value | translate) || (placeholder | translate) }}
         <ng-container *ngIf="suffixIcon && suffixIcon.length > 0; else defaultSuffixIcon">
-            <mat-icon class="float-right !text-[var(--color-content_11)] 3xl:!text-[20px] !text-[18px]">{{suffixIcon}}</mat-icon>
+            <mat-icon class="float-right !text-gray-600 !text-[18px]">{{suffixIcon}}</mat-icon>
         </ng-container>
         <ng-container *ngIf="prefixIcon && prefixIcon.length > 0; else defaultPrefixIcon">
-            <mat-icon class="float-left !text-[var(--color-content_11)] 3xl:!text-[20px] !text-[18px]">{{prefixIcon}}</mat-icon>
+            <mat-icon class="float-left !text-gray-600 !text-[18px]">{{prefixIcon}}</mat-icon>
         </ng-container>
         <ng-template #defaultSuffixIcon>
             <span class="float-right">&#9662;</span>
@@ -16,8 +16,8 @@
         </ng-template>
     </button>
     <ul *ngIf="isOpen"
-        class="absolute z-10 w-full bg-[var(--color-content_73)] border border-[var(--color-content_39)] text-[var(--color-content_96)] rounded mt-[var(--mt_4)] overflow-auto form-shadow">
-        <li *ngFor="let option of options" (click)="select(option)" class="px-[var(--px_16)] py-[var(--py_8)] hover:bg-blue-100 cursor-pointer"
+        class="absolute z-10 w-full bg-white border border-[var(--ds-border-light)] text-gray-600 rounded mt-1 overflow-auto form-shadow">
+        <li *ngFor="let option of options" (click)="select(option)" class="px-4 py-2 hover:bg-blue-100 cursor-pointer"
             [class.bg-blue-50]="option === value">
             {{ option | translate }}
         </li>

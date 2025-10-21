@@ -1,117 +1,116 @@
-<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm z-100">
+<div class="fixed inset-0 z-100 flex items-center justify-center bg-black/30 backdrop-blur-sm">
     <div
-        class="bg-[var(--color-content_73)] rounded-[var(--rounded_12)] relative flex flex-col h-[var(--h_894)] p-[var(--p_0)]"
-        [ngStyle]="screenWidth < 640 ? {'width': 'calc(100vw - 32px)'} : {'width': 'var(--w_1210)'}">
+        class="bg-white rounded-xl relative flex flex-col h-201 p-0 w-[1089px] max-w-[95vw] sm:w-[1089px]">
         <div
-            class="flex-shrink-0 px-[var(--px_24)] pt-[var(--pt_24)] pb-[var(--pb_16)] rounded-t-[var(--rounded_12)] bg-[var(--color-content_73)] z-10 sticky top-[var(--top_0)] cursor-pointer">
+            class="flex-shrink-0 px-5.5 pt-5.5 pb-4 rounded-t-xl bg-white z-10 sticky top-0 cursor-pointer">
             <button (click)="cancelCloseEvent()"
-                class="absolute top-[var(--top_8)] right-[var(--right_8)] text-[var(--color-content_94)] hover:text-[var(--color-content_96)]">
+                class="absolute top-2 right-2 text-[var(--ds-muted-2)] hover:text-gray-600">
                 <mat-icon>close</mat-icon>
             </button>
         </div>
-        <div class="flex flex-col overflow-y-auto hide-scrollbar px-[var(--px_80)] py-[var(--py_40)] ">
+        <div class="flex flex-col overflow-y-auto hide-scrollbar px-[72px] py-9 ">
             <!-- header -->
-            <div class="flex flex-col gap-[var(--gap_5)] pb-[var(--pb_40)] border-b border-[var(--color-content_90)]">
-                <div class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
-                          flex font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'ARE_YOU_SURE_YOU_WANT_TO_CLOSE_THIS_VISIT' | translate }}</div>
-                <div class="flex 3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)]">{{ 'PREVIEW_BEFORE_CLOSING' | translate }}</div>
+            <div class="flex flex-col gap-1 pb-9 border-b border-[#e8e8f0]">
+                <div class="2xl:!text-[21.5px] !text-[19px] 2xl:!leading-[28.5px] !leading-[25.5px]
+                          flex font-semibold text-[var(--ds-heading)]">{{ 'ARE_YOU_SURE_YOU_WANT_TO_CLOSE_THIS_VISIT' | translate }}</div>
+                <div class="flex 2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)]">{{ 'PREVIEW_BEFORE_CLOSING' | translate }}</div>
             </div>
 
             <!-- visit note -->
-            <div  class="mt-[var(--mt_48)] pb-[var(--pb_40)] flex flex-col gap-[var(--gap_24)] border-b border-[var(--color-content_90)]">
-                <div class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px]
-                          font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'VISIT_NOTE' | translate }}</div>
-                <div class="border border-[var(--color-content_44)] rounded-[var(--rounded_12)] flex flex-col gap-[var(--gap_24)]">
+            <div  class="mt-11 pb-9 flex flex-col gap-5 border-b border-[#e8e8f0]">
+                <div class="2xl:!text-[21.5px] !text-[19px] 2xl:!leading-[28.5px] !leading-[25.5px]
+                          font-semibold text-[var(--ds-heading)]">{{ 'VISIT_NOTE' | translate }}</div>
+                <div class="border border-[#C6C6C6] rounded-xl flex flex-col gap-5">
                     <div class="flex flex-col">
-                        <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-                           text-[var(--color-content_76)] pt-[var(--pt_11)] pb-[var(--pb_10)] pl-[var(--pl_24)] rounded-t-[var(--rounded_12)] bg-[var(--color-content_35)]">
+                        <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
+                           text-[var(--ds-heading)] pt-2.5 pb-2.5 pl-5 rounded-t-xl bg-[var(--ds-bg-subtle)]">
                             {{ 'VISIT_SUMMARY' | translate }}</div>
-                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                             text-[var(--color-content_5)] px-[var(--px_24)] pt-[var(--pt_12)] pb-16">{{ createVisitNoteData?.reasonForVisit || '-' }}
+                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                             text-[var(--ds-text-dark)] px-5.5 pt-2.5 pb-16">{{ createVisitNoteData?.reasonForVisit || '-' }}
                         </div>
                     </div>
                     <div class="flex flex-col">
-                        <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-                      text-[var(--color-content_76)] pt-[var(--pt_11)] pb-[var(--pb_10)] pl-[var(--pl_24)] bg-[var(--color-content_35)]">{{ 'DIAGNOSIS_1' | translate }}:</div>
-                        <div  *ngIf="createVisitNoteData?.selectedICDCodesText else noDiagnosis" class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                            text-[var(--color-content_5)] px-[var(--px_24)] pt-[var(--pt_12)] pb-[var(--pb_32)]">
-                            <p *ngFor="let item of createVisitNoteData?.selectedICDCodesText.split(', ')" class="flex items-center p-[var(--p_4)]">
+                        <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
+                      text-[var(--ds-heading)] pt-2.5 pb-2.5 pl-5 bg-[var(--ds-bg-subtle)]">{{ 'DIAGNOSIS_1' | translate }}:</div>
+                        <div  *ngIf="createVisitNoteData?.selectedICDCodesText else noDiagnosis" class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                            text-[var(--ds-text-dark)] px-5.5 pt-2.5 pb-7">
+                            <p *ngFor="let item of createVisitNoteData?.selectedICDCodesText.split(', ')" class="flex items-center p-1">
                                 <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
                                 {{ getICDCodesDescription(item) }}
                             </p>
                         </div>
                         <ng-template #noDiagnosis>
-                            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                text-[var(--color-content_5)] px-[var(--px_24)] pt-[var(--pt_12)] pb-[var(--pb_32)]">
+                            <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                                text-[var(--ds-text-dark)] px-5.5 pt-2.5 pb-7">
                                 {{ '-' }}
                             </div>
                         </ng-template>
                     </div>
                     <div class="flex flex-col">
-                        <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-                             text-[var(--color-content_76)] pt-[var(--pt_11)] pb-[var(--pb_10)] pl-[var(--pl_24)] bg-[var(--color-content_35)]">{{  'ASSIGNMENT_AND_PLAN' | translate }}:</div>
-                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)] px-[var(--px_24)] pt-[var(--pt_12)] pb-[var(--pb_32)]">
-                            <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--color-content_5)]">{{ createVisitNoteData?.plan || '-' }}</div>
+                        <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
+                             text-[var(--ds-heading)] pt-2.5 pb-2.5 pl-5 bg-[var(--ds-bg-subtle)]">{{ 'ASSIGNMENT_AND_PLAN' | translate }}:</div>
+                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)] px-5.5 pt-2.5 pb-7">
+                            <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] text-[var(--ds-text-dark)]">{{ createVisitNoteData?.plan || '-' }}</div>
                         </div>
                     </div>
                     <div class="flex flex-col">
-                        <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-                            text-[var(--color-content_76)] pt-[var(--pt_11)] pb-[var(--pb_10)] pl-[var(--pl_24)] bg-[var(--color-content_35)]">{{ 'ADDITIONAL_NOTES' | translate }}:</div>
-                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                            text-[var(--color-content_5)] px-[var(--px_24)] pt-[var(--pt_12)] pb-[var(--pb_32)]">{{ laboratoryReferralData?.additionalInformation || '-' }}</div>
+                        <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
+                            text-[var(--ds-heading)] pt-2.5 pb-2.5 pl-5 bg-[var(--ds-bg-subtle)]">{{ 'ADDITIONAL_NOTES' | translate }}:</div>
+                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                            text-[var(--ds-text-dark)] px-5.5 pt-2.5 pb-7">{{ laboratoryReferralData?.additionalInformation || '-' }}</div>
                     </div>
                 </div>
             </div>
             <!-- hospital referral -->
             <div
-                class="mt-[var(--mt_48)] pb-[var(--pb_32)] flex flex-col gap-[var(--gap_24)] border-b border-[var(--color-content_90)]">
-                <div class="3xl:!text-[24px] 2xl:!text-[21.5px] !text-[19px] 3xl:!leading-[32px] 2xl:!leading-[28.5px] !leading-[25.5px] 
-                            font-[var(--font_semi)] text-[var(--color-content_76)]">{{ 'HOSPITAL_REFERRAL' | translate }}</div>
-                <div class="border border-[var(--color-content_90)] rounded-[var(--rounded_12)] flex flex-col">
+                class="mt-11 pb-7 flex flex-col gap-5 border-b border-[#e8e8f0]">
+                <div class="2xl:!text-[21.5px] !text-[19px] 2xl:!leading-[28.5px] !leading-[25.5px] 
+                            font-semibold text-[var(--ds-heading)]">{{ 'HOSPITAL_REFERRAL' | translate }}</div>
+                <div class="border border-[#e8e8f0] rounded-xl flex flex-col">
 
                     <div class="flex flex-col">
-                        <div  class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-                                text-[var(--color-content_76)] pt-[var(--pt_11)] pb-[var(--pb_10)] pl-[var(--pl_24)] rounded-t-[var(--rounded_12)] bg-[var(--color-content_35)]">
+                        <div  class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
+                                text-[var(--ds-heading)] pt-2.5 pb-2.5 pl-5 rounded-t-xl bg-[var(--ds-bg-subtle)]">
                             {{ 'PATIENT_INFORMATION' | translate }}</div>
 
-                        <table class="min-w-full divide-y divide-[var(--color-content_39)] !rounded-[var(--rounded_12)] 2xl:table hidden">
+                        <table class="min-w-full divide-y divide-[var(--ds-border-light)] !rounded-xl 2xl:table hidden">
                             <tbody>
-                                <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
-                                    <td class="modal-td py-[var(--py_12)] px-[var(--px_24)] border-r-[1px] border-[var(--color-content_39)] align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]
-                                                font-[var(--font_semi)]">{{ 'NAME' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]  mt-[var(--mt_6)]">
+                                <tr class="text-[var(--ds-text-dark)] border-b-[1px] border-[var(--ds-border-light)]">
+                                    <td class="modal-td py-2.5 px-5.5 border-r-[1px] border-[var(--ds-border-light)] align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px]
+                                                font-semibold">{{ 'NAME' | translate }}:</div>
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] mt-1.5">
                                             {{ patient?.firstName }} {{ patient?.lastName }}</div>
                                     </td>
-                                    <td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]   3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-                                     modal-td py-[var(--py_12)] px-[var(--px_24)] align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]
-                                            font-[var(--font_semi)]">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                                mt-[var(--mt_6)]">{{ patient?.patientId }}</div>
+                                    <td class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
+                                     modal-td py-2.5 px-5.5 align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px]
+                                            font-semibold">{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}:</div>
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                                                mt-1.5">{{ patient?.patientId }}</div>
                                     </td>
                                 </tr>
-                                <tr class="text-[var(--color-content_5)]">
-                                    <td class="modal-td py-[var(--py_12)] px-[var(--px_24)] border-r-[1px] border-[var(--color-content_39)] align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]
-                                            font-[var(--font_semi)]">{{ 'IDENTIFICATION_METHOD' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                            mt-[var(--mt_6)]">{{ createPrescriptionData?.identificationMethod }}</div>
+                                <tr class="text-[var(--ds-text-dark)]">
+                                    <td class="modal-td py-2.5 px-5.5 border-r-[1px] border-[var(--ds-border-light)] align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px]
+                                            font-semibold">{{ 'IDENTIFICATION_METHOD' | translate }}:</div>
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                                            mt-1.5">{{ createPrescriptionData?.identificationMethod }}</div>
                                     </td>
-                                    <td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] modal-td py-[var(--py_12)] px-[var(--px_24)] align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px]  3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]
-                                            font-[var(--font_semi)]">{{ 'ADDITIONAL_EXPLANATION_FOR_IDENTIFICATION' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                            mt-[var(--mt_6)]">{{ createPrescriptionData?.additionalExplanation }}</div>
+                                    <td class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] modal-td py-2.5 px-5.5 align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px]
+                                            font-semibold">{{ 'ADDITIONAL_EXPLANATION_FOR_IDENTIFICATION' | translate }}:</div>
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                                            mt-1.5">{{ createPrescriptionData?.additionalExplanation }}</div>
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
 
-                        <div class="flex flex-col gap-[var(--gap_16)] 2xl:hidden block">
-                            <div class="bg-[var(--color-content_73)] shadow p-[var(--p_16)]">
-                                <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-                                    flex flex-wrap gap-[var(--gap_8)] text-[var(--color-content_5)] mb-[var(--mb_8)] flex-col gap-[var(--gap_8)]">
+                        <div class="flex flex-col gap-4 2xl:hidden">
+                            <div class="bg-white shadow p-3.5">
+                                <div class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]
+                                    flex flex-wrap text-[var(--ds-text-dark)] mb-2 flex-col gap-2">
                                     <span><b>{{ 'NAME' | translate }}:</b> {{ patient?.firstName }} {{ patient?.lastName }}</span>
                                     <span><b>{{ 'PERSONAL_IDENTIFICATION_CODE' | translate }}:</b> {{ patient?.patientId }}</span>
                                     <span><b>{{ 'IDENTIFICATION_METHOD' | translate }}:</b> {{ createPrescriptionData?.identificationMethod }}</span>
@@ -123,62 +122,62 @@
 
 
                     <div class="flex flex-col">
-                        <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-                         text-[var(--color-content_76)] pt-[var(--pt_11)] pb-[var(--pb_10)] pl-[var(--pl_24)] bg-[var(--color-content_35)]">
+                        <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
+                         text-[var(--ds-heading)] pt-2.5 pb-2.5 pl-5 bg-[var(--ds-bg-subtle)]">
                             {{ 'TREATMENT_INFORMATION' | translate }}</div>
 
-                        <table class="min-w-full divide-y divide-[var(--color-content_39)] !rounded-[var(--rounded_12)] 2xl:table hidden">
+                        <table class="min-w-full divide-y divide-[var(--ds-border-light)] !rounded-xl 2xl:table hidden">
                             <tbody>
-                                <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
-                                    <td class="modal-td py-[var(--py_12)] px-[var(--px_24)] border-r-[1px] border-[var(--color-content_39)] align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] font-[var(--font_semi)]">
+                                <tr class="text-[var(--ds-text-dark)] border-b-[1px] border-[var(--ds-border-light)]">
+                                    <td class="modal-td py-2.5 px-5.5 border-r-[1px] border-[var(--ds-border-light)] align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px] font-semibold">
                                             {{ 'REASON_FOR_TREATMENT' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]  3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] mt-[var(--mt_6)]">
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] mt-1.5">
                                             {{ createPrescriptionData?.reasonForTreatment === 'other' ?
                                             createPrescriptionData?.reasonForTreatmentDesc :
                                             createPrescriptionData?.reasonForTreatment }}</div>
                                     </td>
                                     <td
-                                        class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]    3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] modal-td py-[var(--py_12)] px-[var(--px_24)] align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] font-[var(--font_semi)]">
+                                        class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] modal-td py-2.5 px-5.5 align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px] font-semibold">
                                             {{ 'ACTIVE_INGREDIENT' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] mt-[var(--mt_6)]">
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] mt-1.5">
                                             {{ createPrescriptionData?.activeIngredient }}</div>
                                     </td>
                                 </tr>
                                 <tr
-                                    class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
-                                    <td class="modal-td py-[var(--py_12)] px-[var(--px_24)] align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] font-[var(--font_semi)]">
+                                    class="text-[var(--ds-text-dark)] border-b-[1px] border-[var(--ds-border-light)]">
+                                    <td class="modal-td py-2.5 px-5.5 align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px] font-semibold">
                                             {{ 'PURPOSE_OF_MEDICATION' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]  3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] mt-[var(--mt_6)]">
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] mt-1.5">
                                             {{ createPrescriptionData?.purposeOfMedication }}</div>
                                     </td>
-                                    <td class="modal-td py-[var(--py_12)] px-[var(--px_24)] align-top"></td>
+                                    <td class="modal-td py-2.5 px-5.5 align-top"></td>
                                 </tr>
-                                <tr class="text-[var(--color-content_5)]">
-                                    <td class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] 
-                                    modal-td flex-1 py-[var(--py_12)] px-[var(--px_24)] border-r-[1px] border-[var(--color-content_39)] align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] font-[var(--font_semi)]">
+                                <tr class="text-[var(--ds-text-dark)]">
+                                    <td class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px] 
+                                    modal-td flex-1 py-2.5 px-5.5 border-r-[1px] border-[var(--ds-border-light)] align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px] font-semibold">
                                             {{ 'ENTRY_METHOD' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] mt-[var(--mt_6)]">
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] mt-1.5">
                                             {{ createPrescriptionData?.entryMethod }}</div>
                                     </td>
-                                    <td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-                                    modal-td flex-1 py-[var(--py_12)] px-[var(--px_24)] align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] font-[var(--font_semi)]">
+                                    <td class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
+                                    modal-td flex-1 py-2.5 px-5.5 align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px] font-semibold">
                                             {{ 'DOSAGE_INSTRUCTIONS' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                          mt-[var(--mt_6)]">{{ createPrescriptionData?.dosageInstructions }}</div>
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                                          mt-1.5">{{ createPrescriptionData?.dosageInstructions }}</div>
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
 
-                        <div class="flex flex-col gap-[var(--gap_16)] 2xl:hidden block">
-                            <div class="bg-[var(--color-content_73)] shadow p-[var(--p_16)]">
-                                <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px]  3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-                                   flex flex-wrap gap-[var(--gap_8)] text-[var(--color-content_5)] mb-[var(--mb_8)] flex-col gap-[var(--gap_8)]">
+                        <div class="flex flex-col gap-4 2xl:hidden">
+                            <div class="bg-white shadow p-3.5">
+                                <div class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]
+                                   flex flex-wrap text-[var(--ds-text-dark)] mb-2 flex-col gap-2">
                                     <span><b>{{ 'REASON_FOR_TREATMENT' | translate }}:</b> {{ createPrescriptionData?.reasonForTreatment === 'other' ? createPrescriptionData?.reasonForTreatmentDesc : createPrescriptionData?.reasonForTreatment }}</span>
                                     <span><b>{{ 'ACTIVE_INGREDIENT' | translate }}:</b> {{ createPrescriptionData?.activeIngredient }}</span>
                                     <span><b>{{ 'PURPOSE_OF_MEDICATION' | translate }}:</b> {{ createPrescriptionData?.purposeOfMedication }}</span>
@@ -191,65 +190,65 @@
 
 
                     <div class="flex flex-col">
-                        <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px]  3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-                            text-[var(--color-content_76)] pt-[var(--pt_11)] pb-[var(--pb_10)] pl-[var(--pl_24)] bg-[var(--color-content_35)]">
+                        <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
+                            text-[var(--ds-heading)] pt-2.5 pb-2.5 pl-5 bg-[var(--ds-bg-subtle)]">
                             {{ 'MEDICATION_QUANTITY_AND_ADDITIONAL_INFORMATION' | translate }}</div>
 
-                        <table class="min-w-full divide-y divide-[var(--color-content_39)] !rounded-[var(--rounded_12)] 2xl:table hidden">
+                        <table class="min-w-full divide-y divide-[var(--ds-border-light)] !rounded-xl 2xl:table hidden">
                             <tbody>
-                                <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
-                                    <td class="modal-td flex-1 py-[var(--py_12)] px-[var(--px_24)] border-r-[1px] border-[var(--color-content_39)] align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px]   3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px]
-                                         font-[var(--font_semi)]">{{ 'PACKAGE_SIZE' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                            mt-[var(--mt_6)]">{{ createPrescriptionData?.packageSize }}</div>
+                                <tr class="text-[var(--ds-text-dark)] border-b-[1px] border-[var(--ds-border-light)]">
+                                    <td class="modal-td flex-1 py-2.5 px-5.5 border-r-[1px] border-[var(--ds-border-light)] align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px]
+                                         font-semibold">{{ 'PACKAGE_SIZE' | translate }}:</div>
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                                            mt-1.5">{{ createPrescriptionData?.packageSize }}</div>
                                     </td>
-                                    <td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-                                    modal-td flex-1 py-[var(--py_12)] px-[var(--px_24)]  align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px]  3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] font-[var(--font_semi)]">
+                                    <td class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
+                                    modal-td flex-1 py-2.5 px-5.5  align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px]  2xl:!leading-[17px] !leading-[15px] font-semibold">
                                             {{ 'NUMBER_OF_PACKAGES' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                            mt-[var(--mt_6)]">{{ createPrescriptionData?.numberOfPackages }}</div>
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                                            mt-1.5">{{ createPrescriptionData?.numberOfPackages }}</div>
                                     </td>
                                 </tr>
-                                <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
-                                    <td class="modal-td flex-1 py-[var(--py_12)] px-[var(--px_24)] border-r-[1px] border-[var(--color-content_39)] align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] font-[var(--font_semi)]">
+                                <tr class="text-[var(--ds-text-dark)] border-b-[1px] border-[var(--ds-border-light)]">
+                                    <td class="modal-td flex-1 py-2.5 px-5.5 border-r-[1px] border-[var(--ds-border-light)] align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px] font-semibold">
                                             {{ 'MEDICATION_START_DATE' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                            mt-[var(--mt_6)]">{{ createPrescriptionData?.medicationStartDate }}</div>
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                                            mt-1.5">{{ createPrescriptionData?.medicationStartDate }}</div>
                                     </td>
-                                    <td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-                                        modal-td flex-1 py-[var(--py_12)] px-[var(--px_24)] align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] font-[var(--font_semi)]">
+                                    <td class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px] 
+                                        modal-td flex-1 py-2.5 px-5.5 align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px] font-semibold">
                                             {{ 'PERMANENT_MEDICATION' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                            mt-[var(--mt_6)] ">{{ createPrescriptionData?.permanentMedication }}</div>
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                                            mt-1.5 ">{{ createPrescriptionData?.permanentMedication }}</div>
                                     </td>
                                 </tr>
-                                <tr class="text-[var(--color-content_5)]">
-                                    <td class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] 
-                                        modal-td flex-1 py-[var(--py_12)] px-[var(--px_24)] border-r-[1px] border-[var(--color-content_39)] align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] font-[var(--font_semi)]">
+                                <tr class="text-[var(--ds-text-dark)]">
+                                    <td class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px] 
+                                        modal-td flex-1 py-2.5 px-5.5 border-r-[1px] border-[var(--ds-border-light)] align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px] font-semibold">
                                             {{ 'ITERATION' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                            mt-[var(--mt_6)]">{{createPrescriptionData?.iteration }}</div>
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                                            mt-1.5">{{createPrescriptionData?.iteration }}</div>
                                     </td>
-                                    <td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]   3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px] 
-                                        modal-td flex-1 py-[var(--py_12)] px-[var(--px_24)]  align-top">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px] 3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] font-[var(--font_semi)]">
+                                    <td class="2xl:!text-[16px] !text-[14.5px]   2xl:!leading-[21.5px] !leading-[19px] 
+                                        modal-td flex-1 py-2.5 px-5.5 align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px] font-semibold">
                                             {{ 'EXPIRATION_DATE' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px] 3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                            mt-[var(--mt_6)]">{{ createPrescriptionData?.expirationDate?.split('T')[0] }}</div>
+                                        <div class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                                            mt-1.5">{{ createPrescriptionData?.expirationDate?.split('T')[0] }}</div>
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
 
-                        <div class="flex flex-col gap-[var(--gap_16)] 2xl:hidden block">
-                            <div class="bg-[var(--color-content_73)] shadow p-[var(--p_16)]">
-                                <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-                                     flex flex-wrap gap-[var(--gap_8)] text-[var(--color-content_5)] mb-[var(--mb_8)] flex-col gap-[var(--gap_8)]">
+                        <div class="flex flex-col gap-4 2xl:hidden">
+                            <div class="bg-white shadow p-3.5">
+                                <div class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]
+                                     flex flex-wrap text-[var(--ds-text-dark)] mb-2 flex-col gap-2">
                                     <span><b>{{ 'PACKAGE_SIZE' | translate }}:</b> {{ createPrescriptionData?.packageSize }}</span>
                                     <span><b>{{ 'NUMBER_OF_PACKAGES' | translate }}:</b> {{ createPrescriptionData?.numberOfPackages }}</span>
                                     <span><b>{{ 'MEDICATION_START_DATE' | translate }}:</b> {{ createPrescriptionData?.medicationStartDate }}</span>
@@ -263,18 +262,18 @@
 
 
                     <div class="flex flex-col">
-                        <div class="3xl:!text-[20px] 2xl:!text-[18px] !text-[16px] 3xl:!leading-[27px] 2xl:!leading-[24.5px] !leading-[21.5px]
-                             text-[var(--color-content_76)] pt-[var(--pt_11)] pb-[var(--pb_10)] pl-[var(--pl_24)] bg-[var(--color-content_35)]">
+                        <div class="2xl:!text-[18px] !text-[16px] 2xl:!leading-[24.5px] !leading-[21.5px]
+                             text-[var(--ds-heading)] pt-2.5 pb-2.5 pl-5 bg-[var(--ds-bg-subtle)]">
                             {{ 'OTHER_NOTES' | translate }}</div>
 
-                        <table class="min-w-full divide-y divide-[var(--color-content_39)] !rounded-[var(--rounded_12)] 2xl:table hidden">
+                        <table class="min-w-full divide-y divide-[var(--ds-border-light)] !rounded-xl 2xl:table hidden">
                             <tbody>
-                                <tr class="text-[var(--color-content_5)] border-b-[1px] border-[var(--color-content_39)]">
-                                    <td class=" py-[var(--py_12)] px-[var(--px_24)] text-[var(--color-content_5)] align-top flex flex-col gap-[var(--gap_6)]">
-                                        <div class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px]  3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] font-[var(--font_semi)] flex-1">
+                                <tr class="text-[var(--ds-text-dark)] border-b-[1px] border-[var(--ds-border-light)]">
+                                    <td class=" py-2.5 px-5.5 text-[var(--ds-text-dark)] align-top flex flex-col gap-1.5">
+                                        <div class="2xl:!text-[12.5px] !text-[11px]  2xl:!leading-[17px] !leading-[15px] font-semibold flex-1">
                                             {{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]   3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                             flex flex-col gap-[var(--gap_8)] [var(--ml_16)] mt-[var(--mt_6)]">
+                                        <div class="2xl:!text-[16px] !text-[14.5px]   2xl:!leading-[21.5px] !leading-[19px]
+                                             flex flex-col gap-2 mt-1.5">
                                             <div *ngIf="createPrescriptionData?.medicationSubstitutionProhibition"
                                                 class="flex items-center">
                                                 <mat-icon fontIcon="fiber_manual_record" class="bullet-icon"></mat-icon>
@@ -304,22 +303,22 @@
                                         </div>
                                     </td>
                                 </tr>
-                                <tr class="text-[var(--color-content_5)] ">
-                                    <td class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]  3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                     py-[var(--py_12)] px-[var(--px_24)] align-top">
-                                        <div    class="3xl:!text-[14px] 2xl:!text-[12.5px] !text-[11px]  3xl:!leading-[19px] 2xl:!leading-[17px] !leading-[15px] font-[var(--font_semi)]">
+                                <tr class="text-[var(--ds-text-dark)] ">
+                                    <td class="2xl:!text-[16px] !text-[14.5px] 2xl:!leading-[21.5px] !leading-[19px]
+                                     py-2.5 px-5.5 align-top">
+                                        <div class="2xl:!text-[12.5px] !text-[11px] 2xl:!leading-[17px] !leading-[15px] font-semibold">
                                             {{ 'MESSAGE_TO_PHARMACY' | translate }}:</div>
-                                        <div class="3xl:!text-[18px] 2xl:!text-[16px] !text-[14.5px]  3xl:!leading-[24px] 2xl:!leading-[21.5px] !leading-[19px]
-                                         mt-[var(--mt_6)]">{{ createPrescriptionData?.messageToPharmacy }}</div>
+                                        <div class="2xl:!text-[16px] !text-[14.5px]  2xl:!leading-[21.5px] !leading-[19px]
+                                         mt-1.5">{{ createPrescriptionData?.messageToPharmacy }}</div>
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
 
-                        <div class="flex flex-col gap-[var(--gap_16)] 2xl:hidden block">
-                            <div class="bg-[var(--color-content_73)] rounded-b-[var(--rounded_12)] shadow p-[var(--p_16)]">
-                                <div class="3xl:!text-[15px] 2xl:!text-[13.5px] !text-[12px] 3xl:!leading-[20px] 2xl:!leading-[18px] !leading-[16px]
-                                    flex flex-wrap gap-[var(--gap_8)] text-[var(--color-content_5)] mb-[var(--mb_8)] w-full flex-col gap-[var(--gap_8)]"> 
+                        <div class="flex flex-col gap-4 2xl:hidden">
+                            <div class="bg-white rounded-b-xl shadow p-3.5">
+                                <div class="2xl:!text-[13.5px] !text-[12px] 2xl:!leading-[18px] !leading-[16px]
+                                    flex flex-wrap text-[var(--ds-text-dark)] mb-2 w-full flex-col gap-2"> 
                                     <div>
                                         <b>{{ 'RESTRICTIONS_AND_SPECIAL_MARKINGS' | translate }}:</b> 
                                         <div *ngIf="createPrescriptionData?.medicationSubstitutionProhibition"
@@ -358,33 +357,33 @@
             </div>
 
             <!-- buttons -->
-            <div class="flex flex-row gap-[var(--gap_8)] items-center justify-end mt-[var(--mt_32)]">
+            <div class="flex flex-row gap-2 items-center justify-end mt-7">
                 <div (click)="confirmCloseEvent()" [class.pointer-events-none]="closingVisit || savingDraft">
-                    <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_74)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow gap-[var(--gap_8)]"
+                    <div class=" p-3.5 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-primary-blue)] transition py-2.5 rounded-md btn-shadow gap-2]"
                         [class.opacity-50]="closingVisit || savingDraft">
-                        <mat-spinner *ngIf="closingVisit" diameter="16" class="!text-[var(--color-content_73)]"></mat-spinner>
-                        <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px]  3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_73)] flex text-center items-center">
+                        <mat-spinner *ngIf="closingVisit" diameter="16" class="!text-white"></mat-spinner>
+                        <div class="2xl:!text-[14.5px] !text-[12.5px]  2xl:!leading-[19px] !leading-[16.5px] text-white flex text-center items-center">
                             <span *ngIf="!closingVisit">{{ 'CLOSE_VISIT' | translate }}</span>
                             <span *ngIf="closingVisit">{{ 'CLOSING_VISIT' | translate }}...</span>
                         </div>
                     </div>
                 </div>
                 <div (click)="saveAsDraft()" [class.pointer-events-none]="closingVisit || savingDraft">
-                    <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_12)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow gap-[var(--gap_8)]"
+                    <div class=" p-3.5 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-navy-dark)] transition py-2.5 rounded-md btn-shadow gap-2"
                         [class.opacity-50]="closingVisit || savingDraft">
-                        <mat-spinner *ngIf="savingDraft" diameter="16" class="!text-[var(--color-content_73)]"></mat-spinner>
-                        <div class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_73)] flex text-center items-center">
+                        <mat-spinner *ngIf="savingDraft" diameter="16" class="!text-white"></mat-spinner>
+                        <div class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-white flex text-center items-center">
                             <span *ngIf="!savingDraft">{{ 'SAVE_AS_DRAFT' | translate }}</span>
                             <span *ngIf="savingDraft">{{ 'SAVING' | translate }}...</span>
                         </div>
                     </div>
                 </div>
                 <div>
-                    <div class=" p-[var(--p_16)] w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--color-content_75)] transition py-[var(--py_12)] rounded-[var(--rounded_6)] btn-shadow"
+                    <div class=" p-3.5 w-full flex flex-row items-center justify-center cursor-pointer bg-[var(--ds-gray-blue)] transition py-2.5 rounded-md btn-shadow"
                         (click)="cancelCloseEvent()"
                         [class.pointer-events-none]="closingVisit || savingDraft"
                         [class.opacity-50]="closingVisit || savingDraft">
-                        <div  class="3xl:!text-[16px] 2xl:!text-[14.5px] !text-[12.5px] 3xl:!leading-[21px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--color-content_9)] flex text-center items-center">
+                        <div  class="2xl:!text-[14.5px] !text-[12.5px] 2xl:!leading-[19px] !leading-[16.5px] text-[var(--ds-text-secondary)] flex text-center items-center">
                             {{ 'CANCEL' | translate }}</div>
                     </div>
                 </div>

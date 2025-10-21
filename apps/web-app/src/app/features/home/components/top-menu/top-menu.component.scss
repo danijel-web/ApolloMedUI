@@ -1,0 +1,127 @@
+.top-menu {
+  margin-top: 2rem;
+}
+
+.tm-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #DBDEE2;
+  /* keep this */
+  border-radius: 12px;
+  background: #E6EAF0 0% 0% no-repeat padding-box;
+
+  /* default = squeezed (when menuShow === false) */
+  padding: 12px 0;
+  min-height: auto;
+
+  /* smooth squeeze/expand */
+  transition: min-height .2s ease, padding .2s ease, background-color .2s ease, border-color .2s ease;
+}
+
+/* expanded when menu is shown */
+.tm-container.expanded {
+  padding: 28px 0 20px;
+  min-height: 180px;
+}
+
+/* optional: if both compact & expanded are true, nudge padding a bit tighter */
+.tm-container.compact.expanded {
+  padding: 16px 0;
+}
+
+/* grid/content */
+.tm-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  /* vertical centering of wrapped rows */
+  gap: var(--menu-gap) 0;
+  /* vertical gap only */
+  width: 100%;
+  flex: 1 1 auto;
+}
+
+.tm-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tm-link.is-disabled {
+  opacity: .5;
+  pointer-events: none;
+}
+
+.tm-item {
+  width: 8rem;
+  /* 128px */
+  min-height: 124px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.tm-item.is-active {
+  color: var(--text-dark);
+}
+
+.tm-tile {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #E2E5E9 0%, #BAC0C7 100%);
+  display: grid;
+  place-items: center;
+  transition: box-shadow .2s ease;
+}
+
+.tm-tile:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+}
+
+.tm-icon {
+  width: 28px;
+  height: 28px;
+  font-size: 28px;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tm-label {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--text-dark-secondary);
+}
+
+.tm-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  font-size: 9px;
+  line-height: 11.5px;
+  padding: 0 6px;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 9999px;
+}
+
+.tm-toggle {
+  margin-top: 8px;
+  background: none;
+  border: 0;
+  color: var(--muted-2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

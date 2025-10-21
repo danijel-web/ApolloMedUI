@@ -6,13 +6,13 @@
   - `theme.extend` adds fonts and design-token backed utilities (for example `colors.color-content-76` maps to `var(--color-content_76)`).
 - PostCSS: `.postcssrc.json` uses `@tailwindcss/postcss`.
 - App imports differ slightly:
-  - Web App: `apps/web-app/src/styles.css` uses `@import "tailwindcss";` (all layers).
-  - Admin Portal: `apps/admin-portal/src/styles.css` imports `tailwindcss/preflight` and `tailwindcss/utilities` separately to align order with Material styles.
+  - Web App: `apps/web-app/src/styles.scss` uses `@import "tailwindcss";` (all layers).
+  - Admin Portal: `apps/admin-portal/src/styles.scss` imports `tailwindcss/preflight` and `tailwindcss/utilities` separately to align order with Material styles.
 - Usage: prefer Tailwind utilities in templates for layout, spacing, and typography. Keep component styles minimal; avoid deep selectors except for 3rd‑party overrides.
 
 ## Angular Material Theming (MDC, v19)
 - Per‑app theme files set CSS variables via the new theming API:
-  - Web App: `apps/web-app/src/custom-theme.scss`
+  - Web App: `apps/web-app/src/styles.scss`
     - Primary: `mat.$blue-palette`, Tertiary: `mat.$cyan-palette`, `theme-type: light`, `typography: Roboto`, `density: 0`.
   - Admin Portal: `apps/admin-portal/src/custom-theme.scss`
     - Primary: `mat.$azure-palette`, Tertiary: `mat.$blue-palette`, `theme-type: light`, `typography: Roboto`, `density: 0`.
@@ -27,9 +27,9 @@
   - In Tailwind: where mapped in `tailwind.config.js`, use utility classes (e.g., `text-color-content-76`). Add more mappings under `theme.extend` as needed.
 
 ## Global Styles & Order
-- Web App (`angular.json → styles`): `tokens.css` → `angular-calendar.css` → `custom-theme.scss` → `styles.css` → `ngx-toastr/toastr.css`.
-- Admin Portal (`angular.json → styles`): `custom-theme.scss` → `styles.css`.
-- Keep app‑specific overrides in `apps/<app>/src/styles.css`. Example patterns in use:
+- Web App (`angular.json → styles`): `tokens.css` → `angular-calendar.css` → `custom-theme.scss` → `styles.scss` → `ngx-toastr/toastr.css`.
+- Admin Portal (`angular.json → styles`): `custom-theme.scss` → `styles.scss`.
+- Keep app‑specific overrides in `apps/<app>/src/styles.scss`. Example patterns in use:
   - Material variable usage: `background-color: var(--mat-sys-primary-fixed-dim);`.
   - Scoped overrides for 3rd‑party components via `::ng-deep` only where necessary (e.g., snack bar backgrounds).
 
