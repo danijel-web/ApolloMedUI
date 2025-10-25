@@ -13,6 +13,7 @@ export class RoleGuard implements CanActivate {
     private authService: AuthService,
     private router: Router
   ) {}
+  
 
   canActivate(): Observable<boolean | UrlTree> {
     return this.authService.isAuthenticated$.pipe(
